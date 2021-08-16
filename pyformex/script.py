@@ -119,18 +119,47 @@ def rename(oldnames, newnames):
 
 
 def listAll(clas=None, like=None, filtr=None, dic=None, sort=False):
-    """Return a list of all objects in dictionary that match criteria.
+    """Return a name list of objects that match the given criteria.
 
-    - `clas`: a class or list of classes: if specified, only instances of
-      this/these class(es) will be returned
-    - `like`: a string: if given, only object names starting with this string
-      will be returned
-    - `filtr`: a function taking an object name as parameter and returning True
-      or False. If specified, only objects passing the test will be returned.
-    - `dic`: a dictionary object with strings as keys, defaults to pyformex.PF.
-    - `sort`: bool: if True, the returned list will be sorted.
+    Parameters
+    ----------
+    clas: class | list of classes
+        If provided, only instances of these class(es) will be returned.
+    like: str
+        If provided, only object names starting with this string
+        will be returned.
+    filtr: func
+        A function taking an object name as parameter and returning True
+        or False. If specified, only object names returning True will be
+        returned.
+    dic: mapping
+        A dictionary with strings as keys. Objects from this dict will
+        be returned. The default is the pyFormex global dict: pf.PF.
+    sort: bool
+        If True, the returned list will be sorted.
 
-    The return value is a list of keys from `dic`.
+    Returns
+    -------
+    list
+        A list of keys from ``dic`` matching the criteria.
+
+    Examples
+    --------
+    >>> from pyformex.lazy import Mesh, TriSurface
+    >>> pf.PF.clear()
+    >>> M = Mesh()
+    >>> M1 = Mesh(eltype='tri3')
+    >>> S = M1.toSurface()
+    >>> F = S.toFormex()
+    >>> export({'Mint':2, 'M':M, 'S':S, 'F':F, 'M1':M1})
+    >>> listAll()
+    ['Mint', 'M', 'S', 'F', 'M1']
+    >>> listAll(clas=Mesh)
+    ['M', 'S', 'M1']
+    >>> listAll(clas=Mesh, filtr=lambda o: isinstance(pf.PF[o], TriSurface))
+    ['S']
+    >>> listAll(like='M')
+    ['Mint', 'M', 'M1']
     """
     if dic is None:
         dic = pf.PF

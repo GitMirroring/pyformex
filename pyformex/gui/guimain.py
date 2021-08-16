@@ -1672,9 +1672,9 @@ def createDatabases():
     pf.GUI.drawable = objects.DrawableObjects()
     pf.GUI.selection = {
         'geometry': objects.DrawableObjects(clas=Geometry),
-        'formex': objects.DrawableObjects(clas=Formex),
-        'mesh': objects.DrawableObjects(clas=Mesh),
-#        'surface': objects.DrawableObjects(clas=TriSurface),
+        # 'formex': objects.DrawableObjects(clas=Geometry, allowed=Formex),
+        # 'mesh': objects.DrawableObjects(clas=Geometry, allowed=Mesh),
+        # 'surface': objects.DrawableObjects(clas=Geometry, allowed=TriSurface)),
         'polyline': objects.DrawableObjects(clas=PolyLine),
         'nurbs': objects.DrawableObjects(clas=NurbsCurve),
         'curve': objects.DrawableObjects(clas=BezierSpline),

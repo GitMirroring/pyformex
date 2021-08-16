@@ -32,7 +32,7 @@ from copy import deepcopy
 import pyformex as pf
 from pyformex import geomfile
 from pyformex.coords import bbox
-from pyformex.gui.draw import *
+from pyformex.gui import draw as gs
 
 
 class Objects(object):
@@ -41,6 +41,21 @@ class Objects(object):
     The class provides facilities to filter the global objects by their type
     and select one or more objects by their name(s). The values of these
     objects can be changed and the changes can be undone.
+
+    Examples
+    --------
+    >>> from pyformex.lazy import Mesh, TriSurface
+    >>> pf.PF.clear()
+    >>> M = Mesh()
+    >>> M1 = Mesh(eltype='tri3')
+    >>> S = M1.toSurface()
+    >>> F = S.toFormex()
+    >>> gs.export({'a':2, 'M':M, 'S':S, 'F':F, 'M1':M1})
+    >>> Objects(clas=Mesh).listAll()
+    ['M', 'S', 'M1']
+    >>> Objects(clas=Mesh,
+    ...     filter=lambda o: isinstance(pf.PF[o], TriSurface)).listAll()
+    ['S']
     """
 
     def __init__(self, clas=None, like=None, filter=None, namelist=[]):
@@ -62,12 +77,10 @@ class Objects(object):
             self.set(namelist)
 
 
+    @property
     def object_type(self):
         """Return the type of objects in this selection."""
-        if self.clas:
-            return self.clas.__name__+' '
-        else:
-            return ''
+        return self.clas.__name__ if self.clas else 'Any'
 
 
     def set(self, names):
@@ -79,7 +92,7 @@ class Objects(object):
         if isinstance(names, str):
             names = [names]
         self.names = [s for s in names if isinstance(s, str)]
-        self.values = [named(s) for s in self.names]
+        self.values = [gs.named(s) for s in self.names]
 
 
     def append(self, name, value=None):
@@ -90,9 +103,9 @@ class Objects(object):
         """
         self.names.append(name)
         if value is None:
-            value = named(name)
+            value = gs.named(name)
         else:
-            export({name: value})
+            gs.export({name: value})
         self.values.append(value)
 
 
@@ -116,7 +129,7 @@ class Objects(object):
             return
         if isinstance(allowed, type):
             allowed = (allowed,)
-        oknames = [n for n in self.names if isinstance(named(n), allowed)]
+        oknames = [n for n in self.names if isinstance(gs.named(n), allowed)]
         if len(oknames) < len(self.names):
             print(f"Current selection is narrowed to: {oknames}")
         self.set(oknames)
@@ -127,13 +140,15 @@ class Objects(object):
         return self.names[i]
 
 
-    def listAll(self):
+    def listAll(self, allowed=None):
         """Return a list with all selectable objects.
 
         This lists all the global names in pyformex.PF that match
         the class and/or filter (if specified).
         """
-        return listAll(clas=self.clas, like=self.like, filtr=self.filter)
+        if allowed is None:
+            allowed = self.clas
+        return gs.listAll(clas=allowed, like=self.like, filtr=self.filter)
 
 
     def selectAll(self):
@@ -146,7 +161,7 @@ class Objects(object):
         If copy==True, the values are copied, so that the variables' current
         values can be changed inplace without affecting the remembered values.
         """
-        self.values = [named(n) for n in self.names]
+        self.values = [gs.named(n) for n in self.names]
         if copy:
             self.values = [deepcopy(n) for n in self.values]
 
@@ -160,12 +175,12 @@ class Objects(object):
         be changed inplace!
         """
         self.remember()
-        export2(self.names, newvalues)
+        gs.export2(self.names, newvalues)
 
 
     def undoChanges(self):
         """Undo the last changes of the values."""
-        export2(self.names, self.values)
+        gs.export2(self.names, self.values)
 
 
     def check(self, *, allowed=None, single=False, warn=True):
@@ -201,16 +216,16 @@ class Objects(object):
             self.narrow(allowed)
         if len(self.names) == 0:
             if warn:
-                pf.warning(f"No {self.object_type()} objects were selected")
+                pf.warning(f"No {self.object_type} objects were selected")
             return None
         if single and len(self.names) > 1:
             if warn:
-                pf.warning(f"You should select exactly one {self.object_type()}")
+                pf.warning(f"You should select exactly one {self.object_type}")
             return None
         if single:
-            return named(self.names[0])
+            return gs.named(self.names[0])
         else:
-            return [named(n) for n in self.names]
+            return [gs.named(n) for n in self.names]
 
 
     # TODO: this could/should become an option of check
@@ -221,8 +236,9 @@ class Objects(object):
         conform, lets the user change it.
         """
         sel = self.check(allowed=allowed, single=single, warn=False)
+        print(f"AFTER CHECK: {sel}")
         if sel is None:
-            res = self.ask(single=single)
+            res = self.ask(single=single, allowed=allowed)
             if res is not None:
                 sel = self.check(allowed=allowed, single=single, warn=False)
         return sel
@@ -237,7 +253,7 @@ class Objects(object):
         return dict(zip(self.names, self.check(warn=False)))
 
 
-    def ask(self, single=False):
+    def ask(self, single=False, allowed=None):
         """Show the names of known objects and let the user select one or more.
 
         Parameters
@@ -257,14 +273,17 @@ class Objects(object):
         This also sets the current selection to the selected names, unless
         the return value is None, in which case the selection remains unchanged.
         """
-        choices = self.listAll()
+        if allowed is None:
+            allowed = self.clas
+        choices = self.listAll(allowed)
         if not choices:
+            pf.warning(f"There are no objects of class {allowed.__name__}")
             return None
-        res = selectItems(caption='Known %sobjects' % self.object_type(),
-            choices=self.listAll(),
-            default=self.names,
-            single=single,
-            sort=True)
+        res = gs.selectItems(caption=f"Known objects of type {self.object_type}",
+                          choices=choices,
+                          default=[n for n in self.names if n in choices],
+                          single=single,
+                          sort=True)
         if res is None:
             res = []
         self.set(res)
@@ -278,33 +297,33 @@ class Objects(object):
         but returns the object instead of its name.
         """
         if self.ask(single=True):
-            return named(self.names[0])
+            return gs.named(self.names[0])
         else:
             return None
 
 
     def forget(self):
         """Remove the selection from the globals."""
-        forget(self.names)
+        gs.forget(self.names)
         self.clear()
 
 
     def keep(self):
         """Remove everything except the selection from the globals."""
-        forget([n for n in self.listAll() if not n in self.names])
+        gs.forget([n for n in self.listAll() if not n in self.names])
 
 
     def writeToFile(self, filename):
         """Write objects to a geometry file."""
         objects = self.odict()
         if objects:
-            writeGeomFile(filename, objects)
+            gs.writeGeomFile(filename, objects)
 
 
     def readFromFile(self, filename):
         """Read objects from a geometry file."""
         res = readGeomFile(filename)
-        export(res)
+        gs.export(res)
         self.set(res.keys())
 
 
@@ -331,21 +350,21 @@ class DrawableObjects(Objects):
         self._actors = []  # Drawn objects (Actors)
 
 
-    def ask(self, single=False):
+    def ask(self, **kargs):
         """Interactively sets the current selection."""
-        new = super().ask(single=single)
+        new = super().ask(**kargs)
         if new is not None:
             self.draw()
         return new
 
 
     def draw(self, **kargs):
-        clear()
-        pf.debug("Drawing SELECTION: %s" % self.names, pf.DEBUG.DRAW)
-        with busyCursor():
-            self._actors = draw(self.names, clear=False, wait=False, **kargs)
+        gs.clear()
+        pf.debug(f"Drawing SELECTION: {self.names}", pf.DEBUG.DRAW)
+        with gs.busyCursor():
+            self._actors = gs.draw(self.names, clear=False, wait=False, **kargs)
             for f in self.annotations:
-                pf.debug("Drawing ANNOTATION: %s" % f, pf.DEBUG.DRAW)
+                pf.debug(f"Drawing ANNOTATION: {f}", pf.DEBUG.DRAW)
                 self.drawAnnotation(f)
 
 
@@ -356,7 +375,7 @@ class DrawableObjects(Objects):
         old are drawn in yellow, new in the current color.
         """
         self.draw()
-        draw(self.values, color='yellow', bbox=None, clear=False, wait=False)
+        gs.draw(self.values, color='yellow', bbox=None, clear=False, wait=False)
 
 
     def undoChanges(self):

@@ -500,7 +500,7 @@ def cutSelectionByPlanes():
         return
 
     res1 = selectItems(planes,
-                       caption='Known %sobjects' % selection.object_type(),
+                       caption=f"Known objects of type {selection.object_type}",
                        sort=True)
     if res1:
         res2 = askItems([

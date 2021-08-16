@@ -73,9 +73,9 @@ class Collection(object):
 
     """
 
-    def __init__(self, object_type=None):
+    def __init__(self, obj_type=None):
         self.d = {}
-        self.obj_type = object_type
+        self.obj_type = obj_type
 
     def __len__(self):
         return len(self.d)

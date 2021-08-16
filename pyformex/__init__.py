@@ -474,6 +474,6 @@ prefcfg = None  # the preferenced configuration
 refcfg = None  # the reference configuration
 preffile = None  # the file where the preferenced configuration will be saved
 
-print(f"Current path is {Path.cwd()}")
+#print(f"Current path is {Path.cwd()}")
 
 # End

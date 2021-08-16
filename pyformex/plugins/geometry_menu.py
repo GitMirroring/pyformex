@@ -210,12 +210,21 @@ def geomList():
     """Return a list with all the currently displayed geometry actors"""
     return selection.check()
 
-def set_selection(clas='geometry'):
-    sel = pf.GUI.selection.get(clas)
+def set_selection(data='geometry'):
+    geometry_subclasses = {
+        'formex': gs.Formex,
+        'mesh': gs.Mesh,
+        'surface': gs.TriSurface,
+        }
+    if data in geometry_subclasses:
+        allowed = geometry_subclasses[data]
+        data = 'geometry'
+    else:
+        allowed = None
+    sel = pf.GUI.selection.get(data)
     if sel:
-        res = sel.ask()
+        res = sel.ask(allowed=allowed)
         if res is None:
-            pf.warning('Nothing to select')
             return
 
         if not sel.names:
