@@ -1,11 +1,14 @@
 #   Copyright 2014-2020 Darsh Ranjan
 ##
-##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
+##  SPDX-FileCopyrightText: © 2007-2021 Benedict Verhegghe <bverheg@gmail.com>
+##  SPDX-License-Identifier: GPL-3.0-or-later
+##
+##  This file is part of pyFormex 2.6  (Mon Aug 23 15:13:50 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
-##  Home page: http://pyformex.org
-##  Project page:  http://savannah.nongnu.org/projects/pyformex/
-##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)
+##  Home page: https://pyformex.org
+##  Project page: https://savannah.nongnu.org/projects/pyformex/
+##  Development: https://gitlab.com/bverheg/pyformex
 ##  Distributed under the GNU General Public License version 3 or later.
 ##
 ##  This program is free software: you can redistribute it and/or modify

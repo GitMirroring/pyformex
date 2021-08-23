@@ -1,11 +1,14 @@
 #
 ##
-##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
+##  SPDX-FileCopyrightText: © 2007-2021 Benedict Verhegghe <bverheg@gmail.com>
+##  SPDX-License-Identifier: GPL-3.0-or-later
+##
+##  This file is part of pyFormex 2.6  (Mon Aug 23 15:13:50 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
-##  Home page: http://pyformex.org
-##  Project page:  http://savannah.nongnu.org/projects/pyformex/
-##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)
+##  Home page: https://pyformex.org
+##  Project page: https://savannah.nongnu.org/projects/pyformex/
+##  Development: https://gitlab.com/bverheg/pyformex
 ##  Distributed under the GNU General Public License version 3 or later.
 ##
 ##  This program is free software: you can redistribute it and/or modify
@@ -112,17 +115,16 @@ STAMPABLE= ${SOURCE} \
 	$(filter-out ${EXTDIR}/pygl2ps/gl2ps_wrap.c,${EXTSOURCE}) \
 	${OTHERSTAMPABLE}
 
-STATICSTAMPABLE= Description History HOWTO-dev.rst add_Id \
-	create_revision_graph install-pyformex-svn-desktop-link \
-	pyformex-viewer searchpy sloc.py slocstats.awk \
-	user/Makefile $(wildcard user/*.rst) \
+STATICSTAMPABLE= Description History HOWTO-dev.rst \
+	pyformex-viewer \
+	$(wildcard user/*.rst) \
 	website/Makefile $(wildcard website/scripts/*.py)
 
 STATICDIRS= pyformex/data/README pyformex/icons/README \
 	pyformex/lib/README \
 	pyformex/doc/html/README \
 	screenshots/README \
-	sphinx/images/README sphinx/static/scripts/README \
+	${SPHINXDIR}/images/README ${SPHINXDIR}/static/scripts/README \
 	website/README website/images/README
 
 PYTHON= python3
@@ -233,24 +235,32 @@ ${PYFORMEXDIR}/plugins/fe_abq.py: RELEASE
 
 # Stamp files with the version/release date
 
+Stamp.stamp: SHELL:=/bin/bash   # setting the shell to bash for this one
 Stamp.stamp: Stamp.template RELEASE
-	${STAMP} -t$< header="This file is part of pyFormex ${VERSION}  ($$(env LANG=C date))" -s$@
+	LANG=C; DATE="$$(date)"; ${STAMP} -t$< header="This file is part of pyFormex ${VERSION}  ($$DATE)" copyright="2007-$${DATE: -4}" -s$@
 
-stampall: Stamp.stamp
-	${STAMP} -v -p -t$< -i ${STAMPABLE}
+Stamp.static: SHELL:=/bin/bash   # setting the shell to bash for this one
+Stamp.static: Stamp.template
+	LANG=C; DATE="$$(date)"; ${STAMP} -t$< header='This file is part of pyFormex.' copyright="2007-$${DATE: -4}" -s$@
 
+Stamp.staticdir: SHELL:=/bin/bash   # setting the shell to bash for this one
+Stamp.staticdir: Stamp.template
+	LANG=C; DATE="$$(date)"; ${STAMP} -t$< header='The files in this directory are part of pyFormex.' copyright="2007-$${DATE: -4}" -s$@
 
 printstampable:
 	@for f in ${STAMPABLE}; do echo $$f; done
 
-Stamp.static: Stamp.template
-	${STAMP} -t$< header='This file is part of pyFormex.' -s$@
+printstampstatic:
+	@for f in ${STATICSTAMPABLE}; do echo $$f; done
+
+printstampstaticdir:
+	@for f in ${STATICDIRS}; do echo $$f; done
+
+stampall: Stamp.stamp
+	${STAMP} -v -p -t$< -i ${STAMPABLE}
 
 stampstatic: Stamp.static
 	${STAMP} -t$< -i ${STATICSTAMPABLE}
-
-Stamp.staticdir: Stamp.template
-	${STAMP} -t$< header='The files in this directory are part of pyFormex.' -s$@
 
 stampstaticdirs: Stamp.staticdir
 	touch ${STATICDIRS}

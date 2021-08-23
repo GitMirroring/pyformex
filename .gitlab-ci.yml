@@ -1,5 +1,5 @@
 default:
-  image: debian:latest
+  image: debian:10
 
 stages:
   - test
@@ -16,9 +16,9 @@ test:
     - bash apt_install_deps
     - bash run_tests version doctest pytest
 
-test_testing:
+test_debian_11:
   extends: test
-  image: debian:testing
+  image: debian:11
   when: manual
 
 test_ubuntu:
@@ -50,9 +50,9 @@ build:
       - _install/pyformex-$(cat release.txt).lst
     expire_in: 1 week
 
-build_testing:
+build_debian_11:
   extends: build
-  image: debian:testing
+  image: debian:11
   when: manual
 
 pages:
