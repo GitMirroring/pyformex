@@ -288,6 +288,8 @@ sdist:
 
 manifest:
 	./manifest.py manifest
+	git status
+	git status --porcelain -b -uno
 	${PYTHON} manifest_check.py
 	( echo 'prune *'; sed s'/^/include /' MANIFEST ) > MANIFEST.in
 
@@ -298,7 +300,12 @@ signdist: ${PKGDIR}/${PKG}.sig
 latest: ${PKGDIR}/${LATEST}
 
 # For CI pipeline
-ci_build: dist
+ci_build: cleandist manpages htmldoc manifest sdist clean
+	./manifest.py manifest
+	git status
+	git status --porcelain -b -uno
+	CICD=1; ${PYTHON} manifest_check.py
+	( echo 'prune *'; sed s'/^/include /' MANIFEST ) > MANIFEST.in
 
 ci_install: ${PKGDIR}/${PKG}
 	ls ${PKGDIR}

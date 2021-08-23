@@ -29,7 +29,7 @@ Check that the files in MANIFEST are valid for distribution.
 This is done separately from the MANIFEST creator, because manifest.py
 is also included in the distribution, while this scipt is not.
 """
-import sys
+import os, sys
 
 def gitRepo(path='.'):
     import git
@@ -87,18 +87,30 @@ if __name__ == '__main__':
 
     allowed_branches = ['benedict']
 
-    files = get_manifest_files()
     print("="*70)
-    print("Checking %s manifest files" % len(files))
 
+    # get the repo
     repo = gitRepo()
-    if repo.active_branch.name not in allowed_branches:
-        raise ValueError(f"You can only do this on branches {allowed_branches}")
+    try:
+        branch = repo.active_branch
+        if repo.active_branch.name not in allowed_branches:
+            raise ValueError(f"You can only do this on branches {allowed_branches}")
+        print(f"Checking branch {branch}")
+    except Exception as e:
+        print(e)
+        sys.exit()
+
+    # get the manifest file list
+    files = get_manifest_files()
+    print("Checking %s manifest files" % len(files))
 
     while checkFileStatus(repo, files):
         print("-"*70)
         print("!!! YOU SHOULD FIX THE ABOVE PROBLEM(S) FIRST !!!")
-        ans = input(" a: amend last commit; c: create new commit; s: stash; q: quit : ")
+        if os.environ.get('CICD', '') == '1':
+            ans = 'q'
+        else:
+            ans = input(" a: amend last commit; c: create new commit; s: stash; q: quit : ")
         if ans == 'a':
             print("Amending last commit")
             repo.git.commit(all=True, amend=True, no_edit=True)
