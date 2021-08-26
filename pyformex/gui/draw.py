@@ -133,13 +133,13 @@ def showError(text, actions=['OK'], **kargs):
     """Show an error message and wait for user acknowledgement."""
     return showMessage(text, actions, 'error', **kargs)
 
-# @utils.deprecated_by('draw.warning', 'draw.showWarning')
-# def warning(*args, **kargs):
-#     showWarning(*args, **kargs)
+#@utils.deprecated_by('draw.warning', 'draw.showWarning')
+def warning(*args, **kargs):
+    showWarning(*args, **kargs)
 
-# @utils.deprecated_by('draw.error', 'draw.showError')
-# def error(*args, **kargs):
-#     showError(*args, **kargs)
+#@utils.deprecated_by('draw.error', 'draw.showError')
+def error(*args, **kargs):
+    showError(*args, **kargs)
 
 
 def ask(question, choices=None, **kargs):
