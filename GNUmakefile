@@ -163,13 +163,6 @@ clean:
 distclean: clean
 	find . \( -name '*.so' -or -name '*.pyc' \)
 
-# Create the C accelerated libraries
-lib3:
-	${PYTHON} setup.py build_ext
-	find build -name '*.so' -exec mv {} pyformex/lib \;
-	rm -rf build
-	rm -f pyformex/lib/clustering_.cpp
-
 
 # Create the website
 website:
@@ -300,7 +293,7 @@ signdist: ${PKGDIR}/${PKG}.sig
 latest: ${PKGDIR}/${LATEST}
 
 # For CI pipeline
-ci_build: cleandist manpages htmldoc manifest sdist clean
+ci_build: cleandist manpages lib3 htmldoc manifest sdist clean
 	./manifest.py manifest
 	git status
 	git status --porcelain -b -uno
@@ -438,9 +431,16 @@ testall:
 
 # targets that could be defined in Makefile
 
-lib:
+lib:   # see also lib3 target
 	${PYTHON} setup.py build_ext -b .
 
+
+# Create the C accelerated libraries in 'G' installtype
+lib3:
+	${PYTHON} setup.py build_ext
+	find build -name '*.so' -exec mv {} pyformex/lib \;
+	rm -rf build
+	rm -f pyformex/lib/_clustering.cpp
 
 
 

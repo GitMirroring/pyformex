@@ -55,9 +55,15 @@ def run():
         obj[str(color)] = o = cube_quad(color)
         draw(o)
 
-    writeGeomFile('test.pgf', obj, sep=' ')
+    if checkWorkdir():
+        indir = pf.cfg['workdir']
+    else:
+        tmpdir = utils.TempDir()
+        indir = tmpdir.path
 
-    oobj = readGeomFile('test.pgf')
+    writeGeomFile(indir / 'test.pgf', obj, sep=' ')
+
+    oobj = readGeomFile(indir / 'test.pgf')
     for vp, color in enumerate(colormode[:4]):
         viewport(vp+n)
         clear()

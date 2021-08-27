@@ -121,7 +121,7 @@ class FileDialog(Dialog):
                  caption="pyFormex File Dialog",
                  **kargs):
         """Create the dialog."""
-        print(f"FILEDIALOG mode {mode} kargs {kargs}")
+        pf.verbose(3, f"FILEDIALOG mode {mode} kargs {kargs}")
         items=[
             _I('filename', path, itemtype='file', filter=filter, mode=mode,
                compr=compr, auto_suffix=auto_suffix, sidebar=sidebar, text=''),

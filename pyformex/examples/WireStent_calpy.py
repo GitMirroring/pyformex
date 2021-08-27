@@ -79,12 +79,12 @@ def analysis(stent):
     """Perform a stent analysis."""
     global outfilename
 
-    # Create output file
-    if not checkWorkdir():
-        print("Could not open a file for writing. I have to stop here")
-        return
-
-    outfilename = 'WireStent_calpy.out'
+    if checkWorkdir():
+        workdir = pf.cfg['workdir']
+    else:
+        tmpdir = utils.TempDir()
+        workdir = tmpdir.path
+    outfilename = workdir / 'WireStent_calpy.out'
     outfile = open(outfilename, 'w')
     print("Output is written to file '%s' in %s" % (outfilename, Path.cwd()))
     stdout_saved = sys.stdout

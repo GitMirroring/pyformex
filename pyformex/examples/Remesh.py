@@ -40,7 +40,7 @@ def run():
     global S, T
     infile = pf.cfg['datadir'] / 'horse.off'
     S = TriSurface.read(infile)
-    T = S.remesh_pyacvd(npoints=2000, ndiv=3).removeNonManifold().fixNormals('internal')
+    T = S.remesh_acvd(npoints=2000, ndiv=3).removeNonManifold().fixNormals('internal')
     print(T.isClosedManifold())
     print(T)
     layout(2,2)
