@@ -41,7 +41,7 @@ import numpy as np
 from setuptools import setup, Extension
 
 # pyFormex release
-__RELEASE__ = '2.6'
+__RELEASE__ = '2.7.dev0'
 
 # define the things to include
 import manifest

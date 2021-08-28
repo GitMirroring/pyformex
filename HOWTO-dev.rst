@@ -1,9 +1,9 @@
 ..
-  
+
 ..
   SPDX-FileCopyrightText: © 2007-2021 Benedict Verhegghe <bverheg@gmail.com>
   SPDX-License-Identifier: GPL-3.0-or-later
-  
+
   This file is part of pyFormex.
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
@@ -11,21 +11,21 @@
   Project page: https://savannah.nongnu.org/projects/pyformex/
   Development: https://gitlab.com/bverheg/pyformex
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 .. |date| date::
 
 ..
@@ -260,7 +260,7 @@ Start by making an official release number::
 
 - Put the files on our local FTP server ::
 
-   make publocal
+   # make publocal  # OBSOLETE
 
 - Put the HTML documentation on the web site (OBSOLETE) ::
 
@@ -271,12 +271,12 @@ Start by making an official release number::
 - Go back to your own (non-master) branch and merge the master::
 
     git co <my-branch>
-    git merge master
+    git merge master   # normally not needed with out fast-forward setup
 
 - Bump the RELEASE and VERSION variables in the file RELEASE, then ::
 
-   make bumprelease    # adds a new tail to the RELEASE
-   make lib
+   make bumpversion    # increase version and add a new tail to the RELEASE
+   make lib3
    git commit -a -m 'Bump release after making official release'
    git push
 
