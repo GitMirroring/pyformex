@@ -308,11 +308,7 @@ def run_doctest(modules):
     This implements the `pyformex --doctest` functionality.
     """
     import numpy
-    if software.Module.check('numpy', '< 1.14'):
-        # does not have the legacy argument
-        numpy.set_printoptions(precision=2, suppress=True)
-    else:
-        numpy.set_printoptions(precision=2, suppress=True, legacy='1.13')
+    numpy.set_printoptions(precision=2, suppress=True)
     from pyformex import arraytools
     numpy.set_string_function(arraytools.array2str)
     # safe_verbosityset verbosity to 0
@@ -384,10 +380,15 @@ def doctest_module(module):
     """
     import doctest
     import importlib
+    import numpy
 
     if not module.startswith('pyformex'):
         module = 'pyformex.' + module
     mod = importlib.import_module(module)
+    printoptions = getattr(mod, '_numpy_printoptions_', {})
+    if printoptions:
+        #print(f"Set numpy print options: {printoptions}")
+        numpy.set_printoptions(**printoptions)
 
     pf.options.verbose = 0
     with warnings.catch_warnings():

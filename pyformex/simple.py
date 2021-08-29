@@ -31,7 +31,6 @@ Formex structures representing simple geometric shapes.
 You need to import this module in your scripts to have access to its
 contents.
 """
-
 import numpy as np
 
 from pyformex import utils
@@ -110,27 +109,27 @@ def regularGrid(x0, x1, nx, swapaxes=None):
     Example:
 
     >>> regularGrid(0.,1.,4)
-    array([[ 0.  ],
-           [ 0.25],
-           [ 0.5 ],
-           [ 0.75],
-           [ 1.  ]])
+    array([[0.  ],
+           [0.25],
+           [0.5 ],
+           [0.75],
+           [1.  ]])
     >>> regularGrid((0.,0.),(1.,1.),(3,2))
-    array([[[ 0.  , 0.  ],
-            [ 0.33, 0.  ],
-            [ 0.67, 0.  ]],
+    array([[[0.  , 0.  ],
+            [0.33, 0.  ],
+            [0.67, 0.  ]],
     <BLANKLINE>
-           [[ 1.  , 0.  ],
-            [ 0.  , 0.5 ],
-            [ 0.33, 0.5 ]],
+           [[1.  , 0.  ],
+            [0.  , 0.5 ],
+            [0.33, 0.5 ]],
     <BLANKLINE>
-           [[ 0.67, 0.5 ],
-            [ 1.  , 0.5 ],
-            [ 0.  , 1.  ]],
+           [[0.67, 0.5 ],
+            [1.  , 0.5 ],
+            [0.  , 1.  ]],
     <BLANKLINE>
-           [[ 0.33, 1.  ],
-            [ 0.67, 1.  ],
-            [ 1.  , 1.  ]]])
+           [[0.33, 1.  ],
+            [0.67, 1.  ],
+            [1.  , 1.  ]]])
 
     """
     if swapaxes is None:

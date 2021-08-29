@@ -38,7 +38,7 @@ class Attributes(Dict):
 
     """A general class for holding attributes.
 
-    This class is a versatile :term:`Mapping` class for objects that need
+    This class is a versatile :term:`mapping` class for objects that need
     a customizable set of attributes, while avoiding a wildly expanding
     name space.
 

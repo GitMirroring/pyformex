@@ -261,7 +261,7 @@ class KnotVector(object):
     --------
     >>> K = KnotVector([0.,0.,0.,0.5,0.5,1.,1.,1.])
     >>> print(K.val)
-    [ 0.   0.5  1. ]
+    [0.  0.5 1. ]
     >>> print(K.mul)
     [3 2 3]
     >>> print(K)
@@ -269,7 +269,7 @@ class KnotVector(object):
     >>> print([(v,m) for v,m in zip(K.val,K.mul)])
     [(0.0, 3), (0.5, 2), (1.0, 3)]
     >>> print(K.values())
-    [ 0.   0.   0.   0.5  0.5  1.   1.   1. ]
+    [0.  0.  0.  0.5 0.5 1.  1.  1. ]
     >>> K.index(0.5)
     1
     >>> K.span(1.0)
@@ -281,7 +281,7 @@ class KnotVector(object):
     >>> K[4],K[-1]
     (0.5, 1.0)
     >>> K[4:6]
-    array([ 0.5,  1. ])
+    array([0.5, 1. ])
 
     """
     # This makes the KnotVector string format customizable.
@@ -394,7 +394,7 @@ class KnotVector(object):
         Examples
         --------
         >>> print(KnotVector([0,0,0,1,3,6,6,8,8,8]).reverse().values())
-        [ 0.  0.  0.  2.  2.  5.  7.  8.  8.  8.]
+        [0. 0. 0. 2. 2. 5. 7. 8. 8. 8.]
 
         """
         val = self.val.min() + self.val.max() - self.val

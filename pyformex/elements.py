@@ -887,6 +887,8 @@ class Elems(Connectivity):
         data. If not provided and the default element type for that plexitude
         will be used if such exists in :attr:`Elementtype.default`.
 
+    Examples
+    --------
     >>> L = [[0,1,2],[0,1,3]]
     >>> Elems(L)
     Elems([[0, 1, 2],

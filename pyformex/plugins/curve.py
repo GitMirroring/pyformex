@@ -323,13 +323,13 @@ class Curve(Geometry):
         --------
         >>> PL = PolyLine([[0,0,0],[1,0,0],[1,1,0]])
         >>> print(PL.atApproximate(nseg=6))
-        [ 0.    0.33  0.67  1.    1.33  1.67  2.  ]
+        [0.   0.33 0.67 1.   1.33 1.67 2.  ]
         >>> print(PL.atApproximate(ndiv=3))
-        [ 0.    0.33  0.67  1.    1.33  1.67  2.  ]
+        [0.   0.33 0.67 1.   1.33 1.67 2.  ]
         >>> print(PL.atApproximate(ndiv=(2,4)))
-        [ 0.    0.5   1.    1.25  1.5   1.75  2.  ]
+        [0.   0.5  1.   1.25 1.5  1.75 2.  ]
         >>> print(PL.atApproximate(ndiv=(2,)))
-        [ 0.   0.5  1. ]
+        [0.  0.5 1. ]
 
         """
         if ndiv is not None:
@@ -937,9 +937,9 @@ class PolyLine(Curve):
         >>> print(C1.cosAngles())
         [-0.71  0.71  0.    0.    1.  ]
         >>> print(C2.cosAngles())
-        [ 0.    0.71  0.    0.    0.71]
+        [0.   0.71 0.   0.   0.71]
         >>> print(C3.cosAngles())
-        [ 0.    0.71  0.    0.    0.71  1.  ]
+        [0.   0.71 0.   0.   0.71 1.  ]
         """
         d = self.directions()
         return at.vectorPairCosAngle(np.roll(d, 1, axis=0), d)

@@ -38,7 +38,6 @@ Note
     of pyFormex without changes.
 
 """
-
 import warnings
 
 import numpy as np
@@ -55,7 +54,7 @@ def numpy_version():
 
     Examples
     --------
-    >>> numpy_version() > (1, 9, 2)
+    >>> numpy_version() > (1, 16, 0)
     True
     """
     return tuple(map(int, np.__version__.split('.')))
@@ -374,7 +373,7 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
     >>> checkArray([1,2],kind='i')
     array([1, 2])
     >>> checkArray([1,2],kind='f',allow='i')
-    array([ 1.,  2.])
+    array([1., 2.])
     >>> checkArray([1,2],size=2)
     array([1, 2])
     >>> checkArray([1,2],ndim=1)
@@ -588,8 +587,8 @@ def growAxis(a, add, axis=-1, fill=0):
     array([[1, 2, 3, 0, 0],
            [4, 5, 6, 0, 0]])
     >>> growAxis([[1,2,3],[4,5,6]],1,axis=0,fill=-3)
-    array([[ 1,  2,  3],
-           [ 4,  5,  6],
+    array([[ 1, 2, 3],
+           [ 4, 5, 6],
            [-3, -3, -3]])
     >>> growAxis([[1,2,3],[4,5,6]],-1)
     array([[1, 2, 3],
@@ -820,7 +819,7 @@ def interleave(a, b):
     Examples
     --------
     >>> interleave(np.arange(4), 10*np.arange(3))
-    array([ 0,  0,  1, 10,  2, 20,  3])
+    array([ 0, 0, 1, 10, 2, 20, 3])
     >>> a = np.arange(8).reshape(2,4)
     >>> print(interleave(a,10*a))
     [[ 0  1  2  3]
@@ -927,7 +926,7 @@ def repeatValues(a, n):
     >>> repeatValues([2,3,4],[2,3])
     array([2, 2, 3, 3, 3, 4, 4])
     >>> repeatValues(1.6,[3,5])
-    array([ 1.6,  1.6,  1.6])
+    array([1.6, 1.6, 1.6])
 
     """
     a = checkArray1D(a)
@@ -1035,14 +1034,14 @@ def splitar(a, nblk, axis=0, close=False):
     [array([0, 1, 2]), array([2, 3, 4]), array([4, 5, 6])]
     >>> X = np.array([[0.,1.,2.],[3.,4.,5.]])
     >>> splitar(X,2)
-    [array([[ 0.,  1.,  2.]]), array([[ 3.,  4.,  5.]])]
+    [array([[0., 1., 2.]]), array([[3., 4., 5.]])]
     >>> splitar(X,2,axis=-1)
-    [array([[ 0.,  1.],
-            [ 3.,  4.]]), array([[ 2.],
-            [ 5.]])]
+    [array([[0., 1.],
+            [3., 4.]]), array([[2.],
+            [5.]])]
     >>> splitar(X,3)
-    [array([[ 0.,  1.,  2.],
-           [ 3.,  4.,  5.]])]
+    [array([[0., 1., 2.],
+           [3., 4., 5.]])]
     """
     a = np.asanyarray(a).swapaxes(axis, 0)
     na = a.shape[0]
@@ -1076,14 +1075,14 @@ def minmax(a, axis=-1):
 
     Examples
     --------
-    >>> a = np.array([[ [1.,0.,0.], [0.,1.,0.] ],
-    ...            [ [2.,0.,0.], [0.,2.,0.] ] ])
+    >>> a = np.array([[[1.,0.,0.], [0.,1.,0.] ],
+    ...            [[2.,0.,0.], [0.,2.,0.] ] ])
     >>> print(minmax(a,axis=1))
-    [[[ 0. 0. 0.]
-      [ 1. 1. 0.]]
+    [[[0. 0. 0.]
+      [1. 1. 0.]]
     <BLANKLINE>
-     [[ 0. 0. 0.]
-      [ 2. 2. 0.]]]
+     [[0. 0. 0.]
+      [2. 2. 0.]]]
     """
     return np.stack([a.min(axis=axis), a.max(axis=axis)], axis=axis)
 
@@ -1114,7 +1113,7 @@ def stretch(a, min=None, max=None, axis=None):
     Examples
     --------
     >>> stretch([1.,2.,3.],min=0,max=1)
-    array([ 0. , 0.5, 1. ])
+    array([0. , 0.5, 1. ])
     >>> A = np.arange(6).reshape(2,3)
     >>> stretch(A,min=20,max=30)
     array([[20, 22, 24],
@@ -1123,14 +1122,14 @@ def stretch(a, min=None, max=None, axis=None):
     array([[20, 25, 30],
            [20, 25, 30]])
     >>> stretch(A,max=30)
-    array([[ 0,  6, 12],
+    array([[ 0, 6, 12],
            [18, 24, 30]])
     >>> stretch(A,min=2,axis=1)
     array([[2, 4, 5],
            [2, 4, 5]])
     >>> stretch(A.astype(Float),min=2,axis=1)
-    array([[ 2. ,  3.5,  5. ],
-           [ 2. ,  3.5,  5. ]])
+    array([[2. , 3.5, 5. ],
+           [2. , 3.5, 5. ]])
     """
     a = np.asarray(a)
     atype = a.dtype
@@ -1351,8 +1350,8 @@ def powers(x, n):
     >>> powers(2,5)
     [1, 2, 4, 8, 16, 32]
     >>> powers(np.array([1.0,2.0]),5)
-    [array([ 1.,  1.]), array([ 1.,  2.]), array([ 1.,  4.]), \
-    array([ 1.,  8.]), array([  1.,  16.]), array([  1.,  32.])]
+    [array([1., 1.]), array([1., 2.]), array([1., 4.]), \
+    array([1., 8.]), array([ 1., 16.]), array([ 1., 32.])]
     """
     return [x ** i for i in range(n+1)]
 
@@ -1395,10 +1394,10 @@ def sind(arg, angle_spec=DEG):
 
     Examples
     --------
-    >>> print(sind(30), sind(pi/6,RAD))
-    0.5 0.5
+    >>> print(f"{sind(30):.4f}, {sind(pi/6,RAD):.4f}")
+    0.5000, 0.5000
     >>> sind(np.array([0.,30.,45.,60.,90.]))
-    array([ 0.  ,  0.5 ,  0.71,  0.87,  1.  ])
+    array([0.  , 0.5 , 0.71, 0.87, 1.  ])
     """
     return np.sin(arg*angle_spec)
 
@@ -1433,8 +1432,8 @@ def cosd(arg, angle_spec=DEG):
 
     Examples
     --------
-    >>> print(cosd(60), cosd(pi/3,RAD))
-    0.5 0.5
+    >>> print(f"{cosd(60):.4f}, {cosd(pi/3,RAD):.4f}")
+    0.5000, 0.5000
     """
     return np.cos(arg*angle_spec)
 
@@ -1469,8 +1468,8 @@ def tand(arg, angle_spec=DEG):
 
     Examples
     --------
-    >>> print(tand(45), tand(pi/4,RAD))
-    1.0 1.0
+    >>> print(f"{tand(45):.4f}, {tand(pi/4,RAD):.4f}")
+    1.0000, 1.0000
     """
     return np.tan(arg*angle_spec)
 
@@ -1548,7 +1547,7 @@ def arccosd(arg, angle_spec=DEG):
     >>> print(f"{arccosd(0.5):.1f} {arccosd(-1.0,RAD):.4f}")
     60.0 3.1416
     >>> arccosd(np.array([-1,0,1]))
-    array([ 180.,   90.,    0.])
+    array([180.,  90.,   0.])
     """
     return np.arccos(arg)/angle_spec
 
@@ -1587,7 +1586,7 @@ def arctand(arg, angle_spec=DEG):
     >>> print(f"{arctand(1.0):.1f} {arctand(-1.0,RAD):.4f}")
     45.0 -0.7854
     >>> arctand(np.array([-np.inf,-1,0,1,np.inf]))
-    array([-90., -45.,   0.,  45.,  90.])
+    array([-90., -45.,  0., 45., 90.])
     """
     return np.arctan(arg)/angle_spec
 
@@ -1636,7 +1635,7 @@ def arctand2(sin, cos, angle_spec=DEG):
     ...       f"{arctand2(-sqrt(0.5),-sqrt(0.5),RAD):.4f}")
     180.0 -2.3562
     >>> arctand2(np.array([0., 1., 0., -1.]), np.array([1., 0., -1., 0.]))
-    array([   0.,   90.,  180.,  -90.])
+    array([  0.,  90., 180., -90.])
     >>> arctand2(2.,2.)
     45.0
     """
@@ -1671,7 +1670,7 @@ def niceLogSize(f):
 
     Examples
     --------
-    >>> print([ niceLogSize(a) for a in [1.3, 35679.23, 0.4, 0.0004567, -1.3] ])
+    >>> print([niceLogSize(a) for a in [1.3, 35679.23, 0.4, 0.0004567, -1.3] ])
     [1, 5, 0, -3, 1]
     """
     return int(np.ceil(np.log10(abs(f))))
@@ -1701,12 +1700,12 @@ def niceNumber(f, round=np.ceil):
 
     Examples
     --------
-    >>> numbers = [ 0.0837, 0.867, 8.5, 83.7, 93.7]
-    >>> [ str(niceNumber(f)) for f in numbers ]
+    >>> numbers = [0.0837, 0.867, 8.5, 83.7, 93.7]
+    >>> [str(niceNumber(f)) for f in numbers ]
     ['0.09', '0.9', '9.0', '90.0', '100.0']
-    >>> [ str(niceNumber(f,round=np.floor)) for f in numbers ]
+    >>> [str(niceNumber(f,round=np.floor)) for f in numbers ]
     ['0.08', '0.8', '8.0', '80.0', '90.0']
-    >>> [ str(niceNumber(f,round=np.round)) for f in numbers ]
+    >>> [str(niceNumber(f,round=np.round)) for f in numbers ]
     ['0.08', '0.9', '8.0', '80.0', '90.0']
     """
     fa = abs(f)
@@ -1819,9 +1818,9 @@ def length(A, axis=-1):
     --------
     >>> A = np.array( [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]] )
     >>> print(length(A))
-    [ 1.41 1.41 5.  ]
+    [1.41 1.41 5.  ]
     >>> print(length(A,0))
-    [ 1.41 5.2 ]
+    [1.41 5.2 ]
 
     """
     A = np.asarray(A)
@@ -1887,7 +1886,7 @@ def normalize(A, axis=-1, on_zeros='n', return_length=False, ignore_zeros=False)
      [ 0.8  -0.6 ]
      [  nan   nan]]
     >>> print(l)
-    [ 4.24  5.    0.  ]
+    [4.24  5.    0.  ]
 
     """
     if ignore_zeros:
@@ -1942,11 +1941,11 @@ def projection(A, B, axis=-1):
     --------
     >>> A = [[2.,0.],[1.,1.],[0.,1.]]
     >>> projection(A,[1.,0.])
-    array([ 2., 1., 0.])
+    array([2., 1., 0.])
     >>> projection(A,[1.,1.])
-    array([ 1.41, 1.41, 0.71])
+    array([1.41, 1.41, 0.71])
     >>> projection(A,[[1.],[1.],[0.]],axis=0)
-    array([ 2.12,  0.71])
+    array([2.12, 0.71])
 
     """
     return dotpr(A, normalize(B, axis=axis, on_zeros='e'), axis=axis)
@@ -1979,17 +1978,17 @@ def parallel(A, B, axis=-1):
     --------
     >>> A = [[2.,0.],[1.,1.],[0.,1.]]
     >>> parallel(A,[1.,0.])
-    array([[ 2.,  0.],
-           [ 1.,  0.],
-           [ 0.,  0.]])
+    array([[2., 0.],
+           [1., 0.],
+           [0., 0.]])
     >>> parallel(A,A)
-    array([[ 2.,  0.],
-           [ 1.,  1.],
-           [ 0.,  1.]])
+    array([[2., 0.],
+           [1., 1.],
+           [0., 1.]])
     >>> parallel(A,[[1.],[1.],[0.]],axis=0)
-    array([[ 1.5,  0.5],
-           [ 1.5,  0.5],
-           [ 0. ,  0. ]])
+    array([[1.5, 0.5],
+           [1.5, 0.5],
+           [0. , 0. ]])
 
     """
     Bn = normalize(B, axis=axis, on_zeros='e')
@@ -2026,9 +2025,9 @@ def orthog(A, B, axis=-1):
     --------
     >>> A = [[2.,0.],[1.,1.],[0.,1.]]
     >>> orthog(A,[1.,0.])
-    array([[ 0.,  0.],
-           [ 0.,  1.],
-           [ 0.,  1.]])
+    array([[0., 0.],
+           [0., 1.],
+           [0., 1.]])
     >>> orthog(A,[[1.],[1.],[0.]],axis=0)
     array([[ 0.5, -0.5],
            [-0.5,  0.5],
@@ -2088,9 +2087,9 @@ def unitVector(v):
     Examples
     --------
     >>> unitVector(1)
-    array([ 0.,  1.,  0.])
+    array([0., 1., 0.])
     >>> unitVector([0.,3.,4.])
-    array([ 0. ,  0.6,  0.8])
+    array([0. , 0.6, 0.8])
 
     """
     if isInt(v):
@@ -2137,13 +2136,13 @@ def rotationMatrix(angle, axis=None, angle_spec=DEG):
     Examples
     --------
     >>> rotationMatrix(30.,1)
-    array([[ 0.87,  0.  , -0.5 ],
-           [ 0.  ,  1.  ,  0.  ],
-           [ 0.5 ,  0.  ,  0.87]])
+    array([[ 0.87, 0.  , -0.5 ],
+           [ 0.  , 1.  ,  0.  ],
+           [ 0.5 , 0.  ,  0.87]])
     >>> rotationMatrix(45.,[1.,1.,0.])
-    array([[ 0.85,  0.15, -0.5 ],
-           [ 0.15,  0.85,  0.5 ],
-           [ 0.5 , -0.5 ,  0.71]])
+    array([[ 0.85, 0.15, -0.5 ],
+           [ 0.15, 0.85,  0.5 ],
+           [ 0.5 , -0.5 , 0.71]])
     """
     a = angle*angle_spec
     c = cos(a)
@@ -2342,13 +2341,13 @@ def rotmat(x):
     Examples
     --------
     >>> rotmat([[0,0,0],[1,0,0],[0,1,0]])
-    array([[ 1.,  0.,  0.],
-           [ 0.,  1.,  0.],
-           [ 0.,  0.,  1.]])
+    array([[1., 0., 0.],
+           [0., 1., 0.],
+           [0., 0., 1.]])
     >>> rotmat(np.eye(3,3))
-    array([[-0.71,  0.71,  0.  ],
-           [-0.41, -0.41,  0.82],
-           [ 0.58,  0.58,  0.58]])
+    array([[-0.71,  0.71, 0.  ],
+           [-0.41, -0.41, 0.82],
+           [ 0.58,  0.58, 0.58]])
     >>> s,c = sind(30),cosd(30)
     >>> R = rotmat([[0,0,0],[c,s,0],[0,1,0]])
     >>> print(R)
@@ -2457,36 +2456,36 @@ def rotMatrix(u, w=[0., 0., 1.]):
     Examples
     --------
     >>> rotMatrix([1,0,0])
-    array([[ 1.,  0.,  0.],
-           [ 0.,  1.,  0.],
-           [ 0.,  0.,  1.]])
+    array([[1., 0., 0.],
+           [0., 1., 0.],
+           [0., 0., 1.]])
     >>> rotMatrix([0,1,0])
     array([[ 0.,  1.,  0.],
            [-1.,  0.,  0.],
            [ 0., -0.,  1.]])
     >>> rotMatrix([0,0,1])
-    array([[ 0.,  0.,  1.],
-           [ 1.,  0.,  0.],
-           [ 0.,  1.,  0.]])
+    array([[0., 0., 1.],
+           [1., 0., 0.],
+           [0., 1., 0.]])
     >>> rotMatrix([0,1,1])
     array([[ 0.  ,  0.71,  0.71],
            [-1.  ,  0.  ,  0.  ],
            [ 0.  , -0.71,  0.71]])
     >>> rotMatrix([1,0,1])
-    array([[ 0.71,  0.  ,  0.71],
-           [ 0.  ,  1.  ,  0.  ],
-           [-0.71,  0.  ,  0.71]])
+    array([[ 0.71, 0.  , 0.71],
+           [ 0.  , 1.  , 0.  ],
+           [-0.71, 0.  , 0.71]])
     >>> rotMatrix([1,1,0])
     array([[ 0.71,  0.71,  0.  ],
            [-0.71,  0.71,  0.  ],
            [ 0.  , -0.  ,  1.  ]])
     >>> rotMatrix([1,1,1])
-    array([[ 0.58,  0.58,  0.58],
-           [-0.71,  0.71,  0.  ],
-           [-0.41, -0.41,  0.82]])
+    array([[ 0.58,  0.58, 0.58],
+           [-0.71,  0.71, 0.  ],
+           [-0.41, -0.41, 0.82]])
 
     >>> np.dot([1,0,0], rotMatrix([1,1,1]))
-    array([ 0.58,  0.58,  0.58])
+    array([0.58, 0.58, 0.58])
     """
     u = unitVector(u)
     w = unitVector(w)
@@ -2534,62 +2533,62 @@ def rotMatrix2(vec1, vec2, upvec=None):
     Examples
     --------
     >>> rotMatrix2([1,0,0],[1,0,0])
-    array([[ 1.,  0.,  0.],
-           [ 0.,  1.,  0.],
-           [ 0.,  0.,  1.]])
+    array([[1., 0., 0.],
+           [0., 1., 0.],
+           [0., 0., 1.]])
     >>> rotMatrix2([1,0,0],[0,1,0])
-    array([[ 0.,  1.,  0.],
-           [-1.,  0.,  0.],
-           [ 0.,  0.,  1.]])
+    array([[ 0., 1., 0.],
+           [-1., 0., 0.],
+           [ 0., 0., 1.]])
     >>> rotMatrix2([1,0,0],[0,0,1])
-    array([[ 0.,  0.,  1.],
-           [ 0.,  1.,  0.],
-           [-1.,  0.,  0.]])
+    array([[ 0., 0., 1.],
+           [ 0., 1., 0.],
+           [-1., 0., 0.]])
     >>> rotMatrix2([1,0,0],[0,1,1])
     array([[ 0.  ,  0.71,  0.71],
            [-0.71,  0.5 , -0.5 ],
            [-0.71, -0.5 ,  0.5 ]])
     >>> rotMatrix2([1,0,0],[1,0,1])
-    array([[ 0.71,  0.  ,  0.71],
-           [ 0.  ,  1.  ,  0.  ],
-           [-0.71,  0.  ,  0.71]])
+    array([[ 0.71, 0.  , 0.71],
+           [ 0.  , 1.  , 0.  ],
+           [-0.71, 0.  , 0.71]])
     >>> rotMatrix2([1,0,0],[1,1,0])
-    array([[ 0.71,  0.71,  0.  ],
-           [-0.71,  0.71,  0.  ],
-           [ 0.  ,  0.  ,  1.  ]])
+    array([[ 0.71, 0.71, 0.  ],
+           [-0.71, 0.71, 0.  ],
+           [ 0.  , 0.  , 1.  ]])
     >>> rotMatrix2([1,0,0],[1,1,1])
     array([[ 0.58,  0.58,  0.58],
            [-0.58,  0.79, -0.21],
            [-0.58, -0.21,  0.79]])
 
     >>> rotMatrix2([1,0,0],[1,0,0],[0,0,1])
-    array([[ 1.,  0.,  0.],
-           [ 0.,  1.,  0.],
-           [ 0.,  0.,  1.]])
+    array([[1., 0., 0.],
+           [0., 1., 0.],
+           [0., 0., 1.]])
     >>> rotMatrix2([1,0,0],[0,1,0],[0,0,1])
-    array([[ 0.,  1.,  0.],
-           [-1.,  0.,  0.],
-           [ 0.,  0.,  1.]])
+    array([[ 0., 1., 0.],
+           [-1., 0., 0.],
+           [ 0., 0., 1.]])
     >>> rotMatrix2([1,0,0],[0,0,1],[0,0,1])
-    array([[ 0.,  0.,  1.],
-           [ 1.,  0.,  0.],
-           [ 0.,  1.,  0.]])
+    array([[0., 0., 1.],
+           [1., 0., 0.],
+           [0., 1., 0.]])
     >>> rotMatrix2([1,0,0],[0,1,1],[0,0,1])
     array([[ 0.  ,  0.71,  0.71],
            [-1.  ,  0.  ,  0.  ],
            [ 0.  , -0.71,  0.71]])
     >>> rotMatrix2([1,0,0],[1,0,1],[0,0,1])
-    array([[ 0.71,  0.  ,  0.71],
-           [ 0.  ,  1.  ,  0.  ],
-           [-0.71,  0.  ,  0.71]])
+    array([[ 0.71, 0.  , 0.71],
+           [ 0.  , 1.  , 0.  ],
+           [-0.71, 0.  , 0.71]])
     >>> rotMatrix2([1,0,0],[1,1,0],[0,0,1])
-    array([[ 0.71,  0.71,  0.  ],
-           [-0.71,  0.71,  0.  ],
-           [ 0.  ,  0.  ,  1.  ]])
+    array([[ 0.71, 0.71, 0.  ],
+           [-0.71, 0.71, 0.  ],
+           [ 0.  , 0.  , 1.  ]])
     >>> rotMatrix2([1,0,0],[1,1,1],[0,0,1])
-    array([[ 0.58,  0.58,  0.58],
-           [-0.71,  0.71,  0.  ],
-           [-0.41, -0.41,  0.82]])
+    array([[ 0.58,  0.58, 0.58],
+           [-0.71,  0.71, 0.  ],
+           [-0.41, -0.41, 0.82]])
     """
     vec1 = checkArray(vec1, shape=(3,), kind='f', allow='i')
     vec2 = checkArray(vec2, shape=(3,), kind='f', allow='i')
@@ -2696,8 +2695,8 @@ def horner(a, u):
     Examples
     --------
     >>> print(horner([[1.,1.,1.],[1.,2.,3.]],[0.5,1.0]))
-    [[ 1.5 2.  2.5]
-     [ 2.  3.  4. ]]
+    [[1.5 2.  2.5]
+     [2.  3.  4. ]]
 
     """
     a = checkArray(a, ndim=2, kind='f', allow='i')
@@ -2839,19 +2838,19 @@ def cubicEquation(a, b, c, d):
     Examples
     --------
     >>> cubicEquation(1.,-6.,11.,-6.)
-    (array([ 1.,  2.,  3.]), 0)
+    (array([1., 2., 3.]), 0)
     >>> cubicEquation(1.,-2.,1.,0.)
-    (array([-0.,  1.,  1.]), 1)
+    (array([-0., 1., 1.]), 1)
     >>> cubicEquation(1.,-5.,8.,-4.)
-    (array([ 1.,  2.,  2.]), 1)
+    (array([1., 2., 2.]), 1)
     >>> cubicEquation(1.,-4.,5.,-2.)
-    (array([ 1.,  1.,  2.]), 2)
+    (array([1., 1., 2.]), 2)
     >>> cubicEquation(1.,-3.,3.,-1.)
-    (array([ 1.,  1.,  1.]), 3)
+    (array([1., 1., 1.]), 3)
     >>> cubicEquation(1.,-1.,1.,-1.)
-    (array([ 1.,  0.,  1.]), 4)
+    (array([1., 0., 1.]), 4)
     >>> cubicEquation(1.,-3.,4.,-2.)
-    (array([ 1.,  1.,  1.]), 4)
+    (array([1., 1., 1.]), 4)
 
     """
     #
@@ -3015,7 +3014,7 @@ def inverseUniqueIndex(index):
     Examples
     --------
     >>> inverseUniqueIndex([0,5,2,6])
-    array([ 0, -1,  2, -1, -1,  1,  3])
+    array([ 0, -1, 2, -1, -1, 1, 3])
     >>> inverseUniqueIndex([0,5,2,6])[[0,5,2,6]]
     array([0, 1, 2, 3])
 
@@ -3051,7 +3050,7 @@ def cumsum0(a):
     If the list `a` holds the length of each block, the cumsum0(a) holds
     the start and end of each block in the concatenation.
 
-    >>> L = [ [0,1], [2,3,4,5], [6], [7,8,9] ]
+    >>> L = [[0,1], [2,3,4,5], [6], [7,8,9] ]
     >>> n = cumsum0([len(i) for i in L])
     >>> print(n)
     [ 0  2  6  7 10]
@@ -3089,7 +3088,7 @@ def multiplicity(a):
     >>> multiplicity([0,1,4,3,1,4,3,4,3,3])
     (array([1, 2, 4, 3]), array([0, 1, 3, 4]))
     >>> multiplicity([[1.0, 0.0, 0.5],[0.2,0.5,1.0]])
-    (array([1, 1, 2, 2]), array([ 0. ,  0.2,  0.5,  1. ]))
+    (array([1, 1, 2, 2]), array([0. , 0.2, 0.5, 1. ]))
     """
     a = checkArray1D(a)
     bins = np.unique(a)
@@ -3265,11 +3264,11 @@ def binsum(val, vbin, nbins=None):
     --------
     >>> val = [1,2,3,4,5,6,7,8,9]
     >>> binsum(val, [0,1,2,3,4,3,2,1,0])
-    array([10, 10, 10, 10,  5])
+    array([10, 10, 10, 10, 5])
     >>> binsum(val, [0,1,0,3,4,3,0,1,0], nbins=6)
-    array([20, 10,  0, 10,  5,  0])
+    array([20, 10, 0, 10, 5, 0])
     >>> binsum(np.arange(6)/3.,[0,0,0,1,1,1])
-    array([ 1.,  4.])
+    array([1., 4.])
     """
     val = checkArray(val, ndim=1)
     vbin = checkArray(vbin, ndim=1, size=val.size)
@@ -3505,13 +3504,8 @@ def findEqualRows(a, permutations='', return_perm=False):
     a = checkArray(a, ndim=2)
     if permutations == 'all':
         # Sort the rows
-        if numpy_version() >= (1, 15, 0):
-            perm = np.argsort(a, axis=1)
-            a = np.take_along_axis(a, perm, 1)
-        else:
-            # Older numpy does not have take_along_axis
-            a = a.copy()
-            a.sort(axis=1)
+        perm = np.argsort(a, axis=1)
+        a = np.take_along_axis(a, perm, 1)
     elif permutations == 'roll':
         # Roll the rows until smallest is in front
         perm = np.array([minroll(ai) for ai in a])
@@ -3890,8 +3884,8 @@ def findAll(target, values):
 
     Examples
     --------
-    >>> gid = np.array([ 2, 1, 1, 6, 6, 1 ])
-    >>> values = np.array([ 1, 2, 6 ])
+    >>> gid = np.array([2, 1, 1, 6, 6, 1 ])
+    >>> values = np.array([1, 2, 6 ])
     >>> print(findAll(gid,values))
     [array([1, 2, 5]), array([0]), array([3, 4])]
     """
@@ -3923,8 +3917,8 @@ def groupArgmin(val, gid):
 
     Examples
     --------
-    >>> val = np.array([ 0.0, 1.0, 2.0, 3.0, 4.0, -5.0 ])
-    >>> gid = np.array([ 2, 1, 1, 6, 6, 1 ])
+    >>> val = np.array([0.0, 1.0, 2.0, 3.0, 4.0, -5.0 ])
+    >>> gid = np.array([2, 1, 1, 6, 6, 1 ])
     >>> print(groupArgmin(val,gid))
     (array([1, 2, 6]), array([5, 0, 3]))
     """
@@ -4017,11 +4011,11 @@ def vectorPairAreaNormals(vec1, vec2):
     >>> b = np.array([[1.,3.,0],[1,0,1],[-2,4,-2]])
     >>> l,v = vectorPairAreaNormals(a,b)
     >>> print(l)
-    [ 5.  1.  0.]
+    [5. 1. 0.]
     >>> print(v)
-    [[  0.   0.   1.]
-     [  0.  -1.   0.]
-     [ nan  nan  nan]]
+    [[ 0.  0.  1.]
+     [ 0. -1.  0.]
+     [nan nan nan]]
     """
     vec1 = checkArray(vec1, kind='f', allow='i')
     vec2 = checkArray(vec2, kind='f', allow='i')
@@ -4055,9 +4049,9 @@ def vectorPairNormals(vec1, vec2):
     >>> b = np.array([[1.,3.,0],[1,0,1],[-2,4,-2]])
     >>> v = vectorPairNormals(a,b)
     >>> print(v)
-    [[  0.   0.   1.]
-     [  0.  -1.   0.]
-     [ nan  nan  nan]]
+    [[ 0.  0.  1.]
+     [ 0. -1.  0.]
+     [nan nan nan]]
     """
     return vectorPairAreaNormals(vec1, vec2)[1]
 
@@ -4088,7 +4082,7 @@ def vectorPairArea(vec1, vec2):
     >>> b = np.array([[1.,3.,0],[1,0,1],[-2,4,-2]])
     >>> l = vectorPairArea(a,b)
     >>> print(l)
-    [ 5.  1.  0.]
+    [5. 1. 0.]
     """
     vec1 = checkArray(vec1, kind='f', allow='i')
     vec2 = checkArray(vec2, kind='f', allow='i')
@@ -4128,7 +4122,7 @@ def vectorTripleProduct(vec1, vec2, vec3):
     >>> vectorTripleProduct([[1.,0.,0.],[2.,0.,0.]],
     ...                     [[1.,1.,0.],[2.,2.,0.]],
     ...                     [[1.,1.,1.],[2.,2.,2.]])
-    array([ 1., 8.])
+    array([1., 8.])
     """
     vec1 = np.asarray(vec1)
     vec2 = np.asarray(vec2)
@@ -4169,7 +4163,7 @@ def vectorPairAngle(v1, v2):
     >>> vectorPairAngle([1,0,0],[0,1,0]) / DEG
     90.0
     >>> vectorPairAngle([[1,0,0],[0,1,0]],[[1,1,0],[1,1,1]]) / DEG
-    array([ 45.  ,  54.74])
+    array([45.  , 54.74])
     """
     return arccos(vectorPairCosAngle(v1, v2))
 
@@ -4244,7 +4238,7 @@ def det3(a):
     0
     >>> det3([[[1.,0.,0.],[1.,1.,0.],[1.,1.,1.]],
     ...       [[2.,0.,0.],[2.,2.,0.],[2.,2.,2.]]])
-    array([ 1., 8.])
+    array([1., 8.])
     """
     a = np.asarray(a)
     return vectorTripleProduct(a[..., 0, :], a[..., 1, :], a[..., 2, :])
@@ -4319,9 +4313,9 @@ def percentile(values, perc=[25., 50., 75.], wts=None):
     Examples
     --------
     >>> percentile(np.arange(100),[10,50,90])
-    array([  9.,  49.,  89.])
+    array([ 9., 49., 89.])
     >>> percentile([1,1,1,1,1,2,2,2,3,5])
-    array([ 1.,  1.,  2.])
+    array([1., 1., 2.])
 
     """
     values = checkArray1D(values)
@@ -4554,15 +4548,15 @@ def movingAverage(a, n, m0=None, m1=None):
      [6 7]
      [8 9]]
     >>> print(movingAverage(x,3))
-    [[ 2. 3.]
-     [ 4. 5.]
-     [ 6. 7.]]
+    [[2. 3.]
+     [4. 5.]
+     [6. 7.]]
     >>> print(movingAverage(x,3,2))
-    [[ 0.   1.  ]
-     [ 0.67 1.67]
-     [ 2.   3.  ]
-     [ 4.   5.  ]
-     [ 6.   7.  ]]
+    [[0.   1.  ]
+     [0.67 1.67]
+     [2.   3.  ]
+     [4.   5.  ]
+     [6.   7.  ]]
     """
     if m0 is None and m1 is None:
         ae = a
@@ -4624,9 +4618,9 @@ def stuur(x, xval, yval, exp=2.5):
     --------
     >>> x = unitDivisor(4)
     >>> x
-    array([ 0.  ,  0.25,  0.5 ,  0.75,  1.  ])
+    array([0.  , 0.25, 0.5 , 0.75, 1.  ])
     >>> np.array([stuur(xi, (0.,0.5,1.0), (0.,0.5,1.0) ) for xi in x])
-    array([ 0.  ,  0.41,  0.5 ,  0.59,  1.  ])
+    array([0.  , 0.41, 0.5 , 0.59, 1.  ])
     """
     xmin, x0, xmax = xval
     ymin, y0, ymax = yval
@@ -4667,9 +4661,9 @@ def unitDivisor(div):
     Examples
     --------
     >>> unitDivisor(4)
-    array([ 0.  , 0.25, 0.5 , 0.75, 1.  ])
+    array([0.  , 0.25, 0.5 , 0.75, 1.  ])
     >>> unitDivisor([0., 0.3, 0.7, 1.0])
-    array([ 0. ,  0.3,  0.7,  1. ])
+    array([0. , 0.3, 0.7, 1. ])
     """
     if isInt(div):
         div = np.arange(div+1) / float(div)
@@ -4739,10 +4733,10 @@ def unitAttractor(x, e0=0., e1=0.):
     --------
     >>> np.set_printoptions(precision=4)
     >>> print(unitAttractor([0.,0.25,0.5,0.75,1.0], 2.))
-    [ 0.     0.0039 0.0625 0.3164 1.    ]
+    [0.     0.0039 0.0625 0.3164 1.    ]
     >>> np.set_printoptions(precision=2)
     >>> unitAttractor([0.,0.25,0.5,0.75,1.0])
-    array([ 0.  ,  0.25,  0.5 ,  0.75,  1.  ])
+    array([0.  , 0.25, 0.5 , 0.75, 1.  ])
     """
     x = np.asarray(x)
     e0 = 2**e0
@@ -4793,14 +4787,14 @@ def seed(n, e0=0., e1=0.):
     --------
     >>> np.set_printoptions(precision=4)
     >>> print(seed(5,2.,2.))
-    [ 0.     0.0639 0.3362 0.6638 0.9361 1.    ]
+    [0.     0.0639 0.3362 0.6638 0.9361 1.    ]
     >>> np.set_printoptions(precision=2)
-    >>> for e0 in [ 0., 0.1, 0.2, 0.5, 1.0]: print(seed(5,e0))
-    [ 0.    0.2   0.4   0.6   0.8   1. ]
-    [ 0.    0.18  0.37  0.58  0.79  1.  ]
-    [ 0.    0.16  0.35  0.56  0.77  1.  ]
-    [ 0.    0.1   0.27  0.49  0.73  1.  ]
-    [ 0.    0.04  0.16  0.36  0.64  1.  ]
+    >>> for e0 in [0., 0.1, 0.2, 0.5, 1.0]: print(seed(5,e0))
+    [0.    0.2   0.4   0.6   0.8   1. ]
+    [0.    0.18  0.37  0.58  0.79  1.  ]
+    [0.    0.16  0.35  0.56  0.77  1.  ]
+    [0.    0.1   0.27  0.49  0.73  1.  ]
+    [0.    0.04  0.16  0.36  0.64  1.  ]
     """
     x = np.arange(n+1) * 1. / n
     if e0 != 0. or e1 != 0.:
@@ -4849,14 +4843,14 @@ def seed1(n, nuni=0, e0=0.):
     >>> np.set_printoptions(precision=4)
     >>> S = seed1(5,0,1.)
     >>> print(S)
-    [ 0.   0.04 0.16 0.36 0.64 1.  ]
+    [0.   0.04 0.16 0.36 0.64 1.  ]
     >>> print(S[1:]-S[:-1])
-    [ 0.04 0.12 0.2  0.28 0.36]
+    [0.04 0.12 0.2  0.28 0.36]
     >>> S = seed1(5,2,1.)
     >>> print(S)
-    [ 0.     0.0435 0.1739 0.3913 0.6957 1.    ]
+    [0.     0.0435 0.1739 0.3913 0.6957 1.    ]
     >>> print(S[1:]-S[:-1])
-    [ 0.0435 0.1304 0.2174 0.3043 0.3043]
+    [0.0435 0.1304 0.2174 0.3043 0.3043]
     >>> np.set_printoptions(precision=2)
     """
     if nuni < 2:
@@ -4899,11 +4893,11 @@ def smartSeed(n):
     --------
     >>> np.set_printoptions(precision=4)
     >>> print(smartSeed(5))
-    [ 0.  0.2 0.4 0.6 0.8 1. ]
+    [0.  0.2 0.4 0.6 0.8 1. ]
     >>> print(smartSeed((5,2.,1.)))
-    [ 0.     0.01   0.1092 0.3701 0.7504 1.    ]
+    [0.     0.01   0.1092 0.3701 0.7504 1.    ]
     >>> print(smartSeed([0.0,0.2,0.3,0.4,0.8,1.0]))
-    [ 0.  0.2  0.3  0.4  0.8  1. ]
+    [0.  0.2  0.3  0.4  0.8  1. ]
     >>> np.set_printoptions(precision=2)
 
     """
@@ -4935,23 +4929,23 @@ def gridpoints(seed0, seed1=None, seed2=None):
     Examples
     --------
     >>> gridpoints(4)
-    array([ 0.  ,  0.25,  0.5 ,  0.75,  1.  ])
+    array([0.  , 0.25, 0.5 , 0.75, 1.  ])
     >>> gridpoints(4,2)
-    array([[ 1.  ,  0.  ,  0.  ,  0.  ],
-           [ 0.75,  0.25,  0.  ,  0.  ],
-           [ 0.5 ,  0.5 ,  0.  ,  0.  ],
-           [ 0.25,  0.75,  0.  ,  0.  ],
-           [ 0.  ,  1.  ,  0.  ,  0.  ],
-           [ 0.5 ,  0.  ,  0.  ,  0.5 ],
-           [ 0.38,  0.12,  0.12,  0.38],
-           [ 0.25,  0.25,  0.25,  0.25],
-           [ 0.12,  0.38,  0.38,  0.12],
-           [ 0.  ,  0.5 ,  0.5 ,  0.  ],
-           [ 0.  ,  0.  ,  0.  ,  1.  ],
-           [ 0.  ,  0.  ,  0.25,  0.75],
-           [ 0.  ,  0.  ,  0.5 ,  0.5 ],
-           [ 0.  ,  0.  ,  0.75,  0.25],
-           [ 0.  ,  0.  ,  1.  ,  0.  ]])
+    array([[1.  , 0.  , 0.  , 0.  ],
+           [0.75, 0.25, 0.  , 0.  ],
+           [0.5 , 0.5 , 0.  , 0.  ],
+           [0.25, 0.75, 0.  , 0.  ],
+           [0.  , 1.  , 0.  , 0.  ],
+           [0.5 , 0.  , 0.  , 0.5 ],
+           [0.38, 0.12, 0.12, 0.38],
+           [0.25, 0.25, 0.25, 0.25],
+           [0.12, 0.38, 0.38, 0.12],
+           [0.  , 0.5 , 0.5 , 0.  ],
+           [0.  , 0.  , 0.  , 1.  ],
+           [0.  , 0.  , 0.25, 0.75],
+           [0.  , 0.  , 0.5 , 0.5 ],
+           [0.  , 0.  , 0.75, 0.25],
+           [0.  , 0.  , 1.  , 0.  ]])
     """
     if seed0 is not None:
         if isInt(seed0):
@@ -5086,8 +5080,8 @@ def fmtData1d(data, npl=8, sep=', ', linesep='\n', fmt=str):
     2.5, 4, yes
     >>> myformat = lambda x: "%10s" % str(x)
     >>> print(fmtData1d([1.25, 3, 'no', 2.50, 4, 'yes'],npl=3,fmt=myformat))
-          1.25,          3,         no
-           2.5,          4,        yes
+          1.25,         3,        no
+           2.5,         4,       yes
 
     """
     if isinstance(data, np.ndarray):

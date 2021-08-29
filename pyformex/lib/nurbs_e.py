@@ -67,7 +67,7 @@ def Bernstein(n, i, u):
     Algorithm A1.3 from 'The NURBS Book' p20.
 
     >>> Bernstein(5,2,0.4)
-    0.34560000000000002
+    0.3456
     """
     # THIS IS NOT OPTIMIZED !
     return allBernstein(n, u)[i]

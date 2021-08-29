@@ -120,15 +120,15 @@ def GLcolor(color):
     >>> GLcolor(0.6)
     (0.6, 0.6, 0.6)
     >>> at.mapArray(GLcolor, ['red'])
-    array([[ 1.,  0.,  0.]])
+    array([[1.,  0.,  0.]])
     >>> at.mapArray(GLcolor, ['red', 'green'])
-    array([[ 1.,  0.,  0.],
-           [ 0.,  1.,  0.]])
+    array([[1.,  0.,  0.],
+           [0.,  1.,  0.]])
     >>> at.mapArray(GLcolor, [['red', 'green'], ['cyan','magenta']])
-    array([[[ 1.,  0.,  0.],
-            [ 0.,  1.,  0.]],
-           [[ 0.,  1.,  1.],
-            [ 1.,  0.,  1.]]])
+    array([[[1.,  0.,  0.],
+            [0.,  1.,  0.]],
+           [[0.,  1.,  1.],
+            [1.,  0.,  1.]]])
 
     """
     from pyformex.gui import QtCore, QtGui
@@ -245,10 +245,10 @@ def luminance(color, gamma=True):
 
     Examples
     --------
-    >>> print([ "%0.2f" % luminance(c) for c in ['black','red','green','blue']])
+    >>> print(["%0.2f" % luminance(c) for c in ['black','red','green','blue']])
     ['0.00', '0.21', '0.72', '0.07']
     >>> print(luminance(np.array([black,red,green,blue])))
-    [ 0.    0.21  0.72  0.07]
+    [0.    0.21  0.72  0.07]
     """
     if not isinstance(color, np.ndarray):
         color = np.array(GLcolor(color))

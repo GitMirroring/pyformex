@@ -90,15 +90,6 @@ class Software():
 
     The default software object only has two attributes:
 
-    Attributes
-    ----------
-    name: str
-        The registered name of the software.
-    version: str
-        The version of the software. This is set to None when the name is
-        registered, and becomes a (possibly empty) string after calling
-        the :meth:`detect` method.
-
     Examples
     --------
     >>> np = Software('numpy')
@@ -125,6 +116,16 @@ class Software():
     Traceback (most recent call last):
     ValueError: A Software with name 'foo' is already registered
     """
+    # REMOVED
+
+    # Attributes
+    # ----------
+    # name: str
+    #     The registered name of the software.
+    # version: str
+    #     The version of the software. This is set to None when the name is
+    #     registered, and becomes a (possibly empty) string after calling
+    #     the :meth:`detect` method.
 
     register = dict()
 
@@ -351,7 +352,7 @@ class Module(Software):
     >>> Module.print_all()
       numpy (** Not Found **)
       pil (** Not Found **)
-    >>> SaneVersion(Module.has('numpy')) >= SaneVersion('1.10')
+    >>> SaneVersion(Module.has('numpy')) >= SaneVersion('1.16')
     True
     >>> Module.print_all()
       numpy (1...)
@@ -846,12 +847,12 @@ if __name__ in ["_draw__", "__script__"]:
     Required = {
         'System': {
             'pyFormex_installtype': 'R',
-            'Python_version': '>= 3.6.0',
+            'Python_version': '>= 3.7.0',
         },
         'Modules': {
-            'pyformex': '>= 2.4',
+            'pyformex': '>= 2.7',
             'matplotlib': '1.1.1',
-            'numpy': '1.11',
+            'numpy': '1.16',
         },
         'Externals': {
             'admesh': '>= 0.95',

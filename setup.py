@@ -99,7 +99,7 @@ def run_setup(accel):
         #setup_requires=['setuptools_scm'],
         name='pyformex',
         version=__RELEASE__,
-        description='Create, transform, manipulate, render 3D geometry from Python scripts',
+        description='Python framework to create, transform, manipulate and render 3D geometry',
         long_description=long_description,
         author='Benedict Verhegghe',
         author_email='bverheg@gmail.com',

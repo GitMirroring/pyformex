@@ -95,16 +95,16 @@ class Tensor(np.ndarray):
 
         >>> t = Tensor([1,2,3,4,5,6])
         >>> print(t)
-        [[ 1. 6. 5.]
-         [ 6. 2. 4.]
-         [ 5. 4. 3.]]
+        [[1. 6. 5.]
+         [6. 2. 4.]
+         [5. 4. 3.]]
         >>> print(t.contracted)
-        [ 1. 2. 3. 4. 5. 6.]
+        [1. 2. 3. 4. 5. 6.]
         >>> s = Tensor(t)
         >>> print(s)
-        [[ 1. 6. 5.]
-         [ 6. 2. 4.]
-         [ 5. 4. 3.]]
+        [[1. 6. 5.]
+         [6. 2. 4.]
+         [5. 4. 3.]]
 
     """
 
@@ -286,23 +286,23 @@ class Inertia(Tensor):
     >>> from .elements import Tet4
     >>> X = Tet4.vertices
     >>> print(X)
-    [[ 0. 0. 0.]
-     [ 1. 0. 0.]
-     [ 0. 1. 0.]
-     [ 0. 0. 1.]]
+    [[0. 0. 0.]
+     [1. 0. 0.]
+     [0. 1. 0.]
+     [0. 0. 1.]]
     >>> I = X.inertia()
     >>> print(I)
-    [[ 1.5  0.25 0.25]
-     [ 0.25 1.5  0.25]
-     [ 0.25 0.25 1.5 ]]
+    [[1.5  0.25 0.25]
+     [0.25 1.5  0.25]
+     [0.25 0.25 1.5 ]]
     >>> print(I.ctr)
-    [ 0.25 0.25 0.25]
+    [0.25 0.25 0.25]
     >>> print(I.mass)
     4.0
     >>> print(I.translate(-I.ctr))
-    [[ 2. 0. 0.]
-     [ 0. 2. 0.]
-     [ 0. 0. 2.]]
+    [[2. 0. 0.]
+     [0. 2. 0.]
+     [0. 0. 2.]]
 
     """
 
@@ -447,7 +447,7 @@ def surface_volume_inertia(x, center_only=False):
     >>> S = sphere(4).toFormex()
     >>> V,C,I = surface_volume_inertia(S.coords)
     >>> print(V,C,I)
-    4.04701 [-0. -0. -0.] [ 1.58  1.58  1.58 -0.    0.    0.  ]
+    4.0470057 [-0. -0. -0.] [ 1.58  1.58  1.58 -0.    0.    0.  ]
 
     """
     def K(x, y):
@@ -521,11 +521,11 @@ def tetrahedral_inertia(x, density=None, center_only=False):
     ...     ])
     >>> F = Formex([x])
     >>> print(tetrahedral_center(F.coords))
-    [ 15.92  0.78  3.73]
+    [15.92  0.78  3.73]
     >>> print(tetrahedral_volume(F.coords))
-    [ 1873.23]
+    [1873.23]
     >>> print(*tetrahedral_inertia(F.coords))
-    1873.23 1873.23 [ 15.92  0.78  3.73] \
+    1873.2333 1873.2333 [15.92  0.78  3.73] \
     [ 43520.32 194711.28 191168.77   4417.66 -46343.16  11996.2 ]
 
     """

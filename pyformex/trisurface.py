@@ -518,7 +518,7 @@ class TriSurface(Mesh):
         >>> print(I.mass)
         4.1526...
         >>> print(I.ctr)
-        [ 0.  0.  0.]
+        [0. 0. 0.]
         >>> print(I.tensor)
         [[ 1.65  0.   -0.  ]
          [ 0.    1.65 -0.  ]
@@ -1662,9 +1662,9 @@ Quality: {qual.min()} .. {qual.max()}
         ...             ])
         >>> P,X = T.intersectionWithLines(L[:,0,:], L[:,1,:])
         >>> print(P)
-        [[ 0.   0.   0. ]
-         [ 0.5  0.5  0. ]
-         [ 0.2  0.7  0. ]]
+        [[0.  0.  0. ]
+         [0.5 0.5 0. ]
+         [0.2 0.7 0. ]]
         >>> print(X)
         [[0 0 0]
          [0 0 1]

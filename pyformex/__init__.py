@@ -74,10 +74,10 @@ started = False
 #########  Check Python version #############
 
 # intended Python version
-# We only support 3.6+
-minimal_version = 0x03060000
-target_version = 0x03070000
-future_version = 0x03080000
+# We only support 3.7+
+minimal_version = 0x03070000
+target_version = 0x03090000
+future_version = 0x030A0000
 
 
 def major(v):
@@ -208,6 +208,10 @@ logger.info(f"{fullVersion()} start on Python{human_version(sys.hexversion)}")
 
 ########## acceleration libraries ##############
 
+# Are we importing from Sphinx doc generator?
+#sphinx = installtype == 'G' and 'sphinx' in sys.modules
+sphinx = 'sphinx' in sys.modules
+
 libraries = ['misc_', 'nurbs_']
 
 ########## Special adjustements for source versions ############
@@ -254,7 +258,7 @@ if installtype == 'G':
         return msg
 
     msg = checkLibraries()
-    if msg:
+    if msg and not sphinx:
         print(msg)
         print("Rebuilding pyFormex libraries, please wait")
         target = 'lib3'
@@ -321,10 +325,6 @@ class options:
     verbose = 1     # Make sure we can use
     uselib = False  # initial default to keep sphinx happy
 
-
-# Are we importing from Sphinx doc generator?
-#sphinx = installtype == 'G' and 'sphinx' in sys.modules
-sphinx = 'sphinx' in sys.modules
 
 # Important pyFormex globals
 PF = {}  # explicitely exported globals

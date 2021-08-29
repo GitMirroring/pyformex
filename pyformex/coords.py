@@ -141,81 +141,81 @@ class Coords(np.ndarray):
     compatible with the assigned shape: the shape of the Coords can
     not be changed.
 
-    Attributes
-    ----------
-    xyz: float array
-        The full coordinate array as an ndarray.
-    x: float array
-        The X coordinates of the points as an ndarray with shape
-        :meth:`pshape()`.
-    y: float array
-        The Y coordinates of the points as an ndarray with shape
-        :meth:`pshape()`.
-    z: float array
-        The Z coordinates of the points as an ndarray with shape
-        :meth:`pshape()`.
-    xy: float array
-        The X and Y coordinates of the points as an ndarray with shape
-        :meth:`pshape()` + (2,).
-    xz: float array
-        The X and Z coordinates of the points as an ndarray with shape
-        :meth:`pshape()` + (2,).
-    yz: float array
-        The Y and Z coordinates of the points as an ndarray with shape
-        :meth:`pshape()` + (2,).
-
-
     Examples
     --------
     >>> Coords([1.,2.])
-    Coords([ 1., 2., 0.])
+    Coords([1., 2., 0.])
     >>> X = Coords(np.arange(6).reshape(2,3))
     >>> print(X)
-    [[ 0. 1. 2.]
-     [ 3. 4. 5.]]
+    [[0. 1. 2.]
+     [3. 4. 5.]]
     >>> print(X.y)
-    [ 1. 4.]
+    [1. 4.]
     >>> X.z[1] = 9.
     >>> print(X)
-    [[ 0. 1. 2.]
-     [ 3. 4. 9.]]
+    [[0. 1. 2.]
+     [3. 4. 9.]]
     >>> print(X.xz)
-    [[ 0. 2.]
-     [ 3. 9.]]
+    [[0. 2.]
+     [3. 9.]]
     >>> X.x = 0.
     >>> print(X)
-    [[ 0. 1. 2.]
-     [ 0. 4. 9.]]
+    [[0. 1. 2.]
+     [0. 4. 9.]]
 
     >>> Y = Coords(X)             # Y shares its data with X
     >>> Z = Coords(X, copy=True)  # Z is independent
     >>> Y.y = 5
     >>> Z.z = 6
     >>> print(X)
-    [[ 0.  5.  2.]
-     [ 0.  5.  9.]]
+    [[0.  5.  2.]
+     [0.  5.  9.]]
     >>> print(Y)
-    [[ 0.  5.  2.]
-     [ 0.  5.  9.]]
+    [[0.  5.  2.]
+     [0.  5.  9.]]
     >>> print(Z)
-    [[ 0.  1.  6.]
-     [ 0.  4.  6.]]
+    [[0.  1.  6.]
+     [0.  4.  6.]]
     >>> X.coords is X
     True
     >>> Z.xyz = [1,2,3]
     >>> print(Z)
-    [[ 1.  2.  3.]
-     [ 1.  2.  3.]]
+    [[1.  2.  3.]
+     [1.  2.  3.]]
 
     >>> print(Coords('0123'))  # initialize with string
-    [[ 0. 0. 0.]
-     [ 1. 0. 0.]
-     [ 1. 1. 0.]
-     [ 0. 1. 0.]]
+    [[0. 0. 0.]
+     [1. 0. 0.]
+     [1. 1. 0.]
+     [0. 1. 0.]]
 
     """
+    # REMOVED from docrstring:
 
-    _exclude_members_ = ['actor']
+    # Attributes
+    # ----------
+    # xyz: float array
+    #     The full coordinate array as an ndarray.
+    # x: float array
+    #     The X coordinates of the points as an ndarray with shape
+    #     :meth:`pshape()`.
+    # y: float array
+    #     The Y coordinates of the points as an ndarray with shape
+    #     :meth:`pshape()`.
+    # z: float array
+    #     The Z coordinates of the points as an ndarray with shape
+    #     :meth:`pshape()`.
+    # xy: float array
+    #     The X and Y coordinates of the points as an ndarray with shape
+    #     :meth:`pshape()` + (2,).
+    # xz: float array
+    #     The X and Z coordinates of the points as an ndarray with shape
+    #     :meth:`pshape()` + (2,).
+    # yz: float array
+    #     The Y and Z coordinates of the points as an ndarray with shape
+    #     :meth:`pshape()` + (2,).
+
+    _exclude_members_ = ['actor', 'swapaxes' ]
 
     #
     # TODO
@@ -430,7 +430,7 @@ class Coords(np.ndarray):
     #     Examples
     #     --------
     #     >>> Coords([1.0,2.0,3.0])
-    #     Coords([ 1.,  2.,  3.])
+    #     Coords([1., 2., 3.])
 
     #     """
     #     res = np.ndarray.__repr__(self)
@@ -563,8 +563,8 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]])
         >>> print(X.bbox())
-        [[ 0. 0. 0.]
-         [ 3. 3. 0.]]
+        [[0. 0. 0.]
+         [3. 3. 0.]]
         """
         if self.size > 0:
             x = self.points()
@@ -590,7 +590,7 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]])
         >>> print(X.center())
-        [ 1.5 1.5 0. ]
+        [1.5 1.5 0. ]
         """
         X0, X1 = self.bbox()
         return 0.5 * (X0+X1)
@@ -631,7 +631,7 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords([[0.,0.,0.],[1.,1.,1.]])
         >>> print(X.bboxPoint('-0+'))
-        [ 0.  0.5 1. ]
+        [0.  0.5 1. ]
 
         """
         bb = self.bbox()
@@ -660,14 +660,14 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]])
         >>> print(X.bboxPoints())
-        [[ 0.  0.  0.]
-         [ 3.  0.  0.]
-         [ 3.  3.  0.]
-         [ 0.  3.  0.]
-         [ 0.  0.  0.]
-         [ 3.  0.  0.]
-         [ 3.  3.  0.]
-         [ 0.  3.  0.]]
+        [[0.  0.  0.]
+         [3.  0.  0.]
+         [3.  3.  0.]
+         [0.  3.  0.]
+         [0.  0.  0.]
+         [3.  0.  0.]
+         [3.  3.  0.]
+         [0.  3.  0.]]
         """
         from pyformex.simple import cuboid
         return cuboid(*self.bbox()).coords.reshape(-1, 3)
@@ -702,32 +702,32 @@ class Coords(np.ndarray):
                 [[4.,0.,0.],[5.,0.,0.],[6.,0.,0.]]])
         >>> X = Coords(np.arange(6).reshape(3,2,1))
         >>> X
-        Coords([[[ 0.,  0.,  0.],
-                 [ 1.,  0.,  0.]],
+        Coords([[[0., 0., 0.],
+                 [1., 0., 0.]],
         <BLANKLINE>
-                [[ 2.,  0.,  0.],
-                 [ 3.,  0.,  0.]],
+                [[2., 0., 0.],
+                 [3., 0., 0.]],
         <BLANKLINE>
-                [[ 4.,  0.,  0.],
-                 [ 5.,  0.,  0.]]])
+                [[4., 0., 0.],
+                 [5., 0., 0.]]])
         >>> print(X.average())
-        [ 2.5  0.   0. ]
+        [2.5  0.   0. ]
         >>> print(X.average(axis=0))
-        [[ 2. 0. 0.]
-         [ 3. 0. 0.]]
+        [[2. 0. 0.]
+         [3. 0. 0.]]
         >>> print(X.average(axis=1))
-        [[ 0.5  0.   0. ]
-         [ 2.5  0.   0. ]
-         [ 4.5  0.   0. ]]
+        [[0.5  0.   0. ]
+         [2.5  0.   0. ]
+         [4.5  0.   0. ]]
         >>> print(X.average(wts=[0.5,0.25,0.25],axis=0))
-        [[ 1.5  0.   0. ]
-         [ 2.5  0.   0. ]]
+        [[1.5  0.   0. ]
+         [2.5  0.   0. ]]
         >>> print(X.average(wts=[3,1],axis=1))
-        [[ 0.25  0.    0.  ]
-         [ 2.25  0.    0.  ]
-         [ 4.25  0.    0.  ]]
+        [[0.25  0.    0.  ]
+         [2.25  0.    0.  ]
+         [4.25  0.    0.  ]]
         >>> print(X.average(wts=at.multiplex([3,1],3,0)))
-        [ 2.25  0.    0.  ]
+        [2.25  0.    0.  ]
         """
         if axis is None:
             axis = tuple(range(self.ndim-1))
@@ -762,7 +762,7 @@ class Coords(np.ndarray):
         Examples
         --------
         >>> print(Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]).centroid())
-        [ 1. 1. 0.]
+        [1. 1. 0.]
         """
         return self.points().mean(axis=0)
 
@@ -794,7 +794,7 @@ class Coords(np.ndarray):
         Examples
         --------
         >>> print(Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]).sizes())
-        [ 3. 3. 0.]
+        [3. 3. 0.]
 
         """
         X0, X1 = self.bbox()
@@ -856,7 +856,7 @@ class Coords(np.ndarray):
         Examples
         --------
         >>> print(Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]).dsize())
-        4.24264
+        4.2426405
 
         """
         X0, X1 = self.bbox()
@@ -885,10 +885,10 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords([[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]])
         >>> print(X.dsize(), X.bsphere())
-        4.24264 2.12132
+        4.2426405 2.1213202
         >>> X = Coords([[0.5,0.],[1.,0.5],[0.5,1.0],[0.0,0.5]])
         >>> print(X.dsize(), X.bsphere())
-        1.41421 0.5
+        1.4142135 0.5
 
         """
         return self.distanceFromPoint(self.center()).max()
@@ -912,19 +912,19 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords(np.arange(18).reshape(2,3,3))
         >>> print(X)
-         [[[  0.   1.   2.]
-          [  3.   4.   5.]
-          [  6.   7.   8.]]
+         [[[ 0.   1.   2.]
+           [ 3.   4.   5.]
+           [ 6.   7.   8.]]
         <BLANKLINE>
-         [[  9.  10.  11.]
-          [ 12.  13.  14.]
-          [ 15.  16.  17.]]]
+          [[ 9.  10.  11.]
+           [12.  13.  14.]
+           [15.  16.  17.]]]
         >>> print(X.bboxes())
-        [[[  0.   1.   2.]
-          [  6.   7.   8.]]
+        [[[ 0.   1.   2.]
+          [ 6.   7.   8.]]
         <BLANKLINE>
-         [[  9.  10.  11.]
-          [ 15.  16.  17.]]]
+         [[ 9.  10.  11.]
+          [15.  16.  17.]]]
         """
         return at.minmax(self, axis=1)
 
@@ -961,11 +961,11 @@ class Coords(np.ndarray):
         >>> from pyformex.elements import Tet4
         >>> I = Tet4.vertices.inertia()
         >>> print(I.tensor)
-        [[ 1.5  0.25 0.25]
-         [ 0.25 1.5  0.25]
-         [ 0.25 0.25 1.5 ]]
+        [[1.5  0.25 0.25]
+         [0.25 1.5  0.25]
+         [0.25 0.25 1.5 ]]
         >>> print(I.ctr)
-        [ 0.25 0.25 0.25]
+        [0.25 0.25 0.25]
         >>> print(I.mass)
         4.0
 
@@ -1002,9 +1002,9 @@ class Coords(np.ndarray):
         --------
         >>> from pyformex.elements import Tet4
         >>> print(Tet4.vertices.principalCS())
-        CoordSys: trl=[ 0.25  0.25  0.25]; rot=[[ 0.58  0.58  0.58]
-                                                [ 0.34 -0.81  0.47]
-                                                [ 0.82 -0.41 -0.41]]
+        CoordSys: trl=[0.25  0.25  0.25]; rot=[[ 0.58  0.58  0.58]
+                                               [ 0.34 -0.81  0.47]
+                                               [ 0.82 -0.41 -0.41]]
 
         """
         from pyformex.coordsys import CoordSys
@@ -1030,7 +1030,7 @@ class Coords(np.ndarray):
         Examples
         --------
         >>> print(Coords([[[0.,0.,0.],[3.,0.,0.]]]).rotate(30,2).principalSizes())
-        [ 0. 0. 3.]
+        [0. 0. 3.]
 
         """
         return self.toCS(self.principalCS()).sizes()
@@ -1060,9 +1060,9 @@ class Coords(np.ndarray):
         --------
         >>> from pyformex.elements import Tet4
         >>> print(Tet4.vertices.centralCS())
-        CoordSys: trl=[ 0.25  0.25  0.25]; rot=[[ 1.  0.  0.]
-                                                [ 0.  1.  0.]
-                                                [ 0.  0.  1.]]
+        CoordSys: trl=[0.25  0.25  0.25]; rot=[[1.  0.  0.]
+                                               [0.  1.  0.]
+                                               [0.  0.  1.]]
 
         """
         from pyformex.coordsys import CoordSys
@@ -1095,7 +1095,7 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords([[0.,0.,0.],[2.,0.,0.],[1.,3.,0.],[-1.,0.,0.]])
         >>> print(X.distanceFromPoint([0.,0.,0.]))
-        [ 0.    2.    3.16  1.  ]
+        [0.    2.    3.16  1.  ]
 
         """
         p = at.checkArray(p, size=3, kind='f', allow='i').reshape(3)
@@ -1123,7 +1123,7 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords([[0.,0.,0.],[2.,0.,0.],[1.,3.,0.],[-1.,0.,0.]])
         >>> print(X.distanceFromLine([0.,0.,0.],[1.,1.,0.]))
-        [ 0.   1.41 1.41 0.71]
+        [0.   1.41 1.41 0.71]
 
         """
         p = at.checkArray(p, size=3, kind='f', allow='i').reshape(3)
@@ -1253,8 +1253,8 @@ class Coords(np.ndarray):
         >>> X.directionalSize([1,0,0],[1.,0.,0.])
         (-1.0, 2.0)
         >>> X.directionalSize([1,0,0],return_points=True)
-        (-1.5, 1.5, Coords([[ 0. ,  1.5,  0. ],
-                [ 3. ,  1.5,  0. ]]))
+        (-1.5, 1.5, Coords([[0. , 1.5, 0. ],
+                [3. , 1.5, 0. ]]))
 
         """
         n = at.unitVector(n)
@@ -1297,8 +1297,8 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]]])
         >>> X.directionalExtremes([1,0,0])
-        Coords([[ 0. ,  1.5,  0. ],
-                [ 3. ,  1.5,  0. ]])
+        Coords([[0. , 1.5, 0. ],
+                [3. , 1.5, 0. ]])
         """
         return self.directionalSize(n, p, return_points=True)[2]
 
@@ -1401,11 +1401,11 @@ class Coords(np.ndarray):
          [False False]]
         >>> t = x.test(dir=1,min=0.5,max=1.5)
         >>> print(x[t])
-        [[ 0. 1. 0.]]
+        [[0. 1. 0.]]
         >>> print(x[~t])
-        [[ 0. 0. 0.]
-         [ 1. 0. 0.]
-         [ 0. 2. 0.]]
+        [[0. 0. 0.]
+         [1. 0. 0.]
+         [0. 2. 0.]]
 
         """
         if min is None and max is None:
@@ -1453,14 +1453,14 @@ class Coords(np.ndarray):
         --------
         >>> x = Coords([[0],[1],[2]])
         >>> print(x)
-        [[ 0.  0.  0.]
-         [ 1.  0.  0.]
-         [ 2.  0.  0.]]
+        [[0.  0.  0.]
+         [1.  0.  0.]
+         [2.  0.  0.]]
         >>> x.set([0.,1.,0.])
         >>> print(x)
-        [[ 0.  1.  0.]
-         [ 0.  1.  0.]
-         [ 0.  1.  0.]]
+        [[0.  1.  0.]
+         [0.  1.  0.]
+         [0.  1.  0.]]
 
         """
         f = at.checkArray(f, kind='f', allow='i')
@@ -1521,13 +1521,13 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords([1.,1.,1.])
         >>> print(X.scale(2))
-        [ 2. 2. 2.]
+        [2. 2. 2.]
         >>> print(X.scale([2,3,4]))
-        [ 2. 3. 4.]
+        [2. 3. 4.]
         >>> print(X.scale(2,dir=(1,2)).scale(4,dir=0))
-        [ 4. 2. 2.]
+        [4. 2. 2.]
         >>> print(X.scale(2,center=[1.,0.5,0.]))
-        [ 1.   1.5  2. ]
+        [1.   1.5  2. ]
 
         """
         if center is not None:
@@ -1583,26 +1583,26 @@ class Coords(np.ndarray):
         --------
         >>> x = Coords([1.,1.,1.])
         >>> print(x.translate(1))
-        [ 1. 2. 1.]
+        [1. 2. 1.]
         >>> print(x.translate(1,1.))
-        [ 1. 2. 1.]
+        [1. 2. 1.]
         >>> print(x.translate([0,1,0]))
-        [ 1. 2. 1.]
+        [1. 2. 1.]
         >>> print(x.translate([0,2,0],0.5))
-        [ 1. 2. 1.]
+        [1. 2. 1.]
         >>> x = Coords(np.arange(4).reshape(2,2,1))
         >>> x
-        Coords([[[ 0.,  0.,  0.],
-                [ 1.,  0.,  0.]],
+        Coords([[[0., 0., 0.],
+                 [1., 0., 0.]],
         <BLANKLINE>
-               [[ 2.,  0.,  0.],
-                [ 3.,  0.,  0.]]])
+                [[2., 0., 0.],
+                 [3., 0., 0.]]])
         >>> x.translate([[10.,-5.,0.],[20.,4.,0.]]) # translate with broadcasting
-        Coords([[[ 10.,  -5.,   0.],
-                [ 21.,   4.,   0.]],
+        Coords([[[10., -5.,  0.],
+                 [21.,  4.,  0.]],
         <BLANKLINE>
-               [[ 12.,  -5.,   0.],
-                [ 23.,   4.,   0.]]])
+                [[12., -5.,  0.],
+                 [23.,  4.,  0.]]])
 
         """
         if inplace:
@@ -1636,10 +1636,10 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords('0123')
         >>> print(X)
-        [[ 0.  0.  0.]
-         [ 1.  0.  0.]
-         [ 1.  1.  0.]
-         [ 0.  1.  0.]]
+        [[0.  0.  0.]
+         [1.  0.  0.]
+         [1.  1.  0.]
+         [0.  1.  0.]]
         >>> print(X.centered())
         [[-0.5 -0.5  0. ]
          [ 0.5 -0.5  0. ]
@@ -1747,10 +1747,10 @@ class Coords(np.ndarray):
          [ 0.37  1.37  0.  ]
          [-0.5   0.87  0.  ]]
         >>> print(X.rotate(30,axis=0))
-        [[ 0.    0.    0.  ]
-         [ 1.    0.    0.  ]
-         [ 1.    0.87  0.5 ]
-         [ 0.    0.87  0.5 ]]
+        [[0.    0.    0.  ]
+         [1.    0.    0.  ]
+         [1.    0.87  0.5 ]
+         [0.    0.87  0.5 ]]
         >>> print(X.rotate(30,axis=0,around=[0.,0.5,0.]))
         [[ 0.    0.07 -0.25]
          [ 1.    0.07 -0.25]
@@ -1758,10 +1758,10 @@ class Coords(np.ndarray):
          [ 0.    0.93  0.25]]
         >>> m = at.rotationMatrix(30,axis=0)
         >>> print(X.rotate(m))
-        [[ 0.    0.    0.  ]
-         [ 1.    0.    0.  ]
-         [ 1.    0.87  0.5 ]
-         [ 0.    0.87  0.5 ]]
+        [[0.    0.    0.  ]
+         [1.    0.    0.  ]
+         [1.    0.87  0.5 ]
+         [0.    0.87  0.5 ]]
         """
         mat = np.asarray(angle)
         if mat.size == 1:
@@ -1806,10 +1806,10 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords('0123')
         >>> print(X.shear(0,1,0.5))
-        [[ 0.   0.   0. ]
-         [ 1.   0.   0. ]
-         [ 1.5  1.   0. ]
-         [ 0.5  1.   0. ]]
+        [[0.   0.   0. ]
+         [1.   0.   0. ]
+         [1.5  1.   0. ]
+         [0.5  1.   0. ]]
         """
         if inplace:
             out = self
@@ -1842,17 +1842,17 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords('012')
         >>> print(X)
-        [[ 0.  0.  0.]
-         [ 1.  0.  0.]
-         [ 1.  1.  0.]]
+        [[0.  0.  0.]
+         [1.  0.  0.]
+         [1.  1.  0.]]
         >>> print(X.reflect(0))
         [[ 0.  0.  0.]
          [-1.  0.  0.]
          [-1.  1.  0.]]
         >>> print(X.reflect(1,0.5))
-        [[ 0.  1.  0.]
-         [ 1.  1.  0.]
-         [ 1.  0.  0.]]
+        [[0.  1.  0.]
+         [1.  1.  0.]
+         [1.  0.  0.]]
         >>> print(X.reflect([0,1],[0.5,0.]))
         [[ 1.  0.  0.]
          [ 0.  0.  0.]
@@ -1895,10 +1895,10 @@ class Coords(np.ndarray):
         >>> T = [20., 0., 2.] # translation
         >>> M = np.dot(S,R)  # combined scaling and rotation
         >>> print(X.affine(M,T))
-        [[ 20.   0.   2.]
-         [ 20.   2.   2.]
-         [ 17.   2.   2.]
-         [ 17.   0.   2.]]
+        [[20.   0.   2.]
+         [20.   2.   2.]
+         [17.   2.   2.]
+         [17.   0.   2.]]
 
         """
         out = np.dot(self, mat)
@@ -1938,13 +1938,13 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords('01')
         >>> print(X)
-        [[ 0.  0.  0.]
-         [ 1.  0.  0.]]
+        [[0.  0.  0.]
+         [1.  0.  0.]]
         >>> from pyformex.coordsys import CoordSys
         >>> CS = CoordSys(oab=[[0.5,0.,0.],[1.,0.5,0.],[0.,1.,0.]])
         >>> print(CS)
-        CoordSys: trl=[ 0.5  0.   0. ]; rot=[[ 0.71  0.71  0.  ]
-                                             [-0.71  0.71  0.  ]
+        CoordSys: trl=[0.5  0.   0. ]; rot=[[ 0.71  0.71  0.  ]
+                                           [-0.71  0.71  0.  ]
                                              [ 0.   -0.    1.  ]]
         >>> print(X.toCS(CS))
         [[-0.35  0.35  0.  ]
@@ -2066,9 +2066,9 @@ class Coords(np.ndarray):
         >>> X = Coords([[0,0,0],[1,0,0],[1,1,0]])
         >>> Y = Coords([[1,1,1],[1,10,1],[1,1,100]])
         >>> print(X.position(X,Y))
-        [[ 1.  1.  1.]
-         [ 1.  2.  1.]
-         [ 1.  2.  2.]]
+        [[1.  1.  1.]
+         [1.  2.  1.]
+         [1.  2.  2.]]
         """
         return self.affine(*at.trfmat(x, y))
 
@@ -2144,12 +2144,12 @@ class Coords(np.ndarray):
 
         >>> X = Coords('1'+'2'*5)
         >>> print(X)
-        [[ 1.  0.  0.]
-         [ 1.  1.  0.]
-         [ 1.  2.  0.]
-         [ 1.  3.  0.]
-         [ 1.  4.  0.]
-         [ 1.  5.  0.]]
+        [[1.  0.  0.]
+         [1.  1.  0.]
+         [1.  2.  0.]
+         [1.  3.  0.]
+         [1.  4.  0.]
+         [1.  5.  0.]]
 
         Remember these are (r,theta,z) coordinates of the points. So we
         will scale the r-direction with 2 (the target radius) and the
@@ -2336,10 +2336,10 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords('0123').scale(90).trl(2,1.)
         >>> X
-        Coords([[  0.,   0.,   1.],
-                [ 90.,   0.,   1.],
-                [ 90.,  90.,   1.],
-                [  0.,  90.,   1.]])
+        Coords([[ 0.,  0.,  1.],
+                [90.,  0.,  1.],
+                [90., 90.,  1.],
+                [ 0., 90.,  1.]])
         >>> X.spherical()
         Coords([[ 1.,  0.,  0.],
                 [-0.,  1.,  0.],
@@ -2433,17 +2433,17 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords('02222').scale(22.5).trl(2,1.)
         >>> X
-        Coords([[  0. ,   0. ,   1. ],
-                [  0. ,  22.5,   1. ],
-                [  0. ,  45. ,   1. ],
-                [  0. ,  67.5,   1. ],
-                [  0. ,  90. ,   1. ]])
+        Coords([[  0. ,  0. ,  1. ],
+                [  0. , 22.5,  1. ],
+                [  0. , 45. ,  1. ],
+                [  0. , 67.5,  1. ],
+                [  0. , 90. ,  1. ]])
         >>> X.superSpherical(n=3).toSpherical()
-        Coords([[ 90.  ,   0.  ,   1.  ],
-                [ 85.93,   0.  ,   0.79],
-                [ 45.  ,   0.  ,   0.5 ],
-                [  4.07,   0.  ,   0.79],
-                [ -0.  ,  -0.  ,   1.  ]])
+        Coords([[90.  ,  0.  ,  1.  ],
+                [85.93,  0.  ,  0.79],
+                [45.  ,  0.  ,  0.5 ],
+                [ 4.07,  0.  ,  0.79],
+                [-0.  , -0.  ,  1.  ]])
 
         The result is smaller radius at angle 45.
 
@@ -2544,9 +2544,9 @@ class Coords(np.ndarray):
         Examples
         --------
         >>> Coords([[1.,0.],[0.5,0.5],[0.,1.]]).circulize(4)
-        Coords([[ 1.  ,  0.  ,  0.  ],
-               [ 0.71,  0.71,  0.  ],
-               [-0.  ,  1.  ,  0.  ]])
+        Coords([[ 1.  , 0.  , 0.  ],
+                [ 0.71, 0.71, 0.  ],
+                [-0.  , 1.  , 0.  ]])
 
         """
         if n < 3:
@@ -2628,44 +2628,44 @@ class Coords(np.ndarray):
 
         >>> X = Coords(np.arange(6).reshape(-1,1))
         >>> X.bump1(1,[3.,5.,0.],dist=0)
-        Coords([[ 0.,  0.,  0.],
-                [ 1.,  0.,  0.],
-                [ 2.,  0.,  0.],
-                [ 3.,  5.,  0.],
-                [ 4.,  0.,  0.],
-                [ 5.,  0.,  0.]])
+        Coords([[0., 0., 0.],
+                [1., 0., 0.],
+                [2., 0., 0.],
+                [3., 5., 0.],
+                [4., 0., 0.],
+                [5., 0., 0.]])
         >>> X.bump(1,[3.,5.,0.],dist=0,xb=3.)
-        Coords([[ 0.  ,  0.  ,  0.  ],
-                [ 1.  ,  2.78,  0.  ],
-                [ 2.  ,  4.44,  0.  ],
-                [ 3.  ,  5.  ,  0.  ],
-                [ 4.  ,  4.44,  0.  ],
-                [ 5.  ,  2.78,  0.  ]])
+        Coords([[0.  , 0.  , 0.  ],
+                [1.  , 2.78, 0.  ],
+                [2.  , 4.44, 0.  ],
+                [3.  , 5.  , 0.  ],
+                [4.  , 4.44, 0.  ],
+                [5.  , 2.78, 0.  ]])
 
         Create a grid a points in xz-plane, with a bump in direction y
         with a maximum 5 at x=1.5, z=0., extending over a distance 2.5.
 
         >>> X = Coords(np.arange(4).reshape(-1,1)).replicate(4,dir=2)
         >>> X.bump(1,[1.5,5.,0.],xb=2.5)
-        Coords([[[ 0.  ,  3.75,  0.  ],
-                 [ 1.  ,  4.86,  0.  ],
-                 [ 2.  ,  4.86,  0.  ],
-                 [ 3.  ,  3.75,  0.  ]],
+        Coords([[[0.  , 3.75, 0.  ],
+                 [1.  , 4.86, 0.  ],
+                 [2.  , 4.86, 0.  ],
+                 [3.  , 3.75, 0.  ]],
         <BLANKLINE>
-                [[ 0.  ,  3.19,  1.  ],
-                 [ 1.  ,  4.31,  1.  ],
-                 [ 2.  ,  4.31,  1.  ],
-                 [ 3.  ,  3.19,  1.  ]],
+                [[0.  , 3.19, 1.  ],
+                 [1.  , 4.31, 1.  ],
+                 [2.  , 4.31, 1.  ],
+                 [3.  , 3.19, 1.  ]],
         <BLANKLINE>
-                [[ 0.  ,  0.  ,  2.  ],
-                 [ 1.  ,  2.64,  2.  ],
-                 [ 2.  ,  2.64,  2.  ],
-                 [ 3.  ,  0.  ,  2.  ]],
+                [[0.  , 0.  , 2.  ],
+                 [1.  , 2.64, 2.  ],
+                 [2.  , 2.64, 2.  ],
+                 [3.  , 0.  , 2.  ]],
         <BLANKLINE>
-                [[ 0.  ,  0.  ,  3.  ],
-                 [ 1.  ,  0.  ,  3.  ],
-                 [ 2.  ,  0.  ,  3.  ],
-                 [ 3.  ,  0.  ,  3.  ]]])
+                [[0.  , 0.  , 3.  ],
+                 [1.  , 0.  , 3.  ],
+                 [2.  , 0.  , 3.  ],
+                 [3.  , 0.  , 3.  ]]])
 
         """
         if func is None:
@@ -2722,12 +2722,12 @@ class Coords(np.ndarray):
         Examples
         --------
         >>> Coords(np.arange(6).reshape(-1,1)).flare(3.,1.6,(0,1),0)
-        Coords([[ 0.  ,  1.6 ,  0.  ],
-                [ 1.  ,  1.07,  0.  ],
-                [ 2.  ,  0.53,  0.  ],
-                [ 3.  ,  0.  ,  0.  ],
-                [ 4.  ,  0.  ,  0.  ],
-                [ 5.  ,  0.  ,  0.  ]])
+        Coords([[0.  , 1.6 , 0.  ],
+                [1.  , 1.07, 0.  ],
+                [2.  , 0.53, 0.  ],
+                [3.  , 0.  , 0.  ],
+                [4.  , 0.  , 0.  ],
+                [5.  , 0.  , 0.  ]])
         """
         ix, iz = dir
         bb = self.bbox()
@@ -2782,7 +2782,7 @@ class Coords(np.ndarray):
         Examples
         --------
         >>> print(Coords([[1.,1.,1.]]).map(lambda x,y,z: [2*x,3*y,4*z]))
-        [[ 2. 3. 4.]]
+        [[2. 3. 4.]]
 
         """
         # we flatten coordinate sets to ease use of complicated functions
@@ -2833,10 +2833,10 @@ class Coords(np.ndarray):
         Examples
         --------
         >>> Coords(np.arange(4).reshape(-1,1)).map1(1,lambda x:0.1*x,0)
-        Coords([[ 0. ,  0. ,  0. ],
-                [ 1. ,  0.1,  0. ],
-                [ 2. ,  0.2,  0. ],
-                [ 3. ,  0.3,  0. ]])
+        Coords([[0. , 0. , 0. ],
+                [1. , 0.1, 0. ],
+                [2. , 0.2, 0. ],
+                [3. , 0.3, 0. ]])
 
         """
         if x is None:
@@ -2879,25 +2879,25 @@ class Coords(np.ndarray):
         >>> from .simple import regularGrid
         >>> X = Coords(regularGrid([0.,0.],[1.,1.],[3,3]))
         >>> X.mapd(2,lambda d:np.sqrt(1.5**2-d**2),X[0,0],[0,1])
-        Coords([[[ 0.  ,  0.  ,  1.5 ],
-                 [ 0.33,  0.  ,  1.46],
-                 [ 0.67,  0.  ,  1.34],
-                 [ 1.  ,  0.  ,  1.12]],
+        Coords([[[0.  , 0.  , 1.5 ],
+                 [0.33, 0.  , 1.46],
+                 [0.67, 0.  , 1.34],
+                 [1.  , 0.  , 1.12]],
         <BLANKLINE>
-                [[ 0.  ,  0.33,  1.46],
-                 [ 0.33,  0.33,  1.42],
-                 [ 0.67,  0.33,  1.3 ],
-                 [ 1.  ,  0.33,  1.07]],
+                [[0.  , 0.33, 1.46],
+                 [0.33, 0.33, 1.42],
+                 [0.67, 0.33, 1.3 ],
+                 [1.  , 0.33, 1.07]],
         <BLANKLINE>
-                [[ 0.  ,  0.67,  1.34],
-                 [ 0.33,  0.67,  1.3 ],
-                 [ 0.67,  0.67,  1.17],
-                 [ 1.  ,  0.67,  0.9 ]],
+                [[0.  , 0.67, 1.34],
+                 [0.33, 0.67, 1.3 ],
+                 [0.67, 0.67, 1.17],
+                 [1.  , 0.67, 0.9 ]],
         <BLANKLINE>
-                [[ 0.  ,  1.  ,  1.12],
-                 [ 0.33,  1.  ,  1.07],
-                 [ 0.67,  1.  ,  0.9 ],
-                 [ 1.  ,  1.  ,  0.5 ]]])
+                [[0.  , 1.  , 1.12],
+                 [0.33, 1.  , 1.07],
+                 [0.67, 1.  , 0.9 ],
+                 [1.  , 1.  , 0.5 ]]])
 
         """
         f = self.copy()
@@ -2947,17 +2947,17 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords([[1],[2]]).trl(2,5)
         >>> X
-        Coords([[ 1.,  0.,  5.],
-                [ 2.,  0.,  5.]])
+        Coords([[1., 0., 5.],
+                [2., 0., 5.]])
         >>> X.copyAxes(1,0)
-        Coords([[ 1.,  1.,  5.],
-                [ 2.,  2.,  5.]])
+        Coords([[1., 1., 5.],
+                [2., 2., 5.]])
         >>> X.copyAxes((0,1),(1,0))
-        Coords([[ 0.,  1.,  5.],
-                [ 0.,  2.,  5.]])
+        Coords([[0., 1., 5.],
+                [0., 2., 5.]])
         >>> X.copyAxes((0,1,2),(1,2,0))
-        Coords([[ 0.,  5.,  1.],
-                [ 0.,  5.,  2.]])
+        Coords([[0., 5., 1.],
+                [0., 5., 2.]])
 
         """
         if other is None:
@@ -2987,17 +2987,17 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords(np.arange(6).reshape(-1,3))
         >>> X
-        Coords([[ 0.,  1.,  2.],
-               [ 3.,  4.,  5.]])
+        Coords([[0., 1., 2.],
+                [3., 4., 5.]])
         >>> X.permuteAxes([2,1,0])
-        Coords([[ 2.,  1.,  0.],
-               [ 5.,  4.,  3.]])
+        Coords([[2., 1., 0.],
+                [5., 4., 3.]])
         >>> X.permuteAxes([1,2,0])
-        Coords([[ 1.,  2.,  0.],
-                [ 4.,  5.,  3.]])
+        Coords([[1., 2., 0.],
+                [4., 5., 3.]])
         >>> X.permuteAxes([0,2,2])
-        Coords([[ 0.,  2.,  2.],
-                [ 3.,  5.,  5.]])
+        Coords([[0., 2., 2.],
+                [3., 5., 5.]])
         """
         if len(order) == 3 and min(order) >= 0 and max(order) <= 2:
             return self[..., order]
@@ -3039,15 +3039,15 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords(np.arange(6).reshape(-1,3))
         >>> X
-        Coords([[ 0.,  1.,  2.],
-               [ 3.,  4.,  5.]])
+        Coords([[0., 1., 2.],
+                [3., 4., 5.]])
         >>> X.swapAxes(2,0)
-        Coords([[ 2.,  1.,  0.],
-               [ 5.,  4.,  3.]])
+        Coords([[2., 1., 0.],
+                [5., 4., 3.]])
         >>> X.swapaxes(1,0)
-        array([[ 0.,  3.],
-               [ 1.,  4.],
-               [ 2.,  5.]])
+        array([[0., 3.],
+               [1., 4.],
+               [2., 5.]])
         """
         order = [0, 1, 2]
         order[i], order[j] = j, i
@@ -3080,15 +3080,15 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords('0123')
         >>> X
-        Coords([[ 0.,  0.,  0.],
-                [ 1.,  0.,  0.],
-                [ 1.,  1.,  0.],
-                [ 0.,  1.,  0.]])
+        Coords([[0., 0., 0.],
+                [1., 0., 0.],
+                [1., 1., 0.],
+                [0., 1., 0.]])
         >>> X.rollAxes(1)
-        Coords([[ 0.,  0.,  0.],
-                [ 0.,  1.,  0.],
-                [ 0.,  1.,  1.],
-                [ 0.,  0.,  1.]])
+        Coords([[0., 0., 0.],
+                [0., 1., 0.],
+                [0., 1., 1.],
+                [0., 0., 1.]])
         >>> X.rotate(120,axis=[1.,1.,1.])
         Coords([[ 0.,  0.,  0.],
                 [-0.,  1., -0.],
@@ -3133,11 +3133,11 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords(np.arange(6).reshape(2,3))
         >>> X.projectOnPlane(0,P=[2.5,0.,0.])
-        Coords([[ 2.5,  1. ,  2. ],
-                [ 2.5,  4. ,  5. ]])
+        Coords([[2.5, 1. , 2. ],
+                [2.5, 4. , 5. ]])
         >>> X.projectOnPlane([1.,1.,0.])
-        Coords([[-0.5,  0.5,  2. ],
-                [-0.5,  0.5,  5. ]])
+        Coords([[-0.5, 0.5, 2. ],
+                [-0.5, 0.5, 5. ]])
         """
         x = self.reshape(-1, 3).copy()
         P = Coords(P).reshape(-1, 3)
@@ -3182,13 +3182,13 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords([[x,x,1.] for x in range(1,4)])
         >>> X
-        Coords([[ 1.,  1.,  1.],
-               [ 2.,  2.,  1.],
-               [ 3.,  3.,  1.]])
+        Coords([[1., 1., 1.],
+                [2., 2., 1.],
+                [3., 3., 1.]])
         >>> X.projectOnSphere()
-        Coords([[ 0.58,  0.58,  0.58],
-               [ 0.67,  0.67,  0.33],
-               [ 0.69,  0.69,  0.23]])
+        Coords([[0.58, 0.58, 0.58],
+                [0.67, 0.67, 0.33],
+                [0.69, 0.69, 0.23]])
 
         """
         d = self.distanceFromPoint(center)
@@ -3232,13 +3232,13 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords([[x,x,1.] for x in range(1,4)])
         >>> X
-        Coords([[ 1.,  1.,  1.],
-               [ 2.,  2.,  1.],
-               [ 3.,  3.,  1.]])
+        Coords([[1., 1., 1.],
+                [2., 2., 1.],
+                [3., 3., 1.]])
         >>> X.projectOnCylinder()
-        Coords([[ 1.  ,  0.71,  0.71],
-               [ 2.  ,  0.89,  0.45],
-               [ 3.  ,  0.95,  0.32]])
+        Coords([[1.  , 0.71, 0.71],
+                [2.  , 0.89, 0.45],
+                [3.  , 0.95, 0.32]])
         """
         d = self.distanceFromLine(center, at.unitVector(dir))
         s = radius / d
@@ -3303,10 +3303,10 @@ class Coords(np.ndarray):
         >>> S = simple.sphere().scale(2).trl([0.,0.,0.2])
         >>> x = pattern('0123')
         >>> print(x)
-        [[ 0. 0. 0.]
-         [ 1. 0. 0.]
-         [ 1. 1. 0.]
-         [ 0. 1. 0.]]
+        [[0. 0. 0.]
+         [1. 0. 0.]
+         [1. 1. 0.]
+         [0. 1. 0.]]
         >>> xp = x.projectOnSurface(S,[0.,0.,1.])
         >>> print(xp)
         [[ 0.    0.   -1.8 ]
@@ -3447,18 +3447,18 @@ class Coords(np.ndarray):
         Examples
         --------
         >>> Coords([0.,0.,0.]).replicate(4,1,1.2)
-        Coords([[ 0. ,  0. ,  0. ],
-                [ 0. ,  1.2,  0. ],
-                [ 0. ,  2.4,  0. ],
-                [ 0. ,  3.6,  0. ]])
+        Coords([[0. , 0. , 0. ],
+                [0. , 1.2, 0. ],
+                [0. , 2.4, 0. ],
+                [0. , 3.6, 0. ]])
         >>> Coords([0.]).replicate(3,0).replicate(2,1)
-        Coords([[[ 0.,  0.,  0.],
-                 [ 1.,  0.,  0.],
-                 [ 2.,  0.,  0.]],
+        Coords([[[0., 0., 0.],
+                 [1., 0., 0.],
+                 [2., 0., 0.]],
         <BLANKLINE>
-                [[ 0.,  1.,  0.],
-                 [ 1.,  1.,  0.],
-                 [ 2.,  1.,  0.]]])
+                [[0., 1., 0.],
+                 [1., 1., 0.],
+                 [2., 1., 0.]]])
 
         """
         n = int(n)
@@ -3493,7 +3493,7 @@ class Coords(np.ndarray):
         Examples
         --------
         >>> Coords(np.arange(6).reshape(2,3)).split()
-        [Coords([ 0.,  1.,  2.]), Coords([ 3.,  4.,  5.])]
+        [Coords([0., 1., 2.]), Coords([3., 4., 5.])]
         """
         if self.ndim < 2:
             raise ValueError("Can only split arrays with dim >= 2")
@@ -3575,12 +3575,12 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords([[5,3,0],[2,4,3],[2,3,3],[5,6,2]])
         >>> print(*X.boxes())
-        [ 0.5  1.5 -1.5] [ 3.  3.  3.] [2 2 2]
+        [ 0.5  1.5 -1.5] [3.  3.  3.] [2 2 2]
         >>> print(* X.boxes(shift=0.1))
-        [ 1.7  2.7 -0.3] [ 3.  3.  3.] [2 2 2]
+        [ 1.7  2.7 -0.3] [3.  3.  3.] [2 2 2]
         >>> X = Coords([[1.,1.,0.],[1.001,1.,0.],[1.1,1.,0.]])
         >>> print(*X.boxes())
-        [ 0.98  0.98 -0.02] [ 0.03  0.03  0.03] [4 1 1]
+        [ 0.98  0.98 -0.02] [0.03  0.03  0.03] [4 1 1]
         """
         # serialize points
         x = self.reshape(-1, 3)
@@ -3694,8 +3694,8 @@ class Coords(np.ndarray):
         >>> X = Coords([[1.,1.,0.],[1.001,1.,0.],[1.1,1.,0.]])
         >>> x,e = X.fuse(atol=0.01)
         >>> print(x)
-        [[ 1.  1.  0. ]
-         [ 1.1 1.  0. ]]
+        [[1.  1.  0. ]
+         [1.1 1.  0. ]]
         >>> print(e)
         [0 0 1]
         >>> np.allclose(X,x[e],atol=0.01)
@@ -3782,9 +3782,9 @@ class Coords(np.ndarray):
         --------
         >>> X = Coords([[1.,1.,0.],[1.001,1.,0.],[1.1,1.,0.]])
         >>> print(X.adjust(atol=0.01))
-        [[ 1.  1.  0. ]
-         [ 1.  1.  0. ]
-         [ 1.1 1.  0. ]]
+        [[1.  1.  0. ]
+         [1.  1.  0. ]
+         [1.1 1.  0. ]]
 
         """
         coords, index = self.fuse(**kargs)
@@ -3917,10 +3917,10 @@ class Coords(np.ndarray):
         >>> X = Coords([[1],[2]])
         >>> Y = Coords([[3],[4]])
         >>> X.append(Y)
-        Coords([[ 1.,  0.,  0.],
-               [ 2.,  0.,  0.],
-               [ 3.,  0.,  0.],
-               [ 4.,  0.,  0.]])
+        Coords([[1., 0., 0.],
+                [2., 0., 0.],
+                [3., 0., 0.],
+                [4., 0., 0.]])
         """
         return Coords(np.append(self, coords, axis=0))
 
@@ -3968,27 +3968,27 @@ class Coords(np.ndarray):
         >>> X = Coords([1.,1.,0.])
         >>> Y = Coords([[2.,2.,0.],[3.,3.,0.]])
         >>> print(Coords.concatenate([X,Y]))
-        [[ 1. 1. 0.]
-         [ 2. 2. 0.]
-         [ 3. 3. 0.]]
+        [[1. 1. 0.]
+         [2. 2. 0.]
+         [3. 3. 0.]]
         >>> print(Coords.concatenate([X,X]))
-        [[ 1. 1. 0.]
-         [ 1. 1. 0.]]
+        [[1. 1. 0.]
+         [1. 1. 0.]]
         >>> print(Coords.concatenate([X]))
-        [[ 1. 1. 0.]]
+        [[1. 1. 0.]]
         >>> print(Coords.concatenate([Y]))
-        [[ 2. 2. 0.]
-         [ 3. 3. 0.]]
+        [[2. 2. 0.]
+         [3. 3. 0.]]
         >>> print(X.concatenate([Y]))
-        [[ 2. 2. 0.]
-         [ 3. 3. 0.]]
+        [[2. 2. 0.]
+         [3. 3. 0.]]
         >>> Coords.concatenate([])
         Coords([], shape=(0, 3))
         >>> Coords.concatenate([[Y],[Y]],axis=1)
-        Coords([[[ 2.,  2.,  0.],
-                [ 3.,  3.,  0.],
-                [ 2.,  2.,  0.],
-                [ 3.,  3.,  0.]]])
+        Coords([[[2., 2., 0.],
+                 [3., 3., 0.],
+                 [2., 2., 0.],
+                 [3., 3., 0.]]])
         """
         L2 = np.atleast_2d(*L)
         if len(L2) == 0 or max([len(x) for x in L2]) == 0:
@@ -4042,13 +4042,13 @@ class Coords(np.ndarray):
         Examples
         --------
         >>> Coords.fromstring('4 0 0 3 1 2 6 5 7')
-        Coords([[ 4.,  0.,  0.],
-               [ 3.,  1.,  2.],
-               [ 6.,  5.,  7.]])
+        Coords([[4., 0., 0.],
+                [3., 1., 2.],
+                [6., 5., 7.]])
         >>> Coords.fromstring('1 2 3 4 5 6',ndim=2)
-        Coords([[ 1.,  2.,  0.],
-               [ 3.,  4.,  0.],
-               [ 5.,  6.,  0.]])
+        Coords([[1., 2., 0.],
+                [3., 4., 0.],
+                [5., 6., 0.]])
 
         """
         x = np.fromstring(s, dtype=at.Float, sep=sep, count=count)
@@ -4132,21 +4132,21 @@ class Coords(np.ndarray):
         >>> X = Coords([0])
         >>> Y = Coords([1])
         >>> X.interpolate(Y,4)
-        Coords([[ 0.  ,  0.  ,  0.  ],
-                [ 0.25,  0.  ,  0.  ],
-                [ 0.5 ,  0.  ,  0.  ],
-                [ 0.75,  0.  ,  0.  ],
-                [ 1.  ,  0.  ,  0.  ]])
+        Coords([[0.  , 0.  , 0.  ],
+                [0.25, 0.  , 0.  ],
+                [0.5 , 0.  , 0.  ],
+                [0.75, 0.  , 0.  ],
+                [1.  , 0.  , 0.  ]])
         >>> X.interpolate(Y,[-0.1, 0.5, 1.25])
-        Coords([[-0.1 ,  0.  ,  0.  ],
-                [ 0.5 ,  0.  ,  0.  ],
-                [ 1.25,  0.  ,  0.  ]])
+        Coords([[-0.1 , 0.  , 0.  ],
+                [ 0.5 , 0.  , 0.  ],
+                [ 1.25, 0.  , 0.  ]])
         >>> X.interpolate(Y,(4,0.3,0.2))
-        Coords([[ 0.  ,  0.  ,  0.  ],
-                [ 0.21,  0.  ,  0.  ],
-                [ 0.47,  0.  ,  0.  ],
-                [ 0.75,  0.  ,  0.  ],
-                [ 1.  ,  0.  ,  0.  ]])
+        Coords([[0.  , 0.  , 0.  ],
+                [0.21, 0.  , 0.  ],
+                [0.47, 0.  , 0.  ],
+                [0.75, 0.  , 0.  ],
+                [1.  , 0.  , 0.  ]])
 
         """
         if self.shape != X.shape:
@@ -4349,8 +4349,8 @@ def bboxIntersection(A, B):
     degenerates into a line segment parallel to the x-axis:
 
     >>> bboxIntersection(A,B)
-    Coords([[ 0.,  1.,  0.],
-            [ 2.,  1.,  0.]])
+    Coords([[0., 1., 0.],
+            [2., 1., 0.]])
 
     The bounding boxes of A and C do not intersect:
 
@@ -4380,7 +4380,7 @@ def origin():
     Exmaples
     --------
     >>> origin()
-    Coords([ 0.,  0.,  0.])
+    Coords([0., 0., 0.])
 
     """
     return Coords(np.zeros((3)))
@@ -4451,15 +4451,15 @@ def pattern(s, aslist=False):
     Examples
     --------
     >>> pattern('0123')
-    Coords([[ 0.,  0.,  0.],
-            [ 1.,  0.,  0.],
-            [ 1.,  1.,  0.],
-            [ 0.,  1.,  0.]])
+    Coords([[0., 0., 0.],
+            [1., 0., 0.],
+            [1., 1., 0.],
+            [0., 1., 0.]])
     >>> pattern('2'*4)
-    Coords([[ 0.,  1.,  0.],
-            [ 0.,  2.,  0.],
-            [ 0.,  3.,  0.],
-            [ 0.,  4.,  0.]])
+    Coords([[0., 1., 0.],
+            [0., 2., 0.],
+            [0., 3., 0.],
+            [0., 4., 0.]])
     """
     x = y = z = 0
     L = []
@@ -4543,13 +4543,13 @@ def xpattern(s, nplex=1):
     Examples
     --------
     >>> print(xpattern('.12.34',3))
-    [[[ 0. 0. 0.]
-      [ 1. 0. 0.]
-      [ 1. 1. 0.]]
+    [[[0. 0. 0.]
+      [1. 0. 0.]
+      [1. 1. 0.]]
     <BLANKLINE>
-     [[ 1. 1. 0.]
-      [ 0. 1. 0.]
-      [ 0. 0. 0.]]]
+     [[1. 1. 0.]
+      [0. 1. 0.]
+      [0. 0. 0.]]]
     """
     x = Coords(pattern(s))
     try:

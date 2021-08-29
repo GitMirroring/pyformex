@@ -97,26 +97,26 @@ def saneColor(color=None):
     !! Note that a single color can not be specified as integer RGB values.
     A single list of integers will be interpreted as a color index !
     Turning the single color into a list with one item will work though.
-    [[ 0, 0, 255 ]] will be the same as [ 'blue' ], while
-    [ 0,0,255 ] would be a color index with 3 values.
+    [[0, 0, 255]] will be the same as ['blue'], while
+    [0, 0, 255] would be a color index with 3 values.
 
     Examples
     --------
     >>> print(saneColor('red'))
-    [ 1.  0.  0.]
+    [1.  0.  0.]
     >>> print(saneColor('grey90'))
-    [ 0.9  0.9  0.9]
+    [0.9  0.9  0.9]
     >>> saneColor(['red', 'green', 'blue'])
-    array([[ 1.,  0.,  0.],
-           [ 0.,  1.,  0.],
-           [ 0.,  0.,  1.]])
+    array([[1.,  0.,  0.],
+           [0.,  1.,  0.],
+           [0.,  0.,  1.]])
     >>> saneColor([['red', 'green', 'blue'], ['cyan', 'magenta', 'yellow']])
-    array([[[ 1.,  0.,  0.],
-            [ 0.,  1.,  0.],
-            [ 0.,  0.,  1.]],
-           [[ 0.,  1.,  1.],
-            [ 1.,  0.,  1.],
-            [ 1.,  1.,  0.]]])
+    array([[[1.,  0.,  0.],
+            [0.,  1.,  0.],
+            [0.,  0.,  1.]],
+           [[0.,  1.,  1.],
+            [1.,  0.,  1.],
+            [1.,  1.,  0.]]])
 
     """
     if color is None:

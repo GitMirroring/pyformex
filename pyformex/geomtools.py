@@ -181,17 +181,17 @@ class Lines(object):
 
     >>> L = Lines([[[2.,0.,0.],[2.,3.,0.]], [[0.,1.,0.],[1.,1.,0.]]])
     >>> print(L.p)
-    [[ 2.  0.  0.]
-     [ 0.  1.  0.]]
+    [[2.  0.  0.]
+     [0.  1.  0.]]
     >>> print(L.n)
-    [[ 0.  3.  0.]
-     [ 1.  0.  0.]]
+    [[0.  3.  0.]
+     [1.  0.  0.]]
     >>> L.coords
-    Coords([[[ 2.,  0.,  0.],
-             [ 2.,  3.,  0.]],
+    Coords([[[2.,  0.,  0.],
+             [2.,  3.,  0.]],
     <BLANKLINE>
-            [[ 0.,  1.,  0.],
-             [ 1.,  1.,  0.]]])
+            [[0.,  1.,  0.],
+             [1.,  1.,  0.]]])
 
     Create the same Lines from one point and a vector.
 
@@ -367,41 +367,41 @@ def intersectLineWithLine(q1, m1, q2, m2, mode='all', times=False):
     >>> p,n = [[2.,0.,0.],[0.,0.,0.]], [[0.,1.,0.],[0.,0.,1.]]
     >>> x1,x2 = intersectLineWithLine(q,m,p,n)
     >>> print(x1)
-    [[[  2.  0.  0.]
-      [  0.  0.  0.]]
+    [[[ 2.  0.  0.]
+      [ 0.  0.  0.]]
     <BLANKLINE>
-     [[  2.  2.  1.]
-      [  0.  0.  1.]]
+     [[ 2.  2.  1.]
+      [ 0.  0.  1.]]
     <BLANKLINE>
-     [[ nan nan nan]
-      [  0.  0.  3.]]]
+     [[nan nan nan]
+      [ 0.  0.  3.]]]
     >>> print(x2)
-    [[[  2.  0.  0.]
-      [  0.  0.  0.]]
+    [[[ 2.  0.  0.]
+      [ 0.  0.  0.]]
     <BLANKLINE>
-     [[  2.  2.  0.]
-      [  0.  0.  1.]]
+     [[ 2.  2.  0.]
+      [ 0.  0.  1.]]
     <BLANKLINE>
-     [[ nan nan nan]
-      [  0.  0.  3.]]]
+     [[nan nan nan]
+      [ 0.  0.  3.]]]
 
     >>> x1,x2 = intersectLineWithLine(q[:2],m[:2],p,n,mode='pair')
     >>> print(x1)
-    [[ 2. 0. 0.]
-     [ 0. 0. 1.]]
+    [[2. 0. 0.]
+     [0. 0. 1.]]
     >>> print(x2)
-    [[ 2. 0. 0.]
-     [ 0. 0. 1.]]
+    [[2. 0. 0.]
+     [0. 0. 1.]]
 
     >>> t1,t2 = intersectLineWithLine(q,m,p,n,times=True)
     >>> print(t1)
-    [[  2. -0.]
-     [  2. -0.]
-     [ nan -0.]]
+    [[ 2. -0.]
+     [ 2. -0.]
+     [nan -0.]]
     >>> print(t2)
-    [[ -0. -0.]
-     [  2.  1.]
-     [ nan  3.]]
+    [[-0. -0.]
+     [ 2.  1.]
+     [nan  3.]]
 
     >>> t1,t2 = intersectLineWithLine(q[:2],m[:2],p,n,mode='pair',times=True)
     >>> print(t1)
@@ -486,23 +486,23 @@ def intersectLineWithPlane(q, m, p, n, mode='all', times=False):
 
     >>> t = intersectLineWithPlane(q,m,p,n,times=True)
     >>> print(t)
-    [[  2.  3.]
-     [  1.  2.]
-     [ inf  0.]]
+    [[ 2.  3.]
+     [ 1.  2.]
+     [inf  0.]]
     >>> x = intersectLineWithPlane(q,m,p,n)
     >>> print(x)
-    [[[  2.  0.  0.]
-      [  3.  0.  0.]]
+    [[[ 2.  0.  0.]
+      [ 3.  0.  0.]]
     <BLANKLINE>
-     [[  0.  2.  0.]
-      [  0.  3.  0.]]
+     [[ 0.  2.  0.]
+      [ 0.  3.  0.]]
     <BLANKLINE>
-     [[ nan nan inf]
-      [  0.  0.  3.]]]
+     [[nan nan inf]
+      [ 0.  0.  3.]]]
     >>> x = intersectLineWithPlane(q[:2],m[:2],p,n,mode='pair')
     >>> print(x)
-    [[ 2. 0. 0.]
-     [ 0. 3. 0.]]
+    [[2. 0. 0.]
+     [0. 3. 0.]]
 
     """
     q = at.checkArray(q, (-1, 3), 'f', 'i')
@@ -609,10 +609,10 @@ def intersectSegmentWithPlane(s, p, n, mode='all', atol=0., returns='x'):
 
     >>> x, ind = intersectSegmentWithPlane(X, P[:2], n[:2], returns='xi')
     >>> print(x)
-    [[ 0.3  0.   0. ]
-     [ 1.   0.5  0. ]
-     [ 0.3  0.3  0. ]
-     [ 0.5  0.5  0. ]]
+    [[0.3  0.   0. ]
+     [1.   0.5  0. ]
+     [0.3  0.3  0. ]
+     [0.5  0.5  0. ]]
     >>> print(ind)
     [[0 0]
      [1 1]
@@ -623,8 +623,8 @@ def intersectSegmentWithPlane(s, p, n, mode='all', atol=0., returns='x'):
 
     >>> x, ind = intersectSegmentWithPlane(X, P, n, mode='pair', returns='xi')
     >>> print(x)
-    [[ 0.3  0.   0. ]
-     [ 1.   0.5  0. ]]
+    [[0.3  0.   0. ]
+     [1.   0.5  0. ]]
     >>> print(ind)
     [0 1]
 
@@ -725,9 +725,9 @@ def intersectLineWithTriangle(T, p, p1, method='line', atol=1.e-5):
     ...             ])
     >>> P, ind = intersectLineWithTriangle(T, L[:,0,:], L[:,1,:])
     >>> print(P)
-    [[ 0.   0.   0. ]
-     [ 0.5  0.5  0. ]
-     [ 0.2  0.7  0. ]]
+    [[0.   0.   0. ]
+     [0.5  0.5  0. ]
+     [0.2  0.7  0. ]]
     >>> print(ind)
     [[0 0 0]
      [0 0 1]
@@ -737,8 +737,8 @@ def intersectLineWithTriangle(T, p, p1, method='line', atol=1.e-5):
     >>> P, ind = intersectLineWithTriangle(T, L[:,0,:], L[:,1,:],
     ...          method='ray')
     >>> print(P)
-    [[ 0.   0.   0. ]
-     [ 0.2  0.7  0. ]]
+    [[0.   0.   0. ]
+     [0.2  0.7  0. ]]
     >>> print(ind)
     [[0 0 0]
      [0 0 1]
@@ -746,7 +746,7 @@ def intersectLineWithTriangle(T, p, p1, method='line', atol=1.e-5):
     >>> P, ind = intersectLineWithTriangle(T, L[:,0,:], L[:,1,:],
     ...          method='segment')
     >>> print(P)
-    [[ 0.  0.  0.]]
+    [[0.  0.  0.]]
     >>> print(ind)
     [[0 0 0]
      [0 0 1]]
@@ -1045,17 +1045,17 @@ def projectPointOnPlane(X, p, n, mode='all'):
     >>> X = Coords([[0.,1.,0.],[3.,0.,0.],[4.,3.,0.]])
     >>> p,n = [[2.,0.,0.],[0.,1.,0.]], [[1.,0.,0.],[0.,1.,0.]]
     >>> print(projectPointOnPlane(X,p,n))
-    [[[ 2. 1. 0.]
-      [ 0. 1. 0.]]
+    [[[2. 1. 0.]
+      [0. 1. 0.]]
     <BLANKLINE>
-     [[ 2. 0. 0.]
-      [ 3. 1. 0.]]
+     [[2. 0. 0.]
+      [3. 1. 0.]]
     <BLANKLINE>
-     [[ 2. 3. 0.]
-      [ 4. 1. 0.]]]
+     [[2. 3. 0.]
+      [4. 1. 0.]]]
     >>> print(projectPointOnPlane(X[:2],p,n,mode='pair'))
-    [[ 2. 1. 0.]
-     [ 3. 1. 0.]]
+    [[2. 1. 0.]
+     [3. 1. 0.]]
 
     """
     X = np.asarray(X).reshape(-1, 3)
@@ -1089,7 +1089,7 @@ def projectPointOnPlaneTimes(X, p, n, mode='all'):
      [-1.  1.]
      [-2. -2.]]
     >>> print(projectPointOnPlaneTimes(X[:2],p,n,mode='pair'))
-    [ 2. 1.]
+    [2. 1.]
 
     """
     if mode == 'all':
@@ -1121,17 +1121,17 @@ def projectPointOnLine(X, p, n, mode='all'):
     >>> X = Coords([[0.,1.,0.],[3.,0.,0.],[4.,3.,0.]])
     >>> p,n = [[2.,0.,0.],[0.,1.,0.]], [[0.,2.,0.],[1.,0.,0.]]
     >>> print(projectPointOnLine(X,p,n))
-    [[[ 2. 1. 0.]
-      [ 0. 1. 0.]]
+    [[[2. 1. 0.]
+      [0. 1. 0.]]
     <BLANKLINE>
-     [[ 2. 0. 0.]
-      [ 3. 1. 0.]]
+     [[2. 0. 0.]
+      [3. 1. 0.]]
     <BLANKLINE>
-     [[ 2. 3. 0.]
-      [ 4. 1. 0.]]]
+     [[2. 3. 0.]
+      [4. 1. 0.]]]
     >>> print(projectPointOnLine(X[:2],p,n,mode='pair'))
-    [[ 2. 1. 0.]
-     [ 3. 1. 0.]]
+    [[2. 1. 0.]
+     [3. 1. 0.]]
 
     """
     X = np.asarray(X).reshape(-1, 3)
@@ -1159,11 +1159,11 @@ def projectPointOnLineTimes(X, p, n, mode='all'):
     >>> X = Coords([[0.,1.,0.],[3.,0.,0.],[4.,3.,0.]])
     >>> p,n = [[2.,0.,0.],[0.,1.,0.]], [[0.,1.,0.],[1.,0.,0.]]
     >>> print(projectPointOnLineTimes(X,p,n))
-    [[ 1. 0.]
-     [ 0. 3.]
-     [ 3. 4.]]
+    [[1. 0.]
+     [0. 3.]
+     [3. 4.]]
     >>> print(projectPointOnLineTimes(X[:2],p,n,mode='pair'))
-    [ 1. 3.]
+    [1. 3.]
 
     """
     if mode == 'all':
@@ -1209,18 +1209,18 @@ def distanceFromLine(X, lines, mode='all'):
     >>> X = Coords([[0.,1.,0.],[3.,0.,0.],[4.,3.,0.]])
     >>> L = Lines(([[2.,0.,0.],[0.,1.,0.]], [[0.,3.,0.],[1.,0.,0.]]))
     >>> print(distanceFromLine(X,L))
-    [[ 2. 0.]
-     [ 1. 1.]
-     [ 2. 2.]]
+    [[2. 0.]
+     [1. 1.]
+     [2. 2.]]
     >>> print(distanceFromLine(X[:2],L,mode='pair'))
-    [ 2. 1.]
+    [2. 1.]
     >>> L = Lines(([[[2.,0.,0.],[2.,2.,0.]], [[0.,1.,0.],[1.,1.,0.]]]))
     >>> print(distanceFromLine(X,L))
-    [[ 2. 0.]
-     [ 1. 1.]
-     [ 2. 2.]]
+    [[2. 0.]
+     [1. 1.]
+     [2. 2.]]
     >>> print(distanceFromLine(X[:2],L,mode='pair'))
-    [ 2. 1.]
+    [2. 1.]
 
     """
     lines = Lines(lines)
@@ -1444,7 +1444,7 @@ def hexVolume(x):
     >>> from pyformex.elements import Hex8
     >>> X = Coords(Hex8.vertices).reshape(-1,8,3)
     >>> print(hexVolume(X))
-    [ 1.]
+    [1.]
 
     """
     x = at.checkArray(x, shape=(-1, 8, 3), kind='f')
@@ -1848,12 +1848,12 @@ def triangleInCircle(x):
     >>> from pyformex.formex import Formex
     >>> X = Formex(Coords([1.,0.,0.])).rosette(3,120.)
     >>> print(X)
-    {[1.0,0.0,0.0], [-0.5,0.866025,0.0], [-0.5,-0.866025,0.0]}
+    {[1.0,0.0,0.0], [-0.5,0.8660254,0.0], [-0.5,-0.8660254,0.0]}
     >>> radius, center, normal = triangleInCircle(X.coords.reshape(-1,3,3))
     >>> print(radius)
-    [ 0.5]
+    [0.5]
     >>> print(center)
-    [[ 0. 0. 0.]]
+    [[0. 0. 0.]]
 
     """
     at.checkArray(x, shape=(-1, 3, 3))
@@ -2134,20 +2134,20 @@ def baryCoords(S, P):
     >>> S = Coords('.1.6.4').reshape(3,2,3)
     >>> P = Coords([[[0,0,0],[0.2,0.2,0],[0.5,0.5,0],[0.5,0.7,0]]])
     >>> baryCoords(S,P)
-    array([[[ 1. ,  0. ],
-            [ 0.8,  0.2],
-            [ 0.5,  0.5],
-            [ 0.5,  0.5]],
+    array([[[1. ,  0. ],
+            [0.8,  0.2],
+            [0.5,  0.5],
+            [0.5,  0.5]],
     <BLANKLINE>
-           [[ 0.5,  0.5],
-            [ 0.5,  0.5],
-            [ 0.5,  0.5],
-            [ 0.4,  0.6]],
+           [[0.5,  0.5],
+            [0.5,  0.5],
+            [0.5,  0.5],
+            [0.4,  0.6]],
     <BLANKLINE>
-           [[ 0. ,  1. ],
-            [ 0.2,  0.8],
-            [ 0.5,  0.5],
-            [ 0.7,  0.3]]])
+           [[0. ,  1. ],
+            [0.2,  0.8],
+            [0.5,  0.5],
+            [0.7,  0.3]]])
     >>> S1 = Coords('016').reshape(1,3,3)
     >>> baryCoords(S1,P)
     array([[[ 1. ,  0. ,  0. ],

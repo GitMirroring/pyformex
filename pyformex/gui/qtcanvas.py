@@ -197,6 +197,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     positional arguments are passed to the QtOpenGL.QGLWidget constructor,
     while the keyword arguments are passed to the canvas.Canvas constructor.
     """
+    _exclude_members_ = ['Communicate']
+
     cursor_shape = {'default': QtCore.Qt.ArrowCursor,
                      'pick': QtCore.Qt.CrossCursor,
                      'draw': QtCore.Qt.CrossCursor,

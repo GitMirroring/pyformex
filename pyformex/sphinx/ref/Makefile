@@ -34,36 +34,38 @@
 # of Sphinx are not yet powerful enough.
 #
 
-COREMODULES= adjacency apps arraytools attributes \
-  candy cmdtools collection colors config connectivity coords coordsys \
-  elements field fileread filewrite flatkeydb formex \
-  geometry geomfile geomtools inertia \
-  main mesh multi mydict olist options path process project \
-  saveload script simple software startup \
-  timer track trisurface utils varray
-# sendmail currently fails
-GUIMODULES= $(addprefix gui., \
-  appMenu colorscale dialogs draw drawlock guifunc guimain \
-  image menu pyconsole qtcanvas qtgl qtutils signals\
-  toolbar viewport views widgets \
-  )
-# DO NOT ADD matrix HERE
-OPENGLMODULES= $(addprefix opengl., \
-  actors camera canvas canvas_settings decors drawable  \
-  matrix objectdialog renderer sanitize scene shader \
-  textext texture \
-  )
-PLUGINMODULES= $(addprefix plugins., \
-  bifmesh \
-  cameratools ccxdat ccxinp curve datareader dicomstack dxf \
-  fe fe_abq fe_post flavia \
-  imagearray isopar isosurface lima mesh_io neu_exp nurbs objects \
-  partition plot2d polygon polynomial \
-  postproc properties pyformex_gts section2d sectionize \
-  tetgen tools turtle units web webgl \
-  )
+AUTOMODULES= coords formex mesh arraytools script gui.draw colors
 
-AUTOREF= $(COREMODULES) $(GUIMODULES) $(OPENGLMODULES) $(PLUGINMODULES)
+COREMODULES= adjacency apps attributes \
+    candy cmdtools collection config connectivity coords coordsys \
+    elements field fileread filewrite flatkeydb \
+    geometry geomfile geomtools inertia \
+    main multi mydict olist options path process project \
+    saveload script simple software startup \
+    timer track trisurface utils varray
+# sendmail currently fails
+
+GUIMODULES= $(addprefix gui., \
+    appMenu colorscale dialogs drawlock guifunc guimain \
+    image menu pyconsole qtcanvas qtgl qtutils signals\
+    toolbar viewport views widgets \
+    )
+OPENGLMODULES= $(addprefix opengl., \
+    actors camera canvas canvas_settings decors drawable  \
+    matrix objectdialog renderer sanitize scene shader \
+    textext texture \
+    )
+PLUGINMODULES= $(addprefix plugins., \
+    bifmesh \
+    cameratools ccxdat ccxinp curve datareader dicomstack dxf \
+    fe fe_abq fe_post flavia \
+    imagearray isopar isosurface lima mesh_io neu_exp nurbs objects \
+    partition plot2d polygon polynomial \
+    postproc properties pyformex_gts section2d sectionize \
+    tetgen tools turtle units web webgl \
+    )
+
+AUTOREF= $(AUTOMODULES) $(COREMODULES) $(GUIMODULES) $(OPENGLMODULES) $(PLUGINMODULES)
 AUTOSRC= $(addsuffix .rst, ${AUTOREF})
 
 MANUALREF = matrix

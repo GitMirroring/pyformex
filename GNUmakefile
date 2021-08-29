@@ -398,7 +398,7 @@ stats:
 
 # Create the Sphinx documentation
 htmldoc:
-	make -C ${SPHINXDIR} html
+	make -C ${SPHINXDIR} html | tee htmldoc.log
 
 #latexpdf:
 #	make -C ${SPHINXDIR} latexpdf

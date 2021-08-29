@@ -312,33 +312,15 @@ def save2zip(zipf, namedict):
     """
     from numpy.lib import format
 
-    if sys.version_info >= (3, 6):
-        # Since Python 3.6 it is possible to write directly to a ZIP file.
-        def write_text(val, fname, zipf):
-            force_zip64 = len(val) >= 2**30
-            with zipf.open(fname, 'w', force_zip64=force_zip64) as fil:
-                fil.write(val)
-
-        def write_array(val, fname, zipf):
-            force_zip64 = val.nbytes >= 2**30
-            with zipf.open(fname, 'w', force_zip64=force_zip64) as fil:
-                format.write_array(fil, val)
-    else:
-        # First write to a tempfile, then store tempfile in the zipf
-        def write_text(val, fname, zipf):
-            fil = utils.TempFile(prefix='pyformex-', suffix='.tmp')
+    def write_text(val, fname, zipf):
+        force_zip64 = len(val) >= 2**30
+        with zipf.open(fname, 'w', force_zip64=force_zip64) as fil:
             fil.write(val)
-            fil.flush()
-            zipf.write(fil.path, arcname=fname)
-            fil.close()
 
-        def write_array(val, fname, zipf):
-            fil = utils.TempFile(prefix='pyformex-', suffix='.tmp')
+    def write_array(val, fname, zipf):
+        force_zip64 = val.nbytes >= 2**30
+        with zipf.open(fname, 'w', force_zip64=force_zip64) as fil:
             format.write_array(fil, val)
-            fil.flush()
-            zipf.write(fil.path, arcname=fname)
-            fil.close()
-
 
     for key, val in namedict.items():
         if isinstance(val, str):

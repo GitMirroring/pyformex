@@ -179,26 +179,27 @@ class Geometry(ABC):
     some rules in order for all the above to work properly.
     See `UserGuide`.
 
-
-    Attributes
-    ----------
-    coords: :class:`~coords.Coords`
-        A Coords object that holds the coordinates of the points required
-        to describe the type of geometry.
-    prop: int array
-        Element property numbers. This is a 1-dim int array with length
-        :meth:`nelems`. Each element of the
-        Geometry can thus be assigned an integer value. It is up the
-        the subclass to define if and how its instances are divided into
-        elements, and how to use this element property number.
-    attrib: :class:`~attributes.Attributes`
-        An Attributes object that is primarily used to define persisting
-        drawing attributes (like color) for the Geometry object.
-    fields: OrderedDict
-        A dict with the Fields defined on the object. This atribute only
-        exists when at least one Field has been defined. See :meth:`addField`.
-
     """
+    # REMOVED for new Sphinx
+
+    # Attributes
+    # ----------
+    # coords: :class:`~coords.Coords`
+    #     A Coords object that holds the coordinates of the points required
+    #     to describe the type of geometry.
+    # prop: int array
+    #     Element property numbers. This is a 1-dim int array with length
+    #     :meth:`nelems`. Each element of the
+    #     Geometry can thus be assigned an integer value. It is up the
+    #     the subclass to define if and how its instances are divided into
+    #     elements, and how to use this element property number.
+    # attrib: :class:`~attributes.Attributes`
+    #     An Attributes object that is primarily used to define persisting
+    #     drawing attributes (like color) for the Geometry object.
+    # fields: OrderedDict
+    #     A dict with the Fields defined on the object. This atribute only
+    #     exists when at least one Field has been defined. See :meth:`addField`.
+
     # _attributes_ = [ 'xyz', 'x', 'y', 'z', 'xy', 'xz', 'yz' ]
 
 

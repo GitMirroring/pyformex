@@ -108,10 +108,10 @@ def readOFF(filename):
     >>> writeOFF(f, M)
     >>> coords, elems = readOFF(f)[:2]
     >>> print(coords)
-    [[ 0.  0.  0.]
-     [ 1.  0.  0.]
-     [ 1.  1.  0.]
-     [ 0.  1.  0.]]
+    [[0. 0. 0.]
+     [1. 0. 0.]
+     [1. 1. 0.]
+     [0. 1. 0.]]
     >>> print(elems)
     [[0 1 2]
      [2 3 0]]
@@ -178,10 +178,10 @@ def readOBJ(filename, mplex=None):
     >>> writeOBJ(f, M)
     >>> coords, elems = readOBJ(f)
     >>> print(coords)
-    [[ 0.  0.  0.]
-     [ 1.  0.  0.]
-     [ 1.  1.  0.]
-     [ 0.  1.  0.]]
+    [[0.  0.  0.]
+     [1.  0.  0.]
+     [1.  1.  0.]
+     [0.  1.  0.]]
     >>> print(elems)
     {4: array([[0, 1, 2, 3]])}
     """
@@ -271,10 +271,10 @@ def readPLY(filename, mplex=None):
     >>> writePLY(f, M.coords, {4:M.elems})
     >>> coords, elems = readPLY(f)
     >>> print(coords)
-    [[ 0.  0.  0.]
-     [ 1.  0.  0.]
-     [ 1.  1.  0.]
-     [ 0.  1.  0.]]
+    [[0.  0.  0.]
+     [1.  0.  0.]
+     [1.  1.  0.]
+     [0.  1.  0.]]
     >>> print(elems)
     {4: array([[0, 1, 2, 3]])}
     """
@@ -336,10 +336,10 @@ def readGTS(filename):
     >>> writeGTS(f, M.toSurface())
     >>> coords, edges, faces = readGTS(f)
     >>> print(coords)
-    [[ 0.  0.  0.]
-     [ 1.  0.  0.]
-     [ 1.  1.  0.]
-     [ 0.  1.  0.]]
+    [[0. 0. 0.]
+     [1. 0. 0.]
+     [1. 1. 0.]
+     [0. 1. 0.]]
     >>> print(edges)
     [[0 1]
      [2 0]
@@ -414,31 +414,31 @@ def readSTL(filename):
     >>> writeSTL(f, M.toFormex().coords, binary=True, color=[255,0,0,128])
     >>> coords, normals, color = readSTL(f)
     >>> print(coords)
-    [[[ 0.  0.  0.]
-      [ 1.  0.  0.]
-      [ 1.  1.  0.]]
+    [[[0.  0.  0.]
+      [1.  0.  0.]
+      [1.  1.  0.]]
     <BLANKLINE>
-     [[ 1.  1.  0.]
-      [ 0.  1.  0.]
-      [ 0.  0.  0.]]]
+     [[1.  1.  0.]
+      [0.  1.  0.]
+      [0.  0.  0.]]]
     >>> print(normals)
-    [[ 0.  0.  1.]
-     [ 0.  0.  1.]]
+    [[0.  0.  1.]
+     [0.  0.  1.]]
     >>> print(color)
     (1.0, 0.0, 0.0)
     >>> writeSTL(f, M.toFormex().coords, binary=False)
     >>> coords, normals, color = readSTL(f)
     >>> print(coords)
-    [[[ 0.  0.  0.]
-      [ 1.  0.  0.]
-      [ 1.  1.  0.]]
+    [[[0.  0.  0.]
+      [1.  0.  0.]
+      [1.  1.  0.]]
     <BLANKLINE>
-     [[ 1.  1.  0.]
-      [ 0.  1.  0.]
-      [ 0.  0.  0.]]]
+     [[1.  1.  0.]
+      [0.  1.  0.]
+      [0.  0.  0.]]]
     >>> print(normals)
-    [[ 0.  0.  1.]
-     [ 0.  0.  1.]]
+    [[0.  0.  1.]
+     [0.  0.  1.]]
     """
     filename = Path(filename)
     pf.verbose(1, f"Read STL file {filename.absolute()}")
@@ -901,8 +901,8 @@ def readNEU(filename, return_numbering=False):
      ncoords=64; nelems=27;  nplex=8; eltype=Hex8
     >>> print(M)
     Mesh: nnodes: 64, nelems: 27, nplex: 8, level: 3, eltype: hex8
-      BBox: [ 0.  0.  0.], [ 1.  1.  1.]
-      Size: [ 1.  1.  1.]
+      BBox: [0.  0.  0.], [1.  1.  1.]
+      Size: [1.  1.  1.]
       Volume: 0.999999...
     """
 

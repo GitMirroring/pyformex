@@ -206,13 +206,13 @@ class Mesh(Geometry):
     >>> M = Mesh(coords,elems,eltype='tri3')
     >>> print(M.report())
     Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
-      BBox: [ 0.  0.  0.], [ 1.  1.  0.]
-      Size: [ 1.  1.  0.]
+      BBox: [0.  0.  0.], [1.  1.  0.]
+      Size: [1.  1.  0.]
       Area: 1.0
-      Coords: [[ 0.  0.  0.]
-               [ 1.  0.  0.]
-               [ 1.  1.  0.]
-               [ 0.  1.  0.]]
+      Coords: [[0.  0.  0.]
+               [1.  0.  0.]
+               [1.  1.  0.]
+               [0.  1.  0.]]
       Elems: [[0 1 2]
               [0 2 3]]
     >>> M.nelems(), M.ncoords(), M.nplex(), M.level(), M.elName()
@@ -223,20 +223,20 @@ class Mesh(Geometry):
     >>> M1 = Formex('l:11').toMesh()
     >>> print(M1.report())
     Mesh: nnodes: 3, nelems: 2, nplex: 2, level: 1, eltype: line2
-      BBox: [ 0.  0.  0.], [ 2.  0.  0.]
-      Size: [ 2.  0.  0.]
+      BBox: [0.  0.  0.], [2.  0.  0.]
+      Size: [2.  0.  0.]
       Length: 2.0
-      Coords: [[ 0.  0.  0.]
-               [ 1.  0.  0.]
-               [ 2.  0.  0.]]
+      Coords: [[0.  0.  0.]
+               [1.  0.  0.]
+               [2.  0.  0.]]
       Elems: [[0 1]
               [1 2]]
 
     Indexing returns the full coordinate set of the element(s):
 
     >>> M1[0]
-    Coords([[ 0.,  0.,  0.],
-            [ 1.,  0.,  0.]])
+    Coords([[0.,  0.,  0.],
+            [1.,  0.,  0.]])
 
     The Mesh class inherits from :class:`Geometry` and therefore has
     all the coordinate transform methods defined there readily
@@ -244,9 +244,9 @@ class Mesh(Geometry):
 
     >>> M2 = M1.rotate(90)
     >>> print(M2.coords)
-    [[ 0.  0.  0.]
-     [ 0.  1.  0.]
-     [ 0.  2.  0.]]
+    [[0.  0.  0.]
+     [0.  1.  0.]
+     [0.  2.  0.]]
 
     """
     ###################################################################
@@ -371,8 +371,8 @@ class Mesh(Geometry):
         Line3
         >>> print(M)
         Mesh: nnodes: 3, nelems: 1, nplex: 3, level: 1, eltype: line3
-        BBox: [ 0.  0.  0.], [ 1.  1.  0.]
-        Size: [ 1.  1.  0.]
+        BBox: [0.  0.  0.], [1.  1.  0.]
+        Size: [1.  1.  0.]
         Length: 1.0
 
         One cannot set an element type with nonmatching plexitude:
@@ -736,11 +736,11 @@ class Mesh(Geometry):
         --------
         >>> M = Mesh([[0,0,0],[1,0,0]],[[0,1],[1,0]],eltype='line2')
         >>> M.toFormex()
-        Formex([[[ 0.,  0.,  0.],
-                 [ 1.,  0.,  0.]],
+        Formex([[[0.,  0.,  0.],
+                 [1.,  0.,  0.]],
         <BLANKLINE>
-                [[ 1.,  0.,  0.],
-                 [ 0.,  0.,  0.]]])
+                [[1.,  0.,  0.],
+                 [0.,  0.,  0.]]])
         """
         return Formex(self.coords[self.elems], self.prop, self.elName())
 
@@ -880,12 +880,12 @@ class Mesh(Geometry):
         Examples
         --------
         >>> rectangle(L=3,W=2,nl=3,nw=2).centroids()
-        Coords([[ 0.5,  0.5,  0. ],
-                [ 1.5,  0.5,  0. ],
-                [ 2.5,  0.5,  0. ],
-                [ 0.5,  1.5,  0. ],
-                [ 1.5,  1.5,  0. ],
-                [ 2.5,  1.5,  0. ]])
+        Coords([[0.5,  0.5,  0. ],
+                [1.5,  0.5,  0. ],
+                [2.5,  0.5,  0. ],
+                [0.5,  1.5,  0. ],
+                [1.5,  1.5,  0. ],
+                [2.5,  1.5,  0. ]])
 
         """
         return self.coords[self.elems].mean(axis=1)
@@ -1142,13 +1142,13 @@ class Mesh(Geometry):
         >>> M = Formex('3:.12.34').toMesh()
         >>> print(M.report())
         Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
-          BBox: [ 0.  0.  0.], [ 1.  1.  0.]
-          Size: [ 1.  1.  0.]
+          BBox: [0.  0.  0.], [1.  1.  0.]
+          Size: [1.  1.  0.]
           Area: 1.0
-          Coords: [[ 0.  0.  0.]
-                   [ 1.  0.  0.]
-                   [ 0.  1.  0.]
-                   [ 1.  1.  0.]]
+          Coords: [[0.  0.  0.]
+                   [1.  0.  0.]
+                   [0.  1.  0.]
+                   [1.  1.  0.]]
           Elems: [[0 1 3]
                   [3 2 0]]
         >>> M.getFreeEntities(1)
@@ -2036,10 +2036,10 @@ class Mesh(Geometry):
         >>> M = Mesh(x,[[0,2],[1,4],[4,2]])
         >>> M,ind = M.compact(True)
         >>> print(M.coords)
-        [[ 0. 0. 0.]
-         [ 1. 0. 0.]
-         [ 2. 0. 0.]
-         [ 4. 0. 0.]]
+        [[0. 0. 0.]
+         [1. 0. 0.]
+         [2. 0. 0.]
+         [4. 0. 0.]]
         >>> print(M.elems)
         [[0 2]
          [1 3]
@@ -2047,10 +2047,10 @@ class Mesh(Geometry):
         >>> M = Mesh(x,[[0,2],[1,3],[3,2]])
         >>> M = M.compact()
         >>> print(M.coords)
-        [[ 0. 0. 0.]
-         [ 1. 0. 0.]
-         [ 2. 0. 0.]
-         [ 3. 0. 0.]]
+        [[0. 0. 0.]
+         [1. 0. 0.]
+         [2. 0. 0.]
+         [3. 0. 0.]]
         >>> print(M.elems)
         [[0 2]
          [1 3]
@@ -2435,10 +2435,10 @@ class Mesh(Geometry):
         --------
         >>> M = Mesh(eltype='quad4').convert('tri3')
         >>> M.coords
-        Coords([[ 0.,  0.,  0.],
-                [ 1.,  0.,  0.],
-                [ 1.,  1.,  0.],
-                [ 0.,  1.,  0.]])
+        Coords([[0.,  0.,  0.],
+                [1.,  0.,  0.],
+                [1.,  1.,  0.],
+                [0.,  1.,  0.]])
         >>> M.elems
         Elems([[0, 1, 2],
                [2, 3, 0]], eltype=Tri3)
@@ -2568,22 +2568,22 @@ class Mesh(Geometry):
         >>> M = Mesh(eltype='quad4').subdivide(3,2)
         >>> print(M)
         Mesh: nnodes: 12, nelems: 6, nplex: 4, level: 2, eltype: quad4
-          BBox: [ 0.  0.  0.], [ 1.  1.  0.]
-          Size: [ 1.  1.  0.]
+          BBox: [0.  0.  0.], [1.  1.  0.]
+          Size: [1.  1.  0.]
           Area: 1.0
         >>> print(M.coords)
-        [[ 0.    0.    0.  ]
-         [ 0.33  0.    0.  ]
-         [ 0.67  0.    0.  ]
-         [ 1.    0.    0.  ]
-         [ 0.    0.5   0.  ]
-         [ 0.33  0.5   0.  ]
-         [ 0.67  0.5   0.  ]
-         [ 1.    0.5   0.  ]
-         [ 0.    1.    0.  ]
-         [ 0.33  1.    0.  ]
-         [ 0.67  1.    0.  ]
-         [ 1.    1.    0.  ]]
+        [[0.    0.    0.  ]
+         [0.33  0.    0.  ]
+         [0.67  0.    0.  ]
+         [1.    0.    0.  ]
+         [0.    0.5   0.  ]
+         [0.33  0.5   0.  ]
+         [0.67  0.5   0.  ]
+         [1.    0.5   0.  ]
+         [0.    1.    0.  ]
+         [0.33  1.    0.  ]
+         [0.67  1.    0.  ]
+         [1.    1.    0.  ]]
         >>> print(M.elems)
         [[ 0  1  5  4]
          [ 1  2  6  5]
@@ -2679,12 +2679,12 @@ class Mesh(Geometry):
         array([0, 1, 2, 4, 5])
         >>> for Mi in M.splitDegenerate(): print(Mi)
         Mesh: nnodes: 4, nelems: 1, nplex: 4, level: 2, eltype: quad4
-          BBox: [ 0.  0.  0.], [ 0.  0.  0.]
-          Size: [ 0.  0.  0.]
+          BBox: [0.  0.  0.], [0.  0.  0.]
+          Size: [0.  0.  0.]
           Area: 0.0
         Mesh: nnodes: 4, nelems: 5, nplex: 3, level: 2, eltype: tri3
-          BBox: [ 0.  0.  0.], [ 0.  0.  0.]
-          Size: [ 0.  0.  0.]
+          BBox: [0.  0.  0.], [0.  0.  0.]
+          Size: [0.  0.  0.]
           Area: 0.0
         >>> conn,ind = M.splitDegenerate(return_indices=True)
         >>> print(ind[0],ind[1])
@@ -3131,8 +3131,8 @@ class Mesh(Geometry):
         >>> M = Mesh(Formex([0])).extrude(3,0,3)
         >>> print(M)
         Mesh: nnodes: 4, nelems: 3, nplex: 2, level: 1, eltype: line2
-          BBox: [ 0.  0.  0.], [ 3.  0.  0.]
-          Size: [ 3.  0.  0.]
+          BBox: [0.  0.  0.], [3.  0.  0.]
+          Size: [3.  0.  0.]
           Length: 3.0
 
         """
@@ -3269,12 +3269,12 @@ class Mesh(Geometry):
         >>> M1 = M0.trl(0,1.)
         >>> M = Mesh.concatenate([M0,M1])
         >>> print(M.coords)
-        [[ 0.  0.  0.]
-         [ 0.  1.  0.]
-         [ 1.  0.  0.]
-         [ 1.  1.  0.]
-         [ 2.  0.  0.]
-         [ 2.  1.  0.]]
+        [[0.  0.  0.]
+         [0.  1.  0.]
+         [1.  0.  0.]
+         [1.  1.  0.]
+         [2.  0.  0.]
+         [2.  1.  0.]]
         >>> print(M.elems)
         [[0 2 3 1]
          [2 4 5 3]]
@@ -3404,12 +3404,12 @@ class Mesh(Geometry):
         --------
         >>> M = Mesh(eltype='tri3').subdivide(2)
         >>> M.coords
-        Coords([[ 0. ,  0. ,  0. ],
-                [ 0.5,  0. ,  0. ],
-                [ 1. ,  0. ,  0. ],
-                [ 0. ,  0.5,  0. ],
-                [ 0.5,  0.5,  0. ],
-                [ 0. ,  1. ,  0. ]])
+        Coords([[0. ,  0. ,  0. ],
+                [0.5,  0. ,  0. ],
+                [1. ,  0. ,  0. ],
+                [0. ,  0.5,  0. ],
+                [0.5,  0.5,  0. ],
+                [0. ,  1. ,  0. ]])
         >>> M.elems
         Elems([[0, 1, 3],
                [1, 2, 4],
@@ -3945,10 +3945,10 @@ def mergeNodes(nodes, fuse=True, **kargs):
     --------
     >>> M1 = Mesh(eltype='quad4')
     >>> M1.coords
-    Coords([[ 0.,  0.,  0.],
-            [ 1.,  0.,  0.],
-            [ 1.,  1.,  0.],
-            [ 0.,  1.,  0.]])
+    Coords([[0.,  0.,  0.],
+            [1.,  0.,  0.],
+            [1.,  1.,  0.],
+            [0.,  1.,  0.]])
     >>> M2 = Mesh(eltype='tri3').rot(90)
     >>> M2.coords
     Coords([[ 0.,  0.,  0.],

@@ -2,7 +2,7 @@
 #
 # Install all pyFormex dependencies on a deb-like OS
 #
-DEFAULT=Debian:10
+DEFAULT=Debian:11
 
 usage() {
     cat <<EOF
@@ -38,17 +38,13 @@ probe() {
 # Find equivalent
 equivalent() {
     case $target in
-	Debian:10 | Ubuntu:20.04 | Devuan:3 )
-	    target='Debian:10'
-	    ;;
-
-	Debian:9 | Ubuntu:18.04 | Mint:19 )
-	    target='Debian:9'
+	Debian:11 | Devuan:4 | Debian:10 | Ubuntu:20.04 | Devuan:3 )
+	    target='Debian:11'
 	    ;;
 	* )
 	    echo "Nothing known about $target."
 	    echo "I will try the default."
-	    target='Debian:10'
+	    target='Debian:11'
 	    ;;
     esac
 }
@@ -56,11 +52,7 @@ equivalent() {
 # Configure for target
 config() {
     case $target in
-	Debian:9 )
-	    bindings="python3-pyside"
-	    extra=""
-	    ;;
-	Debian:10 )
+	Debian:11 )
 	    bindings="python3-pyside2.qtcore python3-pyside2.qtgui \
   	        python3-pyside2.qtwidgets python3-pyside2.qtopengl"
 	    extra="python3-pydicom python3-meshio"

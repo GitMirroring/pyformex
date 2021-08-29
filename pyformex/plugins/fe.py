@@ -82,12 +82,12 @@ class FEModel():
     [2 2]
     >>> for M in FEM.meshes(): print(M)
     Mesh: nnodes: 7, nelems: 2, nplex: 4, level: 2, eltype: quad4
-      BBox: [-1. -1.  0.], [ 1.  1.  0.]
-      Size: [ 2.  2.  0.]
+      BBox: [-1. -1.  0.], [1. 1. 0.]
+      Size: [2. 2. 0.]
       Area: 2.0
     Mesh: nnodes: 7, nelems: 2, nplex: 3, level: 2, eltype: tri3
-      BBox: [-1. -1.  0.], [ 1.  1.  0.]
-      Size: [ 2.  2.  0.]
+      BBox: [-1. -1.  0.], [1. 1. 0.]
+      Size: [2. 2. 0.]
       Area: 1.0
     >>> glo, loc = FEM.splitElems([0,1,2])
     >>> print(glo)

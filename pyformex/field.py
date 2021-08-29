@@ -118,12 +118,12 @@ class Field(object):
     >>> from pyformex.formex import Formex
     >>> M = Formex('4:0123').replic(2).toMesh()
     >>> print(M.coords)
-    [[ 0. 0. 0.]
-     [ 0. 1. 0.]
-     [ 1. 0. 0.]
-     [ 1. 1. 0.]
-     [ 2. 0. 0.]
-     [ 2. 1. 0.]]
+    [[0. 0. 0.]
+     [0. 1. 0.]
+     [1. 0. 0.]
+     [1. 1. 0.]
+     [2. 0. 0.]
+     [2. 1. 0.]]
     >>> print(M.elems)
     [[0 2 3 1]
      [2 4 5 3]]
@@ -131,74 +131,74 @@ class Field(object):
     >>> f1 = Field(M,'node',d)
     >>> print(f1)
     Field 'field-0', type 'node', shape (6,), nnodes=6, nelems=2, nplex=4
-    [ 0. 0. 1. 1. 2. 2.]
+    [0. 0. 1. 1. 2. 2.]
     >>> f2 = f1.convert('elemn')
     >>> print(f2)
     Field 'field-1', type 'elemn', shape (2, 4), nnodes=6, nelems=2, nplex=4
-    [[ 0. 1. 1. 0.]
-     [ 1. 2. 2. 1.]]
+    [[0. 1. 1. 0.]
+     [1. 2. 2. 1.]]
     >>> f3 = f2.convert('elemc')
     >>> print(f3)
     Field 'field-2', type 'elemc', shape (2,), nnodes=6, nelems=2, nplex=4
-    [ 0.5 1.5]
+    [0.5 1.5]
     >>> d1 = M.coords.distanceFromPlane([0.,0.,0.],[0.,1.,0.])
     >>> f4 = Field(M,'node',np.column_stack([d,d1]))
     >>> print(f4)
     Field 'field-3', type 'node', shape (6, 2), nnodes=6, nelems=2, nplex=4
-    [[ 0. 0.]
-     [ 0. 1.]
-     [ 1. 0.]
-     [ 1. 1.]
-     [ 2. 0.]
-     [ 2. 1.]]
+    [[0. 0.]
+     [0. 1.]
+     [1. 0.]
+     [1. 1.]
+     [2. 0.]
+     [2. 1.]]
     >>> f5 = f4.convert('elemn')
     >>> print(f5)
     Field 'field-4', type 'elemn', shape (2, 4, 2), nnodes=6, nelems=2, nplex=4
-    [[[ 0. 0.]
-      [ 1. 0.]
-      [ 1. 1.]
-      [ 0. 1.]]
+    [[[0. 0.]
+      [1. 0.]
+      [1. 1.]
+      [0. 1.]]
     <BLANKLINE>
-     [[ 1. 0.]
-      [ 2. 0.]
-      [ 2. 1.]
-      [ 1. 1.]]]
+     [[1. 0.]
+      [2. 0.]
+      [2. 1.]
+      [1. 1.]]]
     >>> f6 = f5.convert('elemc')
     >>> print(f6)
     Field 'field-5', type 'elemc', shape (2, 2), nnodes=6, nelems=2, nplex=4
-    [[ 0.5 0.5]
-     [ 1.5 0.5]]
+    [[0.5 0.5]
+     [1.5 0.5]]
     >>> print(f3.convert('elemn'))
     Field 'field-6', type 'elemn', shape (2, 4), nnodes=6, nelems=2, nplex=4
-    [[ 0.5 0.5 0.5 0.5]
-     [ 1.5 1.5 1.5 1.5]]
+    [[0.5 0.5 0.5 0.5]
+     [1.5 1.5 1.5 1.5]]
     >>> print(f3.convert('node'))
     Field 'field-8', type 'node', shape (6, 1), nnodes=6, nelems=2, nplex=4
-    [[ 0.5]
-     [ 0.5]
-     [ 1. ]
-     [ 1. ]
-     [ 1.5]
-     [ 1.5]]
+    [[0.5]
+     [0.5]
+     [1. ]
+     [1. ]
+     [1.5]
+     [1.5]]
     >>> print(f6.convert('elemn'))
     Field 'field-9', type 'elemn', shape (2, 4, 2), nnodes=6, nelems=2, nplex=4
-    [[[ 0.5 0.5]
-      [ 0.5 0.5]
-      [ 0.5 0.5]
-      [ 0.5 0.5]]
+    [[[0.5 0.5]
+      [0.5 0.5]
+      [0.5 0.5]
+      [0.5 0.5]]
     <BLANKLINE>
-     [[ 1.5 0.5]
-      [ 1.5 0.5]
-      [ 1.5 0.5]
-      [ 1.5 0.5]]]
+     [[1.5 0.5]
+      [1.5 0.5]
+      [1.5 0.5]
+      [1.5 0.5]]]
     >>> print(f6.convert('node'))
     Field 'field-11', type 'node', shape (6, 2), nnodes=6, nelems=2, nplex=4
-    [[ 0.5 0.5]
-     [ 0.5 0.5]
-     [ 1.  0.5]
-     [ 1.  0.5]
-     [ 1.5 0.5]
-     [ 1.5 0.5]]
+    [[0.5 0.5]
+     [0.5 0.5]
+     [1.  0.5]
+     [1.  0.5]
+     [1.5 0.5]
+     [1.5 0.5]]
     """
 
     _autoname = utils.autoName('Field')

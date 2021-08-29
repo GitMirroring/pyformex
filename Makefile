@@ -33,8 +33,9 @@
 #
 
 PYTHON= python3
+PREFIX=/usr/local
 
-.PHONY: build install builddocs installdocs
+.PHONY: build install
 
 build:
 	${PYTHON} setup.py build
@@ -43,6 +44,11 @@ build:
 install:
 	${PYTHON} setup.py install
 	make -C pyformex/extra install
+	rm -rf *.egg
+
+desktop:
+	install pyformex/icons/pyformex-64x64.png ${PREFIX}/share/icons/hicolor/64x64/apps/
+	install pyformex.desktop ${PREFIX}/share/applications/
 
 
 # # Create the html documentation

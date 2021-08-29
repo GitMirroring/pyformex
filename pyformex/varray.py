@@ -124,20 +124,6 @@ class Varray(object):
         Note that two subsequent elements may be equal, corresponding with
         an empty row.
 
-
-    **Attributes**
-
-    Attributes
-    ----------
-    nrows: int
-        The number of rows in the table
-    width: int
-        The length of the longest row in the table
-    size: int
-        The total number of entries in the table
-    shape: tuple of two ints
-        The combined (``nrows``,``width``) values.
-
     Examples
     --------
     Create a Varray from a nested list:
@@ -249,6 +235,20 @@ class Varray(object):
     [[0 2 4]]
 
     """
+    # REMOVED
+
+    # **Attributes**
+
+    # Attributes
+    # ----------
+    # nrows: int
+    #     The number of rows in the table
+    # width: int
+    #     The length of the longest row in the table
+    # size: int
+    #     The total number of entries in the table
+    # shape: tuple of two ints
+    #     The combined (``nrows``,``width``) values.
 
     def __init__(self, data=[], ind=None):
         """Initialize the Varray. See the class docstring."""
