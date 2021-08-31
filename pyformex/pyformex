@@ -71,7 +71,7 @@ $ECHO "Python interpreter: $PYTHON"
 $ECHO "Python version: $PYVER"
 
 # Lowest Python version accepting syntax
-REQVER='3.6.0'
+REQVER='3.7.0'
 # Find the lowest of two version strings in dotted format
 LOWEST=$(printf "$PYVER\n$REQVER\n" | sort -V | head -n 1)
 $ECHO "Minimal Python version: $LOWEST"
@@ -80,20 +80,26 @@ if [ "$LOWEST" = "$PYVER" ]; then
     echo "Alas, your version of Python is $PYVER."
     echo "However, pyFormex requires Python $REQVER or higher."
     echo "Please install a newer Python version to continue."
-    exit
+    exit 1
 fi
 
 
-if [ -f "$scriptdir/startup.py" ]; then
+if [ -f "$scriptdir/__main__.py" ]; then
+    $ECHO "Running from source tree (development mode)"
     # If we are executing the pyformex script from a pyFormex source tree,
     # make sure we always use the pyformex from that tree.
     #MYPYTHONPATH="$(dirname $scriptdir)"
     #[ -n "$PYTHONPATH" ] && MYPYTHONPATH="$MYPYTHONPATH:$PYTHONPATH"
     #$ECHO "MYPYTHONPATH=$MYPYTHONPATH"
-    set exec $PYTHON $OPTIONS $scriptdir/startup.py "$script" "$@"
+    set exec $PYTHON $OPTIONS $scriptdir/__main__.py "$script" "$@"
+elif [ -f "pyformex/__init__.py" ]; then
+    $ECHO "Invalid installation type. Try to run the command from"
+    $ECHO "another directory."
+    exit 1
 else
+    $ECHO "Running from an installation"
     # We are executing the script from an installed bin directory
-    set exec $PYTHON $OPTIONS -s -m pyformex.startup "$script" "$@"
+    set exec $PYTHON $OPTIONS -s -m pyformex "$script" "$@"
 fi
 if [ "$ECHO" = "echo" ]; then
     printf 'Executing command:\n'
