@@ -35,10 +35,6 @@ tasks in the handling of geometrical models.
 Built around a fully open architecture pyFormex allows the user to combine the
 program with nearly any other software and to extend the program to suit his
 own needs.
-
-pyFormex is being developed at the IBiTech, Ghent University, and can be
-distributed under the GNU General Public License, version 3 or later.
-(C) 2004-2012 Benedict Verhegghe (benedict.verhegghe@ugent.be))
 """
 
 # Get the pyformex dir and put it on the head of sys.path

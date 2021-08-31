@@ -1,9 +1,9 @@
 ..  -*- rst -*-
-  
+
 ..
   SPDX-FileCopyrightText: © 2007-2021 Benedict Verhegghe <bverheg@gmail.com>
   SPDX-License-Identifier: GPL-3.0-or-later
-  
+
   This file is part of pyFormex 2.6  (Mon Aug 23 15:13:50 CEST 2021)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
@@ -11,21 +11,21 @@
   Project page: https://savannah.nongnu.org/projects/pyformex/
   Development: https://gitlab.com/bverheg/pyformex
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 What is pyFormex?
 =================
 pyFormex is a tool for generating, manipulating and transforming large
@@ -56,20 +56,30 @@ http://savannah.nongnu.org/projects/pyformex/.
 Installation
 ============
 
-Quick installation from official .tar.gz release:
+Quick installation from official .tar.gz release or from git clone:
 
 1. Install dependencies. On recent Debian/Ubuntu you can just run::
 
-     sudo sh apt_install_deps
+     sudo ./apt_install_deps
 
-   On Ubuntu 18.04 and probably other older systems::
+2. Install pyFormex. This can be done either in user space, or system-wide
+   (as root)::
 
-     sudo sh apt_install_deps ubuntu:18.04
+     ./install.sh all
 
-2. Install pyFormex::
+   or ::
 
-     make build
-     sudo make install
+     sudo ./install.sh all
+
+   In the first case, the executable is installed under $HOME/.local/bin.
+   For the system-wide installation, the executable is in /usr/local/bin.
+
+   As of version 2.7 of pyFormex, the default installation allows for
+   multiple versions being installed in parallel, and the executable is
+   named pyformex-VERSION, where VERSION is the version designator.
+
+   Adding a '-d' to the install.sh options will make the installed version
+   the default by linking this executable under the generic name 'pyformex'.
 
 For more information see the installation manual at
 http://www.nongnu.org/pyformex/doc-2.0/index.html
@@ -92,7 +102,7 @@ To use pyFormex, you create a script that builds a structure layout and
 geometry. Look at the examples to get the feeling of how it is working.
 Use the File->Play menu selection to display the structure.
 
-The examples and the Python source are relatively well documented.
+The examples and the Python source are fairly well documented.
 
 
 Help and Feedback

@@ -85,9 +85,9 @@ endif
 
 .PHONY: all build install clean
 
-build: $(PRG)
-
 all: install clean
+
+build: $(PRG)
 
 gts%: %.c
 	$(CC) $< $(FLAGS) -o $@

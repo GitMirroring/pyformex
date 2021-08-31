@@ -220,7 +220,7 @@ DIST_FILES = [
     'README.rst',
     'LICENSE',
     'Description',
-    'Makefile',
+    'install.sh',
     'apt_install_deps',
     'ReleaseNotes',
     'manifest.py',

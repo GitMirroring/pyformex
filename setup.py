@@ -30,6 +30,7 @@
 To change the install location, see the prefix and exec-prefix in setup.cfg.
 To uninstall pyFormex: pyformex --remove
 """
+import os
 import sys
 
 # Detect platform
@@ -42,6 +43,17 @@ from setuptools import setup, Extension
 
 # pyFormex release
 __RELEASE__ = '2.7.dev0'
+
+
+import setuptools.command.install_lib
+_install_lib = setuptools.command.install_lib.install_lib
+class install_lib(_install_lib):
+    def finalize_options(self):
+        print(f"INSTALL_DIR = {self.install_dir}")
+        _install_lib.finalize_options(self)
+        self.install_dir = os.path.join(self.install_dir,'pyformex-' + __RELEASE__)
+        print(f"INSTALL_DIR = {self.install_dir}")
+
 
 # define the things to include
 import manifest
@@ -65,14 +77,42 @@ def print_msgs(msgs):
         print(msg)
     print('*' * 75)
 
+long_description = """\
+pyFormex is a Python framework to create, transform, manipulate and render
+geometrical models of 3D structures by sequences of mathematical
+operations. Unlike traditional CAD systems, pyFormex uses a powerful
+Python based scripting language as the basic user input method, making
+it very well suited for automated and repeated (parametric) design
+procedures. It provides a wide range of operations on surface meshes,
+like STL type triangulated surfaces, and FEA meshes or CFD grids.
+There is also support for NURBS curves and surfaces.
+
+pyFormex is often used to create 3D models from medical scan images,
+or as a pre- and post-processor for FEA programs.
+But it can just as well be used to create some nice 3D renderings.
+The fully open scripting allows you to do just about anything, including
+interfacing with many other softwares. You are only limited by your own
+imagination.
+
+In pyFormex, the topology of the elements can be created separately
+from the final geometrical form. Often, topology is created first and
+then mapped onto some real geometry. Through the scripting language,
+the user can define any sequence of transformations, built from provided
+or user defined functions. Since the model is stored as a script,
+building parametric models is a natural thing.
+
+While pyFormex is always under development, it provides a fairly stable
+scripting language. Its OpenGL GUI environment allows for displaying,
+manipulating and exporting the generated structures.
+"""
 
 def run_setup(accel):
     kargs = {}
     if accel:
         kargs['ext_modules'] = ext_modules
 
-    with open('Description') as file:
-        long_description = file.read()
+    # with open('Description') as file:
+    #     long_description = file.read()
 
     # PKG_DATA, relative from pyformex path
     PKG_DATA = [
@@ -95,6 +135,7 @@ def run_setup(accel):
         ]
 
     setup(
+        cmdclass={'install_lib': install_lib},
         #use_scm_version=True,
         #setup_requires=['setuptools_scm'],
         name='pyformex',
@@ -124,8 +165,13 @@ def run_setup(accel):
         ],
         include_package_data=True,
         #package_data={ 'pyformex': PKG_DATA },
-        scripts=['pyformex/pyformex'],
-        data_files=manifest.OTHER_DATA,
+        # scripts=['pyformex/pyformex'],
+        # entry_points = {
+        #     'console_scripts': [
+        #         f'pyformex-{__RELEASE__}=pyformex.main:run'
+        #     ],
+        # },
+        #data_files=manifest.OTHER_DATA,
         classifiers=[
             'Development Status :: 4 - Beta',
             'Environment :: Console',

@@ -115,7 +115,7 @@ STAMPABLE= ${SOURCE} \
 	$(filter-out ${EXTDIR}/pygl2ps/gl2ps_wrap.c,${EXTSOURCE}) \
 	${OTHERSTAMPABLE}
 
-STATICSTAMPABLE= Description History HOWTO-dev.rst \
+STATICSTAMPABLE= History HOWTO-dev.rst \
 	pyformex-viewer \
 	$(wildcard user/*.rst) \
 	website/Makefile $(wildcard website/scripts/*.py)
@@ -147,9 +147,6 @@ FTPLOCAL= bumps:/var/ftp/pub/pyformex
 FTPPUB= bverheg@dl.sv.nongnu.org:/releases/pyformex/
 
 .PHONY: manifest dist sdist signdist cleandist pub clean distclean html latexpdf pubdoc minutes website dist.stamped showversion version tag register bumprelease bumpversion setversion stampall stampstatic stampstaticdirs pubrelease
-
-# Include the distribution Makefile
-include Makefile
 
 ##############################
 
@@ -194,6 +191,7 @@ bumpversion:
 # Fix version in the source files after changing RELEASE file
 version: ${PYFORMEXDIR}/__init__.py \
          ${PYFORMEXDIR}/pyformexrc \
+	 install.sh \
 	 setup.py \
          ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${SPHINXDIR}/Makefile \
          ${LIBSOURCE} \
@@ -206,6 +204,9 @@ ${PYFORMEXDIR}/__init__.py: RELEASE
 
 ${PYFORMEXDIR}/pyformexrc: RELEASE
 	sed -i '/^webdoc =/s/doc-.*"/doc-${DOCVERSION}"/' $@
+
+install.sh: RELEASE
+	sed -i "s|RELEASE=.*|RELEASE=${RELEASE}|" $@
 
 setup.py: RELEASE
 	sed -i "s|__RELEASE__ = '.*'|__RELEASE__ = '${RELEASE}'|" $@
@@ -270,7 +271,7 @@ cleandist:
 	mkdir -p ${PKGDIR}
 	rm -f ${PKGDIR}/${PKG}
 
-dist: cleandist manpages htmldoc manifest sdist clean
+dist: cleandist htmldoc manifest sdist clean
 
 # with distutils, add --no-defaults !!!
 sdist:
@@ -279,7 +280,7 @@ sdist:
 	ln -sfn ${PKG} ${PKGDIR}/${LATESTDEV} ) \
 	| tee makedist.log
 
-manifest:
+manifest: manpages
 	./manifest.py manifest
 	git status
 	git status --porcelain -b -uno

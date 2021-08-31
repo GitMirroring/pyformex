@@ -196,10 +196,11 @@ def run(args=[]):  # noqa: C901
     """
     if isinstance(args, (str, bytes)):
         args = args.split()
+    elif not isinstance(args, list):
+        args = sys.argv[1:]
 
     if not pf.executable.stem == 'pyformex':
         # We did not do options parsing yet: do it now
-        # NOTICE: --pathlib option is ignored here!
         if not parseOptions(args):
             return 1
 
