@@ -380,7 +380,7 @@ class Module(Software):
     >>> Module.require('foo','>= 1.1.7')
     >>> Module.require('foo','>= 1.3.0')
     Traceback (most recent call last):
-    ValueError: Required version of Module 'foo' (FooBar) not found
+    ValueError: Required version (>= 1.3.0) of Module 'foo' (FooBar) not found
 
     """
 
