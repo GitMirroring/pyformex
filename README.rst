@@ -78,7 +78,7 @@ Quick installation from official .tar.gz release or from git clone:
    multiple versions being installed in parallel, and the executable is
    named pyformex-VERSION, where VERSION is the version designator.
 
-   Adding a '-d' to the install.sh options will make the installed version
+   Add a '-d' to the install.sh options to make the installed version
    the default by linking this executable under the generic name 'pyformex'.
 
 For more information see the installation manual at

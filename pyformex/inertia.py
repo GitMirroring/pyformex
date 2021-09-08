@@ -231,9 +231,6 @@ class Tensor(np.ndarray):
          [-0.62  0.38 -0.69]
          [-0.78 -0.33  0.53]]
         """
-        #
-        # Req: requires numpy >= 1.8.0
-        #
         prin, axes = np.linalg.eig(self.tensor)
         axes = axes.transpose()  # put the eigenvectors rowwise.
         if sort:

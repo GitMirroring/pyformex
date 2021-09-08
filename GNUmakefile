@@ -28,16 +28,10 @@
 #
 # GNUmakefile
 #
-# This is a makefile for creating pyFormex releases
 # This is the makefile for maintenance tasks of pyFormex.
-# There is another makefile (called Makefile) which is used to
-# build pyFormex for packaging.
-# With GNU make, GNUmakefile takes precedence on Makefile, thus
-# make without specifying the makefile will use this one.
-# The releases do not contain this file, thus the Makefile for
-# building will be used.
+# This file is not distributed with the releases and is not neede
+# for installing pyFormex.
 #
-
 include RELEASE
 
 PKGNAME= pyformex
@@ -101,7 +95,7 @@ EXECUTABLE= ${PYFORMEXDIR}/pyformex ${PYFORMEXDIR}/sendmail.py \
 	${BINDIR}/read_abq_inp.awk \
 	pyformex-viewer
 
-OTHERSTAMPABLE= README.rst GNUmakefile Makefile ReleaseNotes \
+OTHERSTAMPABLE= README.rst GNUmakefile install.sh ReleaseNotes \
 	manifest.py setup.py \
 	${PYFORMEXDIR}/pyformexrc \
 	${EXAMPLEDATA} \
@@ -305,8 +299,8 @@ ci_install: ${PKGDIR}/${PKG}
 	ls ${PKGDIR}
 	tar xvzf ${PKGDIR}/${PKG} ;\
 	cd ${PKGVER} ;\
-	make -f Makefile build ;\
-	${SUDO} make -f Makefile install
+	./install.sh build ;\
+	./install.sh install
 
 ci_test: /usr/local/bin/pyformex
 	cd; pwd; mkdir -p _test; cd _test; pwd ; \
@@ -427,13 +421,6 @@ pubpdf:
 # Currently this tests only the core modules
 testall:
 	cd pyformex; for f in *.py; do pyformex --doctest $${f%.py}; done
-
-
-
-# targets that could be defined in Makefile
-
-lib:   # see also lib3 target
-	${PYTHON} setup.py build_ext -b .
 
 
 # Create the C accelerated libraries in 'G' installtype

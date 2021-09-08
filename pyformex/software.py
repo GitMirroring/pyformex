@@ -298,14 +298,15 @@ class Software():
                     realname = clas.register[name].name
                     errmsg = f"""..
 
-    **{clas.__name__} version {name} ({version}) does not meet requirements ({version})!**
+    **{clas.__name__} version {name} ({ver}) does not meet requirements ({version})!**
 
     You activated some functionality requiring {clas.__name__} '{realname}'.
     However, the required version for that software could not be found.
     """
                     pf.error(errmsg)
-                    raise ValueError(f"Required version of {clas.__name__} "
-                                     f"'{name}' ({realname}) not found")
+                    raise ValueError(
+                        f"Required version ({version}) of {clas.__name__} "
+                        f"'{name}' ({realname}) not found")
 
 
 

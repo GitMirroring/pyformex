@@ -329,7 +329,8 @@ def run(args=[]):  # noqa: C901
     ## Check required modules ##
     software.Module.has('numpy', fatal=True)
     # minimal supported numpy version
-    software.Module.require('numpy', pf.cfg['numpy'])
+    software.Module.require('numpy', '>=1.16') # recommended is 1.19
+    # Minimal pyside2/pyqt5 is 5.11; recommended is 5.15
 
     # Initialize the libraries
     if pf.options.uselib is None:

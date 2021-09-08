@@ -26,11 +26,20 @@
   along with this program.  If not, see http://www.gnu.org/licenses/.
 
 
-.. note:: As of version 2.0, pyFormex only supports Python3. The last
-	  version with support for Python2.x was pyFormex 1.0.7.
-	  Although the functionality of version 2.0 has is not very
-	  different from that of 1.0.7, we choose to give it a new
-	  major version to highlight the move to Python3 only.
+.. note:: The pyFormex version was bumped to 3.0 to highlight the new
+	  installation procedure (allowing user and multiple version
+	  installs), the upgrade of the minimal Python version to 3.7,
+	  and the upgrade of the primary OS target to Debian 11.
+
+
+pyFormex 3.0 Releasenotes
+=========================
+- default OS target is now Debian 11 (bullseye): Python 3.9,
+  numpy 1.19, pyside2 5.15, sphinx 3.4
+- minimal versions: Python 3.7, NumPy 1.16, PySide2 5.11, Sphinx 1.7
+- new installation procedure (install.sh) allows for installation in
+  user space or as root and multiple installed versions
+
 
 
 pyFormex 2.6 Releasenotes

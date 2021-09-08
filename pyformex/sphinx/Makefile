@@ -27,7 +27,7 @@
 
 # Makefile for pyFormex documentation
 
-DOCVERSION = 2.0
+DOCVERSION = 3.0
 
 # You can set these variables from the command line.
 SPHINXOPTS    =
