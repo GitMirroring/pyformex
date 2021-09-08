@@ -401,6 +401,9 @@ if pf.installtype in 'UG':
     extra_help.append(('&Build local documentation', buildHtmlDocs))
     extra_help.append(('&Developer Guides', DevLinksMenuData()))
 
+########## The help menu ##########
+
+
 MenuData = ('&Help', [
     _U('&Online documentation', pf.cfg['help/webdoc']),
     ('---', None),
@@ -412,6 +415,11 @@ MenuData = ('&Help', [
 ] + distdoc + [
     ('&Detected Software', detected),
     ('&OpenGL Format', opengl),
+    ('&Settings', [
+        ('Session settings', draw.showText, {'data': str(pf.cfg)}),
+        ('User settings', draw.showText, {'data': str(pf.prefcfg)}),
+        ('Factory settings', draw.showText, {'data': str(pf.refcfg)}),
+    ]),
     ('---', None),
     ('&Important Links', links),
     ('&Fortune Cookie', cookie),
