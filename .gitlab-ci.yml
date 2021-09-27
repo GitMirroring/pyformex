@@ -67,7 +67,7 @@ pages:
       - public
   only:
     refs:
-      - master
+#      - master
       - schedules
-    variables:
-      - $CI_COMMIT_MESSAGE =~ /website/i
+#    variables:
+#      - $CI_COMMIT_MESSAGE =~ /website/i

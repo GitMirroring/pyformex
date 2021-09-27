@@ -128,6 +128,7 @@ NEWVERSIONSTRING= __version__ = "${RELEASE}"
 
 PKGVER= ${PKGNAME}-${RELEASE}
 PKG= ${PKGVER}.tar.gz
+PKGDOC= ${PKGNAME}-doc-${RELEASE}.tar.gz
 PKGLST= ${PKGVER}.lst
 PKGDIR= dist
 PUBDIR= dist
@@ -334,6 +335,11 @@ ${PKGDIR}/${PKG}.sig: ${PKGDIR}/${PKG}
 	chmod -w ${PKGDIR}/${PKG}
 	chmod -w ${PKGDIR}/${PKG}.sig
 
+docdist: # We do not want auto make dis
+	rm -rf ${PKGVER}
+	tar xf ${PKGDIR}/${PKG} ${PKGVER}/pyformex/doc/html && tar czf ${PKGDIR}/${PKGDOC} ${PKGVER}
+	rm -rf ${PKGVER}
+
 ${PKGDIR}/${PKGLST}: ${PKGDIR}/${PKG}
 	tar tzf $< > $@
 
@@ -394,6 +400,9 @@ stats:
 # Create the Sphinx documentation
 htmldoc:
 	make -C ${SPHINXDIR} html | tee htmldoc.log
+
+# package the documentation
+#docdist: see above
 
 #latexpdf:
 #	make -C ${SPHINXDIR} latexpdf
