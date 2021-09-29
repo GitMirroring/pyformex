@@ -26,7 +26,7 @@
 ##
 """signals.py: Definition of our own signals used in the GUI communication.
 
-Signals are treated by the normal QT4 machine. They can be emitted from
+Signals are treated by the normal Qt machine. They can be emitted from
 anywhere, causing attached functions to be executed.
 """
 

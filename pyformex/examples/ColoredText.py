@@ -58,7 +58,7 @@ from pyformex.opengl.textext import *
 def run():
     n = 40
     T = ['Python', 'NumPy', 'OpenGL',
-         'Qt4' if pf.gui.bindings in ['pyside', 'pyqt4'] else 'Qt5',
+         'Qt5', 'PySide2',
          'PIL', 'pyFormex']
     fonts = utils.listMonoFonts()
 

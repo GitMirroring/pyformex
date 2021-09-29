@@ -3523,8 +3523,6 @@ def selectFont():
     ok, font = QtWidgets.QFontDialog.getFont(
         font, parent=None, title="",
         options=QtWidgets.QFontDialog.DontUseNativeDialog)
-    if pf.gui.bindings in ['pyside', 'pyqt4']:
-        ok, font = font, ok      # values were in other order
     if ok:
         return font
     else:
@@ -3833,6 +3831,9 @@ def setCustomColors(col):
     custom_colors = col[:16]
     for i, c in enumerate(custom_colors):
         col = QtGui.QColor(*colors.RGBcolor(c)).rgb()
+        if pf.cfg['gui/bindings'].lower() == 'pyqt5':
+            print("Can not set custom colors")
+            return
         dia.setCustomColor(i, col)
 
 if not custom_colors:

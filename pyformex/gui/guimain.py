@@ -40,7 +40,7 @@ from pyformex import process
 from pyformex import utils
 from pyformex import software
 
-# If we get here, either PySide2, PySide, PyQt5 or PyQt4 are imported
+# If we get here, either PySide2 or PyQt5 are imported
 # Check for OpenGL
 if not pf.sphinx:
     if pf.options.mgl:
@@ -933,11 +933,6 @@ class Gui(QtWidgets.QMainWindow):
 
         """
         pf.debug('Store current settings', pf.DEBUG.CONFIG)
-        # TODO: check if this is still needed
-        # FIX QT4 BUG
-        # Make sure QT4 has position right
-        self.move(*self.XPos())
-
         # store the history and main window size/pos
         pf.prefcfg['gui/scripthistory'] = pf.GUI.scripthistory.files
         pf.prefcfg['gui/apphistory'] = pf.GUI.apphistory.files

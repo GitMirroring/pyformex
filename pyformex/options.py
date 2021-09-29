@@ -264,9 +264,8 @@ def createParser():
         "--bindings",
         action="store",
         default=None,
-        help="Override the configuration setting for the Qt5/4 bindings. "
-        "Available bindings are 'pyside2' or 'pyqt5' for Qt5 and "
-        "'pyside' or 'pyqt4' for Qt4. "
+        help="Override the configuration setting for the Qt5 bindings. "
+        "Available bindings are 'pyside2' or 'pyqt5'."
         "A value 'any' may be given to let pyFormex find out which "
         "bindings are available and use one of these.",
     )
