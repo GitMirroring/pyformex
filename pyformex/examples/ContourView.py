@@ -63,7 +63,7 @@ def run():
     clear()
     S = Horse()
     perspective(False)
-    SA = draw(S)
+    SA = draw(S, color=black)   # Default fgcolor (darkgrey) doesn't work
     setDrawOptions(view='cur', bbox=None)
     pause()
 

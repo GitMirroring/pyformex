@@ -31,7 +31,6 @@ This example illustrates the use of the NurbsCurve class from the nurbs
 plugin.
 """
 
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['geometry', 'curve']
@@ -119,7 +118,11 @@ def drawNurbs(points, pointtype, degree, strategy, closed, blended, weighted=Fal
     else:
         wts=None
     if pointtype == 'Control':
-        N = NurbsCurve(X, wts=wts, degree=degree, closed=closed, blended=blended)
+        try:
+            N = NurbsCurve(X, wts=wts, degree=degree, closed=closed, blended=blended)
+        except Exception as e:
+            showError(str(e))
+            return
     else:
         N = globalInterpolationCurve(X, degree=degree, strategy=strategy)
     draw(N, color=red)

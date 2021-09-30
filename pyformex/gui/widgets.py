@@ -1571,7 +1571,9 @@ class InputColor(InputItem):
         self.input.clicked.connect(self.setColor)
 
     def setColor(self):
-        dia = QtWidgets.QColorDialog(QtGui.QColor(self.input.text()), self)
+        initial = QtGui.QColor(self.input.text())
+        dia = QtWidgets.QColorDialog(initial, self)
+        dia.setOption(QtWidgets.QColorDialog.DontUseNativeDialog, True)
         dia.currentColorChanged.connect(self.set_value)
         dia.open()
 
@@ -3529,25 +3531,23 @@ def selectFont():
         return None
 
 
-# !! The QtWidgets.QColorDialog can not be instantiated or subclassed.
-# !! The color selection dialog is created by the static getColor
-# !! function.
+# The QtWidgets.QColorDialog can not be instantiated or subclassed.
+# The getColor function will create a QColorDialog and return a color
+# See the InputColor.setColor method for how to create your own QColorDialog
 
-def getColor(col=None, caption=None):
+def getColor(col='black', caption='pyFormex Color Selector'):
     """Create a color selection dialog and return the selected color.
 
     col is the initial selection.
     If a valid color is selected, its string name is returned, usually as
     a hex #RRGGBB string. If the dialog is canceled, None is returned.
     """
-    col = QtGui.QColor.fromRgbF(*colors.GLcolor(col))
-    dia = QtWidgets.QColorDialog
-    col = dia.getColor(col)
+    QCD = QtWidgets.QColorDialog
+    col = QCD.getColor(col, title=caption, options=QCD.DontUseNativeDialog)
     if col.isValid():
         return str(col.name())
     else:
         return None
-
 
 #####################################################################
 ########### Text Display Widgets ####################################
@@ -3818,8 +3818,8 @@ class ImageView(QtWidgets.QLabel):
 # Deprecated but still accepted
 InputDialog = Dialog
 
+
 # initialize custom colors in color dialog
-custom_colors = None
 
 def setCustomColors(col):
     """Set QColorDialog Custom colors.
@@ -3827,18 +3827,18 @@ def setCustomColors(col):
     col is a list of max. 16 color values (any values accepted by
     colors.RGBcolor
     """
-    dia = QtWidgets.QColorDialog
     custom_colors = col[:16]
     for i, c in enumerate(custom_colors):
-        col = QtGui.QColor(*colors.RGBcolor(c)).rgb()
-        if pf.cfg['gui/bindings'].lower() == 'pyqt5':
-            print("Can not set custom colors")
-            return
-        dia.setCustomColor(i, col)
+        # the QColorDialog has a strange way to display the colors
+        # (alternately in the upper and lower row)
+        # we convert this to show them from left to right in order
+        j = 2*i if i < 8 else 2*(i-8)+1
+        col = QtGui.QColor(*colors.RGBcolor(c))
+        if pf.cfg['gui/bindings'].lower() == 'pyside2':
+            col = col.rgb()
+        QtWidgets.QColorDialog.setCustomColor(j, col)
 
-if not custom_colors:
-    setCustomColors(colors.palette)
-
-
+# Set the QColorDialog custom colors to the pyFormex palette
+setCustomColors(colors.palette)
 
 # End
