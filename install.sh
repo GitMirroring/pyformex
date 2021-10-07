@@ -117,8 +117,8 @@ do_install() {
     EGGDIR=$PREFIX/lib/pyformex
     EXECUTABLE=$BINDIR/$PYFVER
     [ -n "$SINGLE" ] && EXECUTABLE=$BINDIR/pyformex
-    echo "Installing in $INSTALLDIR"
-    $ECHO mkdir -p $INSTALLDIR
+    echo "Installing in $INSTALLDIR and $BINDIR"
+    $ECHO install -d $INSTALLDIR $BINDIR
     $ECHO unzip -o dist/$PYFVER*.egg $PYFVER'/*' -d $INSTALLDIR
     $ECHO ln -sfn $INSTALLDIR/$PYFVER/pyformex/pyformex $EXECUTABLE
     [ -n "$DEFAULT" ] && $ECHO ln -sfn $PYFVER $BINDIR/pyformex

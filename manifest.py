@@ -175,7 +175,7 @@ DATA_FILES = listTree(
 
 # scripts to install extra programs
 EXTRA_FILES = listTree(
-    'pyformex/extra',listdirs=True,
+    'pyformex/extra',listdirs=False,
     includedir=[
         'calpy',
         'dxfparser',

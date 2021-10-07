@@ -6,7 +6,7 @@ DEFAULT=Debian:11
 
 usage() {
     cat <<EOF
-Usage: $(basename $0) [TARGET]
+Usage: $(basename $0) [TARGET [PKG...]]
 
 Installs all pyFormex dependencies on Debian/Ubuntu like systems.
 
@@ -19,16 +19,18 @@ Installs all pyFormex dependencies on Debian/Ubuntu like systems.
 	  Thus, e.g. Ubuntu:20.04 will use Debian:10, while Ubuntu:18.04 will
 	  use Debian:9
 
+  PKG: extra package(s) to be installed
+
 EOF
 }
 
 # Probe OS
 probe() {
     type -f lsb_release || apt-get install -y lsb-release || {
-	    >&2 echo "Can not probe distribution: will try default"
-	    target="$DEFAULT"
-	    return
-	}
+	>&2 echo "Can not probe distribution: will try default"
+	target="$DEFAULT"
+	return
+    }
     distro="$(lsb_release -s -i)"
     release="$(lsb_release -s -r)"
     target="$distro":"$release"
@@ -62,6 +64,9 @@ config() {
 
 # Execution starts here
 target=$1
+shift
+apt-get update
+
 [ -n "$target" ] || probe
 
 equivalent
@@ -69,7 +74,7 @@ echo "Installing pyFormex dependencies for $target"
 
 config
 
-pkgs="python3 make gcc pkg-config git lsb-release python3-setuptools \
+pkgs="python3 make gcc pkg-config git lsb-release unzip python3-setuptools \
   python3-numpy python3-scipy python3-pil python3-opengl \
   ${bindings} \
   python3-matplotlib python3-docutils python3-sphinx \
@@ -79,8 +84,7 @@ pkgs="python3 make gcc pkg-config git lsb-release python3-setuptools \
   cython3 \
   ${extra}"
 
-apt-get update
-DEBIAN_FRONTEND=noninteractive apt-get install -y ${pkgs}
+DEBIAN_FRONTEND=noninteractive apt-get install -y ${pkgs} $@
 exitcode=$?
 echo ""
 if [ $exitcode -eq 0 ]; then

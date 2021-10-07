@@ -888,23 +888,6 @@ class Gui(QtWidgets.QMainWindow):
         e.ignore()
 
 
-    # TODO: check if this is still needed !
-    def XPos(self):
-        """Get the main window position from the xwininfo command.
-
-        The Qt position does not get updated when
-        changing the window size from the left.
-        This substitute function will find the correct position from
-        the xwininfo command output.
-        """
-        res = xwininfo(windowid=self.winId())
-        ax, ay, rx, ry = [int(res[key]) for key in [
-            'Absolute upper-left X', 'Absolute upper-left Y',
-            'Relative upper-left X', 'Relative upper-left Y',
-            ]]
-        return ax-rx, ay-ry
-
-
     def XGeometry(self, border=True):
         """Get the main window position and size.
 
