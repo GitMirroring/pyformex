@@ -104,7 +104,4 @@ pyformex/test
     for official and automated testing. The test modules should use the
     pytest framework. Do not put example scripts here!
 
-pyformex/vtk_light
-    A hacked VTK6 version to make it work with pyFormex.
-
 .. End

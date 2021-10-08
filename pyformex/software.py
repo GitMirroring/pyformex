@@ -473,7 +473,7 @@ Module('pyqt5gl', modname='PyQt5.QtOpenGL', attr=('PyQt5.QtCore', 'PYQT_VERSION_
 Module('pyside2', modname='PySide2')
 Module('scipy')
 Module('sphinx')
-Module('vtk', modname='pyformex.vtk_light', attr='VTK_VERSION')
+Module('vtk', attr='VTK_VERSION')
 
 
 class External(Software):

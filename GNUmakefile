@@ -52,12 +52,7 @@ SOURCE= ${PYFORMEXDIR}/pyformex \
 	$(wildcard ${PYFORMEXDIR}/opengl/*.py) \
 	$(wildcard ${PYFORMEXDIR}/plugins/*.py) \
 	$(wildcard ${PYFORMEXDIR}/test/*.py) \
-	$(wildcard ${PYFORMEXDIR}/vtk_light/*.py) \
 	$(wildcard ${LIBDIR}/*.py) \
-
-# Removed because we probably should not stamp these files
-#	$(wildcard ${PYFORMEXDIR}/vtk_light/util/*.py) \
-# freetype is omitted for same reason
 
 LIBSOURCE= ${addprefix ${LIBDIR}/, misc_.c nurbs_.c}
 LIBOBJECTS= $(CSOURCE:.c=.o)

@@ -1,6 +1,0 @@
-The files under this path are slightly changed versions
-of the corresponding files from python-vtk6.
-The changes were required to obtained compatibility and
-cooperation with pyFormex.
-
-Homepage of the source: www.vtk.org

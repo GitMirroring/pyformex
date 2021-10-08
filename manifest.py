@@ -175,7 +175,7 @@ DATA_FILES = listTree(
 
 # scripts to install extra programs
 EXTRA_FILES = listTree(
-    'pyformex/extra',listdirs=False,
+    'pyformex/extra', listdirs=False,
     includedir=[
         'calpy',
         'dxfparser',
@@ -251,10 +251,6 @@ DIST_FILES = [
              excludefile=['.*\.pyc','.*~$',
                            ],
              includefile=['[_A-Z].*\.py$','apps.cat','README']
-             ) + \
-    listTree('pyformex/vtk_light',
-             includedir=['util'],
-             includefile=['README','.*\.py$'],
              ) + \
     DATA_FILES + \
     DOC_FILES + \

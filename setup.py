@@ -160,8 +160,6 @@ def run_setup(accel):
             'pyformex.fe',
             'pyformex.freetype',
             'pyformex.freetype.ft_enums',
-            'pyformex.vtk_light',
-            'pyformex.vtk_light.util',
         ],
         include_package_data=True,
         #package_data={ 'pyformex': PKG_DATA },
