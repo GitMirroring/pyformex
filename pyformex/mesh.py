@@ -2255,7 +2255,8 @@ class Mesh(Geometry):
 
         M = Geometry.reflect(self, dir=dir, pos=pos)
         if reverse:
-            M = M.reverse(inplace=True)
+            # do not reverse inplace, or you'll reverse the input as well!
+            M = M.reverse(inplace=False)
         return M
 
 
