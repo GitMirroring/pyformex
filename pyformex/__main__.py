@@ -25,16 +25,22 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""pyFormex, a free program for creating and manipulating 3D geometry.
+"""pyFormex startup module
 
-pyFormex is a powerful tool for generating, manipulating, transforming and
-displaying large structural models of 3D geometry.
-Based on a powerful scripting language, pyFormex is exceptionally suited for
-generating parametric models and for the automization of tedious and recurring
-tasks in the handling of geometrical models.
-Built around a fully open architecture pyFormex allows the user to combine the
-program with nearly any other software and to extend the program to suit his
-own needs.
+Running this module from the Python3 interpreter will start the
+pyFormex program::
+
+    python3 __main__.py
+
+Parameters can be passed to pyFormex if you precede them with a '--'
+option::
+
+    python3 __main__.py -- --help
+
+However, pyFormex comes with an executable (called pyformex or
+pyformex-VERSION) that simplifies the startup::
+
+    pyformex --help
 """
 
 # Get the pyformex dir and put it on the head of sys.path

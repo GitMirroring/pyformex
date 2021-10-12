@@ -690,7 +690,7 @@ def inside(surf, pts, tol='auto'):
     Returns an integer array with the indices of the points that are
     inside the surface.
 
-    See also :meth:`pyformex_gts.inside` for an equivalent and faster
+    See also :meth:`gts_itf.inside` for an equivalent and faster
     alternative.
     """
     if tol == 'auto':

@@ -35,11 +35,12 @@ import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex.path import Path
-from pyformex.coords import bboxIntersection
-from pyformex.multi import multitask
+from pyformex.coords import Coords, bboxIntersection
 from pyformex.formex import Formex
+from pyformex.mesh import Mesh
+from pyformex.multi import multitask
 
-# No warning when in sphinx/docmodule mode
+# Avoid warning when in sphinx/docmodule mode
 if not pf.sphinx:
     if not utils.External.has('gts-bin'):
         utils.warn("error_no_gts_bin")
@@ -52,8 +53,14 @@ if not pf.sphinx:
 #   not in Debian package: gtssplit gtscoarsen gtsrefine gtssmooth gtsinside
 #
 
-def read_gts_intersectioncurve(fn):
+def read_intersectioncurve(fn):
     """Read the intersection curve of a boolean operation
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The name of a file containing an intersection curve produced
+        by :func:`gtsset`.
 
     Returns
     -------
@@ -68,89 +75,70 @@ def read_gts_intersectioncurve(fn):
         if m:
             r.append(m.group('data'))
     nelems = len(r)
-    x = fromstring('\n'.join(r), sep=' ').reshape(-1, 2, 3)
+    x = np.fromstring('\n'.join(r), sep=' ').reshape(-1, 2, 3)
     return Formex(x).toMesh()
 
 
-def boolean(self, surf, op, check=False, verbose=False):
-    """Perform a boolean operation with another surface.
+def gtsset(surf1, surf2, op, filt='', ext='', curve=False, check=False,
+           verbose=False):
+    """Perform boolean/intersection methods on TriSurfaces.
 
-    Boolean operations between surfaces are a basic operation in
+    Boolean operations between two surfaces are a basic operation in
     free surface modeling. Both surfaces should be closed orientable
-    non-intersecting manifolds.
-    Use the :meth:`check` method to find out.
+    non-intersecting manifolds. This means they represent an enclosed
+    volume. :meth:`TriSurface.check` can be used to find out if the
+    surface is ok.
 
     The boolean operations are set operations on the enclosed volumes:
     union('+'), difference('-') or intersection('*').
 
+    This uses the external program ``gtsset`` to do the actual computation.
+
     Parameters
     ----------
-    surf: TriSurface
-        Another TriSurface that is a closed manifold surface.
-    op: '+', '-' or '*'
+    surf1: TriSurface
+        The first TriSurface (should be a closed orientable
+        non-intersecting manifold).
+    surf2: TriSurface
+        The second TriSurface (should be a closed orientable
+        non-intersecting manifold).
+    op: '+', '-', '*' or 'a'
         The boolean operation to perform: union('+'), difference('-')
-        or intersection('*').
-    check: bool
-        If True, a check is done that the surfaces are not self-intersecting;
-        if one of them is, the set of self-intersecting faces is written
-        (as a GtsSurface) on standard output
-    verbose: bool
-         If True, print statistics about the surface.
+        or intersection('*'), or 'a' to compute all parts of the intersection,
+        allowing to compose different results.
+    filt: str
+        A filter command to be executed on the gtsset output. The string
+        should start with a '|', and the filter will be run as a pipe
+        on the gtsset output and should produce the filtered output on
+        stdout.
+    ext: str
+        The extension to be added on the ``result`` file.
+    curve: bool
+        If True, an intersection curve is computed, else a new surface.
 
     Returns
     -------
-    TriSurface
-        A closed manifold TriSurface that is the volume union, difference or
-        intersection of self with surf.
+    TriSurface | dict | Mesh | None:
+
+        - if curve is False and op is one of '+-*': the resulting TriSurface;
+        - if curve is False and op is 'a': a dict with four keys, each having
+          a TriSurface as value:
+
+          - 's1in2': the part of surf1 that is inside surf2,
+          - 's1out2': the part of surf1 that is outside surf2,
+          - 's2in1': the part of surf2 that is inside surf1,
+          - 's2out1': the part of surf2 that is outside surf1;
+
+        - if curve is True: a Mesh of eltype Line2, containing the intersection
+          curve(s);
+        - if surf1 and surf2 do not intersect: None.
 
     Note
     ----
-    This method uses the external command 'gtsset' and will not run if
-    it is not installed (available from pyformex/extras).
-    """
-    return self.gtsset(surf, op, filt = '', ext='.gts', check=check, verbose=verbose).fuse().compact()
+    The prefered way to invoke this function is by usint the :class:`TriSurface`
+    methods: :meth:`TriSurface.gts_set`, :meth:`TriSurface.boolean and
+    :meth:`TriSurface.intersection`.
 
-
-def intersection(self, surf, check=False, verbose=False):
-    """Return the intersection curve(s) of two surfaces.
-
-    Boolean operations between surfaces are a basic operation in
-    free surface modeling. Both surfaces should be closed orientable
-    non-intersecting manifolds.
-    Use the :meth:`check` method to find out.
-
-    Parameters
-    ----------
-    surf: TriSurface
-        A closed manifold surface.
-    check: bool, optional
-        If True, a check is made that the surfaces are not self-intersecting;
-        if one of them is, the set of self-intersecting faces is written
-        (as a GtsSurface) on standard output
-    verbose: bool, optional
-        If True, statistics about the surface are printed on stdout.
-
-    Returns
-    -------
-    Mesh
-        A Mesh with eltype Line2 holding all the line segments of the
-        intersection curve(s).
-    """
-    return self.gtsset(surf, op='*', ext='.list', curve=True, check=check, verbose=verbose)
-
-
-def gtsset(self, surf, op, filt='', ext='', curve=False, check=False, verbose=False):
-    """Perform boolean/intersection methods on TriSurfaces.
-
-    See the boolean/intersection methods for more info.
-    Parameters not explained there:
-
-    - `filt`: a filter command to be executed on the gtsset output
-    - `ext`: extension of the result file
-    - curve: if True, an intersection curve is computed, else the surface.
-
-    Returns the resulting TriSurface (curve=False), or Mesh with eltype
-    Line2 (curve=True), or None if the input surfaces do not intersect.
     """
     # import here to avoid circular import
     from pyformex.trisurface import TriSurface
@@ -172,9 +160,9 @@ def gtsset(self, surf, op, filt='', ext='', curve=False, check=False, verbose=Fa
         tmp1 = tmpdir / 'surface2.gts'
         tmp2 = tmpdir / ('result'+ext)
         #print("Writing temp file %s" % tmp)
-        self.write(tmp, 'gts')
+        surf1.write(tmp, 'gts')
         #print("Writing temp file %s" % tmp1)
-        surf.write(tmp1, 'gts')
+        surf2.write(tmp1, 'gts')
         print(f"Performing boolean operation {op}")
         cmd = f"cd {tmpdir} && gtsset {options} {op} {tmp} {tmp1} {filt}"
         P = utils.system(
@@ -186,7 +174,7 @@ def gtsset(self, surf, op, filt='', ext='', curve=False, check=False, verbose=Fa
             print("""The boolean procedure didn't return any results.""")
             return None
         if curve:
-            res = read_gts_intersectioncurve(tmp2)
+            res = read_intersectioncurve(tmp2)
         elif op=='all':
             res = {}
             for k in ['s1in2', 's1out2', 's2in1', 's2out1']:
@@ -196,17 +184,38 @@ def gtsset(self, surf, op, filt='', ext='', curve=False, check=False, verbose=Fa
         return res
 
 
-# TODO: change pts to a Coords
-def gtsinside(self, pts, dir=0, tmpdir=None):
-    """_Test whether points are inside the surface.
+def gtsinside(surf, pts, dir=0, tmpdir=None):
+    """Test whether points are inside a closed surface.
 
-    pts is a plex-1 Formex.
-    dir is the shooting direction.
+    This tests whether a point is inside a closed surface
+    by shooting a ray from the point in a certain direction
+    and tests whether the number of intersections with the surface
+    is odd (inside) or even (outside). Shooting directions are
+    limited to one of the global axes directions.
 
-    Returns a list of point numbers that are inside.
-    This is not intended to be used directly. Use inside instead
+    Parameters
+    ----------
+    surf: TriSurface
+        The TriSurface (should be a closed orientable
+        non-intersecting manifold).
+    pts: :term:`coords_like`
+        A Coords with shape (npts, 3)
+    dir: int
+        The global axis that will be used as shooting direction.
+
+    Returns
+    -------
+    array
+        An int array with the indices of the points that are inside the surface.
+
+    Note
+    ----
+    This function is not intended to be used directly.
+    False negatives or positives may occur when the ray passes precisely
+    through the edge of triangles. Use :func:`inside` instead.
     """
-    S = self.rollAxes(dir)
+    # roll, because the external always shoots in x-direction
+    S = surf.rollAxes(dir)
     P = pts.rollAxes(dir)
     with utils.ChDir(tmpdir) as tmpdir:
         print(f"Using temp dir {tmpdir}")
@@ -217,7 +226,7 @@ def gtsinside(self, pts, dir=0, tmpdir=None):
         S.write(tmp, 'gts')
         #print("Writing temp file %s" % tmp1)
         with open(tmp1, 'w') as f:
-            P.coords.tofile(f, sep=' ')
+            P.tofile(f, sep=' ')
             f.write('\n')
 
         #print("Performing inside testing")
@@ -233,18 +242,44 @@ def gtsinside(self, pts, dir=0, tmpdir=None):
     return ind
 
 
-def inside(self, pts, atol='auto', multi=True, tmpdir=None):
+def inside(surf, pts, atol='auto', multi=True, tmpdir=None):
     """Test which of the points pts are inside the surface.
 
-    Parameters:
+    This uses the ray shooting technique of gtsinside, but avoids (most of)
+    the false negatives/positives. It does this by shooting
+    in three directions (the three global axis directions) and returning
+    the majority vote of the three outcomes.
 
-    - `pts`: a (usually 1-plex) Formex or a data structure that can be used
-      to initialize a Formex.
+    Parameters
+    ----------
+    surf: TriSurface
+        The TriSurface (should be a closed orientable
+        non-intersecting manifold).
+    pts: :term:`coords_like`
+        A Coords with shape (npts, 3) or Formex with shape (npts, 1, 3).
+    atol: float
+        Tolerance used in restricting the points set to the surface's
+        bounding box.
+    tmpdir: :term:`path_like`
+        Path to a directory to be used to store intermediate results.
+        Default is to use a temporary directory which is deleted
+        afterwards. Specifying a path will preserve the intermediate
+        results (usually for debugging purposes).
 
-    Returns an integer array with the indices of the points that are
-    inside the surface. The indices refer to the onedimensional list
-    of points as obtained from pts.points().
+    Returns
+    -------
+    array:
+        An int array with the indices of the points that are
+        inside the surface.
+
+    See Also
+    --------
+    TriSurface.inside: the prefered way to call this function
     """
+    # multiprocessing doesn't work anymore
+    multi = False
+
+    # We use a Formex so that we can use the prop for keeping the indices
     if not isinstance(pts, Formex):
         pts = Formex(pts)
 
@@ -252,7 +287,7 @@ def inside(self, pts, atol='auto', multi=True, tmpdir=None):
         atol = pts.dsize()*0.001
 
     # determine bbox of common space of surface and points
-    bb = bboxIntersection(self, pts)
+    bb = bboxIntersection(surf, pts)
     if bb.size == 0:
         # No bbox intersection: no points inside
         return array([], dtype=Int)
@@ -269,14 +304,15 @@ def inside(self, pts, atol='auto', multi=True, tmpdir=None):
             dirs = np.roll(np.arange(3), -i)[1:]
             # clip the surface perpendicular to the shooting direction
             # !! gtsinside seems to fail sometimes when using clipping
-            S = self  # .clip(testBbox(self,bb,dirs=dirs,atol=atol),compact=False)
+            S = surf  # .clip(testBbox(surf,bb,dirs=dirs,atol=atol),compact=False)
             # find inside points shooting in direction i
-            ok = gtsinside(S, pts, dir=i,
+            ok = gtsinside(S, pts.coords, dir=i,
                            tmpdir = None if tmpdir is None else
                            Path(tmpdir)/f"gtsinside-{i}")
             ins[i, ok] = True
     else:
-        tasks = [(gtsinside, (self, pts, i)) for i in range(3)]
+        # THIS DOESN'T WORK (ANYMORE?)
+        tasks = [(gtsinside, (surf, pts, i)) for i in range(3)]
         ind = multitask(tasks, 3)
         for i in range(3):
             ins[i, ind[i]] = True

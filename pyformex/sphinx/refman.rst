@@ -32,7 +32,6 @@
 .. include:: links.inc
 
 
-
 .. _cha:reference:
 
 #########################
@@ -136,7 +135,6 @@ main pyformex path are considered to belong to the pyformex core functionality.
    ref/saveload
    ref/simple
    ref/software
-   ref/startup
    ref/timer
    ref/track
    ref/trisurface
@@ -206,6 +204,7 @@ path, these modules are in no way different from other pyFormex modules.
    ref/plugins.fe_abq
    ref/plugins.fe_post
    ref/plugins.flavia
+   ref/plugins.gts_itf
    ref/plugins.imagearray
    ref/plugins.isopar
    ref/plugins.isosurface
@@ -220,7 +219,6 @@ path, these modules are in no way different from other pyFormex modules.
    ref/plugins.polynomial
    ref/plugins.postproc
    ref/plugins.properties
-   ref/plugins.pyformex_gts
    ref/plugins.section2d
    ref/plugins.sectionize
    ref/plugins.tetgen

@@ -36,7 +36,7 @@ _techniques = ['boolean', 'partition']
 
 from pyformex.gui.draw import *
 from pyformex.simple import sphere, cuboid
-from pyformex.plugins.pyformex_gts import gtsset
+from pyformex.plugins.gts_itf import gtsset
 
 
 def run():

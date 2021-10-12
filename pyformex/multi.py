@@ -40,6 +40,16 @@ import pyformex as pf
 from pyformex.arraytools import splitar
 
 
+# def cpu_count():
+#     """Return the number of cpus that can actually be used.
+
+#     This may be different from os.cpu_count or multiprocessing.cpu_count,
+#     which both return the number of cpus in the system.
+#     """
+#     import os
+#     return len(os.sched_getaffinity(0))
+
+
 def splitArgs(args, mask=None, nproc=-1, close=False):
     """Split data blocks over multiple processors.
 

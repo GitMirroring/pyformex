@@ -211,7 +211,7 @@ def run(args=[]):  # noqa: C901
         return 0
 
     if pf.options.docmodule is not None:
-        pf.sphinx = True  # Flag to pyformex_gts
+        pf.sphinx = True  # Flag to gts_itf
         for a in pf.options.docmodule:
             run_docmodule(a)
         # This is an all_exclusive option !!

@@ -2352,7 +2352,7 @@ Quality: {qual.min()} .. {qual.max()}
         '2i' : the part of surface 2 inside surface 1
         '2o' : the part od surface 2 outside surface 1
 
-        These surface are manifolds, but may be closed or not.
+        These surfaces are manifolds, but may be closed or not.
         From these basic parts, the following set operation can be constructed.
         These are mathematical set operation on the volumes in side the
         surfaces, and result in closed surfaces:
@@ -2361,7 +2361,8 @@ Quality: {qual.min()} .. {qual.max()}
         '*' : the intersection of surfaces 1 and 2
         '-' : the difference of surface 1 minus surface 2
         '2-' :  the difference of surface 2 minus surface 1
-        '^' : the symmetric difference of the surfaces (equal to '-' + '2-')
+        '^' : the symmetric difference of the surfaces (the union of '-'
+              and '2-')
 
         Parameters
         ----------
@@ -2397,7 +2398,7 @@ Quality: {qual.min()} .. {qual.max()}
         This method uses the external command 'gtsset' and will not run if
         it is not installed (available from pyformex/extras).
         """
-        from pyformex.plugins.pyformex_gts import gtsset
+        from pyformex.plugins.gts_itf import gtsset
         base = gtsset(self, surf, op='a', filt='', ext='.gts',
                       check=check, verbose=verbose)
         if not base:
@@ -2475,7 +2476,7 @@ Quality: {qual.min()} .. {qual.max()}
         This method uses the external command 'gtsset' and will not run if
         it is not installed (available from pyformex/extras).
         """
-        from pyformex.plugins.pyformex_gts import gtsset
+        from pyformex.plugins.gts_itf import gtsset
         return gtsset(self, surf, op, filt='', ext='.gts',
                       check=check, verbose=verbose).fuse().compact()
 
@@ -2505,7 +2506,7 @@ Quality: {qual.min()} .. {qual.max()}
             A Mesh with eltype Line2 holding all the line segments of the
             intersection curve(s).
         """
-        from pyformex.plugins.pyformex_gts import gtsset
+        from pyformex.plugins.gts_itf import gtsset
         return gtsset(self, surf, op='*', ext='.list', curve=True,
                       check=check, verbose=verbose)
 
@@ -2545,7 +2546,7 @@ Quality: {qual.min()} .. {qual.max()}
         """
         pts = Coords(pts).points()
         if method == 'gts':
-            from pyformex.plugins.pyformex_gts import inside
+            from pyformex.plugins.gts_itf import inside
             return inside(self, pts, tol, multi=multi, tmpdir=tmpdir)
         elif method == 'vtk':
             from pyformex.plugins.vtk_itf import inside

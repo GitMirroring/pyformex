@@ -41,7 +41,7 @@ COREMODULES= adjacency apps attributes \
     elements field fileread filewrite flatkeydb \
     geometry geomfile geomtools inertia \
     main multi mydict olist options path process project \
-    saveload script simple software startup \
+    saveload script simple software \
     timer track trisurface utils varray
 # sendmail currently fails
 
@@ -58,10 +58,10 @@ OPENGLMODULES= $(addprefix opengl., \
 PLUGINMODULES= $(addprefix plugins., \
     bifmesh \
     cameratools ccxdat ccxinp curve datareader dicomstack dxf \
-    fe fe_abq fe_post flavia \
+    fe fe_abq fe_post flavia gts_itf \
     imagearray isopar isosurface lima mesh_io neu_exp nurbs objects \
     partition plot2d polygon polynomial \
-    postproc properties pyformex_gts section2d sectionize \
+    postproc properties section2d sectionize \
     tetgen tools turtle units web webgl \
     )
 

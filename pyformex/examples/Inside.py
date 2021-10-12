@@ -36,7 +36,6 @@ _topics = ['surface', 'vtk']
 _techniques = ['inside', 'timer', 'multitask']
 
 from pyformex.gui.draw import *
-from pyformex.multi import *
 
 filename = getcfg('datadir') / 'horse.off'
 
@@ -57,8 +56,8 @@ def getData():
             _I('trl', [0., 0., 0.], itemptype='point'),
         ]),
         _I('method', choices=['gts', 'vtk']),
+        # _I('multi', False),
         _I('atol', 0.001),
-        _I('nproc', 1,),
     ], enablers = [
         ('surface', 'file', 'filename', ),
         ('surface', 'sphere', 'grade', ),
@@ -106,11 +105,11 @@ def create():
     return S, P
 
 
-def inside(S, P, method, atol):
-    return S.inside(P, method=method, tol=atol, multi=False)
+def inside(S, P, method, atol, multi):
+    return S.inside(P, method=method, tol=atol, multi=multi)
 
 
-def testInside(S, P, method, nproc, atol):
+def testInside(S, P, method, atol, multi):
     """Test which of the points P are inside surface S"""
 
     print("Testing %s points against %s faces" % (P.nelems(), S.nelems()))
@@ -124,16 +123,7 @@ def testInside(S, P, method, nproc, atol):
         return
 
     with Timer() as t:
-        if nproc == 1:
-            ind = inside(S, P, method, atol)
-
-        else:
-            datablocks = splitar(P, nproc)
-            datalen = [0] + [d.shape[0] for d in datablocks]
-            shift = np.array(datalen[:-1]).cumsum()
-            tasks = [(inside, (S, d, method, atol)) for d in datablocks]
-            ind = multitask(tasks, nproc)
-            ind = np.concatenate([i+s for i, s in zip(ind, shift)])
+        ind = inside(S, P, method, atol, multi)
 
     print(f"{method}_inside: {P.shape[0]} points / {S.nelems()} faces:"
           f" found {len(ind)} inside points in {t.lastread} seconds")
@@ -151,7 +141,7 @@ def run():
         S, P = create()
         if S:
             print(method)
-            testInside(S, P, method, nproc, atol)
+            testInside(S, P, method, atol, multi=False)
 
 
 if __name__ == '__draw__':
