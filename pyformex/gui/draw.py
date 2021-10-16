@@ -2095,7 +2095,6 @@ def drawBbox(F, *, actor=None, color='black', **kargs):
     The drawn Annotation(s).
     """
     bb = F.bbox()
-    print(pf.cfg['geometry_menu/bbox'])
     if actor is None:
         actor = pf.cfg['geometry_menu/bbox']
     if actor == 'bbox':

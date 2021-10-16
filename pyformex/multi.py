@@ -142,7 +142,7 @@ def dofunc(arg):
     return func(*args)
 
 
-def multitask(tasks, nproc=-1):
+def multitask(tasks, nproc=-1, _async=False):
     """Perform tasks in parallel.
 
     Runs a number of tasks in parallel over a number of subprocesses.
@@ -159,6 +159,12 @@ def multitask(tasks, nproc=-1):
         processes than the number of tasks or the number of processing units
         available. The default will set ``nproc`` to the minimum of these two
         values.
+    _async: bool
+        If True, the tasks are executed asynchronously and the results are
+        collected when they are done. This option should be used if the
+        tasks are executing external commands and the commands should be
+        executed with :func:`process.run`, not with :func:`utils.system`
+        or :func:`utils.command`.
 
     Examples
     --------
@@ -166,6 +172,11 @@ def multitask(tasks, nproc=-1):
     >>> task2 = (int.__mul__, (2, 3))
     >>> multitask((task1, task2))
     [5, 6]
+    >>> from pyformex import process
+    >>> tasks = [(process.run, ('ls -d .',)), (process.run, ('uname',))]
+    >>> for res in multitask(tasks, _async=True): print(res.stdout)
+    .
+    Linux
 
     """
     if nproc < 0:
@@ -189,10 +200,15 @@ application in 'app' mode. Multiprocessing runs fine in 'app' mode.
             return
 
     pool = mp.Pool(nproc)
-    res = pool.map(dofunc, tasks)
-    pool.close()
-    return res
-
+    if _async:
+        res = pool.map_async(dofunc, tasks)
+        pool.close()
+        pool.join()
+        return res.get(timeout=10)
+    else:
+        res = pool.map(dofunc, tasks)
+        pool.close()
+        return res
 
 
 # End

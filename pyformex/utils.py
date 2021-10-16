@@ -1093,10 +1093,11 @@ class TempDir(tempfile.TemporaryDirectory):
     - the context manager automatically changes back to the original workdir
 
     """
-    def __init__(self, suffix=None, prefix='pyf_', dir=None, chdir=False):
+    def __init__(self, suffix=None, prefix='pyf_', dir=None, chdir=False, keep=False):
         super().__init__(suffix, prefix, dir)
         self.prev = os.getcwd()
         self.chdir = chdir
+        self.keep = keep
 
     @property
     def path(self):
@@ -1109,7 +1110,8 @@ class TempDir(tempfile.TemporaryDirectory):
 
     def __exit__(self, *args):
         os.chdir(self.prev)
-        super().__exit__(*args)
+        if not self.keep:
+            super().__exit__(*args)
 
 
 def TempFile(*args, **kargs):

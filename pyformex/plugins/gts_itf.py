@@ -184,7 +184,7 @@ def gtsset(surf1, surf2, op, filt='', ext='', curve=False, check=False,
         return res
 
 
-def gtsinside(surf, pts, dir=0, tmpdir=None):
+def gtsinside(surf, pts, dir, keep=False):
     """Test whether points are inside a closed surface.
 
     This tests whether a point is inside a closed surface
@@ -217,24 +217,25 @@ def gtsinside(surf, pts, dir=0, tmpdir=None):
     # roll, because the external always shoots in x-direction
     S = surf.rollAxes(dir)
     P = pts.rollAxes(dir)
-    with utils.ChDir(tmpdir) as tmpdir:
-        print(f"Using temp dir {tmpdir}")
-        tmp = 'surface.gts'
-        tmp1 = 'points.dta'
-        tmp2 = 'result.out'
-        #print("Writing temp file %s" % tmp)
-        S.write(tmp, 'gts')
+    with utils.TempDir(keep=keep) as tmpdir:
+        if keep:
+            print(f"Using temp dir {tmpdir}")
+        tmp0 = tmpdir / 'surface.gts'
+        tmp1 = tmpdir / 'points.dta'
+        tmp2 = tmpdir / 'result.out'
+        tmp3 = tmpdir / 'result.stderr'
+        #print("Writing temp file %s" % tmp0)
+        S.write(tmp0, 'gts')
         #print("Writing temp file %s" % tmp1)
         with open(tmp1, 'w') as f:
-            P.tofile(f, sep=' ')
+            P.tofile(f, sep=' ', format='%f')
             f.write('\n')
-
         #print("Performing inside testing")
-        cmd = "gtsinside %s %s" % (tmp, tmp1)
-        tmp3 = 'result.stderr'
-        P = utils.command(cmd, stdout=open(tmp2, 'w'), stderr=open(tmp3, 'w'))
+        cmd = "gtsinside %s %s" % (tmp0, tmp1)
+        from pyformex import process
+        P = process.run(cmd, stdout=open(tmp2, 'w'), stderr=open(tmp3, 'w'))
         if P.returncode:
-            #print("An error occurred during the testing.\nSee file %s for more details." % tmp2)
+            print("An error occurred during the testing.\nSee file %s for more details." % tmp2)
             print(P.stdout)
             return None
         #print("Reading results from %s" % tmp2)
@@ -242,7 +243,7 @@ def gtsinside(surf, pts, dir=0, tmpdir=None):
     return ind
 
 
-def inside(surf, pts, atol='auto', multi=True, tmpdir=None):
+def inside(surf, pts, atol='auto', multi=True, keep=False):
     """Test which of the points pts are inside the surface.
 
     This uses the ray shooting technique of gtsinside, but avoids (most of)
@@ -260,11 +261,12 @@ def inside(surf, pts, atol='auto', multi=True, tmpdir=None):
     atol: float
         Tolerance used in restricting the points set to the surface's
         bounding box.
-    tmpdir: :term:`path_like`
-        Path to a directory to be used to store intermediate results.
-        Default is to use a temporary directory which is deleted
-        afterwards. Specifying a path will preserve the intermediate
-        results (usually for debugging purposes).
+    multi: bool
+        If True (default), rund the three shooting directions n parallel.
+        This reduces the total processing time.
+    keep: bool
+        If True, the temporary directory with intermediate results is
+        not erased. This may be useful for debugging purposes.
 
     Returns
     -------
@@ -276,9 +278,6 @@ def inside(surf, pts, atol='auto', multi=True, tmpdir=None):
     --------
     TriSurface.inside: the prefered way to call this function
     """
-    # multiprocessing doesn't work anymore
-    multi = False
-
     # We use a Formex so that we can use the prop for keeping the indices
     if not isinstance(pts, Formex):
         pts = Formex(pts)
@@ -296,26 +295,26 @@ def inside(surf, pts, atol='auto', multi=True, tmpdir=None):
     # Add point numbers as property, to allow return of original numbers
     pts.setProp(np.arange(pts.nelems()))
     pts = pts.clip(pts.testBbox(bb, atol=atol))
-    print(f"Clipped points: {pts.prop}")
+    #print(f"Clipped points: {pts.prop}")
 
     ins = np.zeros((3, pts.nelems()), dtype=bool)
     if pf.scriptMode == 'script' or not multi:
         for i in range(3):
-            dirs = np.roll(np.arange(3), -i)[1:]
+            #dirs = np.roll(np.arange(3), -i)[1:]
             # clip the surface perpendicular to the shooting direction
             # !! gtsinside seems to fail sometimes when using clipping
-            S = surf  # .clip(testBbox(surf,bb,dirs=dirs,atol=atol),compact=False)
+            #S = surf  # .clip(testBbox(surf,bb,dirs=dirs,atol=atol),compact=False)
             # find inside points shooting in direction i
-            ok = gtsinside(S, pts.coords, dir=i,
-                           tmpdir = None if tmpdir is None else
-                           Path(tmpdir)/f"gtsinside-{i}")
+            ok = gtsinside(surf, pts.coords, i)
+#                           tmpdir = None if tmpdir is None else
+#                           Path(tmpdir)/f"gtsinside-{i}")
             ins[i, ok] = True
     else:
-        # THIS DOESN'T WORK (ANYMORE?)
-        tasks = [(gtsinside, (surf, pts, i)) for i in range(3)]
-        ind = multitask(tasks, 3)
+        tasks = [(gtsinside, (surf, pts.coords, i)) for i in range(3)]
+        ind = multitask(tasks, 3, _async=True)
         for i in range(3):
             ins[i, ind[i]] = True
+
     ok = np.where(ins.sum(axis=0) > 1)[0]
     return pts.prop[ok]
 

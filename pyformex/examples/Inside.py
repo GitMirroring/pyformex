@@ -56,11 +56,12 @@ def getData():
             _I('trl', [0., 0., 0.], itemptype='point'),
         ]),
         _I('method', choices=['gts', 'vtk']),
-        # _I('multi', False),
+        _I('multi', True, text='Allow parallel processing'),
         _I('atol', 0.001),
     ], enablers = [
         ('surface', 'file', 'filename', ),
         ('surface', 'sphere', 'grade', ),
+        ('method', 'gts', 'multi', ),
     ])
     res = dia.getResults()
     if res:
@@ -105,10 +106,6 @@ def create():
     return S, P
 
 
-def inside(S, P, method, atol, multi):
-    return S.inside(P, method=method, tol=atol, multi=multi)
-
-
 def testInside(S, P, method, atol, multi):
     """Test which of the points P are inside surface S"""
 
@@ -123,7 +120,7 @@ def testInside(S, P, method, atol, multi):
         return
 
     with Timer() as t:
-        ind = inside(S, P, method, atol, multi)
+        ind = S.inside(P, method=method, tol=atol, multi=multi)
 
     print(f"{method}_inside: {P.shape[0]} points / {S.nelems()} faces:"
           f" found {len(ind)} inside points in {t.lastread} seconds")
@@ -140,8 +137,7 @@ def run():
     if getData():
         S, P = create()
         if S:
-            print(method)
-            testInside(S, P, method, atol, multi=False)
+            testInside(S, P, method, atol, multi)
 
 
 if __name__ == '__draw__':
