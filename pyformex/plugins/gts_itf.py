@@ -41,11 +41,11 @@ from pyformex.mesh import Mesh
 from pyformex.multi import multitask
 
 # Avoid warning when in sphinx/docmodule mode
-if not pf.sphinx:
-    if not utils.External.has('gts-bin'):
-        utils.warn("error_no_gts_bin")
-    if not utils.External.has('gts-extra'):
-        utils.warn("error_no_gts_extra")
+#if not pf.sphinx:
+    # if not utils.External.has('gts-bin'):
+    #     utils.warn("error_no_gts_bin")
+    #if not utils.External.has('gts-extra'):
+    #    utils.warn("error_no_gts_extra")
 
 #
 # gts commands used:
@@ -140,6 +140,8 @@ def gtsset(surf1, surf2, op, filt='', ext='', curve=False, check=False,
     :meth:`TriSurface.intersection`.
 
     """
+    utils.External.require('gts-extra')
+
     # import here to avoid circular import
     from pyformex.trisurface import TriSurface
     op = {
@@ -278,6 +280,8 @@ def inside(surf, pts, atol='auto', multi=True, keep=False):
     --------
     TriSurface.inside: the prefered way to call this function
     """
+    utils.External.require('gts-extra')
+
     # We use a Formex so that we can use the prop for keeping the indices
     if not isinstance(pts, Formex):
         pts = Formex(pts)
