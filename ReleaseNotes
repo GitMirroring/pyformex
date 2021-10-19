@@ -34,6 +34,7 @@
 
 pyFormex 3.0 Releasenotes
 =========================
+- multi.multitask now works (better) with external commands
 - default OS target is now Debian 11 (bullseye): Python 3.9,
   numpy 1.19, pyside2 5.15, sphinx 3.4
 - minimal versions: Python 3.7, NumPy 1.16, PySide2 5.11, Sphinx 1.7

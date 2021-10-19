@@ -40,13 +40,6 @@ from pyformex.formex import Formex
 from pyformex.mesh import Mesh
 from pyformex.multi import multitask
 
-# Avoid warning when in sphinx/docmodule mode
-#if not pf.sphinx:
-    # if not utils.External.has('gts-bin'):
-    #     utils.warn("error_no_gts_bin")
-    #if not utils.External.has('gts-extra'):
-    #    utils.warn("error_no_gts_extra")
-
 #
 # gts commands used:
 #   in Debian package: stl2gts gts2stl gtscheck
@@ -302,7 +295,7 @@ def inside(surf, pts, atol='auto', multi=True, keep=False):
     #print(f"Clipped points: {pts.prop}")
 
     ins = np.zeros((3, pts.nelems()), dtype=bool)
-    if pf.scriptMode == 'script' or not multi:
+    if not multi:
         for i in range(3):
             #dirs = np.roll(np.arange(3), -i)[1:]
             # clip the surface perpendicular to the shooting direction

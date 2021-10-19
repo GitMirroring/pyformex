@@ -142,7 +142,7 @@ def dofunc(arg):
     return func(*args)
 
 
-def multitask(tasks, nproc=-1, _async=False):
+def multitask(tasks, nproc=-1, _async=True):
     """Perform tasks in parallel.
 
     Runs a number of tasks in parallel over a number of subprocesses.
@@ -160,11 +160,22 @@ def multitask(tasks, nproc=-1, _async=False):
         available. The default will set ``nproc`` to the minimum of these two
         values.
     _async: bool
-        If True, the tasks are executed asynchronously and the results are
-        collected when they are done. This option should be used if the
-        tasks are executing external commands and the commands should be
-        executed with :func:`process.run`, not with :func:`utils.system`
-        or :func:`utils.command`.
+        If True (default), the tasks are executed asynchronously and the
+        results are collected when they are done. This has two benefits:
+
+        - multitask can be run in 'script' execution mode,
+        - the tasks can execute external commands (using :func:`process.run`,
+          not :func:`utils.system` or :func:`utils.command`).
+
+        If False, a small speedup may be obtained for tasks that do not
+        need _async=True. But since the gain is marginal, this is not made
+        the default. The use of this option is discouraged. It may be
+        removed in future.
+
+    Raises
+    ------
+    ValueError:
+        When using _async=False in script mode.
 
     Examples
     --------
@@ -181,23 +192,7 @@ def multitask(tasks, nproc=-1, _async=False):
     """
     if nproc < 0:
         nproc = min(len(tasks), mp.cpu_count())
-
     pf.debug("Multiprocessing using %s processors" % nproc, pf.DEBUG.MULTI)
-    if __name__ == '__draw__':
-        if pf.warning(
-            """..
-
-Multiprocessing in 'script' mode
-================================
-
-You are trying to use multiprocessing while running in 'script' mode.
-Multiprocessing in 'script' mode may cause pyFormex to hang indefinitely.
-We strongly advice you to cancel the operation now and to run your
-application in 'app' mode. Multiprocessing runs fine in 'app' mode.
-""",
-            actions=['Cancel', 'I know the risks and insist on continuing']
-        ) == 'Cancel':
-            return
 
     pool = mp.Pool(nproc)
     if _async:
@@ -206,6 +201,8 @@ application in 'app' mode. Multiprocessing runs fine in 'app' mode.
         pool.join()
         return res.get(timeout=10)
     else:
+        if pf.scriptMode == 'script':
+            raise ValueError("_async=False can not be used in 'script' mode")
         res = pool.map(dofunc, tasks)
         pool.close()
         return res
