@@ -1368,8 +1368,8 @@ class InputFSlider(InputFloat):
 
         self.slider.setTickInterval(ticks)
         self.slider.setMinimum(int(round(vmin)))
-        self.slider.setMaximum(vmax)
-        self.slider.setValue(value/self.scale)
+        self.slider.setMaximum(int(round(vmax)))
+        self.slider.setValue(int(round(value/self.scale)))
         self.slider.setSingleStep(1)
         self.slider.setTracking(tracking)
         self.slider.valueChanged.connect(self.set_value)

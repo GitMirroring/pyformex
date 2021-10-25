@@ -339,10 +339,6 @@ def run(args=[]):  # noqa: C901
     # Force initialisation of the library
     from pyformex import lib  # noqa: F401
 
-    # TODO:
-    # without this, we get a crash. Maybe config related?
-    pf.cfg['gui/startup_warning'] = None
-
     ## Activate the warning filters
     from pyformex.cmdtools import activateWarningFilters
     activateWarningFilters()

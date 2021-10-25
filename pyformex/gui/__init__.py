@@ -61,19 +61,7 @@ if bindings == 'pyside2':
     from PySide2 import QtCore, QtGui, QtOpenGL, QtWidgets
     from PySide2.QtCore import Signal, Slot
 
-elif bindings == 'pyqt5':   # UNTESTED!
-    # import sip
-    # try:
-    #     sip.setapi('QDate', 2)
-    #     sip.setapi('QDateTime', 2)
-    #     sip.setapi('QString', 2)
-    #     sip.setapi('QTextStream', 2)
-    #     sip.setapi('QTime', 2)
-    #     sip.setapi('QUrl', 2)
-    #     sip.setapi('QVariant', 2)
-    # except ValueError as e:
-    #     raise RuntimeError('Could not set PyQt5 API version (%s)' % e)
-
+elif bindings == 'pyqt5':
     from PyQt5 import QtCore, QtGui, QtOpenGL, QtWidgets
     from PyQt5.QtCore import pyqtSignal as Signal
     from PyQt5.QtCore import pyqtSlot as Slot
@@ -91,10 +79,6 @@ if bindings == 'pyside2':
         return str(self)[2:-1]
     QtCore.QByteArray.toStr = QByteArrayToStr
 
-# else:
-#     raise RuntimeError("Fatal error: currently only pyside2 bindings are supported, not pyqt5")
-
-
 
 # Some Qt wrappers
 
@@ -110,8 +94,6 @@ class QImage(QtGui.QImage):
         if isinstance(args[0], Path):
             args = (str(args[0]),) + args[1:]
         QtGui.QImage.__init__(self, *args)
-
-
 
 
 # Load X11 color names

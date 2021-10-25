@@ -58,18 +58,6 @@ class install_lib(_install_lib):
 # define the things to include
 import manifest
 
-# The acceleration libraries
-LIB_MODULES = [ 'misc_', 'nurbs_']
-
-ext_modules = [
-    Extension(f"pyformex.lib.{m}", sources = [f"pyformex/lib/{m}.c"],
-              include_dirs=[np.get_include()]) for m in LIB_MODULES
-]
-
-ext_modules.append(Extension("pyformex.lib._clustering",
-                             ["pyformex/lib/_clustering.pyx"],
-                             language='c++'))
-
 def print_msgs(msgs):
     """Print status messages"""
     print('*' * 75)
@@ -77,42 +65,41 @@ def print_msgs(msgs):
         print(msg)
     print('*' * 75)
 
-long_description = """\
-pyFormex is a Python framework to create, transform, manipulate and render
-geometrical models of 3D structures by sequences of mathematical
-operations. Unlike traditional CAD systems, pyFormex uses a powerful
-Python based scripting language as the basic user input method, making
-it very well suited for automated and repeated (parametric) design
-procedures. It provides a wide range of operations on surface meshes,
-like STL type triangulated surfaces, and FEA meshes or CFD grids.
-There is also support for NURBS curves and surfaces.
 
-pyFormex is often used to create 3D models from medical scan images,
-or as a pre- and post-processor for FEA programs.
-But it can just as well be used to create some nice 3D renderings.
-The fully open scripting allows you to do just about anything, including
-interfacing with many other softwares. You are only limited by your own
-imagination.
+def run_setup(options):
 
-In pyFormex, the topology of the elements can be created separately
-from the final geometrical form. Often, topology is created first and
-then mapped onto some real geometry. Through the scripting language,
-the user can define any sequence of transformations, built from provided
-or user defined functions. Since the model is stored as a script,
-building parametric models is a natural thing.
+    # The acceleration libraries
+    LIB_MODULES = [ 'misc_', 'nurbs_']
 
-While pyFormex is always under development, it provides a fairly stable
-scripting language. Its OpenGL GUI environment allows for displaying,
-manipulating and exporting the generated structures.
-"""
+    ext_modules = [ Extension(f"pyformex.lib.{m}",
+                              [f"pyformex/lib/{m}.c"],
+                              include_dirs=[np.get_include()],
+                              )
+                    for m in LIB_MODULES
+                   ]
 
-def run_setup(accel):
+    # clustering: compile from cpp if available
+    clust_src = "pyformex/lib/_clustering.cpp"
+    if not os.path.exists(clust_src):
+        if options['cython']:
+            clust_src = "pyformex/lib/_clustering.pyx"
+        else:
+            msgs.append("Compiling without the clustering extension.")
+    if os.path.exists(clust_src):
+        clust_mod = Extension("pyformex.lib._clustering",
+                              [clust_src],
+                              include_dirs=[np.get_include()],
+                              language='c++')
+        ext_modules.append(clust_mod)
+
     kargs = {}
-    if accel:
+    if options['accel']:
         kargs['ext_modules'] = ext_modules
 
-    # with open('Description') as file:
-    #     long_description = file.read()
+    #print(kargs)
+
+    with open('Description') as file:
+        long_description = file.read()
 
     # PKG_DATA, relative from pyformex path
     PKG_DATA = [
@@ -210,15 +197,15 @@ for opt in options:
 
 msgs = []
 
-if options['cython']:
-    try:
-        import cython
-    except ImportError:
-        msgs.append("""\
-Cython is missing, so I can't compile the clustering extension.
-You should install the package cython3.
-Or you can setup pyFormex without the extension, using the command:
-    python setup.py build --no-cython""")
+# if options['cython']:
+#     try:
+#         import cython
+#     except ImportError:
+#         msgs.append("""\
+# Cython is missing, so I can't compile the clustering extension.
+# You should install the package cython3.
+# Or you can setup pyFormex without the extension, using the command:
+#     python setup.py build --no-cython""")
 
 if options['sphinx']:
     try:

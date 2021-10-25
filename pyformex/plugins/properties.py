@@ -170,11 +170,12 @@ class ElemSection(CDict):
         self.extra = None
         self.options = None
         CDict.__init__(self, **kargs)
-        self.addMaterial(material)
-        self.addSection(section)
+        if section is not None:
+            self.addSection(section)
+        if material is not None:
+            self.addMaterial(material)
         if orientation is not None:
             self.orientation = orientation
-
 
     def addMaterial(self, material):
         """Create or replace the material properties of the element.
@@ -191,11 +192,8 @@ class ElemSection(CDict):
         elif isinstance(material, dict):
             _matDB[material['name']] = CDict(material)
             self.material = _matDB[material['name']]
-        elif material is None:
-            self.material=material
         else:
             raise ValueError("Expected a string or a dict")
-
 
     def addSection(self, section):
         """Create or replace the section properties of the element.
@@ -215,11 +213,8 @@ class ElemSection(CDict):
             # print(section)
             _secDB[section['name']] = CDict(section)
             self.section = _secDB[section['name']]
-        elif section is None:
-            self.section = section
         else:
             raise ValueError("Expected a string or a dict")
-
 
     def computeSection(self, section):
         """Compute the section characteristics of specific sections."""

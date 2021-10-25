@@ -1380,40 +1380,108 @@ def convertText(text, format=''):
 def forceReST(text, underline=False):
     """Convert a text string to have it recognized as reStructuredText.
 
-    Returns the text with two lines prepended: a line with '..'
-    and a blank line. The text display functions will then recognize the
-    string as being reStructuredText. Since the '..' starts a comment in
-    reStructuredText, it will not be displayed.
+    Parameters
+    ----------
+    text: str
+        A multiline string with some text that is formated as
+        reStructuredText.
+    underline: bool
+        If True, the first line of the text will be underlined to make
+        it a header in the reStructuredText.
 
-    Furthermore, if `underline` is set True, the first line of the text
-    will be underlined to make it appear as a header.
+    Returns
+    -------
+    str:
+        The input text with two lines prepended: a line with '..'
+        and a blank line. The pyFormex text display functions will then
+        recognize the text as being reStructuredText.
+        Since the '..' starts a comment in reStructuredText, the extra
+        lines are not displayed. If underline=True, an extra line is
+        added below the (original) first line, to make that line appear
+        as a header.
+
+    Examples
+    --------
+    >>> print(forceReST('Header\\nBody', underline=True))
+    ..
+    <BLANKLINE>
+    Header
+    ------
+    Body
+
     """
     if underline:
         text = underlineHeader(text)
     return "..\n\n" + text
 
 
-def underlineHeader(s, char='-'):
+def underlineHeader(s, c='-'):
     """Underline the first line of a text.
 
-    Adds a new line of text below the first line of s. The new line
-    has the same length as the first, but all characters are equal to
-    the specified char.
+    Parameters
+    ----------
+    s: str
+        A multiline string.
+    c: char, optional
+        The character to use for underlining. Default is '-'.
+
+    Returns
+    -------
+    str:
+        A multiline string with the original text plus an extra line
+        inserted below the first line. The new line has the same length
+        as the first, but all characters are equal to the specified char.
 
     >>> print(underlineHeader("Hello World"))
     Hello World
     -----------
-
     """
     i = s.find('\n')
     if i < 0:
         i = len(s)
-    return s[:i] + '\n' + char*i + s[i:]
+    return s[:i] + '\n' + c*i + s[i:]
 
 
-def framedText(text, padding=[0, 2, 0, 2], border=[1, 2, 1, 2], margin=[0, 0, 0, 0],
+def sameLength(lines, length=-1, adjust='l'):
+    """Make a sequence of strings the same length.
+
+    Parameters
+    ----------
+    lines: list of str
+        A sequence of single line strings.
+    length: int
+        The required length of the lines. If negative, the length is
+        set to the maximum input line length.
+    adjust: 'l' | 'c' | 'r'
+        How the input lines are adjusted to respectively the left,
+        the center or the right of the total length of the line.
+
+    Examples
+    --------
+    >>> sameLength(['a', 'bb', 'ccc'])
+    ['a  ', 'bb ', 'ccc']
+    >>> sameLength(['a', 'bb', 'ccc'], adjust='c')
+    [' a ', ' bb', 'ccc']
+    >>> sameLength(['a', 'bb', 'ccc'], adjust='r')
+    ['  a', ' bb', 'ccc']
+    >>> sameLength(['a', 'bb', 'ccc'], length=2)
+    ['a ', 'bb', 'cc']
+    """
+    if length < 0:
+        length = max([len(l) for l in lines])
+    _adjust = {'c': str.center, 'l':str.ljust, 'r':str.rjust}[adjust]
+    return [_adjust(line, length) if len(line) <= length else line[:length]
+            for line in lines]
+
+
+def framedText(text,
+               padding=[0, 2, 0, 2], border=[1, 2, 1, 2], margin=[0, 0, 0, 0],
                borderchar='####', cornerchar=None, width=None, adjust='l'):
     """Create a text with a frame around it.
+
+    Parameters
+    ----------
+    padding: list of int
 
     - `adjust`: 'l', 'c' or 'r': makes the text lines be adjusted to the
       left, center or right.
@@ -1423,32 +1491,36 @@ def framedText(text, padding=[0, 2, 0, 2], border=[1, 2, 1, 2], margin=[0, 0, 0,
     ##     Hello World,     ##
     ##  This is me calling  ##
     ##########################
-
+    >>> print(framedText("Hello World,\\nThis is me calling",margin=[1,0,0,3]))
+    <BLANKLINE>
+       ##########################
+       ##  Hello World,        ##
+       ##  This is me calling  ##
+       ##########################
     """
     lines = text.splitlines()
     maxlen = max([len(l) for l in lines])
-    if adjust == 'c':
-        lines = [l.center(maxlen) for l in lines]
-    elif adjust == 'r':
-        lines = [l.rjust(maxlen) for l in lines]
-    else:
-        lines = [l.ljust(maxlen) for l in lines]
-    prefix = ' '*margin[3] + borderchar[3]*border[3] + ' '*padding[3]
-    suffix = ' '*padding[1] + borderchar[1]*border[1] + ' '*margin[1]
-    width = len(prefix)+maxlen+len(suffix)
+    lines = sameLength(lines, maxlen)
+    prefix = borderchar[3]*border[3] + ' '*padding[3]
+    suffix = ' '*padding[1] + borderchar[1]*border[1]
+    width = len(prefix) + maxlen + len(suffix)
+    lmargin = ' '*margin[3]
+    prefix = lmargin + prefix
+    paddingline = prefix + ' '*maxlen + suffix
+    borderline = lmargin + borderchar[0]*width
     s = []
     for i in range(margin[0]):
         s.append('')
     for i in range(border[0]):
-        s.append(borderchar[0]*width)
+        s.append(borderline)
     for i in range(padding[0]):
-        s.append(prefix+' '*maxlen+suffix)
+        s.append(paddingline)
     for l in lines:
-        s.append(prefix+("%"+str(maxlen)+"s") % l+suffix)
+        s.append(prefix + l + suffix)
     for i in range(padding[2]):
-        s.append(prefix+' '*maxlen+suffix)
+        s.append(paddingline)
     for i in range(border[2]):
-        s.append(borderchar[2]*width)
+        s.append(borderline)
     for i in range(margin[2]):
         s.append('')
     return '\n'.join(s)
@@ -1457,9 +1529,20 @@ def framedText(text, padding=[0, 2, 0, 2], border=[1, 2, 1, 2], margin=[0, 0, 0,
 def prefixText(text, prefix):
     """Add a prefix to all lines of a text.
 
-    - `text`: multiline string
-    - `prefix`: string: prefix to insert at the start of all lines of text.
+    Parameters
+    ----------
+    text: str
+        A multiline string with the input text.
+    prefix: str
+        A string to be inserted at the start of all lines of text.
 
+    Returns
+    -------
+    str
+        A multiline string with the input lines prefixed with prefix.
+
+    Examples
+    --------
     >>> print(prefixText("line1\\nline2","** "))
     ** line1
     ** line2

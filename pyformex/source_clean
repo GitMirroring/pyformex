@@ -13,7 +13,8 @@ if [ "$1" = "--keep_modules" ]; then
     keep_modules="-not -name '$2'"
 fi
 find . -name '*.pyc' -delete
-eval "find lib -name *.so $keep_modules -delete"
+# there's no dange in keeping all modules, as they have the Python version
+# eval "find lib -name *.so $keep_modules -delete"
 rm -rf legacy
 rm -f lib/drawgl*
 rm -f plugins/saveload.py

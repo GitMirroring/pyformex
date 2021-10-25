@@ -116,7 +116,7 @@ STATICDIRS= pyformex/data/README pyformex/icons/README \
 	${SPHINXDIR}/images/README ${SPHINXDIR}/static/scripts/README \
 	website/README website/images/README
 
-PYTHON= python3
+PYTHON ?= python3
 STAMP= stamp
 VERSIONSTRING= __version__ = ".*"
 NEWVERSIONSTRING= __version__ = "${RELEASE}"
@@ -429,10 +429,10 @@ testall:
 
 # Create the C accelerated libraries in 'G' installtype
 lib3:
-	${PYTHON} setup.py build_ext
+	${PYTHON} setup.py build_ext --no-sphinx
 	find build -name '*.so' -exec mv {} pyformex/lib \;
 	rm -rf build
-	rm -f pyformex/lib/_clustering.cpp
+	# rm -f pyformex/lib/_clustering.cpp
 
 
 

@@ -222,7 +222,7 @@ buttonsattop = True
 allow_old_dialog_items = False
 showfocus = True
 #easter_egg = True
-startup_warning = 'warn_default_gl'
+startup_warning = ''
 
 layout = 1
 

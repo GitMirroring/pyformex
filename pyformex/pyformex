@@ -48,7 +48,7 @@ EOF
 OPTIND=1
 ECHO=":"    # do nothing command
 OPTIONS=    # no extra options
-PYVER=3     # Python version
+PYTHON=${PYTHON:-python3}     # Python interpreter to use
 
 while true; do
     case $1 in
@@ -65,7 +65,6 @@ $ECHO "pyFormex start script: $script"
 $ECHO "Arguments: $@"
 
 
-PYTHON="python$PYVER"
 PYVER=$($PYTHON -V | sed 's/.* //')
 $ECHO "Python interpreter: $PYTHON"
 $ECHO "Python version: $PYVER"

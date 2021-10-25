@@ -101,8 +101,8 @@ if sys.hexversion < minimal_version:
     m = human_version(minimal_version)
     startup_warnings += f"""
 #######################################################################
-##  Your Python version is {y}, but pyFormex requires Python >= {m}. ##
-##  We advice you to upgrade your Python version.                    ##
+##  Your Python version is {y}, but pyFormex requires Python >= {m}.
+##  We advice you to upgrade your Python version.
 #######################################################################
 """
     print(startup_warnings)
@@ -114,10 +114,10 @@ if sys.hexversion & 0xFFFF0000 > target_version:
     t = human_version(target_version)
     startup_warnings += f"""
 #######################################################################
-##  Your Python version is {y}, but pyFormex has only been tested    ##
-##  with Python <= {t}. We expect pyFormex to run correctly with     ##
-##  your Python version, but if you encounter problems, please       ##
-##  contact the developers at http://pyformex.org.                   ##
+##  Your Python version is {y}, but pyFormex has only been tested
+##  with Python <= {t}. We expect pyFormex to run correctly with
+##  your Python version, but if you encounter problems, please
+##  contact the developers at http://pyformex.org.
 #######################################################################
 """
 
@@ -226,17 +226,21 @@ if installtype == 'G':
             str(cmd), stdout=subprocess.PIPE, shell=True, universal_newlines=True
         )
         out, err = P.communicate()
+        if P.returncode:
+            print(out)
+            print(err)
         return P.returncode, out, err
 
     # Clean the source tree
     source_clean = pyformexdir / 'source_clean'
     if source_clean.exists():
         try:
-            import importlib
-            suffix = importlib.machinery.EXTENSION_SUFFIXES[0]
+            from importlib import machinery
+            suffix = machinery.EXTENSION_SUFFIXES[0]
             cmd = f"{source_clean} --keep_modules '*{suffix}'"
             run_cmd(cmd)
-        except Exception:
+        except Exception as e:
+            print(str(e))
             print(f"Error while executing {source_clean}\n"
                   "Ignore error and continue")
 
@@ -262,8 +266,7 @@ if installtype == 'G':
         print(msg)
         print("Rebuilding pyFormex libraries, please wait")
         target = 'lib3'
-        cmd = f"cd {pyformexdir.parent}; make {target}"
-        print(f"Running command: {cmd}")
+        cmd = f"cd {pyformexdir.parent}; PYTHON={sys.executable} make {target}"
         run_cmd(cmd)
         msg = checkLibraries()
 
@@ -272,7 +275,7 @@ if installtype == 'G':
         msg += f"""
 
 I had a problem rebuilding the libraries in {libdir}.
-You should probably exit pyFormex, fix the problem first and then restart pyFormex.
+You should probably exit pyFormex, fix the problem and then restart pyFormex.
 """
     startup_warnings += msg
 
@@ -280,7 +283,7 @@ You should probably exit pyFormex, fix the problem first and then restart pyForm
 
     def set_revision():
         global __revision__
-        cmd = f'cd {pyformexdir} && git describe --always'
+        cmd = f"cd {pyformexdir} && git describe --always"
         sta, out, err = run_cmd(cmd)
         if sta == 0:
             __revision__ = out.split('\n')[0].strip()
@@ -478,5 +481,15 @@ refcfg = None  # the reference configuration
 preffile = None  # the file where the preferenced configuration will be saved
 
 #print(f"Current path is {Path.cwd()}")
+#def except_hook(cls, exception, traceback):
+#    sys.__excepthook__(cls, exception, traceback)
+
+# if __name__ == "__main__":
+
+#     import sys
+#     sys.excepthook = except_hook
+
+#print(f"EXCEPTHOOK builtin {id(sys.__excepthook__)}")
+#print(f"EXCEPTHOOK active  {id(sys.excepthook)}")
 
 # End

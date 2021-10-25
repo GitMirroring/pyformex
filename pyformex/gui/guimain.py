@@ -1343,7 +1343,7 @@ def showSplash():
         pf.debug('Loading splash %s' % splash_path, pf.DEBUG.GUI)
         splashimage = QPixmap(splash_path)
         splash = QtWidgets.QSplashScreen(splashimage)
-        splash.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint|QtCore.Qt.SplashScreen)
+        #splash.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint|QtCore.Qt.SplashScreen)
         splash.setFont(QtGui.QFont("Helvetica", 20))
         splash.showMessage(pf.Version(), QtCore.Qt.AlignHCenter|QtCore.Qt.AlignTop, QtCore.Qt.red)
         splash.show()
@@ -1661,6 +1661,11 @@ def createDatabases():
         'curve': objects.DrawableObjects(clas=BezierSpline),
         }
     pf.GS = pf.GUI.selection['geometry']
+
+
+    #print(f"EXCEPTHOOK builtin {id(sys.__excepthook__)}")
+    #print(f"EXCEPTHOOK active  {id(sys.excepthook)}")
+
 
 
 easter_egg=''

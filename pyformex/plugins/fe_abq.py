@@ -136,32 +136,39 @@ def esetName(p):
 def fmtData2d(data, linesep='\n'):
     """Format 2D data.
 
-    `data`: list.
+    Parameters
+    ----------
+    data: list
+        Each item of data is formatted using :func:`at.fmtData1D` and the
+        resulting strings are joined with linesep.
+    linesep: str
+        Separator between individual items of data.
 
-    Each item of data is formatted using fmtData1D and the resulting
-    strings are joined with linesep.
-
-    Examples:
-
-      >>> print(fmtData2d([('set0',1,5.0),('set1',2,10.0)]))
-      set0, 1, 5.0
-      set1, 2, 10.0
+    Examples
+    --------
+    >>> print(fmtData2d([('set0', 1, 5.0),('set1', 2, 10.0)]))
+    set0, 1, 5.0
+    set1, 2, 10.0
 
     """
     return linesep.join([at.fmtData1d(d) for d in data])
 
 
 def fmtData(data, linesep='\n'):
-    """Format the data section
+    """Format the data part of a command.
 
-    If data is a list of tuples, or data is a 2D array, each item/row of
-    data will be formatted on a separate line.
-    Any other data will be formatted as a 1D sequence with 8 items per
-    line.
-    Lines are separated with linesep.
+    Parameters
+    ----------
+    data: list of tuples | 2D array | 1D :term:`array_like`
+        The data to be formatted below the command line. If data is a list
+        of tuples or a 2D array, each item/row of data is formatted on
+        a separate line. Any other data will be formatted as a 1D sequence
+        with 8 items per line.
+    linesep: str
+        Separator between lines of data.
 
-    Examples:
-
+    Examples
+    --------
     >>> print(fmtData([1,2,3,4.0,'last']))
     1, 2, 3, 4.0, last
     >>> print(fmtData([(1,2),(3,4.0,'last')]))
@@ -176,25 +183,108 @@ def fmtData(data, linesep='\n'):
         return at.fmtData1d(data, linesep=linesep)
 
 
-def fmtKeyword(keyword, options='', data=None, extra='', *args, **kargs):
-    """Format any keyword block in INP file.
+def fmtOption(key, value):
+    """Format a single command option.
 
-    - `keyword`: string, keyword command, possibly including options
-    - `options`: string or Options. The argument is first converted to str.
-      If the result starts with a comma, it is added as is to the command line;
-      otherwise it is added with interposition of ', '.
-    - `data`: numerical data: will be formatted with maximum 8 values per line,
-      or a list of tuples: each tuple will be formatted on a line
-    - `extra`: string: will be added as is below the command and data
+    Parameters
+    ----------
+    key: str
+        The name of the option.
+    value: str
+        The value of the option.
 
-    All other arguments will be formatted with fmtOptions on the command line,
-    between `keyword` and `options`.
+    Returns
+    -------
+    str:
+        A string ', KEY=value' or just ', KEY' if value is an empty string.
+        The key is converted to upper case and underscores in the key are
+        replaced with blanks.
 
-    Examples:
+    Examples
+    --------
+    >>> fmtOption('key', 'value')
+    ', KEY=value'
+    >>> fmtOption('two_words', '')
+    ', TWO WORDS'
+    """
+    key = key.replace('_', ' ').upper()
+    value = f"={value}" if value else ''
+    return f", {key}{value}"
+
+
+def fmtOptions(**kargs):
+    """Format the options of an Abaqus command line.
+
+    Each key,value pair in the argument list is formated into a string
+    'KEY=value', or just 'KEY' if the value is an empty string.
+    The key is always converted to upper case, and any underscore in the
+    key is replaced with a space.
+    The resulting strings are joined with ', ' between them.
+
+    Returns
+    -------
+    str:
+        A comma-separated string of 'key' or 'key=value' fields.
+        The string has a leading but no trailing comma.
+
+    Notes
+    -----
+    If you specified two arguments whose key only differs by case, both
+    will appear in the output with the same key.
+    Also note that the order in which the options appear is unspecified.
+
+    Examples
+    --------
+    >>> print(fmtOptions(var_a = 123., var_B = '123.', Var_C = ''))
+    , VAR A=123.0, VAR B=123., VAR C
 
     """
-    out = '*'
-    out += ', '.join([str(v).upper() for v in (keyword,) + args])
+    return ''.join([fmtOption(k, v) for k, v in kargs.items()])
+
+
+# This is deprecated and should be replaced with the Command class
+def fmtKeyword(keyword, options='', data=None, extra='', **kargs):
+    """Format a keyword block in an Abaqus .inp file.
+
+    Parameters
+    ----------
+    keyword: str
+        The command keyword, possibly also including options.
+    options: str
+        A string to be added to the command as is. If it does not start with
+        a comma, ', ' is prepended.
+     kargs:
+        Individual options to be added. Each option has the form key=value,
+        where value may be a str or numeric. All these arguments are
+        formatted with :func:`fmtOptions` and then appended to the command.
+    data:
+        Data for the command. The data are formatted with :func:`fmtData`
+        and the resulting string is added below the command line.
+    extra: str
+        A string that is added as is below the command and data lines.
+
+    Returns
+    -------
+    str:
+        A multiline string containing a full Abaqus command block.
+
+    Notes
+    -----
+    The keyword may contain preformated options. See Examples.
+
+    Examples
+    --------
+    >>> print(fmtKeyword('keyword', option_1='', option_2=1.e2,
+    ...     options=', more options=default',
+    ...     data=range(10), extra='a line with more data'))
+    *KEYWORD, OPTION 1, OPTION 2=100.0, more options=default
+    0, 1, 2, 3, 4, 5, 6, 7
+    8, 9
+    a line with more data
+    >>> print(fmtKeyword('keyword, with option=5'))
+    *KEYWORD, WITH OPTION=5
+    """
+    out = f'*{keyword.upper()}'
     if kargs:
         out += fmtOptions(**kargs)
     if options:
@@ -213,40 +303,6 @@ def fmtKeyword(keyword, options='', data=None, extra='', *args, **kargs):
         out += '\n'
 
     return out
-
-
-def fmtOption(key, value):
-    """Format a single option.
-
-    """
-    key = key.replace('_', ' ').upper()
-    value = f"={value}" if value else ''
-    return f", {key}{value}"
-
-
-def fmtOptions(**kargs):
-    """Format the options of an Abaqus command line.
-
-    Each key,value pair in the argument list is formated into s string
-    'KEY=value', or just 'KEY' if the value is an empty string.
-    The key is always converted to upper case, and any underscore in the
-    key is replaced with a space.
-    The resulting strings are joined with ', ' between them.
-
-    Returns a comma-separated string of 'keyword' or 'keyword=value' fields.
-    The string has a leading but no trailing comma.
-
-    Note that if you specified two arguments whose keyword only differs
-    by case, both will appear in the output with the same keyword.
-    Also note that the order in which the options appear is unspecified.
-
-    Examples
-    --------
-    >>> print(fmtOptions(var_a = 123., var_B = '123.', Var_C = ''))
-    , VAR A=123.0, VAR B=123., VAR C
-
-    """
-    return ''.join([fmtOption(k, v) for k, v in kargs.items()])
 
 
 class Command(object):
@@ -272,8 +328,8 @@ class Command(object):
         (float or int) as well as string data.
     extra: str
         A (possibly multiline) string to be added as is below the command and
-        data. This can be used to add complete preformatted
-        sections to the command output.
+        data. This can be used to add complete preformatted sections to the
+        command output, possibly even other command blocks.
     args: any other non-keyword arguments are added as options to the
         command line, after conversion to string and upper case.
     kargs: any other keyword arguments are added to the command line as
@@ -917,7 +973,7 @@ def elementClass(eltype):
 def fmtAnySection(section, setname):
     """Generic documentation for all fmt...SECTION functions.
 
-    All the fmt...SECTION functions have the same parameters.
+    All the fmt...SECTION functions have the following parameters.
 
     Parameters
     ----------
@@ -1404,6 +1460,15 @@ def fmtMassSection(section, setname):
 
     - mass: float: mass magnitude
 
+    Examples
+    --------
+    >>> from pyformex.plugins.properties import ElemSection
+    >>> es = ElemSection(name='mass', sectiontype='MASS', mass=1.E-6,
+    ...     options=', ALPHA = 1e3')
+    >>> print(fmtMassSection(es, 'SETNAME'))
+    *MASS, ELSET=SETNAME, ALPHA = 1e3
+    1e-06
+
     """
     cmd = Command('MASS', elset=setname, data=[float(section.mass)],
                   options=section.options, extra=section.extra)
@@ -1463,15 +1528,20 @@ def fmtRigidSection(section, setname):
 
 
 def fmtTransform(csys, setname):
-    """Format a coordinate transfor for the given set.
+    """Format a coordinate transform for the given set.
 
-    - `setname` is the name of a node set
-    - `csys` is a CoordSystem.
+    Parameters
+    ----------
+    csys: CoordSystem
+        The target coordinates system of the transform.
+    setname: str
+        Node set name to which this transform is applied.
     """
     cmd = Command('TRANSFORM', nset=setname, type=csys.sys, data=csys.data)
     return cmd.out
 
 # The remainder has to be changed to using Command
+# and the for loop should be taken out
 
 def fmtOrientation(prop):
     """Format an orientation.
@@ -1482,11 +1552,27 @@ def fmtOrientation(prop):
     - system: coordinate system
     - a: a first point
     - b: a second point
+
+    Examples
+    --------
+    >>> from pyformex.attributes import Attributes
+    >>> orientation = Attributes({
+    ...     'name': 'radial2',
+    ...     'definition': 'coordinates',
+    ...     'system': 'cylindrical',
+    ...     'a': (0.0, 0.0, 0.0),
+    ...     'b': (0.0, 0.0, 1.0),
+    ...     'extra': '3, 90.0',
+    ... })
+    >>> print(fmtOrientation([orientation]))
+    *ORIENTATION, NAME=RADIAL2, DEFINITION=COORDINATES, SYSTEM=CYLINDRICAL
+    0.0, 0.0, 0.0, 0.0, 0.0, 1.0
+    3, 90.0
     """
     out = ''
     for p in prop:
-        cmd = ''
-        cmd += f"ORIENTATION, NAME={p.name}"
+        #cmd = Command('ORIENTATION', name=p.name)
+        cmd = f"ORIENTATION, NAME={p.name}"
         if p.definition is not None:
             cmd += f", definition={p.definition}"
         if p.system is not None:
