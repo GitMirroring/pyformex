@@ -4981,6 +4981,9 @@ def nodalSum(val, elems, nnod=-1):
     ----------
     val: float array (nelems,nplex,nval)
         Array with ``nval`` values at ``nplex`` nodes of ``nelems`` elements.
+        As a convenience, if nval=1, the last dimension may be absent.
+        Also, if the values at all the nodes of an element are
+        the same, an array with shape (nelems, 1, nval) may be provided.
     elems: int array (nelems,nplex)
         The node indices of the elements.
     nnod: int, optional
@@ -4999,10 +5002,27 @@ def nodalSum(val, elems, nnod=-1):
     See Also
     --------
     nodalAvg: compute the nodal average of values defined on element nodes
+
+    Examples
+    --------
+    >>> elems = np.array([[0,1,4], [1,2,4], [2,3,4], [3,0,4]])
+    >>> val = np. array([[1.], [2.], [3.], [4.]])
+    >>> sum, cnt = nodalSum(val, elems)
+    >>> print(sum)
+    [[ 5.]
+     [ 3.]
+     [ 5.]
+     [ 7.]
+     [10.]]
+    >>> print(cnt)
+    [2 2 2 2 4]
+
     """
     from pyformex.lib import misc
     if val.ndim != 3:
         val = val.reshape(val.shape+(1,))
+    if val.shape[1] == 1:
+        val = multiplex(val, elems.shape[1], 1)
     if elems.shape != val.shape[:2]:
         raise RuntimeError(f"shapes of elems ({elems.shape}) and val"
                            f"({val.shape[:2]}) do not match")

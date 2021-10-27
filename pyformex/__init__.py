@@ -212,7 +212,7 @@ logger.info(f"{fullVersion()} start on Python{human_version(sys.hexversion)}")
 #sphinx = installtype == 'G' and 'sphinx' in sys.modules
 sphinx = 'sphinx' in sys.modules
 
-libraries = ['misc_', 'nurbs_']
+libraries = ['misc_', 'nurbs_', '_clust']
 
 ########## Special adjustements for source versions ############
 
@@ -255,7 +255,10 @@ if installtype == 'G':
             ext = '.so'
         msg = ''
         for lib in libraries:
-            src = libdir / lib + '.c'
+            if lib.startswith('_'):
+                src = libdir / lib + '.pyx'
+            else:
+                src = libdir / lib + '.c'
             obj = libdir / lib + ext
             if not obj.exists() or obj.mtime < src.mtime:
                 msg += f"\nThe compiled library '{lib}' is not up to date!"

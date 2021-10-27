@@ -59,87 +59,15 @@ cimport numpy as np
 import time
 import ctypes
 
-from cython.parallel import prange
-
 from libcpp.vector cimport vector
 from libcpp cimport bool as bool_t
 from libc.stdint cimport int64_t
 ctypedef unsigned char uint8
 
 
-def weight_by_neighbors(double [:, ::1] points, int [:, ::1] neigh,
-                        int [::1] nneigh):
-    """ Computes weights given neighbors """
-    cdef int i, j, k, nbr
-    cdef int neighbors = nneigh.size
-    cdef int npoints = points.shape[0]
-    cdef double [::1] weights = np.empty(npoints)
-    cdef double [:, ::1] wvertex = np.empty((npoints, 3))
-    cdef double [::1] pdist = np.empty(3)
-    cdef double pt_weight
-    cdef double px, py, pz, pdist_x, pdist_y, pdist_z
-
-    for i in range(neighbors):
-        if nneigh[i]:
-            pt_weight = 0
-            px = points[i, 0]
-            py = points[i, 1]
-            pz = points[i, 2]
-            for j in range(nneigh[i]):
-                nbr = neigh[i, j]
-                pdist_x = px - points[nbr, 0]
-                pdist_y = py - points[nbr, 1]
-                pdist_z = pz - points[nbr, 2]
-                pt_weight += sqrt(pdist_x*pdist_x + pdist_y*pdist_y + pdist_z*pdist_z)
-
-            weights[i] = pt_weight
-            wvertex[i, 0] = px*pt_weight
-            wvertex[i, 1] = py*pt_weight
-            wvertex[i, 2] = pz*pt_weight
-        else:
-            weights[i] = 0
-            wvertex[i, 0] = 0
-            wvertex[i, 1] = 0
-            wvertex[i, 2] = 0
-
-    if neighbors < npoints:
-        for i in range(neighbors, npoints):
-            weights[i] = 0
-            wvertex[i, 0] = 0
-            wvertex[i, 1] = 0
-            wvertex[i, 2] = 0
-
-    return np.array(weights), np.array(wvertex)
-
-
-def fast_cluster(int [:, ::1] neighbors, int [::1] nneigh,
-                 int nclus, double [::1] area,
-                 double [:, ::1] cent, int [:, ::1] edges):
-    """ Python interface function for cluster optimization """
-
-    # Initialize clusters
-    cdef int npoints = nneigh.shape[0]
-    cdef int [::1] clusters = np.empty(npoints, ctypes.c_int)
-    clusters [:] = -1
-
-    cdef int [:, ::1] items = np.empty((2, npoints), ctypes.c_int)
-    init_clusters(clusters, neighbors, nneigh, area, nclus, items)
-
-    # Eliminat null clusters by growing existing null clusters
-    grow_null(edges, clusters)
-
-    # Assign any remaining clusters to 0 (just in case null clusters fails)
-    for i in range(npoints):
-        if clusters[i] == -1:
-            clusters[i] = 0
-
-    nclus = renumber_clusters(clusters, npoints, nclus)
-    return np.asarray(clusters), nclus
-
-
 def cluster(int [:, ::1] neighbors, int [::1] nneigh,
-            int nclus, double [::1] area,
-            double [:, ::1] cent, int [:, ::1] edges, int maxiter,
+            int nclus, float [::1] area,
+            float [:, ::1] cent, int [:, ::1] edges, int maxiter,
             debug=False, int iso_try=10):
     """ Python interface function for cluster optimization """
     cdef int i
@@ -174,9 +102,9 @@ def cluster(int [:, ::1] neighbors, int [::1] nneigh,
             clusters[i] = 0
 
     # Arrays for cluster centers, masses, and energies
-    cdef double [:, ::1] sgamma = np.zeros((nclus, 3))
-    cdef double [::1] srho = np.zeros(nclus)
-    cdef double [::1] energy = np.empty(nclus)
+    cdef float [:, ::1] sgamma = np.zeros((nclus, 3), dtype=np.float32)
+    cdef float [::1] srho = np.zeros(nclus, dtype=np.float32)
+    cdef float [::1] energy = np.empty(nclus, dtype=np.float32)
 
     # Compute initial masses of clusters
     for i in range(npoints):
@@ -272,20 +200,20 @@ cdef int renumber_clusters(int [::1] clusters, int npoints, int nclus):
 
 
 cdef void init_clusters(int [::1] clusters, int [:, ::1] neighbors,
-                        int [::1] nneigh, double [::1] area, int nclus,
+                        int [::1] nneigh, float [::1] area, int nclus,
                         int [:, ::1] items) nogil:
     """ Initialize clusters"""
 
-    cdef double tarea, new_area, carea
+    cdef float tarea, new_area, carea
     cdef int item
     cdef int i, j, k, checkitem, c, c_prev
-    cdef double ctarea
+    cdef float ctarea
     cdef int lstind = 0
     cdef int npoints = area.shape[0]
     cdef int i_items_new, i_items_old
 
     # Total mesh size
-    cdef double area_remain = 0
+    cdef float area_remain = 0
     for i in range(npoints):
         area_remain += area[i]
 
@@ -424,30 +352,6 @@ cdef void grow_null(int [:, ::1] edges, int [::1] clusters) nogil:
                 nchange += 1
 
 
-def py_grow_null(int [:, ::1] edges, int [::1] clusters):
-    """ Grow clusters to include null faces """
-    cdef int face_a, face_b, clusA, clusB, nchange, i
-    nchange = 1
-    while nchange > 0:
-        nchange = 0
-        # Determine edges that share two clusters
-        for i in range(edges.shape[0]):
-            # Get the two clusters sharing an edge
-            face_a = edges[i, 0]
-            face_b = edges[i, 1]
-            clusA = clusters[face_a]
-            clusB = clusters[face_b]
-
-            # Check and immedtialy flip a cluster edge if one is part
-            # of the null cluster
-            if clusA == -1 and clusB != -1:
-                clusters[face_a] = clusB
-                nchange += 1
-            elif clusB == -1 and clusA != -1:
-                clusters[face_b] = clusA
-                nchange += 1
-
-
 cdef int null_disconnected(int nclus,  int [::1] nneigh,  int [:, ::1] neigh,
                            int [::1] clusters):
     """ Removes isolated clusters """
@@ -519,15 +423,15 @@ cdef int null_disconnected(int nclus,  int [::1] nneigh,  int [:, ::1] neigh,
     return ndisc
 
 
-def minimize_energy(int [:, ::1] edges, int [::1] clusters, double [::1] area,
-                    double [:, ::1] sgamma, double [:, ::1] cent, double [::1] srho,
-                    int [::1] cluscount, int maxiter, double [::1] energy,
+def minimize_energy(int [:, ::1] edges, int [::1] clusters, float [::1] area,
+                    float [:, ::1] sgamma, float [:, ::1] cent, float [::1] srho,
+                    int [::1] cluscount, int maxiter, float [::1] energy,
                     uint8 [::1] mod1, uint8 [::1] mod2):
     """ Minimize cluster energy"""
     cdef int face_a, face_b, clusA, clusB
-    cdef double areaface_a, centA0, centA1, centA2
-    cdef double areaface_b, centB0, centB1, centB2
-    cdef double eA, eB, eorig, eAwB, eBnB, eAnA, eBwA
+    cdef float areaface_a, centA0, centA1, centA2
+    cdef float areaface_b, centB0, centB1, centB2
+    cdef float eA, eB, eorig, eAwB, eBnB, eAnA, eBwA
     cdef int nchange = 1
     cdef int niter = 0
     cdef int nclus = mod1.shape[0]
@@ -752,449 +656,3 @@ def minimize_energy(int [:, ::1] edges, int [::1] clusters, double [::1] area,
                         energy[clusB] = eBnB
 
         niter += 1
-
-
-def weighted_points_double(double [:, ::1] v, int [:, ::1] f,
-                           double [::1] additional_weights, return_weighted=True):
-    """
-    Returns point weight based on area weight and weighted points.
-    Points are weighted by adjcent area faces.
-
-    Parameters
-    ----------
-    v : np.ndarray, np.double
-        Point array
-
-    f : np.ndarray, int
-        n x 4 face array.  First column is padding and is ignored.
-
-    Returns
-    -------
-    pweight : np.ndarray, np.double
-        Point weight array
-
-    wvertex : np.ndarray, np.double
-        Vertices mutlipled by their corresponding weights.
-    """
-    if f.shape[1] != 4:
-        raise Exception('Must be an unclipped vtk face array')
-
-    cdef int nfaces = f.shape[0]
-    cdef int npoints = v.shape[0]
-    cdef double [::1] pweight = np.zeros(npoints)
-    cdef double [::1] farea = np.empty(nfaces)
-    cdef double [:, ::1] wvertex = np.empty((npoints, 3))
-
-    cdef double v0_0, v0_1, v0_2
-    cdef double v1_0, v1_1, v1_2
-    cdef double v2_0, v2_1, v2_2
-    cdef double e0_0, e0_1, e0_2
-    cdef double e1_0, e1_1, e1_2
-    cdef double c0, c1, c2
-    cdef double farea_l
-    cdef int i
-
-    cdef int point0, point1, point2
-
-    for i in prange(nfaces, nogil=True):
-        point0 = f[i, 1]
-        point1 = f[i, 2]
-        point2 = f[i, 3]
-
-        v0_0 = v[point0, 0]
-        v0_1 = v[point0, 1]
-        v0_2 = v[point0, 2]
-
-        v1_0 = v[point1, 0]
-        v1_1 = v[point1, 1]
-        v1_2 = v[point1, 2]
-
-        v2_0 = v[point2, 0]
-        v2_1 = v[point2, 1]
-        v2_2 = v[point2, 2]
-
-        # Edges
-        e0_0 = v1_0 - v0_0
-        e0_1 = v1_1 - v0_1
-        e0_2 = v1_2 - v0_2
-
-        e1_0 = v2_0 - v0_0
-        e1_1 = v2_1 - v0_1
-        e1_2 = v2_2 - v0_2
-
-        c0 = e0_1*e1_2 - e0_2*e1_1
-        c1 = e0_2*e1_0 - e0_0*e1_2
-        c2 = e0_0*e1_1 - e0_1*e1_0
-
-        # triangle area
-        farea[i] = 0.5*sqrt(c0**2 + c1**2 + c2**2)
-
-    for i in range(nfaces):
-        point0 = f[i, 1]
-        point1 = f[i, 2]
-        point2 = f[i, 3]
-        farea_l = farea[i]
-
-        # Store the area of the faces adjcent to each point
-        pweight[point0] += farea_l
-        pweight[point1] += farea_l
-        pweight[point2] += farea_l
-
-    # Compute weighted vertex
-    cdef double wgt
-    if return_weighted:
-        if additional_weights.shape[0] == npoints:
-            for i in prange(npoints, nogil=True):
-                wgt = additional_weights[i]*pweight[i]
-                wvertex[i, 0] = wgt*v[i, 0]
-                wvertex[i, 1] = wgt*v[i, 1]
-                wvertex[i, 2] = wgt*v[i, 2]
-
-        else:
-            for i in prange(npoints, nogil=True):
-                wgt = pweight[i]
-                wvertex[i, 0] = wgt*v[i, 0]
-                wvertex[i, 1] = wgt*v[i, 1]
-                wvertex[i, 2] = wgt*v[i, 2]
-
-        return np.asarray(pweight), np.asarray(wvertex)
-
-    else:
-        return np.asarray(pweight)
-
-
-def weighted_points_float(float [:, ::1] v, int [:, ::1] f,
-                          double [::1] additional_weights, return_weighted=True):
-    """
-    Returns point weight based on area weight and weighted points.
-    Points are weighted by adjcent area faces.
-
-    Parameters
-    ----------
-    v : np.ndarray, np.float
-        Point array
-
-    f : np.ndarray, int
-        n x 4 face array.  First column is padding and is ignored.
-
-    Returns
-    -------
-    pweight : np.ndarray, np.double
-        Point weight array
-
-    wvertex : np.ndarray, np.double
-        Vertices mutlipled by their corresponding weights.
-    """
-    if f.shape[1] != 4:
-        raise Exception('Must be an unclipped vtk face array')
-
-    cdef int nfaces = f.shape[0]
-    cdef int npoints = v.shape[0]
-    cdef double [::1] pweight = np.zeros(npoints)
-    cdef double [::1] farea = np.empty(nfaces)
-    cdef double [:, ::1] wvertex = np.empty((npoints, 3))
-
-    cdef double v0_0, v0_1, v0_2
-    cdef double v1_0, v1_1, v1_2
-    cdef double v2_0, v2_1, v2_2
-    cdef double e0_0, e0_1, e0_2
-    cdef double e1_0, e1_1, e1_2
-    cdef double c0, c1, c2
-    cdef double farea_l
-    cdef int i
-
-    cdef int point0, point1, point2
-
-    for i in prange(nfaces, nogil=True):
-        point0 = f[i, 1]
-        point1 = f[i, 2]
-        point2 = f[i, 3]
-
-        v0_0 = v[point0, 0]
-        v0_1 = v[point0, 1]
-        v0_2 = v[point0, 2]
-
-        v1_0 = v[point1, 0]
-        v1_1 = v[point1, 1]
-        v1_2 = v[point1, 2]
-
-        v2_0 = v[point2, 0]
-        v2_1 = v[point2, 1]
-        v2_2 = v[point2, 2]
-
-        # Edges
-        e0_0 = v1_0 - v0_0
-        e0_1 = v1_1 - v0_1
-        e0_2 = v1_2 - v0_2
-
-        e1_0 = v2_0 - v0_0
-        e1_1 = v2_1 - v0_1
-        e1_2 = v2_2 - v0_2
-
-        c0 = e0_1*e1_2 - e0_2*e1_1
-        c1 = e0_2*e1_0 - e0_0*e1_2
-        c2 = e0_0*e1_1 - e0_1*e1_0
-
-        # triangle area
-        farea[i] = 0.5*sqrt(c0**2 + c1**2 + c2**2)
-
-    for i in range(nfaces):
-        point0 = f[i, 1]
-        point1 = f[i, 2]
-        point2 = f[i, 3]
-        farea_l = farea[i]
-
-        # Store the area of the faces adjcent to each point
-        pweight[point0] += farea_l
-        pweight[point1] += farea_l
-        pweight[point2] += farea_l
-
-    # Compute weighted vertex
-    cdef double wgt
-    if return_weighted:
-        if additional_weights.shape[0] == npoints:
-            for i in prange(npoints, nogil=True):
-                wgt = additional_weights[i]*pweight[i]
-                wvertex[i, 0] = wgt*v[i, 0]
-                wvertex[i, 1] = wgt*v[i, 1]
-                wvertex[i, 2] = wgt*v[i, 2]
-
-        else:
-            for i in prange(npoints, nogil=True):
-                wgt = pweight[i]
-                wvertex[i, 0] = wgt*v[i, 0]
-                wvertex[i, 1] = wgt*v[i, 1]
-                wvertex[i, 2] = wgt*v[i, 2]
-
-        return np.asarray(pweight), np.asarray(wvertex)
-
-    else:
-        return np.asarray(pweight)
-
-
-def partial_cluster(int [:, ::1] neigharr, int [::1] c_ind):
-    """ This will need some checking """
-    cdef int npoints = neigharr.shape[0]
-    cdef int nnode = neigharr.shape[1]
-    cdef int n_nocheck = c_ind.shape[0]
-    cdef int i, j, node, newnode, idx
-
-    cdef vector[int] clus, edgeclus, testnodes, newtestnodes
-
-    # Make a index bool array
-    cdef int [::1] ncflag = np.zeros(npoints, ctypes.c_int)
-    cdef int [::1] ncflag_unmod = ncflag.copy()
-    cdef int [::1] edgept = ncflag.copy()
-
-    for i in range(n_nocheck):
-        idx = c_ind[i]
-        ncflag[idx] = 1
-        ncflag_unmod[idx] = 1
-
-    # Cluster no check nodes and store all edges with movements
-    cdef vector[vector[int]] nocheck_clusters
-    cdef vector[vector[int]] edgeclus_list
-    while np.any(ncflag):
-        # Start new cluster with the first no check node
-        for i in range(npoints):
-            if ncflag[i]:
-                break
-
-        # Remove this point and push it back into the cluster
-        ncflag[i] = 0
-        testnodes.clear()
-        testnodes.push_back(i)
-
-        clus.clear()
-        clus.push_back(i)
-
-        edgeclus.clear()
-        while testnodes.size():
-            newtestnodes.clear()
-            for i in testnodes:
-                for j in xrange(nnode):
-                    newnode = neigharr[i, j]
-                    if newnode == -1:
-                        break
-
-                    elif ncflag[newnode]:
-                        clus.push_back(newnode)
-                        newtestnodes.push_back(newnode)
-                        ncflag[newnode] = 0
-
-                    elif not ncflag_unmod[newnode] and not edgept[newnode]:
-                        edgeclus.push_back(newnode)
-                        edgept[newnode] = 1
-
-            testnodes = newtestnodes
-
-        # Append to cluster lists
-        edgeclus_list.push_back(edgeclus)
-        nocheck_clusters.push_back(clus)
-
-    return edgeclus_list, nocheck_clusters
-
-
-def neighbors_from_faces(int npoints, int [:, ::1] f):
-    """
-    Assemble neighbor array based on faces
-
-    Parameters
-    ----------
-    points : int
-        Number of points
-
-    f : int [:, ::1]
-        Face array.
-
-    Returns
-    -------
-    neigh : int np.ndarray [:, ::1]
-        Indices of each neighboring node for each node.
-
-    nneigh : int np.ndarray [::1]
-        Number of neighbors for each node.
-    """
-
-    # Find the maximum number of edges, with overflow buffer
-    cdef int nconmax = max_con_face(npoints, f) + 10
-    # NON-CODE BREAKING BUG: under-estimates number of connections
-
-    cdef int nfaces = f.shape[0]
-    cdef int i, j, k, pA, pB, pC
-    cdef int [:, ::1] neigharr = np.empty((npoints, nconmax), ctypes.c_int)
-    neigharr[:] = -1
-    cdef int [::1] ncon = np.empty(npoints, ctypes.c_int)
-    ncon[:] = 0
-
-    for i in range(nfaces):
-
-        # for each edge
-        for j in range(1, 4):
-
-            # always the current point
-            pA = f[i, j]
-
-            # wrap around last edge
-            if j < 4 - 1:
-                pB = f[i, j + 1]
-            else:
-                pB = f[i, 1]
-
-            for k in range(nconmax):
-                if neigharr[pA, k] == pB:
-                    break
-                elif neigharr[pA, k] == -1:
-                    neigharr[pA, k] = pB
-                    ncon[pA] += 1
-
-                    # Mirror node will have the same number of connections
-                    neigharr[pB, ncon[pB]] = pA
-                    ncon[pB] += 1
-                    break
-
-    py_neigharr = np.asarray(neigharr)
-    py_ncon = np.asarray(ncon)
-    py_neigharr = np.ascontiguousarray(py_neigharr[:, :py_ncon.max()])
-    return py_neigharr, py_ncon
-
-
-cdef int max_con_face(int npoints, int [:, ::1] f):
-    """Get maximum number of connections given edges """
-
-    cdef int nfaces = f.shape[0]
-    # cdef int nface_pts = f.shape[1]
-    cdef int i
-    cdef int mxval = 0
-    cdef int [::1] ncon = np.zeros(npoints, ctypes.c_int)
-
-    for i in range(nfaces):
-        for j in range(1, 4):
-            ncon[f[i, j]] += 1
-
-    for i in range(npoints):
-        if ncon[i] > mxval:
-            mxval = ncon[i]
-
-    return mxval
-
-
-def subdivision(double [:, ::1] v, int [:, ::1] f):
-    """Subdivide triangles
-
-    Parameters
-    ----------
-    v : double np.ndarray
-        Point array
-
-    f : np.ndarray
-        n x 4 face array.  First column is padding and is ignored.
-    """
-    cdef int nface = f.shape[0]
-    cdef int nvert = v.shape[0]
-    cdef int i, j
-
-    # Vertex and face arrays for maximum possible array sizes
-    cdef double [:, ::1] newv = np.empty((nvert + nface*3, 3))
-    cdef int [:, ::1] newf = np.empty((nface*4, 4), dtype=ctypes.c_int)
-
-    # copy existing vertex array
-    for i in range(nvert):
-        for j in range(3):
-            newv[i, j] = v[i, j]
-
-    # split triangle into three new ones
-    cdef int vc = nvert
-    cdef int fc = 0
-    cdef int point0, point1, point2
-    for i in range(nface):
-        point0 = f[i, 1]
-        point1 = f[i, 2]
-        point2 = f[i, 3]
-
-        # Face 0
-        newf[fc, 0] = 3
-        newf[fc, 1] = point0
-        newf[fc, 2] = vc
-        newf[fc, 3] = vc + 2
-        fc += 1
-
-        # Face 1
-        newf[fc, 0] = 3
-        newf[fc, 1] = point1
-        newf[fc, 2] = vc + 1
-        newf[fc, 3] = vc
-        fc += 1
-
-        # Face 2
-        newf[fc, 0] = 3
-        newf[fc, 1] = point2
-        newf[fc, 2] = vc + 2
-        newf[fc, 3] = vc + 1
-        fc += 1
-
-        # Face 3
-        newf[fc, 0] = 3
-        newf[fc, 1] = vc
-        newf[fc, 2] = vc + 1
-        newf[fc, 3] = vc + 2
-        fc += 1
-
-        # New Vertices
-        newv[vc, 0] = (v[point0, 0] + v[point1, 0])*0.5
-        newv[vc, 1] = (v[point0, 1] + v[point1, 1])*0.5
-        newv[vc, 2] = (v[point0, 2] + v[point1, 2])*0.5
-        vc += 1
-
-        newv[vc, 0] = (v[point1, 0] + v[point2, 0])*0.5
-        newv[vc, 1] = (v[point1, 1] + v[point2, 1])*0.5
-        newv[vc, 2] = (v[point1, 2] + v[point2, 2])*0.5
-        vc += 1
-
-        newv[vc, 0] = (v[point0, 0] + v[point2, 0])*0.5
-        newv[vc, 1] = (v[point0, 1] + v[point2, 1])*0.5
-        newv[vc, 2] = (v[point0, 2] + v[point2, 2])*0.5
-        vc += 1
-
-    # Splice and return
-    return np.asarray(newv), np.asarray(newf)

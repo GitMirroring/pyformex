@@ -578,14 +578,11 @@ class GeometryFile(object):
         # Select the exportable attributes
         okattr = filter_attrib(attrib)
         if okattr:
-            # In case we would allow array attributes, We need to set
+            # In case we would allow array attributes, we need to set
             # numpy printoptions to display the full array, not a truncated one
-            opt = np.get_printoptions()
-            np.set_printoptions(threshold=np.inf)
-            # Get a reversible representation of the attrib dict
-            s = repr(filter_attrib(okattr))
-            # Restore the numpy printoptions
-            np.set_printoptions(**opt)
+            with np.printoptions(threshold=np.inf):
+                # Get a reversible representation of the attrib dict
+                s = repr(filter_attrib(okattr))
             # Remove the newlines, so everything can be read as a single line
             s = re.sub('\n *', '', s)
             # In case arrays are stored, remove the dtype (only int and float

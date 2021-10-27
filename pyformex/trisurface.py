@@ -2625,8 +2625,9 @@ Quality: {qual.min()} .. {qual.max()}
     def remesh(self, *, method='acvd', **kargs):
         """Create a quality remesh of the TriSurface.
 
-        Uses :func:`instant_meshes` to remesh a TriSurface into a
-        quality Tri3 or Quad4 Mesh.
+        Remeshing a TriSurface means replacing the surface with a new mesh
+        of triangles, which are more equally shaped, while trying to keep
+        the represented surface as close as possible to the original.
 
         Parameters
         ----------
@@ -2658,138 +2659,32 @@ Quality: {qual.min()} .. {qual.max()}
         ------
         ValueError:
             If the requested external remeshing program is not available.
+
+        See Also
+        --------
+        :func:`lib.clust.remesh_acvd`: remesh using the ACVD technique
+        remesh_instant: remesh using the external program 'instant-meshes'
         """
+        print(f"Before remeshing: {self}")
         if method[:1] == 'a':
+            from pyformex.lib.clust import remesh_acvd
             kargs = utils.selectDict(kargs, ['npoints', 'ndiv'])
-            return self.remesh_acvd(**kargs)
+            S = remesh_acvd(self, **kargs)
         elif method[:1] == 'i':
             kargs = utils.selectDict(kargs, [
                 'infile', 'outfile', 'threads', 'deterministic', 'crease',
                 'smooth', 'dominant', 'intrinsic', 'boundaries', 'posy',
                 'rosy', 'scale', 'faces', 'vertices'])
-            return self.remesh_instant(**kargs)
+            S = remesh_instant(self, **kargs)
         elif method[:1] == 'v':
             from pyformex.plugins.vmtk_itf import remesh as remesh_vmtk
             kargs =  utils.selectDict(kargs, [
                 'elementsizemode', 'edgelength', 'area', 'areaarray',
                 'aspectratio', 'excludeprop', 'includeprop',
                 'preserveboundary', 'conformal', 'options'])
-            return self.remesh_vmtk(**kargs)
-
-
-    def remesh_acvd(self, npoints=None, ndiv=2):
-        """Create a quality remesh of the TriSurface.
-
-        Parameters
-        ----------
-        npoints: int, optional
-            The targeted number of vertices in the output mesh. If not
-            provided, it is set equal to the number of vertices in the
-            input mesh.
-        ndiv: int, optional
-            The number of subdivisions to created in order to have a finer
-            mesh for the clustering method. A higher number will results
-            in a more regular mesh, at the expense of a longer computation
-            time.
-
-        Returns
-        -------
-        TriSurface
-            The remeshed TriSurface, resembling the input mesh, but having
-            a more regular mesh. Note that if the input Mesh contains
-            sharp folds, you may need to clean up the surface by calling
-            :meth:`removeNonManifold` and/or :meth:`fixNormals`.
-
-        Notes
-        -----
-        This uses a clustering technique based on
-        https://www.creatis.insa-lyon.fr/site7/en/acvd to resample the mesh.
-        The actual implementation is a modification of
-        https://github.com/pyvista/pyacvd to directly use pyFormex data
-        structures instead of pyvista/vtk.
-
-        """
-        from pyformex.lib.clustering import remesh
-        print(self)
-        S = remesh(self, npoints, ndiv)
-        print(S)
-        #print(f"volume {S.volume()}")
+            S = remesh_vmtk(self, **kargs)
+        print(f"After remeshing: {S}")
         return S
-
-
-    def remesh_instant(self, *, infile=None, outfile=None, **kargs):
-        """Create a quality remesh of the TriSurface.
-
-        Uses :func:`instant_meshes` to remesh a TriSurface into a
-        quality Tri3 or Quad4 Mesh.
-
-        Parameters
-        ----------
-        infile: :term:`path_like`
-            The name of an .obj file where the TriSurface will be stored for
-            processing. If not provided, a temporary file is used.
-        outfile: :term:`path_like`
-            The name of an .obj file for storing the output Mesh.
-            If not provided, it is generated from the infile
-            with the '.obj' suffix replaced 'with _remesh.obj'.
-        kargs:
-            Other keyword arguments passed to :func:`instant_meshes`.
-            All the keyword parameters accepted by that function,
-            except for 'dominant, can be specified here.
-
-        Returns
-        -------
-        Mesh | None
-            A Mesh of eltype 'tri3' or 'quad4' if the conversion was
-            successful, or else None.
-
-        Notes
-        -----
-        If neither scale, faces or vertices is provided, vertices
-        will be set equal to the number of vertices in the TriSurface.
-        This is because the default of :func:`instant_meshes` results in a
-        much too coarse Mesh.
-
-        If the boundaries parameter is not provided, it is set True
-        if the TriSurface is not a closed manifold.
-
-        As a side effect, if file names were specified, the .obj files
-        with the original TriSurface and remeshed surface remain available.
-        """
-        if 'elementsizemode' in kargs:
-            # Probably user meant remesh_vmtk
-            pf.warning('trisurface_remesh')
-        utils.External.require('instant-meshes')
-        from pyformex.plugins.geometry_menu import readGeometry
-        if infile:
-            infile = Path(infile)
-        else:
-            fil = utils.TempFile(prefix='pyformex-', suffix='.obj')
-            infile = fil.path
-        self.write(infile)
-        if outfile:
-            outfile = Path(output)
-        else:
-            if infile:
-                outfile = infile.with_suffix('_remesh.obj')
-            else:
-                fil2 = utils.TempFile(prefix='pyformex-', suffix='.obj')
-                outfile = fil2.path
-        # Currently force dominant=False
-        kargs['dominant'] = False
-        if not ('scale' in kargs or 'faces' in kargs or 'vertices' in kargs):
-            kargs['vertices'] = self.ncoords()
-        if 'boundaries' not in kargs:
-            kargs['boundaries'] = not self.isClosedManifold()
-        outfile = instant_meshes(infile=infile, outfile=outfile, **kargs)
-        if outfile:
-            res = readGeometry(outfile)
-            if res:
-                k = list(res)[0]
-                M = res[k]
-                if M.elName() == 'tri3':
-                    M = M.toSurface()
-                return M
 
 
     def tetgen(self, quality=2.0, volume=None, filename=None):
@@ -3085,6 +2980,83 @@ def instant_meshes(infile, outfile=None, **kargs):
     cmd.append(str(infile))
     P = utils.command(cmd)
     return outfile if P.returncode==0 else None
+
+
+def remesh_instant(S, *, infile=None, outfile=None, **kargs):
+    """Create a quality remesh of the TriSurface.
+
+    Uses :func:`instant_meshes` to remesh a TriSurface into a
+    quality Tri3 or Quad4 Mesh.
+
+    Parameters
+    ----------
+    S: TriSurface
+        The TriSurface to be remeshed.
+    infile: :term:`path_like`
+        The name of an .obj file where the TriSurface will be stored for
+        processing. If not provided, a temporary file is used.
+    outfile: :term:`path_like`
+        The name of an .obj file for storing the output Mesh.
+        If not provided, it is generated from the infile
+        with the '.obj' suffix replaced 'with _remesh.obj'.
+    kargs:
+        Other keyword arguments passed to :func:`instant_meshes`.
+        All the keyword parameters accepted by that function,
+        except for 'dominant, can be specified here.
+
+    Returns
+    -------
+    Mesh | None
+        A Mesh of eltype 'tri3' or 'quad4' if the conversion was
+        successful, or else None.
+
+    Notes
+    -----
+    If neither scale, faces or vertices is provided, vertices
+    will be set equal to the number of vertices in the TriSurface.
+    This is because the default of :func:`instant_meshes` results in a
+    much too coarse Mesh.
+
+    If the boundaries parameter is not provided, it is set True
+    if the TriSurface is not a closed manifold.
+
+    As a side effect, if file names were specified, the .obj files
+    with the original TriSurface and remeshed surface remain available.
+    """
+    if 'elementsizemode' in kargs:
+        # Probably user meant remesh_vmtk
+        pf.warning('trisurface_remesh')
+    utils.External.require('instant-meshes')
+    from pyformex.plugins.geometry_menu import readGeometry
+    if infile:
+        infile = Path(infile)
+    else:
+        fil = utils.TempFile(prefix='pyformex-', suffix='.obj')
+        infile = fil.path
+    S.write(infile)
+    if outfile:
+        outfile = Path(output)
+    else:
+        if infile:
+            outfile = infile.with_suffix('_remesh.obj')
+        else:
+            fil2 = utils.TempFile(prefix='pyformex-', suffix='.obj')
+            outfile = fil2.path
+    # Currently force dominant=False
+    kargs['dominant'] = False
+    if not ('scale' in kargs or 'faces' in kargs or 'vertices' in kargs):
+        kargs['vertices'] = S.ncoords()
+    if 'boundaries' not in kargs:
+        kargs['boundaries'] = not S.isClosedManifold()
+    outfile = instant_meshes(infile=infile, outfile=outfile, **kargs)
+    if outfile:
+        res = readGeometry(outfile)
+        if res:
+            k = list(res)[0]
+            M = res[k]
+            if M.elName() == 'tri3':
+                M = M.toSurface()
+            return M
 
 
 ##########################################################################

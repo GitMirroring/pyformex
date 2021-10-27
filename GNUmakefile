@@ -431,8 +431,7 @@ testall:
 lib3:
 	${PYTHON} setup.py build_ext --no-sphinx
 	find build -name '*.so' -exec mv {} pyformex/lib \;
-	rm -rf build
-	# rm -f pyformex/lib/_clustering.cpp
+	#rm -rf build
 
 
 

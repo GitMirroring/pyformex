@@ -919,6 +919,7 @@ def remesh():
     for m in ['instant-meshes', 'vmtk']:
         if utils.External.has(m):
             methods.append(m)
+    method = 'instant-meshes' if 'instant-meshes' in methods else methods[0]
     vertices = S.ncoords()
     faces = S.nelems()
     edglen = S.edgeLengths()
@@ -932,7 +933,7 @@ def remesh():
     area = S.areas().mean()
     res = askItems(caption=_name, store=_data, items=[
         _I('name', newname),
-        _I('method', choices=methods),
+        _I('method', method, choices=methods),
         _G('a', text='Parameters for acvd', items=[
             _I('npoints', vertices),
             _I('ndiv', 3),
@@ -1051,6 +1052,7 @@ def tri2quad_auto(suffix='_quad4'):
 
 ##################  Operations using vmtk  ##################
 
+# TODO: this should be removed, ant the vmtk_itf as well
 #
 # TODO This should be moved to vmtk_itf module,
 # a function writing a message could be kept here

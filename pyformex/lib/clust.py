@@ -58,32 +58,7 @@ from scipy import sparse
 
 from pyformex import arraytools as at
 from pyformex.trisurface import TriSurface
-from pyformex.lib import _clustering
-
-# Temporary class to replace pyvista.PolyData
-class PolyData:
-    def __init__(self, S):
-        self.S = TriSurface(S)
-
-    @property
-    def faces(self):
-        plex = np.full((self.S.nelems(), 1), 3, dtype=at.Int)
-        faces = np.column_stack([plex, self.S.elems])
-        return faces
-
-    @property
-    def points(self):
-        return self.S.coords
-
-    @property
-    def number_of_points(self):
-        return self.S.ncoords()
-
-    def compute_normals(self, avg):
-        if avg:
-            return self.S.avgVertexNormals()
-        else:
-            return self.normals()
+from pyformex.lib import _clust
 
 
 class Clustering(object):
@@ -97,55 +72,24 @@ class Clustering(object):
 
     def __init__(self, S):
         """Check inputs and initializes neighbors"""
-        self.mesh = PolyData(S)
+        self.S = S
         self.clusters = None
         self.nclus = None
         self.remesh = None
-        self._area = None
-        self._wcent = None
-        self._neigh = None
-        self._nneigh = None
-        self._edges = None
-        self._update_data()
-
-    def _update_data(self, weights=None):
         # Compute point weights and weighted points
-        self._area, self._wcent = weighted_points(
-            self.mesh, additional_weights=weights)
+        self._area, self._wcent = weighted_points(self.S)
         # neighbors and edges
-        self._neigh, self._nneigh = neighbors_from_mesh(self.mesh)
-        self._edges = _clustering.edge_id(self._neigh, self._nneigh)
+        self._neigh, self._nneigh = neighbors_from_mesh(self.S)
+        self._neigh = np.require(self._neigh, dtype=np.int32, requirements='C')
+        self._nneigh = np.require(self._nneigh, dtype=np.int32, requirements='C')
+        self._edges = _clust.edge_id(self._neigh, self._nneigh)
 
     def cluster(self, nclus, maxiter=100, debug=False, iso_try=10):
         """Cluster points """
-        self.clusters, _, self.nclus = _clustering.cluster(
+        self.clusters, _, self.nclus = _clust.cluster(
             self._neigh, self._nneigh, nclus, self._area, self._wcent,
             self._edges, maxiter, debug, iso_try)
         return self.clusters
-
-    def subdivide(self, ndiv):
-        """Perform a linear subdivision of the mesh
-
-        Parameters
-        ----------
-        ndiv : int
-            Final number of divisions.
-
-        Notes
-        -----
-        Unlike with the original pyvista/pyacvd module, we can directly set
-        the final number of subdivisions and the sub division is done in a
-        single step. In pyvista/pyacvd one specifies a number of subdivision
-        steps and each step subdivides in 2. Thus a value of nsub = 3 in
-        pyvista/pyacvd corresponds to ndiv = 2^3 = 8 in pyFormex. pyFormex
-        allows subdivision numbers that are not powers of two. This is not
-        possible in pyvista/pyacvd.
-        """
-        S = self.mesh.S
-        S = S.subdivide(ndiv).fuse().compact()
-        self.mesh = PolyData(S)
-        print(f"Subdivide: {self.mesh.number_of_points}")
-        self._update_data()
 
     def create_mesh(self, flipnorm=True):
         """ Generates mesh from clusters """
@@ -154,7 +98,7 @@ class Clustering(object):
         else:
             cnorm = None
         # Generate mesh
-        self.remesh = create_mesh(self.mesh, self._area, self.clusters,
+        self.remesh = create_mesh(self.S, self._area, self.clusters,
                                   cnorm, flipnorm)
         return self.remesh
 
@@ -165,7 +109,7 @@ class Clustering(object):
             raise Exception('No clusters available')
 
         # Normals of original mesh
-        norm = self.mesh.compute_normals(avg=True)
+        norm = self.S.avgVertexNormals()
 
         # Compute normalized mean cluster normals
         cnorm = np.empty((self.nclus, 3))
@@ -177,17 +121,17 @@ class Clustering(object):
         cnorm /= weights
         return cnorm
 
-    @property
-    def cluster_centroid(self):
-        """ Computes an area normalized value for each cluster """
-        wval = self.mesh.points * self._area.reshape(-1, 1)
-        cval = np.vstack((np.bincount(self.clusters, weights=wval[:, 0]),
-                          np.bincount(self.clusters, weights=wval[:, 1]),
-                          np.bincount(self.clusters, weights=wval[:, 2])))
-        weights = np.bincount(self.clusters, weights=self._area)
-        weights[weights == 0] = 1
-        cval /= weights
-        return cval.T
+    # @property
+    # def cluster_centroid(self):
+    #     """ Computes an area normalized value for each cluster """
+    #     wval = self.S.coords * self._area.reshape(-1, 1)
+    #     cval = np.vstack((np.bincount(self.clusters, weights=wval[:, 0]),
+    #                       np.bincount(self.clusters, weights=wval[:, 1]),
+    #                       np.bincount(self.clusters, weights=wval[:, 2])))
+    #     weights = np.bincount(self.clusters, weights=self._area)
+    #     weights[weights == 0] = 1
+    #     cval /= weights
+    #     return cval.T
 
 
 def cluster_centroid(cent, area, clusters):
@@ -213,20 +157,21 @@ def cluster_centroid(cent, area, clusters):
     return cval.T
 
 
-def create_mesh(mesh, area, clusters, cnorm, flipnorm=True):
-    """Generates a new mesh given cluster data
+def create_mesh(S, area, clusters, cnorm, flipnorm=True):
+    """Generates a new TriSurface given cluster data
 
-    moveclus is a boolean flag to move cluster centers to the surface of their
-    corresponding cluster
+    Returns
+    -------
+    TriSurface
 
     """
     print("create_mesh")
-    faces = mesh.faces.reshape(-1, 4)
-    points = mesh.points
+    elems = S.elems
+    points = S.coords
     if points.dtype != np.double:
         points = points.astype(np.double)
     print(f"points {points.shape}")
-    print(f"faces {faces.shape}")
+    print(f"elems {elems.shape}")
     print(f"clusters {clusters.shape}")
     print(f"cnorm {cnorm.shape}")
 
@@ -234,9 +179,9 @@ def create_mesh(mesh, area, clusters, cnorm, flipnorm=True):
     ccent = np.ascontiguousarray(cluster_centroid(points, area, clusters))
 
     # Create sparse matrix storing the number of adjcent clusters a point has
-    rng = np.arange(faces.shape[0]).reshape((-1, 1))
+    rng = np.arange(elems.shape[0]).reshape((-1, 1))
     a = np.hstack((rng, rng, rng)).ravel()
-    b = clusters[faces[:, 1:]].ravel()  # take?
+    b = clusters[elems].ravel()  # take?
     c = np.ones(len(a), dtype='bool')
 
     boolmatrix = sparse.csr_matrix((c, (a, b)), dtype='bool')
@@ -279,17 +224,14 @@ def unique_row_indices(a):
     return idx
 
 
-def weighted_points(mesh, return_weighted=True, additional_weights=None):
+def weighted_points(S):
     """Returns point weight based on area weight and weighted points.
     Points are weighted by adjcent area faces.
 
     Parameters
     ----------
-    mesh : pv.PolyData
-        All triangular surface mesh.
-
-    return_weighted : bool, optional
-        Returns vertices mutlipled by point weights.
+    S : TriSurface
+        Triangular surface mesh.
 
     Returns
     -------
@@ -297,66 +239,84 @@ def weighted_points(mesh, return_weighted=True, additional_weights=None):
         Point weight array
 
     wvertex : np.ndarray, np.double
-        Vertices mutlipled by their corresponding weights.  Returned only
-        when return_weighted is True.
-
+        Vertices multiplied by their corresponding weights.
     """
-    faces = mesh.faces.reshape(-1, 4)
-    if faces.dtype != np.int32:
-        faces = faces.astype(np.int32)
-    points = mesh.points
-
-    if additional_weights is not None:
-        weights = additional_weights
-        return_weighted = True
-        if not weights.flags['C_CONTIGUOUS']:
-            weights = np.ascontiguousarray(weights, dtype=ctypes.c_double)
-        elif weights.dtype != ctypes.c_double:
-            weights = weights.astype(ctypes.c_double)
-
-        if (weights < 0).any():
-            raise Exception('Negtive weights not allowed')
-
-    else:
-        weights = np.array([])
-
-    if points.dtype == np.float64:
-        weighted_point_func = _clustering.weighted_points_double
-    else:
-        weighted_point_func = _clustering.weighted_points_float
-
-    return weighted_point_func(points, faces, weights, return_weighted)
+    areas = S.areas()
+    pweight = at.nodalSum(areas, S.elems)[0]
+    wvertex = S.coords*pweight
+    return pweight.reshape(-1), wvertex
 
 
-def neighbors_from_mesh(mesh):
+def neighbors_from_mesh(S):
     """Assemble neighbor array.  Assumes all-triangular mesh.
 
     Parameters
     ----------
-    mesh : pyvista.PolyData
-        Mesh to assemble neighbors from.
+    S : TriSurface
+        TriSurface to assemble neighbors from.
 
     Returns
     -------
     neigh : int np.ndarray [:, ::1]
         Indices of each neighboring node for each node.
+        -1 entries are at the end!
 
     nneigh : int np.ndarray [::1]
         Number of neighbors for each node.
     """
-    npoints = mesh.number_of_points
-    faces = mesh.faces.reshape(-1, 4)
-    if faces.dtype != np.int32:
-        faces = faces.astype(np.int32)
-
-    return _clustering.neighbors_from_faces(npoints, faces)
+    adj = S.adjacency(kind='n')
+    nadj = (adj>=0).sum(-1)
+    return adj[:,::-1], nadj
 
 
-def remesh(S, npoints=None, ndiv=1):
-    if npoints is None:
+def remesh_acvd(S, npoints=-1, ndiv=3):
+    """Remesh a TriSurface using an ACDV clustering method
+
+    Parameters
+    ----------
+    S: TriSurface
+        The TriSurface to be remeshed.
+    npoints: int, optional
+        The approximat number of vertices in the output mesh.
+        If negative(default), it is set to the number of vertices
+        in the input surface.
+    ndiv: int, optional
+        The number of subdivisions to created in order to have a finer
+        mesh for the clustering method. A higher number results
+        in a more regular mesh, at the expense of a longer computation
+        time.
+
+    Returns
+    -------
+    TriSurface
+        The remeshed TriSurface, resembling the input mesh, but having
+        a more regular mesh. Note that if the input Mesh contains
+        sharp folds, you may need to clean up the surface by calling
+        :meth:`removeNonManifold` and/or :meth:`fixNormals`.
+
+    Notes
+    -----
+    This uses a clustering technique based on
+    https://www.creatis.insa-lyon.fr/site7/en/acvd to resample the mesh.
+    The actual implementation is a modification of
+    https://github.com/pyvista/pyacvd, directly using pyFormex data
+    structures instead of pyvista/vtk PolyData.
+
+    The meaning of the ndiv paramter is different from that in the
+    pyvista/pyacvd module. In pyFormex we can directly set the final
+    number of subdivisions and the sub division is done in a single step.
+    In pyvista/pyacvd one specifies a number of subdivision
+    steps and each step subdivides in 2. Thus a value of nsub = 3 in
+    pyvista/pyacvd corresponds to ndiv = 2^3 = 8 in pyFormex. pyFormex
+    allows subdivision numbers that are not powers of two. This is not
+    possible in pyvista/pyacvd.
+    """
+    if npoints < 0:
         npoints = S.ncoords()
+    if ndiv > 1:
+        S = S.subdivide(ndiv).fuse().compact()
+        print(f"Subdivide: {S.ncoords()} vertices")
     clus = Clustering(S)
-    clus.subdivide(ndiv)
     clus.cluster(npoints)
     return clus.create_mesh()
 
