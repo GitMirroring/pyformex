@@ -41,7 +41,7 @@ import logging.config
 from getpass import getuser
 
 __prog__ = "pyformex"
-__version__ = "3.0.dev0"
+__version__ = "3.0.dev1"
 __revision__ = __version__
 __branch__ = "master"
 Copyright = 'Copyright (C) 2004-2021 Benedict Verhegghe'
@@ -212,7 +212,7 @@ logger.info(f"{fullVersion()} start on Python{human_version(sys.hexversion)}")
 #sphinx = installtype == 'G' and 'sphinx' in sys.modules
 sphinx = 'sphinx' in sys.modules
 
-libraries = ['misc_', 'nurbs_', '_clust']
+libraries = ['misc_', 'nurbs_', 'clust_']
 
 ########## Special adjustements for source versions ############
 

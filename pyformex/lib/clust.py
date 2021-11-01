@@ -58,7 +58,6 @@ from scipy import sparse
 
 from pyformex import arraytools as at
 from pyformex.trisurface import TriSurface
-from pyformex.lib import _clust
 from pyformex.lib import clust_
 
 
@@ -84,36 +83,19 @@ class Clustering(object):
         self._edges = S.getEdges().astype(at.Int)
         self._opt = _opt
 
-    def cluster(self, nclus, maxiter=100, debug=True, iso_try=10):
+    def cluster(self, nclus, maxiter=100, cython=False):
         """Cluster points """
-        # print(self._neigh.dtype)
-        # print(self._nneigh.dtype)
-        # print(self._area.dtype)
-        # print(self._wcent.dtype)
-        # print(self._edges.dtype)
-        clusters, ndisc, nclus =_clust.cluster(
-            self._neigh, self._nneigh, nclus, self._area, self._wcent,
-            self._edges, maxiter, debug, iso_try)
-        print(f"ndisc = {ndisc}, nclus = {nclus}")
-        print(clusters.min(), clusters.max())
-        # renumber clusters 0 to n
-        # if ndisc > 0:
-        #     print(f"======== THERE ARE {ndisc} isolated clusters !!! =========")
-        # else:
-        clusters = at.renumberClusters(clusters)
-        self.clusters = clusters
-        self.nclus = clusters.max() + 1
-        return clusters, ndisc
-
-    def cluster1(self, nclus, maxiter=100):
-        """Cluster points """
-        clusters, ndisc = clust_.cluster(
-            self._neigh, self._nneigh, self._area, self._wcent,
-            self._edges,  nclus, maxiter)
-        # renumber clusters 0 to n
-        # if ndisc > 0:
-        #     print(f"======== THERE ARE {ndisc} isolated clusters !!! =========")
-        # else:
+        if cython:
+            from pyformex.lib import _clust
+            clusters, ndisc, nclus = _clust.cluster(
+                self._neigh, self._nneigh, nclus, self._area, self._wcent,
+                self._edges, maxiter, debug=False, iso_try=10)
+        else:
+            clusters, ndisc = clust_.cluster(
+                self._neigh, self._nneigh, self._area, self._wcent,
+                self._edges,  nclus, maxiter)
+        if clusters.min() < 0:
+            raise ValueError("Cluster optimization failed: {ndisc} isolated clusters")
         clusters = at.renumberClusters(clusters)
         self.clusters = clusters
         self.nclus = clusters.max() + 1
@@ -122,7 +104,7 @@ class Clustering(object):
     def create_mesh(self, flipnorm=True):
         """ Generates mesh from clusters """
         if flipnorm:
-            cnorm = self.cluster_norm
+            cnorm = self.cluster_norm()
         else:
             cnorm = None
         # Generate mesh
@@ -130,7 +112,7 @@ class Clustering(object):
                                   cnorm, flipnorm)
         return self.remesh
 
-    @property
+
     def cluster_norm(self):
         """ Return cluster norms """
         if not hasattr(self, 'clusters'):
@@ -141,10 +123,6 @@ class Clustering(object):
 
         # Compute normalized mean cluster normals
         cnorm = np.empty((self.nclus, 3))
-        print(self.nclus)
-        print(self.clusters.shape)
-        print(self.clusters.min())
-        print(self.clusters.max())
         cnorm[:, 0] = np.bincount(self.clusters, weights=norm[:, 0] * self._area)
         cnorm[:, 1] = np.bincount(self.clusters, weights=norm[:, 1] * self._area)
         cnorm[:, 2] = np.bincount(self.clusters, weights=norm[:, 2] * self._area)
@@ -185,15 +163,14 @@ def create_mesh(S, area, clusters, cnorm, flipnorm=True):
     TriSurface
 
     """
-    print("create_mesh")
     elems = S.elems
     points = S.coords
     if points.dtype != np.double:
         points = points.astype(np.double)
-    print(f"points {points.shape}")
-    print(f"elems {elems.shape}")
-    print(f"clusters {clusters.shape}")
-    print(f"cnorm {cnorm.shape}")
+    # print(f"points {points.shape}")
+    # print(f"elems {elems.shape}")
+    # print(f"clusters {clusters.shape}")
+    # print(f"cnorm {cnorm.shape}")
 
     # Compute centroids
     ccent = np.ascontiguousarray(cluster_centroid(points, area, clusters))
@@ -226,7 +203,7 @@ def create_mesh(S, area, clusters, cnorm, flipnorm=True):
 
         # and compare this with the normals of each face
         newnorm = TriSurface(points, f).normals()
-        print(f"newnorm {newnorm.shape}")
+        # print(f"newnorm {newnorm.shape}")
 
         # If the dot is negative, reverse the order of those faces
         agg = (adjcnorm * newnorm).sum(1)  # dot product

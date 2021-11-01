@@ -42,7 +42,7 @@ import numpy as np
 from setuptools import setup, Extension
 
 # pyFormex release
-__RELEASE__ = '3.0.dev0'
+__RELEASE__ = '3.0.dev1'
 
 
 import setuptools.command.install_lib
@@ -77,20 +77,6 @@ def run_setup(options):
                              )
                    for m in LIB_MODULES
                    ]
-
-    # clust: compile from cpp if available
-    clust_src = "pyformex/lib/_clust.cpp"
-    if not os.path.exists(clust_src):
-        if options['cython']:
-            clust_src = "pyformex/lib/_clust.pyx"
-        else:
-            msgs.append("Compiling without the clust extension.")
-    if os.path.exists(clust_src):
-        clust_mod = Extension("pyformex.lib._clust",
-                              [clust_src],
-                              include_dirs=[np.get_include()],
-                              language='c++')
-        ext_modules.append(clust_mod)
 
     kargs = {}
     if options['accel']:
@@ -184,7 +170,6 @@ def run_setup(options):
 # Detect some --no-??? options
 options = {
     'accel': True,
-    'cython': True,
     'sphinx': True,
     }
 for opt in options:
@@ -196,16 +181,6 @@ for opt in options:
         pass
 
 msgs = []
-
-# if options['cython']:
-#     try:
-#         import cython
-#     except ImportError:
-#         msgs.append("""\
-# Cython is missing, so I can't compile the _clust extension.
-# You should install the package cython3.
-# Or you can setup pyFormex without the extension, using the command:
-#     python setup.py build --no-cython""")
 
 if options['sphinx']:
     try:
