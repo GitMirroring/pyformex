@@ -68,9 +68,12 @@ ctypedef unsigned char uint8
 def cluster(int [:, ::1] neighbors, int [::1] nneigh,
             int nclus, float [::1] area,
             float [:, ::1] cent, int [:, ::1] edges, int maxiter,
-            debug=False, int iso_try=10):
+            debug=True, int iso_try=10):
     """ Python interface function for cluster optimization """
+    print("=========== CYTHON cluster ================")
+
     cdef int i
+    cdef int ndisc = -1
 
     # Initialize clusters
     cdef int npoints = nneigh.shape[0]
@@ -78,28 +81,24 @@ def cluster(int [:, ::1] neighbors, int [::1] nneigh,
     clusters [:] = -1
 
     cdef int [:, ::1] items = np.empty((2, npoints), ctypes.c_int)
-    if debug:
-        tstart = time.time()
-        print('Initializing clusters')
     init_clusters(clusters, neighbors, nneigh, area, nclus, items)
-
-    if debug:
-        print('Clusters initialized')
-        print(time.time() - tstart)
+    # if debug:
+    #     print("cluster @ init")
+    #     print(np.asarray(clusters))
 
     # Eliminat null clusters by growing existing null clusters
-    if debug:
-        tstart = time.time()
-        print('Growing null clusters')
     grow_null(edges, clusters)
-    if debug:
-        print('Null grown')
-        print(time.time() - tstart)
+    # if debug:
+    #     print("cluster @ grow")
+    #     print(np.asarray(clusters))
 
     # Assign any remaining clusters to 0 (just in case null clusters fails)
     for i in range(npoints):
         if clusters[i] == -1:
             clusters[i] = 0
+    # if debug:
+    #     print("cluster @ just in case")
+    #     print(np.asarray(clusters))
 
     # Arrays for cluster centers, masses, and energies
     cdef float [:, ::1] sgamma = np.zeros((nclus, 3), dtype=np.float32)
@@ -118,54 +117,61 @@ def cluster(int [:, ::1] neighbors, int [::1] nneigh,
                      sgamma[i, 1]**2 + \
                      sgamma[i, 2]**2)/srho[i]
 
-    if debug:
-        print('Energy initialized')
-
     # Count number of clusters
     cdef int [::1] cluscount = np.bincount(clusters).astype(ctypes.c_int)
+    # if debug:
+    #     print("cluscount")
+    #     print(np.asarray(cluscount))
 
     # Initialize modified array
     cdef uint8 [::1] mod1 = np.empty(nclus, ctypes.c_uint8)
     cdef uint8 [::1] mod2 = np.empty(nclus, ctypes.c_uint8)
 
     # Optimize clusters
-    if debug:
-        print('Minimizing energy')
-        tstart = time.time()
+    # if debug:
+    #     print("cluster @ before optimize")
+    #     print(np.asarray(clusters))
 
     minimize_energy(edges, clusters, area, sgamma, cent, srho, cluscount,
                     maxiter, energy, mod1, mod2)
-
-    if debug:
-        print('Energy Minimized')
-        print(time.time() - tstart)
-
+    # if debug:
+    #     print("cluster @ after optimize")
+    #     print(np.asarray(clusters))
 
     # Identify isolated clusters here
-    ndisc = null_disconnected(nclus, nneigh, neighbors, clusters)
+    ndisc = null_disconnected(nclus, nneigh, neighbors, clusters, 0)
+
+    print(f"ISOLATED CLUSTERS: {ndisc}")
+    print(np.asarray(clusters))
+
     cdef int niter = 0
     while ndisc and niter < iso_try:
-
         if debug:
             print('Isolated cluster iteration {:d}'.format(niter))
 
         grow_null(edges, clusters)
         if debug:
-            print('\tNull Grown')
+            print("cluster @ grow_null")
+            print(np.asarray(clusters))
 
         # Re optimize clusters
         minimize_energy(edges, clusters, area, sgamma, cent, srho, cluscount,
                        maxiter, energy, mod1, mod2)
         if debug:
-            print('\tEnergy Minimized')
+            print("cluster @ reoptimize")
+            print(np.asarray(clusters))
 
         # Check again for disconnected clusters
         for i in range(npoints):
             if clusters[i] == -1:
                 clusters[i] = 0
-        ndisc = null_disconnected(nclus, nneigh, neighbors, clusters)
         if debug:
-            print('\tStill {:d} disconnected clusters'.format(ndisc))
+            print("cluster @ set_null")
+            print(np.asarray(clusters))
+        ndisc = null_disconnected(nclus, nneigh, neighbors, clusters, 0)
+        if debug:
+            print(f"new ISOLATED CLUSTERS: {ndisc}")
+            print(np.asarray(clusters))
 
         niter += 1
 
@@ -177,26 +183,7 @@ def cluster(int [:, ::1] neighbors, int [::1] nneigh,
                 if clusters[i] == -1:
                     clusters[i] = 0
 
-    # renumber clusters 0 to n
-    nclus = renumber_clusters(clusters, npoints, nclus)
-    return np.asarray(clusters), ndisc > 0, nclus
-
-
-cdef int renumber_clusters(int [::1] clusters, int npoints, int nclus):
-    """ renumbers clusters ensuring consecutive indexing """
-    cdef uint8 [::1] assigned = np.zeros(nclus, ctypes.c_uint8)
-    cdef int [::1] ref_arr = np.empty(nclus, ctypes.c_int)
-    cdef int cnum
-    cdef int c = 0
-    for i in range(npoints):
-        cnum = clusters[i]
-        if assigned[cnum] == 0:
-            assigned[cnum] = 1
-            ref_arr[cnum] = c
-            c += 1
-        clusters[i] = ref_arr[cnum]
-
-    return c
+    return np.asarray(clusters), ndisc, nclus
 
 
 cdef void init_clusters(int [::1] clusters, int [:, ::1] neighbors,
@@ -271,61 +258,6 @@ cdef void init_clusters(int [::1] clusters, int [:, ::1] neighbors,
         area_remain -= carea
 
 
-def edge_id(int [:, ::1] neigh, int [::1] nneigh):
-    """
-    Convert neighbor connection array to unique edge array
-
-    Parameters
-    ----------
-    neigh : np.ndarray
-        Array containing the neighbors for each point at each row.
-        Array is square and -1 indicates not used.
-
-    nneigh : np.ndarray
-        Array containing the number of valid connections for each point.
-
-    Returns
-    -------
-    edges : np.ndarray
-        Unique edges.
-    """
-    cdef int npoints = neigh.shape[0]
-    cdef int maxnbr = neigh.shape[1]
-    cdef int i, j, k, ind
-
-    # copy neighbor array
-    cdef int [:, ::1] temp_neighbor = np.empty((npoints, maxnbr), dtype=ctypes.c_int)
-    for i in range(npoints):
-        for j in range(maxnbr):
-            temp_neighbor[i, j] = neigh[i, j]
-
-    # Compute maximum possible number of edges
-    cdef int maxedge = 0
-    for i in range(npoints):
-        maxedge += nneigh[i]
-
-    # Generate edgess
-    cdef int [:, ::1] temp_arr = np.empty((maxedge, 2), ctypes.c_int)
-
-    cdef int c = 0
-    for i in range(npoints):
-        for j in range(nneigh[i]):
-            if temp_neighbor[i, j] == -1:
-                continue
-            else:
-                ind = neigh[i, j]
-                temp_arr[c, 0] = i
-                temp_arr[c, 1] = ind
-                c += 1
-
-            # remove this index in temporary neighbor array
-            for k in range(nneigh[ind]):
-                if temp_neighbor[ind, k] == i:
-                    temp_neighbor[ind, k] = -1
-
-    return np.asarray(temp_arr)[:c]
-
-
 cdef void grow_null(int [:, ::1] edges, int [::1] clusters) nogil:
     """ Grow clusters to include null faces """
     cdef int i
@@ -347,16 +279,21 @@ cdef void grow_null(int [:, ::1] edges, int [::1] clusters) nogil:
             if clusA == -1 and clusB != -1:
                 clusters[face_a] = clusB
                 nchange += 1
+                with gil:
+                    print(f"grow {i}: {face_a}, {face_b}, {clusA}, {clusB}")
             elif clusB == -1 and clusA != -1:
                 clusters[face_b] = clusA
                 nchange += 1
+                with gil:
+                    print(f"grow {i}: {face_a}, {face_b}, {clusA}, {clusB}")
+        with gil:
+            print(f"nchange: {nchange}")
 
 
 cdef int null_disconnected(int nclus,  int [::1] nneigh,  int [:, ::1] neigh,
-                           int [::1] clusters):
+                           int [::1] clusters, int debug):
     """ Removes isolated clusters """
     cdef int npoints = nneigh.shape[0]
-    cdef uint8 [::1] ccheck = np.zeros(nclus, ctypes.c_uint8)
     cdef uint8 [::1] visited = np.zeros(npoints, ctypes.c_uint8)
     cdef uint8 [::1] visited_cluster = np.zeros(nclus, ctypes.c_uint8)
     cdef int [:, ::1] front = np.empty((2, npoints), np.int32)
@@ -366,7 +303,9 @@ cdef int null_disconnected(int nclus,  int [::1] nneigh,  int [:, ::1] neigh,
     cdef int c_prev
     cdef int i = 0
 
+    cdef int cnt = 0
     while nclus_checked < nclus:
+        cnt += 1
 
         # seedpoint is first point available that has not been checked
         for i in range(lst_check, npoints):
@@ -379,12 +318,16 @@ cdef int null_disconnected(int nclus,  int [::1] nneigh,  int [:, ::1] neigh,
 
         # restart if reached the end of points
         if i == npoints - 1:
+            print("BREAK at i=%d, cnt=%d" %(i, cnt))
             break
 
         # store cluster data and check that this has been visited
         cur_clus = clusters[ifound]
         visited[ifound] = 1
         visited_cluster[cur_clus] = 1
+
+        if debug:
+            print("nclus_checked: %d, lst_check: %d, ifound=%d, cur_clus=%d, i=%d, cnt=%d" % (nclus_checked, lst_check, ifound, cur_clus, i, cnt))
 
         # perform front expansion
         i_front_new = 0
@@ -417,6 +360,8 @@ cdef int null_disconnected(int nclus,  int [::1] nneigh,  int [:, ::1] neigh,
     cdef ndisc = 0
     for i in range(npoints):
         if not visited[i]:
+            if debug:
+                print("Isolated point %d: %d" %(ndisc, i))
             clusters[i] = -1
             ndisc += 1
 
@@ -427,7 +372,28 @@ def minimize_energy(int [:, ::1] edges, int [::1] clusters, float [::1] area,
                     float [:, ::1] sgamma, float [:, ::1] cent, float [::1] srho,
                     int [::1] cluscount, int maxiter, float [::1] energy,
                     uint8 [::1] mod1, uint8 [::1] mod2):
-    """ Minimize cluster energy"""
+    """ Minimize cluster energy
+
+    int edges (nedge, 2)
+    int clusters (nvert,)
+    float area (nvert,)
+    float sgamma (nclus, 3)
+    float cent (nvert, 3)
+    float srho (nclus,)
+    int cluscount(nclus,)
+    int maxiter
+    float energy (nclus,)
+    uint8 mod1 (nclus,)
+    uint8 mod2 (nclus,)
+    """
+    # _loc = locals()
+    # for _arg in ['edges', 'clusters', 'area', 'sgamma', 'cent', 'srho',
+    #              'cluscount', 'maxiter', 'energy', 'mod1', 'mod2']:
+    #     _val = _loc[_arg]
+    #     try:
+    #         print(f"{_arg}: {_val.shape}")
+    #     except Exception:
+    #         print(f"{_arg}: {type(_val)}")
     cdef int face_a, face_b, clusA, clusB
     cdef float areaface_a, centA0, centA1, centA2
     cdef float areaface_b, centB0, centB1, centB2
@@ -438,14 +404,12 @@ def minimize_energy(int [:, ::1] edges, int [::1] clusters, float [::1] area,
     cdef int nedge = edges.shape[0]
     cdef int i
 
-    cdef int [1] nchange_arr
-
     # start all as modified
     for i in range(nclus):
         mod2[i] = 1
 
-    tlast = 0
     while nchange > 0 and niter < maxiter:
+        print("minimize ITERATION %d" % niter)
 
         # Reset modification arrays
         for i in range(nclus):
@@ -463,6 +427,7 @@ def minimize_energy(int [:, ::1] edges, int [::1] clusters, float [::1] area,
             # If edge shares two different clusters and at least one
             # has been modified since last iteration
             if clusA != clusB and (mod1[clusA] == 1 or mod1[clusB] == 1):
+                # print(f"mod {i}: {face_a}, {face_b}, {clusA}, {clusB}")
                 # Verify that face can be removed from cluster
                 if cluscount[clusA] > 1 and cluscount[clusB] > 1:
 

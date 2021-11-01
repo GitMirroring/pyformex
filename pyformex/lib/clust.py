@@ -59,6 +59,7 @@ from scipy import sparse
 from pyformex import arraytools as at
 from pyformex.trisurface import TriSurface
 from pyformex.lib import _clust
+from pyformex.lib import clust_
 
 
 class Clustering(object):
@@ -70,7 +71,7 @@ class Clustering(object):
 
     """
 
-    def __init__(self, S):
+    def __init__(self, S, _opt=False):
         """Check inputs and initializes neighbors"""
         self.S = S
         self.clusters = None
@@ -79,17 +80,44 @@ class Clustering(object):
         # Compute point weights and weighted points
         self._area, self._wcent = weighted_points(self.S)
         # neighbors and edges
-        self._neigh, self._nneigh = neighbors_from_mesh(self.S)
-        self._neigh = np.require(self._neigh, dtype=np.int32, requirements='C')
-        self._nneigh = np.require(self._nneigh, dtype=np.int32, requirements='C')
-        self._edges = _clust.edge_id(self._neigh, self._nneigh)
+        self._neigh, self._nneigh = neighbors_from_mesh(S)
+        self._edges = S.getEdges().astype(at.Int)
+        self._opt = _opt
 
-    def cluster(self, nclus, maxiter=100, debug=False, iso_try=10):
+    def cluster(self, nclus, maxiter=100, debug=True, iso_try=10):
         """Cluster points """
-        self.clusters, _, self.nclus = _clust.cluster(
+        # print(self._neigh.dtype)
+        # print(self._nneigh.dtype)
+        # print(self._area.dtype)
+        # print(self._wcent.dtype)
+        # print(self._edges.dtype)
+        clusters, ndisc, nclus =_clust.cluster(
             self._neigh, self._nneigh, nclus, self._area, self._wcent,
             self._edges, maxiter, debug, iso_try)
-        return self.clusters
+        print(f"ndisc = {ndisc}, nclus = {nclus}")
+        print(clusters.min(), clusters.max())
+        # renumber clusters 0 to n
+        # if ndisc > 0:
+        #     print(f"======== THERE ARE {ndisc} isolated clusters !!! =========")
+        # else:
+        clusters = at.renumberClusters(clusters)
+        self.clusters = clusters
+        self.nclus = clusters.max() + 1
+        return clusters, ndisc
+
+    def cluster1(self, nclus, maxiter=100):
+        """Cluster points """
+        clusters, ndisc = clust_.cluster(
+            self._neigh, self._nneigh, self._area, self._wcent,
+            self._edges,  nclus, maxiter)
+        # renumber clusters 0 to n
+        # if ndisc > 0:
+        #     print(f"======== THERE ARE {ndisc} isolated clusters !!! =========")
+        # else:
+        clusters = at.renumberClusters(clusters)
+        self.clusters = clusters
+        self.nclus = clusters.max() + 1
+        return clusters, ndisc
 
     def create_mesh(self, flipnorm=True):
         """ Generates mesh from clusters """
@@ -113,6 +141,10 @@ class Clustering(object):
 
         # Compute normalized mean cluster normals
         cnorm = np.empty((self.nclus, 3))
+        print(self.nclus)
+        print(self.clusters.shape)
+        print(self.clusters.min())
+        print(self.clusters.max())
         cnorm[:, 0] = np.bincount(self.clusters, weights=norm[:, 0] * self._area)
         cnorm[:, 1] = np.bincount(self.clusters, weights=norm[:, 1] * self._area)
         cnorm[:, 2] = np.bincount(self.clusters, weights=norm[:, 2] * self._area)
@@ -120,18 +152,6 @@ class Clustering(object):
         weights[weights == 0] = 1
         cnorm /= weights
         return cnorm
-
-    # @property
-    # def cluster_centroid(self):
-    #     """ Computes an area normalized value for each cluster """
-    #     wval = self.S.coords * self._area.reshape(-1, 1)
-    #     cval = np.vstack((np.bincount(self.clusters, weights=wval[:, 0]),
-    #                       np.bincount(self.clusters, weights=wval[:, 1]),
-    #                       np.bincount(self.clusters, weights=wval[:, 2])))
-    #     weights = np.bincount(self.clusters, weights=self._area)
-    #     weights[weights == 0] = 1
-    #     cval /= weights
-    #     return cval.T
 
 
 def cluster_centroid(cent, area, clusters):
@@ -265,8 +285,10 @@ def neighbors_from_mesh(S):
         Number of neighbors for each node.
     """
     adj = S.adjacency(kind='n')
+    adj = np.require(adj[:,::-1], dtype=np.int32, requirements='C')
     nadj = (adj>=0).sum(-1)
-    return adj[:,::-1], nadj
+    nadj = np.require(nadj, dtype=np.int32, requirements='C')
+    return adj, nadj
 
 
 def remesh_acvd(S, npoints=-1, ndiv=3):

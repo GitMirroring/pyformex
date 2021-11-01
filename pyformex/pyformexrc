@@ -122,7 +122,6 @@ reset = False   # Reset warning filters to Python defaults before loading ours
 filters = { \
 #    ("'U' mode is deprecated", 'docutils'), \
     (".*return_index", 'numpy'), \
-#    ("the matrix subclass is not the recommended way", 'numpy', 'P'), \
 }
 
 ################# fonts settings ##############

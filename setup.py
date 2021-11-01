@@ -69,13 +69,13 @@ def print_msgs(msgs):
 def run_setup(options):
 
     # The acceleration libraries
-    LIB_MODULES = [ 'misc_', 'nurbs_']
+    LIB_MODULES = ['misc_', 'nurbs_', 'clust_']
 
-    ext_modules = [ Extension(f"pyformex.lib.{m}",
-                              [f"pyformex/lib/{m}.c"],
-                              include_dirs=[np.get_include()],
-                              )
-                    for m in LIB_MODULES
+    ext_modules = [Extension(f"pyformex.lib.{m}",
+                             [f"pyformex/lib/{m}.c"],
+                             include_dirs=[np.get_include()],
+                             )
+                   for m in LIB_MODULES
                    ]
 
     # clust: compile from cpp if available

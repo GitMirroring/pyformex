@@ -3027,6 +3027,20 @@ def inverseUniqueIndex(index):
     return inv
 
 
+def renumberClusters(index):
+    """Renumber clusters of int values.
+
+    This is like renumberIndex but returns the fully renumbered set
+    of values.
+
+    Examples
+    --------
+    >>> renumberClusters([2,4,3,2,4,0,3])
+    array([0, 1, 2, 0, 1, 3, 2])
+    """
+    return inverseUniqueIndex(renumberIndex(index))[index]
+
+
 def cumsum0(a):
     """Cumulative sum of a list of numbers preprended with a 0.
 

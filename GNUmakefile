@@ -429,6 +429,7 @@ testall:
 
 # Create the C accelerated libraries in 'G' installtype
 lib3:
+	rm -f pyformex/lib/_clust.cpp
 	${PYTHON} setup.py build_ext --no-sphinx
 	find build -name '*.so' -exec mv {} pyformex/lib \;
 	#rm -rf build
