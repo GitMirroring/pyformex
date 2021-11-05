@@ -767,7 +767,8 @@ class GeometryFile(object):
 
                         try:
                             # Read the color array
-                            color = at.readArray(self.fil, colortype, colorshape, sep=sep)
+                            color = at.readArray(self.fil, colortype,
+                                                 colorshape, sep=sep)
                         except Exception as e:
                             print("Invalid color array on PGF file: skipped. "
                                   f"Traceback: {e}")

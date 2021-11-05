@@ -1303,15 +1303,11 @@ class Geometry(ABC):
         This writes the Geometry to a pyFormex Geometry File (PGF) with
         the specified name.
 
-        It is a convenient shorthand for::
-
-          writeGeomFile(filename, self, sep=sep, mode=mode, **kargs)
-
-        See :func:`~script.writeGeomFile` for details.
+        See :func:`~filewrite.writePGF` for details.
 
         """
-        from pyformex.script import writeGeomFile
-        writeGeomFile(filename, self, sep=sep, mode=mode, **kargs)
+        from pyformex import filewrite
+        filewrite.writePGF(filename, self, sep=sep, mode=mode, **kargs)
 
 
     @classmethod
@@ -1321,15 +1317,11 @@ class Geometry(ABC):
         This reads a single object (the object) from a PGF file
         and returns it.
 
-        It is a convenient shorthand for::
-
-          next(readGeomFile(filename, 1).values())
-
-        See :func:`~script.readGeomFile` for details.
+        See :func:`~fileread.readPGF` for details.
 
         """
-        from pyformex.script import readGeomFile
-        res = readGeomFile(filename, 1)
+        from pyformex import fileread
+        res = fileread.readPGF(filename, 1)
         return next(iter(res.values()))
 
 

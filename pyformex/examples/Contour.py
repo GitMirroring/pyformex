@@ -85,7 +85,7 @@ def pointsToContour(points, tags):
     return Contour(Coords(points), elems)
 
 
-def outlineToCurve(outline):
+def outlineToCurves(outline):
     out = List([])
     i = 0
     for k in outline.contours:
@@ -97,11 +97,33 @@ def outlineToCurve(outline):
     return out
 
 
-def drawChar(font, c):
-    clear()
+def glyphCurves(font, c):
+    """Returns a glyph as a list of curves.
+
+    Parameters
+    ----------
+    font: :term:`path_like` or FontOutline
+        The path of a font file that can be read by FreeType. It is
+        normally a .ttf file.
+    c: char
+        The character for which to return the outline curves.
+
+    Returns
+    -------
+    list:
+        A list of :class:`Curve` instances.
+
+    """
+    if not isinstance(font, FontOutline):
+        font = FontOutline(font, 24)
     CO = font.outline(c)
-    O = outlineToCurve(CO)
-    C = O[0]
+    return outlineToCurves(CO)
+
+
+def drawChar(font, c):
+    CO = font.outline(c)
+    O = outlineToCurves(CO)
+    clear()
     draw(O.approx(chordal=0.001), clear=True)
     X = Coords(CO.points)
     draw(X)

@@ -65,7 +65,7 @@ off = 'Geomview object files (*.off)'
 pgf = 'pyFormex geometry files (*.pgf)'
 ply = 'Stanford Polygon File Format files (*.ply)'
 png = 'PNG images (*.png)'
-poly = 'Polygon/Line files (*.off *.obj *.ply)'
+poly = 'Polygon files (*.off *.obj *.ply)'
 postproc = 'Postproc scripts (*.post.py)'
 pyformex = 'pyFormex scripts (*.py *.pye)'
 pyf = 'pyFormex projects (*.pyf)'
@@ -599,7 +599,7 @@ FileType('off', 'Geomview object files', 'off')
 FileType('pgf', 'pyFormex geometry files', 'pgf')
 FileType('ply', 'Stanford Polygon File Format files', 'ply')
 FileType('png', 'PNG images', 'png')
-FileType('poly', 'Polygon/Line files', 'off', 'obj', 'ply')
+FileType('poly', 'Polygon files', 'off', 'obj', 'ply')
 FileType('postproc', 'Postproc scripts', 'post.py')
 FileType('pyformex', 'pyFormex scripts', 'py', 'pye')
 FileType('pyf', 'pyFormex projects', 'pyf')

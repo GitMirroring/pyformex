@@ -99,7 +99,7 @@ def printbbox():
 def select():
     """Select and draw global variables."""
     database.ask()
-    print(database.values)
+    print(database.names)
 
 
 def draw():

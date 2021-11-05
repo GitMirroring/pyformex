@@ -40,12 +40,19 @@ def run():
     global S, T
     infile = pf.cfg['datadir'] / 'horse.off'
     S = TriSurface.read(infile)
-    T = S.remesh_acvd(npoints=2000, ndiv=3).removeNonManifold().fixNormals('internal')
-    print(T.isClosedManifold())
+    T = S.remesh(npoints=2000, ndiv=3).removeNonManifold().fixNormals('internal')
     print(T)
-    layout(2,2)
+    out = [S, T]
+    if software.External.has('instant-meshes'):
+        global U, V
+        U = S.remesh(method='instant', nplex=3, vertices=2000)
+        print(U)
+        V = S.remesh(method='instant', nplex=4, vertices=500)
+        print(V)
+        out.extend([U, V])
+    layout(len(out), 2)
     i = 0
-    for M in (S,T):
+    for M in out:
         viewport(i)
         i += 1
         clear()

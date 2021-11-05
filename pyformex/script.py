@@ -41,8 +41,6 @@ import pyformex as pf
 from pyformex import utils
 from pyformex.path import Path
 from pyformex.timer import Timer
-from pyformex.filewrite import writePGF as writeGeomFile
-from pyformex.fileread import readPGF as readGeomFile
 from pyformex.geometry import Geometry
 
 

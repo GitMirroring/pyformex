@@ -244,7 +244,7 @@ def readSplines():
     The geometry file splines.pgf is provided with the pyFormex distribution.
     """
     fn = getcfg('datadir') / 'splines.pgf'
-    obj = readGeomFile(fn)
+    obj = readGeometry(fn)
     T = obj.values()
     print("Number of curves: %s" % len(T))
     print("Curve lengths: %s" % [len(Si.coords) for Si in T])

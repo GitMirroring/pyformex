@@ -158,7 +158,7 @@ class Database(dict):
 
         Parameters
         ----------
-        filename: :term:`path-like`
+        filename: :term:`path_like`
             The file holding the Database. The file should be in
             .json format as written by :meth:`write`.
 

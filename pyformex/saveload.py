@@ -385,7 +385,7 @@ def savePZF(filename, **kargs):
     # Do not store camera if we store canvas
     if '_canvas' in kargs and '_camera' in kargs:
         del kargs['_camera']
-    pf.verbose(2, f"Saving {len(save_dict)} objects to PZF file")
+    pf.verbose(2, f"Saving {len(save_dict)} object attributes to PZF file")
     pf.verbose(2, f"Contents: {sorted(save_dict.keys())}")
     save_dict['__FORMAT'] = f"PZF {_pzf_version} (created by {pf.fullVersion()})\n"
     with zipfile.ZipFile(filename, 'w') as zip:

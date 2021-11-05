@@ -2894,7 +2894,7 @@ class ButtonBox(QtWidgets.QWidget):
     The ButtonBox can be created in two ways: using the actions parameter
     with a list of tuples (text, func, icon), or using three parameters
     choices, func, icons, where choices and icons are lists, and func is
-    a single function.Thus the following are equivalent::
+    a single function. Thus the following are equivalent::
 
         ButtonBox(actions=[(text1, func1, icon1), (text2, func2, icon2)])
         ButtonBox(choices=[text1, text2], func=func, icon=[icon1, icon2])
@@ -3040,7 +3040,11 @@ class ButtonBox(QtWidgets.QWidget):
     def myFunc(self, but):
         f = self.funcs[self.bg.id(but)]
         if callable(f):
-            f()
+            try:
+                f(self)
+            except:
+                # TODO: this is here because originally there was no parameter
+                f()
 
 
 class ListWidget(QtWidgets.QListWidget):

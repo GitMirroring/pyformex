@@ -1743,7 +1743,7 @@ def split_polygon(coords, faces):
     --------
     splitPolygon: splits sets of polygons with different plexitude
     """
-    from pyFormex.mesh import Mesh
+    from pyformex.mesh import Mesh
     if not isinstance(coords, Coords):
         coords = Coords(coords)
     if not isinstance(faces, Connectivity):

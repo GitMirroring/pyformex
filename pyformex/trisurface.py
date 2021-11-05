@@ -360,7 +360,7 @@ class TriSurface(Mesh):
             ftype, compr = Path('a.'+ftype).ftype_compr()
 
         if ftype == 'off':
-            data = fileread.readOFF(fn)[:2]
+            data = fileread.readOFF3(fn)[:2]
         elif ftype == 'gts':
             data = fileread.readGTS(fn)
         elif ftype == 'stl':
@@ -2674,7 +2674,7 @@ Quality: {qual.min()} .. {qual.max()}
             kargs = utils.selectDict(kargs, [
                 'infile', 'outfile', 'threads', 'deterministic', 'crease',
                 'smooth', 'dominant', 'intrinsic', 'boundaries', 'posy',
-                'rosy', 'scale', 'faces', 'vertices'])
+                'rosy', 'scale', 'faces', 'vertices', 'nplex'])
             S = remesh_instant(self, **kargs)
         elif method[:1] == 'v':
             from pyformex.plugins.vmtk_itf import remesh as remesh_vmtk
@@ -2943,13 +2943,15 @@ def instant_meshes(infile, outfile=None, **kargs):
     To control the output resolution, one should specify exactly one of
     scale, faces or vertices. These are mutually exclusive.
 
-    If a pure quad mesh is requested (the default),
-    the number of faces/vertices may end up to be around 4 times larger and
-    edges two times shorter than requested.
+    If a pure quad mesh is requested (the default), the number of
+    faces and vertices is likely to end up being around 4 times larger and
+    the edges two times shorter than requested.
     This is because the initial remeshing may end up with some
-    triangles and/or pentagones, which then require a subdivision of all faces
-    into smaller quads. This late subdivision is not done if ``dominant=True``
-    is specified, or if there are no triangles or pentagones with the default.
+    triangles and/or pentagons, which then require a subdivision of all faces
+    into smaller quads. You may anticipate to this by specifying smaller values.
+    This late subdivision is not done if ``dominant=True``
+    is specified, or if the initial remesh does not have any triangles or
+    pentagons.
 
     With dominant=False, posy = 3 or 6 results in a Tri3 Mesh, while posy = 4
     yields a Quad4 Mesh. The best quality is usually obtained with posy=rosy=6
@@ -2982,7 +2984,7 @@ def instant_meshes(infile, outfile=None, **kargs):
     return outfile if P.returncode==0 else None
 
 
-def remesh_instant(S, *, infile=None, outfile=None, **kargs):
+def remesh_instant(S, *, infile=None, outfile=None, nplex=3, **kargs):
     """Create a quality remesh of the TriSurface.
 
     Uses :func:`instant_meshes` to remesh a TriSurface into a
@@ -2999,6 +3001,10 @@ def remesh_instant(S, *, infile=None, outfile=None, **kargs):
         The name of an .obj file for storing the output Mesh.
         If not provided, it is generated from the infile
         with the '.obj' suffix replaced 'with _remesh.obj'.
+    nplex: 3 | 4
+        This is a convenient parameter to quickly create a quality mesh
+        of triangles or quads. It overwrites the parameters rosy and posy
+        with values 6 for nplex=3 and 4 for nplex=4.
     kargs:
         Other keyword arguments passed to :func:`instant_meshes`.
         All the keyword parameters accepted by that function,
@@ -3027,7 +3033,7 @@ def remesh_instant(S, *, infile=None, outfile=None, **kargs):
         # Probably user meant remesh_vmtk
         pf.warning('trisurface_remesh')
     utils.External.require('instant-meshes')
-    from pyformex.plugins.geometry_menu import readGeometry
+    from pyformex.lazy import readGeometry
     if infile:
         infile = Path(infile)
     else:
@@ -3043,11 +3049,16 @@ def remesh_instant(S, *, infile=None, outfile=None, **kargs):
             fil2 = utils.TempFile(prefix='pyformex-', suffix='.obj')
             outfile = fil2.path
     # Currently force dominant=False
+    if nplex == 3:
+        kargs['rosy'] = kargs['posy'] = 6
+    elif nplex == 4:
+        kargs['rosy'] = kargs['posy'] = 4
     kargs['dominant'] = False
     if not ('scale' in kargs or 'faces' in kargs or 'vertices' in kargs):
         kargs['vertices'] = S.ncoords()
     if 'boundaries' not in kargs:
         kargs['boundaries'] = not S.isClosedManifold()
+    print(kargs)
     outfile = instant_meshes(infile=infile, outfile=outfile, **kargs)
     if outfile:
         res = readGeometry(outfile)

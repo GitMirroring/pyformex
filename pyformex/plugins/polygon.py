@@ -254,7 +254,7 @@ if __name__ == '__draw__':
         fn = askFilename()
         if not fn:
             return None
-        G = readGeomFile(fn)
+        G = fileread.readPGF(fn)
         return G.values()[0]
 
 

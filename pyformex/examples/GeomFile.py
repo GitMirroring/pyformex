@@ -41,7 +41,6 @@ from pyformex.examples.Cube import cube_quad
 
 def run():
 
-
     colormode = [None, 'Single', 'Face', 'Full']
     n = len(colormode)
     obj = OrderedDict({})
@@ -61,9 +60,9 @@ def run():
         tmpdir = utils.TempDir()
         indir = tmpdir.path
 
-    writeGeomFile(indir / 'test.pgf', obj, sep=' ')
+    filewrite.writePGF(indir / 'test.pgf', obj)
 
-    oobj = readGeomFile(indir / 'test.pgf')
+    oobj = readGeometry(indir / 'test.pgf')
     for vp, color in enumerate(colormode[:4]):
         viewport(vp+n)
         clear()

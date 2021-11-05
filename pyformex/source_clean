@@ -8,15 +8,19 @@ echo "CLEANING pyFormex SOURCE TREE"
 pyformexdir=$(dirname $0)
 cd $pyformexdir
 pwd
-keep_modules=
-if [ "$1" = "--keep_modules" ]; then
-    keep_modules="-not -name '$2'"
-fi
 find . -name '*.pyc' -delete
-# there's no dange in keeping all modules, as they have the Python version
+# there's no longer a danger in keeping all modules, as they have the Python
+# version embedded in their names
+# ====== REMOVED ========
+# keep_modules=
+# if [ "$1" = "--keep_modules" ]; then
+#     keep_modules="-not -name '$2'"
+# fi
 # eval "find lib -name *.so $keep_modules -delete"
+# =======================
 rm -rf legacy
 rm -f lib/drawgl*
+rm -f lib/_clust*
 rm -f plugins/saveload.py
 
 echo "CLEANING DONE"

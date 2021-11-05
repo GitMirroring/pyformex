@@ -49,6 +49,7 @@ This module provides accelerated versions of clustering functions.\n\
 typedef unsigned char uint8;
 
 
+#ifdef DEBUG
 
 static int max(int *clusters, int npoints)
 {
@@ -103,7 +104,7 @@ static void print_clusters(char *s, int *clusters, int npoints)
     if (l > 0)
 	print("%s\n", buf);
 }
-
+#endif
 
 /**************************************************** init_clusters ****/
 /* Initialize clusters */
