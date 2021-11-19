@@ -359,9 +359,7 @@ class TriSurface(Mesh):
         else:
             ftype, compr = Path('a.'+ftype).ftype_compr()
 
-        if ftype == 'off':
-            data = fileread.readOFF3(fn)[:2]
-        elif ftype == 'gts':
+        if ftype == 'gts':
             data = fileread.readGTS(fn)
         elif ftype == 'stl':
             coords, normals, color = fileread.readSTL(fn)
@@ -371,10 +369,12 @@ class TriSurface(Mesh):
             if color:
                 S.attrib(color=color)
             return S
-        elif ftype == 'obj':
-            coords, elems = fileread.readOBJ(fn)
+        elif ftype in ['obj', 'off', 'ply']:
+            func = getattr(fileread, 'read'+ftype.upper())
+            coords, elems = func(fn, mplex=3)
             if not 3 in elems:
-                raise ValueError(f"The .obj does not contain a TriSurface")
+                raise ValueError(
+                    f"This {ftype.upper()} file does not contain a TriSurface")
             for nplex in elems:
                 if nplex != 3:
                     pf.verbose(1, f"Skipping {elems[nplex].shape[0]}"

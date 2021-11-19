@@ -74,7 +74,7 @@ pzf = 'pyFormex zip files (*.pzf)'
 smesh = 'Tetgen surface mesh files (*.smesh)'
 stl = 'STL files (*.stl)'
 stlb = 'Binary STL files (*.stl)'
-surface = 'Surface models (*.gts *.stl *.off *.obj)'
+surface = 'Surface models (*.gts *.stl *.off *.obj *.ply)'
 tetsurf = 'Tetgen surface (*.smesh)'
 tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
 video = 'Video (*.mp4)'
@@ -608,7 +608,7 @@ FileType('pzf', 'pyFormex zip files', 'pzf')
 FileType('smesh', 'Tetgen surface mesh files', 'smesh')
 FileType('stl', 'STL files', 'stl')
 FileType('stlb', 'Binary STL files', 'stl')  # Use only for output
-FileType('surface', 'Surface models', 'gts', 'stl', 'off', 'obj')
+FileType('surface', 'Surface models', 'gts', 'stl', 'off', 'obj', 'ply')
 FileType('tetsurf', 'Tetgen surface', 'smesh')
 FileType('tetgen', 'Tetgen files', 'poly', 'smesh', 'ele', 'face',
          'edge', 'node', 'neigh')

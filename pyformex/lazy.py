@@ -49,6 +49,7 @@ import pyformex as pf
 from pyformex import utils
 from pyformex import software
 from pyformex import arraytools as at
+from pyformex import script as gs
 from pyformex import simple
 from pyformex import fileread
 from pyformex import filewrite
@@ -194,7 +195,8 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
         res = tetgen.readTetgen(filename)
 
     else:
-        error("Can not import from file %s of type %s" % (filename, filetype))
+        raise ValueError(
+            f"Can not import {filetype} file {filename}")
 
     return res
 

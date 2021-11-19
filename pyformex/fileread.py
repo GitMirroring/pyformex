@@ -87,70 +87,6 @@ def readPGF(filename, count=-1):
     return objects
 
 
-def readOFF3(filename):
-    """Read a surface mesh from an OFF file.
-
-    Note
-    ----
-    This is a special case of readOFF that can only read triangles.
-    It was introduced in pyFormex as a go-between to faster read .stl files.
-
-    Parameters
-    ----------
-    filename: :term:`path_like`
-        The name of a file in OFF format, commonly having a suffix '.off'.
-        If the name ends with '.off.gz' or '.off.bz2', then the file will
-        transparently be uncompressed during reading.
-
-    Returns
-    -------
-    coords: float array (ncoords, 3)
-        The coordinates of all vertices.
-    elems: int array (nelems,3)
-        The element connectivity table.
-
-    See also
-    --------
-    readOFF: a general version that can read most any .OFF files
-
-    Examples
-    --------
-    >>> from .filewrite import writeOFF
-    >>> f = Path('test_filewrite.off')
-    >>> M = Mesh(eltype='quad4').convert('tri3-u')
-    >>> writeOFF(f, M)
-    >>> coords, elems = readOFF3(f)[:2]
-    >>> print(coords)
-    [[0. 0. 0.]
-     [1. 0. 0.]
-     [1. 1. 0.]
-     [0. 1. 0.]]
-    >>> print(elems)
-    [[0 1 2]
-     [2 3 0]]
-    """
-    filename = Path(filename)
-    pf.verbose(1, f"Read OFF file {filename.absolute()}")
-    with utils.File(filename, 'r') as fil:
-        head = fil.readline().strip()
-        if head != "OFF":
-            raise ValueError(f"{filename} is not a pure trisurface OFF file!")
-        nnodes, nelems, nedges = [int(i) for i in fil.readline().split()]
-        coords = np.fromfile(file=fil, dtype=at.Float, count=3 * nnodes, sep=' ')
-        # elems have number of vertices + 3 vertex numbers
-        elems = np.fromfile(file=fil, dtype=np.int32, count=4 * nelems, sep=' ')
-        # edges have number of vertices + 2 vertex numbers
-        edges = np.fromfile(file=fil, dtype=np.int32, count=3 * nedges, sep=' ')
-    pf.verbose(2, f"Got {nnodes} nodes and {nelems} elems")
-    coords = coords.reshape(nnodes, 3)
-    elems = elems.reshape(nelems, 4)
-    edges = edges.reshape(nedges, 3)
-    if (elems[:,0] != 3).any() or (edges[:,0] != 2).any():
-        raise ValueError("Currently we can only read OFF files consisting"
-                         "off pure triangles and files (sorted).")
-    return coords, elems[:, 1:], edges[:, 1:]
-
-
 def readOFF(filename, mplex=None):
     """Read polygon meshes from an OFF file.
 
@@ -174,10 +110,6 @@ def readOFF(filename, mplex=None):
     faces: dict
         A dict where the keys are plexitudes (<= mplex) and the values are
         the Connectivity tables of all the polygons of the plexitude.
-
-    See also
-    --------
-    readOFF3: read an .OFF file containing a single triangulated surface
 
     Examples
     --------

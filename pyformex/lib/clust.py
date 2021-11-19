@@ -83,17 +83,11 @@ class Clustering(object):
         self._edges = S.getEdges().astype(at.Int)
         self._opt = _opt
 
-    def cluster(self, nclus, maxiter=100, cython=False):
+    def cluster(self, nclus, maxiter=100):
         """Cluster points """
-        if cython:
-            from pyformex.lib import _clust
-            clusters, ndisc, nclus = _clust.cluster(
-                self._neigh, self._nneigh, nclus, self._area, self._wcent,
-                self._edges, maxiter, debug=False, iso_try=10)
-        else:
-            clusters, ndisc = clust_.cluster(
-                self._neigh, self._nneigh, self._area, self._wcent,
-                self._edges,  nclus, maxiter)
+        clusters, ndisc = clust_.cluster(
+            self._neigh, self._nneigh, self._area, self._wcent,
+            self._edges,  nclus, maxiter)
         if clusters.min() < 0:
             raise ValueError("Cluster optimization failed: {ndisc} isolated clusters")
         clusters = at.renumberClusters(clusters)
