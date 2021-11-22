@@ -3,7 +3,7 @@
 ##  SPDX-FileCopyrightText: © 2007-2021 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
 ##
-##  This file is part of pyFormex 2.6  (Mon Aug 23 15:13:50 CEST 2021)
+##  This file is part of pyFormex 3.0  (Mon Nov 22 14:32:59 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: https://pyformex.org
@@ -56,69 +56,6 @@ __all__ = ['TriSurface', 'fillBorder']
 #
 
 
-# TODO: check if we can replace this with frontwalks
-def _adjacencyArrays(elems, nsteps=1):
-    """Create adjacency arrays for 2-node elements.
-
-    elems is a (nr,2) shaped integer array.
-    The result is a list of adjacency arrays, where row i of adjacency array j
-    holds a sorted list of the nodes that are connected to node i via a shortest
-    path of j elements, padded with -1 values to create an equal list length
-    for all nodes.
-    This is: [adj0, adj1, ..., adjj, ... , adjn] with n=nsteps.
-
-    Examples
-
-    >>> for a in _adjacencyArrays([[0,1],[1,2],[2,3],[3,4],[4,0]],3):
-    ...     print(a)
-    [[0]
-     [1]
-     [2]
-     [3]
-     [4]]
-    [[1 4]
-     [0 2]
-     [1 3]
-     [2 4]
-     [0 3]]
-    [[2 3]
-     [3 4]
-     [0 4]
-     [0 1]
-     [1 2]]
-    []
-
-    """
-    elems = Connectivity(elems)
-    if len(elems.shape) != 2 or elems.shape[1] != 2:
-        raise ValueError("""Expected a set of 2-node elements.""")
-    if nsteps < 1:
-        raise ValueError("""The shortest path should be at least 1.""")
-    # Construct table of nodes connected to each node
-    adj1 = elems.adjacency('n')
-    m = adj1.shape[0]
-    adj = [np.arange(m).reshape(-1, 1), adj1]
-    nodes = adj1
-    step = 2
-    while step <= nsteps and nodes.size > 0:
-        # Determine adjacent nodes
-        t = nodes < 0
-        nodes = adj1[nodes]
-        nodes[t] = -1
-        nodes = nodes.reshape((m, -1))
-        nodes = nodes.normalize()
-        # Remove nodes of lower adjacency
-        ladj = np.concatenate(adj[-2:], -1)
-        t = [np.in1d(n, l, assume_unique=True) for n, l in zip(nodes, ladj)]
-        t = np.asarray(t)
-        nodes[t] = -1
-        nodes = nodes.sortRows()
-        # Store current nodes
-        adj.append(nodes)
-        step += 1
-    return adj
-
-
 ############################################################################
 # The TriSurface class
 
@@ -126,24 +63,85 @@ class TriSurface(Mesh):
     """A class representing a triangulated 3D surface.
 
     A triangulated surface is a surface consisting of a collection of
-    triangles. The TriSurface is subclassed from :class:`Mesh` with a
-    fixed plexitude 3.
+    triangles. The TriSurface is subclassed from :class:`~mesh.Mesh` with a
+    fixed plexitude of 3.
     The surface contains `ntri` triangles and `nedg` edges. Each triangle
     has 3 vertices with 3 coordinates. The total number of vertices is
     `ncoords`.
-    The TriSurface can be initialized from one of the following sets of data:
 
-    - an (ntri,3,3) shaped array of floats
-    - a Formex with plexitude 3
-    - a Mesh with plexitude 3
-    - an (ncoords,3) float array of vertex coordinates and
-      an (ntri,3) integer array of vertex numbers
-    - an (ncoords,3) float array of vertex coordinates,
-      an (nedg,2) integer array of vertex numbers,
-      an (ntri,3) integer array of edges numbers.
+    Parameters
+    ----------
+    args:
+        Data to initialize the TriSurface. This can be 1, 2 or 3 arguments
+        specifying one the the following data sets:
 
-    Additionally, a keyword argument ``prop`` may be provided to
-    specify property values, as in :class:`Mesh`.
+        - an (ntri,3,3) float :term:`array_like` specifying the coordinates of
+          the vertices of the triangles,
+        - a :class:`~formex.Formex` with plexitude 3,
+        - a :class:`~mesh.Mesh` with plexitude 3,
+        - an (ncoords,3) :term:`coords_like` with the vertex coordinates
+          and an (ntri,3) int :term:`array_like` specifying three vertex indices
+          for each of the triangles
+        - an (ncoords,3) :term:`coords_like` with the vertex coordinates,
+          an (nedg,2) int :term:`array_like` specifying the vertex inidices
+          of the edges, and an (ntri,3) int :term:`array_like` specifying
+          the edge indices of the triangles.
+
+    prop: int :term:`array_like`, optional
+        This keyword argument can be used to attribute property values to
+        the elements of the TriSurface, like in the :class:`~mesh.Mesh` class.
+
+    See Also
+    --------
+    TriSurface.read: read a TriSurface from file
+    Formex.toSurface: convert a Formex to a TriSurface
+    Mesh.toSurface: convert a Mesh to a TriSurface
+
+    Examples
+    --------
+    This example has the following layout, with numbers for nodes (n),
+    elements (e) and edges as shown::
+
+      n3      4    n2
+        o---------o
+        |        /|
+        |  e1   / |
+        |      /  |
+        |     /   |
+       2|    /1   |3
+        |   /     |
+        |  /      |
+        | /   e0  |
+        |/        |
+        o---------o
+      n0     0     n1
+
+    >>> S = Mesh(eltype='quad4').convert('tri3-u').toSurface()
+    >>> print(S)
+    TriSurface: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
+      BBox: [0. 0. 0.], [1. 1. 0.]
+      Size: [1. 1. 0.]
+      Area: 1.0
+      Volume: 0.0
+    >>> print(S.coords)
+    [[0. 0. 0.]
+     [1. 0. 0.]
+     [1. 1. 0.]
+     [0. 1. 0.]]
+    >>> print(S.elems)
+    [[0 1 2]
+     [2 3 0]]
+    >>> print(S.nedges(), S.nfaces())
+    5 2
+    >>> print(S.edges)
+    [[0 1]
+     [2 0]
+     [3 0]
+     [1 2]
+     [2 3]]
+    >>> print(S.elem_edges)
+    [[0 3 1]
+     [4 2 1]]
     """
 
     _exclude_members_ = ['intersectionWithLines']
@@ -151,7 +149,7 @@ class TriSurface(Mesh):
     def __init__(self, *args, **kargs):
         """Create a new surface."""
         self._areas = self._fnormals = None
-        self.adj = None
+        # self.adj = None    # NOT USED ??
         if hasattr(self, 'edglen'):
             del self.edglen
 
@@ -249,29 +247,51 @@ class TriSurface(Mesh):
     #   Return information about a TriSurface
     #
 
-
+    # TODO: this is different from Mesh.nedges, which counts all the
+    # edges of all the elements!! We should used different names!!
     def nedges(self):
-        """Return the number of edges of the TriSurface."""
+        """Return the number of edges of the TriSurface.
+
+        Note
+        ----
+        As a side-effect, this computes and stores the edge definitions
+        from :meth:`~mesh.getEdges()`.
+        """
         return self.getEdges().shape[0]
 
     def nfaces(self):
-        """Return the number of faces of the TriSurface."""
+        """Return the number of faces of the TriSurface.
+
+        Note
+        ----
+        As a side-effect, this computes and stores the edge definitions and
+        the connectivity of the faces to the edges
+        from  :meth:`~mesh.getElemEdges()`.       .
+        """
         return self.getElemEdges().shape[0]
 
     def vertices(self):
-        """Return the coordinates of the nodes of the TriSurface."""
+        """Return the coordinates of the nodes of the TriSurface.
+
+        Note
+        ----
+        The direct use of the :attr:`coords` is prefered over this method.
+        """
         return self.coords
 
     def shape(self):
-        """Return the number of points, edges, faces of the TriSurface."""
+        """Return the number of points, edges, faces of the TriSurface.
+
+        Returns
+        -------
+        ncoords: int
+            The number of vertices
+        nedges: int
+            The number of edges
+        nfaces:
+            The number of faces
+        """
         return self.ncoords(), self.nedges(), self.nfaces()
-
-
-    def getElemEdges(self):
-        """Get the faces' edge numbers."""
-        if self.elem_edges is None:
-            self.elem_edges, self.edges = self.elems.insertLevel(1)
-        return self.elem_edges
 
 
     #######################################################################
@@ -335,23 +355,39 @@ class TriSurface(Mesh):
     def read(clas, fn, ftype=None):
         """Read a surface from file.
 
-        If no file type is specified, it is derived from the filename
-        extension.
-        Currently supported file types:
+        Parameters
+        ----------
+        fn: :term:`path_like`
+            The pathname of the file to be read. The name suffix normally
+            normally specifies the file type. Currently the following
+            file types can be read:
 
-        - .off
-        - .gts
-        - .stl (ASCII or BINARY)
-        - .neu (Gambit Neutral)
-        - .smesh (Tetgen)
+            - obj, off, ply (polygon formats)
+            - gts (libgts format)
+            - stl (ascii or binary)
+            - neu (Gambit neutral)
+            - smesh (tetgen)
+            - vtk, vtp (vtk formats)
 
-        Compressed (gzip or bzip2) files are also supported. Their names
-        should be the normal filename with '.gz' or '.bz2' appended.
-        These files are uncompressed on the fly during the reading and
-        the uncompressed versions are deleted after reading.
+            Compressed files for the polygon, gts and stl formats are also
+            supported, if they are compressed with gzip or bzip2 and have
+            an extra name suffix '.gz' or '.bz2', respectively.
+            These files are transparently decompressed during reading.
+            This allows for a very efficient use of storage space for
+            large models.
+        ftype: str, optional
+            Specifies the file type. This is (only) needed if the filename
+            suffix does not specify the file type.
 
-        The file type can be specified explicitely to handle file names
-        where the extension does not directly specify the file type.
+        Examples
+        --------
+        >>> S = TriSurface.read(pf.cfg['datadir'] / 'horse.off')
+        >>> print(S)
+        TriSurface: nnodes: 669, nelems: 1334, nplex: 3, level: 2, eltype: tri3
+          BBox: [-0.09 -0.08 -0.04], [0.09 0.08 0.04]
+          Size: [0.18 0.15 0.09]
+          Area: 0.036...
+          Volume: 0.00026...
         """
         fn = Path(fn)
         if ftype is None:
@@ -500,7 +536,7 @@ class TriSurface(Mesh):
         The surface should be a closed manifold and is supposed to be
         the border of a volume of constant density 1.
 
-        Returns an :class:`inertia.Inertia` instance with attributes
+        Returns an :class:`~inertia.Inertia` instance with attributes
 
         - `mass`: the total mass (float)
         - `ctr`: the center of mass: float (3,)
@@ -567,7 +603,7 @@ class TriSurface(Mesh):
         principal directions.
         """
         # calculate n-ring neighbourhood of the nodes (n=neighbours)
-        adj = _adjacencyArrays(self.getEdges(), nsteps=neighbours)[-1]
+        adj = _adjacency_arrays(self.getEdges(), nsteps=neighbours)[-1]
         adjNotOk = adj<0
         # remove the nodes that have less than three adjacent nodes,
         adjNotOk[(adj>=0).sum(-1) <= 2] = True
@@ -1820,7 +1856,7 @@ Quality: {qual.min()} .. {qual.max()}
 
         Returns
         -------
-        : list of :class:`Mesh`
+        : list of :class:`~mesh.Mesh`
            A list of `nplanes` Meshes of type 'line2', being the
            intersections of the surface with each of the planes.
 
@@ -3056,6 +3092,69 @@ def remesh_instant(S, *, infile=None, outfile=None, nplex=3, **kargs):
             if M.elName() == 'tri3':
                 M = M.toSurface()
             return M
+
+# TODO: check if we can replace this with frontwalks
+def _adjacency_arrays(elems, nsteps=1):
+    """Create adjacency arrays for 2-node elements.
+
+    elems is a (nr,2) shaped integer array.
+    The result is a list of adjacency arrays, where row i of adjacency array j
+    holds a sorted list of the nodes that are connected to node i via a shortest
+    path of j elements, padded with -1 values to create an equal list length
+    for all nodes.
+    This is: [adj0, adj1, ..., adjj, ... , adjn] with n=nsteps.
+
+    Examples
+    --------
+    >>> for a in _adjacency_arrays([[0,1],[1,2],[2,3],[3,4],[4,0]],3):
+    ...     print(a)
+    [[0]
+     [1]
+     [2]
+     [3]
+     [4]]
+    [[1 4]
+     [0 2]
+     [1 3]
+     [2 4]
+     [0 3]]
+    [[2 3]
+     [3 4]
+     [0 4]
+     [0 1]
+     [1 2]]
+    []
+
+    """
+    elems = Connectivity(elems)
+    if len(elems.shape) != 2 or elems.shape[1] != 2:
+        raise ValueError("""Expected a set of 2-node elements.""")
+    if nsteps < 1:
+        raise ValueError("""The shortest path should be at least 1.""")
+    # Construct table of nodes connected to each node
+    adj1 = elems.adjacency('n')
+    m = adj1.shape[0]
+    adj = [np.arange(m).reshape(-1, 1), adj1]
+    nodes = adj1
+    step = 2
+    while step <= nsteps and nodes.size > 0:
+        # Determine adjacent nodes
+        t = nodes < 0
+        nodes = adj1[nodes]
+        nodes[t] = -1
+        nodes = nodes.reshape((m, -1))
+        nodes = nodes.normalize()
+        # Remove nodes of lower adjacency
+        ladj = np.concatenate(adj[-2:], -1)
+        t = [np.in1d(n, l, assume_unique=True) for n, l in zip(nodes, ladj)]
+        t = np.asarray(t)
+        nodes[t] = -1
+        nodes = nodes.sortRows()
+        # Store current nodes
+        adj.append(nodes)
+        step += 1
+    return adj
+
 
 
 ##########################################################################

@@ -4,7 +4,7 @@
   SPDX-FileCopyrightText: © 2007-2021 Benedict Verhegghe <bverheg@gmail.com>
   SPDX-License-Identifier: GPL-3.0-or-later
   
-  This file is part of pyFormex 2.6  (Mon Aug 23 15:13:50 CEST 2021)
+  This file is part of pyFormex 3.0  (Mon Nov 22 14:32:59 CET 2021)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
   Home page: https://pyformex.org
@@ -56,7 +56,7 @@ surface1.gts and surface2.gts are files with closed surface representations
 in GTS format.
 
 The default operation is to write to stdout a new closed surface in GTS format.
-For the 'all' operation however, four GTS surface files are written: 
+For the 'all' operation however, four GTS surface files are written:
 s1out2.gts, s1in2.gts, s2out1.gts, s2in1.gts.
 
 OPTIONS
@@ -64,7 +64,7 @@ OPTIONS
 
 -i, --inter          Instead of outputting a surface, output an OOGL (Geomview)
     		     representation of the curve intersection of the surfaces.
--s, --self           Check that the surfaces are not self-intersecting. 
+-s, --self           Check that the surfaces are not self-intersecting.
                      If one of them is, the set of self-intersecting faces
                      is written (as a GtsSurface) on standard output.
 -v, --verbose        Print statistics about the surface.
@@ -80,5 +80,5 @@ gtscheck
 AUTHOR
 ======
 
-The gts library was written by Stephane Popinet <popinet@users.sourceforge.net>.
+The GTS library was written by Stéphane Popinet <popinet@users.sourceforge.net>.
 This gtsset command is taken from the examples.

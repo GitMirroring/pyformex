@@ -4,7 +4,7 @@
   SPDX-FileCopyrightText: © 2007-2021 Benedict Verhegghe <bverheg@gmail.com>
   SPDX-License-Identifier: GPL-3.0-or-later
   
-  This file is part of pyFormex 2.6  (Mon Aug 23 15:13:50 CEST 2021)
+  This file is part of pyFormex 3.0  (Mon Nov 22 14:32:59 CET 2021)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
   Home page: https://pyformex.org
@@ -55,7 +55,7 @@ SURFACE is the a file representing a closed manifold surface in GTS format.
 POINTS is a text file where each line contains the three coordinates of a point, separated with blanks. This program uses the GTS library to test which of the points are inside the surface. It outputs a list of integer numbers to stdout.
 The numbers represent the line numbers in POINTS corresponding to the points inside the surface.
 
-Due to rounding errors in the floating point computations, this command may report spurious false positives or negatives. It is mainly primarily intended for being used through pyFormex. pyFormex will apply the test three times in different coordinate directions, and report the results that have occurred at least twice, making it far more robust. 
+Due to rounding errors in the floating point computations, this command may report spurious false positives or negatives. It is mainly primarily intended for being used through pyFormex. pyFormex will apply the test three times in different coordinate directions, and report the results that have occurred at least twice, making it far more robust.
 
 OPTIONS
 =======
@@ -74,4 +74,4 @@ AUTHOR
 ======
 
 gtsinside was written by Benedict Verhegghe <benedict.verhegghe@ugent.be>.
-The GTS library was written by Stephane Popinet <popinet@users.sourceforge.net>.
+The GTS library was written by Stéphane Popinet <popinet@users.sourceforge.net>.

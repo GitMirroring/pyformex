@@ -3,7 +3,7 @@
 ##  SPDX-FileCopyrightText: © 2007-2021 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
 ##
-##  This file is part of pyFormex 2.6  (Mon Aug 23 15:13:50 CEST 2021)
+##  This file is part of pyFormex 3.0  (Mon Nov 22 14:32:59 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: https://pyformex.org
@@ -1454,7 +1454,7 @@ def delaunay3D(object, alpha=0.0, tol=0.001, offset=2.5, bound_tri=False):
 
 
 # TODO: check if this is needed. Can be replaced with
-#       Mesh.convert or TriSurface.remesh
+#       Mesh.convert or TriSurface.remesh or TriSurface.coarsen
 def decimate(self, targetReduction=0.5, boundaryVertexDeletion=True):
     """Decimate a surface (both tri3 or quad4) and returns a trisurface
 
@@ -1462,7 +1462,6 @@ def decimate(self, targetReduction=0.5, boundaryVertexDeletion=True):
     - `targetReduction` : float (from 0.0 to 1.0) : desired number of triangles relative to input number of triangles
     - `boundaryVertexDeletion` : bool : if True it allows boundary point deletion
 
-    This function has been adapted from VMTK: vmtkScripts/vmtksurfacedecimation.py
     """
     from pyformex.trisurface import TriSurface
 

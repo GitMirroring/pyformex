@@ -196,11 +196,13 @@ Start by making an official release number::
 .. The above could be automated with
    pyformex examples.FePlast ++ examples.SpaceTrussRoof_abq ++ examples.WebGL
 
-.. Note: Creating new documentation is no longer needed, as we do no longer
-   include the html docs, but rather build them on demand.
+- Rebuild the html documentation ::
+
+    make htmldoc
 
 - At this point you may try to rebuild the package, install it and checking
   everything before proceeding to the changes that can not be undone. ::
+
     make dist
 
   This will check first that all files that would be in the release tarball
