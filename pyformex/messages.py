@@ -112,7 +112,6 @@ warn_radio_enabler = "A 'radio' type input item can currently not be used as an 
 trisurface_remesh = "TriSurface.remesh now uses the instant-meshes program. If you don't have it, you can install if from the pyformex/extra/instant directory or from the Help menu"
 
 warn_viewport_linking = "Linking viewports is an experimental feature and is not fully functional yet."
-warn_vmtk_includeprop = "includeprop %s are in the property set %s. Remesh will not have any effect."
 warn_writevtp_notclean = "Mesh is not clean: vtk will alter the nodes. To clean: mesh.fuse().compact().renumber()"
 warn_writevtp_duplicates = "Mesh contains duplicate elements. This may give problems in VTK / ParaView.\n Duplicates: %s "
 warn_writevtp_shape = "The number of array cells should be equal to the number of elements"

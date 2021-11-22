@@ -916,9 +916,10 @@ def remesh():
     next(nseq)
     newname = next(nseq)
     methods = ['acvd']
-    for m in ['instant-meshes', 'vmtk']:
+    for m in ['instant-meshes']:
         if utils.External.has(m):
             methods.append(m)
+    # use instant-meshes as default if available
     method = 'instant-meshes' if 'instant-meshes' in methods else methods[0]
     vertices = S.ncoords()
     faces = S.nelems()
@@ -928,9 +929,6 @@ def remesh():
     boundaries = not S.isClosedManifold()
     crease = 90
     intrinsic = False
-    # vmtk
-    edgelength = S.edgeMesh().lengths().mean()
-    area = S.areas().mean()
     res = askItems(caption=_name, store=_data, items=[
         _I('name', newname),
         _I('method', method, choices=methods),
@@ -951,16 +949,9 @@ def remesh():
             _I('intrinsic', intrinsic),
             _I('crease', crease),
             ]),
-        _G('v', text='Parameters for vmtk', items=[
-            _I('elementsizemode', choices=['edgelength', 'area', 'areaarray'],
-               itemtype='combo', value='edgelength'),
-            _I('edgelength', edgelength),
-            _I('area', area),
-            ]),
     ], enablers=[
         ('method', 'acvd', 'a'),
         ('method', 'instant-meshes', 'i'),
-        ('method', 'vmtk', 'v'),
         ('resolution', 'vertices', 'vertices'),
         ('resolution', 'faces', 'faces'),
         ('resolution', 'scale', 'scale'),
@@ -1050,46 +1041,6 @@ def tri2quad_auto(suffix='_quad4'):
     pf.GUI.selection['geometry'].draw()
 
 
-##################  Operations using vmtk  ##################
-
-# TODO: this should be removed, ant the vmtk_itf as well
-#
-# TODO This should be moved to vmtk_itf module,
-# a function writing a message could be kept here
-# OR, test whether we have vmtk, and act accordingly
-#
-
-def remesh_vmtk():
-    # USES VMTK: NEEDS TO IMPORT!
-    from pyformex.plugins import vmtk_itf
-    S = selection.check(single=True)
-    if S:
-        selection.remember()
-        S = S.remesh_vmtk()
-        selection.changeValues([S])
-        selection.drawChanges()
-
-def centerline():
-    # USES VMTK: NEEDS TO IMPORT!
-    from pyformex.plugins import vmtk_itf
-    S = selection.check(single=True)
-    if S:
-        from pyformex.plugins.vmtk_itf import install_trisurface_methods
-        install_trisurface_methods()
-
-        res = askItems([_I('Include endpoints', True),
-                    _I('Group centerlines', False),
-                    ], caption='Centerline settings')
-
-        if res:
-            eps = res['Include endpoints']
-            grp = res['Group centerlines']
-
-        CL, CLdata = S.centerline(endpoints=eps, groupcl=grp)
-        export({'centerline': CL})
-        export({'centerline_data': CLdata})
-        draw(CL, color=red, ontop=True, nolight=True)
-
 
 ################### menu #################
 
@@ -1133,10 +1084,6 @@ def create_menu(before='help'):
             ('&Quality remesh surface to tri3 or quad4 mesh', remesh),
             ('&Auto-convert multiple surfaces to quad4', tri2quad_auto),
         ]),
-        ('&VMTK functions', [
-            ('&Quality remesh surface', remesh_vmtk),
-            ("&Compute centerline", centerline),
-        ]),
         #        ("&Show volume model",show_volume),
         # ("&Print Nodal Coordinates",show_nodes),
         # ("&Convert STL file to OFF file",convert_stl_to_off),
@@ -1152,7 +1099,6 @@ def create_menu(before='help'):
     # Enable menus needing optional external software
     m['&GTS functions'].setEnabled(utils.External.has('gts-extra') != '')
     m['&Instant Meshes'].setEnabled(utils.External.has('instant-meshes') != '')
-    m['&VMTK functions'].setEnabled(utils.External.has('vmtk') != '')
     return m
 
 

@@ -2343,26 +2343,26 @@ Quality: {qual.min()} .. {qual.max()}
 
         Following is a list of defined operations, where surface 1 relates to
         `self` and surface 2 to the `surf` argument. For simplicity, the
-        operations are identified by a short string.
+        operations are identified by a short string. All returned surfaces
+        are manifolds. The first four are the basic parts: these may be closed
+        or not. The following operations are constructed by combining some
+        of the basic results. These are mathematical set operation on the
+        volumes inside the surfaces, and always result in closed surfaces.
 
-        Basic operations:
-
-        'i' : the part of surface 1 inside surface 2
-        'o' : the part of surface 1 outside surface 2
-        '2i' : the part of surface 2 inside surface 1
-        '2o' : the part od surface 2 outside surface 1
-
-        These surfaces are manifolds, but may be closed or not.
-        From these basic parts, the following set operation can be constructed.
-        These are mathematical set operation on the volumes in side the
-        surfaces, and result in closed surfaces:
-
-        '+' : the union of surfaces 1 and 2
-        '*' : the intersection of surfaces 1 and 2
-        '-' : the difference of surface 1 minus surface 2
-        '2-' :  the difference of surface 2 minus surface 1
-        '^' : the symmetric difference of the surfaces (the union of '-'
-              and '2-')
+        ========= =========================================== ==========================
+        Operation Result                                      Computed from
+        ========= =========================================== ==========================
+        ``i``     the part of surface 1 inside surface 2
+        ``o``     the part of surface 1 outside surface 2
+        ``2i``    the part of surface 2 inside surface 1
+        ``2o``    the part of surface 2 outside surface 1
+        --------- ------------------------------------------- --------------------------
+        ``+``     the union of surfaces 1 and 2               ``o`` plus ``2o``
+        ``*``     the intersection of surfaces 1 and 2        ``i`` plus ``2i``
+        ``-``     the difference of surface 1 minus surface 2 ``o`` plus reversed ``2i``
+        ``2-``    the difference of surface 2 minus surface 1 ``i`` plus reversed ``2o``
+        ``^``     the symmetric difference of the surfaces    ``+`` plus reversed ``*``
+        ========= =========================================== ==========================
 
         Parameters
         ----------
@@ -2370,7 +2370,7 @@ Quality: {qual.min()} .. {qual.max()}
             Another TriSurface that is a closed manifold surface.
         op: str or list of str
             The operation(s) to perform: one of the operations specified
-            above, or a list of such operations. A special value 'a' will
+            above, or a list of such operations. A special value ``a`` will
             return the full list of 9 surfaces in the above order.
         prop: list of int
             A list of 4 integer values that will be set as props on the
@@ -2632,16 +2632,14 @@ Quality: {qual.min()} .. {qual.max()}
         Parameters
         ----------
         method: str
-            One of 'acvd', 'instant' or 'vmtk'. The first character suffices.
+            One of 'acvd' or 'instant'. The first character suffices.
             Depending on this value, one of the :meth:`remesh_acvd`,
-            :meth:`remesh_instant` or :meth:`remesh_vmtk` is called.
+            :meth:`remesh_instant` is called.
 
             The 'acvd' method is included with pyFormex and is normally
             always available on a successful install. The 'instant' method
             requires an external program 'instant-meshes'. The Help menu
-            contains an option to install it. The 'vmtk' method requires
-            the external program 'vmtk'. This option is deprecated and
-            scheduled for withdrawal in future.
+            contains an option to install it.
         kargs:
             Keyword arguments to be passed to the specific method
             selected. See the specific method for explanation of the
@@ -2676,13 +2674,6 @@ Quality: {qual.min()} .. {qual.max()}
                 'smooth', 'dominant', 'intrinsic', 'boundaries', 'posy',
                 'rosy', 'scale', 'faces', 'vertices', 'nplex'])
             S = remesh_instant(self, **kargs)
-        elif method[:1] == 'v':
-            from pyformex.plugins.vmtk_itf import remesh as remesh_vmtk
-            kargs =  utils.selectDict(kargs, [
-                'elementsizemode', 'edgelength', 'area', 'areaarray',
-                'aspectratio', 'excludeprop', 'includeprop',
-                'preserveboundary', 'conformal', 'options'])
-            S = remesh_vmtk(self, **kargs)
         print(f"After remeshing: {S}")
         return S
 
@@ -3029,9 +3020,6 @@ def remesh_instant(S, *, infile=None, outfile=None, nplex=3, **kargs):
     As a side effect, if file names were specified, the .obj files
     with the original TriSurface and remeshed surface remain available.
     """
-    if 'elementsizemode' in kargs:
-        # Probably user meant remesh_vmtk
-        pf.warning('trisurface_remesh')
     utils.External.require('instant-meshes')
     from pyformex.lazy import readGeometry
     if infile:

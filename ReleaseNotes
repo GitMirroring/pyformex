@@ -34,13 +34,20 @@
 
 pyFormex 3.0 Releasenotes
 =========================
-- multi.multitask now works (better) with external commands
 - default OS target is now Debian 11 (bullseye): Python 3.9,
   numpy 1.19, pyside2 5.15, sphinx 3.4
 - minimal versions: Python 3.7, NumPy 1.16, PySide2 5.11, Sphinx 1.7
+- pyqt5 can now be used as alternate Qt5 bindings
 - new installation procedure (install.sh) allows for installation in
   user space or as root and multiple installed versions
-
+- allow the use of non-system Python versions
+- multi.multitask now works with external commands and in script mode
+- generic readGeometry and writeGeometry to read/write from/to a multitude
+  of file formats
+- TriSurface.read reads more formats and splits polygons into triangles
+- TriSurface.remesh is a new internal surface remeshing tool
+- restored the classic color dialog
+- support for vtk5, vtk6 and vmtk has been removed. vtk7 supported.
 
 
 pyFormex 2.6 Releasenotes

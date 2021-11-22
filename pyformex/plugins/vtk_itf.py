@@ -1191,10 +1191,6 @@ def vtkClip(self, implicitdata, method=None, insideout=False):
         raise ValueError('implicit object for cutting not well specified')
 
 
-
-# TODO
-# - verify against vmtkDistanceOfPoints
-# - add the multiprocessing option like vmtkDistanceOfPoints
 def distance(self, ref, normals=None, loctol=1e-3, normtol=1e-5, return_cellids=False):
     """Computes the distance of object from a reference object ref
 
@@ -1456,6 +1452,9 @@ def delaunay3D(object, alpha=0.0, tol=0.001, offset=2.5, bound_tri=False):
         meshes.append(Mesh(coords, els, eltype=eltyps[els.shape[1]-1]))
     return meshes
 
+
+# TODO: check if this is needed. Can be replaced with
+#       Mesh.convert or TriSurface.remesh
 def decimate(self, targetReduction=0.5, boundaryVertexDeletion=True):
     """Decimate a surface (both tri3 or quad4) and returns a trisurface
 
