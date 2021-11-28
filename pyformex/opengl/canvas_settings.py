@@ -183,6 +183,7 @@ class CanvasSettings(Dict):
     - bkcolor: the default backface color
     - colormap: the default color map to be used if color is an index
     - bklormap: the default color map to be used if bkcolor is an index
+    - textcolor: the default color for text drawing
     - smooth: boolean (smooth/flat shading)
     - lighting: boolean (lights on/off)
     - culling: boolean
@@ -292,7 +293,7 @@ class CanvasSettings(Dict):
         for k, v in dict.items():
             try:
                 if k in ['bgcolor', 'fgcolor', 'bkcolor', 'slcolor',
-                          'colormap', 'bkcolormap']:
+                          'colormap', 'bkcolormap', 'textcolor']:
                     if v is not None:
                         v = saneColor(v)
                 elif k in ['bgimage']:

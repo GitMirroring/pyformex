@@ -300,6 +300,10 @@ class Text(Actor):
         if rotate is not None:
             grid = grid.rotate(rotate)
 
+        # Set default color if not specified
+        if 'color' not in kargs:
+            kargs['color'] = pf.cfg['canvas/textcolor']
+
         # create the actor for the first line
         l = lt[0]
         g = grid.select(range(l)).align(alignment, pos)

@@ -253,6 +253,7 @@ bgimage = ''            # background image, filename
 fgcolor = 'darkgrey'    # default drawing color
 bkcolor = ''            # if defined, backsides of planes have this color
 slcolor = 'orange'      # highlighting color
+textcolor = 'black'     # default color for text drawing
 colormap = ['darkgrey', 'red', 'green', 'blue', 'cyan', 'magenta', 'yellow', 'white', \
     'black', 'darkred', 'darkgreen', 'darkblue', 'darkcyan', 'darkmagenta', 'darkyellow', 'lightgrey']
 bkcolormap = colormap
