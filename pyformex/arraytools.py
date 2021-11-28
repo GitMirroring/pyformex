@@ -4104,6 +4104,65 @@ def vectorPairArea(vec1, vec2):
     return length(normal)
 
 
+def vectorPairCosAngle(vec1, vec2):
+    """Return the cosinus of the angle between the vectors v1 and v2.
+
+    Parameters
+    ----------
+    vec1: (3,) or (n,3) shaped float :term:`array_like`
+        Array with 1 or n vectors in 3D space.
+    vec2: (3,) or (n,3) shaped float :term:`array_like`
+        Array with 1 or n vectors in 3D space.
+
+    Returns
+    -------
+    cosa: (n,) shaped float array
+        The cosinus of the angles formed by the vectors vec1 and vec2
+
+    See Also
+    --------
+    vectorPairAngle: returns the angle between the vectors
+    """
+    vec1 = np.asarray(vec1)
+    vec2 = np.asarray(vec2)
+    cos = dotpr(vec1, vec2) / sqrt(dotpr(vec1, vec1)*dotpr(vec2, vec2))
+    # clip to [-1.,1.] in case of rounding errors
+    return cos.clip(min=-1., max=1.)
+
+
+def vectorPairAngle(vec1, vec2, angle_spec=DEG):
+    """Return the angle (in radians) between the vectors vec1 and vec2.
+
+    Parameters
+    ----------
+    vec1: (3,) or (n,3) shaped float :term:`array_like`
+        Array with 1 or n vectors in 3D space.
+    vec2: (3,) or (n,3) shaped float :term:`array_like`
+        Array with 1 or n vectors in 3D space.
+    angle_spec: :py:attr:`DEG`, :py:attr:`RAD` or float, nonzero.
+        Divisor applied to the resulting angles before returning.
+        The default divisor DEG makes the angles be returned in
+        degrees. Use RAD to get angles in radians.
+
+    Returns
+    -------
+    angle: (n,) shaped float array
+        The angles formed by the vectors vec1 and vec2, by default in degrees.
+
+    See Also
+    --------
+    vectorPairCosAngle: returns the cosinus of angle between the vectors
+
+    Examples
+    --------
+    >>> vectorPairAngle([1,0,0],[0,1,0])
+    90.0
+    >>> vectorPairAngle([[1,0,0],[0,1,0]],[[1,1,0],[1,1,1]])
+    array([45.  , 54.74])
+    """
+    return np.arccos(vectorPairCosAngle(vec1, vec2)) / angle_spec
+
+
 def vectorTripleProduct(vec1, vec2, vec3):
     """Compute triple product vec1 . (vec2 x vec3).
 
@@ -4151,35 +4210,6 @@ def vectorTripleProduct(vec1, vec2, vec3):
     a32 = vec3[..., 1]
     a33 = vec3[..., 2]
     return a11*(a22*a33-a32*a23) + a12*(a23*a31-a33*a21) + a13*(a21*a32-a22*a31)
-
-
-def vectorPairCosAngle(v1, v2):
-    """Return the cosinus of the angle between the vectors v1 and v2.
-
-    vec1 and vec2 are (n,3) shaped arrays holding collections of vectors.
-    The result is an (n) shaped array with the cosinus of the angle between
-    each pair of vectors (vec1,vec2).
-    """
-    v1 = np.asarray(v1)
-    v2 = np.asarray(v2)
-    cos = dotpr(v1, v2) / sqrt(dotpr(v1, v1)*dotpr(v2, v2))
-    # clip to [-1.,1.] in case of rounding errors
-    return cos.clip(min=-1., max=1.)
-
-
-def vectorPairAngle(v1, v2):
-    """Return the angle (in radians) between the vectors v1 and v2.
-
-    vec1 and vec2 are (n,3) shaped arrays holding collections of vectors.
-    The result is an (n) shaped array with the angle between
-    each pair of vectors (vec1,vec2).
-
-    >>> vectorPairAngle([1,0,0],[0,1,0]) / DEG
-    90.0
-    >>> vectorPairAngle([[1,0,0],[0,1,0]],[[1,1,0],[1,1,1]]) / DEG
-    array([45.  , 54.74])
-    """
-    return arccos(vectorPairCosAngle(v1, v2))
 
 
 def det2(a):

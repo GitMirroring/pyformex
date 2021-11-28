@@ -43,7 +43,7 @@ _techniques = ['dialog', 'bkcolor', 'transparency']
 from pyformex.gui.draw import *
 from pyformex.elements import Quad4
 
-
+# TODO: we should add a fuse parameter and make fuse=True the default
 def KleinBottle(nu=128, nv=64, ru=(0.,1.), rv=(0.,1.)):
     """A Quad4 Mesh representing a Klein bottle.
 

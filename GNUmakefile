@@ -136,7 +136,7 @@ FTPLOCAL= bumps:/var/ftp/pub/pyformex
 # ftp server on Savannah
 FTPPUB= bverheg@dl.sv.nongnu.org:/releases/pyformex/
 
-.PHONY: manifest dist sdist signdist cleandist pub clean distclean html latexpdf pubdoc minutes website dist.stamped showversion version tag register bumprelease bumpversion setversion stampall stampstatic stampstaticdirs pubrelease
+.PHONY: manifest dist sdist signdist cleandist pub clean distclean html latexpdf pubdoc minutes website dist.stamped showversion version tag register bumprelease bumpversion setversion stampall stampstatic stampstaticdirs pubrelease html
 
 ##############################
 
@@ -261,7 +261,7 @@ cleandist:
 	mkdir -p ${PKGDIR}
 	rm -f ${PKGDIR}/${PKG}
 
-dist: cleandist htmldoc manifest sdist clean
+dist: cleandist html manifest sdist clean
 
 # with distutils, add --no-defaults !!!
 sdist:
@@ -284,7 +284,7 @@ signdist: ${PKGDIR}/${PKG}.sig
 latest: ${PKGDIR}/${LATEST}
 
 # For CI pipeline
-ci_build: cleandist manpages lib3 htmldoc manifest sdist clean
+ci_build: cleandist manpages lib3 html manifest sdist clean
 	./manifest.py manifest
 	git status
 	git status --porcelain -b -uno
@@ -393,7 +393,7 @@ stats:
 	make -C stats
 
 # Create the Sphinx documentation
-htmldoc:
+html:
 	make -C ${SPHINXDIR} html | tee htmldoc.log
 
 # package the documentation

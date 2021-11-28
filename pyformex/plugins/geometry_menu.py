@@ -898,6 +898,8 @@ def createCube():
 
 
 def createCylinder():
+    # TODO: we should reverse the surface if it is Mesh/TriSurface
+    # or better: do it in simple.sphere
     _name = 'createCylinder'
     _data = _name + '_data'
     res = askItems(caption=_name, store=_data, items=[

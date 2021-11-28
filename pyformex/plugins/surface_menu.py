@@ -199,11 +199,17 @@ SelectableStatsValues = {
     'Curvature': (TriSurface.curvature, False),
 }
 
-# Options for curvature
-CurvatureValues = (
-    'Gaussian curvature', 'Mean curvature', 'Shape index',
-    'Curvedness', 'First principal curvature', 'Second principal curvature',
-)
+# Drawable options for curvature.
+CurvatureValues = [
+    'Shape index S',
+    'Curvedness C',
+    'Gaussian curvature K',
+    'Mean curvature H',
+    'First principal curvature k1',
+    'Second principal curvature k2',
+    'First principal direction d1',
+    'Second principal direction d2',
+]
 
 
 def showHistogram(key, val, cumulative):
@@ -224,12 +230,18 @@ def showStatistics(key=None, domain=True, dist=False, cumdist=False, clip=None, 
         func, onEdges = SelectableStatsValues[key]
         kargs = {}
         if key == 'Curvature':
-            kargs['neighbours'] = _stat_dia.results['neighbours']
+            kargs['neigh'] = _stat_dia.results['neigh']
         val = func(S, **kargs)
+        as_vectors = False
         if key == 'Curvature':
-            ind = CurvatureValues.index(_stat_dia.results['curval'])
-            val = val[ind]
-            val = val[S.elems]
+            key = _stat_dia.results['curval']
+            ind = key.split()[-1]
+            if ind in ['d1', 'd2']:
+                val = val['d1'], val['d2']
+                as_vectors=True
+            else:
+                val = val[ind]
+                val = val[S.elems]
 
         # !! THIS SHOULD BE IMPLEMENTED AS A GENERAL VALUE CLIPPER
         # !! e.g popping up when clicking the legend
@@ -264,8 +276,16 @@ Most likely because 'python-scipy' is not installed on your system.""")
 
         if domain:
             clear()
-            lights(False)
-            showSurfaceValue(S, key, val, onEdges)
+            if as_vectors:
+                # TODO: this can become a drawTensor function
+                siz =0.5*S.edgeLengths().mean()
+                drawVectors(S.coords, val[0], size=siz, color=red)
+                drawVectors(S.coords, val[1], size=siz, color=darkgreen)
+                lights(True)
+                draw(S, mode='smooth')
+            else:
+                lights(False)
+                showSurfaceValue(S, key, val, onEdges)
         if dist:
             showHistogram(key, val, cumulative=False)
         if cumdist:
@@ -320,7 +340,7 @@ def showStatisticsDialog():
         caption='Surface Statistics', items=[
             _C('', [
                 _I('Value', itemtype='vradio', choices=keys),
-                _I('neighbours', text='Curvature Neighbourhood', value=1),
+                _I('neigh', text='Curvature Neighbourhood', value=1),
                 _I('curval', text='Curvature Value', itemtype='vradio', choices=CurvatureValues),
             ]),
             _C('', [
@@ -351,7 +371,7 @@ def showSurfaceValue(S, txt, val, onEdges):
         M = S
     fld = Field(M, 'elemc', val)
     drawField(fld)
-    drawText(txt, (10, 240), size=18)
+    #drawText(txt, (10, 240), size=18)
 
 
 def partitionByAngle():
@@ -380,13 +400,15 @@ def showFeatureEdges():
         selection.draw()
         res  = askItems([
             _I('angle', 60.),
+            _I('minangle', -60.),
             _I('ontop', False),
             ])
         pf.app.processEvents()
         if res:
-            p = S.featureEdges(angle=res['angle'])
+            ontop = res.pop('ontop')
+            p = S.featureEdges(**res)
             M = Mesh(S.coords, S.edges[p])
-            draw(M, color='red', linewidth=3, bbox='last', nolight=True, ontop=res['ontop'])
+            draw(M, color='red', linewidth=3, bbox='last', nolight=True, ontop=ontop)
 
 
 #############################################################################
@@ -955,8 +977,6 @@ def remesh():
         ('resolution', 'vertices', 'vertices'),
         ('resolution', 'faces', 'faces'),
         ('resolution', 'scale', 'scale'),
-        ('elementsizemode', 'edgelength', 'edgelength'),
-        ('elementsizemode', 'area', 'area'),
         ]
     )
 

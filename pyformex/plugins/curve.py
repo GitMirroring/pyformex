@@ -1090,7 +1090,7 @@ class PolyLine(Curve):
                 print("COMPENSATED B0: %s" % BM)
                 print("Compensate at start")
                 print(BM, B[0])
-                a = at.vectorPairAngle(B[0], BM) / at.DEG
+                a = at.vectorPairAngle(B[0], BM)
                 print("ANGLE to compensate: %s" % a)
                 sa = np.sign(at.projection(np.cross(B[0], BM), T[0]))
                 print("Sign of angle: %s" % sa)
@@ -1102,7 +1102,7 @@ class PolyLine(Curve):
 
                 print("Compensate at end")
                 print(BM, B0)
-                a = at.vectorPairAngle(B0, BM) / at.DEG
+                a = at.vectorPairAngle(B0, BM)
                 print("ANGLE to compensate: %s" % a)
                 sa = np.sign(at.projection(np.cross(BM, B0), T[-1]))
                 print("Sign of angle: %s" % sa)
@@ -2290,6 +2290,7 @@ def circle():
 class Arc3(Curve):
     """A class representing a circular arc."""
     # TODO: approx returns a PolyLine that does not start from coords[0]. Why?
+    # TODO: store angles in degrees?
     def __init__(self, coords):
         """Create a circular arc.
 
@@ -2309,9 +2310,9 @@ class Arc3(Curve):
 
         r, C, n = gt.triangleCircumCircle(self.coords.reshape(-1, 3, 3))
         self.radius, self.center, self.normal = r[0], C[0], n[0]
-        self.angles = at.vectorPairAngle(Coords([1., 0., 0.]), self.coords-self.center)
+        self.angles = at.vectorPairAngle(Coords([1., 0., 0.]), self.coords-self.center, angle_spec=at.RAD)
         print("Radius %s, Center %s, Normal %s" % (self.radius, self.center, self.normal))
-        print("ANGLES=%s" % (self.angles))
+        print("ANGLES (radians) = %s" % (self.angles))
         return C
 
 

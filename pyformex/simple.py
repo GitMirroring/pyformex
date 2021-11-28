@@ -524,7 +524,7 @@ def MoebiusRing(nturns=1, nw=2, nl=30):
     strip = cell.replicm((nl, nw)).translate(1, -0.5*nw)
     a = nturns*180./nl
     torded = strip.map(lambda x, y, z: [x, y*at.cosd(x*a), y*at.sind(x*a)])
-    ring = torded.trl(2, nl/pi).scale([360./nl, 1., 1.]).trl(0, -90).cylindrical(dir=[2, 0, 1])
+    ring = torded.trl(2, nl/at.pi).scale([360./nl, 1., 1.]).trl(0, -90).cylindrical(dir=[2, 0, 1])
     return ring.toMesh()
 
 

@@ -75,7 +75,7 @@ class TriSurface(Mesh):
         Data to initialize the TriSurface. This can be 1, 2 or 3 arguments
         specifying one the the following data sets:
 
-        - an (ntri,3,3) float :term:`array_like` specifying the coordinates of
+        - an (ntri,3,3) :term:`array_like` specifying the coordinates of
           the vertices of the triangles,
         - a :class:`~formex.Formex` with plexitude 3,
         - a :class:`~mesh.Mesh` with plexitude 3,
@@ -99,8 +99,8 @@ class TriSurface(Mesh):
 
     Examples
     --------
-    This example has the following layout, with numbers for nodes (n),
-    elements (e) and edges as shown::
+    This example is a unit square divided in two triangles with the following
+    following layout and numbering of nodes(n), elements(e) and edges::
 
       n3      4    n2
         o---------o
@@ -146,7 +146,7 @@ class TriSurface(Mesh):
 
     _exclude_members_ = ['intersectionWithLines']
 
-    def __init__(self, *args, **kargs):
+    def __init__(self, *args, prop=None, **kargs):
         """Create a new surface."""
         self._areas = self._fnormals = None
         # self.adj = None    # NOT USED ??
@@ -225,8 +225,8 @@ class TriSurface(Mesh):
             else:
                 raise RuntimeError("Too many positional arguments")
 
-        if 'prop' in kargs:
-            self.setProp(kargs['prop'])
+        if prop is not None:
+            self.setProp(prop)
 
 
     def __setstate__(self, state):
@@ -307,16 +307,16 @@ class TriSurface(Mesh):
     #
 
 
-    def setCoords(self, coords):
+    def set_coords(self, coords):
         """Change the coords."""
         self.__init__(coords, self.elems, prop=self.prop)
         return self
 
-    def setElems(self, elems):
+    def set_elems(self, elems):
         """Change the elems."""
         self.__init__(self.coords, elems, prop=self.prop)
 
-    def setEdgesAndFaces(self, edges, faces):
+    def set_edges_faces(self, edges, faces):
         """Change the edges and faces."""
         self.__init__(self.coords, edges, faces, prop=self.prop)
 
@@ -324,6 +324,8 @@ class TriSurface(Mesh):
     def append(self, S):
         """Merge another surface with self.
 
+        Notes
+        -----
         This just merges the data sets, and does not check
         whether the surfaces intersect or are connected!
         This is intended mostly for use inside higher level functions.
@@ -430,29 +432,58 @@ class TriSurface(Mesh):
         return TriSurface(*data)
 
 
-    def write(self, fn, ftype=None, *, color=None, name=None):
+    def write(self, fn, ftype=None, *, name=None, binary=False, color=None):
         """Write the surface to file.
 
         Parameters
         ----------
         fn: :term:`path_like`
-            The output file name.
-        ftype: str
-            The output file format.
-            If not provided, it is determined from the suffix of the output
-            file name. If ``fn`` does not have a suffix, 'off' format is used.
+            The output file name. The suffix will determine the file format,
+            unless explicitely specified by ``ftype``.
             Available formats are: 'pgf', 'gts', 'off',
             'stl', 'stla', 'stlb', 'obj', 'smesh', 'vtp', 'vtk'.
-            For a 'stl' types, the ftype may be set to 'stla' or 'stlb'
+            If there is no suffix, 'off' format is used.
+            For most file formats, an extra '.gz' or '.bz2' suffix can be
+            added to have the file transparently be compressed by 'gzip' or
+            'bzip2', respectively.
+        ftype: str, optional
+            The output file format. If not provided, it is determined from
+            the filename suffix.
+            For a 'stl' types, ``ftype`` may be set to 'stla' or 'stlb'
             to force ascii or binary STL format.
-            Most formats accept transparent compression if a filename ending
-            in 'gz' or 'bz2' is specified.
-        color:
-            The color to be written in the output file (only used with
-            'stlb' format).
-        name: str
-            A name for the model to be written into the output file
-            (currently only used with 'obj' format).
+        name: str, optional
+            A name for the model that will be written into the output file
+            if it is a 'pgf' or 'obj' format.
+        binary: bool
+            If True, use binary format when the file format supports it.
+            This is only useful if the file format supports both ascii and
+            binary formats (currently 'ply' and 'stl').
+        color: :term:`color_like`
+            The color of the object to be written in case of a binary stl
+            type (see also notes).
+
+        Notes
+        -----
+        If the surface has 'color' in its :class:`Attributes`, the color
+        will be written to the file in the case of 'pgf' and 'stlb' formats.
+
+        Examples
+        --------
+        >>> S = Mesh(eltype='quad4').convert('tri3-u').toSurface()
+        >>> with utils.TempDir() as dir:
+        ...     fn = dir / 'test.off'
+        ...     S.write(fn)
+        ...     print(fn.read_text())
+        Writing surface to file .../test.off (off)
+        Wrote 4 vertices, 2 faces
+        OFF
+        4 2 0
+        0.0 0.0 0.0
+        1.0 0.0 0.0
+        1.0 1.0 0.0
+        0.0 1.0 0.0
+        3 0 1 2
+        3 2 3 0
         """
         fn = Path(fn)
         if ftype is None:
@@ -465,21 +496,24 @@ class TriSurface(Mesh):
 
         print(f"Writing surface to file {fn} ({ftype})")
         if ftype == 'pgf':
-            Geometry.write(self, fn)
+            filewrite.writePGF(fn, self, name=name)
         elif ftype == 'gts':
             filewrite.writeGTS(fn, self)
             print("Wrote {} vertices, {} edges, {} faces".format(*self.shape()))
-        elif ftype in [
-                'off', 'stl', 'stla', 'stlb', 'obj', 'smesh', 'vtp', 'vtk']:
+        elif ftype in ['off', 'obj', 'ply', 'stl', 'stla', 'stlb',
+                       'smesh', 'vtp', 'vtk']:
             if ftype == 'off':
                 filewrite.writeOFF(fn, self)
-            elif ftype in ['stl', 'stla']:
-                filewrite.writeSTL(fn, self.coords[self.elems], binary=False)
-            elif ftype == 'stlb':
-                filewrite.writeSTL(fn, self.coords[self.elems], binary=True,
-                                   color=color)
             elif ftype == 'obj':
                 filewrite.writeOBJ(fn, self, name)
+            elif ftype == 'ply':
+                filewrite.writePLY(fn, self, binary=binary)
+            elif ftype in ['stl', 'stla', 'stlb']:
+                kargs = {
+                    'binary': ftype == 'stlb',
+                    'color': color if color is not None else self.attrib['color']
+                }
+                filewrite.writeSTL(fn, self.coords[self.elems], **kargs)
             elif ftype == 'smesh':
                 from pyformex.plugins import tetgen
                 tetgen.writeSurface(fn, self.coords, self.elems)
@@ -493,32 +527,136 @@ class TriSurface(Mesh):
     ####################### TriSurface Data ######################
 
 
-    def avgVertexNormals(self):
-        """Compute the average normals at the vertices."""
-        return geomtools.averageNormals(self.coords, self.elems, atNodes=True)
-
-
     def areaNormals(self):
-        """Compute the area and normal vectors of the surface triangles.
+        """Compute the areaa and normal vectors of the surface triangles.
 
-        The normal vectors are normalized.
-        The area is always positive.
+        Returns
+        -------
+        areas: ndarray
+            A float (nelems,) shaped array with the areas of the triangles.
+        normals: ndarray
+            A float (nelems, 3) shaped array with the normalized normal
+            vectors on the triangles.
 
-        The values are returned and saved in the object.
+        Notes
+        -----
+        As a side-effect, the returned arrays are stored in the object,
+        to avoid recalculation.
+
+        See Also
+        --------
+        areas: return only the areas
+        normals: return only the normals
+        avgVertexNormals: return averaged normals at the vertices
+
+        Examples
+        --------
+        >>> S = Mesh(eltype='quad4').convert('tri3-u').toSurface()
+        >>> areas, normals = S.areaNormals()
+        >>> print(areas)
+        [0.5 0.5]
+        >>> print(normals)
+        [[0. 0. 1.]
+         [0. 0. 1.]]
         """
         if self._areas is None or self._fnormals is None:
-            self._areas, self._fnormals = geomtools.areaNormals(self.coords[self.elems])
+            self._areas, self._fnormals = geomtools.areaNormals(
+                self.coords[self.elems])
         return self._areas, self._fnormals
 
 
     def areas(self):
-        """Return the areas of all facets"""
+        """Return the areas of the triangles.
+
+        Returns
+        -------
+        areas: ndarray
+            A float (nelems,) shaped array with the areas of the triangles.
+
+        Notes
+        -----
+        As a side-effect, the normals are computed as well and both are stored
+        in the object, to avoid recalculation.
+
+        See Also
+        --------
+        areaNormals: return areas and normals
+        :meth:`~mesh.Mesh.area`: return the total area of the surface
+
+        Examples
+        --------
+        >>> S = Mesh(eltype='quad4').convert('tri3-u').toSurface()
+        >>> print(S.areas())
+        [0.5 0.5]
+        """
         return self.areaNormals()[0]
 
 
     def normals(self):
-        """Return the normals on all facets"""
+        """Return the normals on the triangles.
+
+        Returns
+        -------
+        normals: ndarray
+            A float (nelems, 3) shaped array with the normalized normal
+            vectors on the triangles.
+
+        Notes
+        -----
+        As a side-effect, the areas are computed as well and both are stored
+        in the object, to avoid recalculation.
+
+        See Also
+        --------
+        areaNormals: return areas and normals
+        avgVertexNormals: return averaged normals at the vertices
+
+        Examples
+        --------
+        >>> S = Mesh(eltype='quad4').convert('tri3-u').toSurface()
+        >>> print(S.normals())
+        [[0. 0. 1.]
+         [0. 0. 1.]]
+        """
         return self.areaNormals()[1]
+
+
+    def avgVertexNormals(self):
+        """Compute the average normals at the vertices.
+
+        TriSurfaces are often used as an approximation of a smooth surface.
+        In such case, a more realistic rendering is obtained by using the
+        average normals at the vertices instead of the facet normals.
+        The normals are computed as the average of the normals on the faces
+        connected to the node, using the angle between the edges as weights.
+
+        Returns
+        -------
+        normals: ndarray
+            A float (ncoords, 3) shaped array with the normalized
+            averaged normal vectors at the nodes.
+
+        See Also
+        --------
+        geomtools.polygonAvgNormals: the function used to compute the
+            average normals and providing more options and examples.
+
+        Examples
+        --------
+        The model is an octaeder having its vertices in the directions
+        of the global axes.
+
+        >>> from pyformex import simple
+        >>> S = simple.sphere(0, base='octa')
+        >>> print(S.avgVertexNormals())
+        [[ 1.  0.  0.]
+         [ 0.  1.  0.]
+         [ 0.  0.  1.]
+         [-1.  0.  0.]
+         [ 0. -1.  0.]
+         [ 0.  0. -1.]]
+        """
+        return geomtools.polygonAvgNormals(self.coords, self.elems)
 
 
     def volume(self):
@@ -530,87 +668,198 @@ class TriSurface(Mesh):
         return inertia.surface_volume(x).sum()
 
 
-    def volumeInertia(self, density=1.0):
-        """Return the inertia properties of the enclosed volume of the surface.
+    def nodalWeights(self):
+        """Returns point weight based on adjacent area weight.
 
-        The surface should be a closed manifold and is supposed to be
-        the border of a volume of constant density 1.
+        One third of the area of each triangle is attributed to each of
+        its nodes, and the results are summed at the nodes.
 
-        Returns an :class:`~inertia.Inertia` instance with attributes
+        Returns
+        -------
+        np.ndarray
+            Area based point weight array.
 
-        - `mass`: the total mass (float)
-        - `ctr`: the center of mass: float (3,)
-        - `tensor`: the inertia tensor in the central axes: shape (3,3)
+        Examples
+        --------
+        >>> from pyformex.simple import Cube
+        >>> S = Cube().convert('tri3-u').toSurface()
+        >>> print(S.nodalWeights())
+        [1.   0.67 0.67 0.67 0.67 0.67 1.   0.67]
+        >>> print(S.nodalWeights().sum())
+        6.0
+        """
+        areas = self.areas()
+        pweight = at.nodalSum(areas, self.elems)[0]
+        return pweight.reshape(-1) / 3
 
-        This will only be correct if the surface is a closed manifold.
 
-        See :meth:`inertia` for the inertia of the surface.
+    def inertia(self, model='C', density=1.0, totalmass=None):
+        """Return inertia related quantities of the surface.
 
-        Example:
+        Parameters
+        ----------
+        model: 'C' | 'W' | 'X' | 'A' | 'V'
+            Defines how the mass is distributed over the model.
+
+            - 'C': The mass of each triangle is concentrated at
+              the centroid of the triangle. This is the default.
+            - 'W': The mass of each triangle is concentrated at the nodes
+              of the triangles, attributing ont third to each.
+            - 'X': The mass is concentrated at the nodes, attributing an
+              equal share of the total mass to each of them.
+            - 'A': The mass is evenly distributed over the triangles. This
+              is currently not implemented!
+            - 'V', the mass is evenly distributed over the volume inside
+              the surface.
+
+        density: float
+            A constant density (mass per unit area, or mass per unit volume
+            with ``model='V'``. This allows the returned inertia values to
+            be realistic.
+
+        Returns
+        -------
+        :class:`~inertia.Inertia`
+            An Inertia instance with the following attributes:
+
+            - mass: the total mass (float)
+            - ctr:: the center of mass: float (3,)
+            - tensor: the inertia tensor in the central axes: shape (3,3)
+
+        Notes
+        -----
+        The 'A' model is currently not implemented. The 'C' model
+        neglects the inertia of each triangle around its own centroid.
+
+        It is currently not possible to specify variable density.
+
+        Examples
+        --------
+        This is an approximation of a spherical surface with radius R=1.
+        A perfect spherical surface with density 1 has a mass
+        ``M = 4 πR^2 = 12.566...`` and a rotational inertia
+        ``2/3 MR^2 = 8.377...``.
 
         >>> from pyformex.simple import sphere
         >>> S = sphere(8)
-        >>> I = S.volumeInertia()
+        >>> I = S.inertia()
+        >>> print(I.mass)
+        12.50...
+        >>> print(I.tensor)
+        [[ 8.27  0.   -0.  ]
+         [ 0.    8.27  0.  ]
+         [-0.    0.    8.27]]
+
+        The results are smaller than the theoretical, because the nodes
+        are on the sphere, but the triangle centroids are slightly inside.
+        Therefore, concentrating the mass at the nodes gives better results.
+
+        >>> I = S.inertia(model='X')
+        >>> print(I.mass)
+        12.50...
+        >>> print(I.tensor)
+        [[ 8.34  0.   -0.  ]
+         [ 0.    8.34  0.  ]
+         [-0.    0.    8.34]]
+
+        Let's use an area-equivalent spherical approximation instead: this
+        has the nodes slightly outside the sphere and the centroids inside.
+        As expected, it delivers the correct mass.
+
+        >>> SA = sphere(8, equiv='A')
+        >>> I = SA.inertia()
+        >>> print(I.mass)
+        12.566...
+        >>> print(I.tensor)
+        [[ 8.35 -0.   -0.  ]
+         [-0.    8.35 -0.  ]
+         [-0.   -0.    8.35]]
+
+        Considered as a volume, the mass of a perfect sphere is
+        4/3 πR^2 = 4.188... and the inertia is 2/5 MR^2 = 1.675....
+
+        >>> I = S.inertia(model='V')
         >>> print(I.mass)
         4.1526...
-        >>> print(I.ctr)
-        [0. 0. 0.]
         >>> print(I.tensor)
         [[ 1.65  0.   -0.  ]
          [ 0.    1.65 -0.  ]
          [-0.   -0.    1.65]]
 
-        """
-        x = self.coords[self.elems]
-        V, C, I = inertia.surface_volume_inertia(x)  # noqa: E741
-        I = inertia.Tensor(I)  # noqa: E741
-        I = inertia.Inertia(I, mass=V, ctr=C)  # noqa: E741
+        With a volume-equivalent model, we get:
+
+        >>> SV = sphere(8, equiv='V')
+        >>> I = SV.inertia(model='V')
+        >>> print(I.mass)
+        4.188...
+        >>> print(I.tensor)
+        [[ 1.68 -0.    0.  ]
+         [-0.    1.68 -0.  ]
+         [ 0.   -0.    1.68]]
+       """
+        if model == 'V':
+            x = self.coords[self.elems]
+            V, C, I = inertia.surface_volume_inertia(x)  # noqa: E741
+            I = inertia.Tensor(I)  # noqa: E741
+            I = inertia.Inertia(I, mass=V, ctr=C)  # noqa: E741
+        elif model == 'W':
+            xmass = self.nodalWeights()
+            I = self.coords.inertia(mass=xmass)
+        elif model == 'X':
+            xmass = np.full((self.ncoords(),), self.area() / self.ncoords())
+            I = self.coords.inertia(mass=xmass)
+        else:
+            I = self.centroids().inertia(mass=self.areas())  # noqa: E741
         I.mass *= density
         I *= density  # noqa: E741
         return I
 
 
-    def inertia(self, volume=False, density=1.0):
-        """Return inertia related quantities of the surface.
+    def curvature(self, neigh=1):
+        """Compute curvature parameters at the nodes.
 
-        This computes the inertia properties of the centroids of the
-        triangles, using the triangle area as a weight. The result is
-        therefore different from self.coords.inertia() and usually better
-        suited for the surface, especially if the triangle areas differ a lot.
+        Parameters
+        ----------
+        neigh: int
+            The maximum number of edge steps allowed from a node to its
+            neigbors to have them included in the node's neigborhood.
 
-        Returns a tuple with the center of gravity, the principal axes of
-        inertia, the principal moments of inertia and the inertia tensor.
+        Returns
+        -------
+        :class:`~utils.Namespace`
+            An object with the following attributes:
 
-        See also :meth:`volumeInertia`.
+            - S: the shape index
+            - C: the curvedness
+            - K: the Gaussian curvature
+            - H: the mean curvature
+            - k1: the first principal curvature
+            - k2: the second principal curvature
+            - d1: the first principal direction
+            - d2: the second principal direction
+
+        Notes
+        -----
+        Algorithms are based on Koenderink and Van Doorn, 1992 and
+        Dong and Wang, 2005.
+
+        The shape index varies between -1 and +1 and classifies the
+        surface as follows::
+
+           concave     concave                   convex     convex
+           ellipsoid   cylinder   hyperboloid    cylinder   ellipsoid
+          +----------+----------+--------------+----------+----------+
+         -1        -5/8       -3/8            3/8        5/8         1
         """
-        if volume:
-            return self.volumeInertia(density=density)
-        else:
-            I = self.centroids().inertia(mass=self.areas())  # noqa: E741
-            I.mass *= density
-            I *= density  # noqa: E741
-            return I
-
-
-    def curvature(self, neighbours=1):
-        """Calculate curvature parameters at the nodes.
-
-        Algorithms based on Dong and Wang 2005; Koenderink and Van Doorn 1992.
-        This uses the nodes that are connected to the node via a shortest
-        path of 'neighbours' edges.
-        Eight values are returned: the Gaussian and mean curvature, the
-        shape index, the curvedness, the principal curvatures and the
-        principal directions.
-        """
-        # calculate n-ring neighbourhood of the nodes (n=neighbours)
-        adj = _adjacency_arrays(self.getEdges(), nsteps=neighbours)[-1]
+        # calculate neigh-ring neighborhood of the nodes
+        adj = _adjacency_arrays(self.getEdges(), nsteps=neigh)[-1]
         adjNotOk = adj<0
         # remove the nodes that have less than three adjacent nodes,
         adjNotOk[(adj>=0).sum(-1) <= 2] = True
         # calculate unit length average normals at the nodes p
         # a weight 1/|gi-p| could be used (gi=center of the face fi)
         p = self.coords
-        n = geomtools.averageNormals(self.coords, self.elems, atNodes=True)
+        n = self.avgVertexNormals()
         # double-precision: this will allow us to check the sign of the angles
         # BV: why is double precision needed to check a sign???
         p = p.astype(np.float64)
@@ -656,35 +905,42 @@ class TriSurface(Mesh):
         cw = np.isclose(d, [-1.])
         theta[cw] = -theta[cw]
         # calculate coefficients
+        ct = np.cos(theta)
+        st = np.sin(theta)
         a = kmax
-        a11 = np.nansum(np.cos(theta)**2*np.sin(theta)**2, -1)
-        a12 = np.nansum(np.cos(theta)*np.sin(theta)**3, -1)
-        a22 = np.nansum(np.sin(theta)**4, -1)
-        a13 = np.nansum((k-a[:, np.newaxis] * np.cos(theta)**2)
-                        * np.cos(theta)*np.sin(theta), -1)
-        a23 = np.nansum((k-a[:, np.newaxis]*np.cos(theta)**2)*np.sin(theta)**2, -1)
+        a11 = np.nansum(ct**2 * st**2, -1)
+        a12 = np.nansum(ct * st**3, -1)
+        a22 = np.nansum(st**4, -1)
+        a13 = np.nansum((k-a[:, np.newaxis] * ct**2) * ct*st, -1)
+        a23 = np.nansum((k-a[:, np.newaxis] * ct**2) * st**2, -1)
         denom = (a11*a22-a12**2)
         b = (a13*a22-a23*a12)/denom
         c = (a11*a23-a12*a13)/denom
+        del a11, a12, a22, a13, a23
         # calculate the Gaussian and mean curvature
-        K = a*c-b**2/4
+        K = a*c - b**2/4
         H = (a+c)/2
+        del a, c
         # calculate the principal curvatures and principal directions
-        k1 = H+np.sqrt(H**2-K)
-        k2 = H-np.sqrt(H**2-K)
+        kk = np.sqrt(H**2-K)
+        k1 = H + kk
+        k2 = H - kk
         theta0 = 0.5*np.arcsin(b/(k2-k1))
-        w = np.apply_along_axis(np.isclose, 0, -b, 2*(k2-k1)*np.cos(theta0)*np.sin(theta0))
-        theta0[w] = np.pi-theta0[w]
-        e1 = np.cos(theta0)[:, np.newaxis]*tmax1 +np.sin(theta0)[:, np.newaxis]*tmax2
-        e2 = np.cos(theta0)[:, np.newaxis]*tmax2 -np.sin(theta0)[:, np.newaxis]*tmax1
+        ct = np.cos(theta0)
+        st = np.sin(theta0)
+        w = np.apply_along_axis(np.isclose, 0, -b, 2*(k2-k1)*ct*st)
+        theta0w = np.pi-theta0[w]
+        ct[w] = np.cos(theta0w)
+        st[w] = np.sin(theta0w)
+        e1 = ct[:, np.newaxis]*tmax1 +st[:, np.newaxis]*tmax2
+        e2 = ct[:, np.newaxis]*tmax2 -st[:, np.newaxis]*tmax1
         # calculate the shape index and curvedness
         S = 2./np.pi * np.arctan((k1+k2)/(k1-k2))
-        C = np.square((k1**2 + k2**2) / 2)
-        return K, H, S, C, k1, k2, e1, e2
-
-        return curv
+        C = np.sqrt((k1**2 + k2**2) / 2)
+        return utils.Namespace(K=K, H=H, S=S, C=C, k1=k1, k2=k2, d1=e1, d2=e2)
 
 
+    #TODO: store this information internally
     def surfaceType(self):
         """Check whether the TriSurface is a manifold, orientable and closed.
 
@@ -711,6 +967,20 @@ class TriSurface(Mesh):
         -----
         A Möbius ring is an open non-orientable manifold. A Klein bottle
         is a closed non-orientable (self-intersecting) manifold.
+
+        Examples
+        --------
+        >>> from pyformex import simple
+        >>> simple.sphere(4).surfaceType()
+        (True, True, True, 2, 2)
+        >>> simple.MoebiusRing().toSurface().surfaceType()
+        (True, False, False, 1, 2)
+        >>> from pyformex.examples.KleinBottle import KleinBottle
+        >>> S =  KleinBottle().toSurface()
+        >>> S.surfaceType()
+        (True, True, False, 1, 2)
+        >>> S.fuse().surfaceType()
+        (True, False, True, 2, 2)
         """
         ncon = self.nEdgeConnected()
         maxcon = ncon.max()
@@ -719,30 +989,6 @@ class TriSurface(Mesh):
         closed = mincon == 2
         orientable = len(self.amborientedEdges()) == 0 if manifold else False
         return manifold, orientable, closed, mincon, maxcon
-
-
-    def borderEdges(self):
-        """Detect the border elements of TriSurface.
-
-        The border elements are the edges having less than 2 connected elements.
-        Returns True where edge is on the border.
-        """
-        return self.nEdgeConnected() <= 1
-
-
-    def borderEdgeNrs(self):
-        """Returns the numbers of the border edges."""
-        return np.where(self.nEdgeConnected() <= 1)[0]
-
-
-    def borderNodeNrs(self):
-        """Detect the border nodes of TriSurface.
-
-        The border nodes are the vertices belonging to the border edges.
-        Returns a list of vertex numbers.
-        """
-        border = self.getEdges()[self.borderEdgeNrs()]
-        return np.unique(border)
 
 
     ####### MANIFOLD #################
@@ -754,8 +1000,45 @@ class TriSurface(Mesh):
         A surface is a manifold if for every point of the surface a small
         sphere exists that cuts the surface to a part that can continuously
         be deformed to an open disk.
+
+        Returns
+        -------
+        bool
+            True if the surface is a manifold.
         """
         return self.surfaceType()[0]
+
+
+    def isClosedManifold(self):
+        """Check whether the TriSurface is a closed manifold.
+
+        A closed manifold is a manifold where each edge has exactly
+        two triangles connected to it.
+
+        Returns
+        -------
+        bool
+            True if the surface is a closed manifold.
+        """
+        stype = self.surfaceType()
+        return stype[0] and stype[1]
+
+
+    def isConvexManifold(self):
+        """Check whether the TriSurface is a convex manifold.
+
+        Returns
+        -------
+        bool
+            True if the surface is a convex manifold.
+
+        Examples
+        --------
+        >>> from pyformex import simple
+        >>> simple.sphere(4).isConvexManifold()
+        True
+        """
+        return self.isManifold() and self.edgeSignedAngles().min()>=0.
 
 
     def isOrientable(self):
@@ -768,6 +1051,11 @@ class TriSurface(Mesh):
         edge to fall in the same plane, with their third vertex at
         opposite sides of the edge, the triangles have the same positive
         normal.
+
+        Returns
+        -------
+        bool
+            True if the surface is orientable.
 
         See Also
         --------
@@ -785,7 +1073,12 @@ class TriSurface(Mesh):
         Non-manifold edges are edges having more than two triangles
         connected to them.
 
-        Returns the indices of the non-manifold edges in a TriSurface.
+        Returns
+        -------
+        int array
+            The indices of the non-manifold edges in a TriSurface.
+            These indices refer to the list of edges as obtained by
+            :meth:`~Mesh.getEdges`.
         """
         return np.where(self.nEdgeConnected()>2)[0]
 
@@ -798,26 +1091,15 @@ class TriSurface(Mesh):
 
         Returns
         -------
-        edges: list of int
-            The list of non-manifold edges.
-        faces: list of int
-            The list of faces connected to any of the non-manifold edges.
+        edges: int array
+            The indices of the non-manifold edges.
+        faces: int array
+            The indices of the faces connected to any of the non-manifold edges.
         """
         conn = self.edgeConnections()
         ed = (conn!=-1).sum(axis=1)>2
         fa = np.unique(conn[ed])
         return np.arange(len(ed))[ed], fa[fa!=-1]
-
-
-    def isClosedManifold(self):
-        """Check whether the TriSurface is a closed manifold."""
-        stype = self.surfaceType()
-        return stype[0] and stype[1]
-
-
-    def isConvexManifold(self):
-        """Check whether the TriSurface is a convex manifold."""
-        return self.isManifold() and self.edgeSignedAngles().min()>=0.
 
 
     def removeNonManifold(self):
@@ -827,7 +1109,10 @@ class TriSurface(Mesh):
         :meth:`removeDuplicate` and :meth:`collapseEdge` until no edge
         has more than two connected triangles.
 
-        Returns the reduced surface.
+        Returns
+        -------
+        TriSurface
+            The reduced surface.
         """
         S = self.removeDuplicate()
         non_manifold_edges = self.nonManifoldEdges()
@@ -876,15 +1161,82 @@ class TriSurface(Mesh):
         ambo.sort()
         return ambo
 
+
     ###### BORDER ######################
 
 
-    def checkBorder(self):
-        """Return the border of TriSurface.
+    def borderEdges(self):
+        """Find the border edges of a TriSurface.
 
-        Returns a list of connectivity tables. Each table holds the
-        subsequent line segments of one continuous contour of the border
-        of the surface.
+        Border edges are edges that belong to only one element.
+
+        Returns
+        -------
+        bool ndarray
+            An array of length self.nedges() that is True for the
+            edges that are on the border of the surface.
+
+        Examples
+        --------
+        >>> S = Mesh(eltype='quad4').convert('tri3-u').toSurface()
+        >>> print(S.borderEdges())
+        [ True False  True  True  True]
+        """
+        return self.nEdgeConnected() <= 1
+
+
+    def borderEdgeNrs(self):
+        """Returns the numbers of the border edges.
+
+        Returns
+        -------
+        int array
+            The indices of the border edges.
+            These indices refer to the list of edges as obtained by
+            :meth:`~Mesh.getEdges`.
+
+        Examples
+        --------
+        >>> S = Mesh(eltype='quad4').convert('tri3-u').toSurface()
+        >>> print(S.borderEdgeNrs())
+        [0 2 3 4]
+        """
+        return np.where(self.nEdgeConnected() <= 1)[0]
+
+
+    def borderNodeNrs(self):
+        """Detect the border nodes of TriSurface.
+
+        The border nodes are the vertices belonging to the border edges.
+
+        Returns
+        -------
+        int array
+            The indices of the border nodes.
+        """
+        border = self.getEdges()[self.borderEdgeNrs()]
+        return np.unique(border)
+
+
+    def checkBorder(self):
+        """Find the border contours of a TriSurface.
+
+        Returns
+        -------
+        list of :class:`~elements.Elems`
+            A list of connectivity tables. Each table holds the
+            subsequent line segments of one continuous contour of the border
+            of the surface.
+
+        Examples
+        --------
+        >>> S = Mesh(eltype='quad4').convert('tri3-u').toSurface()
+        >>> S.checkBorder()
+        [Elems([[0, 1],
+               [1, 2],
+               [2, 3],
+               [3, 0]], eltype=Line2)]
+
         """
         border = self.getEdges()[self.borderEdges()]
         if len(border) > 0:
@@ -894,14 +1246,22 @@ class TriSurface(Mesh):
 
 
     def border(self, compact=True):
-        """Return the border(s) of TriSurface.
+        """Return the border meshes of a TriSurface.
 
-        The complete border of the surface is returned as a list
-        of plex-2 Meshes. Each Mesh constitutes a continuous part
-        of the border. By default, the Meshes are compacted.
-        Setting compact=False will return all Meshes with the full
-        surface coordinate sets. This is usefull for filling the
-        border and adding to the surface.
+        Parameters
+        ----------
+        compact: bool
+            If True (default), the returned meshes are compacted.
+            Setting compact=False will return all Meshes with the full
+            surface coordinate sets. This is e.g useful for filling the
+            border and merging the result with the original surface.
+
+        Returns
+        -------
+        list of :class:`~mesh.Mesh`
+            The complete border of the surface is returned as a list
+            of plex-2 Meshes. Each Mesh constitutes a continuous part
+            of the border.
         """
         ML = [Mesh(self.coords, e) for e in self.checkBorder()]
         if compact:
@@ -910,16 +1270,36 @@ class TriSurface(Mesh):
 
 
     def fillBorder(self, method='radial', dir=None, compact=True):
-        """Fill the border areas of a surface to make it closed.
+        """Fill the border areas of a surface.
 
-        Returns a list of surfaces, each of which fills a singly connected
-        part of the border of the input surface. Adding these surfaces to
-        the original will create a closed surface. The surfaces will have
-        property values set above those used in the parent surface.
-        If the surface is already closed, an empty list is returned.
+        Parameters
+        ----------
+        method: str
+            One of the methods accepted by the :func:`fillBorder` function:
+            'radial', 'border' or 'planar.
+        dir: (3,) :term:`array_like`, optional
+            Only used with ``method='planar'``: the projection direction.
+            See :func:`fillBorder`.
+        compact: bool
+            If True (default), the returned surfaces are compacted. If False,
+            they still retain all the nodes of the original surface.
 
-        There are three methods: 'radial', 'planar' and 'border',
-        corresponding to the methods of the :func:`fillBorder` function.
+        Returns
+        -------
+        list of TriSurface
+            The list of surfaces that fill all the border contours of the
+            input surface as obtained by :meth:border'. If the surface
+            is initially closed, an empty list is returned.
+
+            The surfaces will have property values higher than those of
+            the parent surface. Thus, if they are added to the surface
+            to close the holes in it, the different parts can still be
+            identified.
+
+        See Also
+        --------
+        close: closes the surface by adding the border fills
+        :func:`trisurface.fillBorder`: fill a contour with a TriSurface
         """
         if self.prop is None:
             mprop = 1
@@ -930,11 +1310,31 @@ class TriSurface(Mesh):
 
 
     def close(self, method='radial', dir=None):
-        """This method needs documentation!!!!"""
+        """Close all the holes in a surface.
+
+        Computes the hole filling surfaces and adds them to the
+        surface to make it a closed surface. Parameters are like for
+        :meth:`fillBorder`.
+
+        Returns
+        -------
+        TriSurface
+            A TriSurface which is the merging of the input surface
+            with the surfaces returned by :meth:`fillBorder`.
+
+        See Also
+        --------
+        fillBorder: compute the hole filling surfaces
+        """
+        # TODO: check that the normals are correctly oriented
         border = self.fillBorder(method, dir, compact=method=='radial')
         if method == 'radial':
+            # The borders are compacted: merge them
             return self.concatenate([self]+border)
         else:
+            # The borders use the same nodal coordinates as the input
+            # just merge elems and props
+            # TODO: this should be moved into the merging method
             elems = np.concatenate([m.elems for m in [self]+border], axis=0)
             if self.prop is None:
                 prop = np.zeros(shape=self.nelems(), dtype=at.Int)
@@ -944,68 +1344,57 @@ class TriSurface(Mesh):
             return TriSurface(self.coords, elems, prop=prop)
 
 
-    def edgeCosAngles(self, return_mask=False):
-        """Return the cos of the angles over all edges.
+    #########################
+    ##  Quality  measures  ##
+    #########################
 
-        The surface should be a manifold (max. 2 elements per edge).
-        Edges adjacent to only one element get cosangles = 1.0.
-        If return_mask == True, a second return value is a boolean array
-        with the edges that connect two faces.
 
+    def edgeLengths(self):
+        """Returns the lengths of all edges
+
+        Returns an array with the length of all the edges in the
+        surface. As a side effect, this stores the connectivities
+        of the edges to nodes and the elements to edges in the
+        attributes edges, resp. elem_edges.
+        """
+        edg = self.coords[self.getEdges()]
+        return at.length(edg[:, 1]-edg[:, 0])
+
+
+    @utils.warning("trisurface_edgeangles")
+    def edgeAngles(self, return_mask=False):
+        """Return the signed angles over all edges.
+
+        The edge angles are the angles between the faces connected to
+        that edge. It is the angle between the 2 face normals. The surface
+        should be a manifold (having max. 2 faces per edge). The returned
+        angles are in degrees in the range ]-180, 180]. The sign of the
+        angle determines the convexity of the surface over that edge:
+
+        - angle < 0: concave
+        - angle = 0: flat
+        - angle > 0: convex
+        - angle = 180: folded
+
+        Parameters
+        ----------
+        return_mask: bool
+            If True, also returns the mask of edges connecting two faces.
+
+        Returns
+        -------
+        angles: float array
+            An array with for each edge the angle between the normals on
+            the two faces sharing that edge. For edges connected to only
+            one element, a value 0 is returned.
+        mask: bool array
+            True for the edges that connect two faces. Only returned if
+            return_mask is True.
+
+        Notes
+        -----
         As a side effect, this method also sets the area, normals,
         elem_edges and edges attributes.
-        """
-        # get connections of edges to faces
-        conn = self.getElemEdges().inverse(expand=True)
-        ## # BV: The following gives the same results, but does not
-        ## #     guarantee the edges attribute to be set
-        ## conn1 = self.edgeConnections()
-        ## diff = (conn1 != conn).sum()
-        ## if diff > 0:
-        ##     print "edgeConnections",conn1
-        ##     print "getElemEdges.inverse",conn
-        # Bail out if some edge has more than two connected faces
-        if conn.shape[1] > 2:
-            raise RuntimeError("The TriSurface is not a manifold")
-        # get normals on all faces
-        n = self.areaNormals()[1]
-        # Flag edges that connect two faces
-        conn2 = (conn >= 0).sum(axis=-1) == 2
-        # get adjacent facet normals for 2-connected edges
-        n = n[conn[conn2]]
-        # compute cosinus of angles over 2-connected edges
-        cosa = at.dotpr(n[:, 0], n[:, 1])
-        # Initialize cosangles to all 1. values
-        cosangles = np.ones((conn.shape[0],))
-        # Fill in the values for the 2-connected edges
-        cosangles[conn2] = cosa
-        # Clip to the -1...+1. range
-        cosangles = cosangles.clip(min=-1., max=1.)
-        # Return results
-        if return_mask:
-            return cosangles, conn2
-        else:
-            return cosangles
-
-
-    def edgeAngles(self):
-        """Return the angles over all edges (in degrees).
-
-        It is the angle (0 to 180) between 2 face normals.
-        """
-        return at.arccosd(self.edgeCosAngles())
-
-
-    def edgeSignedAngles(self, return_mask=False):
-        """Return the signed angles over all edges (in degrees).
-
-        It is the angle (-180 to 180) between 2 face normals.
-
-        Positive/negative angles are associated to convexity/concavity
-        at that edge.
-        The border edges attached to one triangle have angle 0.
-        NB: The sign of the angle is relevant if the surface has fixed normals.
-        Should this check be done?
         """
         # get connections of edges to faces
         conn = self.getElemEdges().inverse(expand=True)
@@ -1022,7 +1411,7 @@ class TriSurface(Mesh):
         ang = geomtools.rotationAngle(n[:, 0], n[:, 1], m=edg[conn2],
                                       angle_spec=at.DEG)
         # Initialize signed angles to all 0. values
-        sangles = np.ones((conn.shape[0],))
+        sangles = np.zeros((conn.shape[0],))
         sangles[conn2] = ang
         # Clip to the -180...+180. range
         sangles = sangles.clip(min=-180., max=180.)
@@ -1032,49 +1421,102 @@ class TriSurface(Mesh):
         else:
             return sangles
 
+    # TODO: DEPRECATED, remove after 2022-06-01
+    def edgeCosAngles(*args, **kargs):
+        utils.warn("trisurface_edgeangles")
+        return at.cosd(self.edgeAngles)
+    edgeSignedAngles = edgeAngles
 
-    def edgeLengths(self):
-        """Returns the lengths of all edges
 
-        Returns an array with the length of all the edges in the
-        surface. As a side effect, this stores the connectivities
-        of the edges to nodes and the elements to edges in the
-        attributes edges, resp. elem_edges.
+    def featureEdges(self, angle=60., minangle=None):
+        """Return the feature edges of the surface.
+
+        Feature edges are edges that are prominent features of the geometry.
+        They are either border edges or edges where the normals on the two
+        adjacent triangles differ more than a given value.
+        The non feature edges then represent edges on a rather smooth surface.
+
+        Parameters
+        ----------
+        angle: float
+            The minimum value of the angle (in degrees) between the normals on
+            two adjacent triangles in order for the edge to be considered a
+            feature edge.
+        minangle: float, optional
+            The maximum negative edge angle value for concave edges to be
+            considered feature edges. If not specified, this is set equal
+            to -angle.
+
+        Returns
+        -------
+        bool array
+            An array with shape (nedg,) where the feature edges
+            are marked True. These are the edges where sel.edgeAngles()
+            is outside the range [minangle, angle].
+
+        Notes
+        -----
+        As a side effect, this also sets the `elem_edges` and `edges`
+        attributes, which can be used to get the edge data with the same
+        numbering as used in the returned mask. Thus, the following
+        constructs a Mesh with the feature edges of a surface S::
+
+             p = S.featureEdges()
+             Mesh(S.coords,S.edges[p])
         """
-        edg = self.coords[self.getEdges()]
-        return at.length(edg[:, 1]-edg[:, 0])
+        if minangle is None:
+            minangle = -angle
+        angles = self.edgeAngles()
+        return (angles < minangle) | (angles > angle)
 
 
     def _compute_data(self):
         """Compute data for all edges and faces."""
         if hasattr(self, 'edglen'):
             return
-        self.areaNormals()
+        areas = self.areas()
         self.edglen = self.edgeLengths()
-        self.facedg = self.edglen[self.getElemEdges()]
-        self.peri = self.facedg.sum(axis=-1)
-        self.edgmin = self.facedg.min(axis=-1)
-        self.edgmax = self.facedg.max(axis=-1)
-        self.altmin = 2*self._areas / self.edgmax
+        facedg = self.edglen[self.getElemEdges()]
+        self.peri = facedg.sum(axis=-1)
+        self.edgmin = facedg.min(axis=-1)
+        self.edgmax = facedg.max(axis=-1)
+        self.altmin = 2*areas / self.edgmax
         self.aspect = self.edgmax/self.altmin
         qual_equi = np.sqrt(np.sqrt(3.)) / 6.
-        self.qual = np.sqrt(self._areas) / self.peri / qual_equi
-
-
-    def perimeters(self):
-        """Compute the perimeters of all triangles."""
-        self._compute_data()
-        return self.peri
+        self.qual = np.sqrt(areas) / self.peri / qual_equi
 
 
     def quality(self):
         """Compute a quality measure for the triangle schapes.
 
         The quality of a triangle is defined as the ratio of the square
-        root of its surface area to its perimeter relative to this same
+        root of its surface area to its perimeter, divided by the same
         ratio for an equilateral triangle with the same area.  The quality
-        is then one for an equilateral triangle and tends to zero for a
-        very stretched triangle.
+        thus has a value 1.0 for an equilateral triangle and tends to 0.0
+        for a very stretched triangle.
+
+        Returns
+        -------
+        array:
+            A float array with the quality of each of the triangles.
+
+        Examples
+        --------
+        This model has four triangles with increasing shear. The first
+        is an equilateral triangle. The last is the most obtuse.
+
+        >>> F = Formex('3:064')
+        >>> S = Formex.concatenate([F.shear(0,1,a).trl(0,2*a)
+        ...     for a in [0.5, 1., 1.5, 2.]]
+        ...     ).toSurface().scale([1., np.sqrt(3.)/2, 1.])
+        >>> print(S.areas())
+        [0.43 0.43 0.43 0.43]
+        >>> print(S.perimeters())
+        [3.   3.19 3.73 4.5 ]
+        >>> print(S.aspectRatio())
+        [1.15 2.02 3.46 5.48]
+        >>> print(S.quality())
+        [1.   0.94 0.8  0.67]
         """
         self._compute_data()
         return self.qual
@@ -1085,11 +1527,35 @@ class TriSurface(Mesh):
 
         The aspect ratio of a triangle is the ratio of the longest edge
         over the smallest altitude of the triangle.
+        Equilateral triangles have the smallest aspect ratio: 2/√3.
 
-        Equilateral triangles have the smallest edge ratio (2 over square root 3).
+        Returns
+        -------
+        array:
+            A float array with the aspect ratio of each of the triangles.
+
+        See Also
+        --------
+        quality: compute a quality measure for triangular meshes
         """
         self._compute_data()
         return self.aspect
+
+
+    def perimeters(self):
+        """Return the perimeters of all triangles.
+
+        Returns
+        -------
+        array:
+            A float array with the perimeter of each of the triangles.
+
+        See Also
+        --------
+        quality: compute a quality measure for triangular meshes
+        """
+        self._compute_data()
+        return self.peri
 
 
     def smallestAltitude(self):
@@ -1111,7 +1577,7 @@ class TriSurface(Mesh):
 
 
     def stats(self):
-        """Return a text with full statistics."""
+        """Return a text with full statistics about the surface."""
         bbox = self.bbox()
         manifold, orientable, closed, mincon, maxcon = self.surfaceType()
         self._compute_data()
@@ -1122,15 +1588,13 @@ Size: {self.ncoords()} vertices, {self.nedges()} edges and {self.nfaces()} faces
 Bounding box: min {bbox[0]}, max {bbox[1]}
 Minimal/maximal number of connected faces per edge: {mincon}/{maxcon}
 Surface is{'' if manifold else ' not'} a{' closed' if closed else ''} manifold
-Facet area: min { self._areas.min()}; mean {self._areas.mean()}; max {self._areas.max()}
-Edge length: min {self.edglen.min()}; mean {self.edglen.mean()}; max {self.edglen.max()}
-Shortest altitude: {self.altmin.min()}; largest aspect ratio: {self.aspect.max()}
-Quality: {qual.min()} .. {qual.max()}
+Facet area: min {self._areas.min():.4f}; mean {self._areas.mean():.4f}; max {self._areas.max():.4f}
+Edge length: min {self.edglen.min():.4f}; mean {self.edglen.mean():.4f}; max {self.edglen.max():.4f}
+Smallest altitude: {self.altmin.min():.4f}; largest aspect ratio: {self.aspect.max():.4f}
+Quality: {qual.min():.4f} .. {qual.max():.4f}
 """
         if manifold:
             angles = self.edgeAngles()
-            # getAngles is currently removed
-            # vangles = self.getAngles()
             if closed:
                 volume = self.volume()
 
@@ -1148,14 +1612,27 @@ Quality: {qual.min()} .. {qual.max()}
     def distanceOfPoints(self, X, return_points=False):
         """Find the distances of points X to the TriSurface.
 
-        The distance of a point is either:
-        - the closest perpendicular distance to the facets;
-        - the closest perpendicular distance to the edges;
-        - the closest distance to the vertices.
+        The distance of a point is the minimum of:
+        - the smallest perpendicular distance to any of the facets;
+        - the smallest perpendicular distance to any of the edges;
+        - the smallest distance to any of the vertices.
 
-        X is a (nX,3) shaped array of points.
-        If return_points = True, a second value is returned: an array with
-        the closest (foot)points matching X.
+        Parameters
+        ----------
+        X: :term:`coords_like`
+            An (nX,3) shaped float array with the coordinates of nX points.
+        return_points: bool, optional
+            If True, also returns an array with the closest points on the
+            surface.
+
+        Returns
+        -------
+        dist: array
+            A float array of length nX with the distance of the points to the
+            surface.
+        footpoints: array
+            Only returned if return_points = True: an array with shape (nX,3)
+            holding the coordinates of the footpoints on the surface.
         """
         t = timer.Timer(auto=True)
         with t.tag("Vertex distance"):
@@ -1195,10 +1672,13 @@ Quality: {qual.min()} .. {qual.max()}
     def degenerate(self):
         """Return a list of the degenerate faces according to area and normals.
 
-        A face is degenerate if its surface is less or equal to zero or the
+        A triangle is degenerate if its area is less or equal to zero or the
         normal has a nan.
 
-        Returns the list of degenerate element numbers in a sorted array.
+        Returns
+        -------
+        int array
+            The sorted list of indices of the degenerate elements.
         """
         return geomtools.degenerate(*self.areaNormals())
 
@@ -1206,11 +1686,19 @@ Quality: {qual.min()} .. {qual.max()}
     def removeDegenerate(self, compact=False):
         """Remove the degenerate elements from a TriSurface.
 
-        Returns a TriSurface with all degenerate elements removed.
-        By default, the coords set is unaltered and will still contain
-        all points, even ones that are no longer connected to any element.
-        To reduce the coordinate set, set the compact argument to True
-        or use the :meth:`compact` method afterwards.
+        Parameters
+        ----------
+        compact: bool, optional
+            If True, the TriSurface is compacted after removing the
+            degenerate elements.
+
+        Returns
+        -------
+        TriSurface
+            A TriSurface with all the degenerate elements removed.
+            By default, the coords attribute is unaltered and will still contain
+            all points, even ones that are no longer connected to any element.
+            If ``compact=True``, unused nodes are removed.
         """
         return self.cselect(self.degenerate(), compact=compact)
 
@@ -1261,8 +1749,17 @@ Quality: {qual.min()} .. {qual.max()}
     def offset(self, distance=1.):
         """Offset a surface with a certain distance.
 
-        All the nodes of the surface are translated over a specified distance
-        along their normal vector.
+        Parameters
+        ----------
+        distance: float
+            Distance over which the points should be moved.
+
+        Returns
+        -------
+        TriSurface
+            A TriSurface obtaine by moving all the nodes of the input surface
+            over the specified distance in the direction of the averaged
+            normal vector.
         """
         n = self.avgVertexNormals()
         coordsNew = self.coords + n*distance
@@ -1304,46 +1801,6 @@ Quality: {qual.min()} .. {qual.max()}
 
 
     ##################  Partitioning a surface  #############################
-
-
-    def featureEdges(self, angle=60.):
-        """Return the feature edges of the surface.
-
-        Feature edges are edges that are prominent features of the geometry.
-        They are either border edges or edges where the normals on the two
-        adjacent triangles differ more than a given angle.
-        The non feature edges then represent edges on a rather smooth surface.
-
-        Parameters
-        ----------
-        angle: float
-            The minimum value of the angle (in degrees) between the normals on
-            two adjacent triangles in order for the edge to be considered a
-            feature edge.
-
-        Returns
-        -------
-        bool array
-            An array with shape (nedg,) where the feature angles
-            are marked True.
-
-        Notes
-        -----
-        As a side effect, this also sets the `elem_edges` and `edges`
-        attributes, which can be used to get the edge data with the same
-        numbering as used in the returned mask. Thus, the following
-        constructs a Mesh with the feature edges of a surface S::
-
-             p = S.featureEdges()
-             Mesh(S.coords,S.edges[p])
-        """
-        # Get the edge angles
-        cosangles, conn2 = self.edgeCosAngles(return_mask=True)
-        # initialize all edges as features
-        feature = np.ones((self.edges.shape[0],), dtype=bool)
-        # unmark edges with small angle
-        feature[conn2] = cosangles[conn2] <= at.cosd(angle)
-        return feature
 
 
     def partitionByAngle(self, angle=60., sort='number'):
@@ -2806,8 +3263,16 @@ def fillBorder(border, method='radial', dir=None):
           endpoints of two consecutive border segments and thus works its way
           inwards until the hole is closed. Triangles are created at the line
           segments that form the smallest angle.
+        - 'planar': this method projects the border on a plane, fills the
+          border in 2D, then maps that back to the original border.
+          The projection direction can be specified with ``dir``.
 
         See also Notes below.
+    dir: (3,) :term:`array_like`, optional
+        A vector specyfing the direction of the projection in the case of
+        ``method='planar'``. If not provided, the best direction is
+        automatically choosen.
+
 
     Returns
     -------
@@ -2825,11 +3290,11 @@ def fillBorder(border, method='radial', dir=None):
     new point and has a better chance of avoiding intersecting triangles
     on irregular 3D borders.
 
+    The 'planar' method gives very good results if the border curve is more
+    or less planar.
+
     The resulting surface can be checked for intersecting triangles with the
     :meth:`check` method.
-
-    Because the 'border' does not create any new points, the returned surface
-    can use the same point coordinate array as the input object.
     """
     from pyformex.plugins.curve import PolyLine
     if isinstance(border, Mesh) and border.nplex()==2:
@@ -3011,7 +3476,7 @@ def instant_meshes(infile, outfile=None, **kargs):
     return outfile if P.returncode==0 else None
 
 
-def remesh_instant(S, *, infile=None, outfile=None, nplex=3, **kargs):
+def remesh_instant(S, *, infile=None, outfile=None, nplex=None, **kargs):
     """Create a quality remesh of the TriSurface.
 
     Uses :func:`instant_meshes` to remesh a TriSurface into a

@@ -37,7 +37,7 @@ Module attributes
 
 Attributes
 ----------
-FileTypes: OrderedDict
+FileTypes: dict
     A collection of :class:`FileType` records. Each FileType instance holds
     the definition of a file type, and is accessible from this dict with a
     simple mnemonic key. These are the ones that are commonly used in
@@ -88,7 +88,7 @@ import re
 import tempfile
 import time
 import random
-from collections import OrderedDict
+import types
 
 import pyformex as pf
 from pyformex import Path
@@ -460,7 +460,7 @@ def matchAll(regexps, target):
 ## File types ##
 ################
 
-FileTypes = OrderedDict()
+FileTypes = {}
 
 
 class FileType:
@@ -1476,16 +1476,31 @@ def sameLength(lines, length=-1, adjust='l'):
 
 def framedText(text,
                padding=[0, 2, 0, 2], border=[1, 2, 1, 2], margin=[0, 0, 0, 0],
-               borderchar='####', cornerchar=None, width=None, adjust='l'):
+               borderchar='####', adjust='l'):
     """Create a text with a frame around it.
 
     Parameters
     ----------
     padding: list of int
+        Number of blank spaces around text, at the top, right, bottom, left.
+    border: list of int
+        Border width, at the top, right, bottom, left.
+    margin: list of int
+        Number of blank spaces around border, at the top, right, bottom, left.
+    borderchar: str
+        Border charater, at the top, right, bottom, left.
+    width: int
+        Intended width of the
+    adjust: 'l' | 'c' | 'r'
+        Adjust the text to the left, center or right.
 
-    - `adjust`: 'l', 'c' or 'r': makes the text lines be adjusted to the
-      left, center or right.
+    Returns
+    -------
+    str:
+        A multiline string with the formatted framed text.
 
+    Examples
+    --------
     >>> print(framedText("Hello World,\\nThis is me calling",adjust='c'))
     ##########################
     ##     Hello World,     ##
@@ -2202,7 +2217,6 @@ def globFiles(pattern, sort=hsorted):
 
 _autoname = {}
 
-
 def autoName(clas):
     """Return the autoname class instance for objects of type clas.
 
@@ -2580,10 +2594,6 @@ def defaultMonoFont():
     return fonts[0]
 
 
-@deprecated_by('utils.listAllFonts','utils.listFonts')
-def listAllFonts():
-    return listFonts()
-
 def listMonoFonts():
     """List only the monospace fonts
 
@@ -2592,6 +2602,53 @@ def listMonoFonts():
     listFonts
     """
     return listFonts(mono=True)
+
+
+#######################################################
+##  Namespace  ##
+#################
+
+class Namespace(types.SimpleNamespace):
+    """A SimpleNamespace subclass that also has dict access methods.
+
+    The NameSpace class adds three dunder methods to the
+    :class:`types.SimpleNamespace` class:
+    __getitem__, __setitem__ and__delitem__.
+    This allows the attributes also to be accessed with dict methods.
+    Furthermore, it defines an _attrs method to get a list of the
+    defined attributes.
+
+    Examples
+    --------
+    >>> S = Namespace(a=0, b=1)
+    >>> print(S)
+    Namespace(a=0, b=1)
+    >>> S['c'] = 2
+    >>> S.a = 3
+    >>> print(S)
+    Namespace(a=3, b=1, c=2)
+    >>> print(S.a, S['a'])
+    3 3
+    >>> del S.a
+    >>> T = Namespace(**{'b':1, 'c':2})
+    >>> print(S, T)
+    Namespace(b=1, c=2) Namespace(b=1, c=2)
+    >>> print(S == T)
+    True
+    >>> del S['c']
+    >>> print(S == T)
+    False
+    >>> print(T._attrs())
+    ['b', 'c']
+    """
+    def __getitem__(self, k):
+        return self.__getattribute__(k)
+    def __setitem__(self, k, v):
+        self.__setattr__(k,v)
+    def __delitem__(self, k):
+        self.__delattr__(k)
+    def _attrs(self):
+        return list(self.__dict__)
 
 
 ###########################################################################
@@ -2604,7 +2661,7 @@ def execFile(f, *args, **kargs):
 
 def interrogate(item):
     """Print useful information about item."""
-    info = OrderedDict()
+    info = {}
     if hasattr(item, '__name__'):
         info["NAME:    "] = item.__name__
     if hasattr(item, '__class__'):
@@ -2731,6 +2788,9 @@ def memUsed():
 
 is_pyFormex = is_script
 
+@deprecated_by('utils.listAllFonts','utils.listFonts')
+def listAllFonts():
+    return listFonts()
 
 @deprecated_by('utils.runCommand', 'utils.command')
 def runCommand(cmd, timeout=None, shell=True, **kargs):

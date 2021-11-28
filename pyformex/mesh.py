@@ -505,7 +505,8 @@ class Mesh(Geometry):
             if normals == 'auto':
                 normals = gt.polygonNormals(self.coords[self.elems])
             elif normals == 'avg':
-                normals = gt.averageNormals(self.coords, self.elems)
+                normals = gt.polygonAvgNormals(self.coords, self.elems,
+                                               atnodes=False)
         else:
             normals = at.checkArray(normals, (self.nelems(), self.nplex(), 3), 'f')
         self.normals = normals
@@ -3246,7 +3247,7 @@ class Mesh(Geometry):
         ----------
         meshes: list of Mesh
             A list of Meshes all having the same plexitude.
-            Meshes without plexitude are silently ignored: this allow empty
+            Meshes without plexitude are silently ignored: this allows empty
             Meshes to be appear in the list.
         fuse: bool
             If True, the resulting concatenation will be fused.
@@ -3291,30 +3292,27 @@ class Mesh(Geometry):
         >>> id(M.coords) == id(M2.coords)
         True
         """
-        def _force_prop(m):
-            if m.prop is None:
-                return np.zeros(m.nelems(), dtype=at.Int)
-            else:
-                return m.prop
-
         meshes = [m for m in meshes if m.nplex() > 0]
-        nplex = {m.nplex() for m in meshes}
-        if len(nplex) > 1:
-            raise ValueError("Cannot concatenate meshes with different "
-                             f"plexitude: {nplex}")
+        # This is superfluous, as checking eltype makes sure nplex matches
+        # # check nplex:
+        # nplex = {m.nplex() for m in meshes}
+        # if len(nplex) > 1:
+        #     raise ValueError("Cannot concatenate meshes with different "
+        #                      f"plexitude: {nplex}")
+        # check eltype
         eltype = {m.elType() for m in meshes}
         if len(eltype) > 1:
             raise ValueError("Cannot concatenate meshes with different"
                              f"eltype: {[m.elName() for m in meshes]}")
 
-        # Keep the available props
-        prop = [m.prop for m in meshes if m.prop is not None]
-        if len(prop) == 0:
+        if all([m.prop is None for m in meshes]):
+            # There are no props
             prop = None
-        elif len(prop) < len(meshes):
-            prop = np.concatenate([_force_prop(m) for m in meshes])
         else:
-            prop = np.concatenate(prop)
+            # Keep the available props
+            prop = np.concatenate([m.prop if m.prop is not None else
+                                   np.zeros(m.nelems(), dtype=at.Int)
+                                   for m in meshes])
 
         coords, elems = mergeMeshes(meshes, fuse=fuse, **kargs)
         elems = np.concatenate(elems, axis=0)

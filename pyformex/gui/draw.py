@@ -1725,6 +1725,14 @@ def draw(F, clear=None, **kargs):
       element index color mode. If the object has no such attribute, the
       object is drawn in no color mode.
 
+    Hey! What about nodal color? When drawing a :class:`Mesh`, it is possible
+    to draw with colors that are specified on the nodes instead of on
+    the elements. To do that, just expand the colors to the element nodes
+    as follows. ``M`` is a :class:`Mesh`, ncolors is an array containing
+    ``M.ncoords()`` colors or color indices::
+
+      draw(M, color=ncolors[M.elems])
+
     Element and vertex color modes are usually only used with a single object
     in the `F` parameter, because they require a matching set of colors.
     Though the color set will be automatically resized if not matching, the

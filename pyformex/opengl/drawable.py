@@ -750,8 +750,9 @@ class Actor(BaseActor):
         """Return averaged normals at the vertices"""
         if self._avgnormals is None:
             tol = pf.cfg['render/avgnormaltreshold']
-            self._avgnormals = gt.averageNormals(self.coords, self.elems, False, tol).astype(float32)
-            #self._avgnormals = gt.averageNormals(self.coords, self._faces, False, tol).astype(float32)
+            self._avgnormals = gt.polygonAvgNormals(
+                self.coords, self.elems,
+                atnodes=False, treshold=tol).astype(float32)
             #print(f"COMPUTED AVGNORMALS for {self.name}: {self._avgnormals.shape}")
             #print(self._avgnormals)
         return self._avgnormals

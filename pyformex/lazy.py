@@ -49,7 +49,6 @@ import pyformex as pf
 from pyformex import utils
 from pyformex import software
 from pyformex import arraytools as at
-from pyformex import script as gs
 from pyformex import simple
 from pyformex import fileread
 from pyformex import filewrite
@@ -70,6 +69,7 @@ from pyformex.trisurface import TriSurface
 from pyformex.coordsys import CoordSys
 from pyformex.plugins.curve import PolyLine, BezierSpline
 from pyformex.project import Project
+from pyformex.field import Field
 
 from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
 from numpy.linalg import norm

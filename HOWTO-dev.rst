@@ -198,7 +198,7 @@ Start by making an official release number::
 
 - Rebuild the html documentation ::
 
-    make htmldoc
+    make html
 
 - At this point you may try to rebuild the package, install it and checking
   everything before proceeding to the changes that can not be undone. ::

@@ -251,7 +251,7 @@ class InputItem(QtWidgets.QWidget):
     The remaining are keyword parameters. Some of them are used by all
     subclasses, others are only for some subclass(es). Some of the
     parameters are handled by this base class, others are handled by the
-    individual subclass. All InputItem classes use the \*\*kargs syntax, so
+    individual subclass. All InputItem classes use the \\*\\*kargs syntax, so
     accept all option. They just act on the useful ones.
 
     For reference, we add here the full list of keyword options in use.
@@ -1646,7 +1646,7 @@ class InputFilename(InputButton):
         The initial file name.
     filter: str
         The filter for the accepted filenames. See also :class:`InputFile`.
-        Default is '\*'.
+        Default is '\\*'.
     mode: str
         If True, the file selection mode. One of 'file', 'exist', 'dir',
         'any' or 'multi'. Default is False. See :class:`InputFile` for details.
@@ -1713,7 +1713,7 @@ class InputFile(InputItem):
         - a string in the format 'DESCRIPTION (PATTERNS)'
           where DESCRIPTION is a text describing the file type
           and PATTERNS is one or more filename matching patterns,
-          separated by blanks. Example: 'Image files (\*.png \*.jpg)'
+          separated by blanks. Example: 'Image files (\\*.png \\*.jpg)'
         - a key that can be passed to :func:`utils.fileDescriptions`
           to generate such a string. The function contains ready
           made filters for most common file types used in pyFormex.
@@ -1728,8 +1728,8 @@ class InputFile(InputItem):
     compr: bool
         If True, the specified filters will be expanded to also include
         compressed files of the specified patterns. Compression algorithms
-        include 'gz' and 'bz2'. For example, a filter 'Python files (\*.py)'
-        would be changed to 'Python files (\*.py \*.py.gz \*.py.bz2)'.
+        include 'gz' and 'bz2'. For example, a filter 'Python files (\\*.py)'
+        would be changed to 'Python files (\\*.py \\*.py.gz \\*.py.bz2)'.
     auto_suffix: bool
         If True (default), new file names will automatically be changed
         to have an extension matching the current filter.

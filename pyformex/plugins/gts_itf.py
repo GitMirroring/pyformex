@@ -113,7 +113,8 @@ def gtsset(surf1, surf2, op, filt='', ext='', curve=False, check=False,
     -------
     TriSurface | dict | Mesh | None:
 
-        - if curve is False and op is one of '+-*': the resulting TriSurface;
+        - if curve is False and op is one of '+', '-' or '\*': the resulting
+          TriSurface;
         - if curve is False and op is 'a': a dict with four keys, each having
           a TriSurface as value:
 

@@ -74,8 +74,8 @@ class FileDialog(Dialog):
     compr: bool
         If True, the specified filters will be expanded to also include
         compressed files of the specified patterns. Compression algorithms
-        include 'gz' and 'bz2'. For example, a filter 'Python files (\*.py)'
-        would be changed to 'Python files (\*.py \*.py.gz \*.py.bz2)'.
+        include 'gz' and 'bz2'. For example, a filter 'Python files (\\*.py)'
+        would be changed to 'Python files (\\*.py \\*.py.gz \\*.py.bz2)'.
     auto_suffix: bool
         If True (default), new file names will automatically be changed
         to have an extension matching the current filter.
