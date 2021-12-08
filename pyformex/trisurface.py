@@ -426,7 +426,14 @@ class TriSurface(Mesh):
             M = fileread.readNEU(fn)
             return M.toSurface()
         elif ftype in ['vtp', 'vtk'] and not compr:
-            return read_vtk_surface(fn)
+            try:
+                from pyformex.plugins import vtk_itf
+            except ImportError as e:
+                utils.warn(
+                    "I could not import VTK. This probably means that Python3"
+                    "VTK bindings are not installed on your machine.")
+                raise e
+            return vtk_itf.read_vtk_surface(fn)
         else:
             raise ValueError(f"Unknown TriSurface type, cannot read file {fn}")
         return TriSurface(*data)
@@ -976,7 +983,7 @@ class TriSurface(Mesh):
         >>> simple.MoebiusRing().toSurface().surfaceType()
         (True, False, False, 1, 2)
         >>> from pyformex.examples.KleinBottle import KleinBottle
-        >>> S =  KleinBottle().toSurface()
+        >>> S = KleinBottle().toSurface()
         >>> S.surfaceType()
         (True, True, False, 1, 2)
         >>> S.fuse().surfaceType()
@@ -1352,10 +1359,17 @@ class TriSurface(Mesh):
     def edgeLengths(self):
         """Returns the lengths of all edges
 
-        Returns an array with the length of all the edges in the
-        surface. As a side effect, this stores the connectivities
-        of the edges to nodes and the elements to edges in the
-        attributes edges, resp. elem_edges.
+        Returns
+        -------
+        float array
+            The length of all the edges, in the order as returned by
+            :meth:`getEdges`.
+
+        Notes
+        -----
+        As a side effect, this computes and stores the connectivities
+        of the edges to nodes and of the elements to edges in the
+        attributes ``edges``, resp. ``elem_edges``.
         """
         edg = self.coords[self.getEdges()]
         return at.length(edg[:, 1]-edg[:, 0])
@@ -3624,41 +3638,6 @@ def _adjacency_arrays(elems, nsteps=1):
 
 ##########################################################################
 ####### Deprecated functions #######################
-
-
-@utils.deprecated_by('trisurface.Sphere', 'simple.sphere')
-def Sphere(level=4, verbose=False, filename=None):
-    from pyformex import simple
-    return simple.sphere(ndiv=2**(level-1))
-
-
-@utils.deprecated_by('trisurface.intersectSurfaceWithLines',
-                     'trisurface.intersectionWithLines')
-def intersectSurfaceWithLines(ts, qli, mli, atol=1.e-5):
-    pass
-    # this function has been removed. You can get the same results using:
-    # P,X = intersectionWithLines(self, q, m, q2,atol=1.e-5)
-    # P,L,T = P[X[:, 0]], X[:, 1], X[:, 2]
-
-
-@utils.deprecated_by('trisurface.intersectSurfaceWithSegments',
-                     'trisurface.intersectionWithLines')
-def intersectSurfaceWithSegments(s1, segm, atol=1.e-5):
-    pass
-    # this function has been removed. You can get the same results using:
-    # P,X = intersectionWithLines(self, q=segm[:, 0], m=None, q2=segm[:, 1],
-    #       atol=1.e-5)
-    # P,L,T = P[X[:, 0]], X[:, 1], X[:, 2]
-
-
-
-def read_vtk_surface(fn):
-    try:
-        from pyformex.plugins import vtk_itf
-    except ImportError:
-        utils.warn("I could not import VTK. This probably means that Python"
-                   "VTK bindings are not installed on your machine.")
-    return vtk_itf.read_vtk_surface(fn)
 
 
 # End

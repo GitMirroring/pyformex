@@ -1598,7 +1598,6 @@ def install_trisurface_methods():
 
     """
     from pyformex import trisurface
-    trisurface.read_vtk_surface = read_vtk_surface
     trisurface.TriSurface.decimate = decimate
     trisurface.TriSurface.findElemContainingPoint = findElemContainingPoint
 

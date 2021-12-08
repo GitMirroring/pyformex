@@ -142,7 +142,7 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
     else:
         filetype = filetype.lower()
 
-    print("Reading file %s of type '%s' (%s)" % (filename, filetype, compr))
+    print(f"Reading file {filename} of type {filetype.upper()}")
 
     if filetype == 'pzf':
         from pyformex import saveload
@@ -174,7 +174,9 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
 
     # Beware! this should come after 'obj', otherwise
     # non-triangles in the .obj file will be skipped
-    elif filetype in utils.fileTypes('surface'):
+    elif filetype in utils.fileTypes('surface') or \
+         filetype in utils.fileTypes('tetsurf') or \
+         filetype in utils.fileTypes('vtk'):
         S = TriSurface.read(filename)
         name = next(utils.autoName(TriSurface))
         res = {name: S}

@@ -1,9 +1,9 @@
 ..   -*- rst -*-
-  
+
 ..
   SPDX-FileCopyrightText: © 2007-2021 Benedict Verhegghe <bverheg@gmail.com>
   SPDX-License-Identifier: GPL-3.0-or-later
-  
+
   This file is part of pyFormex 3.0  (Mon Nov 22 14:32:59 CET 2021)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
@@ -11,21 +11,21 @@
   Project page: https://savannah.nongnu.org/projects/pyformex/
   Development: https://gitlab.com/bverheg/pyformex
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 .. note:: The pyFormex version was bumped to 3.0 to highlight the new
 	  installation procedure (allowing user and multiple version
 	  installs), the upgrade of the minimal Python version to 3.7,
@@ -38,6 +38,7 @@ pyFormex 3.0 Releasenotes
   numpy 1.19, pyside2 5.15, sphinx 3.4
 - minimal versions: Python 3.7, NumPy 1.16, PySide2 5.11, Sphinx 1.7
 - pyqt5 can now be used as alternate Qt5 bindings
+- support for vtk5, vtk6 and vmtk has been removed. vtk7 supported.
 - new installation procedure (install.sh) allows for installation in
   user space or as root and multiple installed versions
 - allow the use of non-system Python versions
@@ -46,8 +47,20 @@ pyFormex 3.0 Releasenotes
   of file formats
 - TriSurface.read reads more formats and splits polygons into triangles
 - TriSurface.remesh is a new internal surface remeshing tool
+- TriSurface.write method allows writing .PLY format
+- TriSurface.nodalWeights: new method returning area weights of the nodes
+- other improved TriSurface methods: inertia, curvature, edgeAngles,
+  featureEdges, distanceOfPoints, avgVertexNormals
+- changes to geomtools: new functions polygonVectorPairs, polygonAvgNormals;
+  improved methods polygonNormals, faceDistance
+- arraytools.vectorPairAngle now returns angles in degrees
+- utils.Namespace: a SimpleNamespace subclass with dict type access
+- surface_menu: fixed the remesh option; improved statistics option
+- improved simple.sphere
+- improved rendering of smooth averaged normals mode
 - restored the classic color dialog
-- support for vtk5, vtk6 and vmtk has been removed. vtk7 supported.
+- improved documentation for many modules
+- many new doctests have been added
 
 
 pyFormex 2.6 Releasenotes
