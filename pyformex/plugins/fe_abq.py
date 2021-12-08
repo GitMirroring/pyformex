@@ -432,7 +432,7 @@ def fmtWatermark():
     Examples
     --------
     >>> print(fmtWatermark())
-    ** Abaqus input file created by pyFormex 3.0.1 (http://pyformex.org)
+    ** Abaqus input file created by pyFormex 3.1.dev0 (http://pyformex.org)
     ** ...
 
     """
