@@ -1710,7 +1710,7 @@ Quad4 = Lagrange2D(
     1, 1,
     order = [0, 1, 3, 2],
     edges = Elems([(0, 1), (1, 2), (2, 3), (3, 0)], Line2),
-    gl2faces = Elems([(0, 1, 3), (1, 2, 3)], Tri3),
+    #gl2faces = Elems([(0, 1, 3), (1, 2, 3)], Tri3),
     )
 
 Quad6 = Lagrange2D(
@@ -1720,7 +1720,8 @@ Quad6 = Lagrange2D(
     reverse = [1, 0, 3, 2, 4, 5],
     edges = Elems([(0, 4, 1), (1, 1, 2), (2, 5, 3), (3, 3, 0)], Line3),
     gl2edges = Elems([(0, 4), (4, 1), (1, 2), (2, 5), (5, 3), (3, 0)], Line2),
-    gl2faces = Elems([(0, 4, 3), (4, 5, 3), (4, 1, 5), (1, 2, 5)], Tri3),
+#    gl2faces = Elems([(0, 4, 3), (4, 5, 3), (4, 1, 5), (1, 2, 5)], Tri3),
+    gl2faces = Elems([(0, 4, 5, 3), (4, 1, 2, 5)], Quad4),
     )
 
 Quad9 = Lagrange2D(2, 2,
@@ -1729,8 +1730,10 @@ Quad9 = Lagrange2D(2, 2,
     edges = Elems([(0, 4, 1), (1, 5, 2), (2, 6, 3), (3, 7, 0)], Line3),
     gl2edges = Elems([(0, 4), (4, 1), (1, 5), (5, 2), (2, 6), (6, 3),
                       (3, 7), (7, 0)], Line2),
-    gl2faces = Elems([(0, 4, 8), (4, 1, 8), (1, 5, 8), (5, 2, 8), (2, 6, 8),
-                      (6, 3, 8), (3, 7, 8), (7, 0, 8)], Tri3),
+    # gl2faces = Elems([(0, 4, 8), (4, 1, 8), (1, 5, 8), (5, 2, 8), (2, 6, 8),
+    #                   (6, 3, 8), (3, 7, 8), (7, 0, 8)], Tri3),
+    gl2faces = Elems([(0, 4, 8, 7), (1, 5, 8, 4), (2, 6, 8, 5),
+                      (3, 7, 8, 6), ], Quad4),
     )
 
 Quad16 = Lagrange2D(3, 3,
@@ -2034,7 +2037,7 @@ Wedge6 = ElementType(
     faces = Elems([(0, 2, 1, 1), (3, 4, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4),
                    (0, 3, 5, 2)], Quad4),
 )
-Wedge6.gl2faces = Wedge6.faces.selectNodes(Quad4.gl2faces).removeDegenerate()
+#Wedge6.gl2faces = Wedge6.faces.selectNodes(Quad4.gl2faces).removeDegenerate()
 
 #############
 # Family: hex
@@ -2112,7 +2115,7 @@ Hex8 = Lagrange3D(
                    (0, 1, 5, 4), (3, 7, 6, 2),
                    (0, 3, 2, 1), (4, 5, 6, 7)], Quad4),
 )
-Hex8.gl2faces = Hex8.faces.selectNodes(Quad4.gl2faces)
+#Hex8.gl2faces = Hex8.faces.selectNodes(Quad4.gl2faces)
 
 
 # THIS ELEMENT USES A REGULAR NODE NUMBERING!!

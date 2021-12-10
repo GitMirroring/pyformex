@@ -56,12 +56,11 @@ def glObjType(nplex):
         return [GL.GL_POINTS, GL.GL_LINES, GL.GL_TRIANGLES][nplex-1]
     else:
         # everything higher is a polygon
+        return GL.GL_TRIANGLE_FAN
         #
         #  THIS IS BAD: CAN ONLY DRAW A SINGLE POLYGON, NOT MULTIPLE!!!
         #
-        #return GL.GL_TRIANGLE_FAN
-
-        raise ValueError("Can only draw plexitude <= 3!")
+        #raise ValueError("Can only draw plexitude <= 3!")
 
 
 class Drawable(Attributes):
@@ -155,7 +154,7 @@ class Drawable(Attributes):
         'cullface', 'subelems', 'color', 'name', 'highlight', 'opak',
         'linewidth', 'pointsize', 'lighting', 'offset', 'vbo', 'nbo', 'ibo',
         'alpha', 'drawface', 'objectColor', 'useObjectColor', 'rgbamode',
-        'texture', 'texcoords',
+        'texture', 'texcoords', 'indexptr',
         ]
 
     def __init__(self, parent, **kargs):
@@ -186,6 +185,8 @@ class Drawable(Attributes):
         self.prepareSubelems()
         if self.texture is not None:
             self.prepareTexture()
+        #print(self.keys())
+        #print(self.ibo)
 
 
     def prepareColor(self):
@@ -214,7 +215,6 @@ class Drawable(Attributes):
                 # ? DO WE ?
                 self.useObjectColor = 0
                 self.vertexColor = at.multiplex(self.color, self.object.nplex(), axis=-2, warn=False)
-                #pf.debug("Multiplexing colors: %s -> %s " % (self.color.shape, self.vertexColor.shape),pf.DEBUG.OPENGL)
             elif self.color.ndim == 3:
                 self.useObjectColor = 0
                 self.vertexColor = self.color
@@ -285,15 +285,34 @@ class Drawable(Attributes):
         for nplex=3.
         """
         if self.ibo is None and self.subelems is not None:
-            self.ibo = VBO(self.subelems.astype(int32), target=GL.GL_ELEMENT_ARRAY_BUFFER)
+            self.ibo = VBO(self.subelems.astype(int32),
+                           target=GL.GL_ELEMENT_ARRAY_BUFFER)
+            nelems, nplex = self.subelems.shape
+            if nplex > 3:
+                self.counts = np.full((nelems,), nplex, dtype=np.int32)
+                # could also be dtype=np.intp
+                self.indexptr = np.arange(0, 4*nelems*nplex, 4*nplex, dtype=np.int32)
+                #self.indexptr = np.array([0, 16], dtype=np.intp)
+                #print(f"IBO {self.subelems.shape}\n{self.subelems}")
+                #print(self.counts)
+                #print(self.indexptr)
 
 
     def render(self, renderer):
         """Render the geometry of this object"""
 
         def render_geom():
-            if self.ibo:
-                GL.glDrawElementsui(self.glmode, self.ibo)
+            if self.ibo is not None:
+                if self.indexptr is None:
+                    GL.glDrawElementsui(self.glmode, self.ibo)
+                    #GL.glDrawElements(self.glmode, 8, GL.GL_UNSIGNED_INT, self.ibo)
+                else:
+                    # TODO: see if we can do this with
+                    # glMultiDrawElementsIndirect: could avoid having to
+                    # set up indexptr and counts
+                    GL.glMultiDrawElements(
+                        self.glmode, self.counts, GL.GL_UNSIGNED_INT,
+  	                self.indexptr, self.ibo.shape[0])
             else:
                 GL.glDrawArrays(self.glmode, 0, np.asarray(self.vbo.shape[:-1]).prod())
 
@@ -902,8 +921,8 @@ class Actor(BaseActor):
                 D = Drawable(self, subelems=elems, name=self.name+"_back", cullface='front', drawface=-1)
                 self.drawable.append(D)
 
-                # Then the front sides, using same ibo
-                D = Drawable(self, subelems=elems, name=self.name+"_front", cullface='back', drawface=1, ibo=D.ibo)
+                # Then the front sides, using same ibo and indexptr
+                D = Drawable(self, subelems=elems, name=self.name+"_front", cullface='back', drawface=1, ibo=D.ibo, indexptr=D.indexptr, counts=D.counts)
                 self.drawable.append(D)
 
         else:
