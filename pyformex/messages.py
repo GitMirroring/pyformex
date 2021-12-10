@@ -85,6 +85,7 @@ warn_Interaction_changed = "Class fe_abq.Interaction has been changed, only allo
 warn_mesh_extrude = "Mesh.extrude parameters have changed. The signature is now  extrude(div,dir,length) where length is the total extrusion length."
 warn_mesh_connect = "Mesh.connect does no longer automatically compact the Meshes. You may have to use the Mesh.compact method to do so."
 mesh_connectedTo = "Mesh.connectedTo has changed! It now returns a list of element numbers instead of a Mesh. Use the select method on the result to extract the corresponding Mesh: Mesh.select(Mesh.connectedTo(...)."
+mesh_eltype = "Mesh.setEltype and Mesh.elType are deprecated. You can directly get and set the Mesh.eltype attribute."
 mesh_notConnectedTo = "Mesh.notConnectedTo has been removed! It can be replaced with Mesh.cselect(Mesh.connectedTo(...))."
 warn_mesh_partitionbyangle = "The partitioning may be incorrect due to nonplanar 'quad4' elements"
 mesh_reduce_degenerate = "Mesh.reduceDegenerate has changed. It is now an alias for Mesh.splitDegenerate. See the docs."
@@ -123,7 +124,6 @@ warn_rotationAnglesFromMatrix_deprecated = "rotationAnglesFromMatrix is deprecat
 
 error_widgets_enableitem = "Error in a dialog item enabler. This should not happen! Please file a bug report."
 
-depr_mesh_getlowerentities_unique = "The use of the unique argument in getLowerEntities is deprecated. Use \n sel = self.elType().getEntities(level) \n lower = self.elems.insertLevel(sel)[1] "
 depr_pathextension = "patchextension is deprecated. Use border().extrude() instead."
 depr_abqdata_outres = "The use of the `res` and `out` arguments in AbqData is deprecated. Set them inside your Steps instead."
 depr_avgNodalScalarOnAdjacentNodes = "avgNodalScalarOnAdjacentNodes is deprecated. It may be removed in future, unless someone can prove its virtue, generalize, cleanup and document the code and provide an example. See the source code for more comments."

@@ -925,9 +925,9 @@ def _vtkClipper(self, vtkif, insideout):
     """
     from pyformex.elements import Tet4, ElementType
 
-    if self.elType().ndim <= 2:
+    if self.eltype.ndim <= 2:
         vtkobj = convert2VPD(self)
-    elif self.elType().ndim == 3:
+    elif self.eltype.ndim == 3:
         vtkobj = convert2VTU(self)
 
     clipper = vtk.vtkClipDataSet()
@@ -945,7 +945,7 @@ def _vtkClipper(self, vtkif, insideout):
     m = []
     ulens, lens=cells.sameLength()
     for c, ul, l in zip(cells.split(), ulens, lens):
-        if self.elType().ndim == 3 and ul == 4:
+        if self.eltype.ndim == 3 and ul == 4:
             eltype = Tet4
         else:
             if ul in ElementType.default:

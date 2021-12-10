@@ -175,7 +175,7 @@ def reportPartitions(K):
             if t == 'Formex':
                 e = A
             elif t == 'TriSurface':
-                e = A.getElems()
+                e = A._elems
             for p in v:
                 s += "  Element %s: %s\n" % (p, e[p])
     return s

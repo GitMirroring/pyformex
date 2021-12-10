@@ -343,7 +343,7 @@ class Mesh(Geometry):
         """
         if isinstance(coords, Coords) and coords.shape == self.coords.shape:
             M = self.__class__(coords, self.elems, prop=self.prop,
-                               eltype=self.elType())
+                               eltype=self.eltype)
             M.attrib(**self.attrib)
             return M
         else:
@@ -415,51 +415,15 @@ class Mesh(Geometry):
             raise e
 
 
+    @utils.deprecated('mesh_eltype')  # 2021-12
     def setEltype(self, eltype=None):
-        """
-        Set the eltype from a character string.
-
-        Parameters
-        ----------
-        eltype: str or :class:`~elements.ElementType`, optional
-            The element type to be set in the ``elems`` Connectivity.
-            It is either one of the ElementType instances defined in
-            elements.py, or the name of such an instance.
-            The plexitude of the ElementType should match the plexitude
-            of the Mesh.
-
-        Returns
-        -------
-        Mesh
-            The Mesh itself with possibly changed eltype.
-
-        Examples
-        --------
-        >>> Mesh(eltype='tri3').setEltype('line3').eltype
-        Line3
-        """
+        """Set the eltype of the Mesh."""
         self.eltype = eltype
         return self
 
-    # TODO: deprecate this in favor of self.eltype
+    @utils.deprecated('mesh_eltype')  # 2021-12
     def elType(self):
-        """
-        Return the element type of the Mesh.
-
-        Returns
-        -------
-        :class:`~elements.ElementType`
-            The ElementType of the Mesh.
-
-        See Also
-        --------
-        elName: returns the name of the ElementType.
-
-        Examples
-        --------
-        >>> Formex('4:0123').toMesh().elType()
-        Quad4
-        """
+        """Return the element type of the Mesh."""
         return self.elems.eltype
 
 
@@ -482,7 +446,7 @@ class Mesh(Geometry):
         >>> Formex('4:0123').toMesh().elName()
         'quad4'
         """
-        return self.elType().lname
+        return self.eltype.lname
 
 
     def setNormals(self, normals=None):
@@ -583,7 +547,7 @@ class Mesh(Geometry):
             The dimensionality of the elements: 0 (point), 1(line),
             2 (surface), 3 (volume).
         """
-        return self.elType().ndim
+        return self.eltype.ndim
 
 
     def nelems(self):
@@ -635,7 +599,7 @@ class Mesh(Geometry):
         This is the total number of edges for all elements.
         Edges shared by multiple elements are counted multiple times.
         """
-        return self.nelems() * self.elType().nedges()
+        return self.nelems() * self.eltype.nedges()
 
 
     def info(self):
@@ -852,7 +816,7 @@ class Mesh(Geometry):
                     elems=elems[0]
                     closed = elems[-1, -1] == elems[0, 0]
                     # BV: This should be done without conversion to Formex
-                    M = Mesh(self.coords, elems, eltype=self.elType())
+                    M = Mesh(self.coords, elems, eltype=self.eltype)
                     return M.toFormex().toCurve(closed=closed)
 
 
@@ -910,7 +874,7 @@ class Mesh(Geometry):
     ## Entity selection and mesh traversal ##
 
 
-    def getLowerEntities(self, level=-1, unique=False):
+    def getLowerEntities(self, level=-1):
         """
         Get the entities of a lower dimensionality.
 
@@ -923,17 +887,12 @@ class Mesh(Geometry):
             element type, getLowerEntities(-1) returns the faces, while for a
             2D element type, it returns the edges.
             For both meshes however, getLowerEntities(+1) returns the edges.
-        unique: bool, optional
-            If True, return only the unique entities.
 
         Returns
         -------
         :class:`~connectivity.Connectivity`
             A Connectivity defining the lower entities of the specified
             level in terms of the nodes of the Mesh.
-            By default, all entities for all elements are returned and
-            entities shared by multiple elements will appear multiple times.
-            With ``unique=True`` only the unique ones are returned.
 
             The return value may be an empty table, if the element type does
             not have the requested entities (e.g. 'quad4' Mesh does not
@@ -941,6 +900,16 @@ class Mesh(Geometry):
 
             If the targeted entity level is outside the range 0..3, the return
             value is None.
+
+        Notes
+        -----
+        This returns all entities for all elements and entities shared
+        by multiple elements will appear multiple times. If you only want
+        the unique lower entities, apply :meth:`~Connectivity.removeDuplicate`
+        on the result, or use::
+
+          sel = self.eltype.getEntities(level)
+          lower = self.elems.insertLevel(sel)[1]
 
         See Also
         --------
@@ -975,30 +944,10 @@ class Mesh(Geometry):
          [2]
          [3]]
         """
-        sel = self.elType().getEntities(level)
+        sel = self.eltype.getEntities(level)
         ent = self.elems.selectNodes(sel)
         ent.eltype = sel.eltype
-        if unique:
-            utils.warn("depr_mesh_getlowerentities_unique")
-            ent = ent.removeDuplicate()
-
         return ent
-
-
-    @utils.deprecated("The use of Mesh.getElems() is deprecated: use Mesh.elems instead.")
-    def getElems(self):
-        """Get the elems table.
-
-        Returns
-        -------
-        :class:`~elements.Elems`
-            The element connectivity table (the :attr:`elems` attribute).
-
-        Notes
-        -----
-        This is deprecated. Use the :attr:`elems` attribute instead.
-        """
-        return self.elems
 
 
     def getNodes(self):
@@ -1931,7 +1880,7 @@ class Mesh(Geometry):
                 index[keep] = np.arange(len(keep), dtype=at.Int)
                 index[nodes] = len(keep) + fusindex
             return self.__class__(coords, index[self.elems], prop=self.prop,
-                                  eltype=self.elType())
+                                  eltype=self.eltype)
         else:
             parts = at.checkArray(parts, (self.nelems(),), 'i')
             ML = self.splitProp(parts)
@@ -1991,13 +1940,13 @@ class Mesh(Geometry):
         if level < 0:
             raise NotImplementedError
             # m1 is undefined!
-            # level = m1.elType().ndim + level
+            # level = m1.eltype.ndim + level
 
-        sel = self.elType().getEntities(level)
+        sel = self.eltype.getEntities(level)
         hi, lo = self.elems.insertLevel(sel)
         hiinv = hi.inverse(expand=True)
         fm = Mesh(self.coords, lo)
-        sel1 = mesh.elType().getEntities(level)
+        sel1 = mesh.eltype.getEntities(level)
         mesh = Mesh(mesh.coords, mesh.elems.insertLevel(sel1)[1])
         c = fm.matchCentroids(mesh)
         hiinv = hiinv[c]
@@ -2082,7 +2031,7 @@ class Mesh(Geometry):
                 # numbering has been changed, return new object
                 coords = self.coords[nodes]
                 ret = self.__class__(coords, elems, prop=self.prop,
-                                     eltype=self.elType())
+                                     eltype=self.eltype)
 
         if return_index:
             return ret, nodes
@@ -2217,7 +2166,7 @@ class Mesh(Geometry):
         The :meth:`reflect` method by default calls this method to undo
         the element reversal caused by the reflection operation.
         """
-        rev = self.elType().reverse
+        rev = self.eltype.reverse
         if sel is None:
             sel = np.s_[:]
         if inplace:
@@ -2227,7 +2176,7 @@ class Mesh(Geometry):
             elems = self.elems.copy()
             elems[sel] = elems[sel, rev]
             return self.__class__(self.coords, elems, prop=self.prop,
-                                  eltype=self.elType())
+                                  eltype=self.eltype)
 
 
     def reflect(self, dir=0, pos=0.0, reverse=True, **kargs):
@@ -2446,7 +2395,7 @@ class Mesh(Geometry):
                [2, 3, 0]], eltype=Tri3)
         """
         if totype == 'linear':
-            totype = self.elType().linear
+            totype = self.eltype.linear
 
         if not isinstance(totype, str):
             totype = totype.lname
@@ -2454,11 +2403,11 @@ class Mesh(Geometry):
         if totype == self.elName():
             return self
 
-        strategy = self.elType().conversions.get(totype, None)
+        strategy = self.eltype.conversions.get(totype, None)
 
         while not isinstance(strategy, list):
             # This allows for aliases in the conversion database
-            strategy = self.elType().conversions.get(strategy, None)
+            strategy = self.eltype.conversions.get(strategy, None)
 
             if strategy is None:
                 raise ValueError(
@@ -2616,7 +2565,7 @@ class Mesh(Geometry):
         [[ 0  1  4  3  6  7 10  9]
          [ 1  2  5  4  7  8 11 10]]
         """
-        eltype = self.elType()
+        eltype = self.eltype
         proxy = getattr(eltype, 'subdiv_proxy', None)
         if proxy:
             return self.convert(proxy).subdivide(*ndiv, fuse=fuse).convert(
@@ -2817,7 +2766,7 @@ class Mesh(Geometry):
             order = p.argsort()
         newnrs = at.inverseUniqueIndex(order)
         return self.__class__(self.coords[order], newnrs[self.elems],
-                              prop=self.prop, eltype=self.elType())
+                              prop=self.prop, eltype=self.eltype)
 
 
     def reorder(self, order='nodes'):
@@ -2849,7 +2798,7 @@ class Mesh(Geometry):
         else:
             prop = self.prop[order]
         return self.__class__(self.coords, self.elems[order],
-                              prop=prop, eltype=self.elType())
+                              prop=prop, eltype=self.eltype)
 
 
     def connectedElements(self, startat, mask, level=0):
@@ -3051,7 +3000,7 @@ class Mesh(Geometry):
         """
         if isinstance(coordslist, list):
             if isinstance(coordslist[0], Mesh):
-                if sum([c.elType() != self.elType() for c in coordslist]):
+                if sum([c.eltype != self.eltype for c in coordslist]):
                     raise ValueError(
                         "All Meshes in the list should have same element type")
                 clist = [c.coords for c in coordslist]
@@ -3322,7 +3271,7 @@ class Mesh(Geometry):
         #     raise ValueError("Cannot concatenate meshes with different "
         #                      f"plexitude: {nplex}")
         # check eltype
-        eltype = {m.elType() for m in meshes}
+        eltype = {m.eltype for m in meshes}
         if len(eltype) > 1:
             raise ValueError("Cannot concatenate meshes with different"
                              f"eltype: {[m.elName() for m in meshes]}")
@@ -3705,7 +3654,7 @@ class Mesh(Geometry):
         If the mesh contain mainly negative Jacobians, it probably has negative
         volumes and can be fixed with the correctNegativeVolumes.
         """
-        eltype = self.elType()
+        eltype = self.eltype
         if eltype.ndim != 3:
             raise ValueError(
                 "scaledJacobian is currently only available for 3D elements")
@@ -3895,7 +3844,7 @@ class Mesh(Geometry):
                 x[incl] = (1.-mu)*x[incl] + mu*(w[incl] *x[adj][incl]).sum(1)
         if data is None:
             return self.__class__(x, self.elems, prop=self.prop,
-                                  eltype=self.elType())
+                                  eltype=self.eltype)
         else:
             return x
 
@@ -3911,13 +3860,7 @@ class Mesh(Geometry):
 
     @utils.deprecated_by('Mesh.getLowerEntitiesSelector', 'Element.getEntities')
     def getLowerEntitiesSelector(self, level=-1):
-        return self.elType().getEntities(level)
-
-
-    @utils.deprecated_by('Mesh.setType',
-                         'Mesh.setEltype or Mesh.eltype assignment')
-    def setType(self, eltype):    # 20190514
-        return self.setEltype(eltype)
+        return self.eltype.getEntities(level)
 
 
     ##########################################
@@ -4080,7 +4023,7 @@ def quadgrid(seed0, seed1, roll=0):
     U = np.dot(wts, X).transpose([1, 0, 2]).reshape(-1, 3)
     els = Quad4.els(n0, n1)
     e = np.concatenate([els+i*wts.shape[0] for i in range(E.nelems())])
-    M = Mesh(U, e, eltype=E.elType())
+    M = Mesh(U, e, eltype=E.eltype)
     return M.fuse()
 
 

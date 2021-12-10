@@ -180,7 +180,7 @@ def convertMesh():
     if not meshes:
         return
 
-    eltypes = {m.elType() for m in meshes}
+    eltypes = {m.eltype for m in meshes}
     print("eltypes in selected meshes: %s" % [str(e) for e in eltypes])
     if len(eltypes) > 1:
         warning("I can only convert meshes with the same element type\nPlease narrow your selection before trying conversion.")
@@ -210,7 +210,7 @@ def convertMesh():
                 coords, elems = mergeMeshes(meshes)
                 #print(elems)
                 ## names = [ "_merged_mesh_%s" % e.nplex() for e in elems ]
-                ## meshes = [ Mesh(coords,e,eltype=meshes[0].elType()) for e in elems ]
+                ## meshes = [ Mesh(coords,e,eltype=meshes[0].eltype) for e in elems ]
                 ## print meshes[0].elems
                 meshes = [Mesh(coords, e, m.prop, m.eltype) for e, m in zip(elems, meshes)]
             if _compact:

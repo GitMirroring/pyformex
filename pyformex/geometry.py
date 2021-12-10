@@ -30,7 +30,6 @@ This module defines a generic Geometry superclass which adds all the
 possibilities of coordinate transformations offered by the
 Coords class to the derived classes.
 """
-from collections import OrderedDict
 from abc import ABC, abstractmethod
 
 import numpy as np
@@ -196,7 +195,7 @@ class Geometry(ABC):
     # attrib: :class:`~attributes.Attributes`
     #     An Attributes object that is primarily used to define persisting
     #     drawing attributes (like color) for the Geometry object.
-    # fields: OrderedDict
+    # fields: dict
     #     A dict with the Fields defined on the object. This atribute only
     #     exists when at least one Field has been defined. See :meth:`addField`.
 
@@ -1142,18 +1141,6 @@ class Geometry(ABC):
     ##########################################################################
 
 
-    @property
-    def fields(self):
-        """Return the Fields dict of the Geometry.
-
-        If the Geometry has no Fields, an empty dict is returned.
-        """
-        if hasattr(self, '_fields'):
-            return self._fields
-        else:
-            return {}
-
-
     def addField(self, fldtype, data, fldname):
         """Add :class:`~field.Field` data to the :class:`Geometry`.
 
@@ -1186,11 +1173,36 @@ class Geometry(ABC):
 
         See Also
         --------
+        fields: Return a dict with all Fields on the Geometry.
         getField: Retrieve a Field by its name.
         delField: Deleted a Field.
         convertField: Convert the Field to another Field type.
-        fieldReport: Return a short report of the stored Fields
+        fieldReport: Return a short overview of the stored Fields
 
+        Examples
+        --------
+        >>> from pyformex.mesh import Mesh
+        >>> M = Mesh(eltype='quad4').subdivide(2)
+        >>> fld1 = M.addField('elemc', np.asarray([0,1,1,2]), 'elemnr')
+        >>> print(fld1)
+        Field 'elemnr', type 'elemc', shape (4,), nnodes=9, nelems=4, nplex=4
+        [0 1 1 2]
+        >>> fld2 = M.convertField('elemnr', 'node', 'onnodes')
+        >>> fld3 = M.getField('onnodes')
+        >>> print(fld3)
+        Field 'onnodes', type 'node', shape (9, 1), nnodes=9, nelems=4, nplex=4
+        [[0. ]
+         [0.5]
+         [1. ]
+         [0.5]
+         [1. ]
+         [1.5]
+         [1. ]
+         [1.5]
+         [2. ]]
+        >>> print(M.fieldReport())
+        Field 'elemnr', fldtype 'elemc', dtype int64, shape (4,)
+        Field 'onnodes', fldtype 'node', dtype float64, shape (9, 1)
         """
         from pyformex.field import Field
 
@@ -1205,9 +1217,23 @@ class Geometry(ABC):
     def _add_field(self, field):
         """Low level function to add a Field"""
         if not hasattr(self, '_fields'):
-            self._fields = OrderedDict()
+            self._fields = {}
         self._fields[field.fldname] = field
         return field
+
+
+    @property
+    def fields(self):
+        """Return the Fields dict of the Geometry.
+
+        Returns
+        -------
+        dict
+            A dict with the :class:`term:`Field` objects that were
+            attached to the Geometry. The keys are the Field names.
+            If the Geometry has no Fields, an empty dict is returned.
+        """
+        return getattr(self, '_fields', {})
 
 
     def getField(self, fldname):
@@ -1224,9 +1250,12 @@ class Geometry(ABC):
             The data field with the specified name, if it exists
             in the Geometry object's :attr:`fields`.
             Returns None if no such key exists.
+
+        Examples
+        --------
+        See :meth:`addFields`.
         """
-        if fldname in self.fields:
-            return self.fields[fldname]
+        return self.fields.get(fldname, None)
 
 
     def delField(self, fldname):
@@ -1237,10 +1266,6 @@ class Geometry(ABC):
         fldname: str
             The name of the Field to delete from the Geometry object.
             A nonexisting name is silently ignored.
-
-        Returns
-        -------
-        None
         """
         if fldname in self.fields:
             del self.fields[fldname]
@@ -1268,6 +1293,10 @@ class Geometry(ABC):
         :class:`~field.Field`
             The converted and stored data field.
             Returns None if the original data field does not exist.
+
+        Examples
+        --------
+        See :meth:`addFields`.
         """
         if fldname in self.fields:
             fld = self.fields[fldname].convert(totype, toname)

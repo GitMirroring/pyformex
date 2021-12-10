@@ -89,7 +89,7 @@ def showElement(eltype, options):
         msg += f"\nMirrored {i}"
 
     if options['Deform']:
-        M.coords = M.coords.addNoise(rsize=0.1)
+        M.coords = M.coords.addNoise(rsize=0.2)
         # if options['Force dimensionality']:
         #     if ndim < 3:
         #         M.coords[..., 2] = 0.0

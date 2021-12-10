@@ -81,13 +81,13 @@ def run():
         conversions = []
         nconv = np.random.randint(minconv, maxconv)
         while (len(conversions) < nconv and M.nelems() < maxelems) or M.nelems() < minelems:
-            possible_conversions = list(M.elType().conversions)
+            possible_conversions = list(M.eltype.conversions)
             i = np.random.randint(len(possible_conversions))
             conv = possible_conversions[i]
             conversions.append(conv)
             M = M.convert(conv,fuse=False)
 
-        if M.elType() != Tri3:
+        if M.eltype != Tri3:
             M = M.convert('tri3',fuse=False)
             conversions.append('tri3')
 
