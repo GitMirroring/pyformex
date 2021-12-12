@@ -391,7 +391,7 @@ class ElementType():
 
     """
     # Register of the created element types
-    register ={}
+    register = {}
     default = {}
 
     ########
@@ -770,12 +770,12 @@ class ElementType():
 
 
     @classmethod
-    def has(clas, eltype):
+    def has(clas, elname):
         """Check that an ElementType with the given name exists.
 
         Parameters
         ----------
-        eltype: str
+        elname: str
             The element name (case insensitive).
 
         Returns
@@ -783,20 +783,20 @@ class ElementType():
         bool
             True if the specified ElementType has been registered.
         """
-        return eltype.lower() in clas.register
+        return elname.lower() in clas.register
 
 
     @classmethod
-    def drop(clas, eltype):
+    def drop(clas, elname):
         """Remove an ElementType from the registry.
 
         Parameters
         ----------
-        eltype: str
+        elname: str
             The element name (case insensitive).
         """
-        eltype = eltype.lower()
-        if eltype in clas.register:
+        elname = elname.lower()
+        if elname in clas.register:
             del clas.register[eltype]
 
 
@@ -844,6 +844,8 @@ class ElementType():
             eltype = eltype.lower()
             if eltype in clas.register:
                 return clas.register[eltype]
+            elif eltype == 'polygon' and nplex is not None:
+                return clas.polygon(nplex)
             else:
                 m = re.match(r"plex(\d+)$", eltype)
                 if m:
@@ -858,6 +860,31 @@ class ElementType():
 
         raise InvalidElementType(f"No such element type: {eltype} {nplex}")
 
+
+    @classmethod
+    def polygon(clas, nplex):
+        """Return the Polygon element of the specified plexitude.
+
+        Parameters
+        ----------
+        nplex: int
+            The plexitude of the element, i.e. the number of vertices
+            of the polygons.
+
+        Returns
+        -------
+        ElementType
+            An ElementType of the Polygon family with the specified
+            plexitude. The name of the element is Poly## where
+            ## is the plexitude. If an ElementType with that name
+            already exists, it is returned, else a new ElementType is created.
+        """
+        name = f"Poly{nplex}"
+        if ElementType.has(name):
+            poly = ElementType.get(name)
+        else:
+            poly = Polygon(nplex)
+        return poly
 
 #########################################################################
 ##  Elems
@@ -917,6 +944,9 @@ class Elems(Connectivity):
         if not isinstance(data.eltype, ElementType):
             data.eltype = ElementType.get(data.eltype, data.nplex())
         if eltype is not None:
+            # if eltype == 'polygon':
+            #     eltype = ElementType.polygon(data.nplex())
+            # else:
             eltype = ElementType.get(eltype, data.nplex())
             if data.nplex() != eltype.nplex:
                 raise InvalidElementType(
@@ -931,7 +961,6 @@ class Elems(Connectivity):
         res = np.ndarray.__repr__(self)
         res = re.sub("[)]$", f", eltype={self.eltype._name})", res)
         return res
-
 
     def __setstate__(self, state):
         """Allow an Elems to be properly unpickled"""
@@ -2207,6 +2236,27 @@ Hex16.gl2faces = Hex16.faces.selectNodes(Quad8.gl2faces).removeDegenerate()
 # TODO: These should probably be moved to another module, as
 # they are not really 'elements' but rather meshes.
 # But it is easy to use the Mesh methods to get edges and faces :)
+
+##############
+# Family: poly
+##
+
+class Polygon(ElementType):
+    def __init__(self, nplex, name=None, **kargs):
+        from pyformex.formex import Formex
+        ndim = 2
+        degree = (1, 1)
+        if name is None:
+            name = f"Poly{nplex}"
+        doc = f"Polygon with {nplex} vertices"
+        vertices = Formex([[[1.,0.,0.]]]).rosette(nplex)
+        elem = np.arange(nplex, dtype=at.Int)
+        edges = np.column_stack([elem, np.roll(elem, -1)])
+        edges = Elems(edges, eltype=Line2)
+        super().__init__(name=name, doc=doc, ndim=ndim, degree=degree,
+                         nplex=nplex, vertices=vertices, edges=edges,
+                         **kargs)
+
 
 Octa = ElementType(
     'octa',

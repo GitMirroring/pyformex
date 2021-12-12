@@ -55,12 +55,8 @@ def glObjType(nplex):
     if nplex <= 3:
         return [GL.GL_POINTS, GL.GL_LINES, GL.GL_TRIANGLES][nplex-1]
     else:
-        # everything higher is a polygon
+        # everything higher is a polygon, and it better be convex ;)
         return GL.GL_TRIANGLE_FAN
-        #
-        #  THIS IS BAD: CAN ONLY DRAW A SINGLE POLYGON, NOT MULTIPLE!!!
-        #
-        #raise ValueError("Can only draw plexitude <= 3!")
 
 
 class Drawable(Attributes):
@@ -617,9 +613,10 @@ class Actor(BaseActor):
                     eltype = ElementType.default[obj.nplex()]
 
                 else:
-                    raise ValueError("Drawing of Formex with undefined element type and plexitude > 4 is not supported yet")
+                    eltype = 'polygon'
+                    # raise ValueError("Drawing of Formex with undefined element type and plexitude > 4 is not supported yet")
 
-        self.eltype = ElementType.get(eltype)
+        self.eltype = ElementType.get(eltype) if eltype != 'polygon' else None
 
         self.drawable = []
         self.children = []
@@ -726,13 +723,13 @@ class Actor(BaseActor):
         """
         if self._faces is None:
             if self.eltype is not None:
-                #print(f"DRAWING ELTYPE {self.eltype}")
                 self._faces = self.eltype.getDrawFaces()
             else:
                 if self.object.nplex() > 3:
-                    #print(f"DRAWING POLYGONS")
-                    # It is a polygon. We should create polygon elementtype!!
-                    self._faces = polygonFaceIndex(self.object.nplex())
+                    # No eltype: consider it a polygon
+                    nplex = self.object.nplex()
+                    self._faces = np.arange(nplex).reshape(1,-1)
+
         return self._faces
 
 
@@ -814,7 +811,9 @@ class Actor(BaseActor):
         self.drawable = []
         self._prepareNormals(canvas)
         # ndim >= 2
-        if (self.eltype is not None and self.eltype.ndim >= 2) or (self.eltype is None and self.object.nplex() >= 3):
+        if ((self.eltype is not None and self.eltype.ndim >= 2) or
+            (self.eltype is None and self.object.nplex() >= 3)
+            ):
             if self.mode:
                 rendermode = self.mode
             else:
@@ -1235,7 +1234,7 @@ class Actor(BaseActor):
         keys = sorted(set(self.keys()) - set(('drawable',)))
         s = utils.formatDict(utils.selectDict(self, keys))
         for i, d in enumerate(self.drawable):
-            s += "** Drawable %s **\n" % i
+            s += "\n** Drawable %s **\n" % i
             s += d.__str__()
         return s
 

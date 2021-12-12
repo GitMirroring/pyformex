@@ -117,17 +117,17 @@ def showElement(eltype, options):
 
     M.setProp([5, 6])
 
-    if options['Draw as'] == 'Formex':
-        M = M.toFormex()
-    elif options['Draw as'] == 'Border' and ndim > 0:
-        M = M.getBorderMesh()
-
     if options['Show nodes']:
         draw(M.coords, marksize=8)
         drawNumbers(M.coords, gravity='NE')
         if M.level() == 1:
             brd = M.borderNodes()
             draw(M.coords[brd], marksize=10)
+
+    if options['Draw as'] == 'Formex':
+        M = M.toFormex()
+    elif options['Draw as'] == 'Border' and ndim > 0:
+        M = M.getBorderMesh()
 
     if options['Color setting'] == 'prop':
         draw(M)

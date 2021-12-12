@@ -2356,16 +2356,18 @@ def selectDict(d, keys, remove=False):
     Examples
     --------
     >>> d = dict([(c,c*c) for c in range(4)])
+    >>> print(d)
+    {0: 0, 1: 1, 2: 4, 3: 9}
     >>> selectDict(d,[2,0])
-    {0: 0, 2: 4}
+    {2: 4, 0: 0}
     >>> print(d)
     {0: 0, 1: 1, 2: 4, 3: 9}
     >>> selectDict(d,[2,0,6],remove=True)
-    {0: 0, 2: 4}
+    {2: 4, 0: 0}
     >>> print(d)
     {1: 1, 3: 9}
     """
-    keys = set(d) & set(keys)
+    keys = [k for k in keys if k in d]
     sel = dict([(k, d[k]) for k in keys])
     if remove:
         for k in keys:

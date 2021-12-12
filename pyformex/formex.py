@@ -592,9 +592,6 @@ class Formex(Geometry):
         2: surfaces
         3: volumes
 
-        Because the geometrical meaning of a Formex is not always defined,
-        the level may be unknown. In that case, -1 is returned.
-
         If the Formex has an 'eltype' set, the value is determined from
         the Element database. Else, the value is equal to the plexitude minus
         one for plexitudes up to 3, and equal to 2 for any higher plexitude
