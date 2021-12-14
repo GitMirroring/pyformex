@@ -42,7 +42,7 @@ import numpy as np
 from setuptools import setup, Extension
 
 # pyFormex release
-__RELEASE__ = '3.0'
+__RELEASE__ = '3.0.1'
 
 
 import setuptools.command.install_lib

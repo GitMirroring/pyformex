@@ -68,9 +68,9 @@ author = 'Benedict Verhegghe'
 # built documents.
 #
 # The short X.Y version.
-version = '3.0'
+version = '3.0.1'
 # The full version, including alpha/beta/rc tags.
-release = '3.0'
+release = '3.0.1'
 
 # -- Sphinx version -----------------------------------------------------
 

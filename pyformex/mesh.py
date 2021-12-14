@@ -2593,6 +2593,28 @@ class Mesh(Geometry):
          [ 4  5  9  8]
          [ 5  6 10  9]
          [ 6  7 11 10]]
+        >>> M = Mesh(eltype='hex8').subdivide(2,1,1)
+        >>> print(M)
+        Mesh: nnodes: 12, nelems: 2, nplex: 8, level: 3, eltype: hex8
+          BBox: [0. 0. 0.], [1. 1. 1.]
+          Size: [1. 1. 1.]
+          Volume: 0.999999...
+        >>> print(M.coords)
+        [[0.  0.  0. ]
+         [0.5 0.  0. ]
+         [1.  0.  0. ]
+         [0.  1.  0. ]
+         [0.5 1.  0. ]
+         [1.  1.  0. ]
+         [0.  0.  1. ]
+         [0.5 0.  1. ]
+         [1.  0.  1. ]
+         [0.  1.  1. ]
+         [0.5 1.  1. ]
+         [1.  1.  1. ]]
+        >>> print(M.elems)
+        [[ 0  1  4  3  6  7 10  9]
+         [ 1  2  5  4  7  8 11 10]]
         """
         eltype = self.elType()
         proxy = getattr(eltype, 'subdiv_proxy', None)
