@@ -42,7 +42,6 @@ from pyformex.formex import Formex
 from pyformex.mesh import Mesh
 from pyformex.attributes import Attributes
 from pyformex.elements import ElementType
-from .sanitize import saneFloat, saneLineStipple, saneColorSet
 from .texture import Texture
 
 if not pf.sphinx and pf.options.gl3:

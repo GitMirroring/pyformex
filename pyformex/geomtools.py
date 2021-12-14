@@ -1676,14 +1676,6 @@ def polygonVectorPairs(x):
       [-1.  0.  0.]]]
 
     """
-    # # TODO: fix this in drawing??
-    # if x.shape[1] < 3:
-    #     # raise ValueError("Cannot compute normals for plex-2 elements"
-    #     # ! No error here because we need it for drawing!
-    #     n = np.zeros_like(x)
-    #     n[:, :, 2] = -1.
-    #     return n
-
     ni = np.arange(x.shape[1])
     nj = np.roll(ni, 1)
     nk = np.roll(ni, -1)
@@ -1786,7 +1778,7 @@ def polygonAvgNormals(coords, elems, weights='angle',
     Examples
     --------
     This example is the surface of a unit cube. The square faces are divided
-    into triangles by a single diagonal. Notice that the overage normals
+    into triangles by a single diagonal. Notice that the average normals
     come out nicely symmetric, despite the triangle layout not being
     symmetric: only node 0 and 6 have diagonals in all three planes.
     This is thanks to the use of weights equal to the angle between the
@@ -1914,6 +1906,7 @@ def split_polygon(coords, faces):
     return elems1, elems2
 
 
+# TODO: this can be replaced with Polygons.reduce
 def splitPolygon(coords, faces, mplex=4):
     """Split sets of polygons into simpler ones with a maximum plexitude.
 

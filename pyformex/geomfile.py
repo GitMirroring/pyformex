@@ -49,7 +49,7 @@ from pyformex.trisurface import TriSurface
 
 __all__ = ['GeometryFile']
 
-class GeometryFile(object):
+class GeometryFile():
     """A class to handle files in the pyFormex Geometry File format.
 
     The pyFormex Geometry File (PGF) format allows the persistent storage
@@ -329,9 +329,10 @@ class GeometryFile(object):
         else:
             try:
                 writefunc = getattr(self, 'write'+geom.__class__.__name__)
-            except Exception:
+            except Exception as e:
                 pf.warning(f"Can not (yet) write objects of type "
                            f"{type(geom)} to geometry file: skipping")
+                print(e)
                 return 0
 
         if name is None:
@@ -341,9 +342,10 @@ class GeometryFile(object):
 
         try:
             writefunc(geom, name, sep)
-        except Exception:
+        except Exception as e:
             pf.warning(f"Error while writing objects of type "
                        f"{type(geom)} to geometry file: skipping")
+            print(e)
             return 0
 
         if geom.attrib and Version(self.version) >= Version('2.0'):
@@ -718,7 +720,7 @@ class GeometryFile(object):
     def readGeometry(self, objtype='Formex', name=None, nelems=None,
                      ncoords=None, nplex=None, props=None, eltype=None,
                      normals=None, color=None, colormap=None, closed=None,
-                     degree=None, nknots=None, sep=None, **kargs):
+                     degree=None, nknots=None, sep=None, size=None, **kargs):
         """Read a geometry record of a pyFormex geometry file.
 
         If an object was successfully read, it is set in self.geometry
@@ -731,6 +733,8 @@ class GeometryFile(object):
         elif objtype in ['Mesh', 'TriSurface']:
             obj = self.readMesh(ncoords, nelems, nplex, props, eltype,
                                 normals, sep, objtype)
+        elif objtype == 'Polygons':
+            obj = self.readPolygons(ncoords, nelems, size, props, sep)
         elif objtype == 'PolyLine':
             obj = self.readPolyLine(ncoords, closed, sep)
         elif objtype == 'BezierSpline':
@@ -740,6 +744,7 @@ class GeometryFile(object):
         elif objtype in globals() and hasattr(globals()[objtype], 'read_geom'):
             obj = globals()[objtype].read_geom(self, **kargs)
         else:
+            obj = None
             print(f"Can not (yet) read objects of type {objtype} "
                   "from geometry file: skipping")
 

@@ -99,7 +99,7 @@ to delete some files from the archive, or to extract the archive, move, delete,
 change or rename some files, and zip the resulting files again.
 
 The third field in the file name is the class attribute which has its data
-stored in the file. For attributes like 'coords', 'elems' 'prop', that are
+stored in the file. For attributes like 'coords', 'elems' 'prop', which are
 numpy arrays, this is evident. Attributes whose value is a string are a bit
 more complex: if the string is short and simple (does not contain strange
 control or unicode characters), it can be encoded directly in the file name
@@ -163,6 +163,16 @@ from pyformex.config import Config
 _pzf_version = '1.0'
 
 __all__ = ['savePZF', 'loadPZF', 'listPZF', 'listPZFobj']
+
+
+_register = {}
+_text_encoding = 'utf-8'
+
+def register(clas):
+    if hasattr(clas, 'pzf_dict'):
+        clasname = clas.__name__
+        _register[clasname] = clas
+        #print(f"Registered pzf i/o for {clas}")
 
 
 def dict2Config(d):
@@ -327,7 +337,7 @@ def save2zip(zipf, namedict):
             fname = key + '.txt'
             if not val.endswith('\n'):
                 val += '\n'
-            val = val.encode('latin1')
+            val = val.encode(_text_encoding)
             write_text(val, fname, zipf)
         else:
             fname = key + '.npy'
@@ -515,26 +525,28 @@ def loadPZF(filename):
     d = split_PZF_keys(D)
     for k in d:
         O = None
-        dk = d[k]
-        clas = dk.pop('class')
+        kargs = d[k]
+        clas = kargs.pop('class')
         pf.verbose(2, f"Loading {clas} '{k}'")
-        fields = dk.pop('fields', None)
-        attrib = dk.pop('attrib', None)
+        fields = kargs.pop('fields', None)
+        attrib = kargs.pop('attrib', None)
         if clas == 'Config':
-            if isinstance(dk['settings'], bytes):
-                dk['settings'] = dk['settings'].decode('latin1')
+            if isinstance(kargs['settings'], bytes):
+                kargs['settings'] = kargs['settings'].decode(_text_encoding)
             O = Config()
-            O.read(dk['settings'])
+            O.read(kargs['settings'])
         else:
             pf.debug(("OK, I've got the clas"), pf.DEBUG.PGF)
-            Clas = globals().get(clas, None)
+            Clas = _register.get(clas, globals().get(clas, None))
             if Clas is None:
-                utils.warn("Objects of class '%s' can currently not yet be loaded" % clas)
-            args = [dk.pop(arg) for arg in getattr(Clas, 'pzf_args', [])]
-            pf.debug("Got %s args, kargs: %s" % (len(args), dk.keys()), pf.DEBUG.PGF)
-            if clas in []:
-                print(dk)
-            O = Clas(*args, **dk)
+                utils.warn(f"Objects of class '{clas}' can not be loaded")
+            args = [kargs.pop(arg) for arg in getattr(Clas, 'pzf_args', [])]
+            pf.debug(f"Got {len(args)} args, kargs: {list(kargs.keys())})",
+                     pf.DEBUG.PGF)
+            if hasattr(Clas, 'pzf_load'):
+                O = Clas.pzf_load(*args, **kargs)
+            else:
+                O = Clas(*args, **kargs)
 
         if O is not None:
             if fields:

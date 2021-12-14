@@ -305,8 +305,8 @@ class Varray(object):
             ind = np.concatenate([ind, [len(data)]])
 
         # Store the data
-        self.data = data
-        self.ind = ind
+        self.data = data.astype(at.Int)
+        self.ind = ind.astype(at.Int)
         self._memory = {}
         # And the current row, for use in iterators
         self._row = 0

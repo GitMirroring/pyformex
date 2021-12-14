@@ -35,12 +35,11 @@ strict attributes required by the OpenGl rendering engine.
 These functions are generally not intended for direct used by the user, but
 for use in the opengl rendering functions.
 """
+import numpy as np
 
 import pyformex as pf
 from pyformex import colors
-import pyformex.arraytools as at
-import numpy as np
-
+from pyformex import arraytools as at
 
 ### Sanitize settings ###############################################
 
@@ -86,7 +85,7 @@ def saneColor(color=None):
     - an (n,3) shaped array of RGB values,
     - a (4,) shaped array of RGBA values, ranging from 0.0 to 1.0,
     - an (n,4) shaped array of RGBA values,
-    - an (n,) shaped array of integer color indices.
+    - an (n,) shaped array of integer color indices. TODO: disallow!
 
     The return value is one of the following:
     - None, indicating no color (current color will be used),
@@ -117,7 +116,6 @@ def saneColor(color=None):
            [[0.,  1.,  1.],
             [1.,  0.,  1.],
             [1.,  1.,  0.]]])
-
     """
     if color is None:
         # no color: use canvas color
@@ -125,6 +123,7 @@ def saneColor(color=None):
 
     color = np.asarray(color)
     if color.dtype.kind == 'i':
+        raise ValueError("integer input is no longer accepted")
         # We have a color index: convert to int32
         return color.astype(np.int32)
 
@@ -145,7 +144,7 @@ def saneColor(color=None):
     return None
 
 
-def saneColorSet(color=None, colormap=None, shape=(1,)):
+def saneColorSet(color=None, colormap=None, *, shape=(1,)):
     """Return a sane set of colors.
 
     A sane set of colors is one that guarantees correct use by the
@@ -153,43 +152,127 @@ def saneColorSet(color=None, colormap=None, shape=(1,)):
     - no color (None)
     - a single color
     - at least as many colors as the shape argument specifies
-    - a color index and a color map with enough colors to satisfy the index.
-    The return value is a tuple color,colormap. colormap will be None,
-    unless color is an integer array, meaning a color index.
+    - a color index with at least as many colors as the shape argument
+      specifies, and a colormap with enough colors to satisfy the index.
+
+    Parameters
+    ----------
+    color: colors_like
+        One or more valid color designations. This can be anything that
+        is valid input for saneColor. These can be the real colors (if float)
+        or indices into a colormap (if int).
+    colormap: list
+        A list of colors to be used as the color map if colors are indices
+        instead of the colors themselves.
+    shape: tuple
+        A tuple specifying the shape of the color array to return.
+        The tuple should have 1 or 2 dimensions: (nelems,) or (nelems, nplex).
+        The tuple should not contain the number of color components.
+
+    Returns
+    -------
+    color: array
+        Either a float32 array with shape ``shape + (3,)`` holding 3 RGB color
+        components, or an int32 array with shape ``shape``, holding indices
+        into the colormap.
+    colormap: None | array
+        None if color returns real colors, or a float32 array of shape
+        (ncolors, 3), where ncolors is guaranteed to be larger than the
+        maximum index returned in color.
+
+    Examples
+    --------
+    No color always remains no color
+
+    >>> saneColorSet(None, shape=(2,))
+    (None, None)
+
+    Single color remains single color
+
+    >>> saneColorSet('red', shape=(2,))
+    (array([1., 0., 0.]), None)
+    >>> saneColorSet(colors.red, shape=(3,2))
+    (array([1., 0., 0.]), None)
+    >>> saneColorSet(1, colors.palette, shape=(2,))
+    (array([1., 0., 0.]), None)
+    >>> saneColorSet(1, colors.palette, shape=(3,2))
+    (array([1., 0., 0.]), None)
+
+    A set (tuple, list or array) of colors is expanded to match shape
+
+    >>> saneColorSet(('red',), shape=(2,))
+    (array([[1., 0., 0.],
+           [1., 0., 0.]]), None)
+    >>> saneColorSet((colors.red, colors.green), shape=(3,2))
+    (array([[[1., 0., 0.],
+            [1., 0., 0.]],
+    <BLANKLINE>
+           [[0., 1., 0.],
+            [0., 1., 0.]],
+    <BLANKLINE>
+           [[1., 0., 0.],
+            [1., 0., 0.]]]), None)
+    >>> saneColorSet((1,), colors.palette, shape=(2,))
+    (array([1., 0., 0.]), None)
+    >>> saneColorSet((1, 2), colors.palette, shape=(3,2))
+    (array([[1, 1],
+           [2, 2],
+           [1, 1]]), array([[0.4, 0.4, 0.4],
+           [1. , 0. , 0. ],
+           [0. , 1. , 0. ]]))
+
     """
+    if color is None:
+        return None, None
+
     if at.isInt(shape):  # make sure we get a tuple
-        shape = (shape,)
-    color = saneColor(color)
-    if color is not None:
-        pf.debug(f"SANECOLORSET: color {color.shape}, shape {shape}",
-                 pf.DEBUG.DRAW)
-        if color.dtype.kind == 'i':
-            ncolors = color.max()+1
-            #print(f"ncolors: {ncolors}")
-            if colormap is None:
-                colormap = pf.canvas.settings.colormap
-            colormap = saneColor(colormap)
-            #print(f"Before resize: {colormap.shape}")
-            colormap = at.resizeArray(colormap, (ncolors,colormap.shape[1]))
-            #print(f"After resize: {colormap.shape}")
-            if color.ndim > 1:
-                #print(f"Before resize: {color.shape}")
-                #print(color)
-                color = at.resizeArray(color, shape[:-1])
-                #print(f"After resize: {color.shape}")
-                #print(color)
+        shape = (shape, )
+    color = np.asarray(color)
+    pf.debug(
+        f"SANECOLORSET: color {color.shape}, {color.dtype} to shape {shape}",
+        pf.DEBUG.DRAW)
+
+    if color.dtype.kind in 'iu':
+        # color index
+        color = color.astype(np.int32)
+        if colormap is None:
+            # we need a color map: use the default
+            colormap = pf.canvas.settings.colormap
+        colormap = saneColor(colormap)
+        ncolors = color.max() + 1
+        colormap = at.resizeArray(colormap, (ncolors, colormap.shape[1]))
+        if color.ndim == 0:
+            # a scalar color index is converted to a single color
+            color, colormap = colormap[color], None
+        elif color.size == 1:
+            # a single color index is also converted to a single color
+            color, colormap = colormap[color.flat[0]], None
         else:
-            colormap = None
-            if color.ndim > 1:
-                #print(f"Before resize: {color.shape}")
-                if color.ndim == 2:
-                    color = at.addAxis(color, 1)
-                color = at.resizeArray(color, shape)
-                #print(f"After resize: {color.shape}")
+            #print(f"Before resize: {color.shape}")
+            while color.ndim < 2:
+                color = at.addAxis(color, 1)
+            #return color.shape, shape
+            color = at.resizeArray(color, shape)
+            #print(f"After resize: {color.shape}")
+    else:
+        # direct color
+        color = saneColor(color)
+        colormap = None
+        shape += (3,)
+        if color.ndim > 1:
+            #print(f"Before resize: {color.shape}")
+            while color.ndim < len(shape):
+                color = at.addAxis(color, 1)
+            #return color.shape, shape
+            color = at.resizeArray(color, shape)
+            #print(f"After resize: {color.shape}")
+    # else:
+    #     print(color)
+    #     raise ValueError("Invalid color input")
+    #return color.ndim, color.shape, color.dtype
 
-        pf.debug("SANECOLORSET RESULT: %s" % str(color.shape), pf.DEBUG.DRAW)
+    pf.debug("SANECOLORSET RESULT: %s" % str(color.shape), pf.DEBUG.DRAW)
     return color, colormap
-
 
 
 ### End

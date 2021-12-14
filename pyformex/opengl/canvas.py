@@ -893,15 +893,22 @@ class Canvas(object):
             ## near,far = 0.01*dist,100.*dist
             ## print "near,far = %s, %s" % (near,far)
             #near,far = dist-1.2*offset/correction,dist+1.2*offset/correction
-            near, far = dist-1.0*dsize, dist+1.0*dsize
+            near, far = dist-2.0*dsize, dist+2.0*dsize
             # print "near,far = %s, %s" % (near,far)
             #print (0.0001*vsize,0.01*dist,near)
-            # make sure near is positive
-            near = max(near, 0.0001*vsize, 0.01*dist, np.finfo(at.Float).tiny)
-            # make sure far > near
+            # We set this very extreme, because near and far are not changed
+            # in the zoom functions. TODO: fix this.
+            near = max(near, 0.001*vsize, 0.001*dist)
+            far = min(far, 10000.*vsize, 1000.*dist)
+            # make sure near is positive far > near
+            #print(f"NEAR = {near}; FAR = {far}")
+            # Very small near gives rounding problems
+            near = max(near, 0.1)
+            #if near < 0.:
+            #    near = np.finfo(at.Float).eps
             if far <= near:
-                far += np.finfo(at.Float).eps
-            #print "near,far = %s, %s" % (near,far)
+                far = 2*near
+            #print(f"DIST={dist}; DSIZE={dsize}; NEAR={near}; FAR={far}")
             self.camera.setClip(near, far)
             self.camera.resetArea()
 

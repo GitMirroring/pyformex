@@ -801,7 +801,7 @@ class ElementType():
 
 
     @classmethod
-    def get(clas, eltype=None, nplex=None):
+    def get(clas, eltype=None, nplex=None, register=True):
         """Find the ElementType matching an element name and/or plexitude.
 
         Parameters
@@ -834,6 +834,8 @@ class ElementType():
         'line2'
         >>> ElementType.get('QUAD4')
         Quad4
+        >>> ElementType.get('poly5', register=False)
+        Poly5
         >>> ElementType.get('plex17')
         Plex17
         """
@@ -845,14 +847,18 @@ class ElementType():
             if eltype in clas.register:
                 return clas.register[eltype]
             elif eltype == 'polygon' and nplex is not None:
-                return clas.polygon(nplex)
+                return clas.polygon(nplex, register=register)
             else:
-                m = re.match(r"plex(\d+)$", eltype)
+                m = re.match(r"(poly|plex)(\d+)$", eltype)
                 if m:
-                    # Create a fake Plex... element
-                    nplex = int(m.groups()[0])
-                    return clas(eltype, 'A catch-all dummy element', ndim=0,
-                                nplex=nplex, register=False)
+                    # Create an adhoc Poly... or fake Plex... element
+                    name = m.groups()[0]
+                    nplex = int(m.groups()[1])
+                    if name == 'poly':
+                        return clas.polygon(nplex, register=register)
+                    else:
+                        return clas(eltype, 'A catch-all dummy element', ndim=0,
+                                    nplex=nplex, register=False)
 
         if eltype is None:
             if nplex in clas.default:
@@ -862,7 +868,7 @@ class ElementType():
 
 
     @classmethod
-    def polygon(clas, nplex):
+    def polygon(clas, nplex, register=True):
         """Return the Polygon element of the specified plexitude.
 
         Parameters
@@ -889,7 +895,8 @@ class ElementType():
 
         Examples
         --------
-        >>> [ElementType.polygon(i) for i in (3, 4, 5, 6, 8, 137)]
+        >>> [ElementType.polygon(i, register=False)
+        ...     for i in (3, 4, 5, 6, 8, 137)]
         [Tri3, Quad4, Poly5, Poly6, Poly8, Poly137]
         >>> ElementType.polygon(2)
         Traceback (most recent call last):
@@ -907,7 +914,7 @@ class ElementType():
             if ElementType.has(name):
                 poly = ElementType.get(name)
             else:
-                poly = Polygon(nplex)
+                poly = Polygon(nplex, register=register)
             return poly
 
 
@@ -1764,7 +1771,6 @@ Quad4 = Lagrange2D(
     1, 1,
     order = [0, 1, 3, 2],
     edges = Elems([(0, 1), (1, 2), (2, 3), (3, 0)], Line2),
-    #gl2faces = Elems([(0, 1, 3), (1, 2, 3)], Tri3),
     )
 
 Quad6 = Lagrange2D(
@@ -1774,7 +1780,6 @@ Quad6 = Lagrange2D(
     reverse = [1, 0, 3, 2, 4, 5],
     edges = Elems([(0, 4, 1), (1, 1, 2), (2, 5, 3), (3, 3, 0)], Line3),
     gl2edges = Elems([(0, 4), (4, 1), (1, 2), (2, 5), (5, 3), (3, 0)], Line2),
-#    gl2faces = Elems([(0, 4, 3), (4, 5, 3), (4, 1, 5), (1, 2, 5)], Tri3),
     gl2faces = Elems([(0, 4, 5, 3), (4, 1, 2, 5)], Quad4),
     )
 
@@ -1784,8 +1789,6 @@ Quad9 = Lagrange2D(2, 2,
     edges = Elems([(0, 4, 1), (1, 5, 2), (2, 6, 3), (3, 7, 0)], Line3),
     gl2edges = Elems([(0, 4), (4, 1), (1, 5), (5, 2), (2, 6), (6, 3),
                       (3, 7), (7, 0)], Line2),
-    # gl2faces = Elems([(0, 4, 8), (4, 1, 8), (1, 5, 8), (5, 2, 8), (2, 6, 8),
-    #                   (6, 3, 8), (3, 7, 8), (7, 0, 8)], Tri3),
     gl2faces = Elems([(0, 4, 8, 7), (1, 5, 8, 4), (2, 6, 8, 5),
                       (3, 7, 8, 6), ], Quad4),
     )
@@ -2268,6 +2271,34 @@ Hex16.gl2faces = Hex16.faces.selectNodes(Quad8.gl2faces).removeDegenerate()
 
 # TODO: add conversion to 'tri3'
 class Polygon(ElementType):
+    """A Polygon element type.
+
+    This element type is useful to define a Mesh of polygons that
+    all have the same plexitude. The polygon elements are created
+    on demand.
+
+    Examples
+    --------
+    >>> P = Polygon(5, register=False)
+    >>> print(P)
+    Poly5
+    >>> print(P.getFaces())
+    [[0 1 2 3 4]]
+    >>> print(P.getDrawFaces())
+    [[0 1 2 3 4]]
+    >>> print(P.getEdges())
+    [[0 1]
+     [1 2]
+     [2 3]
+     [3 4]
+     [4 0]]
+    >>> print(P.getDrawEdges())
+    [[0 1]
+     [1 2]
+     [2 3]
+     [3 4]
+     [4 0]]
+    """
     def __init__(self, nplex, name=None, **kargs):
         from pyformex.formex import Formex
         ndim = 2
@@ -2275,7 +2306,7 @@ class Polygon(ElementType):
         if name is None:
             name = f"Poly{nplex}"
         doc = f"Polygon with {nplex} vertices"
-        vertices = Formex([[[1.,0.,0.]]]).rosette(nplex)
+        vertices = Formex([[[1.,0.,0.]]]).rosette(nplex).points()
         elem = np.arange(nplex, dtype=at.Int)
         edges = np.column_stack([elem, np.roll(elem, -1)])
         edges = Elems(edges, eltype=Line2)

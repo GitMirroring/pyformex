@@ -396,7 +396,7 @@ def convertFromVPD(vpd, samePlex=True):
             utils.warn("VTK_strips")
             vpd = convertVPD2Triangles(vpd)
 
-    # getting Polygons
+    # getting polygons
     if vtkdtype not in [4]:  # this list need to be updated according to the data type
         if  vpd.GetPolys().GetData().GetNumberOfTuples():
             if samePlex == True:

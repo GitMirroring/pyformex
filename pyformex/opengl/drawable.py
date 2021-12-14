@@ -39,6 +39,7 @@ from pyformex import geomtools as gt
 from pyformex import arraytools as at
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh
+from pyformex.polygons import Polygons
 from pyformex.attributes import Attributes
 from pyformex.elements import ElementType
 from .sanitize import saneFloat, saneLineStipple, saneColor, saneColorSet
@@ -154,7 +155,7 @@ class Drawable(Attributes):
     # A list of acceptable attributes in the drawable
     # These are the parent attributes that can be overridden
     attributes = [
-        'cullface', 'subelems', 'color', 'name', 'highlight', 'opak',
+        'cullface', 'indices', 'color', 'name', 'highlight', 'opak',
         'linewidth', 'pointsize', 'lighting', 'offset', 'vbo', 'nbo', 'ibo',
         'alpha', 'drawface', 'objectColor', 'useObjectColor', 'rgbamode',
         'texture', 'texcoords', 'counts', 'indexptr',
@@ -169,14 +170,6 @@ class Drawable(Attributes):
         # other rendertypes set lighting=False by default
         if self.rendertype != 0 and self.lighting is None:
             self.lighting = False
-
-        # The final plexitude of the drawn objects
-        if self.subelems is not None:
-            self.nplex = self.subelems.shape[-1]
-        else:
-            self.nplex = self._fcoords.shape[-2]
-        self.glmode = glObjType(self.nplex)
-
 
         self.prepareColor()
         #self.prepareNormals()  # The normals are currently always vertex
@@ -205,25 +198,30 @@ class Drawable(Attributes):
                 # different colors should have been handled before
                 self.useObjectColor = 1
                 self.objectColor = self.color
-            elif self.color.ndim == 2:
-                # TODO: this can probably be removed, as we now convert
-                # element color to vertex color in the sanitize module
-                # ? DO WE ?
-                self.useObjectColor = 0
-                self.vertexColor = at.multiplex(self.color, self.object.nplex(), axis=-2, warn=False)
+            # elif self.color.ndim == 2:
+            #     # TODO: this can probably be removed, as we now convert
+            #     # element color to vertex color in the sanitize module
+            #     # ? DO WE ?
+            #     raise ImplementationError("This shouldn't happen")
+            #     self.useObjectColor = 0
+            #     self.vertexColor = at.multiplex(self.color, self.object.nplex(), axis=-2, warn=False)
             elif self.color.ndim == 3:
                 self.useObjectColor = 0
                 self.vertexColor = self.color
+            else:
+                print("OBJECT",self.object)
+                print("FCOORDS",self.fcoords)
+                print("COLOR",self.color)
+                raise ValueError(
+                    "color should be an array with 1 or 3 dimensions")
 
             if self.vertexColor is not None:
-                #print("Shader suffix:[%s]" %  pf.options.shader)
-                if True: #pf.options.shader == 'alpha':
-                    if self.alpha is None:
-                        self.alpha = 0.5
-                    if self.vertexColor.shape[-1] == 3:
-                        # Expand to 4 !!!
-                        self.vertexColor = at.growAxis(self.vertexColor, 1,
-                                                       fill=self.alpha)
+                if self.alpha is None:
+                    self.alpha = 0.5
+                if self.vertexColor.shape[-1] == 3:
+                    # Expand to 4 !!!
+                    self.vertexColor = at.growAxis(self.vertexColor, 1,
+                                                   fill=self.alpha)
                 self.cbo = VBO(self.vertexColor.astype(float32))
                 #size_report("Created cbo VBO", self.cbo)
 
@@ -280,33 +278,13 @@ class Drawable(Attributes):
         This is always used for nplex > 3, but also to draw the edges
         for nplex=3.
         """
-        if self.ibo is None and self.subelems is not None:
-            self.ibo = VBO(self.subelems.astype(int32),
+        if self.ibo is None and self.indices is not None:
+            self.ibo = VBO(self.indices.astype(int32),
                            target=GL.GL_ELEMENT_ARRAY_BUFFER)
-            nelems, nplex = self.subelems.shape
-            if nplex > 3:
-                self.counts = np.full((nelems,), nplex, dtype=np.int32)
-                self.indexptr = np.arange(0, 4*nelems*nplex, 4*nplex, dtype=np.int32)
 
 
     def render(self, renderer):
         """Render the geometry of this object"""
-
-        def render_geom():
-            if self.ibo is not None:
-                if self.indexptr is None:
-                    GL.glDrawElementsui(self.glmode, self.ibo)
-                    #GL.glDrawElements(self.glmode, 8, GL.GL_UNSIGNED_INT, self.ibo)
-                else:
-                    # TODO: see if we can do this with
-                    # glMultiDrawElementsIndirect: could avoid having to
-                    # set up indexptr and counts
-                    GL.glMultiDrawElements(
-                        self.glmode, self.counts, GL.GL_UNSIGNED_INT,
-  	                self.indexptr, self.ibo.shape[0])
-            else:
-                GL.glDrawArrays(self.glmode, 0, np.asarray(self.vbo.shape[:-1]).prod())
-
         if self.offset:
             pf.debug("POLYGON OFFSET", pf.DEBUG.DRAW)
             GL.glPolygonOffset(1.0, 1.0)
@@ -337,7 +315,7 @@ class Drawable(Attributes):
             # position of the (0,0,0) point after rotation.
             #
             rot = renderer.camera.modelview.rot
-            x = np.dot(self._fcoords.reshape(-1, 3), rot).reshape(self._fcoords.shape)
+            x = np.dot(self.fcoords.reshape(-1, 3), rot).reshape(self.fcoords.shape)
             x[:, :, 0] += self.x
             x[:, :, 1] += self.y
             x[:, :, 2] = 0
@@ -384,7 +362,23 @@ class Drawable(Attributes):
         if self.texture:
             self.texture.bind()
 
-        render_geom()
+        ### RENDER ###
+        # Render the geometry
+        if self.ibo is None:
+            GL.glDrawArrays(
+                self.glmode, 0, np.asarray(self.vbo.shape[:-1]).prod())
+        else:
+            if self.counts is not None and self.indexptr is not None:
+               GL.glMultiDrawElements(
+                    self.glmode, self.counts, GL.GL_UNSIGNED_INT,
+                    self.indexptr, self.counts.shape[0])
+            else:
+                #GL.glDrawElementsui(self.glmode, self.ibo)
+                # This is more general
+                GL.glDrawElements(
+                    self.glmode, self.ibo.data.size,  # not self.ibo.size !
+                    # We do not pass the ibo because we already bind it.
+                    GL.GL_UNSIGNED_INT, None) #self.ibo)
 
         # Cleanup
         if self.ibo:
@@ -413,13 +407,6 @@ class Drawable(Attributes):
 
     def pick(self, renderer):
         """Pick the geometry of this object"""
-
-        def render_geom():
-            if self.ibo:
-                GL.glDrawElementsui(self.glmode, self.ibo)
-            else:
-                GL.glDrawArrays(self.glmode, 0, np.asarray(self.vbo.shape[:-1]).prod())
-
         renderer.shader.loadUniforms(self)
 
         self.vbo.bind()
@@ -444,7 +431,12 @@ class Drawable(Attributes):
         if self.ontop:
             GL.glDepthFunc(GL.GL_ALWAYS)
 
-        render_geom()
+        # Simulate rendering
+        # TODO: should be changed like in render()
+        if self.ibo:
+            GL.glDrawElementsui(self.glmode, self.ibo)
+        else:
+            GL.glDrawArrays(self.glmode, 0, np.asarray(self.vbo.shape[:-1]).prod())
 
         # Cleanup
         if self.ibo:
@@ -576,31 +568,50 @@ class Actor(BaseActor):
 
         BaseActor.__init__(self)
 
+        self._memory = {}
+
         # Check it is something we can draw
-        if not isinstance(obj, (Mesh, Formex)):
+        if not isinstance(obj, (Mesh, Formex, Polygons)):
             raise ValueError(
-                f"Object is of type {type(obj)}. Can only render Mesh, Formex"
-                " and objects that can be converted to Formex")
+                f"Object is of type {type(obj)}. Can only render Mesh, Formex,"
+                " Polygons and objects that can be converted to Formex")
         self.object = obj
 
         if isinstance(obj, Mesh):
             coords = obj.coords.astype(float32)
             elems = obj.elems.astype(int32)
-            eltype = obj.elName()
+            eltype = obj.eltype
+
+        elif isinstance(obj, Polygons):
+            coords = obj.coords.astype(float32)
+            elems = obj.elems.data.astype(int32)
+            eltype = 'polygon'
 
         elif isinstance(obj, Formex):
             coords = obj.coords.astype(float32)
             elems = None
             eltype = obj.eltype
-            # We need an eltype for drawing
             if eltype is None:
+                # We need an eltype for drawing
                 if obj.nplex() <= 4:
                     # Set default eltype
                     eltype = ElementType.default[obj.nplex()]
                 else:
-                    eltype = 'polygon'
+                    # Consider it a polygon
+                    eltype = ElementType.polygon(obj.nplex())
 
-        self.eltype = ElementType.get(eltype) if eltype != 'polygon' else None
+        try:
+            self.eltype = ElementType.get(eltype)
+        except:
+            self.eltype = eltype
+
+        # Store minimal data and remember available data
+        if elems is None:
+            self.fcoords = coords
+        else:
+            self.fcoords = coords[elems]
+            self._memory['coords'] = coords.reshape(-1, 3)
+            self._memory['elems'] = elems
 
         self.drawable = []
         self.children = []
@@ -625,14 +636,6 @@ class Actor(BaseActor):
         if self.name is None:
             self.name = Actor.defaultname.next()
 
-        # Store minimal data
-        coords = coords.astype(float32)
-        if elems is None:
-            self._fcoords = coords
-        else:
-            self._coords = coords.reshape(-1, 3)
-            self._elems = elems.astype(int32)
-
         # Currently do everything in Formex model
         # And we always need this one
         self.vbo = VBO(self.fcoords)
@@ -644,97 +647,47 @@ class Actor(BaseActor):
 
 
     def _fcoords_fuse(self):
-        self._coords, self._elems = self._fcoords.fuse()
-        if self._elems.ndim != 2:
-            self._elems = self._elems[:, np.newaxis]
+        coords, elems = self.fcoords.fuse()
+        if elems.ndim != 2:
+            elems = elems[:, np.newaxis]
+        self._memory['coords'] = coords
+        self._memory['elems'] = elems
+        return coords, elems
 
 
     @property
+    @utils.memoize
     def coords(self):
         """Return the fused coordinates of the object"""
-        if self._coords is None:
-            if self._fcoords is None:
-                raise ValueError("Object has neither _coords nor _fcoords")
-            self._fcoords_fuse()
-        return self._coords
+        return self._fcoords_fuse()[0]
+
+
+    @property
+    @utils.memoize
+    def elems(self):
+        """Return the original elems of the object"""
+        return self._fcoords_fuse()[1]
 
 
     def bbox(self):
         try:
             return self.object.bbox()
-        except Exception:
-            print("No bbox because no _coords for object of type %s" % type(self.object))
+        except Exception as e:
+            raise e
             return np.zeros(6).reshape(2, 3)
-
-
-    @property
-    def elems(self):
-        """Return the original elems of the object"""
-        if self._elems is None:
-            if self._fcoords is None:
-                raise ValueError("Object has neither _coords nor _fcoords")
-            self._fcoords_fuse()
-        return self._elems
-
-
-    @property
-    def fcoords(self):
-        """Return the full coordinate set of the object"""
-        if self._fcoords is None:
-            if self._coords is None or self._elems is None:
-                raise ValueError("Object has neither _coords nor _fcoords")
-            self._fcoords = self._coords[self._elems]
-        return self._fcoords
 
 
     @property
     def ndim(self):
         """Return the dimensionality of the object."""
-        return self.eltype.ndim if self.eltype else min(self.object.nplex(), 2)
-
-
-    @property
-    def faces(self):
-        """Return the elems of the object as they will be drawn
-
-        This returns a 2D index in a single element. All elements
-        should have compatible node numberings.
-
-        As an example, to draw quads as two triangles, faces could
-        return [[0,1,2], [2,3,0]]
-        """
-        if self._faces is None:
-            if self.eltype is not None:
-                self._faces = self.eltype.getDrawFaces()
-            else:
-                if self.object.nplex() > 3:
-                    # No eltype: consider it a polygon
-                    nplex = self.object.nplex()
-                    self._faces = np.arange(nplex).reshape(1,-1)
-
-        return self._faces
-
-
-    @property
-    def edges(self):
-        """Return the edges of the object as they will be drawn
-
-        This returns a 2D index in a single element. All elements
-        should have compatible node numberings.
-        """
-        if self._edges is None:
-            if self.eltype is not None:
-                self._edges = self.eltype.getDrawEdges()
-            else:
-                if self.object.nplex() > 3:
-                    # It is a polygon. We should create polygon elementtype!!
-                    self._edges = polygonEdgeIndex(self.object.nplex())
-        return self._edges
+        return self.object.level()
 
 
     @property
     def b_normals(self):
         """Return individual normals at all vertices of all elements"""
+        if self.object.eltype == 'polygon':
+            return self.object.vnormals
         if self._normals is None:
             self._normals = gt.polygonNormals(self.fcoords.astype(float32))
             #self._normals = gt.polygonNormals(self.coords[self._faces]).astype(float32)
@@ -746,6 +699,8 @@ class Actor(BaseActor):
     @property
     def b_avgnormals(self):
         """Return averaged normals at the vertices"""
+        if self.object.eltype == 'polygon':
+            return self.object.fanormals
         if self._avgnormals is None:
             tol = pf.cfg['render/avgnormaltreshold']
             self._avgnormals = gt.polygonAvgNormals(
@@ -763,10 +718,14 @@ class Actor(BaseActor):
         Since the attributes may be dependent on the rendering mode,
         this method is called on each mode change.
         """
-        #print("Actor color in", self.color)
-        self.color = self.okColor(self.color, self.colormap)
-        #print("okColor", self.color)
-        self.bkcolor = self.okColor(self.bkcolor, self.bkcolormap)
+        #print(f"PREPARE {self.name}")
+        #print(f"Actor color in: {self.color}, {self.colormap}")
+        if self.color is not None:
+            self.color = self.okColor(self.color, self.colormap)
+        #print(f"ok color: {self.color}, {self.colormap}")
+        if self.bkcolor is not None:
+            self.bkcolor = self.okColor(self.bkcolor, self.bkcolormap)
+        #print("ok bkcolor", self.bkcolor)
         if self.color is not None:
             if self.color.ndim == 1:
                 self.useObjectColor = 1
@@ -776,6 +735,7 @@ class Actor(BaseActor):
                     self.useObjectColor = 2
                     self.objectBkColor = self.bkcolor
                     self.bkcolor = None
+        #print("PREPARED COLOR ", self.color, self.bkcolor)
 
         self.setAlpha(self.alpha, self.bkalpha)
         self.setTexture(self.texture, self.texcoords, self.texmode)
@@ -789,29 +749,31 @@ class Actor(BaseActor):
 
     def changeMode(self, canvas):
         """Modify the actor according to the specified mode"""
-        pf.debug("GEOMACTOR.changeMode", pf.DEBUG.DRAW)
+        #print("CHANGEMODE")
+        #pf.debug("GEOMACTOR.changeMode", pf.DEBUG.DRAW)
         self.drawable = []
         self._prepareNormals(canvas)
-        # ndim >= 2
-        if ((self.eltype is not None and self.eltype.ndim >= 2) or
-            (self.eltype is None and self.object.nplex() >= 3)
-            ):
+        #print(f"NDIM {self.ndim}")
+        if self.ndim >= 2:
             if self.mode:
                 rendermode = self.mode
             else:
                 rendermode = canvas.rendermode
             if rendermode == 'wireframe':
                 # Draw the colored edges
-                self._addEdges()
+                if self.edges is not None:
+                    self._addLinesPoints(self.edges)
             else:
                 # Draw the colored faces
                 self._addFaces()
                 # Overlay the black edges (or not)
                 if rendermode.endswith('wire'):
-                    self._addWires()
+                    #print("ADDWIRES")
+                    self._addWires(self.edges)
         else:
             # Lines or points
-            self._addFaces()
+            #print("FACES", self.faces)
+            self._addLinesPoints(self.faces)
 
         #### CHILDREN ####
         for child in self.children:
@@ -844,9 +806,9 @@ class Actor(BaseActor):
 
 
     def subElems(self, nsel=None, esel=None):
-        """Create an index for the drawable subelems
+        """Create indices for the drawable subelems
 
-        This index always refers to the full coords (fcoords).
+        This indices always refers to the full coords (fcoords).
 
         The esel selects the elements to be used (default all).
 
@@ -869,64 +831,131 @@ class Actor(BaseActor):
             return elems
 
 
-    def _addFaces(self):
-        """Draw the elems"""
-        elems = self.subElems(nsel=self.faces)
+    @property
+    @utils.memoize
+    def faces(self):
+        """Return the faces of the object as they will be drawn
 
-        if (self.eltype is not None and self.eltype.ndim >= 2) or (self.eltype is None and self.object.nplex() >= 3):
-            # Drawing triangles
-
-            # TODO: what is the intention of this?
-#            if self.drawface is None:
-#                drawface = 0
-#            else:
-#                drawface = self.drawface
-
-            name = self.name
-
-            if self.rendertype > 1 or self.drawface == 0:
-
-                # Draw front and back at once, without culling
-                # Beware: this does not work with different front/back color
-                # as our Drawable currently has only one color
-                D = Drawable(self, subelems=elems, name=name, cullface='', drawface=0)
-                self.drawable.append(D)
-
+        This returns a 2D index in the fcoords array.
+        """
+        #print(f"COMPUTE FACES FOR {id(self)}")
+        if isinstance(self.eltype, ElementType):
+            elems = self.subElems(nsel=self.eltype.getDrawFaces())
+            if elems is None:
+                # draw without index buffer (points, lines, triangles in order)
+                nplex = self.eltype.nplex
+                res = { 'glmode': glObjType(nplex) }
             else:
-
-                # Draw both back and front sides, with culling
-                # First the back sides (they are more remote from eye)
-
-                D = Drawable(self, subelems=elems, name=self.name+"_back", cullface='front', drawface=-1)
-                self.drawable.append(D)
-
-                # Then the front sides, using same ibo and indexptr
-                D = Drawable(self, subelems=elems, name=self.name+"_front", cullface='back', drawface=1, ibo=D.ibo, indexptr=D.indexptr, counts=D.counts)
-                self.drawable.append(D)
-
+                nelems, nplex = elems.shape
+                if nplex <= 3:
+                    # draw triangles, lines, points with index
+                    res = {
+                        'indices': elems,
+                        'glmode': glObjType(nplex),
+                    }
+                else:
+                    # draw polygon Mesh
+                    res = {
+                        'indices': elems,
+                        'glmode': GL.GL_TRIANGLE_FAN,
+                        'counts': np.full((nelems,), nplex, dtype=np.int32),
+                        'indexptr': np.arange(0, 4*nelems*nplex, 4*nplex,
+                                              dtype=np.int32),
+                        }
+        elif self.eltype == 'polygon':
+            # draw Polygons
+            obj = self.object
+            res = {
+                'indices': np.arange(obj.elems.size, dtype=np.int32),
+                'glmode': GL.GL_TRIANGLE_FAN,
+                'counts': obj.elems.lengths.astype(int32),
+                'indexptr': (4 * obj.elems.ind[:-1]).astype(int32),
+                }
         else:
-            # Drawing lines and points
-            D = Drawable(self, subelems=elems, name=self.name+"_faces", lighting=False)
+            raise ImplementationError("This shouldn't happen")
+        #print(f"FACES COMPUTED RESULT {res}")
+        return res
+
+
+    @property
+    @utils.memoize
+    def edges(self):
+        """Return the edges of the object as they will be drawn
+
+        This returns a 2D index in a single element. All elements
+        should have compatible node numberings.
+        """
+        if isinstance(self.eltype, ElementType):
+            elems = self.subElems(nsel=self.eltype.getDrawEdges())
+        elif self.eltype == 'polygon':
+            face_ind = self.object.elems.__class__(self.faces['indices'],
+                              ind=self.object.elems.ind)
+            #print("FACE_IND", face_ind)
+            edge_sel = [self.object.__class__.edgeSelector(l)
+                for l in self.object.elems.lengths]
+            #print("EDGE_SEL", edge_sel)
+            elems = np.row_stack([f[i] for f, i in zip(face_ind, edge_sel)])
+            #print("EDGES", elems)
+        else:
+            raise ImplementationError("This shouldn't happen")
+        #print(f"EDGES SHAPE: {elems.shape}")
+        return {
+            'indices': elems.astype(np.int32),
+            'glmode': GL.GL_LINES if elems.shape[-1] == 2 else GL.GL_POINTS,
+            }
+
+
+    def _addFaces(self):
+        """Draw the elems which are triangles or polygons"""
+        faces = self.faces
+        if self.eltype == 'polygon':
+            #print(faces)
+            pass
+
+        if self.rendertype > 1 or self.drawface == 0:
+            # Draw front and back at once, without culling
+            # Beware: this does not work with different front/back color
+            # as our Drawable currently has only one color
+            D = Drawable(self, name=self.name,
+                         cullface='', drawface=0, **faces)
+            self.drawable.append(D)
+        else:
+            # Draw both back and front sides, with culling
+            # First the back sides (they are more remote from eye)
+            D = Drawable(self, name=self.name+"_back",
+                         cullface='front', drawface=-1, **faces)
+            self.drawable.append(D)
+            # Then the front sides, using same ibo and indexptr
+            D = Drawable(self, name=self.name+"_front",
+                         cullface='back', drawface=1, **faces,
+                         ibo = D.ibo, # Add in same ibo to avoid copy
+                         )
             self.drawable.append(D)
 
 
-    def _addEdges(self):
-        """Draw the edges"""
-        if self.edges is not None:
-            elems = self.subElems(nsel=self.edges)
-            self.drawable.append(Drawable(self, subelems=elems, name=self.name+"_edges", lighting=False))
+    def _addLinesPoints(self, elems):
+        """Draw lines or points"""
+        #print("ADDLINESPOINTS",elems)
+        # if elems is None:
+        #     nplex = self.object.nplex()
+        # else:
+        #     nplex = elems.shape[1]
+        # glmode = glObjType(nplex)
+        if elems is not None:
+            D = Drawable(self, name=self.name+"_faces",
+                         **elems,
+                         lighting=False)
+            self.drawable.append(D)
 
 
-    def _addWires(self):
+    def _addWires(self, elems):
         """Add or remove the edges depending on rendering mode"""
         wiremode = pf.canvas.settings.wiremode
-        elems = None
         if wiremode > 0 and self.edges is not None:
             if wiremode == 1:
                 # all edges:
-                #print("ADDWIRES %s" % self.edges)
-                #print(self.edges.shape)
-                elems = self.subElems(nsel=self.edges)
+                #print("ADDWIRES %s" % elems)
+                pass
             elif wiremode == 2:
                 # border edges
                 #print("SELF.ELEMS",self.elems)
@@ -939,13 +968,14 @@ class Actor(BaseActor):
             elif wiremode == 3:
                 # feature edges
                 print("FEATURE EDGES NOT YET IMPLEMENTED")
+                elems = None
 
-
-        if elems is not None and elems.size > 0:
-            #print("ADDWIRES SIZE %s" % (elems.shape,))
+        if elems is not None and elems['indices'].size > 0:
+            #print("ADDWIRES SIZE %s" % (elems['indices'].shape,))
             D = Drawable(self, name=self.name+"_wires",
-                         subelems=elems, lighting=False,
-                         color=saneColor(colors.black), opak=True)
+                         **self.edges,
+                         lighting=False, color=saneColor(colors.black),
+                         opak=True)
             # Put at the front to make visible
             # ontop will not help, because we only sort actors
             self.drawable.insert(0, D)
@@ -986,15 +1016,15 @@ class Actor(BaseActor):
         #print("ESEL",sel)
         # Can we move this into eltype after creating polygon element?
         if self.ndim >= 2:
-            elems = self.subElems(nsel=self.faces, esel=sel)
+            elems = self.subElems(nsel=self.getDrawFaces(), esel=sel)
         elif self.ndim == 1:
-            elems = self.subElems(nsel=self.edges, esel=sel)
+            elems = self.subElems(nsel=self.getDrawEdges, esel=sel)
         elif self.ndim == 0:
             # a point mesh
             elems = self.subElems(nsel=[[0]], esel=sel)
         #print("ELEMS",elems)
         self._highlight = Drawable(self,
-                                   subelems=elems,
+                                   indices=elems,
                                    name=self.name+"_highlight",
                                    linewidth=10,
                                    lighting=False,
@@ -1008,7 +1038,7 @@ class Actor(BaseActor):
         """Add a highlight for the selected points. Default is all."""
         self.removeHighlight()
         vbo = VBO(self.object.points())
-        self._highlight = Drawable(self, vbo=vbo, subelems=sel.reshape(-1, 1), name=self.name+"_highlight", linewidth=10, lighting=False, color=np.array(colors.yellow), opak=True, pointsize=10, offset=1.0)
+        self._highlight = Drawable(self, vbo=vbo, indices=sel.reshape(-1, 1), name=self.name+"_highlight", linewidth=10, lighting=False, color=np.array(colors.yellow), opak=True, pointsize=10, offset=1.0)
         # Put at the front to make visible
         self.drawable.insert(0, self._highlight)
 
@@ -1037,15 +1067,29 @@ class Actor(BaseActor):
                 else:
                     pf.warning("Could not set color from field %s" % color)
 
-        color, colormap = saneColorSet(color, colormap, self.fcoords.shape)
-
+        if self.eltype == 'polygon':
+            shape = (self.object.nelems(), 1)
+            #print(color, shape)
+        else:
+            shape = self.fcoords.shape[:2]
+        #print(f"BEFORE SANITIZING {color}, {colormap}, {shape}")
+        color, colormap = saneColorSet(color, colormap, shape=shape)
+        #print(f"AFTER SANITIZING: {color}, {colormap}")
         if color is not None:
+            if self.eltype == 'polygon':
+                #print(f"color is {color}")
+                if color.ndim > 1:
+                    #print(f"MULTIPLEXING POLYGONS COLOR FROM {color.shape}")
+                    color = np.repeat(color, self.object.elems.lengths, axis=0)
+                    #print(f"MULTIPLEXED COLOR TO {color.shape}")
+                    #print(color)
             if color.dtype.kind == 'i':
                 # We have a color index
                 if colormap is None:
                     colormap = np.array(colors.palette)
                 color = colormap[color]
 
+        #print("final color", color)
         return color
 
 
@@ -1077,12 +1121,16 @@ class Actor(BaseActor):
                     texture = None
             if texture is not None:
                 if texcoords is None:
-                    if (self.eltype is not None and self.eltype.ndim == 2):
+                    if isinstance(self.eltype, ElementType) and (
+                            self.eltype.ndim == 2):
                         texcoords = np.array(self.eltype.vertices[..., :2])
                     else:
                         print("Texture not allowed for eltype %s" % self.eltype)
                         self.texture = self.texcoords = None
                         return
+                if not isinstance(self.eltype, ElementType):
+                    raise ValueError(
+                        f"Can not yet use texture with eltype {self.eltype}")
                 if texcoords.shape[-2:] != (self.eltype.nplex, 2):
                     print(self.eltype.nplex)
                     print("Shape of texcoords does not match: %s" % str(texcoords.shape))

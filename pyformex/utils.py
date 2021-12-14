@@ -171,14 +171,16 @@ def memoize(func):
             key += str(args)
         if kargs:
             key += str(kargs)
-        try:
-            # if result is in memory, return it
+        if not hasattr(self, '_memory'):
+            self._memory = {}
+        if key in self._memory:
+            # return saved result
             res = self._memory[key]
-        except (AttributeError, KeyError):
+            #print(f"USING SAVED RESULT {res}")
+        else:
             # compute and memoize result
-            if not hasattr(self, '_memory'):
-                self._memory = {}
             self._memory[key] = res = func(self, *args, **kargs)
+            #print(f"COMPUTED RESULT {res}")
         return res
     return wrapper
 

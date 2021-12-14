@@ -215,8 +215,6 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
     - GTS, NEU(gambit), SMESH(tetgen), INP(Abaqus)
     - many more formats supported through mesh_io
 
-
-
     Parameters
     ----------
     filename:

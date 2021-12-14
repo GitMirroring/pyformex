@@ -2758,7 +2758,7 @@ class Mesh(Geometry):
 
         """
         if order == 'elems':
-            order = at.renumberIndex(self.elems)
+            order = at.renumberIndex(self.elems, order='pos')
         elif order == 'random':
             order = np.arange(self.nnodes())
             np.random.shuffle(order)

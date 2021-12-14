@@ -4417,6 +4417,9 @@ def percentile(values, perc=[25., 50., 75.], wts=None):
     return val
 
 
+# TODO: this should probably be removed or replaced
+# with np.bin and np.bincount
+# maybe keeping the right limit extension
 def histogram2(a, bins, range=None):
     """Compute the histogram of a set of data.
 
@@ -4484,35 +4487,6 @@ def histogram2(a, bins, range=None):
     """
     from pyformex.varray import Varray
     a = np.asarray(a)
-    # if np.iterable(bins):
-    #     bins = np.asarray(bins)
-    #     if (np.diff(bins) < 0).any():
-    #         raise ValueError("`bins` must increase monotonically.")
-    # else:
-    #     if not isInt(bins) or bins < 1:
-    #         raise ValueError("`bins` should be a positive integer.")
-    #     if range is None:
-    #         if a.size == 0:
-    #             # handle empty arrays. Can't determine range, so use 0-1.
-    #             range = (0, 1)
-    #         else:
-    #             range = (a.min(), a.max())
-
-    #         mn, mx = [mi+0.0 for mi in range]
-    #         if mn == mx:
-    #             mn -= 0.5
-    #             mx += 0.5
-    #             bins = 1
-
-    #     else:
-    #         mn, mx = range
-    #         if mn >= mx:
-    #             raise ValueError('max must be larger than min in `range` parameter.')
-    #     bins = np.linspace(mn, mx, bins+1, endpoint=True)
-
-    #     # Make sure to include the right edge of the last bin
-    #     mx = bins[-1]
-    #     bins[-1] = np.nextafter(mx, mx+0.5)
     bins = np.histogram_bin_edges(a, bins, range)
     bins[-1] = np.nextafter(bins[-1], bins[-1]+0.5)
     d = np.digitize(a, bins)
@@ -5232,12 +5206,6 @@ def vectorNormalize(A):
     warnings.warn("warn_vectorNormalize_deprecated")
     v, ll = normalize(A, return_length=True)
     return ll, v
-
-
-# Removed
-# def matchIndex(*args,**kargs):
-#     warnings.warn("warn_matchIndex_deprecated")
-#     return findFirst(*args,**kargs)
 
 
 # End
