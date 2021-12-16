@@ -705,7 +705,7 @@ def resizeArray(a, shape):
     """
     a = np.asarray(a)
     if len(shape) != len(a.shape):
-        raise ValueError("shape should have same dimension as array")
+        raise ValueError(f"shape {shape} should have same dimension as a {a.shape}")
     for i in range(a.ndim):
         if a.shape[i] != shape[i]:
             a = resizeAxis(a, shape[i], i)

@@ -869,22 +869,47 @@ class ElementType():
         ----------
         nplex: int
             The plexitude of the element, i.e. the number of vertices
-            of the polygons.
+            of the polygons. Clearly, nplex should be >= 3.
 
         Returns
         -------
         ElementType
-            An ElementType of the Polygon family with the specified
-            plexitude. The name of the element is Poly## where
-            ## is the plexitude. If an ElementType with that name
-            already exists, it is returned, else a new ElementType is created.
+            An ElementType representing a polygon of the specified
+            plexitude. If nplex < 3, an exception is raised.
+            For nplex=3 and nplex=4, the returned element type is
+            :class:`Tri3` and :class:`Quad4`, respectively. For higher
+            plexitude, an element of the :class:`Polygon` family is
+            returned, with name Poly## where ## is the plexitude.
+
+        Notes
+        -----
+        Elements of the :class:`Polygon` family are created on the fly
+        when needed, and stored in the element database for later reuse
+        if a polygon element of the same plexitude would be required.
+
+        Examples
+        --------
+        >>> [ElementType.polygon(i) for i in (3, 4, 5, 6, 8, 137)]
+        [Tri3, Quad4, Poly5, Poly6, Poly8, Poly137]
+        >>> ElementType.polygon(2)
+        Traceback (most recent call last):
+        ...
+        ValueError: nplex=2 is invalid for Polygon elements
         """
-        name = f"Poly{nplex}"
-        if ElementType.has(name):
-            poly = ElementType.get(name)
+        if nplex < 3:
+            raise ValueError(f"nplex={nplex} is invalid for Polygon elements")
+        elif nplex==3:
+            return Tri3
+        elif nplex==4:
+            return Quad4
         else:
-            poly = Polygon(nplex)
-        return poly
+            name = f"Poly{nplex}"
+            if ElementType.has(name):
+                poly = ElementType.get(name)
+            else:
+                poly = Polygon(nplex)
+            return poly
+
 
 #########################################################################
 ##  Elems
@@ -2241,6 +2266,7 @@ Hex16.gl2faces = Hex16.faces.selectNodes(Quad8.gl2faces).removeDegenerate()
 # Family: poly
 ##
 
+# TODO: add conversion to 'tri3'
 class Polygon(ElementType):
     def __init__(self, nplex, name=None, **kargs):
         from pyformex.formex import Formex

@@ -192,8 +192,8 @@ class Mesh(Geometry):
     ----
     The `coords`` attribute of a Mesh can hold points that are not used
     or needed to describe the Geometry. They do not influence the result
-    of Mesh operations, but only use up some memory. If their number becomes
-    large, you may want to free up that memory by calling the
+    of Mesh operations, but use more memory than needed. If their number
+    becomes large, you may want to free that memory by calling the
     :meth:`compact` method. Also, before exporting a Mesh (e.g. to a
     numerical simulation program), you may want to compact the Mesh first.
 
@@ -218,25 +218,31 @@ class Mesh(Geometry):
     >>> M.nelems(), M.ncoords(), M.nplex(), M.level(), M.elName()
     (2, 4, 3, 2, 'tri3')
 
-    And here is a line Mesh converted from of a Formex:
+    And here is a line Mesh converted from a Formex:
 
-    >>> M1 = Formex('l:11').toMesh()
+    >>> M1 = Formex('l:112').toMesh()
     >>> print(M1.report())
-    Mesh: nnodes: 3, nelems: 2, nplex: 2, level: 1, eltype: line2
-      BBox: [0.  0.  0.], [2.  0.  0.]
-      Size: [2.  0.  0.]
-      Length: 2.0
-      Coords: [[0.  0.  0.]
-               [1.  0.  0.]
-               [2.  0.  0.]]
+    Mesh: nnodes: 4, nelems: 3, nplex: 2, level: 1, eltype: line2
+      BBox: [0. 0. 0.], [2. 1. 0.]
+      Size: [2. 1. 0.]
+      Length: 3.0
+      Coords: [[0. 0. 0.]
+               [1. 0. 0.]
+               [2. 0. 0.]
+               [2. 1. 0.]]
       Elems: [[0 1]
-              [1 2]]
+              [1 2]
+              [2 3]]
 
-    Indexing returns the full coordinate set of the element(s):
+    Indexing returns the full coordinate set of the specified element(s).
+    See :meth:`__getitem__`.
 
-    >>> M1[0]
-    Coords([[0.,  0.,  0.],
-            [1.,  0.,  0.]])
+    >>> M1[1:]
+    Coords([[[1., 0., 0.],
+             [2., 0., 0.]],
+    <BLANKLINE>
+            [[2., 0., 0.],
+             [2., 1., 0.]]])
 
     The Mesh class inherits from :class:`Geometry` and therefore has
     all the coordinate transform methods defined there readily
@@ -244,9 +250,10 @@ class Mesh(Geometry):
 
     >>> M2 = M1.rotate(90)
     >>> print(M2.coords)
-    [[0.  0.  0.]
-     [0.  1.  0.]
-     [0.  2.  0.]]
+    [[ 0.  0.  0.]
+     [ 0.  1.  0.]
+     [ 0.  2.  0.]
+     [-1.  2.  0.]]
 
     """
     ###################################################################
@@ -262,8 +269,6 @@ class Mesh(Geometry):
     ## See the copy() method for an example.
     ###################################################################
 
-
-    # TODO: remove this when docstring for __getitem__ has been moved above
     _special_members_ = ['__getitem__']
     _exclude_members_ = ['matchLowerEntitiesMesh', 'matchFaces']
 
@@ -477,9 +482,6 @@ class Mesh(Geometry):
 
 
     def __getitem__(self, i):
-        # This docstring is shown in the refman because __getitem__
-        # is in _special_members_; it might be better to add this docstring
-        # to the Mesh docstring.
         """
         Return element i of the Mesh.
 
