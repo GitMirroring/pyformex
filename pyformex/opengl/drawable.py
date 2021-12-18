@@ -41,7 +41,7 @@ from pyformex.formex import Formex
 from pyformex.mesh import Mesh
 from pyformex.attributes import Attributes
 from pyformex.elements import ElementType
-from .sanitize import saneFloat, saneLineStipple, saneColorSet
+from .sanitize import saneFloat, saneLineStipple, saneColor, saneColorSet
 from .texture import Texture
 
 
@@ -57,6 +57,13 @@ def glObjType(nplex):
     else:
         # everything higher is a polygon, and it better be convex ;)
         return GL.GL_TRIANGLE_FAN
+
+def showBuffers(d):
+    """Return a dict where the buffers are shown"""
+    for key in ['vbo', 'nbo', 'ibo', 'tbo']:
+        if key in d:
+            d[key] = d[key].data
+
 
 
 class Drawable(Attributes):
@@ -150,17 +157,12 @@ class Drawable(Attributes):
         'cullface', 'subelems', 'color', 'name', 'highlight', 'opak',
         'linewidth', 'pointsize', 'lighting', 'offset', 'vbo', 'nbo', 'ibo',
         'alpha', 'drawface', 'objectColor', 'useObjectColor', 'rgbamode',
-        'texture', 'texcoords', 'indexptr',
+        'texture', 'texcoords', 'counts', 'indexptr',
         ]
 
     def __init__(self, parent, **kargs):
         """Create a new drawable."""
-
-        # Should we really restrict this????
-        #kargs = utils.selectDict(kargs, Drawable.attributes)
-        Attributes.__init__(self, parent, **kargs)
-        #print("ATTRIBUTES STORED IN DRAWABLE",self.keys())
-        #print("ATTRIBUTES STORED IN PARENT",parent.keys())
+        super().__init__(parent, **kargs)
 
         # Default lighting parameter:
         # rendertype 0 (3D) follows canvas lighting
@@ -178,11 +180,9 @@ class Drawable(Attributes):
 
         self.prepareColor()
         #self.prepareNormals()  # The normals are currently always vertex
-        self.prepareSubelems()
+        self.prepareIndex()
         if self.texture is not None:
             self.prepareTexture()
-        #print(self.keys())
-        #print(self.ibo)
 
 
     def prepareColor(self):
@@ -274,7 +274,7 @@ class Drawable(Attributes):
         self.texture.activate()
 
 
-    def prepareSubelems(self):
+    def prepareIndex(self):
         """Create an index buffer to draw subelements
 
         This is always used for nplex > 3, but also to draw the edges
@@ -286,12 +286,7 @@ class Drawable(Attributes):
             nelems, nplex = self.subelems.shape
             if nplex > 3:
                 self.counts = np.full((nelems,), nplex, dtype=np.int32)
-                # could also be dtype=np.intp
                 self.indexptr = np.arange(0, 4*nelems*nplex, 4*nplex, dtype=np.int32)
-                #self.indexptr = np.array([0, 16], dtype=np.intp)
-                #print(f"IBO {self.subelems.shape}\n{self.subelems}")
-                #print(self.counts)
-                #print(self.indexptr)
 
 
     def render(self, renderer):
@@ -325,19 +320,10 @@ class Drawable(Attributes):
             offset = renderer.camera.toNDC(self.offset3d)
             offset[..., 2] = 0.
             offset += (1., 1., 0.)
-
-            #print(self.rendertype)
-            #print("OFFSET=",offset)
-            #print("COORDS=",self.vbo.data)
             if offset.shape == (3,):
                 renderer.shader.uniformVec3('offset3', offset)
             elif offset.ndim > 1:
                 self.obo = VBO(offset.astype(float32))
-                #self.obo = VBO(self._default_dict_.fcoords+offset)
-                #print(self._default_dict_.fcoords)
-                #print(offset)
-                #print(self.obo.data.shape,self.vbo.data.shape)
-
                 self.obo.bind()
                 GL.glEnableVertexAttribArray(renderer.shader.attribute['vertexOffset'])
                 GL.glVertexAttribPointer(renderer.shader.attribute['vertexOffset'], 3, GL.GL_FLOAT, False, 0, self.obo)
@@ -400,6 +386,7 @@ class Drawable(Attributes):
 
         render_geom()
 
+        # Cleanup
         if self.ibo:
             self.ibo.unbind()
 
@@ -459,6 +446,7 @@ class Drawable(Attributes):
 
         render_geom()
 
+        # Cleanup
         if self.ibo:
             self.ibo.unbind()
         self.vbo.unbind()
@@ -467,10 +455,9 @@ class Drawable(Attributes):
 
     def __str__(self):
         keys = sorted(set(self.keys()) - set(('_default_dict_',)))
-        #print("Keys %s" % keys)
-        out = utils.formatDict(utils.selectDict(self, keys))
-        #print(out)
-        return out
+        d = utils.selectDict(self, keys)
+        showBuffers(d)
+        return utils.formatDict(d)
 
 ########################################################################
 
@@ -582,7 +569,6 @@ class Actor(BaseActor):
     The actor has the following attributes, initialized or computed on demand
 
     """
-
     # default names for the actors
     defaultname = utils.NameSequence('object_0')
 
@@ -591,11 +577,13 @@ class Actor(BaseActor):
         BaseActor.__init__(self)
 
         # Check it is something we can draw
-        if not isinstance(obj, Mesh) and not isinstance(obj, Formex):
-            raise ValueError("Object is of type %s.\nCan only render Mesh, Formex and objects that can be converted to Formex" % type(obj))
+        if not isinstance(obj, (Mesh, Formex)):
+            raise ValueError(
+                f"Object is of type {type(obj)}. Can only render Mesh, Formex"
+                " and objects that can be converted to Formex")
         self.object = obj
 
-        if isinstance(obj, Mesh):  # should we store coords, elems and eltype?
+        if isinstance(obj, Mesh):
             coords = obj.coords.astype(float32)
             elems = obj.elems.astype(int32)
             eltype = obj.elName()
@@ -604,17 +592,13 @@ class Actor(BaseActor):
             coords = obj.coords.astype(float32)
             elems = None
             eltype = obj.eltype
-            #
-            # We always want an eltype for drawing
-            #
+            # We need an eltype for drawing
             if eltype is None:
                 if obj.nplex() <= 4:
                     # Set default eltype
                     eltype = ElementType.default[obj.nplex()]
-
                 else:
                     eltype = 'polygon'
-                    # raise ValueError("Drawing of Formex with undefined element type and plexitude > 4 is not supported yet")
 
         self.eltype = ElementType.get(eltype) if eltype != 'polygon' else None
 
@@ -674,11 +658,6 @@ class Actor(BaseActor):
             self._fcoords_fuse()
         return self._coords
 
-#
-#    def points(self):
-#        """Return the coords of the geometry as a 2D array"""
-#        return self.object.points()
-
 
     def bbox(self):
         try:
@@ -720,6 +699,9 @@ class Actor(BaseActor):
 
         This returns a 2D index in a single element. All elements
         should have compatible node numberings.
+
+        As an example, to draw quads as two triangles, faces could
+        return [[0,1,2], [2,3,0]]
         """
         if self._faces is None:
             if self.eltype is not None:
@@ -818,7 +800,6 @@ class Actor(BaseActor):
                 rendermode = self.mode
             else:
                 rendermode = canvas.rendermode
-            #print("RENDERMODE",rendermode)
             if rendermode == 'wireframe':
                 # Draw the colored edges
                 self._addEdges()
@@ -828,9 +809,8 @@ class Actor(BaseActor):
                 # Overlay the black edges (or not)
                 if rendermode.endswith('wire'):
                     self._addWires()
-        # ndim < 2
         else:
-            # Draw the colored faces
+            # Lines or points
             self._addFaces()
 
         #### CHILDREN ####
@@ -939,7 +919,6 @@ class Actor(BaseActor):
 
     def _addWires(self):
         """Add or remove the edges depending on rendering mode"""
-        #print("ADDWIRES")
         wiremode = pf.canvas.settings.wiremode
         elems = None
         if wiremode > 0 and self.edges is not None:
@@ -964,10 +943,12 @@ class Actor(BaseActor):
 
         if elems is not None and elems.size > 0:
             #print("ADDWIRES SIZE %s" % (elems.shape,))
-            wires = Drawable(self, subelems=elems, lighting=False, color=np.array(colors.black), opak=True, name=self.name+"_wires")
+            D = Drawable(self, name=self.name+"_wires",
+                         subelems=elems, lighting=False,
+                         color=saneColor(colors.black), opak=True)
             # Put at the front to make visible
             # ontop will not help, because we only sort actors
-            self.drawable.insert(0, wires)
+            self.drawable.insert(0, D)
 
 
     def highlighted(self):
@@ -1232,7 +1213,9 @@ class Actor(BaseActor):
 
     def __str__(self):
         keys = sorted(set(self.keys()) - set(('drawable',)))
-        s = utils.formatDict(utils.selectDict(self, keys))
+        d = utils.selectDict(self, keys)
+        showBuffers(d)
+        s = utils.formatDict(d)
         for i, d in enumerate(self.drawable):
             s += "\n** Drawable %s **\n" % i
             s += d.__str__()
@@ -1241,15 +1224,36 @@ class Actor(BaseActor):
 
 ########################################################################
 
+# TODO: these should be moved to polysurface
 
 def polygonFaceIndex(n):
-    i0 = (n-1) * np.ones(n-2, dtype=int)
-    i1 = np.arange(n-2)
+    """Return a selector to get triangle fan elements from polygon
+
+    Examples
+    --------
+    >>> polygonFaceIndex(5)
+    array([[0, 1, 2],
+           [0, 2, 3],
+           [0, 3, 4]])
+    """
+    i0 = np.zeros(n-2, dtype=at.Int)
+    i1 = np.arange(1, n-1, dtype=at.Int)
     i2 = i1+1
     return np.column_stack([i0, i1, i2])
 
 
 def polygonEdgeIndex(n):
+    """Return a selector to get edge elements from polygon
+
+    Examples
+    --------
+    >>> polygonEdgeIndex(5)
+    array([[0, 1],
+           [1, 2],
+           [2, 3],
+           [3, 4],
+           [4, 0]])
+    """
     i0 = np.arange(n)
     i1 = np.roll(i0, -1)
     return np.column_stack([i0, i1])
