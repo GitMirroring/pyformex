@@ -142,6 +142,13 @@ class Varray(object):
       [0 2]
     <BLANKLINE>
 
+    The internal data are 1-D arrays:
+
+    >>> print(Va.data)
+    [0 1 2 0 2 4 0 2]
+    >>> print(Va.ind)
+    [0 1 3 6 8]
+
     Other initialization methods resulting in the same Varray:
 
     >>> Vb = Varray(Va)
@@ -366,7 +373,7 @@ class Varray(object):
         return self.ind[i + 1] - self.ind[i]
 
 
-    def __getitem__(self, i):
+    def row(self, i):
         """Return the data for the row i.
 
         Parameters
@@ -379,9 +386,15 @@ class Varray(object):
         1-dim int array
             An array with the values of row i
 
+        Notes
+        -----
+        The same is obtained by simple indexing. See the examples.
+
         Examples
         --------
         >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
+        >>> print(Va.row(1))
+        [1 2]
         >>> print(Va[1])
         [1 2]
 
@@ -391,6 +404,89 @@ class Varray(object):
         if i < 0:
             i += self.nrows
         return self.data[self.ind[i]:self.ind[i + 1]]
+
+
+    def rowslice(self, i):
+        """Return a slice object for the row i.
+
+        Parameters
+        ----------
+        i: int
+            The index of the row to return.
+
+        Returns
+        -------
+        slice
+            A slice object representing the set of indices for row i
+
+        Examples
+        --------
+        >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
+        >>> print(Va.rowslice(2))
+        slice(3, 6, None)
+        >>> print(Va.data[Va.rowslice(2)])
+        [0 2 4]
+        """
+        return slice(self.ind[i], self.ind[i+1])
+
+
+    def index1d(self, i, j):
+        """Return the sequential index for the element with 2D index i,j
+
+        Parameters
+        ----------
+        i: int
+            The row index
+        j: int
+            The column index
+
+        Returns
+        -------
+        int
+            The sequential index corresponding with position (i,j).
+
+        Examples
+        --------
+        >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
+        >>> print(Va.index1d(2,2))
+        5
+        """
+        if j >= 0 and j < self.length(i):
+            return self.ind[i] + j
+        else:
+            raise IndexError("Index out of bounds")
+
+
+    def index2d(self, k):
+        """Return the 2D index for the element with sequential index k
+
+        Parameters
+        ----------
+        k: int
+            The sequential index in the flat array
+
+        Returns
+        -------
+        i: int
+            The row index of the element with sequential index k
+        j: int
+            The column index of the element with sequential index k
+
+        Examples
+        --------
+        >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
+        >>> print(Va.index2d(5))
+        (2, 2)
+        """
+        if k < 0 or k >= self.ind[-1]:
+            raise IndexError(
+                f"Varray: index {k} out of bounds [0, {self.ind[-1]})")
+        i = self.ind.searchsorted(k, side='right') - 1
+        j = k - self.ind[i]
+        return i, j
+
+
+    __getitem__ = row
 
 
     def __setitem__(self, i, data):
@@ -485,6 +581,29 @@ class Varray(object):
         return Varray([self[j] for j in sel])
 
 
+    # TODO: These could be removed and replace with index2d()[0/1]
+    # and put sel = self.index(sel) in index2d
+    def rowindex(self, sel):
+        """Return the rowindex for the elements flagged by selector sel.
+
+        sel is either a list of element numbers or a bool array with
+        length self.size
+        """
+        sel = self.index(sel)
+        return self.ind.searchsorted(sel, side='right') - 1
+
+
+    def colindex(self, sel):
+        """Return the column index for the elements flagged by selector sel.
+
+        sel is either a list of element numbers or a bool array with
+        length self.size
+        """
+        sel = self.index(sel)
+        ri = self.rowindex(sel)
+        return sel - self.ind[ri]
+
+
     def __iter__(self):
         """Return an iterator for the Varray"""
         self._row = 0
@@ -534,27 +653,6 @@ class Varray(object):
         return sel
 
 
-    def rowindex(self, sel):
-        """Return the rowindex for the elements flagged by selector sel.
-
-        sel is either a list of element numbers or a bool array with
-        length self.size
-        """
-        sel = self.index(sel)
-        return self.ind.searchsorted(sel, side='right') - 1
-
-
-    def colindex(self, sel):
-        """Return the column index for the elements flagged by selector sel.
-
-        sel is either a list of element numbers or a bool array with
-        length self.size
-        """
-        sel = self.index(sel)
-        ri = self.rowindex(sel)
-        return sel - self.ind[ri]
-
-
     def where(self, sel):
         """Return row and column index of the selected elements
 
@@ -564,16 +662,18 @@ class Varray(object):
         Returns a 2D array where the first column is the row index
         and the second column the corresponding column index of an
         element selected by sel
+
+        Examples
+        --------
+        >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
+        >>> Va.where([1,3,5,7])
+        array([[1, 0],
+               [2, 0],
+               [2, 2],
+               [3, 1]])
         """
-        return np.column_stack([self.rowindex(sel), self.colindex(sel)])
-
-
-    def index1d(self, i, j):
-        """Return the sequential index for the element with 2D index i,j"""
-        if j >= 0 and j < self.length(i):
-            return self.ind[i] + j
-        else:
-            raise IndexError("Index out of bounds")
+        #return np.column_stack([self.rowindex(sel), self.colindex(sel)])
+        return np.row_stack([self.index2d(i) for i in self.index(sel)])
 
 
     def sorted(self):
@@ -590,8 +690,31 @@ class Varray(object):
         return Varray([sorted(row) for row in self])
 
 
+    def roll(self, shift):
+        """Roll the elements row by row.
+
+        Parameters
+        ----------
+        shift: int
+            The number of places by which elements are shifted. Positive
+            values shift to the right.
+
+        Returns
+        -------
+        Varray
+            A Varray containing on each row the entries from the input
+            Varray shifted ofter the specified number of places.
+
+        Examples
+        --------
+        >>> Varray([[0], [0, 1, 2, 3], [0, 2, 4]]).roll(1)
+        Varray([[0], [3, 0, 1, 2], [4, 0, 2]])
+        """
+        return Varray([np.roll(row, shift) for row in self])
+
+
     def removeFlat(self, ind):
-        """Remove the nelement with flat index i
+        """Remove the element with flat index i
 
         Parameters
         ----------
@@ -787,6 +910,40 @@ class Varray(object):
         return s
 
 
+    @classmethod
+    def fromArrays(clas, arrays):
+        return arrays2Varray(arrays)
+
+
+def arrays2Varray(arrays):
+    """Concatenate a list of 2D int arrays into a Varray
+
+    Examples
+    --------
+    >>> VA = arrays2Varray([
+    ...     [[1,1], [2,2]],
+    ...     [[3,3,3], [4,4,4]],
+    ...     [[5,5], [6,6], [7,7]],
+    ... ])
+    >>> print(VA)
+    Varray (7,3)
+      [1 1]
+      [2 2]
+      [3 3 3]
+      [4 4 4]
+      [5 5]
+      [6 6]
+      [7 7]
+    """
+    arrays = [at.checkArray(a, ndim=2, kind='i') for a in arrays]
+    indices = [np.arange(a.shape[0]) * a.shape[1] for a in arrays]
+    lengths = [a.size for a in arrays]
+    offsets = at.cumsum0(lengths)
+    data = np.concatenate([a.flat for a in arrays])
+    indices = np.concatenate([i + o for i,o in zip(indices, offsets)])
+    return Varray(data,indices)
+
+
 def graphColors(adj):
     """Colorizes all nodes of a graph using Welsh-Powell algorithm.
 
@@ -825,6 +982,5 @@ def graphColors(adj):
                 colors[i] = color
                 break
     return colors
-
 
 # End

@@ -1650,7 +1650,7 @@ def polygonVectorPairs(x):
     -------
     vec1: float array (nel, nplex, 3)
         The vectors from each vertex to the previous vertex in the polygon.
-    vec1: float array (nel, nplex, 3)
+    vec2: float array (nel, nplex, 3)
         The vectors from each vertex to the next vertex in the polygon.
 
     Examples
