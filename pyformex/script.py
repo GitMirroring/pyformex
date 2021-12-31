@@ -894,14 +894,7 @@ def mkdir(path, clear=False, new=False):
             shutil.rmtree(str(path))
         else:
             path.unlink()
-    if sys.hexversion >= 0x03040100:
-        os.makedirs(path, exist_ok=not new)
-    else:
-        try:
-            path.mkdir(parents=True, exist_ok=False)
-        except OSError:
-            if not path.is_dir():
-                raise
+    os.makedirs(path, exist_ok=not new)
     return path
 
 

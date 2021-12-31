@@ -62,6 +62,7 @@ import sys
 import smtplib
 import socket
 import getpass
+from email.message import EmailMessage
 
 ################### global data ##################################
 
@@ -70,17 +71,6 @@ user = getpass.getuser()
 mail = os.environ.get('MAIL', "%s@%s" % (user, host))
 
 ################### mail access ##################################
-
-
-if sys.hexversion < 0x03000000:
-    # Python 2.x
-    from email.Message import Message as EmailMessage
-    userInput = raw_input  # noqa: F821   does not exist in Python3
-else:
-    # Python 3.x
-    from email.message import EmailMessage
-    userInput = input
-
 
 def message(sender='', to='', cc='', subject='', text=''):
     """Create an email message
@@ -135,7 +125,7 @@ def input_message(prompt=True):
     sender = ''
     while True:
         try:
-            s = userInput()
+            s = input()
             slower = s[:5].lower()
             if slower.startswith('to:'):
                 to.append(s[3:])
@@ -163,7 +153,7 @@ if __name__ == '__main__':
         msg = message(sender, to, cc, subj, msg)
         print("\n\n    Email message:")
         print(msg)
-        if userInput('\n    Shall I send the email now? (y/n)') == 'y':
+        if input('\n    Shall I send the email now? (y/n)') == 'y':
             sendmail(msg, sender, to)
             print("Mail has been sent!")
         else:
