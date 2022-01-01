@@ -89,6 +89,7 @@ import tempfile
 import time
 import random
 import types
+from functools import wraps
 
 import pyformex as pf
 from pyformex import Path
@@ -105,6 +106,81 @@ shuffle = random.shuffle
 # Some regular expressions
 _re_digits = re.compile(r'(\d+)')
 _re_filedesc = re.compile(r'.*\((.*)\).*')
+
+
+### Decorators ###
+
+def memoize(func):
+    """Remember the result of an instance method call.
+
+    This is a decorator function that saves the result of an instance
+    method call into the instance.
+    Subsequent uses of the property will return the result from
+    memory instead of recomputing it.
+
+    Note
+    ----
+    If the decorated function has no arguments other than self, this
+    decorator can be stacked with @property to create a cached property.
+
+    Examples
+    --------
+    We create a class with a single method, returning a list of 10
+    random ints in the range from 0 to 20. The method's result is
+    memoized.
+    >>> class C:
+    ...     @memoize
+    ...     def random_ints(self):
+    ...         print("Computing random ints")
+    ...         return [random.randint(0,20) for i in range(10)]
+
+    We create an instance and call the random_ints method.
+
+    >>> c = C()
+    >>> a = c.random_ints()
+    Computing random ints
+    >>> print(len(a), min(a) >= 0, max(a) <= 20)
+    10 True True
+
+    When call the random_ints method again, the method is not actually
+    executed, but the memoized values are returned, so they are the same
+    as the previous.
+
+    >>> b = c.random_ints()
+    >>> print(len(b), a == b)
+    10 True
+
+    If we create another instance, we get other values, because the
+    memoizing is done per instance.
+
+    >>> b = C().random_ints()
+    Computing random ints
+    >>> print(len(b), a == b)
+    10 False
+
+    The results are stored in the _memory attribute. They can be deleted
+    to force recomputation.
+
+    >>> print(c._memory)
+    {'random_ints': [...]}
+    """
+    @wraps(func)
+    def wrapper(self, *args, **kargs):
+        key = func.__name__
+        if args:
+            key += str(args)
+        if kargs:
+            key += str(kargs)
+        try:
+            # if result is in memory, return it
+            res = self._memory[key]
+        except (AttributeError, KeyError):
+            # compute and memoize result
+            if not hasattr(self, '_memory'):
+                self._memory = {}
+            self._memory[key] = res = func(self, *args, **kargs)
+        return res
+    return wrapper
 
 
 ######### WARNINGS ##############
