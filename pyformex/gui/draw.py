@@ -2023,24 +2023,37 @@ def drawFreeEdges(M, color='black'):
     return draw(B, color=color, nolight=True)
 
 
-def drawNumbers(G, numbers=None, color='black', trl=None, offset=0, prefix='', ontop=None, **kargs):
+def drawNumbers(G, numbers=None, color='black', trl=None, offset=0, prefix='', ontop=None, fuse=False, **kargs):
     """Draw numbers on all elements of a Geometry G.
 
-    Parameters:
-
-    - `G`: Geometry like (Coords, Formex, Mesh)
-    - `numbers`: int array of length F.nelems(). If not specified,
-      the range from 0 to F.nelems()-1 is used.
-    - `color`: color to be used in drawing the numbers.
-    - `trl`: If unspecified, the numbers are drawn at the centroids of
-      the elements. A translation (x,y,z) may be given to put the numbers
-      out of the centroids, e.g. to put them in front of the objects to
-      make them visible, or to allow to view a mark at the centroids.
-    - `offset`: int. If specified, this value is added to the numbers. This is
-      an easy ways to compare the drawing with systems using base 1 numbering.
-    - `prefix`: string. If specified, it is added before every drawn number.
-
-    Other parameters are passed to the :func:`drawMarks` function.
+    Parameters
+    ----------
+    G: Coords | Geometry
+        A Coords or Geometry (or any class having a 'centroids' method that
+        returns a Coords. Specifies the coordinates of the points where the
+        numbers are drawn.
+    numbers: int :term:`array_like`, optional
+        The numbers to be drawn at the points of G
+        An int array of length G.nelems(). If not specified, the range from
+        0 to G.nelems()-1 is used.
+    color: :term:`color_like`, optional
+        The color to be used for drawing the numbers. Default is the
+        current foreground color.
+    trl: :term:`vector_like`, optional
+        If provided, the drawing positions are the centroids of G translated
+        over this vector.
+    offset: int, optional
+        If provided, this constant value is added to the numbers.
+        This can e.g. be used to create an image for comparison with
+        systems using base 1 numbering.
+    prefix: str, optional
+        If provided, this string is prepended to every drawn number.
+    fuse: bool, optional
+        If True, the drawing positions from G will be fused, and numbers
+        for the fused nodes will be collected in a single string.
+    kargs: optional
+        Other keywork parameters are passed to the :func:`drawMarks` function
+        for doing the real work.
 
     """
     if ontop is None:
@@ -2054,7 +2067,13 @@ def drawNumbers(G, numbers=None, color='black', trl=None, offset=0, prefix='', o
     X = X.reshape(-1, 3)
     if numbers is None:
         numbers = np.arange(X.shape[0])
-    return drawMarks(X, numbers+offset, color=color, prefix=prefix, ontop=ontop, **kargs)
+    if offset:
+        numbers = numbers + offset
+    if fuse:
+        X, ind = X.fuse()
+        ind = Varray(ind.reshape(-1,1)).inverse()
+        numbers = [','.join([str(i) for i in row]) for row in ind]
+    return drawMarks(X, numbers, color=color, prefix=prefix, ontop=ontop, **kargs)
 
 
 def drawPropNumbers(F, **kargs):
