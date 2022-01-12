@@ -75,6 +75,7 @@ by default, but provides methods to sort them when needed.
 import numpy as np
 
 from pyformex import arraytools as at
+from pyformex import utils
 
 
 class Varray(object):
@@ -135,7 +136,7 @@ class Varray(object):
     The Varray prints in a user-friendly format:
 
     >>> print(Va)
-    Varray (4,3)
+    Varray (4, (1, 3))
       [0]
       [1 2]
       [0 2 4]
@@ -167,7 +168,7 @@ class Varray(object):
     Show info about the Varray
 
     >>> print(Va.nrows, Va.width, Va.shape)
-    4 3 (4, 3)
+    4 (1, 3) (4, 3)
     >>> print(Va.size, Va.lengths)
     8 [1 2 3 2]
 
@@ -206,12 +207,12 @@ class Varray(object):
     Select takes multiple rows using indices or bool:
 
     >>> print(Va.select([1,3]))
-    Varray (2,2)
+    Varray (2, (2, 2))
       [1 2]
       [0 2]
     <BLANKLINE>
     >>> print(Va.select(Va.lengths==2))
-    Varray (2,2)
+    Varray (2, (2, 2))
       [1 2]
       [0 2]
     <BLANKLINE>
@@ -226,20 +227,8 @@ class Varray(object):
     [0 2]
 
     >>> print(Varray())
-    Varray (0,0)
+    Varray (0, (0, 0))
     <BLANKLINE>
-
-    >>> L,R = Va.sameLength()
-    >>> print(L)
-    [1 2 3]
-    >>> print(R)
-    [array([0]), array([1, 3]), array([2])]
-    >>> for a in Va.split():
-    ...     print(a)
-    [[0]]
-    [[1 2]
-     [0 2]]
-    [[0 2 4]]
 
     """
     # REMOVED
@@ -264,7 +253,6 @@ class Varray(object):
         if isinstance(data, Varray):
             self.data = data.data
             self.ind = data.ind
-            self.width = data.width
             self._row = 0
             return
 
@@ -290,7 +278,8 @@ class Varray(object):
                     i += data[i] + 1
                 # create indices and remove row lengths from data
                 ind = at.cumsum0(rowlen)
-                data = np.delete(data, ind[:-1] + np.arange(len(rowlen)))
+                if size > 0:
+                    data = np.delete(data, ind[:-1] + np.arange(len(rowlen)))
             else:
                 # ind holds the indices of the row starts
                 ind = at.checkArray(ind, kind='i', ndim=1)
@@ -318,9 +307,7 @@ class Varray(object):
         # Store the data
         self.data = data
         self.ind = ind
-        # We also store the width because it is often needed and
-        # may be expensive to compute
-        self.width = max(self.lengths) if len(self.lengths) > 0 else 0
+        self._memory = {}
         # And the current row, for use in iterators
         self._row = 0
 
@@ -345,6 +332,25 @@ class Varray(object):
         return len(self.ind) - 1
 
 
+    @property
+    @utils.memoize
+    def width(self):
+        utils.warn("varray_width")
+        l = self.lengths
+        if len(l) > 0:
+            return l.min(), l.max()
+        else:
+            return 0,0
+
+    @property
+    def minwidth(self):
+        return self.width[0]
+
+    @property
+    def maxwidth(self):
+        return self.width[1]
+
+
     def __len__(self):
         """Return the number of rows in the Varray"""
         return len(self.ind) - 1
@@ -359,7 +365,7 @@ class Varray(object):
     @property
     def shape(self):
         """Return a tuple with the number of rows and maximum row length"""
-        return (self.nrows, self.width)
+        return (self.nrows, self.maxwidth)
 
 
     @property
@@ -428,6 +434,25 @@ class Varray(object):
         [0 2 4]
         """
         return slice(self.ind[i], self.ind[i+1])
+
+
+    def rowlimits(self):
+        """Generator for row slice limits
+
+        Examples
+        --------
+        >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
+        >>> for row in Va.rowlimits():
+        ...     print(row)
+        (0, 1)
+        (1, 3)
+        (3, 6)
+        (6, 8)
+        """
+        i = 0
+        while i < self.nrows:
+            yield self.ind[i], self.ind[i+1]
+            i += 1
 
 
     def index1d(self, i, j):
@@ -508,7 +533,7 @@ class Varray(object):
         >>> Va[2] = [1,3,5]
         >>> Va[3][1] = 1
         >>> print(Va)
-        Varray (4,3)
+        Varray (4, (1, 3))
           [0]
           [0 0]
           [1 3 5]
@@ -581,7 +606,7 @@ class Varray(object):
         return Varray([self[j] for j in sel])
 
 
-    # TODO: These could be removed and replace with index2d()[0/1]
+    # TODO: These could be removed and replaced with index2d()[0/1]
     # and put sel = self.index(sel) in index2d
     def rowindex(self, sel):
         """Return the rowindex for the elements flagged by selector sel.
@@ -756,7 +781,7 @@ class Varray(object):
         >>> va = Varray([[0],[2,1],[4,0,2],[0,2]])
         >>> va.sort()
         >>> print(va)
-        Varray (4,3)
+        Varray (4, (1, 3))
           [0]
           [1 2]
           [0 2 4]
@@ -770,25 +795,52 @@ class Varray(object):
     def toArray(self):
         """Convert the Varray to a 2D array.
 
-        Returns a 2D array with shape (self.nrows,self.width), containing
+        Returns a 2D array with shape (self.nrows,self.maxwidth), containing
         the row data of the Varray.
         Rows which are shorter than width are padded at the start with
         values -1.
+
+        Examples
+        --------
+        >>> Varray([[0],[2,1],[4,0,2],[0,2]]).toArray()
+        array([[-1, -1,  0],
+               [-1,  2,  1],
+               [ 4,  0,  2],
+               [-1,  0,  2]])
+        >>> Varray([[0,3],[2,1],[4,0],[0,2]]).toArray()
+        array([[0, 3],
+               [2, 1],
+               [4, 0],
+               [0, 2]])
         """
-        a = -np.ones((self.nrows, self.width), dtype=at.Int)
-        for i, r in enumerate(self):
-            if len(r) > 0:
-                a[i, -len(r):] = r
+        if self.minwidth == self.maxwidth:
+            a = self.data.reshape(self.nrows, self.maxwidth)
+        else:
+            a = -np.ones((self.nrows, self.maxwidth), dtype=at.Int)
+            for i, r in enumerate(self):
+                if len(r) > 0:
+                    a[i, -len(r):] = r
         return a
 
 
     def sameLength(self):
         """Groups the rows according to their length.
 
-        Returns a tuple of two lists (lengths,rows):
+        Returns
+        -------
+        lengths: list
+            the sorted unique row lengths
+        rows: list
+            the indices of the rows having the corresponding length.
 
-        - lengths: the sorted unique row lengths,
-        - rows: the indices of the rows having the corresponding length.
+        Examples
+        --------
+        >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
+        >>> L,R = Va.sameLength()
+        >>> print(L)
+        [1 2 3]
+        >>> print(R)
+        [array([0]), array([1, 3]), array([2])]
         """
         lens = self.lengths
         ulens = np.unique(lens)
@@ -798,8 +850,22 @@ class Varray(object):
     def split(self):
         """Split the Varray into 2D arrays.
 
-        Returns a list of 2D arrays with the same number
-        of columns and the indices in the original Varray.
+        Returns
+        -------
+        list
+            A list of 2D arrays where all the rows of VA with the same number
+        of columns are collected. The list is sorted in order of increasing
+        number of columns.
+
+        Examples
+        --------
+        >>> Va = Varray([[0],[1,2],[0,2,4],[0,2]])
+        >>> for a in Va.split():
+        ...     print(a)
+        [[0]]
+        [[1 2]
+         [0 2]]
+        [[0 2 4]]
         """
         return [self.select(ind).toArray() for ind in self.sameLength()[1]]
 
@@ -845,18 +911,18 @@ class Varray(object):
         >>> b = a.inverse()
         >>> c = b.inverse()
         >>> print(a,b,c)
-        Varray (4,2)
+        Varray (4, (1, 2))
           [0 1]
           [2 0]
           [1 2]
           [4]
-         Varray (5,2)
+         Varray (5, (0, 2))
           [0 1]
           [0 2]
           [1 2]
           []
           [3]
-         Varray (4,2)
+         Varray (4, (1, 2))
           [0 1]
           [0 2]
           [1 2]
@@ -864,7 +930,7 @@ class Varray(object):
         <BLANKLINE>
         >>> a = Varray([[-1,0,1],[0,2,-1],[2,1,1],[3,-2,0]])
         >>> print(a.inverse())
-        Varray (4,3)
+        Varray (4, (1, 3))
           [0 1 3]
           [0 2 2]
           [1 2]
@@ -904,44 +970,73 @@ class Varray(object):
 
     def __str__(self):
         """Nicely print the Varray"""
-        s = f"{self.__class__.__name__} ({self.nrows},{self.width})\n"
+        s = f"{self.__class__.__name__} ({self.nrows}, {self.width})\n"
         for row in self:
             s += '  ' + row.__str__() + '\n'
         return s
 
 
     @classmethod
+    def concatenate(clas, varrays):
+        """Concatenate a list of Varrays to a single Varray.
+
+        Parameters
+        ----------
+        varrays: list of Varray
+            The list of Varrays to concatenate.
+
+        Returns
+        -------
+        Varray
+            The concatenated Varrays.
+
+        Examples
+        --------
+        >>> VA0 = Varray([[0,1],[2,3,4]])
+        >>> VA1 = Varray([[5,6]])
+        >>> VA2 = Varray([[7,8],[9]])
+        >>> VA = Varray.concatenate([VA0,VA1,VA2])
+        >>> print(VA)
+        Varray (5, (1, 3))
+          [0 1]
+          [2 3 4]
+          [5 6]
+          [7 8]
+          [9]
+        """
+        data = np.concatenate([va.data for va in varrays])
+        ind = at.cumsum0(np.concatenate([va.lengths for va in varrays]))
+        return Varray(data, ind=ind)
+
+
+    @classmethod
     def fromArrays(clas, arrays):
-        return arrays2Varray(arrays)
+        """Concatenate a list of 2D int arrays into a Varray
 
-
-def arrays2Varray(arrays):
-    """Concatenate a list of 2D int arrays into a Varray
-
-    Examples
-    --------
-    >>> VA = arrays2Varray([
-    ...     [[1,1], [2,2]],
-    ...     [[3,3,3], [4,4,4]],
-    ...     [[5,5], [6,6], [7,7]],
-    ... ])
-    >>> print(VA)
-    Varray (7,3)
-      [1 1]
-      [2 2]
-      [3 3 3]
-      [4 4 4]
-      [5 5]
-      [6 6]
-      [7 7]
-    """
-    arrays = [at.checkArray(a, ndim=2, kind='i') for a in arrays]
-    indices = [np.arange(a.shape[0]) * a.shape[1] for a in arrays]
-    lengths = [a.size for a in arrays]
-    offsets = at.cumsum0(lengths)
-    data = np.concatenate([a.flat for a in arrays])
-    indices = np.concatenate([i + o for i,o in zip(indices, offsets)])
-    return Varray(data,indices)
+        Examples
+        --------
+        >>> VA = Varray.fromArrays([
+        ...     [[1,1], [2,2]],
+        ...     [[3,3,3], [4,4,4]],
+        ...     [[5,5], [6,6], [7,7]],
+        ... ])
+        >>> print(VA)
+        Varray (7, (2, 3))
+          [1 1]
+          [2 2]
+          [3 3 3]
+          [4 4 4]
+          [5 5]
+          [6 6]
+          [7 7]
+        """
+        arrays = [at.checkArray(a, ndim=2, kind='i') for a in arrays]
+        indices = [np.arange(a.shape[0]) * a.shape[1] for a in arrays]
+        lengths = [a.size for a in arrays]
+        offsets = at.cumsum0(lengths)
+        data = np.concatenate([a.flat for a in arrays])
+        indices = np.concatenate([i + o for i,o in zip(indices, offsets)])
+        return Varray(data,indices)
 
 
 def graphColors(adj):

@@ -88,6 +88,10 @@ golden_ratio = 0.5 * (1.0 + sqrt(5.))
 ###########################################################
 
 
+where_1d = np.flatnonzero
+where_nd = np.nonzero
+
+
 def isInt(obj):
     """Test if an object is an integer number.
 
@@ -405,7 +409,7 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
                 f"Nonmatching size: expected {size}, got {a.size}")
     if shape is not None:
         shape = np.asarray(shape)
-        w = np.where(shape >= 0)[0]
+        w = where_1d(shape >= 0)
         if (np.asarray(a.shape)[w] != shape[w]).any():
             raise ValueError(
                 f"Nonmatching shape: expected {shape}, got {a.shape}")
@@ -556,14 +560,15 @@ def growAxis(a, add, axis=-1, fill=0):
     Parameters
     ----------
     a: :term:`array_like`
-        The array in which to extend n axis.
+        The array in which to extend an axis.
     add: int
         The length over which the specified axis should grow.
         If add<=0, the array is returned unchanged.
     axis: int
         Position of the target axis in the array. Default is last (-1).
-    fill: int or float
+    fill: int | float | None
         Value to set the new elements along the grown axis to.
+        If None, the value is undefined.
 
     Returns
     -------
@@ -600,9 +605,13 @@ def growAxis(a, add, axis=-1, fill=0):
     if add <= 0:
         return a
     else:
-        missing = list(a.shape)
-        missing[axis] = add
-        return np.concatenate([a, fill * np.ones(missing, dtype=a.dtype)], axis=axis)
+        pad_width = [(0,0)] * a.ndim
+        pad_width[axis] = (0,add)
+        if fill is None:
+            res = np.pad(a, pad_width, method='empty')
+        else:
+            res = np.pad(a, pad_width, constant_values=fill)
+        return res
 
 
 def resizeAxis(a, length, axis=-1):
@@ -2738,18 +2747,27 @@ def solveMany(A, B):
 
     Examples
     --------
-    This example creates random systems and random values for the variables,
-    then computes the right hand sides, and solves the equations. Finally
-    the found solution is compared with the original values of the unknowns.
+    This example creates random systems of linear equations and random values
+    for the unknown variables, then computes the right hand sides, and solves
+    the equations. Finally the found solution is compared with the original
+    values of the unknowns.
+    In rare cases however, one of the randomly generated systems may be
+    (nearly) singular, and the solution will not match the preset values.
+    In that case we repeat the process, and the change of having a failure
+    again is extermely small.
 
     >>> def solveRandom(nsys, ndof, nrhs):
     ...     A = np.random.rand(nsys, ndof, ndof)
+    ...     for i in range(nsys):
+    ...         if abs(np.linalg.det(A[i])) < 1.e-4:
+    ...             A[i] = np.random.rand(ndof, ndof)
     ...     X = np.random.rand(nsys, ndof, nrhs)
     ...     B = np.stack([np.dot(a,x) for a,x in zip(A,X)])
     ...     Y = solveMany(A,B)
     ...     return np.allclose(X,Y,atol=1.e-2)
     >>> nsys, nrhs = 10, 5
-    >>> print([solveRandom(nsys,ndof,nrhs) for ndof in [1,2,3,4]])
+    >>> ok =[solveRandom(nsys,ndof,nrhs) for ndof in [1,2,3,4]]
+    >>> print(ok)
     [True, True, True, True]
     """
     B = checkArray(B, ndim=3, kind='f', allow='i')
@@ -2940,7 +2958,7 @@ def cubicEquation(a, b, c, d):
 #########################
 
 
-def renumberIndex(index):
+def renumberIndex(index, order='val'):
     """Renumber an index sequentially.
 
     Given a one-dimensional integer array with only non-negative values,
@@ -2955,6 +2973,8 @@ def renumberIndex(index):
     ----------
     index: 1-dim int :term:`array_like`
         Array with non-negative integer values.
+    order: 'val' | 'pos'
+        Determines
 
     Returns
     -------
@@ -2969,16 +2989,28 @@ def renumberIndex(index):
 
     Examples
     --------
-    >>> renumberIndex([0,5,2,2,6,0])
+    >>> ind = [0,5,2,2,6,0]
+    >>> old = renumberIndex(ind)
+    >>> old
+    array([0, 2, 5, 6])
+    >>> new = inverseUniqueIndex(old)
+    >>> new
+    array([ 0, -1,  1, -1, -1,  2,  3])
+    >>> new[ind]
+    array([0, 2, 1, 1, 3, 0])
+    >>> old = renumberIndex(ind, 'pos')
+    >>> old
     array([0, 5, 2, 6])
-    >>> inverseUniqueIndex(renumberIndex([0,5,2,2,6,0]))[[0,5,2,2,6,0]]
+    >>> new = inverseUniqueIndex(old)
+    >>> new
+    array([ 0, -1,  2, -1, -1,  1,  3])
+    >>> new[ind]
     array([0, 1, 2, 2, 3, 0])
-
     """
     un, pos = np.unique(index, True)
-    srt = pos.argsort()
-    old = un[srt]
-    return old
+    if order == 'pos':
+        un = un[pos.argsort()]
+    return un
 
 
 def inverseUniqueIndex(index):
@@ -3027,7 +3059,7 @@ def inverseUniqueIndex(index):
     return inv
 
 
-def renumberClusters(index):
+def renumberClusters(index, order='val'):
     """Renumber clusters of int values.
 
     This is like renumberIndex but returns the fully renumbered set
@@ -3035,10 +3067,10 @@ def renumberClusters(index):
 
     Examples
     --------
-    >>> renumberClusters([2,4,3,2,4,0,3])
-    array([0, 1, 2, 0, 1, 3, 2])
+    >>> renumberClusters([2,6,3,2,6,0,3])
+    array([1, 3, 2, 1, 3, 0, 2])
     """
-    return inverseUniqueIndex(renumberIndex(index))[index]
+    return inverseUniqueIndex(renumberIndex(index, order=order))[index]
 
 
 def cumsum0(a):
@@ -3058,6 +3090,8 @@ def cumsum0(a):
     Examples
     --------
     >>> cumsum0([2,4,3])
+    array([0, 2, 6, 9])
+    >>> cumsum0(np.array([2,4,3]))
     array([0, 2, 6, 9])
 
     A common use case is when concatenating some blocks of different length.
@@ -3079,7 +3113,7 @@ def cumsum0(a):
     6:7 = [6]
     7:10 = [7 8 9]
     """
-    return np.cumsum([0]+a)
+    return np.concatenate([[0], np.cumsum(a)])
 
 
 def multiplicity(a):
@@ -3140,7 +3174,7 @@ def subsets(a):
     >>> print(val)
     [0 1 3 4]
     >>> print(ind)
-    Varray (4,4)
+    Varray (4, (1, 4))
       [0]
       [1 4]
       [3 6 8 9]
@@ -3158,7 +3192,7 @@ def subsets(a):
     from pyformex.varray import Varray
     a = checkArray(a, ndim=1, kind='i')
     val = np.unique(a)
-    ind = Varray([np.where(a==v)[0] for v in val])
+    ind = Varray([where_1d(a==v) for v in val])
     return val, ind
 
 
@@ -3401,11 +3435,11 @@ def minroll(a):
     """
     a = checkArray(a, ndim=1)
     m = np.argmin(a)
-    w = np.where(a==a[m])[0]
+    w = where_1d(a==a[m])
     m = w[0]
     for k in w[1:]:
         d = np.roll(a, -m) - np.roll(a, -k)
-        u = np.where(d!=0)[0]
+        u = where_1d(d!=0)
         if len(u) > 0 and d[u[0]] > 0:
             m = k
     return m
@@ -3581,8 +3615,7 @@ def equalRows(a, permutations='none'):
     """
     from pyformex import varray
     ind, ok = findEqualRows(a, permutations=permutations)
-    w = np.where(ok)[0]
-    return varray.Varray(ind, w)
+    return varray.Varray(ind, where_1d(ok))
 
 
 def uniqueRows(a, permutations='none'):
@@ -3903,7 +3936,7 @@ def findAll(target, values):
     >>> print(findAll(gid,values))
     [array([1, 2, 5]), array([0]), array([3, 4])]
     """
-    return [np.where(target==i)[0] for i in values]
+    return [where_1d(target==i) for i in values]
 
 
 def groupArgmin(val, gid):
@@ -3980,7 +4013,7 @@ def collectRowsByColumnValue(a, col):
     edgset = np.unique(a[:, col])
     d = {}
     for e in edgset:
-        d[e] = np.where(a[:, col]==e)[0]
+        d[e] = where_1d(a[:, col]==e)
     return d
 
 
@@ -4420,63 +4453,71 @@ def histogram2(a, bins, range=None):
 
     Example
     -------
-    >>> hist,ind,bins = histogram2([1,2,3,4,2,3,1],[1,2,3,4,5])
+    >>> hist,ind,bins = histogram2([1,2,3,4,3,2,3,1],[1,2,3,4,5])
     >>> print(hist)
-    [2 2 2 1]
-    >>> for i in ind: print(i)
-    [0 6]
-    [1 4]
-    [2 5]
-    [3]
+    [2 2 3 1]
+    >>> print(ind)
+    Varray (4, (1, 3))
+      [0 7]
+      [1 5]
+      [2 4 6]
+      [3]
     >>> print(bins)
     [1 2 3 4 5]
-    >>> hist,bins = np.histogram([1,2,3,4,2,3,1],5)
+    >>> hist,bins = np.histogram([[1,2,3,4],[3,2,3,1]],5)
     >>> print(hist)
-    [2 2 0 2 1]
-    >>> hist,ind,bins = histogram2([1,2,3,4,2,3,1],5)
+    [2 2 0 3 1]
+    >>> print(bins)
+    [1.  1.6 2.2 2.8 3.4 4. ]
+    >>> hist,ind,bins = histogram2([1,2,3,4,3,2,3,1],5)
     >>> print(hist)
-    [2 2 0 2 1]
-    >>> for i in ind: print(i)
-    [0 6]
-    [1 4]
-    []
-    [2 5]
-    [3]
+    [2 2 0 3 1]
+    >>> print(bins)
+    [1.  1.6 2.2 2.8 3.4 4. ]
+    >>> print(ind)
+    Varray (5, (0, 3))
+      [0 7]
+      [1 5]
+      []
+      [2 4 6]
+      [3]
     """
+    from pyformex.varray import Varray
     a = np.asarray(a)
-    if np.iterable(bins):
-        bins = np.asarray(bins)
-        if (np.diff(bins) < 0).any():
-            raise ValueError("`bins` must increase monotonically.")
-    else:
-        if not isInt(bins) or bins < 1:
-            raise ValueError("`bins` should be a positive integer.")
-        if range is None:
-            if a.size == 0:
-                # handle empty arrays. Can't determine range, so use 0-1.
-                range = (0, 1)
-            else:
-                range = (a.min(), a.max())
+    # if np.iterable(bins):
+    #     bins = np.asarray(bins)
+    #     if (np.diff(bins) < 0).any():
+    #         raise ValueError("`bins` must increase monotonically.")
+    # else:
+    #     if not isInt(bins) or bins < 1:
+    #         raise ValueError("`bins` should be a positive integer.")
+    #     if range is None:
+    #         if a.size == 0:
+    #             # handle empty arrays. Can't determine range, so use 0-1.
+    #             range = (0, 1)
+    #         else:
+    #             range = (a.min(), a.max())
 
-            mn, mx = [mi+0.0 for mi in range]
-            if mn == mx:
-                mn -= 0.5
-                mx += 0.5
-                bins = 1
+    #         mn, mx = [mi+0.0 for mi in range]
+    #         if mn == mx:
+    #             mn -= 0.5
+    #             mx += 0.5
+    #             bins = 1
 
-        else:
-            mn, mx = range
-            if mn >= mx:
-                raise ValueError('max must be larger than min in `range` parameter.')
-        bins = np.linspace(mn, mx, bins+1, endpoint=True)
+    #     else:
+    #         mn, mx = range
+    #         if mn >= mx:
+    #             raise ValueError('max must be larger than min in `range` parameter.')
+    #     bins = np.linspace(mn, mx, bins+1, endpoint=True)
 
-        # Make sure to include the right edge of the last bin
-        mx = bins[-1]
-        bins[-1] = np.nextafter(mx, mx+0.5)
-
+    #     # Make sure to include the right edge of the last bin
+    #     mx = bins[-1]
+    #     bins[-1] = np.nextafter(mx, mx+0.5)
+    bins = np.histogram_bin_edges(a, bins, range)
+    bins[-1] = np.nextafter(bins[-1], bins[-1]+0.5)
     d = np.digitize(a, bins)
-    ind = [np.where(d==i)[0] for i in np.arange(1, len(bins))]
-    hist = np.asarray([i.size for i in ind])
+    ind = Varray([where_1d(d==i) for i in np.arange(1, len(bins))])
+    hist = ind.lengths
     return hist, ind, bins
 
 
