@@ -45,7 +45,7 @@ def test_Varray_init():
     """Check proper initialization of Varray"""
     assert (Va.data == data).all()
     assert (Va.data[Va.ind[:-1]] == [ d[0] for d in vdata]).all()
-    assert Va.width == max(lens)
+    assert Va.width == (min(lens), max(lens))
     assert Ve.shape == (0,0)
 
 
