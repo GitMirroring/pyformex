@@ -296,6 +296,7 @@ def run_doctest(modules):
     numpy.set_printoptions(precision=2, suppress=True)
     from pyformex import arraytools
     numpy.set_string_function(arraytools.array2str)
+    pf.doctest = True
     # safe_verbosityset verbosity to 0
     #pf.options.verbose = 0
     # This has to be run from parentdir

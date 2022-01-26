@@ -61,6 +61,7 @@ from pyformex.colors import *
 from pyformex.coords import *
 from pyformex.formex import *
 from pyformex.mesh import Mesh
+from pyformex.polygons import Polygons
 from pyformex.olist import List
 from pyformex.varray import Varray
 from pyformex.connectivity import Connectivity
@@ -152,28 +153,22 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
         res = fileread.readPGF(filename)
 
     elif filetype in ['obj', 'off', 'ply'] and target != 'surface':
-        reader = {'obj':fileread.readOBJ,
-                  'off':fileread.readOFF,
-                  'ply':fileread.readPLY,
-                  }[filetype]
-        coords, elems = reader(filename, mplex=kargs.get('mplex',None))
-        coords = Coords(coords)
-        name = next(utils.autoName(Mesh))
-        for nplex in elems:
-            if nplex <= 4:
-                els = Elems(elems[nplex], eltype=None)
-                mesh = Mesh(coords, els)
-                res[f"{name}-{mesh.elems.eltype}"] = mesh
-            else:
-                pf.verbose(1, f"Skipping {elems[nplex].shape[0]}"
-                           f" elements of plexitude {nplex}")
+        reader = getattr(fileread, 'read'+filetype.upper())
+        poly = reader(filename)
+        name = poly.attrib('name')
+        # mplex = kargs.get('mplex',None)
+        # if mplex is not None:
+        #     poly = poly.reduce(mplex)
+        if name is None:
+            name = next(utils.autoName(Polygons))
+        res = {name: poly}
 
     elif filetype == 'neu' and target != 'surface':
         mesh = fileread.readNEU(filename)
         res[f"{filename.stem}"] = mesh
 
-    # Beware! this should come after 'obj', otherwise
-    # non-triangles in the .obj file will be skipped
+    # Beware! this should come after 'obj'... poly types, otherwise
+    # non-triangles in the files will be skipped
     elif filetype in utils.fileTypes('surface') or \
          filetype in utils.fileTypes('tetsurf') or \
          filetype in utils.fileTypes('vtk'):
@@ -259,19 +254,23 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
         shortlines = mode.startswith('short')
         nobj = filewrite.writePGF(filename, obj, sep=sep, shortlines=shortlines)
 
-    elif ftype in ('obj', 'off', 'ply', 'neu'):
-        for name in obj: # There is only one and it's a Mesh
-            mesh = obj[name]
-            if ftype == 'obj':
-                filewrite.writeOBJ(filename, mesh)
-            elif ftype == 'off':
-                filewrite.writeOFF(filename, mesh)
-            elif ftype == 'neu':
-                filewrite.writeNEU(filename, mesh)
-            elif ftype == 'ply':
-                filewrite.writePLY(filename, mesh.coords,
-                                   {mesh.nplex():mesh.elems})
+    elif ftype in ('obj', 'off', 'ply'):
+        for name in obj: # There is only one and it's a Mesh or Polygons
+            M = obj[name]
+            if not isinstance(M, (Mesh, Polygons)):
+                raise ValueError(
+                    f"Can only export Mesh or Polygon type to {ftype.upper()}")
+            writer = getattr(filewrite, 'write'+ftype.upper())
+            writer(filename, M, name=name)
             nobj += 1
+            break
+
+    elif ftype in ('neu'):
+        for name in obj: # There is only one and it's a Mesh
+            M = obj[name]
+            filewrite.writeNEU(filename, M)
+            nobj += 1
+            break
 
     elif ftype == 'stl':
         if kargs['binary']:

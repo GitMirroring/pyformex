@@ -208,6 +208,9 @@ logger.info(f"{fullVersion()} start on Python{human_version(sys.hexversion)}")
 
 ########## acceleration libraries ##############
 
+# Are we running doctests?
+doctest = False
+
 # Are we importing from Sphinx doc generator?
 #sphinx = installtype == 'G' and 'sphinx' in sys.modules
 sphinx = 'sphinx' in sys.modules

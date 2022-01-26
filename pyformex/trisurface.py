@@ -354,7 +354,7 @@ class TriSurface(Mesh):
 
 
     @classmethod
-    def read(clas, fn, ftype=None):
+    def read(clas, fn, ftype=None, convert=False):
         """Read a surface from file.
 
         Parameters
@@ -409,15 +409,13 @@ class TriSurface(Mesh):
             return S
         elif ftype in ['obj', 'off', 'ply']:
             func = getattr(fileread, 'read'+ftype.upper())
-            coords, elems = func(fn, mplex=3)
-            if not 3 in elems:
-                raise ValueError(
-                    f"This {ftype.upper()} file does not contain a TriSurface")
-            for nplex in elems:
-                if nplex != 3:
-                    pf.verbose(1, f"Skipping {elems[nplex].shape[0]}"
-                               f" elements of plexitude {nplex}")
-            data = coords, elems[3]
+            poly = func(fn)
+            method = 'reduce' if convert else 'prune'
+            S = poly.toSurface(method)
+            if poly.elems.maxwidth > 3 and not convert:
+                nskip = (poly.elems.maxwidth > 3).sum()
+                pf.verbose(1, f"Skipping {nskip} elements of plexitude > 3")
+            return S
         # The following do not support compression yet
         elif ftype == 'smesh' and not compr:
             from pyformex.plugins import tetgen
@@ -479,11 +477,13 @@ class TriSurface(Mesh):
         >>> S = Mesh(eltype='quad4').convert('tri3-u').toSurface()
         >>> with utils.TempDir() as dir:
         ...     fn = dir / 'test.off'
-        ...     S.write(fn)
+        ...     S.write(fn, name='Square')
         ...     print(fn.read_text())
         Writing surface to file .../test.off (off)
         Wrote 4 vertices, 2 faces
         OFF
+        # OFF file written by pyFormex ...
+        # name=Square
         4 2 0
         0.0 0.0 0.0
         1.0 0.0 0.0
@@ -510,11 +510,12 @@ class TriSurface(Mesh):
         elif ftype in ['off', 'obj', 'ply', 'stl', 'stla', 'stlb',
                        'smesh', 'vtp', 'vtk']:
             if ftype == 'off':
-                filewrite.writeOFF(fn, self)
+                filewrite.writeOFF(fn, self.coords, [self.elems], name=name)
             elif ftype == 'obj':
-                filewrite.writeOBJ(fn, self, name)
+                filewrite.writeOBJ(fn, self.coords, [self.elems], name=name)
             elif ftype == 'ply':
-                filewrite.writePLY(fn, self, binary=binary)
+                filewrite.writePLY(fn, self.coords, [self.elems], name=name,
+                                   binary=binary)
             elif ftype in ['stl', 'stla', 'stlb']:
                 kargs = {
                     'binary': ftype == 'stlb',

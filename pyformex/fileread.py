@@ -31,15 +31,14 @@ This module defines basic routines to read geometrical data
 from a file and the specialized importers to read files in a number of
 well known standardized formats.
 """
-
 import re
-
 import numpy as np
 
 import pyformex as pf
 import pyformex.arraytools as at
 from pyformex import utils
-from pyformex import Path
+from pyformex.path import Path
+from pyformex.varray import Varray
 from pyformex.connectivity import Connectivity
 from pyformex.coords import Coords
 from pyformex.mesh import Mesh
@@ -87,7 +86,7 @@ def readPGF(filename, count=-1):
     return objects
 
 
-def readOFF(filename, mplex=None):
+def readOFF(filename):
     """Read polygon meshes from an OFF file.
 
     Parameters
@@ -105,11 +104,8 @@ def readOFF(filename, mplex=None):
 
     Returns
     -------
-    coords: float array (ncoords, 3)
-        The coordinates of all vertices.
-    faces: dict
-        A dict where the keys are plexitudes (<= mplex) and the values are
-        the Connectivity tables of all the polygons of the plexitude.
+    Polygons
+        A :class:`Polygons` with the polygons read from the file.
 
     Examples
     --------
@@ -117,30 +113,40 @@ def readOFF(filename, mplex=None):
     >>> f = Path('test_filewrite.off')
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeOFF(f, M)
-    >>> coords, elems = readOFF(f)[:2]
-    >>> print(coords)
+    >>> poly = readOFF(f)
+    >>> print(poly)
+    Polygons: nnodes: 4, nelems: 2, nplex: min 3, max 3, eltype: polygon
+      BBox: [0. 0. 0.], [1. 1. 0.]
+      Size: [1. 1. 0.]
+    >>> print(poly.coords)
     [[0. 0. 0.]
      [1. 0. 0.]
      [1. 1. 0.]
      [0. 1. 0.]]
-    >>> print(elems)
-    {3: array([[0, 1, 2],
-           [2, 3, 0]])}
-    """
-    from pyformex.geomtools import splitPolygon
+    >>> print(poly.elems)
+    Varray (2, (3, 3))
+      [0 1 2]
+      [2 3 0]
 
+    """
+    from pyformex.polygons import Polygons
     filename = Path(filename)
     pf.verbose(1, f"Read OFF file {filename.absolute()}")
     class STAGE():
         INIT, HEADER, COORDS, ELEMS, EDGES = range(5)
 
     coords = None
-    faces = {}
+    faces = []
     stage = STAGE.INIT
+    name = None
     with utils.File(filename, 'r') as fil:
         for line in fil:
             comment = line.find('#')
             if comment >= 0:
+                m = re.match(r'# name=(\w+)', line, flags=re.A)
+                if m is not None:
+                    name = m.group(1)
+                    continue
                 line = line[:comment]
                 if not line:
                     continue
@@ -171,10 +177,7 @@ def readOFF(filename, mplex=None):
             elif stage == STAGE.ELEMS:
                 s = line.split()
                 n = int(s[0])
-                face = [ int(si) for si in s[1:n+1] ]
-                if n not in faces:
-                    faces[n] = []
-                faces[n].append(face)
+                faces.append([int(si) for si in s[1:n+1]])
                 i += 1
                 if i >= nelems:
                     stage += 1
@@ -182,22 +185,17 @@ def readOFF(filename, mplex=None):
             elif stage == STAGE.EDGES:
                 pv.verbose(2, "Reading of edges is not yet implemented")
 
-        # Convert faces lists to arrays
-        nfaces = 0
-        for n in faces:
-            faces[n] = np.array(faces[n], dtype=at.Int)
-            nfaces += faces[n].shape[0]
-
     if coords is None or not faces:
         raise ValueError("Could not read any vertices and/or faces")
-    if mplex and max(faces) > mplex:
-        faces = splitPolygon(coords, faces, mplex)
 
-    pf.verbose(2, f"Got {coords.shape[0]} nodes, {[faces[e].shape for e in faces]} faces")
-    return coords, faces
+    poly = Polygons(Coords(coords), faces)
+    if name:
+        poly.attrib(name=name)
+    pf.verbose(2, f"Got {poly}")
+    return poly
 
 
-def readOBJ(filename, mplex=None):
+def readOBJ(filename):
     """Read a mesh from an OBJ file.
 
     Reads the mesh data from a wavefront .obj file.
@@ -208,19 +206,11 @@ def readOBJ(filename, mplex=None):
         The name of a file in OBJ format, commonly having a suffix '.obj'.
         If the name ends with '.obj.gz' or '.obj.bz2', the file will
         transparently be uncompressed during reading.
-    mplex: int, optional
-        The maximum plexitude of the output polygons. If provided, polygons
-        with a higher plexitude will be split into smaller ones. For example
-        with mplex=4, polygons with 5 or more vertices will be split into
-        quads and triangles.
 
     Returns
     -------
-    coords: float array (ncoords, 3)
-        The coordinates of all vertices.
-    faces: dict
-        A dict where the keys are plexitudes (<= mplex) and the values are
-        the Connectivity tables of all the polygons of the plexitude.
+    Polygons
+        The polygons read from the .obj file.
 
     Notes
     -----
@@ -235,16 +225,21 @@ def readOBJ(filename, mplex=None):
     >>> f = Path('test_filewrite.obj')
     >>> M = Mesh(eltype='quad4')
     >>> writeOBJ(f, M)
-    >>> coords, elems = readOBJ(f)
-    >>> print(coords)
+    >>> poly = readOBJ(f)
+    >>> print(poly)
+    Polygons: nnodes: 4, nelems: 1, nplex: min 4, max 4, eltype: polygon
+      BBox: [0. 0. 0.], [1. 1. 0.]
+      Size: [1. 1. 0.]
+    >>> print(poly.coords)
     [[0.  0.  0.]
      [1.  0.  0.]
      [1.  1.  0.]
      [0.  1.  0.]]
-    >>> print(elems)
-    {4: array([[0, 1, 2, 3]])}
+    >>> print(poly.elems)
+    Varray (1, (4, 4))
+      [0 1 2 3]
     """
-    from pyformex.geomtools import splitPolygon
+    from pyformex.polygons import Polygons
     def vertex_data(s):
         t = s.split('/')
         vid = int(t[0])
@@ -254,43 +249,45 @@ def readOBJ(filename, mplex=None):
 
     filename = Path(filename)
     pf.verbose(1, f"Read OBJ file {filename.absolute()}")
-    coords = { '':[], 'n':[], 't':[] } # storage for coords + normals + texture
-    elems = { } # storage for polygon data
+    # storage for coords, normals, texture coords
+    coords = { '':[], 'n':[], 't':[] }
+    # storage for faces and edges
+    faces = []
+    lines = []
+    name = None
     with utils.File(filename, 'r') as fil:
         for line in fil:
             s = line.split()
             if len(s) == 0:
                 continue
             typ, *data = s
-            # We currently skip texture and normals
-            if typ == 'v':
-                coords[''].append([float(d) for d in data])
-            elif typ in 'lf':
-                data = [vertex_data(d)[0] for d in data]
-                nplex = len(data)
-                if nplex not in elems:
-                    elems[nplex] = []
-                elems[nplex].append(data)
-            # This would be a more general reader
-            # if typ[0] == 'v':
-            #     if typ[1:2] == '':  # We currently skip texture and normals
-            #         coords[typ[1:2]].append([float(d) for d in data])
+            if typ[0] == 'v':
+                coords[typ[1:2]].append([float(d) for d in data])
+            elif typ == 'f':
+                faces.append([vertex_data(d)[0] for d in data])
+            elif typ == 'o':
+                name = s[1]
+    faces = Varray(faces)
+    faces.data -= 1   # OBJ format starts at 1
     try:
-        coords = np.array(coords[''], dtype=at.Float)
-        faces = dict((k, np.array(elems[k], dtype=at.Int) - 1)
-                     for k in elems if len(elems[k]) > 0)
+        poly = Polygons(Coords(coords['']), faces)
     except:
         raise ValueError("This file is too complex for our current .OBJ reader")
-    if not faces:
-        raise ValueError("Could not read any faces or lines")
-    if mplex and max(faces) > mplex:
-        faces = splitPolygon(coords, faces, mplex)
+    if coords['n']:
+        normals = Coords(coords['n'])
+        if normals.shape == poly.coords.shape:
+            poly._memory['avg_normals'] = normals
+    if coords['t']:
+        texture = Coords(coords['t'])
+        if texture.shape == poly.coords.shape:
+            poly._memory['tex_coords'] = texture
+    if name:
+        poly.attrib(name=name)
+    pf.verbose(2, f"Got {poly}")
+    return poly
 
-    pf.verbose(2, f"Got {coords.shape[0]} nodes, {[faces[e].shape for e in faces]} faces")
-    return coords, faces
 
-
-def readPLY(filename, mplex=None):
+def readPLY(filename):
     """Read polygons from a PLY file.
 
     Reads the polygon data from a stanford .ply file and possibly
@@ -303,19 +300,11 @@ def readPLY(filename, mplex=None):
         Ascii as well as binary formats are supported
         If the name ends with '.ply.gz' or '.ply.bz2', the file will
         transparently be uncompressed during reading.
-    mplex: int, optional
-        The maximum plexitude of the output polygons. If provided, polygons
-        with a higher plexitude will be split into smaller ones. For example
-        with mplex=4, polygons with 5 or more vertices will be split into
-        quads and triangles.
 
     Returns
     -------
-    coords: float array (ncoords, 3)
-        The coordinates of all vertices.
-    faces: dict
-        A dict where the keys are plexitudes (<= mplex) and the values are
-        the Connectivity tables of all the polygons of the plexitude.
+    Polygons
+        The polygons read from the PLY file.
 
     Notes
     -----
@@ -327,27 +316,33 @@ def readPLY(filename, mplex=None):
     >>> from .filewrite import writePLY
     >>> f = Path('test_filewrite.ply')
     >>> M = Mesh(eltype='quad4')
-    >>> writePLY(f, M.coords, {4:M.elems})
-    >>> coords, elems = readPLY(f)
-    >>> print(coords)
+    >>> writePLY(f, M)
+    >>> poly = readPLY(f)
+    >>> print(poly)
+    Polygons: nnodes: 4, nelems: 1, nplex: min 4, max 4, eltype: polygon
+      BBox: [0. 0. 0.], [1. 1. 0.]
+      Size: [1. 1. 0.]
+    >>> print(poly.coords)
     [[0.  0.  0.]
      [1.  0.  0.]
      [1.  1.  0.]
      [0.  1.  0.]]
-    >>> print(elems)
-    {4: array([[0, 1, 2, 3]])}
+    >>> print(poly.elems)
+    Varray (1, (4, 4))
+      [0 1 2 3]
     """
-    """PLY to pyformex mesh using plyfile
-
-    :return: list of connectivities
-    """
+    from pyformex.polygons import Polygons
     from pyformex.plugins.plyfile import PlyData
-    from pyformex.geomtools import splitPolygon
 
     filename = Path(filename)
     pf.verbose(1, f"Read PLY file {filename.absolute()}")
     with utils.File(filename, 'rb') as fil:
         ply_data = PlyData.read(fil)
+    name = None
+    for line in ply_data._get_comments():
+        m = re.match(r'name=(\w+)', line, flags=re.A)
+        if m is not None:
+            name = m.group(1)
     vertices = ply_data['vertex']
     faces = ply_data['face']
     # Point coordinates
@@ -357,15 +352,12 @@ def readPLY(filename, mplex=None):
         vertices['z'], ], axis=1))
     # Vertex indices
     vertex_indices = faces['vertex_indices']
-    # plexitude per face
-    nvertices = np.asarray([v_id.size for v_id in vertex_indices])
-    # dict with faces of different plexitude
-    faces = dict((nplex, np.stack(vertex_indices[nvertices == nplex]))
-            for nplex in np.unique(nvertices))
-    if mplex and max(faces) > mplex:
-        faces = splitPolygon(coords, faces, mplex)
-    pf.verbose(2, f"Got {coords.shape[0]} nodes, {[faces[e].shape for e in faces]} faces")
-    return coords, faces
+    # Polygons
+    poly = Polygons(coords, vertex_indices)
+    if name:
+        poly.attrib(name=name)
+    pf.verbose(2, f"Got {poly}")
+    return poly
 
 
 def readGTS(filename):
@@ -660,32 +652,6 @@ def read_stl_asc(fil):
     coords = Coords(coords).reshape(-1, 3, 3)
     normals = Coords(normals)
     return coords, normals
-
-
-# REMOVED 2021-11-15
-# No longer used/needed as we have direct STL reader
-# def read_stl_cvt(filename, intermediate=None):
-#     """Read a surface from .stl file.
-
-#     This is done by first coverting the .stl to .gts or .off format.
-#     The name of the intermediate file may be specified. If not, it will be
-#     generated by changing the extension of filename to '.gts' or '.off' depending
-#     on the setting of the 'surface/stlread' config setting.
-
-#     Return a coords,edges,faces or a coords,elems tuple, depending on the
-#     intermediate format.
-#     """
-#     ofn, sta, out = stlConvert(filename, intermediate)
-#     if sta:
-#         pf.debug("Error during conversion of file '%s' to '%s'" % (filename, ofn))
-#         pf.debug(out)
-#         return ()
-
-#     ftype, compr = ofn.ftype_compr()
-#     if ftype == 'off':
-#         return readOFF(ofn)
-#     elif ftype == 'gts':
-#         return readGTS(ofn)
 
 
 # TODO: this should unzip compressed input files and zip compressed output

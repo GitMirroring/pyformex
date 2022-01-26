@@ -253,10 +253,10 @@ def importGeometry(select=True, draw=True, ftype=None, compr=False, target=None)
     else:
         ftype = [ftype]
     cur = pf.cfg['workdir']
-    if ftype == ['poly']:
-        extra = [_I('mplex', 4)]
-    else:
-        extra = []
+    # if ftype == ['poly']:
+    #     extra = [_I('mplex', 4)]
+    # else:
+    extra = []
     dia = FileDialog(filter=ftype, mode='exist', extra=extra, compr=compr)
     res = dia.getResults()
     if res:
@@ -427,13 +427,13 @@ def exportPgf():
     exportGeometry('pgf', single=False, **kargs)
 
 def exportOff():
-    exportGeometry('off', single=True, allowed=Mesh)
+    exportGeometry('off', single=True, allowed=(Mesh, Polygons))
 
 def exportObj():
-    exportGeometry('obj', single=True, allowed=Mesh)
+    exportGeometry('obj', single=True, allowed=(Mesh, Polygons))
 
 def exportPly():
-    exportGeometry('ply', single=True, allowed=Mesh)
+    exportGeometry('ply', single=True, allowed=(Mesh, Polygons))
 
 def exportNeu():
     exportGeometry('neu', single=True, allowed=Mesh)

@@ -37,20 +37,18 @@ by just specifying a file name that ends in '.gz' or '.bz2'.
 The basic routines are very versatile as well as optimized and allow to
 easily create new exporters for other formats.
 """
-
 import sys
 import datetime
 
 import numpy as np
 
 import pyformex as pf
+from pyformex import utils
+from pyformex import arraytools as at
 from pyformex.path import Path
+from pyformex.varray import Varray
 from pyformex.coords import Coords
 from pyformex.formex import Formex
-from pyformex.mesh import Mesh    # noqa: F401    (used in doctests)
-from pyformex import arraytools as at
-from pyformex import utils
-
 from pyformex.plugins.neu_exp import writeNEU
 
 
@@ -97,6 +95,7 @@ def writePGF(filename, objects, sep=' ', mode='w', shortlines=False,
 
     Examples
     --------
+    >>> from pyformex.mesh import Mesh
     >>> f = Path('test_filewrite.pgf')
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writePGF(f, M)
@@ -115,7 +114,7 @@ def writePGF(filename, objects, sep=' ', mode='w', shortlines=False,
     filename = Path(filename)
     pf.verbose(1, f"Write PGF file {filename.absolute()}")
     f = geomfile.GeometryFile(filename, mode, sep=sep, **kargs)
-    # TODO: shis option could goto into GeometryFile
+    # TODO: this option could goto into GeometryFile
     if shortlines:
         f.fmt = {'i': '%i ', 'f': '%f '}
     nobj = f.write(objects)
@@ -123,8 +122,30 @@ def writePGF(filename, objects, sep=' ', mode='w', shortlines=False,
     return nobj
 
 
-def writeOFF(fn, mesh):
-    """Write a mesh of polygons to a file in OFF format.
+def _check_coords_faces(coords, faces):
+    """Check coords, faces arguments for some write... functions"""
+    from pyformex.mesh import Mesh
+    from pyformex.polygons import Polygons
+    if isinstance(coords, (Mesh, Polygons)):
+        coords, faces = coords.coords, coords.elems
+    if not isinstance(coords, Coords):
+        coords = Coords(coords)
+    ncoords = coords.shape[0]
+    if isinstance(faces, Varray):
+        nfaces = faces.nrows
+    elif isinstance(faces, np.ndarray) and faces.ndim==2:
+        nfaces = faces.shape[0]
+        faces = [faces]
+    elif isinstance(faces, list):
+        faces = [np.asarray(f) for f in faces]
+        nfaces = sum(f.shape[0] for f in faces)
+    else:
+        raise ValueError("Invalid faces")
+    return coords, faces, ncoords, nfaces
+
+
+def writeOFF(fn, coords, faces=None, *, name=None, comment=None):
+    """Write polygons to a file in OFF format.
 
     Parameters
     ----------
@@ -132,8 +153,22 @@ def writeOFF(fn, mesh):
         The output file name, commonly having a suffix '.off'.
         If the suffix ends on '.gz' or '.bz2', the file will transparently
         be compressed during writing.
-    mesh: Mesh
-        The Mesh to write to the file.
+    coords: :term:`coords_like` | :class:`Mesh` | :class:`Polygons`
+        A float array (ncoords, 3) with the coordinates of all vertices.
+        As a convenience, a Mesh or Polygons object may be provided instead.
+        In that case the coords will be taken from that object and the faces
+        argument will be set to the object's elems attribute.
+    faces: :class:`Varray` | ndarray | list of ndarray
+        Specifies the connectivity of the faces to be stored in the OFF file.
+        It is either a Varray like in a :class:`Polygons` object, or a 2D
+        int array or a list of arrays, holding one or more connectivity
+        tables of plexitude >= 3.
+        This argument is required if coords is a :term:`coords_like and is
+        ignored if coords is a Mesh or Polygons.
+    name: str, optional
+        The name of the object to be stored in the file.
+    comment: str, optional
+        An extra comment to be stored in the file.
 
     Notes
     -----
@@ -141,48 +176,76 @@ def writeOFF(fn, mesh):
 
     Examples
     --------
+    >>> from pyformex.polygons import Polygons
+    >>> from pyformex.fileread import readOFF
     >>> f = Path('test_filewrite.off')
-    >>> M = Mesh(eltype='quad4').convert('tri3-u')
-    >>> writeOFF(f, M)
+    >>> P = Polygons(Coords('011233'), [[0,1,4,5], [4,1,2], [2,3,4]])
+    >>> writeOFF(f, P.coords, P.elems, name='test', comment='This is a test')
     >>> print(f.read_text())
     OFF
-    4 2 0
+    # OFF file written by pyFormex ...
+    # This is a test
+    # name=test
+    6 3 0
     0.0 0.0 0.0
     1.0 0.0 0.0
+    2.0 0.0 0.0
+    2.0 1.0 0.0
     1.0 1.0 0.0
     0.0 1.0 0.0
-    3 0 1 2
-    3 2 3 0
-    <BLANKLINE>
+    4 0 1 4 5
+    3 4 1 2
+    3 2 3 4
+    >>> P = readOFF(f)
+    >>> print(P)
+    Polygons: nnodes: 6, nelems: 3, nplex: min 3, max 4, eltype: polygon
+      BBox: [0. 0. 0.], [2. 1. 0.]
+      Size: [2. 1. 0.]
+    >>> print(P.coords)
+    [[0. 0. 0.]
+     [1. 0. 0.]
+     [2. 0. 0.]
+     [2. 1. 0.]
+     [1. 1. 0.]
+     [0. 1. 0.]]
+    >>> print(P.elems)
+    Varray (3, (3, 4))
+      [0 1 4 5]
+      [4 1 2]
+      [2 3 4]
     >>> f.remove()
     """
-    if not mesh.elName() in ['line2', 'tri3', 'quad4']:
-        raise ValueError(
-            "Can only write Line2, Tri3 or Quad4 meshes to OFF format")
+    coords, faces, ncoords, nfaces = _check_coords_faces(coords, faces)
+    nedges = 0  # This is currently not used
     fn = Path(fn)
     pf.verbose(1, f"Write OFF file {fn}")
-    coords = mesh.coords
-    elems = mesh.elems
-    ncoords = coords.shape[0]
-    nfaces, nplex = elems.shape
-    nedges = 0
-    if mesh.nplex() == 2:
-        # write as edges, faces
-        nfaces, nedges = nedges, nfaces
+    now = datetime.datetime.now().isoformat()
     with utils.File(fn, 'wb') as fil:
         writeText(fil, "OFF\n")
-        # don't write comments: we can't read it yet
-        # fil.write("# OFF file written by %s\n" % pf.Version())
+        writeText(fil, f"# OFF file written by {pf.Version()} on {now}\n")
+        if comment is not None:
+            writeText(fil, f"# {comment}\n")
+        if name is not None:
+            writeText(fil, f"# name={name}\n")
         writeText(fil, f"{ncoords} {nfaces} {nedges}\n")
+        pf.verbose(2, f"Writing {ncoords} vertices")
         writeData(fil, coords, fmt='%s', sep=' ')
-        plex = np.full_like(elems[:, :1], nplex)
-        elemdata = np.column_stack([plex, elems])
-        writeData(fil, elemdata, fmt='%i', sep=' ')
+        pf.verbose(2, f"Writing {nfaces} faces")
+        if isinstance(faces, Varray):
+            for row in faces:
+                elemdata = np.concatenate([[len(row)], row]).astype(at.Int)
+                writeData(fil, elemdata, fmt='%i', sep=' ')
+        else:
+            for fplex in faces:
+                elemdata = np.pad(fplex, ((0,0), (1,0)),
+                                  constant_values=fplex.shape[1])
+                writeData(fil, elemdata, fmt='%i', sep=' ')
     pf.verbose(2, f"File size: {fn.size} bytes")
 
 
-def writeOBJ(fn, mesh, name=None):
-    """Write a mesh of polygons to a file in OBJ format.
+def writeOBJ(fn, coords, faces=None, *, edges=None, points=None,
+             name=None, comment=None):
+    """Write polygons to a file in OBJ format.
 
     Parameters
     ----------
@@ -190,11 +253,28 @@ def writeOBJ(fn, mesh, name=None):
         The output file name, commonly having a suffix '.obj'.
         If the suffix ends on '.gz' or '.bz2', the file will transparently
         be compressed during writing.
-    mesh: :class:`Mesh`
-        The Mesh to write to the file.
+    coords: :term:`coords_like` | :class:`Mesh` | :class:`Polygons`
+        A float array (ncoords, 3) with the coordinates of all vertices.
+        As a convenience, a Mesh or Polygons object may be provided instead.
+        In that case the coords will be taken from that object and the faces
+        argument will be set to the object's elems attribute.
+    faces: :class:`Varray` | ndarray | list of ndarray
+        Specifies the connectivity of the faces to be stored in the OFF file.
+        It is either a Varray like in a :class:`Polygons` object, or a 2D
+        int array or a list of arrays, holding one or more connectivity
+        tables of plexitude >= 3.
+        This argument is required if coords is a :term:`coords_like and is
+        ignored if coords is a Mesh or Polygons.
+    edges: :class:`Connectivity` like, optional
+        A connectivity table with plexitude 2, specifying the edges to be
+        stored in the OBJ file.
+    points: :class:`Connectivity` like, optional
+        A connectivity table with plexitude 1 specifying the points to be
+        stored in the OBJ file.
     name: str, optional
-        Name of the Mesh to be written into the file. If not provided None
-        and the Mesh has an .attrib.name, that name will be used.
+        The name of the object to be stored in the file.
+    comment: str, optional
+        An extra comment to be stored in the file.
 
     Notes
     -----
@@ -202,47 +282,81 @@ def writeOBJ(fn, mesh, name=None):
 
     Examples
     --------
+    >>> from pyformex.polygons import Polygons
+    >>> from pyformex.fileread import readOBJ
     >>> f = Path('test_filewrite.obj')
-    >>> M = Mesh(eltype='quad4').convert('tri3-u')
-    >>> writeOBJ(f, M, name='test')
+    >>> P = Polygons(Coords('011233'), [[0,1,4,5], [4,1,2], [2,3,4]])
+    >>> writeOBJ(f, P.coords, P.elems, name='test', comment='This is a test')
     >>> print(f.read_text())
     # OBJ file written by pyFormex ...
+    # This is a test
     o test
     v 0.0 0.0 0.0
     v 1.0 0.0 0.0
+    v 2.0 0.0 0.0
+    v 2.0 1.0 0.0
     v 1.0 1.0 0.0
     v 0.0 1.0 0.0
-    f 1 2 3
-    f 3 4 1
+    f 1 2 5 6
+    f 5 2 3
+    f 3 4 5
     # End
-    <BLANKLINE>
+    >>> P = readOBJ(f)
+    >>> print(P)
+    Polygons: nnodes: 6, nelems: 3, nplex: min 3, max 4, eltype: polygon
+      BBox: [0. 0. 0.], [2. 1. 0.]
+      Size: [2. 1. 0.]
+    >>> print(P.coords)
+    [[0. 0. 0.]
+     [1. 0. 0.]
+     [2. 0. 0.]
+     [2. 1. 0.]
+     [1. 1. 0.]
+     [0. 1. 0.]]
+    >>> print(P.elems)
+    Varray (3, (3, 4))
+      [0 1 4 5]
+      [4 1 2]
+      [2 3 4]
     >>> f.remove()
     """
+    _format_ = {}
+    def _format(nplex):
+        """Return the output format for a give plexitude"""
+        try:
+            fmt = _format_[nplex]
+        except:
+            # element code: p(oint), l(ine) or f(ace)
+            code = {1: 'p', 2: 'l'}.get(nplex, 'f')
+            fmt = _format_[nplex] = code + (' %s'*nplex) + '\n'
+        return fmt
+
+    coords, faces, ncoords, nfaces = _check_coords_faces(coords, faces)
     fn = Path(fn)
     pf.verbose(1, f"Write OBJ file {fn.absolute()}")
-    coords = mesh.coords
-    elems = mesh.elems
-    if name is None and hasattr(mesh, 'attrib'):
-        name = mesh.attrib.name
+    now = datetime.datetime.now().isoformat()
     with utils.File(fn, 'w') as fil:
-        fil.write("# OBJ file written by %s\n" % pf.Version())
+        fil.write(f"# OBJ file written by {pf.Version()} on {now}"+'\n')
+        if comment:
+            fil.write(f"# {comment}\n")
         if name is not None:
             fil.write("o %s\n" % str(name))
+        pf.verbose(2, f"Writing {ncoords} vertices")
         for v in coords:
             fil.write("v %s %s %s\n" % tuple(v))
-        # element code: p(oint), l(ine) or f(ace)
-        nplex = mesh.nplex()
-        code = {1: 'p', 2: 'l'}.get(nplex, 'f')
-        s = code+(' %s'*nplex)+'\n'
-        for e in elems+1:   # .obj format starts at 1
-            fil.write(s % tuple(e))
+        pf.verbose(2, f"Writing {nfaces} faces")
+        if isinstance(faces, Varray):
+            faces = [faces]
+        for fplex in faces:
+            for e in fplex:
+                fil.write(_format(len(e)) % tuple(e+1)) # OBJ format starts at 1
         fil.write('# End\n')
     pf.verbose(2, f"File size: {fn.size} bytes")
 
 
-def writePLY(fn, coords, faces=None, *, edges=False, comment=None,
+def writePLY(fn, coords, faces=None, *, edges=None,
              vcolor=None, fcolor=None, ecolor=None,
-             binary=False):
+             name=None, comment=None, binary=False):
     """Write polygons to a file in PLY format.
 
     Parameters
@@ -251,63 +365,86 @@ def writePLY(fn, coords, faces=None, *, edges=False, comment=None,
         The output file name, commonly having a suffix '.ply'.
         If the suffix ends on '.gz' or '.bz2', the file will transparently
         be compressed during writing.
-    coords: :term:`coords_like` | :class:`Mesh`
+    coords: :term:`coords_like` | :class:`Mesh` | :class:`Polygons`
         A float array (ncoords, 3) with the coordinates of all vertices.
-        As a convenience, if a :class:`Mesh` is specified, the coords and faces
-        arguments are taken from the :attr:`Mesh.coords` and :`Mesh.elems`
-        attributes.
-    faces: dict
-        A dict where the keys are plexitudes (<= mplex) and the values are
-        the Connectivity tables of all the polygons of the plexitude.
-        This should not be provided if a Mesh was given as the coords argument.
+        As a convenience, a Mesh or Polygons object may be provided instead.
+        In that case the coords will be taken from that object and the faces
+        argument will be set to the object's elems attribute.
+    faces: :class:`Varray` | ndarray | list of ndarray
+        Specifies the connectivity of the faces to be stored in the OFF file.
+        It is either a Varray like in a :class:`Polygons` object, or a 2D
+        int array or a list of arrays, holding one or more connectivity
+        tables of plexitude >= 3.
+        This argument is required if coords is a :term:`coords_like and is
+        ignored if coords is a Mesh or Polygons.
+    edges: :class:`Connectivity` like, optional
+        A connectivity table with plexitude 2, specifying the edges to be
+        stored in the PLY file.
+    name: str, optional
+        The name of the object to be stored in the file.
     comment: str, optional
-        An extra comment to add in the file header.
+        An extra comment to be stored in the file.
     binary: bool
         If True, a binary file is written. The default is ascii.
 
     Notes
     -----
-    For PLY format, see `<https://en.wikipedia.org/wiki/PLY_(file_format)>`_).
+    For details on the PLY format,
+    see `<https://en.wikipedia.org/wiki/PLY_(file_format)>`_.
 
     Examples
     --------
+    >>> from pyformex.polygons import Polygons
+    >>> from pyformex.fileread import readPLY
     >>> f = Path('test_filewrite.ply')
-    >>> M = Mesh(eltype='quad4').convert('tri3-u')
-    >>> writePLY(f, M.coords, {3:M.elems}, comment='This is a test')
+    >>> P = Polygons(Coords('011233'), [[0,1,4,5], [4,1,2], [2,3,4]])
+    >>> writePLY(f, P.coords, P.elems, name='test', comment='This is a test')
     >>> print(f.read_text())
     ply
     format ascii 1.0
-    comment .ply file written by pyFormex ...
+    comment PLY file written by pyFormex ...
     comment This is a test
-    element vertex 4
+    comment name=test
+    element vertex 6
     property float x
     property float y
     property float z
-    element face 2
+    element face 3
     property list int int vertex_indices
     end_header
     0.0 0.0 0.0
     1.0 0.0 0.0
+    2.0 0.0 0.0
+    2.0 1.0 0.0
     1.0 1.0 0.0
     0.0 1.0 0.0
-    3 0 1 2
-    3 2 3 0
-    <BLANKLINE>
+    4 0 1 4 5
+    3 4 1 2
+    3 2 3 4
+    >>> P = readPLY(f)
+    >>> print(P)
+    Polygons: nnodes: 6, nelems: 3, nplex: min 3, max 4, eltype: polygon
+      BBox: [0. 0. 0.], [2. 1. 0.]
+      Size: [2. 1. 0.]
+    >>> print(P.coords)
+    [[0. 0. 0.]
+     [1. 0. 0.]
+     [2. 0. 0.]
+     [2. 1. 0.]
+     [1. 1. 0.]
+     [0. 1. 0.]]
+    >>> print(P.elems)
+    Varray (3, (3, 4))
+      [0 1 4 5]
+      [4 1 2]
+      [2 3 4]
+    >>> writePLY(f, P.coords, P.elems, comment='This is a test', binary=True)
     >>> f.remove()
     """
     def int_color(color):
          return (255*vcolor).astype(Int).clip(0,255)
 
-    if isinstance(coords, Mesh):
-        coords, faces = coords.coords, {coords.nplex():coords.elems}
-    else:
-        coords = Coords(coords)
-    if not isinstance(faces, dict):
-        raise ValueError("writePLY: faces should be a dict")
-    for nplex in faces:
-        if faces[nplex].shape[1] != nplex:
-            raise ValueError(f"faces[{nplex}]: plexitude does not match the key")
-
+    coords, faces, ncoords, nfaces = _check_coords_faces(coords, faces)
     fn = Path(fn)
     pf.verbose(1, f"Write PLY file {fn.absolute()}")
     now = datetime.datetime.now().isoformat()
@@ -317,15 +454,16 @@ def writePLY(fn, coords, faces=None, *, edges=False, comment=None,
         fmt = "ascii 1.0"
     header = [ "ply",
                f"format {fmt}",
-               f"comment .ply file written by {pf.Version()} on {now}"
+               f"comment PLY file written by {pf.Version()} on {now}"
     ]
     if comment is not None:
         header.append(f"comment {comment}")
+    if name is not None:
+        header.append(f"comment name={name}")
     cprop_type = 'uchar'
     color_type = [f"property {cprop_type} {color}"
                   for color in ['red', 'green', 'blue']]
     # vertices
-    ncoords = coords.shape[0]
     header.extend([f"element vertex {ncoords}",
                    "property float x",
                    "property float y",
@@ -335,47 +473,46 @@ def writePLY(fn, coords, faces=None, *, edges=False, comment=None,
         header.extend(color_type)
         vcolor = int_color(vcolor)
     # faces
-    nelems = sum([faces[nplex].shape[0] for nplex in faces])
-    header.extend([f"element face {nelems}",
+    header.extend([f"element face {nfaces}",
                    "property list int int vertex_indices",
     ])
     if fcolor:
         header.extend(color_type)
         fcolor = int_color(fcolor)
     # edges
-    if edges:
-        edges = [Mesh(coords, faces[nplex]).getEdges() for nplex in faces]
-        edges = np.concatenate(edges)
+    if edges is not None:
         nedges = edges.shape[0]
         header.append("element edge {nedges}")
         header.extend(["property int vertex{%i}" for i in (1,2)])
         if ecolor:
             header.append(color_type)
             ecolor = int_color(ecolor)
-    # end header
+    # finalize header
     header.append("end_header\n")
     header = '\n'.join(header)
-    #print(header)
     with utils.File(fn, 'wb') as fil:
         fil.write(header.encode('utf-8'))
-        pf.verbose(2, f"Write {ncoords} vertices")
+        pf.verbose(2, f"Writing {ncoords} vertices")
         if binary:
-            print(coords.shape)
-            print(coords.dtype)
             fil.write(coords.tobytes())
         else:
             writeData(fil, coords, fmt='%s', sep=' ')
-        for nplex in faces:
-            elems = faces[nplex]
-            nelems = np.full_like(elems[:, :1], nplex)
-            pf.verbose(2, f"Write {elems.shape[0]} faces of plexitude {nplex}")
-            elemdata = np.column_stack([nelems, elems])
-            if binary:
-                print(elemdata.shape)
-                print(elemdata.dtype)
-                fil.write(elemdata.tobytes())
-            else:
-                writeData(fil, elemdata, fmt='%i', sep=' ')
+        pf.verbose(2, f"Writing {nfaces} faces")
+        if isinstance(faces, Varray):
+            for row in faces:
+                elemdata = np.concatenate([[len(row)], row]).astype(at.Int)
+                if binary:
+                    fil.write(elemdata.tobytes())
+                else:
+                    writeData(fil, elemdata, fmt='%i', sep=' ')
+        else:
+            for fplex in faces:
+                elemdata = np.pad(fplex, ((0,0), (1,0)),
+                                  constant_values=fplex.shape[1])
+                if binary:
+                    fil.write(elemdata.tobytes())
+                else:
+                    writeData(fil, elemdata, fmt='%i', sep=' ')
     pf.verbose(2, f"File size: {fn.size} bytes")
 
 
@@ -395,6 +532,7 @@ def writeGTS(fn, surf):
 
     Examples
     --------
+    >>> from pyformex.mesh import Mesh
     >>> f = Path('test_filewrite.gts')
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeGTS(f, M.toSurface())
@@ -416,7 +554,7 @@ def writeGTS(fn, surf):
     >>> f.remove()
     """
     fn = Path(fn)
-    from .trisurface import TriSurface
+    from pyformex.trisurface import TriSurface
     if not isinstance(surf, TriSurface):
         raise ValueError("Expected TriSurface as second argument'")
     pf.verbose(1, f"Write GTS file {fn.absolute()}")
@@ -476,6 +614,7 @@ def writeSTL(fn, x, n=None, binary=False, color=None):
 
     Examples
     --------
+    >>> from pyformex.mesh import Mesh
     >>> f = Path('test_filewrite.stl')
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeSTL(f, M.toFormex())
@@ -548,10 +687,11 @@ def write_stl_bin(fil, x, color=None):
 
     Examples
     --------
+    >>> from pyformex.mesh import Mesh
+    >>> from pyformex.fileread import readSTL
     >>> f = Path('test_filewrite.stl')
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeSTL(f, M.toFormex().coords, binary=True, color=[255,0,0,128])
-    >>> from .fileread import readSTL
     >>> x, n, c = readSTL(f)
     >>> print(x)
     [[[0.  0.  0.]
