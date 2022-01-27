@@ -131,8 +131,7 @@ def run():
 
     # Create the property database
     P = PropertyDB()
-
-    # In this simple example, we do not use a material/section database,
+    # In this simple example, we do not load a material/section database,
     # but define the data directly
     steel = {
         'name': 'steel',

@@ -37,7 +37,7 @@ import numpy as np
 import pyformex as pf
 from pyformex import arraytools as at
 from pyformex import Path
-from pyformex.database import Database
+from pyformex.database import Record, Database
 from pyformex.mydict import Dict, CDict
 
 
@@ -75,7 +75,7 @@ class MaterialDB(Database):
         """Initialize the database."""
         if data == '':
             data = pf.cfg['prop/matdb']
-        super().__init__(data=data, key=key, record=Dict)
+        super().__init__(data=data, key=key) #, record=Dict)
 
 
 class SectionDB(Database):
@@ -190,7 +190,7 @@ class ElemSection(CDict):
             else:
                 pf.warning("Material '%s'  is not in the database" % material)
         elif isinstance(material, dict):
-            _matDB[material['name']] = CDict(material)
+            _matDB.add([material])
             self.material = _matDB[material['name']]
         else:
             raise ValueError("Expected a string or a dict")
@@ -488,38 +488,57 @@ class PropertyDB():
     - model properties (current unused: use unnamed properties)
 
     Materials and sections use their own database for storing. They can be
-    specified on creating the property database. If not specified, default
-    ones are created from the files distributed with pyFormex.
+    specified on creating the property database.
+
+    Parameters
+    ----------
+    matdb: :class:`MaterialDB`
+        The material database to be used. It can be a MaterialDB object,
+        or data to initialize it: a dict with the database contents, or a
+        filename where the MaterialDB can be read. The default empty string
+        will read the configured material database file. Specifying None
+        creates an empty MaterialDB.
+    secdb: :class:`SectionDB`
+        The section database to be used. It can be a SectionDB object,
+        or data to initialize it: a dict with the database contents, or a
+        filename where the SectionDB can be read. The default empty string
+        will read the configured section database file. Specifying None
+        creates an empty SectionMaterialDB.
+
     """
 
     bound_strings = ['XSYMM', 'YSYMM', 'ZSYMM', 'ENCASTRE', 'PINNED']
 
-    def __init__(self, mat=None, sec=None):
+    def __init__(self, matdb='', secdb=''):
         """Create a new properties database."""
         self.prop = []
         self.nprop = []
         self.eprop = []
-        self.matDB = mat
-        self.secDB = sec
+        self.matDB = matdb
+        self.secDB = secdb
 
     @property
     def matDB(self):
         return self._matDB
 
     @matDB.setter
-    def matDB(self, mat):
+    def matDB(self, matdb):
         """Set the global materials database.
 
-        If mat is a MaterialDB, it will directly be used in the properties.
-        Else, a new MaterialDB will be created, initialized from mat.
-        The default None will load the configure materials database,
-        while {} will create an empty MaterialDB.
+        Parameters
+        ----------
+        matdb: :class:`MaterialDB`
+            A MateriaDB object or data to initialize it.
+            If matdb is a :class:`MaterialDB` MaterialDB, it will be used
+            directly in the properties. Else, a new MaterialDB will be
+            created, initialized from matdb. An empty string loads the
+            configured materials database, while {} creates an empty MaterialDB.
         """
         global _matDB
-        if isinstance(mat, MaterialDB):
-            self._matDB = mat
+        if isinstance(matdb, MaterialDB):
+            self._matDB = matdb
         else:
-            self._matDB = MaterialDB(mat)
+            self._matDB = MaterialDB(matdb)
         _matDB = self._matDB
 
     @property
@@ -527,7 +546,7 @@ class PropertyDB():
         return self._secDB
 
     @secDB.setter
-    def secDB(self, sec):
+    def secDB(self, secdb):
         """Set the global sections database.
 
         If sec is a SectionDB, it will directly be used in the properties.
@@ -536,10 +555,10 @@ class PropertyDB():
         while {} will create an empty SectionDB.
         """
         global _secDB
-        if isinstance(sec, SectionDB):
-            self._secDB = sec
+        if isinstance(secdb, SectionDB):
+            self._secDB = secdb
         else:
-            self._secDB = SectionDB(sec)
+            self._secDB = SectionDB(secdb)
         _secDB = self._secDB
 
 

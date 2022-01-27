@@ -2151,7 +2151,6 @@ def writeSection(fil, prop):
     if mat is not None:
         # Provide default matname ???
         # if mat.name is None:
-
         if mat.name not in materialswritten:
             pf.verbose(2, " Writing material %s" % mat.name)
             fil.write(fmtMaterial(mat))

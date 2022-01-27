@@ -38,8 +38,8 @@ from pyformex.mydict import Dict
 
 
 class Record(Dict):
-    def __init__(self, *, data=None):
-        super().__init__(default_factory=Dict.return_None, data=data)
+    def __init__(self, data=None):
+        super().__init__(default_factory=Dict.returnNone, **data)
 
 
 class Database(dict):
@@ -105,6 +105,8 @@ class Database(dict):
             "last_name": "Roe"
         }
     }
+    >>> print(type(db1['john']))
+    <class 'pyformex.database.Record'>
 
     """
     format = 'pyfdb 1.0'
@@ -134,7 +136,7 @@ class Database(dict):
         """
         if key is None:
             key = self._key
-        self.update([(r[key], r) for r in data])
+        self.update([(r[key], self._record(r)) for r in data])
 
     def write(self, filename):
         """Export the Database to a file.

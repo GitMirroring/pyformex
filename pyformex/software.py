@@ -755,6 +755,8 @@ def checkDict(has, want):
     return [(k, has[k], want[k], checkItem(has[k], want[k])) for k in want]
 
 
+# TODO: only detect the components in requirements
+# because detecting everything is slow
 def checkSoftware(req, report=False):
     """Check that we have the matching components
 

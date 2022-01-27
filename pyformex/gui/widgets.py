@@ -2933,7 +2933,7 @@ class ButtonBox(QtWidgets.QWidget):
     choices: list of str, optional
         The list of strings to appear on the buttons.
     func: callable, optional
-        A function that will be called whenever a button is push. The function
+        A function that will be called whenever a button is pushed. The function
         receives the index of the button as a parameter.
     icons: list of icon names, optional
         A list of strings that specify the icons to be placed on the buttons.
