@@ -818,7 +818,8 @@ def runCalpyAnalysis(jobname=None, verbose=False, flavia=False):
     # OK, start calpy
     print("Starting the Calpy analysis module --- this might take some time")
     pf.app.processEvents()
-    starttime = time.clock()
+    # TODO: use a Timer here
+    starttime = time.perf_counter()
 
     calpyModel = femodel.FeModel(2, "elast", "Plane_Stress")
     calpyModel.nnodes = model.coords.shape[0]
@@ -984,7 +985,7 @@ def runCalpyAnalysis(jobname=None, verbose=False, flavia=False):
 
     ############ Solve the system of equations ##########
     v = calpyModel.SolveSystem(s, f)
-    print("Calpy analysis has finished --- Runtime was %s seconds." % (time.clock()-starttime))
+    print("Calpy analysis has finished --- Runtime was %s seconds." % (time.perf_counter()-starttime))
     displ = fe_util.selectDisplacements(v, bcon)
     if verbose:
         print("Displacements", displ)

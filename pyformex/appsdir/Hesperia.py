@@ -809,9 +809,10 @@ def runCalpyAnalysis():
     # The result consists of nodal displacements and stress resultants.
     print("Starting the Calpy analysis module --- this might take some time")
     pf.app.processEvents()
-    starttime = time.clock()
+    #TODO: Use a Timer here
+    starttime = time.perf_counter()
     displ, frc = beam3d.static(coords, bcon, mats, elements, loads, Echo=True)
-    print("Calpy analysis has finished --- Runtime was %s seconds." % (time.clock()-starttime))
+    print("Calpy analysis has finished --- Runtime was %s seconds." % (time.perf_counter()-starttime))
     # Export the results, but throw way these for the extra (last) node
     export({'calpy_results': (displ[:-1], frc)})
 

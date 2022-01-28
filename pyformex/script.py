@@ -336,7 +336,8 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
         filename = '<string>'
 
     # Execute the code
-    # starttime = time.clock()
+    # TODO: Can we use a Timer() here?
+    starttime = time.perf_counter()
     try:
         pf.interpreter.locals.update(g)
         pf.interpreter.runsource(scr, str(filename), 'exec')
@@ -900,7 +901,7 @@ def mkdir(path, clear=False, new=False):
 
 def runtime():
     """Return the time elapsed since start of execution of the script."""
-    return time.clock() - starttime
+    return time.perf_counter() - starttime
 
 
 def startGui(args=[]):
