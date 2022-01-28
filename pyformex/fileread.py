@@ -287,7 +287,7 @@ def readOBJ(filename):
     return poly
 
 
-def readPLY(filename):
+def readPLY(filename, check=True):
     """Read polygons from a PLY file.
 
     Reads the polygon data from a stanford .ply file and possibly
@@ -330,6 +330,22 @@ def readPLY(filename):
     >>> print(poly.elems)
     Varray (1, (4, 4))
       [0 1 2 3]
+    >>> M = Mesh(eltype='quad4').convert('tri3-u')
+    >>> writePLY(f, M, binary=True)
+    >>> P = readPLY(f, check=False)
+    >>> print(P)
+    Polygons: nnodes: 4, nelems: 2, nplex: min 3, max 3, eltype: polygon
+      BBox: [0. 0. 0.], [1. 1. 0.]
+      Size: [1. 1. 0.]
+    >>> print(P.coords)
+    [[0. 0. 0.]
+     [1. 0. 0.]
+     [1. 1. 0.]
+     [0. 1. 0.]]
+    >>> print(P.elems)
+    Varray (2, (3, 3))
+      [0 1 2]
+      [2 3 0]
     """
     from pyformex.polygons import Polygons
     from pyformex.plugins.plyfile import PlyData
@@ -353,7 +369,7 @@ def readPLY(filename):
     # Vertex indices
     vertex_indices = faces['vertex_indices']
     # Polygons
-    poly = Polygons(coords, vertex_indices)
+    poly = Polygons(coords, vertex_indices, check=check)
     if name:
         poly.attrib(name=name)
     pf.verbose(2, f"Got {poly}")

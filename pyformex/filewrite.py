@@ -137,7 +137,7 @@ def _check_coords_faces(coords, faces):
         nfaces = faces.shape[0]
         faces = [faces]
     elif isinstance(faces, list):
-        faces = [np.asarray(f) for f in faces]
+        faces = [np.asarray(f, dtype=at.Int) for f in faces]
         nfaces = sum(f.shape[0] for f in faces)
     else:
         raise ValueError("Invalid faces")
@@ -438,7 +438,12 @@ def writePLY(fn, coords, faces=None, *, edges=None,
       [0 1 4 5]
       [4 1 2]
       [2 3 4]
-    >>> writePLY(f, P.coords, P.elems, comment='This is a test', binary=True)
+    >>> writePLY(f, P, comment='This is a test', binary=True)
+    >>> P = readPLY(f)
+    >>> print(P)
+    Polygons: nnodes: 6, nelems: 3, nplex: min 3, max 4, eltype: polygon
+      BBox: [0. 0. 0.], [2. 1. 0.]
+      Size: [2. 1. 0.]
     >>> f.remove()
     """
     def int_color(color):
@@ -500,15 +505,19 @@ def writePLY(fn, coords, faces=None, *, edges=None,
         pf.verbose(2, f"Writing {nfaces} faces")
         if isinstance(faces, Varray):
             for row in faces:
-                elemdata = np.concatenate([[len(row)], row]).astype(at.Int)
+                elemdata = np.concatenate([[len(row)], row])
+                elemdata = elemdata.astype(np.int32)
                 if binary:
                     fil.write(elemdata.tobytes())
                 else:
                     writeData(fil, elemdata, fmt='%i', sep=' ')
         else:
             for fplex in faces:
+                # print(fplex.dtype) !! sometimes it's int64!!
+                # which is a disaster for the binary file
                 elemdata = np.pad(fplex, ((0,0), (1,0)),
                                   constant_values=fplex.shape[1])
+                elemdata = elemdata.astype(np.int32)
                 if binary:
                     fil.write(elemdata.tobytes())
                 else:
