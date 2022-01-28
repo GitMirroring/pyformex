@@ -875,7 +875,7 @@ def readINP(filename, tempdir=None):
     tempdir: :term:`path_like`, optional
         The path of a directory where intermediary results can be stored.
         If provided but not existent, it will be created. If not provided,
-        a temporary directory is created and removed after return.
+        intermediary data are not saved.
 
     Returns
     -------

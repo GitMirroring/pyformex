@@ -174,10 +174,6 @@ pyf_eltypes = {
     20: 'hex20',
 }
 
-# TODO: Beam elements in 3D (like B31) may (or should?) have a third
-# node for section orientation. This causes errors in reading as
-# there are 3 nodes for nplex=2.
-
 
 def pyf_eltype(d):
     """Return the best matching pyFormex element type for an abq/ccx element
@@ -212,6 +208,7 @@ system = None
 skip_unknown_eltype = True
 log = None
 part = None
+datadir = None
 
 
 def startPart(name):
@@ -284,12 +281,12 @@ def _do_NODE(opts, data):
     nnodes = len(data)
     print("Read %s nodes" % nnodes)
     ndata = len(data[0].split())
+    if isinstance(datadir, Path):
+        filename = datadir / '%s-NODE.data'%part['name']
+        print(f"Write nodes to {filename}")
+        with open(filename, 'w') as f:
+            f.write(',\n'.join(data))
     data = ','.join(data)
-    filename = datadir / '%s-NODE.data'%part['name']
-    print(f"write nodes {filename}")
-    with open(filename, 'w') as f:
-        f.write(data)
-
     x = np.fromstring(data, dtype=np.float32, count=ndata*nnodes, sep=',').reshape(-1, ndata)
     nodid = x[:, 0].astype(np.int32)
     coords = x[:, 1:]
@@ -312,11 +309,12 @@ def _do_NODE(opts, data):
 def _do_ELEMENT(opts, data):
     """Read element data"""
     print(f"ELEMENT: {len(data)}")
-    nextranodes = 1 if opts['TYPE'].startswith('B3') else 0
-    d = abq_eltype(opts['TYPE'])
+    sim_type = opts['TYPE']
+    nextranodes = 1 if sim_type.startswith('B3') else 0
+    d = abq_eltype(sim_type)
     eltype = d['pyf']
     if not eltype:
-        msg = f"Element type '{opts['TYPE']}' can not yet be imported"
+        msg = f"Element type '{sim_type}' can not yet be imported"
         if skip_unknown_eltype:
             print(msg)
             log.write(msg)
@@ -325,15 +323,26 @@ def _do_ELEMENT(opts, data):
             raise ValueError(msg)
     nplex = d['nplex']
     nelems = len(data)
-    print("Read %s elements of type %s, plexitude %s" % (nelems, eltype, nplex))
-    ndata = nplex+1+nextranodes
-    data = ','.join(data)
-    with open(datadir / '%s-ELEMENT.data'%part['name'], 'w') as f:
-        f.write(data)
-    e = np.fromstring(data, dtype=np.int32, count=ndata*nelems, sep=',').reshape(-1, ndata)
+    print(f"Read {nelems} elements of type {sim_type} "
+          f"-> {eltype}, plexitude {nplex}")
+    ndata = 1 + nplex + nextranodes  # elem number, nodes, extranodes
+    ncomma = ndata-1
+    if nextranodes > 0:
+        # add extranodes for elements missing them
+        missing = ncomma - np.asarray([d.count(',') for d in data])
+        if (missing > 0).any():
+            data = [d if c <= 0 else d+', -1'*c for c,d in zip(missing,data)]
+            print("Added missing extra nodes")
+    if isinstance(datadir, Path):
+        elemfile = datadir / '%s-ELEMENT.data'%part['name']
+        with open(elemfile, 'w') as f:
+            f.write(',\n'.join(data))
+    e = np.fromstring(','.join(data), dtype=np.int32, count=ndata*nelems,
+                      sep=',').reshape(-1, ndata)
     elid = e[:, 0]
-    elems = e[:, 1:-nextranodes] if nextranodes else e[:, 1:]
-    print(f"#ELEMS: {len(elems)} of type {eltype}")
+    elems = e[:, 1:] if nextranodes <= 0 else e[:, 1:-nextranodes]
+    print(f"#ELEMS: {elems.shape} of type {eltype} "
+          f"using nodes {elems.min()}..{elems.max()}")
     if 'elems' not in part:
         part['elems'] = []
     if 'elid' not in part:
@@ -365,8 +374,7 @@ def readInpFile(fn, tempdir=None):
         The filename of the input path.
     tempdir: :term:`path_like`, optional
         The pathname to a directory where intermediary data can be stored.
-        If not provided, a temporary directory will be used and deleted
-        before return.
+        If not provided, no intermediary data are stored.
 
     Returns
     -------
@@ -394,10 +402,8 @@ def readInpFile(fn, tempdir=None):
     startPart('DEFAULT')
     cmd = ''
     if tempdir is None:
-        tmpdir = utils.TempDir()
-        datadir = tmpdir.path
+        datadir = None
     else:
-        tmpdir = None
         datadir = Path(tempdir)
         datadir.mkdir(exist_ok=True)
 
