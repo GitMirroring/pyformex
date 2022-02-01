@@ -574,16 +574,16 @@ def activateWarningFilters():
         string. The full message is then found from the message module.
         """
         message = messages.getMessage(message)
-        message = """..
+        message = f"""..
 
 pyFormex Warning
 ================
-%s
+{message}
 
-`%s called from:` %s `line:` %s
-""" % (message, category.__name__, filename, lineno)
+{category.__name__} called from: {filename} line: {lineno}
+"""
         if line:
-            message += "%s\n" % line
+            message += f"{line}\n"
         return message
 
     if pf.cfg['warnings/nice']:

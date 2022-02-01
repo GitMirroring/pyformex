@@ -42,6 +42,8 @@ from pyformex import utils
 from pyformex.path import Path
 from pyformex.timer import Timer
 from pyformex.geometry import Geometry
+# import some deprecations to warn users
+from pyformex.lazy import readGeomFile, writeGeomFile
 
 
 ######################### Exceptions #########################################
@@ -920,6 +922,5 @@ def create_interpreter():
 
 # Always create an interpreter
 create_interpreter()
-
 
 #### End

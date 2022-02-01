@@ -303,17 +303,18 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
 
     return nobj
 
-
 # Retained for compatibility 2021-11-05
 # TODO: to be removed in 3.1 or after 2022-06-01
 @utils.deprecated("The use of readGeomFile is deprecated. Either use the"
                   " more general readGeometry, or fileread.readPGF")
 def readGeomFile(*args, **kargs):
+    from pyformex import fileread
     return fileread.readPGF(*args, **kargs)
 
 @utils.deprecated("The use of writeGeomFile is deprecated. Either use the"
                   " more general writeGeometry, or fileread.writePGF")
 def writeGeomFile(*args, **kargs):
+    from pyformex import filewrite
     return filewrite.writePGF(*args, **kargs)
 
 # End
