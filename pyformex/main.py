@@ -33,22 +33,21 @@
 This module contains the main function of pyFormex, which is run by the
 startup script.
 """
-
 import sys
 import os
+from inspect import cleandoc as dedent
 
 import pyformex as pf
-from pyformex.options import parseOptions
 
 
 def whereami():
     """Report where pyFormex is installed"""
-    return f"""
-{pf.fullVersion()}
-pyFormex executable: {pf.executable}
-pyFormex installation ({pf.installtype}): {pf.pyformexdir}
-Python sys.path: {sys.path}
-"""
+    return dedent(
+        f"""{pf.fullVersion()}
+        pyFormex executable: {pf.executable}
+        pyFormex installation ({pf.installtype}): {pf.pyformexdir}
+        Python sys.path: {sys.path}
+        """)
 
 
 def run_docmodule(module):
@@ -199,15 +198,26 @@ def run(args=[]):  # noqa: C901
     elif not isinstance(args, list):
         args = sys.argv[1:]
 
-    if not pf.executable.stem == 'pyformex':
-        # We did not do options parsing yet: do it now
-        if not parseOptions(args):
-            return 1
+    # if not pf.executable.stem == 'pyformex':
+    #     # We did not do options parsing yet: do it now
+    #     if not parseOptions(args):
+    #         return 1
+    # Parse the command line options
+    from pyformex.options import parseOptions
+    parseOptions(args)
 
     ## Process options that do not need/want config ##
 
     if pf.options.help:
-        pf.print_help()
+        pf.parser.print_help()
+        return 0
+
+    if pf.options.usage:
+        pf.parser.print_usage()
+        return 0
+
+    if pf.options.version:
+        print(pf.fullVersion())
         return 0
 
     if pf.options.docmodule is not None:
@@ -448,6 +458,5 @@ def run(args=[]):  # noqa: C901
     pf.logger.info(f"{pf.fullVersion()} exit with status {res}")
 
     return res
-
 
 # End

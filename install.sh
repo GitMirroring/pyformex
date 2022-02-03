@@ -55,18 +55,21 @@
 # This script installs pyFormex. Run ./install.sh --help for usage.
 #
 
+#TODO: implement the desktop target
+#  desktop: install a desktop link to start pyFormex from the GUI menu
+
 usage() {
     cat<<EOF
 
 Usage: $(basename $0) OPTIONS TARGET...
 
-Create a list of holidays for the specified year(s).
+Install pyFormex from source (either a git source or a tar.gz release).
 
 Targets:
 
   build: build the binary version but do not install it
   install: install the previously build binary version
-  desktop: install a desktop link to start pyFormex from the GUI menu
+  all: do all (build + install)
 
 
 Options:

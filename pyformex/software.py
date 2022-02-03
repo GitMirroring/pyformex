@@ -194,8 +194,13 @@ class Software():
                 pf.debug(f"ALAS! I could not find {self.__class__.__name__} "
                          f"'{self.name}' on your system", pf.DEBUG.DETECT)
             if fatal:
-                pf.error("Sorry, I'm getting out of here....")
-                sys.exit()
+                from pyformex.exceptions import RequirementsError
+                raise RequirementsError(
+                    f"""\
+                    A required {self.__class__.__name__} was not found:
+                    {self.name}
+                    You should install this software and restart pyFormex.\
+                    """)
         self.version = version
         return self.version
 

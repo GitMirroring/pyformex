@@ -70,63 +70,45 @@ def remove_pyFormex(pyformexdir, executable):
     -----
     This implements the `pyformex --remove` functionality.
     """
+    from pyformex.exceptions import UninstallError
     if not executable.stem == 'pyformex':
-        print(
-            """
-############ ERROR!
-The --remove option can only be executed from the pyformex command.
+        raise UninstallError("""
+The --remove option can only be used from the pyformex command.
 Use the command: pyformex --remove.
-"""
-        )
-        return
+""")
 
     if os.getcwd() == pyformexdir.parent:
-        print(f"pyFormex loaded from: {pyformexdir}")
-        print(f"Your current working directory: {os.getcwd()}")
-        print(
-            """
-############ ERROR!
-The --remove option can not be used when you're inside the directory
-containing the pyformex package. Go to another working directory first.
-"""
-        )
-        return
+        raise UninstallError(f"""
+pyFormex was loaded from: {pyformexdir}
+Your current working directory is: {os.getcwd()}
+The --remove option can not be used from inside the pyformex
+package directory. Go to another working directory first.
+""")
 
     if pf.installtype == 'D':
-        print(
-            """
-############ ERROR!
-It looks like this version of pyFormex was installed from a distribution
-.deb package. You should use your distribution's package tools to remove
-this pyFormex installation.
-"""
-        )
-        return
+        raise UninstallError("""
+It looks like this version of pyFormex was installed from a
+distribution .deb package. You should use your distribution's
+package tools to remove this pyFormex installation.
+""")
 
     if pf.installtype == 'G':
-        print(
-            """
-############ ERROR!
-It looks like you are running pyFormex directly from a source tree at
-%s. I will not remove it.
-If you have enough privileges, you can just remove the whole source tree
-from the file system.
-""" % pyformexdir
-        )
-        return
+        raise UninstallError(f"""
+It looks like you are running pyFormex directly from a source
+tree at {pyformexdir}.
+I will not remove it. If you have enough privileges, you can
+just remove the whole source tree from the file system.
+""")
 
     if not pyformexdir.is_absolute():
-        print(
-            """
-############ ERROR!
-The pyFormex installation path is not an absolute path. Probably you are
-executing this command from inside a pyFormex source directory.
-The 'pyformex --remove' command should be executed from outside the source.
-"""
-        )
-        return
+        raise UninstallError("""
+The pyFormex installation path is not an absolute path.
+Probably you are executing this command from inside a pyFormex
+source directory. The 'pyformex --remove' command should be
+executed from outside the source.
+""")
 
-    # If we get here, this is probably an install from tarball release
+    # If we get here, this is likely an install from tarball release
     # Remove the installation
     installdir = pyformexdir.parent
     pyfver = f"{pf.__prog__}-{pf.__version__}"
@@ -135,7 +117,7 @@ The 'pyformex --remove' command should be executed from outside the source.
         print("INSTALLDIR = {installdir}")
         print("VERSION = {pyfver}")
         print("Version doesn't match installdir")
-        sys.exit()
+        return
 
     if pf.installtype == 'U':
         # installed in user space
@@ -152,30 +134,32 @@ The 'pyformex --remove' command should be executed from outside the source.
     if script.exists():
         otherfiles.append(script)
     script1 = bindir / 'pyformex'
-    print(script)
-    print(script1)
     is_default = script1.exists() and script1.resolve() == script.resolve()
     if is_default:
         otherfiles.append(script1)
 
-    print(f"""
-############ BEWARE!
-This procedure will:
-- remove the complete pyFormex installation in
+    print('#'*72)
+    print(f"""\
+Beware: this procedure will:
+- remove the complete pyFormex installation from:
   {installdir}
-- remove the pyFormex executable: {script}
+- remove the pyFormex executable located at {script}\
 """)
     if is_default:
         print(f"- remove the default pyFormex executable {script1}")
+    print('#'*72)
 
-    print(f"""\
-You should only use this on a pyFormex installed from source with the command:
-  ./install.sh
-You need proper permissions to actually delete the files.
-After successful removal, you will not be able to run this pyFormex again,
-unless you re-install it.
-If you have another pyFormex version installed, you can make that the default
-by running pyformex-VERSION --make_default
+    print("""\
+You should use this only if pyFormex was installed from source with
+the command ./install.sh. You need proper permissions to actually
+delete the files. After successful removal, you will not be able
+to run this pyFormex again, unless you re-install it.\
+""")
+    if is_default:
+        print("""\
+If you have another pyFormex version installed (with install.sh),
+you can make that the default by running:
+pyformex-VERSION --make_default\
 """)
     s = input(f"Are you sure you want to remove {pyfver}? yes/NO: ")
     if s == 'yes':
@@ -194,7 +178,6 @@ by running pyformex-VERSION --make_default
         print("You need to type exactly 'yes' to remove me.")
     else:
         print("Thanks for letting me stay this time.")
-    sys.exit()
 
 
 def list_modules(pkgs=['all']):
@@ -263,14 +246,14 @@ def run_pytest(modules):
     if not modules:
         pytest.main(args + [testpath])
     else:
-        print("Running pytests for modules %s" % modules)
+        print(f"Running pytests for modules {modules}")
         for m in modules:
             path = Path(*m.split('.'))
             path = testpath / path.with_name(f"test_{path.name}.py")
             if path.exists():
                 pytest.main(args + [path])
             else:
-                print("No such test module: %s" % path)
+                print(f"No such test module: {path}")
 
 
 def run_doctest(modules):
@@ -445,7 +428,7 @@ def _sanitize_config(cfg):
         cfg['gui/dynazoom'] = [cfg['gui/dynazoom'], '']
 
     for i in range(8):
-        t = "render/light%s" % i
+        t = f"render/light{i}"
         try:
             cfg[t] = dict(cfg[t])
         except Exception:
@@ -489,16 +472,8 @@ def _sanitize_config(cfg):
         '_save_',
     ]:
         if key in cfg:
-            print("DELETING CONFIG VARIABLE %s" % key)
+            print(f"DELETING CONFIG VARIABLE {key}")
             del cfg[key]
-
-
-def printcfg(key):
-    try:
-        print("!! refcfg[%s] = %s" % (key, pf.refcfg[key]))
-    except KeyError:
-        pass
-    print("!! cfg[%s] = %s" % (key, pf.cfg[key]))
 
 
 def savePreferences():
@@ -511,25 +486,12 @@ def savePreferences():
     creating that file.
     If ``pyformex.preffile`` is None, preferences are not saved.
     """
-    pf.debug("savePreferences to: %s" % pf.preffile, pf.DEBUG.CONFIG)
+    pf.debug(f"savePreferences to: {pf.preffile}", pf.DEBUG.CONFIG)
     if pf.preffile is None:
         return
 
     # Create the user conf dir
-    # try:
     pf.preffile.parent.mkdir(parents=True, exist_ok=True)
-    # except Exception:
-    # print("The path where your user preferences should be stored can"
-    #       "not be created!\nPreferences are not saved!")
-    # return
-
-    #     print("""
-    # ############################
-    # ## Currently I can not save the preferences in the new format!
-    # ## After all, this is a development version ;)
-    # ###############################################################
-    # """)
-    #     return
 
     # Do not store the refcfg warning filters: we add them on startup
     a = set(pf.prefcfg['warnings/filters'])
@@ -543,18 +505,17 @@ def savePreferences():
     del pf.prefcfg['render/light3']
 
     pf.debug("=" * 60, pf.DEBUG.CONFIG)
-    pf.debug("!!!Saving config:\n%s" % pf.prefcfg, pf.DEBUG.CONFIG)
+    pf.debug(f"!!!Saving config:\n{pf.prefcfg}", pf.DEBUG.CONFIG)
 
     try:
-        pf.debug("Saving preferences to file %s" % pf.preffile, pf.DEBUG.CONFIG)
+        pf.debug(f"Saving preferences to file {pf.preffile}", pf.DEBUG.CONFIG)
         pf.prefcfg.write(pf.preffile)
         res = "Saved"
     except Exception:
         res = "Could not save"
         raise
-    pf.debug("%s preferences to file %s" % (res, pf.preffile), pf.DEBUG.CONFIG)
+    pf.debug(f"{res} preferences to file {pf.preffile}", pf.DEBUG.CONFIG)
     return res == "Saved"
-
 
 
 def activateWarningFilters():

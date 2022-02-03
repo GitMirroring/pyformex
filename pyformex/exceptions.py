@@ -27,28 +27,30 @@
 """pyFormex specific exceptions
 
 """
+from inspect import cleandoc as dedent
+
+class FatalError(Exception):
+    """Raised on fatal or grave errors"""
+    def __init__(self, msg):
+        s = '\n' + '#' * 72
+        s = '\n##  '.join([s] + dedent(msg).split('\n')) + s
+        Exception.__init__(self, s)
+
+
+class RequirementsError(FatalError):
+    """Raised on missing or invalid requirements"""
+    pass
+
+class UninstallError(FatalError):
+    """Raised on invalid remove request"""
+    pass
 
 class InvalidElementType(Exception):
-    """Exception raised for invlaid element types.
-
-    Parameters
-    ----------
-    msg: str
-        The error message
-    """
-    def __init__(self, msg):
-        Exception.__init__(self,msg)
-
+    """Raised for invalid element types."""
+    pass
 
 class ValidationError(Exception):
-    """Exception raised for input fields that do not have an acceptable value.
-
-    Parameters
-    ----------
-    msg: str
-        The error message
-    """
-    def __init__(self, msg):
-        Exception.__init__(self,msg)
+    """Raised in inputt fields that do not have an acceptable value."""
+    pass
 
 # End

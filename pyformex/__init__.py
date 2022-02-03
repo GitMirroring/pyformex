@@ -31,10 +31,7 @@ This module initializes the pyFormex global variables and
 defines a few essential functions.
 It is the very first thing that is loaded when starting pyFormex.
 """
-
-import os
 import sys
-import time
 import datetime
 import logging
 import logging.config
@@ -66,7 +63,6 @@ def fullVersion():
 
 # set start date/time
 StartTime = datetime.datetime.now()
-
 startup_messages = ''
 startup_warnings = ''
 started = False
@@ -99,14 +95,12 @@ if sys.hexversion < minimal_version:
     # Older than minimal
     y = human_version(sys.hexversion)
     m = human_version(minimal_version)
-    startup_warnings += f"""
+    raise RequirementsError(f"""
 #######################################################################
 ##  Your Python version is {y}, but pyFormex requires Python >= {m}.
 ##  We advice you to upgrade your Python version.
 #######################################################################
-"""
-    print(startup_warnings)
-    sys.exit()
+""")
 
 if sys.hexversion & 0xFFFF0000 > target_version:
     # Major,minor newer than target:
@@ -185,6 +179,8 @@ LOGGING = {
             'capacity': 100,
             'formatter': 'default',
         },
+        # TODO: activate logfile, but we cant use pf.cfg yet!
+        # maybe first use memory logger and later switch to file logger
         # 'logfile': {
         #     'level':'DEBUG',
         #     'class':'logging.handlers.RotatingFileHandler',
@@ -206,14 +202,14 @@ logging.config.dictConfig(LOGGING)
 logger = logging.getLogger('pyformex')
 logger.info(f"{fullVersion()} start on Python{human_version(sys.hexversion)}")
 
-########## acceleration libraries ##############
+########## special global flags ##############
 
 # Are we running doctests?
 doctest = False
-
 # Are we importing from Sphinx doc generator?
-#sphinx = installtype == 'G' and 'sphinx' in sys.modules
 sphinx = 'sphinx' in sys.modules
+
+########## acceleration libraries ##############
 
 libraries = ['misc_', 'nurbs_', 'clust_']
 
@@ -432,6 +428,7 @@ def debug(s, level=DEBUG.ALL):
 
 def debugt(s, level):
     """Print a debug message with timer"""
+    import time
     debug(f"{time.time()}: {s}")
 
 
@@ -446,32 +443,26 @@ def verbose(verbose, *args, **kargs):
         print(*args, **kargs)
 
 
-def run(args=[]):
+def run(args):
+    """Run pyFormex from a Python shell
+
+    Parameters
+    ----------
+    args: str
+        The arguments for pyformex like thy would be entered on the pyformex
+        command line in a shell.
+    """
+    import shlex
     from pyformex import main
-    main.run(args)
+    # We do not return a value here: it is only used when pyformex is
+    # imported in a Python shell
+    main.run(shlex.split(args))
 
 
-###################################################################
-## Parse the options
-####################
-
-#
-# TODO: this was put here when we had an option to select the Path
-# implementation, which had to be done before loading the Path class
-# but now it could probably be move elsewhere
-#
-if len(sys.argv) > 1 and sys.argv[1].endswith('pyformex'):
-    from pyformex.options import parseOptions
-    if not parseOptions(sys.argv[2:]):
-        sys.exit(1)
-
-############################################################################
-###  Load default configuration
-### (pyFormex does not work if not loaded)
-##########################################
-
+####################################################################
+###  Load factory configuration
+###############################
 from pyformex.config import Config  # noqa: E402
-
 # Create a config instance
 cfg = Config()
 cfg['pyformexdir'] = pyformexdir
@@ -485,17 +476,5 @@ cfg['userprefs'] = cfg['userconfdir'] / 'pyformex.conf'
 prefcfg = None  # the preferenced configuration
 refcfg = None  # the reference configuration
 preffile = None  # the file where the preferenced configuration will be saved
-
-#print(f"Current path is {Path.cwd()}")
-#def except_hook(cls, exception, traceback):
-#    sys.__excepthook__(cls, exception, traceback)
-
-# if __name__ == "__main__":
-
-#     import sys
-#     sys.excepthook = except_hook
-
-#print(f"EXCEPTHOOK builtin {id(sys.__excepthook__)}")
-#print(f"EXCEPTHOOK active  {id(sys.excepthook)}")
 
 # End

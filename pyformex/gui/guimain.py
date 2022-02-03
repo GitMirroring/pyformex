@@ -1053,6 +1053,12 @@ class Gui(QtWidgets.QMainWindow):
         if pf.options.gui:
             script.force_finish()
         if exitDialog():
+            # force reset redirect
+            sys.stderr.flush()
+            sys.stdout.flush()
+            sys.stderr = sys.__stderr__
+            sys.stdout = sys.__stdout__
+            print("EXIT GUI")
             self.drawlock.free()
             pf.debug("Executing registered exit functions", pf.DEBUG.GUI)
             for f in self.on_exit:
@@ -1064,11 +1070,6 @@ class Gui(QtWidgets.QMainWindow):
             if dooze > 0:
                 print("Exiting in %s seconds" % dooze)
                 draw.sleep(dooze)
-            # force reset redirect
-            sys.stderr.flush()
-            sys.stdout.flush()
-            sys.stderr = sys.__stderr__
-            sys.stdout = sys.__stdout__
             event.accept()
         else:
             event.ignore()
@@ -1363,7 +1364,8 @@ def startGUI(args):
     #
     #pf.options.debug = -1
     pf.debug("Arguments passed to the QApplication: %s" % args, pf.DEBUG.INFO)
-    pf.app = Application(args)
+    if pf.app is None:
+        pf.app = Application(args)
     #
     pf.debug("Arguments left after constructing the QApplication: %s" % args, pf.DEBUG.INFO)
     pf.debug("Arguments left after constructing the QApplication: %s" % '\n'.join(pf.app.arguments()), pf.DEBUG.INFO)
@@ -1624,7 +1626,6 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
        # TODO: should we continue or exit here?
        pf.GUI.close()
        pf.app.quit()
-       sys.exit()
 
     # load last project
     #

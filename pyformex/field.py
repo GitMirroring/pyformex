@@ -205,13 +205,10 @@ class Field(object):
 
     def __init__(self, geometry, fldtype, data, fldname=None):
         """Initialize a Field."""
-        if not hasattr(
-            geometry, 'fieldtypes'
-        ) or fldtype not in geometry.fieldtypes:
-            raise ValueError(
-                "Can not add field of type '%s' to a %s" %
-                (fldtype, geometry.__class__.__name__)
-            )
+        if not hasattr(geometry, 'fieldtypes') or\
+           fldtype not in geometry.fieldtypes:
+            raise ValueError(f"Can not add field of type '{fldtype}' "
+                             f"to a {geometry.__class__.__name__}")
 
         if fldtype == 'node':
             datashape = (geometry.nnodes(), -1)
@@ -305,9 +302,8 @@ class Field(object):
 
         if data is None:
             raise ValueError(
-                "Can not convert %s field data from '%s' to '%s'" %
-                (self.geometry.__class__.__name__, self.fldtype, totype)
-            )
+                f"Can not convert {self.geometry.__class__.__name__} "
+                f"field data from '{self.fldtype}' to '{totype}'")
 
         return Field(self.geometry, totype, data, toname)
 

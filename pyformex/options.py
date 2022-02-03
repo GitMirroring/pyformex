@@ -270,15 +270,6 @@ def createParser():
         "bindings are available and use one of these.",
     )
     MO(
-        "--vtk",
-        action="store",
-        default='default',
-        help="Specify which version of python-vtk to use in vtk_itf plugin. "
-        "The value can be one of: 'standard', 'light', or 'default'. "
-        "'standard' is the version as distributed from python-vtk. "
-        "'light' is the trimmed vtk6 version as distributed with pyFormex.",
-    )
-    MO(
         "--testcamera",
         action="store_true",
         default=False,
@@ -414,13 +405,21 @@ def createParser():
     )
     MO(
         "--version",
-        action='version',
-        version=pf.fullVersion(),
+        action='store_true',
+        default=False,
         help="Show program's version number and exit",
+        show_default=False,
     )
     MO(
-        '-h',
+        "--usage",
+        action='store_true',
+        default=False,
+        help="Show pyformex command line usage and exit",
+        show_default=False,
+    )
+    MO(
         "--help",
+        '-h',
         action="store_true",
         default=False,
         help="Show this help message and exit",
@@ -469,9 +468,6 @@ def parseOptions(args):
     pf.logger.info("Parse the command line options")
     pf.parser = createParser()
 
-    # Store the function to print the help
-    pf.print_help = pf.parser.print_help
-
     # Parse the arguments: set options; options.args contains remaining arguments
     pf.options = pf.parser.parse_args(args)
 
@@ -490,7 +486,7 @@ def parseOptions(args):
         return False
 
     pf.debug("Done parsing options")
-    pf.debug("Options: %s" % pf.options, pf.DEBUG.ALL)
+    pf.debug(f"Options:{pf.options}", pf.DEBUG.ALL)
     return True
 
 

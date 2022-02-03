@@ -118,9 +118,15 @@ class GeometryFile():
         string is used as a separator between subsequent array elements.
         See also :func:`numpy.tofile`.
     ifmt: str
-        Format for integer items when writing in text mode.
+        Format for integer items. If provided, and sep is not empty, arrays
+        will be written as in line per line text mode.
+        If None (default), arrays are written as a single block, which
+        resulting in very long lines.
     ffmt: str
-        Format for float items when writing in test mode.
+        Format for float items. If provided, and sep is not empty, arrays
+        will be written as in line per line text mode.
+        If None (default), arrays are written as a single block, which
+        resulting in very long lines.
     version: str
         Version of PGF format to use when writing. Currently available are
         '1.9', '2.0', '2.1'. The default is '2.1'.
@@ -950,6 +956,11 @@ class GeometryFile():
             self.readHeader()
         eltype = None  # for compatibility with pre 1.1 .formex files
         while True:
+            # !! BEWARE
+            # Make sure that all useful variables in the header are
+            # reset to defaults, to avoid inheriting values from a
+            # previous object
+            #
             objtype = 'Formex'  # the default obj type
             obj = None
             nelems = None
@@ -963,17 +974,14 @@ class GeometryFile():
             closed = None
             nparts = None
             nknots = None
-            s = self.readline()
 
+            s = self.readline()
             if len(s) == 0:   # end of file
                 break
 
             if not s.startswith('#'):  # not a header: skip
                 continue
 
-
-            # TODO: !! THIS WILL USE UNDEFINED VALUES FROM A PREVIOUS OBJECT
-            # !! THIS SHOULD THEREFORE BE CHANGED !!!!
             try:
                 exec(s[1:].strip())
                 # pf.debug(f"READ COLOR: {str(color)}",pf.DEBUG.INFO)

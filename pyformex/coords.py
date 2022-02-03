@@ -4053,11 +4053,11 @@ class Coords(np.ndarray):
         """
         x = np.fromstring(s, dtype=at.Float, sep=sep, count=count)
         if count > 0 and x.size != count:
-            raise ValueError("Number of coordinates read: %s, "
-                             "expected %s!" % (x.size, count))
+            raise ValueError(f"Number of coordinates read: {x.size}, "
+                             f"expected {count}!")
         if x.size % ndim != 0:
-            raise ValueError("Number of coordinates read: %s, "
-                             "expected a multiple of %s!" % (x.size, ndim))
+            raise ValueError(f"Number of coordinates read: {x.size}, "
+                             f"expected a multiple of {ndim}!")
         return Coords(x.reshape(-1, ndim))
 
 
@@ -4095,8 +4095,8 @@ class Coords(np.ndarray):
         """
         x = np.fromfile(fil, dtype=at.Float, **kargs)
         if x.size % 3 != 0:
-            raise ValueError("Number of coordinates read: %s, "
-                             "should be multiple of 3!" % x.size)
+            raise ValueError(f"Number of coordinates read: {x.size}, "
+                             "should be multiple of 3!")
         return Coords(x.reshape(-1, 3))
 
 
@@ -4555,7 +4555,7 @@ def xpattern(s, nplex=1):
     try:
         return x.reshape(-1, nplex, 3)
     except Exception:
-        raise ValueError("Could not reshape points list to plexitude %s" % nplex)
+        raise ValueError("Could not reshape points list to plexitude {nplex}")
 
 
 def align(L, align='|--', offset=(0., 0., 0.)):
