@@ -165,7 +165,6 @@ class Canvas(object):
         self.grid = None
         self.settings = CanvasSettings(**settings)
         self.mode2D = False
-        self.rendermode = None
         self.setRenderMode(pf.cfg['draw/rendermode'])
         self.resetLighting()
         self.cursor = None
@@ -175,6 +174,15 @@ class Canvas(object):
         pf.debug("Canvas Setting:\n%s"% self.settings, pf.DEBUG.DRAW)
         self.makeCurrent()  # we need correct OpenGL context
 
+    @property
+    def rendermode(self):
+        return self.settings.rendermode
+
+    @rendermode.setter
+    def rendermode(self, mode):
+        if mode not in CanvasSettings.RenderProfiles:
+            raise ValueError("Invalid render mode %s" % mode)
+        self.settings.rendermode = mode
 
     @property
     def focus(self):
@@ -560,17 +568,19 @@ class Canvas(object):
         return self.grid is not None and self.grid in self.scene.decorations
 
 
-    def initCamera(self):
+    def initCamera(self, camera=None):
+        """Initialize the current canvas camera
+
+        If a camera is provided, that camera is set. Else a new
+        default camera is constructed.
+        """
         self.makeCurrent()  # we need correct OpenGL context for camera
-        self.camera = Camera()
-        ## if pf.options.testcamera:
-        ##     self.camera.modelview_callback = print_camera
-        ##     self.camera.projection_callback = print_camera
-        # TODO: This could be a Renderer.set_camera instead of creating a new
+        if not isinstance(camera, Camera):
+            camera = Camera()
+        self.camera = camera
         if self.renderer is None:
             self.renderer = Renderer(self)
-        else:
-            self.renderer.camera = self.camera
+        self.renderer.camera = self.camera
 
 
     def clearCanvas(self):

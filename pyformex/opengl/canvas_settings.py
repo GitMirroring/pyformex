@@ -315,6 +315,12 @@ class CanvasSettings(Dict):
                         raise
                 elif k == 'marktype':
                     pass
+                elif k == 'rendermode':
+                    if v in ['wireframe', 'smooth', 'smoothwire',
+                             'flat', 'flatwire']:
+                        pass
+                    else:
+                        raise
                 else:
                     raise
                 ok[k] = v

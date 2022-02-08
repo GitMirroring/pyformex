@@ -29,7 +29,8 @@
 This module defines the :class:`Formex` class, which is one of the two
 major classes for representing geometry in pyFormex (the other one being
 :class:`~mesh.Mesh`). The Formex class represents geometry as a simple
-3-dim Coords array. This allows an implementation of most functionality
+3-dim :class`~coords.Coords` array.
+This allows an implementation of most functionality
 of Formex algebra with a consistent and easy to use syntax.
 """
 
@@ -52,7 +53,7 @@ __all__ = [ 'Formex', 'connect' ]
 ##
 #########################
 
-
+@utils.pzf_register
 class Formex(Geometry):
     """A structured collection of points in 3D space.
 
@@ -2456,7 +2457,6 @@ maxprop  = %s
     #
     # Obsolete and deprecated methods
     #
-
     nnodes = npoints
 
     @utils.deprecated_by('Formex.divide', 'Formex.subdivide')
@@ -2470,6 +2470,17 @@ maxprop  = %s
     @utils.deprecated_by('Formex.elbbox', 'Formex.bboxes')
     def elbbox(self):
         return Formex(self.bboxes())
+
+    ###################
+    ## PZF interface ##
+
+    def pzf_dict(self):
+        kargs = Geometry.pzf_dict(self)
+        if self.eltype:
+            kargs[f"eltype:s__{self.eltype}"] = None
+        return kargs
+
+    pzf_args = ['coords']
 
 
 ##############################################################################

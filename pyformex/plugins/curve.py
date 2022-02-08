@@ -37,6 +37,7 @@ import numpy as np
 
 import pyformex as pf
 from pyformex import arraytools as at
+from pyformex import utils
 from pyformex.coords import Coords
 from pyformex.coordsys import CoordSys
 from pyformex.geometry import Geometry
@@ -677,6 +678,8 @@ class Curve(Geometry):
 #
 ##############################################################################
 #
+
+@utils.pzf_register
 class PolyLine(Curve):
     """A class representing a series of straight line segments.
 
@@ -1468,6 +1471,15 @@ class PolyLine(Curve):
         return PolyLine(self.coords[keep], closed=self.closed)
 
 
+    ###################
+    ## PZF interface ##
+
+    def pzf_dict(self):
+        kargs = Geometry.pzf_dict(self)
+        kargs[f'closed:b__{self.closed}'] = None
+        return kargs
+
+
 ##############################################################################
 #
 class Line(PolyLine):
@@ -1492,6 +1504,7 @@ class Line(PolyLine):
 
 ##############################################################################
 #
+@utils.pzf_register
 class BezierSpline(Curve):
     """A class representing a Bezier spline curve of degree 1, 2 or 3.
 
@@ -2008,7 +2021,18 @@ Most likely because 'python-scipy' is not installed on your system.""")
     def reverse(self):
         """Return the same curve with the parameter direction reversed."""
         control = at.reverseAxis(self.coords, axis=0)
-        return BezierSpline(control=control, closed=self.closed, degree=self.degree)
+        return BezierSpline(control=control, closed=self.closed,
+                            degree=self.degree)
+
+
+    ###################
+    ## PZF interface ##
+
+    def pzf_dict(self):
+        kargs = PolyLine.pzf_dict(self)
+        kargs['control'] = kargs.pop('coords')
+        kargs[f'degree:i__{self.degree}'] = None
+        return kargs
 
 
 ##############################################################################

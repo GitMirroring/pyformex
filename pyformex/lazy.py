@@ -52,7 +52,6 @@ from pyformex import arraytools as at
 from pyformex import simple
 from pyformex import fileread
 from pyformex import filewrite
-from pyformex import saveload
 
 from pyformex.path import Path
 from pyformex.timer import Timer
@@ -71,6 +70,7 @@ from pyformex.coordsys import CoordSys
 from pyformex.plugins.curve import PolyLine, BezierSpline
 from pyformex.project import Project
 from pyformex.field import Field
+from pyformex.pzffile import PzfFile
 
 from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
 from numpy.linalg import norm
@@ -79,7 +79,6 @@ if pf.cfg['scriptmode'] == 'lazy':
     from pyformex.arraytools import *
     from numpy import *
     from pyformex.geomfile import *
-    from pyformex.saveload import savePZF, loadPZF
 
 
 def readGeometry(filename, filetype=None, target=None, **kargs):
@@ -105,7 +104,8 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
         The file type. If not specified, it is derived from the filename
         suffix. Currently the following file types can be handled:
 
-        pzf: pyFormex Zip File, see :func:`saveload.loadPZF`,
+        pzf: pyFormex Zip File, see :func:`pzffile.loadPZF`,
+        pyf: pyFormex Project File,
         pgf: pyFormex Geometry File, see :func:`fileread.readPGF`,
         obj: Wavefront .obj file, see :func:`fileread.readOBJ`,
         off: Geomview .off file, see :func:`fileread.readOFF`,
@@ -146,8 +146,10 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
     print(f"Reading file {filename} of type {filetype.upper()}")
 
     if filetype == 'pzf':
-        from pyformex import saveload
-        res = saveload.loadPZF(filename)
+        res = PzfFile(filename).load()
+
+    elif filetype == 'pyf':
+        res = dict(Project(filename, access='r'))
 
     elif filetype == 'pgf':
         res = fileread.readPGF(filename)
@@ -193,7 +195,7 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
 
     else:
         raise ValueError(
-            f"Can not import {filetype} file {filename}")
+            f"Can not import files of type {filetype} ({filename})")
 
     return res
 
@@ -205,7 +207,7 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
     exporter functions. It provides a single interface to export
     geometry to one of many file formats:
 
-    - pyFormex native formats: PZF, PGF
+    - pyFormex native formats: PZF, PYF, PGF
     - widely supported geometry formats: OBJ, OFF, PLY, STL, VTP, VTK
     - GTS, NEU(gambit), SMESH(tetgen), INP(Abaqus)
     - many more formats supported through mesh_io
@@ -245,7 +247,11 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
     print("Writing file of type %s" % ftype)
 
     if ftype == 'pzf':
-        saveload.savePZF(filename, **obj)
+        PzfFile(filename).save(**obj, **kargs)
+        nobj = len(obj)
+
+    elif ftype == 'pyf':
+        Project(filename, data=obj).save()
         nobj = len(obj)
 
     elif ftype == 'pgf':

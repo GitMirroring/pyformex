@@ -27,17 +27,15 @@
 """SaveLoad
 
 Example illustrating the saving to and loading from a file in
-the new pyFormex zip format (PZF).
+the pyFormex zip format (PZF).
 
 """
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['save']
-_techniques = ['pzf', 'field', 'savePZF', 'loadPZF']
+_techniques = ['PzfFile', 'field']
 
 from pyformex.gui.draw import *
-from pyformex.saveload import *
 from pyformex.simple import cylinder
 from pyformex.mesh import rectangleWithHole
 from pyformex.examples.Spirals import createSpiral
@@ -71,7 +69,6 @@ def run():
     C = BezierSpline(X, degree=3, closed=True)
     C.attrib(linewidth=2, color=pyformex_pink)
     draw([F, M, T, PL, C, X])
-
     CS = CoordSys()
     drawAxes(CS, size=0.5, psize=0.0)
 
@@ -102,11 +99,12 @@ model to.
     if not fn:
         return
 
-    savePZF(fn, F=F, M=M, T=T, spiral=PL, CS=CS, curve=C, X=X, _camera=True)
+    pzf = PzfFile(fn)
+    pzf.save(F=F, M=M, T=T, spiral=PL, CS=CS, curve=C, X=X, _canvas=True)
     clear()
     F = M = T = PL = CS = C = X = None
     print("Archive contents:")
-    print(listPZF(fn))
+    print(pzf.files())
     pause(msg="""
 Now we have saved the whole model in PZF format and
 erased it from the screen and from memory.
@@ -114,18 +112,20 @@ When you hit the PLAY button, we will reload the model
 from the saved file, and display it again.
 """)
 
-    d = loadPZF(fn)
+    d = pzf.load()
+    # Set the camera/canvas as stored in the file
+    if '_camera' in d:
+        pf.canvas.initCamera(d['_camera'])
+        pf.canvas.update()
+    elif '_canvas' in d:
+        pf.GUI.viewports.loadConfig(d['_canvas'])
     print("Loaded %s objects" % len(d))
     drawn = draw(d.values())
     print("Drawn %s objects" % len(drawn))
+    print(pzf.objects())
     # currently, CoordSys can not be drawn directly
     drawAxes(d['CS'], size=0.5, psize=0.0)
-    # Set the camera as stored in the file
-    if '_camera' in d:
-        pf.canvas.camera.apply(d['_camera'])
-        pf.canvas.update()
 
-    print(listPZFobj(fn))
 
 if __name__ == '__draw__':
     run()

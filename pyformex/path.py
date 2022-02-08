@@ -1002,7 +1002,7 @@ class Path(str):
         """
         return sorted([i.name for i in os.scandir(self) if i.is_dir()])
 
-    def files(self):
+    def files(self, sort=True):
         """
         List the files in a directory path.
 
@@ -1017,7 +1017,10 @@ class Path(str):
         --------
         allfiles: list all files, including those in subdirectories
         """
-        return sorted([i.name for i in os.scandir(self) if i.is_file()])
+        files = [i.name for i in os.scandir(self) if i.is_file()]
+        if sort:
+            files.sort()
+        return files
 
     def allfiles(self, relative=True):
         """

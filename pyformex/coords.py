@@ -56,6 +56,7 @@ __all__ = ['Coords', 'bbox', 'bboxIntersection', 'origin',
 #########################
 #
 
+@utils.pzf_register
 class Coords(np.ndarray):
     #
     # :DEV
@@ -4227,12 +4228,16 @@ class Coords(np.ndarray):
     trl = translate
     rep = replicate
 
-
     # deprecated but kept for compatibility
-
-
     def bump1(self, dir, a, func=None, dist=0):
         return self.bump(dir, a, func, dist=dist)
+
+
+    ###################
+    ## PZF interface ##
+
+    def pzf_dict(self):
+        return {'data': self}
 
 
 ###########################################################################

@@ -149,6 +149,7 @@ def saneColorSet(color=None, colormap=None, *, shape=(1,)):
 
     A sane set of colors is one that guarantees correct use by the
     draw functions. This means either
+
     - no color (None)
     - a single color
     - at least as many colors as the shape argument specifies

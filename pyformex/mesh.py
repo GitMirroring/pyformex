@@ -63,6 +63,7 @@ __all__ = ['Mesh', 'mergeNodes', 'mergeMeshes', 'quadgrid', 'rectangle',
 
 
 # TODO: replace Connectivity with Elems wherever needed
+@utils.pzf_register
 class Mesh(Geometry):
     """
     A Mesh is a discrete geometrical model defined by nodes and elements.
@@ -3877,6 +3878,15 @@ class Mesh(Geometry):
         from pyformex.opengl.actors import Actor
         return Actor(self, **kargs)
 
+
+    ###################
+    ## PZF interface ##
+
+    def pzf_dict(self):
+        kargs = Geometry.pzf_dict(self)
+        kargs['elems'] = self.elems
+        kargs[f"eltype:s__{self.elName()}"] = None
+        return kargs
 
 ######################## Functions #####################
 

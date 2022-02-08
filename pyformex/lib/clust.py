@@ -52,7 +52,6 @@
 """Point based clustering module
 
 """
-import ctypes
 import numpy as np
 from scipy import sparse
 

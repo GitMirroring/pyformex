@@ -237,7 +237,7 @@ class Project(TrackedDict):
     # version.
     latest_format = 3
 
-    def __init__(self, filename=None, access='wr', convert=True,
+    def __init__(self, filename=None, access='wr', *, convert=True,
                  signature=_signature_, compression=5, binary=True,
                  data={}, protocol=default_protocol):
         """Create a new project."""

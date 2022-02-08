@@ -1075,13 +1075,11 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 ######## QtOpenGL interface ##############################
 
     def initializeGL(self):
-        # if pf.DEBUG.GUI in pf.options.debuglevel:
-        #     p = self.sizePolicy()
-        #     print("Size policy %s,%s,%s,%s" % (p.horizontalPolicy(), p.verticalPolicy(), p.horizontalStretch(), p.verticalStretch()))
         self.glinit()
         self.initCamera()
         self.resizeGL(self.width(), self.height())
-        self.setCamera()
+        self.makeCurrent()
+        #self.setCamera()
 
     def	resizeGL(self, w, h):
         self.setSize(w, h)

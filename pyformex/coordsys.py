@@ -31,6 +31,7 @@
 import numpy as np
 
 from pyformex import arraytools as at
+from pyformex import utils
 from pyformex.coords import Coords
 
 __all__ = ['CoordSys']
@@ -47,6 +48,7 @@ __all__ = ['CoordSys']
 #   - generalized: cartesian, cylindrical, spherical
 #
 
+@utils.pzf_register
 class CoordSys(object):
     """A Cartesian coordinate system in 3D space.
 
@@ -402,6 +404,12 @@ class CoordSys(object):
         """User friendly string representation"""
         return at.stringar("CoordSys: trl=%s; rot=" % self.trl, self.rot)
 
+
+    def pzf_dict(self):
+        return {
+            'rot': self.rot,
+            'trl': self.trl
+            }
 
 
 ### End

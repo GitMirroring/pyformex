@@ -42,7 +42,6 @@ from pyformex.mesh import Mesh
 from pyformex.varray import Varray
 from pyformex.geometry import Geometry
 from pyformex.elements import Elems, ElementType
-from pyformex import saveload
 
 # These are here for the read/write functions
 from pyformex.path import Path
@@ -60,6 +59,7 @@ def table_func(key):
 
 ##############################################################
 
+@utils.pzf_register
 class Polygons(Geometry):
     """Polygons is a discrete geometrical model consisting of polygons.
 
@@ -77,7 +77,7 @@ class Polygons(Geometry):
     coords: :term:`coords_like`
         A 2-dim :class:`~coords.Coords` (or data to initalize it) with the
         coordinates of all the vertices used to define the polygons.
-    elems: :class:`~varray.Varray
+    elems: :class:`~varray.Varray`
         A :class:`~varray.Varray` (or data to initalize it) with the indices
         of the vertices that define each of the polygons. All values in elems
         should be in the range 0 <= value < len(coords).
@@ -1103,9 +1103,6 @@ class Polygons(Geometry):
     @classmethod
     def pzf_load(clas, coords, elems, ind, **kargs):
         return clas(coords, Varray(elems, ind), **kargs)
-
-
-saveload.register(Polygons)
 
 
 ########## IO functions ###########

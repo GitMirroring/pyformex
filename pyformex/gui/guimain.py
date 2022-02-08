@@ -49,11 +49,21 @@ if not pf.sphinx:
         software.Module.has('pyopengl', fatal=True)
 software.Module.has('pil', fatal=True)
 
-from pyformex.gui import (
-    signals, QtCore, QtGui, QtWidgets, QPixmap, qtgl,
-    menu, appMenu,
-    toolbar, viewport, guifunc, draw, widgets, drawlock, views,
-    )
+from pyformex.gui import signals
+from pyformex.gui import QtCore
+from pyformex.gui import QtGui
+from pyformex.gui import QtWidgets
+from pyformex.gui import QPixmap
+from pyformex.gui import qtgl
+from pyformex.gui import menu
+from pyformex.gui import appMenu
+from pyformex.gui import toolbar
+from pyformex.gui import viewport
+from pyformex.gui import guifunc
+from pyformex.gui import draw
+from pyformex.gui import widgets
+from pyformex.gui import drawlock
+from pyformex.gui import views
 from pyformex.gui.menus import File, Settings, Viewport, Globals
 from pyformex.opengl import canvas_settings
 from pyformex.gui.qtutils import *

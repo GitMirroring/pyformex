@@ -37,10 +37,11 @@ the current OpenGL framework in pyFormex.
 """
 
 import numpy as np
+
 from pyformex import arraytools as at
+from pyformex import utils
 from pyformex.coords import Coords
 from pyformex.plugins.nurbs import Coords4
-from pyformex.config import Config
 
 from .matrix import Matrix4, Vector4
 from . import gl
@@ -127,6 +128,7 @@ def pick_matrix(x, y, w, h, viewport):
     return m
 
 
+@utils.pzf_register
 class Camera(object):
     """A camera for 3D model rendering.
 
@@ -253,9 +255,8 @@ class Camera(object):
         self.setArea(*area, relative=False)
 
 
-    @property
     def settings(self):
-        """Dict to allow save/load of camera
+        """Dict with all camera settings
 
         This dict contains all data that allow save and restore
         of the camera to exactly the same settings (on the same
@@ -274,6 +275,18 @@ class Camera(object):
             'tracking': self.tracking,
             'keep_aspect': self.keep_aspect,
             }
+
+    ###################
+    ## PZF interface ##
+
+    def pzf_dict(self):
+        return { 'kargs:p': self.settings() }
+
+    # @classmethod
+    # def pzf_load(clas, settings=None, **kargs):
+    #     if settings is None:
+    #         settings = kargs
+    #     return clas(**settings)
 
 
     @property
@@ -1098,42 +1111,33 @@ class Camera(object):
             return inside
 
 
-    def config(self):
-        """Return a Config with the settings to be saved for a restore"""
-        from pyformex.saveload import dict2Config
-        C = dict2Config(self.settings)
-        return C
-
-
     def save(self, filename):
         """Save the camera settings to file"""
-        C = self.config()
-        C.write(filename, header="#Camera settings saved from pyFormex\n", trailer="#End\n")
+        from pyformex.pzffile import dict2str
+        with open(filename, 'w') as fil:
+             fil.write("#Camera settings saved from pyFormex\n" +
+                       dict2str(self.settings(), 'c') + "\n#End\n")
 
 
     def loadConfig(self, config):
-        """Load the camera settings from a Config or dict"""
+        """Load the camera settings from a dict"""
         from pyformex.gui import toolbar
         self.__init__(**config)
         # Since this might have changed the perspective state
         # of the current camera, updat the gui perspective button
         toolbar.updatePerspectiveButton()
 
-    apply = loadConfig
-
 
     def load(self, filename):
         """Load the camera settings from file"""
-        config = Config()
-        try:
-            config.read(filename)
-        except Exception:
-            raise ValueError("Invalid Camera save file: %s" % filename)
-        self.loadConfig(config)
+        from pyformex.pzffile import str2dict
+        with open(filename, 'r') as fil:
+             config = fil.read()
+        self.loadConfig(str2dict(config, 'c'))
 
 
 #################################
-    # Compatibility: should be removed after complete conversion
+    # Compatibility: TODO: should be removed after complete conversion
 
 
     loadModelView = loadModelview

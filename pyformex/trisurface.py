@@ -59,6 +59,7 @@ __all__ = ['TriSurface', 'fillBorder']
 ############################################################################
 # The TriSurface class
 
+@utils.pzf_register
 class TriSurface(Mesh):
     """A class representing a triangulated 3D surface.
 
@@ -3249,6 +3250,15 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         return self.areas()
 
 
+    ###################
+    ## PZF interface ##
+
+    def pzf_dict(self):
+        kargs = Geometry.pzf_dict(self)
+        kargs['elems'] = self.elems
+        return kargs
+
+    pzf_args = ['coords', 'elems']
 
 ############################################################################
 

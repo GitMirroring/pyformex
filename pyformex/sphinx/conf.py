@@ -60,7 +60,7 @@ logger = logging.getLogger(__name__)
 # -- Project information -----------------------------------------------------
 
 project = 'pyFormex'
-copyright = '2004-2021, Benedict Verhegghe'
+copyright = '2004-2022, Benedict Verhegghe'
 author = 'Benedict Verhegghe'
 
 # The version info for the project you're documenting, acts as replacement for

@@ -590,6 +590,7 @@ External('recordmydesktop', 'recordmydesktop --version', r'recordMyDesktop v(\S+
 External('sphinx-build', "sphinx-build --version", r'sphinx-build (\S+)')
 External('tetgen', "bash -c 'type -p tetgen'", r'\S+(tetgen)')
 External('units', 'units --version', r'GNU Units version (\S+)')
+External('zip', 'zip -h', r'.*\nZip (\S+)')
 
 
 def listLibraries():

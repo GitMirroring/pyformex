@@ -153,17 +153,17 @@ def writeOFF(fn, coords, faces=None, *, name=None, comment=None):
         The output file name, commonly having a suffix '.off'.
         If the suffix ends on '.gz' or '.bz2', the file will transparently
         be compressed during writing.
-    coords: :term:`coords_like` | :class:`Mesh` | :class:`Polygons`
+    coords: :term:`coords_like` | :class:`~mesh.Mesh` | :class:`~polygons.Polygons`
         A float array (ncoords, 3) with the coordinates of all vertices.
         As a convenience, a Mesh or Polygons object may be provided instead.
         In that case the coords will be taken from that object and the faces
         argument will be set to the object's elems attribute.
-    faces: :class:`Varray` | ndarray | list of ndarray
+    faces: :class:`~varray.Varray` | ndarray | list of ndarray
         Specifies the connectivity of the faces to be stored in the OFF file.
         It is either a Varray like in a :class:`Polygons` object, or a 2D
         int array or a list of arrays, holding one or more connectivity
         tables of plexitude >= 3.
-        This argument is required if coords is a :term:`coords_like and is
+        This argument is required if coords is a :term:`coords_like` and is
         ignored if coords is a Mesh or Polygons.
     name: str, optional
         The name of the object to be stored in the file.
@@ -253,22 +253,22 @@ def writeOBJ(fn, coords, faces=None, *, edges=None, points=None,
         The output file name, commonly having a suffix '.obj'.
         If the suffix ends on '.gz' or '.bz2', the file will transparently
         be compressed during writing.
-    coords: :term:`coords_like` | :class:`Mesh` | :class:`Polygons`
+    coords: :term:`coords_like` | :class:`~mesh.Mesh` | :class:`~polygons.Polygons`
         A float array (ncoords, 3) with the coordinates of all vertices.
         As a convenience, a Mesh or Polygons object may be provided instead.
         In that case the coords will be taken from that object and the faces
         argument will be set to the object's elems attribute.
-    faces: :class:`Varray` | ndarray | list of ndarray
+    faces: :class:`~varray.Varray` | ndarray | list of ndarray
         Specifies the connectivity of the faces to be stored in the OFF file.
         It is either a Varray like in a :class:`Polygons` object, or a 2D
         int array or a list of arrays, holding one or more connectivity
         tables of plexitude >= 3.
-        This argument is required if coords is a :term:`coords_like and is
+        This argument is required if coords is a :term:`coords_like` and is
         ignored if coords is a Mesh or Polygons.
-    edges: :class:`Connectivity` like, optional
+    edges: :class:`~connectivity.Connectivity` like, optional
         A connectivity table with plexitude 2, specifying the edges to be
         stored in the OBJ file.
-    points: :class:`Connectivity` like, optional
+    points: :class:`~connectivity.Connectivity` like, optional
         A connectivity table with plexitude 1 specifying the points to be
         stored in the OBJ file.
     name: str, optional
@@ -365,19 +365,19 @@ def writePLY(fn, coords, faces=None, *, edges=None,
         The output file name, commonly having a suffix '.ply'.
         If the suffix ends on '.gz' or '.bz2', the file will transparently
         be compressed during writing.
-    coords: :term:`coords_like` | :class:`Mesh` | :class:`Polygons`
+    coords: :term:`coords_like` | :class:`~mesh.Mesh` | :class:`~polygons.Polygons`
         A float array (ncoords, 3) with the coordinates of all vertices.
         As a convenience, a Mesh or Polygons object may be provided instead.
         In that case the coords will be taken from that object and the faces
         argument will be set to the object's elems attribute.
-    faces: :class:`Varray` | ndarray | list of ndarray
+    faces: :class:`~varray.Varray` | ndarray | list of ndarray
         Specifies the connectivity of the faces to be stored in the OFF file.
         It is either a Varray like in a :class:`Polygons` object, or a 2D
         int array or a list of arrays, holding one or more connectivity
         tables of plexitude >= 3.
-        This argument is required if coords is a :term:`coords_like and is
+        This argument is required if coords is a :term:`coords_like` and is
         ignored if coords is a Mesh or Polygons.
-    edges: :class:`Connectivity` like, optional
+    edges: :class:`~connectivity.Connectivity` like, optional
         A connectivity table with plexitude 2, specifying the edges to be
         stored in the PLY file.
     name: str, optional

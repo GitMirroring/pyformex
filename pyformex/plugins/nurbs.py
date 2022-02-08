@@ -463,6 +463,7 @@ def genKnotVector(nctrl, degree, blended=True, closed=False):
     return KnotVector(val=val, mul=mul)
 
 
+@utils.pzf_register
 class NurbsCurve(Geometry4):
 
     """A NURBS curve
@@ -1263,14 +1264,6 @@ class NurbsCurve(Geometry4):
         return PL
 
 
-    def actor(self, **kargs):
-        """Graphical representation"""
-        from pyformex.opengl.actors import Actor
-        G = self.approx(ndiv=100).toFormex()
-        G.attrib(**self.attrib)
-        return Actor(G, **kargs)
-
-
     def reverse(self):
         """Return the reversed Nurbs curve.
 
@@ -1281,10 +1274,27 @@ class NurbsCurve(Geometry4):
                           degree=self.degree, closed=self.closed)
 
 
+    def actor(self, **kargs):
+        """Graphical representation"""
+        from pyformex.opengl.actors import Actor
+        G = self.approx(ndiv=100).toFormex()
+        G.attrib(**self.attrib)
+        return Actor(G, **kargs)
+
+
+    def pzf_dict(self):
+        return {
+            'control': self.coords,
+            'knots': self.knotu.values(),
+            f'degree:i__{self.degree}': None,
+            f'closed:b__{self.closed}': None,
+        }
+
+
 #######################################################
 ## NURBS Surface ##
 
-
+@utils.pzf_register
 class NurbsSurface(Geometry4):
 
     """A NURBS surface
@@ -1511,6 +1521,18 @@ class NurbsSurface(Geometry4):
         G = self.approx(ndiv=100)
         G.attrib(**self.attrib)
         return Actor(G, **kargs)
+
+
+    def pzf_dict(self):
+        return {
+            'control': self.coords,
+            'knotu': self.knotu.values(),
+            'knotv': self.knotv.values(),
+            'dict:r': {
+                'degree': self.degree,
+                'closed': self.closed,
+            }
+        }
 
 
 ################################################################

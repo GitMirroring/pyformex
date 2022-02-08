@@ -38,10 +38,10 @@ AUTOMODULES= coords formex mesh arraytools script gui.draw colors
 
 COREMODULES= adjacency apps attributes \
     candy cmdtools collection config connectivity coords coordsys \
-    elements field fileread filewrite flatkeydb \
+    database elements field fileread filewrite flatkeydb \
     geometry geomfile geomtools inertia \
-    main multi mydict olist options path process project \
-    saveload script simple software \
+    main multi mydict olist options path polygons process project pzffile \
+    script simple software \
     timer track trisurface utils varray
 # sendmail currently fails
 

@@ -31,6 +31,7 @@ OpenGL viewports in a single Qt OpenGL widget.
 """
 import pyformex as pf
 from pyformex import arraytools as at
+from pyformex import utils
 from pyformex.gui import QtWidgets
 from . import toolbar
 
@@ -43,6 +44,7 @@ if not pf.sphinx:
 ###########################################################################
 #####    Multiple Viewports    #######
 
+@utils.pzf_register
 class MultiCanvas(QtWidgets.QGridLayout):
     """An OpenGL canvas with multiple viewports.
 
@@ -190,7 +192,6 @@ class MultiCanvas(QtWidgets.QGridLayout):
             self.current.focus = len(pf.GUI.viewports.all) > 1 and pf.cfg['gui/showfocus']
             self.current.updateGL()
             toolbar.updateViewportButtons(self.current)
-
         pf.canvas = self.current
 
 
@@ -309,80 +310,72 @@ Viewport %s;  Current:%s;  Settings:
         pf.GUI.processEvents()
 
 
-    def config(self):
-        """Return the full configuration needed to restore this MultiCanvas.
-
-        Currently only works on single viewport.
-        """
-        from pyformex.saveload import dict2Config
-        C = Config()
-        C['nvps'] = len(self.all)
-        if len(self.all) > 1:
-            C['current'] = self.viewIndex(self.current)
-            C['canvas'] = self.viewIndex(pf.canvas)
-        if self.rowwise:
-            C['ncols'] = self.ncols
-        else:
-            C['nrows'] = self.ncols
+    def settings(self):
+        """Return the full configuration needed to restore the MultiCanvas"""
+        d = {
+            'gui_size': qtutils.Size(pf.GUI),
+            'central_size': qtutils.Size(pf.GUI.central),
+            'nvps': len(self.all),
+            'rowwise': self.rowwise,
+            'ncols': self.ncols,
+            'current': self.viewIndex(self.current),
+#            'canvas': self.viewIndex(pf.canvas),
+            }
         for i, vp in enumerate(self.all):
-            Ci = dict2Config(vp.settings)
-            Ci['rendermode'] = vp.rendermode
-            C.update(Ci, name='canvas%s'%i)
-            Ci = dict2Config(vp.camera.settings)
-            C.update(Ci, name='camera%s'%i)
-
-        # GUI settings:
-        #C['canvas_size'] = pf.canvas.getSize()
-        C['central_size'] = qtutils.Size(pf.GUI.central)
-        C['gui_size'] = qtutils.Size(pf.GUI)
-        return C
+            d[f'canvas{i}'] = dict(vp.settings)
+            d[f'camera{i}'] = vp.camera.settings()
+        return d
 
 
     def save(self, filename):
-        """Save the canvas settings to file
-
-        Currently only works on single viewport.
-        """
-        C = self.config()
-        C.write(filename, header="#Canvas settings saved from pyFormex\n", trailer="#End\n")
+        """Save the canvas settings to file"""
+        d = self.settings()
+        open(filename, 'w').write(f"{d!r}\n")
 
 
     def loadConfig(self, config):
-        """Reset the viewports size, layout and cameras from a Config dict"""
-        d = utils.selectDict(config, ['nvps', 'ncols', 'nrows'], remove=True)
-        size = config.pop('gui_size', None)
+        """Reset the viewports size, layout and cameras from a dict"""
+        size = config['gui_size']
         if size:
             pf.GUI.resize(*size)
-        size = config.pop('central_size', None)
+        size = config['central_size']
         if size:
             pf.GUI.central.resize(*size)
-        self.changeLayout(**d)
-        # size = config.pop('canvas_size',None)
-        # if size:
-        #     pf.canvas.changeSize(*size)
+        nvps = config['nvps']
+        rowwise = config['rowwise']
+        ncols = config['ncols']
+        nrows = None
+        if not rowwise:
+            ncols, nrows = nrows, ncols
+        self.changeLayout(nvps = nvps, ncols=ncols, nrows=nrows)
         for i in range(len(self.all)):
-            Ci = config['canvas%s'%i]
-            mode = Ci.pop('rendermode', None)
+            Ci = config[f'canvas{i}']
             canvas = self.all[i]
             canvas.settings.update(Ci)
-            if mode:
-                canvas.setRenderMode(mode)
-            Ci = config['camera%s'%i]
+            Ci = config[f'camera{i}']
             canvas.camera.loadConfig(Ci)
-
-        current = config.pop('current', None)
+        current = config['current']
         if current:
             self.setCurrent(current)
-
         self.update()
 
 
     def load(self, filename):
         """Load the canvas settings from file"""
-        try:
-            C = Config(filename)
-        except Exception:
-            raise ValueError("Invalid Camera save file: %s" % filename)
-        self.loadConfig(C)
+        f = open(filename, 'r')
+        t = f.read()
+        d = eval(t)
+        self.loadConfig(d)
+
+    ###################
+    ## PZF interface ##
+
+    def pzf_dict(self):
+        return { 'kargs:p': self.settings() }
+
+    @classmethod
+    def pzf_load(clas, **kargs):
+        return kargs
+
 
 # End

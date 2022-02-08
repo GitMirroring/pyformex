@@ -238,7 +238,8 @@ def set_selection(data='geometry'):
 ##################### read and write ##########################
 
 
-def importGeometry(select=True, draw=True, ftype=None, compr=False, target=None):
+def importGeometry(select=True, draw=True, ftype=None, compr=False,
+                   target=None):
     """Read geometry from file.
 
     If select is True (default), the imported geometry becomes the current
@@ -264,7 +265,8 @@ def importGeometry(select=True, draw=True, ftype=None, compr=False, target=None)
         with busyCursor():
             res = readGeometry(**res, target=target)
             export(res)
-        print("Items read: %s" % ', '.join(["'%s'(%s)" % (k, res[k].__class__.__name__) for k in res]))
+        print("Items read: " + ', '.join([
+            f"'{k}'({res[k].__class__.__name__})" for k in res]))
         if select:
             selection.set([k for k in res.keys() if not k.startswith('_')])
             if draw:
@@ -278,26 +280,20 @@ def importPgf():
     importGeometry(ftype='pgf', compr=True)
 
 def importPzf(_canvas=True, _camera=True):
+    # Drawing is postponed because we may need to set canvas layout
     res = importGeometry(ftype='pzf', compr=False, draw=False)
-    selection.draw()
-    # TODO:  make camera settings an optional argument of zoomAll ?
+    draw_args = {}
     if '_canvas' in res:
         if _canvas or ack("The PZF file contains canvas and camera settings.\nDo you want to apply them?"):
-            settings = res['_canvas']
-            pf.GUI.viewports.loadConfig(settings)
+            pf.GUI.viewports.loadConfig(res['_canvas'])
             pf.GUI.viewports.update()
-            # TODO: this is needed to update the camera. Not sure why:
-            # isn't this included in viewports.update ???
-            pf.canvas.update()
+            draw_args = {'view': None} # Keep the camera view
     elif '_camera' in res:
         if _camera or ack("The PZF file contains camera settings.\nDo you want to apply them?"):
-            settings = res['_camera']
-            # Force aspect to that of canvas
-            settings['aspect'] = pf.canvas.aspect
-            pf.canvas.camera.loadConfig(settings)
+            pf.canvas.initCamera(res['_camera'])
             pf.canvas.update()
-    else:
-        zoomAll()
+            draw_args = {'view': None} # Keep the camera view
+    selection.draw(**draw_args)
 
 def importPoly():
     importGeometry(ftype=['poly'])

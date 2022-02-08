@@ -36,7 +36,7 @@ import numpy as np
 
 from pyformex.fileread import *
 from pyformex.filewrite import *
-from pyformex.saveload import *
+from pyformex.pzffile import *
 from pyformex.mesh import Mesh
 
 M = Mesh(eltype='quad4').convert('tri3-u')

@@ -43,13 +43,16 @@ from pyformex.olist import List
 
 
 class Geometry(ABC):
-    """A generic geometry class allowing manipulation of large coordinate sets.
+    """A generic class for large sets of geometrical data.
 
-    The Geometry class is a generic parent class for all geometry classes.
-    It is not intended to be used directly, but only through derived classes.
-    Examples of derived classes are :class:`~formex.Formex`, :class:`~mesh.Mesh`
-    and its subclass :class:`~trisurface.TriSurface`,
-    :class:`~plugins.curve.Curve`.
+    The Geometry class is a generic parent class for all geometry classes
+    in pyFormex. It is not intended to be used directly, but only through
+    derived classes.
+    Examples of derived classes are :class:`~formex.Formex`,
+    :class:`~mesh.Mesh`, :class:`~trisurface.TriSurface`,
+    :class:`~plugins.curve.PolyLine`, :class:`~plugins.curve.BezierSpline`,
+    :class:`~plugins.nurbs.NurbsCurve, :class:`~plugins.nurbs.NurbsCurve,
+    :class:`~polygons.Polygons`.
 
     The basic entity of geometry is the point, defined by its coordinates.
     The Geometry class expects these to be stored in a :class:`~coords.Coords`
@@ -66,7 +69,7 @@ class Geometry(ABC):
     :attr:`yz`,
     :attr:`xz`.
 
-    The Geometry class exposes a large set of Coords methods for direct used
+    The Geometry class exposes a large set of Coords methods for direct use
     on the derived class objects. These methods are automatically executed
     on the ``coords`` attribute of the object. One set of such methods are
     those returning some information about the Coords:
@@ -1352,6 +1355,24 @@ class Geometry(ABC):
         from pyformex import fileread
         res = fileread.readPGF(filename, 1)
         return next(iter(res.values()))
+
+
+    ###################
+    ## PZF interface ##
+
+    def pzf_dict(self):
+        """Construct common part of all Geometry pzf dicts"""
+        kargs = {}
+        kargs['coords'] = self.coords
+        if self.prop is not None:
+            kargs['prop'] = self.prop
+        if self.fields:
+            for k in self.fields:
+                fld = self.fields[k]
+                kargs[f'field__{fld.fldtype}__{k}'] = fld.data
+        if self.attrib.keys():
+            kargs['attrib:j'] = self.attrib
+        return kargs
 
 
 # End
