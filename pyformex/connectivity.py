@@ -167,10 +167,6 @@ class Connectivity(np.ndarray):
         elif ar.ndim > 2:
             raise ValueError("Expected 2-dim data")
 
-        # Make sure dtype is an int type
-        if ar.dtype.kind != 'i':
-            ar = ar.astype(at.Int)
-
         # Check values
         if ar.size > 0:
             if ar.max() >= 2**31 or (ar.min() < 0):
@@ -180,6 +176,9 @@ class Connectivity(np.ndarray):
         else:
             if nplex > 0:
                 ar = ar.reshape(0, nplex)
+
+        # Make sure dtype is an ar.Int type
+        ar = ar.astype(at.Int)
 
         # Transform 'subarr' from an ndarray to our new subclass.
         ar = ar.view(self)
