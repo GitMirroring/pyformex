@@ -908,13 +908,13 @@ class Canvas(object):
             #    near = np.finfo(at.Float).eps
             if far <= near:
                 far = 2*near
-            #print(f"DIST={dist}; DSIZE={dsize}; NEAR={near}; FAR={far}")
+            # print(f"DIST={dist}; DSIZE={dsize}; NEAR={near}; FAR={far}")
             self.camera.setClip(near, far)
             self.camera.resetArea()
 
 
     def project(self, x, y, z, locked=False):
-        "Map the object coordinates (x,y,z) to window coordinates."""
+        """Map the object coordinates (x,y,z) to window coordinates."""
         ## locked=False
         ## if locked:
         ##     model, proj, view = self.projection_matrices
@@ -932,7 +932,7 @@ class Canvas(object):
 
 
     def unproject(self, x, y, z, locked=False):
-        "Map the window coordinates (x,y,z) to object coordinates."""
+        """Map the window coordinates (x,y,z) to object coordinates."""
         ## locked=False
         ## if locked:
         ##     model, proj, view = self.projection_matrices

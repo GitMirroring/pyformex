@@ -299,7 +299,7 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
             nobj += 1
 
     else:
-        error("Don't know how to export in '%s' format" % ftype)
+        pf.error("Don't know how to export in '%s' format" % ftype)
 
     return nobj
 

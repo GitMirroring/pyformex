@@ -877,6 +877,49 @@ class Actor(BaseActor):
         return res
 
 
+    def selectedFaces(self, esel):
+        """Return selected faces of the object as they will be drawn
+
+        This is like faces but only containing some elements.
+        """
+        if isinstance(self.eltype, ElementType):
+            elems = self.subElems(nsel=self.eltype.getDrawFaces(), esel=esel)
+            if elems is None:
+                # draw without index buffer (points, lines, triangles in order)
+                nplex = self.eltype.nplex
+                res = { 'glmode': glObjType(nplex) }
+            else:
+                nelems, nplex = elems.shape
+                if nplex <= 3:
+                    # draw triangles, lines, points with index
+                    res = {
+                        'indices': elems,
+                        'glmode': glObjType(nplex),
+                    }
+                else:
+                    # draw polygon Mesh
+                    res = {
+                        'indices': elems,
+                        'glmode': GL.GL_TRIANGLE_FAN,
+                        'counts': np.full((nelems,), nplex, dtype=np.int32),
+                        'indexptr': np.arange(0, 4*nelems*nplex, 4*nplex,
+                                              dtype=np.int32),
+                        }
+        elif self.eltype == 'polygon':
+            # draw Polygons
+            obj = self.object
+            res = {
+                'indices': np.arange(obj.elems.size, dtype=np.int32),
+                'glmode': GL.GL_TRIANGLE_FAN,
+                'counts': obj.elems.lengths.astype(int32),
+                'indexptr': (4 * obj.elems.ind[:-1]).astype(int32),
+                }
+        else:
+            raise ImplementationError("This shouldn't happen")
+        #print(f"FACES COMPUTED RESULT {res}")
+        return res
+
+
     @property
     @utils.memoize
     def edges(self):
@@ -908,9 +951,6 @@ class Actor(BaseActor):
     def _addFaces(self):
         """Draw the elems which are triangles or polygons"""
         faces = self.faces
-        if self.eltype == 'polygon':
-            #print(faces)
-            pass
 
         if self.rendertype > 1 or self.drawface == 0:
             # Draw front and back at once, without culling
@@ -958,13 +998,10 @@ class Actor(BaseActor):
                 pass
             elif wiremode == 2:
                 # border edges
-                #print("SELF.ELEMS",self.elems)
                 inv = at.inverseIndex(self.elems.reshape(-1, 1))[:, -1]
-                #print("INVERSE",inv)
                 M = Mesh(self.coords, self.elems)
                 elems = M.getFreeEntities(level=1)
                 elems = inv[elems]
-                #print("ELEMS",elems)
             elif wiremode == 3:
                 # feature edges
                 print("FEATURE EDGES NOT YET IMPLEMENTED")
@@ -972,6 +1009,8 @@ class Actor(BaseActor):
 
         if elems is not None and elems['indices'].size > 0:
             #print("ADDWIRES SIZE %s" % (elems['indices'].shape,))
+            #print(f"ELEMS {elems}")
+            #print(f"EDGES {self.edges}")
             D = Drawable(self, name=self.name+"_wires",
                          **self.edges,
                          lighting=False, color=saneColor(colors.black),
@@ -1013,23 +1052,25 @@ class Actor(BaseActor):
     def addHighlightElements(self, sel=None):
         """Add a highlight for the selected elements. Default is all."""
         self.removeHighlight()
-        #print("ESEL",sel)
-        # Can we move this into eltype after creating polygon element?
-        if self.ndim >= 2:
-            elems = self.subElems(nsel=self.getDrawFaces(), esel=sel)
-        elif self.ndim == 1:
-            elems = self.subElems(nsel=self.getDrawEdges, esel=sel)
-        elif self.ndim == 0:
-            # a point mesh
-            elems = self.subElems(nsel=[[0]], esel=sel)
-        #print("ELEMS",elems)
-        self._highlight = Drawable(self,
-                                   indices=elems,
-                                   name=self.name+"_highlight",
-                                   linewidth=10,
-                                   lighting=False,
-                                   color=np.array(colors.yellow),
-                                   opak=True)
+        print(f"SEL {sel}")
+        faces = self.selectedFaces(sel)
+        # if isinstance(self.eltype, ElementType):
+        #     print(f"SEL {sel}")
+        #     if self.ndim >= 2:
+        #         elems = self.subElems(nsel=self.eltype.getDrawFaces(), esel=sel)
+        #     elif self.ndim == 1:
+        #         elems = self.subElems(nsel=self.eltype.getDrawEdges(), esel=sel)
+        #     elif self.ndim == 0:
+        #         # a point mesh
+        #         elems = self.subElems(nsel=[[0]], esel=sel)
+        # elif self.eltype == 'polygon':
+        #     pf.warning("picking of polygons is not yet supported")
+        #     return
+        # print(f"HIGHLIGHT {elems}")
+        self._highlight = Drawable(
+            self, name=self.name+"_highlight", **faces,
+            linewidth=10, lighting=False, color=np.array(colors.yellow),
+            opak=True)
         # Put at the front to make visible
         self.drawable.insert(0, self._highlight)
 
@@ -1038,7 +1079,11 @@ class Actor(BaseActor):
         """Add a highlight for the selected points. Default is all."""
         self.removeHighlight()
         vbo = VBO(self.object.points())
-        self._highlight = Drawable(self, vbo=vbo, indices=sel.reshape(-1, 1), name=self.name+"_highlight", linewidth=10, lighting=False, color=np.array(colors.yellow), opak=True, pointsize=10, offset=1.0)
+        self._highlight = Drawable(
+            self, name=self.name+"_highlight",
+            vbo=vbo, indices=sel.reshape(-1, 1), glmode=GL.GL_POINTS,
+            linewidth=10, lighting=False, color=np.array(colors.yellow),
+            opak=True, pointsize=10, offset=1.0)
         # Put at the front to make visible
         self.drawable.insert(0, self._highlight)
 
