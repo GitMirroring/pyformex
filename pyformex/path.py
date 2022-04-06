@@ -1012,8 +1012,39 @@ class Path(str):
             A list of the names of all file type entries in the
             Path. If the Path is not a directory or not accessible,
             an exception is raised.
+
+        See also
+        --------
+        allfiles: list all files, including those in subdirectories
         """
         return sorted([i.name for i in os.scandir(self) if i.is_file()])
+
+    def allfiles(self, relative=True):
+        """
+        List all the files under a directory path and its subdirectories.
+
+        Parameters
+        ----------
+        relative: bool
+            If True (default), the returned Paths are relative to self.
+            If set False, the returned paths will start with self.
+
+        Returns
+        -------
+        list of Path
+            A list of the names of all file type entries under the
+            Path. If the Path is not a directory or not accessible,
+            an exception is raised.
+
+        See also
+        --------
+        files: list all files that are directly in the Path
+        """
+        allfiles = []
+        for root, dirs, files in self.walk():
+            d = root.relative_to(self) if relative else root
+            allfiles.extend([d/f for f in files])
+        return allfiles
 
     def symlinks(self):
         """
