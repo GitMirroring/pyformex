@@ -1552,7 +1552,8 @@ class BezierSpline(Curve):
       straight segments. The higher the value, the more the curve becomes
       curled.
     - `control` : array(nparts,d-1,3) or array(ncontrol,3)
-      If `coords` was specified and d > 1, this should be a (nparts,d-1,3) array with
+      If `coords` was specified and d > 1, this should be a (nparts,d-1,3)
+      array with
       the intermediate control points, `d-1` for each part.
       If `coords` was not specified, this should be the full array of
       `ncontrol` control points for the curve.

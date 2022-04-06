@@ -273,13 +273,19 @@ a PZF archive. They are marked by the filename suffix:
 ``no suffix``
   An empty file: the info is in the file name.
 
-The file name is formed by joining the object name, the object's class
-name and the key from the pzf_dict together with a double underscore as
-separator, and appending the appropriate suffix::
+The file name is formed as follows: the object's name and its class name are
+joined together with a colon as separator to form a directory entry, and the
+key from the pzf_dict with the appropriate suffix appended becomes the file
+name. In other words, the full file names in the PZF archive become one of
+these::
 
-  name__class__key.npy
-  name__class__key.txt
-  name__class__key
+  name:class/key.npy
+  name:class/key.txt
+  name:class/key
+
+This file name structure makes it easy to recognize the objects stored in a
+PZF and conveniently groups all the files belonging to that object in
+a subdirectory.
 
 
 Valid keys
@@ -370,8 +376,8 @@ in the PZF archive. If we run the following example::
 
 the PZF archive will contain two files:
 
-- johndoe__Person__first_name.txt: a text file with contents 'John'
-- johndoe__Person__last_name.txt: a text file with contents 'Doe'
+- johndoe:Person/first_name.txt: a text file with contents 'John'
+- johndoe:Person/last_name.txt: a text file with contents 'Doe'
 
 With simple attributes like this, the use of two files is clearly overshoot.
 However, most of the pyFormex classes contain attributes which are large NumPy
@@ -396,13 +402,13 @@ Thus, in the example above we can simply implement the pzf_dict as follows::
   def pzf_dict(self):
       return { 'kargs:c': self.__dict__ }
 
-and the PZF file then has a single file ``johndoe__Person__kargs:c.txt``
+and the PZF file then has a single file ``johndoe:Person/kargs:c.txt``
 with the contents::
 
   first_name = 'John'
   last_name = 'Doe'
 
-.. _value_in_filename:
+.. _`value_in_filename`:
 
 Encoding value in filename
 ..........................
@@ -438,10 +444,10 @@ Continuing on the example above, if we can implement the pzf_dict like this::
 
 the PZF archive will contain an empty file named::
 
-  johndoe__Person__fullname:s__John_Doe
+  johndoe:Person/fullname:s__John_Doe
 
 In this case, readback will require a special load function accepting
-the argument::
+the argument (see :ref:`load-api`)::
 
   fullname='John_Doe'
 
@@ -455,15 +461,19 @@ have an attribute ``fields`` that stores one or more :class:`Field`
 instances defined over the geometry. These objects are stored using
 the reserved key ``field*``. The key needs two extra parts of information:
 the Field type and the Field name. The Field data are a numpy array, and
-will be stored in a .npy file. This results in filenames like
-``name__class__field__fieldtype__fieldname.npy``. There can be any number
-of such files for the same object.
+will be stored in a .npy file. This results in filenames like::
 
-:class:`Geometry` subclasses do not have to add these items to the pzf_dict.
+    name:class/field__fieldtype__fieldname.npy``.
+
+There can be any number of such files for the same object.
+
+:class:`Geometry` subclasses do not have to add these field items to the
+pzf_dict.
 The :meth:`Geometry.pzf_dict` method provides the proper pzf_dict items.
-The subclasses can just add their specific items to it.
+The subclasses can just initialize their pzf_dict from it and add their
+specific items.
 
-.. _`filename_structure`:
+.. _filename_structure:
 
 Summary of the file name structure
 ..................................
@@ -526,56 +536,57 @@ attribute name, and 'field' and 'attrib' are reserved attribute names
 with a specific meaning for pyFormex Geometry classes. Likewise,
 object names '_camera' and '_canvas' are reserved.
 
-Here's a list of the valid file name formats and their use.
+Here's a list of the valid file name formats and their use:
 
-- ``name__class__attr.npy``: attr is a numpy ndarray stored on .npy file
-- ``name__class__attr.txt``: attr is a str stored on .txt file
-- ``name__class__attr:M.txt``: attr is a dict stored  on .txt file
-- ``name__class__attr:M__value``: attr is stored in filename
-- ``name__class__kargs:M.txt``: attr is a dict stored on .txt file
-- ``name__class__attrib:M.txt``: attr is an attrib dict stored on .txt file
-- ``name__class__field__fieldtype__fieldname.npy``: an object's Field data is stored on the .npy file, the filename contains the Field's type and name.
+- ``name:class/attr.npy``: attr is a numpy ndarray stored on .npy file
+- ``name:class/attr.txt``: attr is a str stored on .txt file
+- ``name:class/attr:M.txt``: attr is a dict stored  on .txt file
+- ``name:class/attr:M__value``: attr is stored in filename
+- ``name:class/kargs:M.txt``: attr is a dict stored on .txt file
+- ``name:class/attrib:M.txt``: attr is an attrib dict stored on .txt file
+- ``name:class/field__fieldtype__fieldname.npy``: an object's Field data
+  is stored on the .npy file, the filename contains the Field's type and name.
 
-An attribute name 'kargs' is handled differently than other names. Its
-purpose is to store multiple attributes on a single file using one of
+The reserved attribute name 'kargs' is handled differently than other names.
+Its purpose is to store multiple attributes on a single file using one of
 the dict modifiers. But while an other attribute with a dict value
 will be passed as 'attr=dict_value' argument to the object loader,
 the 'kargs' attribute will be passed as ``**kargs``, thus making the
 contents of the dict individual items.
 
-For example, the contents of the 'saveload.pzf' file in the
+As an example, the list of files in the 'saveload.pzf' archive in the
 pyformex/data folder is::
 
   __FORMAT__PZF__2.0
   __METADATA
-  F__Formex__coords.npy
-  F__Formex__prop.npy
-  M__Mesh__coords.npy
-  M__Mesh__field__node__dist.npy
-  M__Mesh__field__node__dist3n.npy
-  M__Mesh__field__elemc__dist3c.npy
-  M__Mesh__attrib:j.txt
-  M__Mesh__elems.npy
-  M__Mesh__eltype:s__quad4
-  T__TriSurface__coords.npy
-  T__TriSurface__attrib:j.txt
-  T__TriSurface__elems.npy
-  spiral__PolyLine__coords.npy
-  spiral__PolyLine__attrib:j.txt
-  spiral__PolyLine__closed:b__False
-  CS__CoordSys__rot.npy
-  CS__CoordSys__trl.npy
-  curve__BezierSpline__attrib:j.txt
-  curve__BezierSpline__closed:b__True
-  curve__BezierSpline__control.npy
-  curve__BezierSpline__degree:i__3
-  X__Coords__data.npy
-  _canvas__MultiCanvas__kargs:p.txt
+  F:Formex/coords.npy
+  F:Formex/prop.npy
+  M:Mesh/coords.npy
+  M:Mesh/field__node__dist.npy
+  M:Mesh/field__node__dist3n.npy
+  M:Mesh/field__elemc__dist3c.npy
+  M:Mesh/attrib:j.txt
+  M:Mesh/elems.npy
+  M:Mesh/eltype:s__quad4
+  T:TriSurface/coords.npy
+  T:TriSurface/attrib:j.txt
+  T:TriSurface/elems.npy
+  spiral:PolyLine/coords.npy
+  spiral:PolyLine/attrib:j.txt
+  spiral:PolyLine/closed:b__False
+  CS:CoordSys/rot.npy
+  CS:CoordSys/trl.npy
+  curve:BezierSpline/attrib:j.txt
+  curve:BezierSpline/closed:b__True
+  curve:BezierSpline/control.npy
+  curve:BezierSpline/degree:i__3
+  X:Coords/data.npy
+  _canvas:MultiCanvas/kargs:p.txt
 
-From this list it is immediately obvious that it is a PZF version 2.0
-file and that it contains a Formex named 'F', a Mesh named 'M',
+From this list it is immediately obvious that the file is a PZF version 2.0
+archive and that it contains a Formex named 'F', a Mesh named 'M',
 a TriSurface 'T', a PolyLine 'spiral', and some more objects
-(among which one with a reserved object name: '_canvas'.
+(among which there is one with a reserved object name: '_canvas'.
 We can also see that the Mesh 'M' has an element type 'quad4' and
 that the BezierSpline 'curve' is closed and of the third degree.
 Furthermore, the Mesh object has three Fields defined on it.
@@ -584,6 +595,20 @@ This info can not only be got from the :meth:`files` method,
 but can also be seen outside of pyFormex by opening the pzf file in
 your file manager: the PZF file is a valid ZIP file and most modern
 file managers know how to open zuch an archive and list its contents.
+Opening the PZF will likely only show the top level::
+
+  __FORMAT__PZF__2.0
+  __METADATA
+  F:Formex
+  M:Mesh
+  T:TriSurface
+  spiral:PolyLine
+  CS:CoordSys
+  curve:BezierSpline
+  X:Coords
+  _canvas:MultiCanvas
+
+and clicking on any of the subdirectories would show its contents.
 You can also use the file manager to delete some objects,
 extract the archive, rename the objects, edit some text files,
 zip some extracted files to a new pzf file. Just be careful to observe
@@ -591,8 +616,7 @@ the file naming rules. Using the PzfFile methods is of course more
 secure.
 
 Hey, but what are these files that do not obey the above given file
-name rules: __FORMAT__PZF__2.0, __METADATA and
-_canvas__MultiCanvas__kargs:r.txt ?
+name rules: __FORMAT__PZF__2.0 and __METADATA?
 Filenames starting with double underscores are system files and should
 not be meddled with by the user. As you can guess, the __FORMAT__PZF__2.0
 declares this file to be a PZF version 2.0 format. Likewise, __METADATA
@@ -606,43 +630,279 @@ It may look like this::
 
 The format info is repeated in the __METADATA file. We keep the
 __FORMAT... file to recognize the format immediately without the
-need to read a file from the archive.
+need to read __METADATA file from the archive.
 
-
-Examples
---------
-Formex
-As an example, suppose we store an object F which is a :class:`~formex.Formex`.
-The object has two attributes to be stored: 'coords' and 'prop', which both are
-numpy arrays. If we save the object to PZF with object name F, the
-PZF archive will contain two files F__Formex__coords.npy and
-F__Formex__prop.npy.
-
-
-As an example, if
-one saces a Camera object to PZF with object name 'camera', the archive
-contains a file camera__Camera__kargs:c.txt. The stored attribute name
-here is 'kargs:c', where the ':c' is a storage modifier.
-It defines how a dict is serialized to a string. There are currently
-three schemes available: ':c' for using the simple Config class from
-this module, ':j' for using the json module, and ':r' for using Python's
-repr function.
-
-The reserved attribute 'attrib' is used to store the 'attrib' of
-a Geometry class object as a single dict. Note that if this dict
-contains arrays, only the ':r' modifier will work. The Geometry class
-by default writes it with the JSON ':j' scheme, which can not store
-arrays. However, arrays in attrib can easily be avoided by using Field:
-instead of setting 'color=some_large_color_array' in the attributes,
-one can add 'some_large_color_array' as a Field to the object, with
-'some_field_name', and then set an attribute 'color=fld:some_field_name'
-on the object.
 
 .. _`load-api`:
 
 API for loading objects from PZF
 --------------------------------
+Loading objects from a PZF file using :meth:`PzfFile.load`
+processes as follows:
 
+- File names are decomposed into object name, class name,
+  keyword and possibly extra items such as modifier, value, suffix.
+  The subdirectory name defines the object name and class, the filename
+  the other items.
+  See `filename_structure`_ for the full set of valid filenames.
+- If the file name has no suffix, the value is set from the filename
+  (see `_value_in_filename`_). If the file name has a suffix .npy,
+   the file is read into a numpy array using
+  :func:`numpy.lib.format.read_array` and this becomes the value.
+  If the suffix is .txt, the file is read as text, and if a modifier was used,
+  the resulting string is transformed into a dict.
+  Either way, we now have a keyword and a value, which are added to the object
+  dict.
+- The class name should be a registered class for restoring PZF objects. This
+  can have been registered by calling the :func:`pzffile.register` function or
+  by using the :func:`utils.pzf_register` decorator on a class definition.
+  Note that the registered class for some class name does not have to be the
+  same class as the object's class on storing the PZF (though it usually is).
+  It is thus possibly to load a PZF into other objects than they were stored
+  from.
+- The registered class is used to create a Python object from the object dict.
+  If the class does not have a ``pzf_load`` method, the class is instantiated
+  with the object dict as keyword arguments and the object is an instance
+  of the registered class. If a class method ``pzf_load`` exists, this method
+  is called with the object dict as keyword args, and the resulting object
+  is whatever this returns. See `pzf_load`_.
+- The created objects are collected in a dict with the object names as keys
+  and the resulting dict is returned.
+
+As an example, take the first PZF from `reserved_key_kargs`_, containing
+two files:
+
+- johndoe:Person/first_name.txt: a text file with contents 'John'
+- johndoe:Person/last_name.txt: a text file with contents 'Doe'
+
+After reading these files, there will be object named ``johndoe`` with class
+name ``Person`` and object dict ``{'first_name':'John', 'last_name':'Doe'}``.
+The object will be created as::
+
+    Person(first_name='John', last_name='Doe')
+
+.. _`load_reserved_keywords`:
+
+Handling reserved keywords
+..........................
+The following reserved keywords are not put into the object dict like the
+others, but are handled in a special way: kargs, attrib, field.
+
+kargs
+    The kargs keyword requires a dict as value. This dict is used to update
+    the object dict (after all normal keywords for the object were added).
+    Thus the contents of the kargs dict are keyword parameters passed to
+    the object creation.
+    Thus, in the second example from `reserved_key_kargs`_, the single file
+    ``johndoe:Person/kargs:c.txt`` will lead to exactly the same object dict
+    as above.
+
+attrib
+    The attrib keyword requires a dict as value. This dict is not used in the
+    creation of the object. Rather, after the object has been initialized,
+    the objects ``attrib`` method will be called with this dict as the keyword
+    arguments. Obviously, this requires a class that has an attrib method
+    (such as all the Geometry subclasses in pyFormex).
+
+field
+    The field keyword requires a field type and field name encoded in the
+    file name, and a numpy array as value. All the field values are collected
+    and after the object has been created, the corresponding data are applied
+    to the object by calling its :meth:`~Geometry.addField` method.
+
+.. _`pzf_load`:
+
+Custom pzf_load
+...............
+In some cases the ``__init__` method of the registered object class is not
+fit to reconstruct the object from the stored data. Therefore, a special
+method `pzf_load` may be defined in the class to process the object dict
+and produce whatever result is required. If an object's registered class
+has such a method, it will be called with the contents of the object dict
+as keyword parameters, and whatever the method returns will be set as the
+object.
+
+In the example from `value_in_filename` there was one file with all
+information encoded in the filename::
+
+  johndoe:Person/fullname:s__John_Doe
+
+After reading the file, the object dict for johndoe will look like::
+
+  {'fullname': 'John_Doe'}
+
+Obviously, we can not instantiate the Person class with these keyword
+parameters. Therefore, we add a custom loader method to the Person class.
+The method accepts the object dict as keyword parameters, and transforms
+the info into the proper arguments for the class initialization. Note that
+this has to be a class method::
+
+    @classmethod
+    def pzf_load(clas, fullname):
+	first, last = fullname.split('_')
+	return clas(first, last)
+
+
+.. _`pzf_args`:
+
+Positional arguments
+....................
+In some cases the object class __init__ or pzf_load method may require the use
+of positional arguments. This can be achieved by declaring an attribute
+``pzf_args`` containing a list of the keywords from the object dict that
+should be passed as positional arguments, in the order of that list.
+
+As an example, the TriSurface initialization signature is::
+
+    def __init__(self, *args, prop=None)
+
+It accepts up to 3 positional arguments, covering these cases:
+
+- none creates an empty object,
+- 1: convert from a Coords, Formex or Mesh object,
+- 2: coords, elems
+- 3: coords, edges, faces
+
+Internally the data are stored as (coords, elems), both being numpy arrays.
+It also has an optional ``prop`` keyword argument. The PZF storage mirrors
+this and stores coords, elems (and optionally prop). When the object is
+restored from PZF, we can not pass the coords and elems as keyword arguments:
+they should be passed as two positional arguments. This is achieved by
+declaring in the TriSurface class::
+
+    pzf_args = ['coords', 'elems']
+
+An alternative would be to use a pzf_load function::
+
+    @classmethod
+    def pzf_load(clas, coords, elems, prop=None):
+        return TriSurface(coords, elems, prop=prop)
+
+But obviously, in cases like this, using pzf_args is simpler.
+
+.. _`examples`:
+
+Examples
+--------
+This section presents some cases from important pyFormex classes.
+For clarity they are shown here slightly different from the actual
+implementation, where many classes inherit part of their pzf_dict
+from a parent class.
+
+Coords
+......
+The Coords class is a subclass of a numpy.ndarray and does not contain
+other data, so we only have to store itself. The Coords __init__ method
+gets the data in an argument named data. Thus we just need to define
+this pzf_dict in the Coords class::
+
+    def pzf_dict(self):
+        return {'data': self}
+
+and register the Coords class::
+
+    @utils.pzf_register
+    class Coords:
+        ...
+
+Formex
+......
+A Formex has an attribute coords, which is a Coords (and thus an ndarray),
+and has an optional second data attribute, prop, which is also an ndarray.
+The pzf_dict looks like::
+
+    def pzf_dict(self):
+        d = {'coords': self.coords}
+	if self.prop:
+            d['prop'] = self.prop
+	return d
+
+Mesh
+....
+A Mesh has attributes coords and elems that are ndarrays, an optional prop
+like in the Formex class and eltype, which is an ElementType, but can be
+specified by the ElementType's name (a string) in the __init__ method.
+This name can be simply encoded in the file name.
+The pzf_dict then looks like this::
+
+    def pzf_dict(self):
+        d = {
+            'coords': self.coords,
+	    'elems': self.elems,
+	    f"{eltype}:s__{self.eltype.name}": None,
+	    }
+	if self.prop:
+            d['prop'] = self.prop
+	return d
+
+TriSurface
+----------
+TriSurface is a subclass of Mesh with a fixed ElementType ('tri3').
+It's pzf_dict is therefore the same as that of Mesh, but without the
+eltype entry. However, TriSurface.__init__ has a different signature.
+It does not have coords, elems arguments, but rather a list of
+positional arguments *args. Therefore it needs a pzf_args as
+discussed in `pzf_args`_.
+
+Polygons
+--------
+Polygons is like a Mesh, but without eltype and the elems attribute
+is a Varray, which itself has two ndarray attributes: data and ind.
+The pzf_dict becomes::
+
+    def pzf_dict(self):
+        d = {
+            'coords': self.coords,
+            'elems': self.elems.data,
+            'ind': self.elems.ind,
+	}
+	if self.prop:
+            d['prop'] = self.prop
+        return d
+
+A pzf_load method is required to restore the Varray before passing
+it to the Polygons.__init__::
+
+    @classmethod
+    def pzf_load(clas, coords, elems, ind, **kargs):
+        return clas(coords, Varray(elems, ind), **kargs)
+
+BezierSpline
+------------
+A BezierSpline stores three attributes: an ndarray coords, an int degree
+and a bool closed. The latter two are encoded in the filename. The coords
+attribute has to be passed to the control argument when creating a new
+BezierSpline::
+
+    def pzf_dict(self):
+        return {
+	    'control': self.coords,
+            f'degree:i__{self.degree}': None,
+            f'closed:b__{self.closed}': None,
+        }
+
+Camera
+------
+The Camera class has a method :meth:`Camera.settings` which returns a dict
+with all the parameters from which an identical Camera instance may be
+restored. All the parameters are simple enough to be restored from a
+string version of the dict. So the pzf_dict can be just::
+
+    def pzf_dict(self):
+        return { 'kargs:p': self.settings() }
+
+..
+ The reserved attribute 'attrib' is used to store the 'attrib' of
+ a Geometry class object as a single dict. Note that if this dict
+ contains arrays, only the ':r' modifier will work. The Geometry class
+ by default writes it with the JSON ':j' scheme, which can not store
+ arrays. However, arrays in attrib can easily be avoided by using Field:
+ instead of setting 'color=some_large_color_array' in the attributes,
+ one can add 'some_large_color_array' as a Field to the object, with
+ 'some_field_name', and then set an attribute 'color=fld:some_field_name'
+ on the object.
+
+.. ==========================================================================
 
 .. _pyf_file_format:
 

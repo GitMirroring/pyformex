@@ -266,7 +266,7 @@ def importGeometry(select=True, draw=True, ftype=None, compr=False,
             res = readGeometry(**res, target=target)
             export(res)
         print("Items read: " + ', '.join([
-            f"'{k}'({res[k].__class__.__name__})" for k in res]))
+            f"{k}:{res[k].__class__.__name__}" for k in res]))
         if select:
             selection.set([k for k in res.keys() if not k.startswith('_')])
             if draw:

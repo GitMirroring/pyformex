@@ -1055,7 +1055,7 @@ class Path(str):
         """
         return sorted([i.name for i in os.scandir(self) if i.is_symlink()])
 
-    def glob(self, recursive=False):
+    def glob(self, pattern=None, *, recursive=False):
         """
         Return a list of paths matching a pathname pattern.
 
@@ -1100,7 +1100,8 @@ class Path(str):
         [Path('.../pyformex/path.py'), Path('.../pyformex/plugins/partition.py')]
         """
         import glob
-        return sorted([Path(i) for i in glob.glob(self, recursive=recursive)])
+        pattern = self / pattern if pattern else self
+        return sorted([Path(i) for i in glob.glob(pattern, recursive=recursive)])
 
     def listTree(self, listdirs=False, topdown=True, sorted=False,
                  excludedirs=[], excludefiles=[],
