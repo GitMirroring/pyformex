@@ -368,10 +368,11 @@ def run(args=[]):  # noqa: C901
 
     # Start the GUI if needed
     # Importing the gui should be done after the config is set !!
-    # Set default --nogui if first remaining argument is a pyformex script.
+    # Set default --nogui if -c script option used or
+    #   first remaining argument is a pyFormex script.
     args = pf.options.args
-    if pf.options.gui is None:
-        pf.options.gui = not (len(args) > 0 and utils.is_pyFormex(args[0]))
+    pf.options.gui = not ( pf.options.script or (
+        len(args) > 0 and utils.is_pyFormex(args[0])))
     if pf.options.gui:
         if pf.options.mesa:
             os.environ['LIBGL_ALWAYS_SOFTWARE'] = '1'
