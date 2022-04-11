@@ -51,7 +51,7 @@ from pyformex.gui import QtCore
 from pyformex.gui import toolbar
 from pyformex.gui import image
 from pyformex.gui import drawlock
-from pyformex.opengl import actors, decors
+from pyformex.opengl import actors, decors, camera
 
 # Extra things that we want in the scripting language
 from pyformex.script import *
@@ -1754,6 +1754,7 @@ def draw(F, clear=None, **kargs):
     The normalized color value is a tuple of three values in the range 0.0..1.0.
     The values are the contributions of the red, green and blue components.
     """
+    _camera = None
 
     if clear is not None:
         kargs['clear_'] = clear
@@ -1778,9 +1779,17 @@ def draw(F, clear=None, **kargs):
         FL = [FL]
         single = True
     else:
-        # First flatten the input (force list
-        FL = flatten(list(F))
+        if isinstance(F, dict):
+            # TODO: set the keys as name attrib
+            FL = list(F.values())
+        else:
+            # First flatten the input
+            FL = flatten(list(F))
         single = opts.single
+        # Record the (last) camera, if any
+        for item in FL:
+            if isinstance(item, camera.Camera):
+                _camera = item
 
     ntot = len(FL)
 
@@ -1841,6 +1850,7 @@ def draw(F, clear=None, **kargs):
         pf.debug(bbox, pf.DEBUG.OPENGL)
 
         # Adjust the camera
+        # use the view and bbox args
         if view not in [None, 'cur'] or bbox not in [None, 'last']:
             if view == 'last':
                 view = pf.canvas.drawoptions['view']
@@ -1850,8 +1860,9 @@ def draw(F, clear=None, **kargs):
                     bbox = pf.canvas.scene.bbox
                 elif bbox == 'last':
                     bbox = None
-
             pf.canvas.setCamera(bbox, view)
+        if _camera is not None:
+            pf.canvas.initCamera(_camera)
 
         # Update the rendering
         pf.canvas.update()
