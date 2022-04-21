@@ -609,7 +609,7 @@ class PzfFile:
         ----------
         files: list|str, optional
             A list of filenames to read. Default is to read all files.
-            The filenames may contain \* and ? wildcards. For convenience,
+            The filenames may contain * and ? wildcards. For convenience,
             a single string may be specified and will be put in a list.
             Thus, ``read_files('F:*')`` will read all files related to the object
             named 'F'.
