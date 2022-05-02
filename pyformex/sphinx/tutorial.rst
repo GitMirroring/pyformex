@@ -550,7 +550,7 @@ But interrogating the Formex data itself is the definite way to make sure::
     F = Formex([[[0.,0.],[1.,0.]],[[1.,1.],[0.,1.]]])
     print(F.shape)
 
-.. warning: In older versions of pyFormex (pre 0.9.0) `shape` was a method,
+.. warning:: In older versions of pyFormex (pre 0.9.0) `shape` was a method,
    and you had to write `F.shape()` instead of `F.shape`.
 
 

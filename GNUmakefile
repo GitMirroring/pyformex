@@ -405,7 +405,7 @@ html:
 # Publish the documentation on the website
 
 pubdoc:
-	make -C ${SPHINXDIR} pubdoc
+	make -C ${SPHINXDIR} pub
 
 
 # Publish the website

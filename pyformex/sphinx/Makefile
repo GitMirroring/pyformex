@@ -27,13 +27,13 @@
 
 # Makefile for pyFormex documentation
 
-DOCVERSION = 3.0
-
 # You can set these variables from the command line.
 SPHINXOPTS    =
 SPHINXBUILD   = sphinx-build
 PAPER         =
 BUILDDIR      = ../doc
+DOCVERSION = 3.0
+PUBDIR = ../../www/doc-${DOCVERSION}
 
 # Internal variables.
 PAPEROPT_a4     = -D latex_paper_size=a4
@@ -45,7 +45,7 @@ RSYNC= rsync -v -e ssh
 PDF= pyformex-${DOCVERSION}.pdf
 THE_PDF= $(BUILDDIR)/latex/pyformex.pdf
 
-.PHONY: default help clean html README pdf linkcheck prereq ref fixfix
+.PHONY: default help clean html README pdf linkcheck prereq ref fixfix pub
 
 # where to search for source files
 PYFORMEXDIR=../../pyformex
@@ -106,5 +106,9 @@ fixfix:
 	rm -rf _modules/pyformex; \
 	sed -i '/pyformex.plugins.webgl/d' _modules/index.html
 
+# Copy the html docs to PUBDIR
+pub:
+	mkdir -p ${PUBDIR}
+	${RSYNC} --exclude '.buildinfo' ${BUILDDIR}/html/ ${PUBDIR} -av
 
 # End

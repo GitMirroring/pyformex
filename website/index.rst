@@ -67,6 +67,8 @@ About
 
 Overview
 ========
+.. warning:: All versions prior to 2.0 are now deprecated and no longer
+   supported. As of pyFormex 2.0, Python2.x is no longer supported.
 
 .. raw:: html
 
@@ -86,7 +88,8 @@ Overview
   <p class="biglink"><span class="biglink">Documentation: </span>
   <a class="biglink" href="doc-0.9/index.html">0.9</a> |
   <a class="biglink" href="doc-1.0/index.html">1.0</a> |
-  <a class="biglink" href="doc-2.0/index.html">2.0</a>
+  <a class="biglink" href="doc-2.0/index.html">2.0</a> |
+  <a class="biglink" href="doc-3.0/index.html">3.0</a>
   <br/><span class="linkdescr">learn all about pyFormex</span></p>
 
   <p class="biglink"><span class="biglink">Install: </span>
