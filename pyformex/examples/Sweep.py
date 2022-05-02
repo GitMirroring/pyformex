@@ -37,7 +37,6 @@ _techniques = ['sweep', 'spiral']
 
 import re
 import random
-from collections import OrderedDict
 
 from pyformex.gui.draw import *
 from pyformex.plugins import curve
@@ -55,7 +54,7 @@ rfuncs = [
 ]
 
 # Define a dictionary of planar cross sections
-cross_sections = OrderedDict()
+cross_sections = {}
 # select the planar patterns from the simple module
 for cs in simple.Pattern:
     if re.search('[a-zA-Z]', simple.Pattern[cs][2:]) is None:
@@ -67,10 +66,10 @@ cross_sections.update({
     'sigma': 'l:16253',
     'Z-beam': 'l:353',
     'octagon': 'l:15263748',
-    'swastika': 'l:12+23+34+41',
+    'angle_cross': 'l:12+23+34+41',
+    'triangle_cross': '3:012023034041',
     'solid_square': '4:0123',
     'solid_triangle': '3:012',
-    'swastika3': '3:012023034041',
     })
 cross_choices = list(cross_sections.keys())
 random.shuffle(cross_choices)
@@ -133,11 +132,11 @@ def createSpiralCurve(turns, nmod):
     F = Formex(origin()).replic(nmod, 1., 0).scale(turns*2*pi/nmod)
     a, b, c = coeffs
     rfunc_defs = {
-        'constant':                    lambda x: a,
-        'linear (Archimedes)':         lambda x: a + b*x,
+        'constant':                   lambda x: a,
+        'linear (Archimedes)':        lambda x: a + b*x,
         'quadratic':                  lambda x: a + b*x + c*x*x,
         'exponential (equi-angular)': lambda x: a + b * exp(c*x),
-#        'custom' :                     lambda x: a + b * sqrt(c*x),
+#        'custom' :                    lambda x: a + b * sqrt(c*x),
     }
 
     rf = rfunc_defs[rfunc]
@@ -175,7 +174,9 @@ def show():
     if sweep:
 
         CS = createCrossSection()
+        clear()
         draw(CS)
+        return
 
         draw(CS)
         wait()

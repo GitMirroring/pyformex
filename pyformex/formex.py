@@ -160,19 +160,22 @@ class Formex(Geometry):
       F = Formex('3:012034')
 
     This creates six points, grouped by 3, thus leading to two elements
-    (triangles). The leader can als be the character `l`. In that case
+    (triangles).
+
+    The leader can als be the character `l`. In that case
     each generated point is turned into a 2-point (line) element, by
-    connecting it to the previous point. The following are two equivalent
-    definitions of (the circumference of) a triangle::
+    connecting it to the previous point, thus creating a connected polyline.
+    For the first point the 'previous' point is the origin.
+    A '/' will make the next point not being connected to the previous and
+    the point thus becomes the start of a new polyline.
+    A '+' is equivalent to '/0' and thus creates a disconnection and starts
+    again from the origin.
+
+    The following are two equivalent definitions of (the circumference of)
+    a triangle::
 
       F = Formex('2:010207')
       G = Formex('l:127')
-
-
-    Note
-    ----
-    The legacy variant of initializing a Formex with a string without the
-    leading '#:' is no longer accepted.
 
 
     Because the :class:`Formex` class is derived from
@@ -331,6 +334,8 @@ class Formex(Geometry):
                 if base is None:
                     raise ValueError("Missing base in string data for Formex")
                 elif base == 'l':
+                    # The '+' must be handled differently: replace with '/0'
+                    data = data.replace('+', '/0')
                     # The '/' must be handled differently in this case !!!
                     # Remove the '/' characters, and remember their positions
                     slashes = []
