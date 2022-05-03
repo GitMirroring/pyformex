@@ -210,7 +210,7 @@ def elems2VTK(elems):
     # create vtk connectivity
     Nelems = len(elems)
     Ncxel = len(elems[0])
-    elmsv = np.concatenate([Ncxel*ones(Nelems).reshape(-1, 1), elems], axis=1)
+    elmsv = np.concatenate([Ncxel*ones(Nelems).reshape(-1, 1), elems], axis=1).ravel()
     elmsv = array2VTK(elmsv, vtk.vtkIdTypeArray().GetDataType())
     # set vtk Cell data
     datav = vtk.vtkCellArray()
@@ -508,7 +508,7 @@ def writeVTP(fn, mesh, fielddata={}, celldata={}, pointdata={}, checkMesh=True, 
     if writernm is None:
         if ftype == '.vtp':
             writer = vtk.vtkXMLPolyDataWriter()
-            lvtk = convert2VPD(mesh, clean=True)  # also clean=False?
+            lvtk = convert2VPD(mesh, clean=False)  # this is not forced to clean the mesh anymore
         elif ftype == '.vtk':
             writer = vtk.vtkDataSetWriter()
             lvtk = convert2VTU(mesh)
@@ -516,7 +516,7 @@ def writeVTP(fn, mesh, fielddata={}, celldata={}, pointdata={}, checkMesh=True, 
             raise ValueError('extension not recongnized')
     elif writernm == 'vtkPolyDataWriter':
             writer = vtk.vtkPolyDataWriter()
-            lvtk = convert2VPD(mesh, clean=True)  # also clean=False?
+            lvtk = convert2VPD(mesh, clean=False)  # this is not forced to clean the mesh anymore
 
     if mesh.prop is not None:  # convert prop numbers into vtk array
         vtype = vtk.vtkIntArray().GetDataType()
