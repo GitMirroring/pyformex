@@ -752,9 +752,9 @@ class Actor(BaseActor):
         #print("CHANGEMODE")
         #pf.debug("GEOMACTOR.changeMode", pf.DEBUG.DRAW)
         self.drawable = []
-        self._prepareNormals(canvas)
         #print(f"NDIM {self.ndim}")
         if self.ndim >= 2:
+            self._prepareNormals(canvas)
             if self.mode:
                 rendermode = self.mode
             else:
