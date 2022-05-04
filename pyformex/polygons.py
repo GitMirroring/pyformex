@@ -109,11 +109,14 @@ class Polygons(Geometry):
         Geometry.__init__(self)
 
         if coords is None or elems is None:
-            # Create an empty Polygons object
-            self.coords = Coords()
-            self.elems = Varray()
-            self.prop = None
-            return
+            if coords is None and elems is None:
+                # Create an empty Polygons object
+                self.coords = Coords()
+                self.elems = Varray()
+                self.prop = None
+                return
+            else:
+                raise ValueError("Both coords and elems need to be specified")
 
         if not isinstance(coords, Coords):
             coords = Coords(coords)
@@ -285,11 +288,12 @@ class Polygons(Geometry):
         """
         bb = self.bbox()
         s = (f"{self.__class__.__name__}: "
-             f"nnodes: {self.ncoords()}, nelems: {self.nelems()}, "
-             f"nplex: min {self.plex.min()}, max {self.plex.max()}, "
-             f"eltype: {self.elName()}"
-             f"\n  BBox: {bb[0]}, {bb[1]}"
-             f"\n  Size: {bb[1]-bb[0]}")
+             f"nnodes: {self.ncoords()}, nelems: {self.nelems()}, ")
+        if self.nelems() > 0:
+            s += (f"nplex: min {self.plex.min()}, max {self.plex.max()}, "
+                  f"eltype: {self.elName()}"
+                  f"\n  BBox: {bb[0]}, {bb[1]}"
+                  f"\n  Size: {bb[1]-bb[0]}")
         # if self.level() == 2:
         #     s += f"\n  Area: {self.area()}"
 

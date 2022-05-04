@@ -690,7 +690,6 @@ class Actor(BaseActor):
             return self.object.vnormals
         if self._normals is None:
             self._normals = gt.polygonNormals(self.fcoords.astype(float32))
-            #self._normals = gt.polygonNormals(self.coords[self._faces]).astype(float32)
             #print(f"COMPUTED NORMALS for {self.name}: {self._normals.shape}")
             #print(self._normals)
         return self._normals
