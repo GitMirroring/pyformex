@@ -1829,7 +1829,7 @@ def polygonAvgNormals(coords, elems, weights='angle',
             cosa = at.vectorPairCosAngle(normals, fnormals)
             w = np.where(cosa<treshold)[0]
             normals[w, :] = fnormals[w, :]
-            normals = normals.reshape(elems.shape[0], 3, 3)
+            normals = normals.reshape(elems.shape[0], -1, 3)
     return normals
 
 
