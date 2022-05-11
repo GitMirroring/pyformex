@@ -845,6 +845,13 @@ version::
   git co -- pyformex/plugins/trisurface.py
 
 
+Removing references to deleted remote branches
+----------------------------------------------
+::
+
+   git fetch -p
+
+
 
 Using the *make* command
 ========================
@@ -852,7 +859,7 @@ A lot of the recipes below use the *make* command. There is no place here to giv
 
   make -C pyformex/lib debug
 
-will excute *make debug* in the directory *pyformex/lib*. We use this a lot to mallow most *make* commands be executed from the top level directory.
+will excute *make debug* in the directory *pyformex/lib*. We use this a lot to allow most *make* commands be executed from the top level directory.
 
 A final tip: if you add a *-n* option to the make command, make will not actually execute any commands, but rather show what it would execute if the *-n* is left off. A good thing to try if you are unsure.
 

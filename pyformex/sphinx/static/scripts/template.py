@@ -1,23 +1,17 @@
-#
-##
-##  Copyright (C) 2011 John Doe (j.doe@somewhere.org)
-##  Distributed under the GNU General Public License version 3 or later.
-##
-##  This program is free software: you can redistribute it and/or modify
-##  it under the terms of the GNU General Public License as published by
-##  the Free Software Foundation, either version 3 of the License, or
-##  (at your option) any later version.
-##
-##  This program is distributed in the hope that it will be useful,
-##  but WITHOUT ANY WARRANTY; without even the implied warranty of
-##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-##  GNU General Public License for more details.
-##
-##  You should have received a copy of the GNU General Public License
-##  along with this program.  If not, see http://www.gnu.org/licenses/.
-##
-
 """pyFormex Script/App Template
+
+Copyright 2022 Benedict Verhegghe (bverheg@gmail.com)
+Distributed under the GNU General Public License version 3 or later.
+
+Your source file should start with a docstring like this.
+The first line should hold a short description of the file's purpose.
+This is followed by a blank line and one or more lines with a more
+comprehensive explanation of the script's purpose.
+
+If you want to distribute your script/app, you should insert the
+name of the copyright holder and license near the start of this file.
+Make sure that you (the copyright holder) have the intention/right to
+distribute the software under the specified copyright license (GPL3 or later).
 
 This is a template file to show the general layout of a pyFormex
 script or app.
@@ -33,18 +27,7 @@ This template is a common structure that allows the file to be used both as
 a script or as an app, with almost identical behavior.
 
 For more details, see the user guide under the `Scripting` section.
-
-The script starts by preference with a docstring (like this),
-composed of a short first line, then a blank line and
-one or more lines explaining the intention of the script.
-
-If you distribute your script/app, you should set the copyright holder
-at the start of the file and make sure that you (the copyright holder) has
-the intention/right to distribute the software under the specified
-copyright license (GPL3 or later).
 """
-# This helps in getting same code working with both Python2 and Python3
-from __future__ import absolute_import, division, print_function
 
 # The pyFormex modeling language is defined by everything in
 # the gui.draw module (if you use the GUI). For execution without
@@ -55,10 +38,9 @@ from pyformex.gui.draw import *
 def run():
     """Main function.
 
-    This is automatically executed on each run of an app.
+    This is executed when you run the app.
     """
-    print("This is the pyFormex template script/app")
-
+    print("This is the pyFormex script/app template")
 
 # Code in the outer scope:
 # - for an app, this is only executed on loading (module initialization).
@@ -68,7 +50,7 @@ print("This is the initialization code of the pyFormex template script/app")
 
 # The following is to make script and app behavior alike
 # When executing a script in GUI mode, the global variable __name__ is set
-# to 'draw', thus the run method defined above will be executed.
+# to '__draw__', thus the run method defined above will be executed.
 
 if __name__ == '__draw__':
     print("Running as a script")
