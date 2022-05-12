@@ -33,6 +33,7 @@ Functions for managing a project in pyFormex.
 import sys
 import gzip
 import pickle
+import importlib
 
 import pyformex as pf
 from pyformex import Path
@@ -78,8 +79,7 @@ def find_class(module, name):
     elif module in module_relocations:
         module = module_relocations[module]
         pf.debug(f"  I will try module {module} instead", pf.DEBUG.PROJECT)
-    __import__(module)
-    mod = sys.modules[module]
+    mod = importlib.import_module(module)
     clas = getattr(mod, name)
     pf.debug(f"Success: Got {clas.__class__.__name__}", pf.DEBUG.PROJECT)
     return clas

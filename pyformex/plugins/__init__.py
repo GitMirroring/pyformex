@@ -32,7 +32,7 @@ plugin menus.
 
 import sys
 from types import ModuleType
-from importlib import reload
+import importlib
 
 import pyformex as pf
 
@@ -93,19 +93,17 @@ class PluginMenu():
 
     def load(self):
         """Load the plugin menu"""
-        # import is done here to defer loading until possible
-        __import__(self.fullname)
+        importlib.import_module(self.fullname)
         module = self.module = sys.modules.get(self.fullname, None)
-        #print(module)
         if isinstance(module, ModuleType) and hasattr(module, 'create_menu'):
             self.show()
 
     def refresh(self):
         """Reload the plugin module"""
-        __import__(self.fullname)
+        importlib.import_module(self.fullname)
         module = self.module
         if isinstance(module, ModuleType) and hasattr(module, 'create_menu'):
-            reload(module)
+            importlib.reload(module)
         else:
             pf.error("No such module: %s" % self.fullname)
 

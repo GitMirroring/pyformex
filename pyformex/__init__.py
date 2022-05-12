@@ -32,6 +32,7 @@ defines a few essential functions.
 It is the very first thing that is loaded when starting pyFormex.
 """
 import sys
+import importlib
 import datetime
 import logging
 import logging.config
@@ -234,8 +235,8 @@ if installtype == 'G':
     source_clean = pyformexdir / 'source_clean'
     if source_clean.exists():
         try:
-            from importlib import machinery
-            suffix = machinery.EXTENSION_SUFFIXES[0]
+            #from importlib import machinery
+            suffix = importlib.machinery.EXTENSION_SUFFIXES[0]
             cmd = f"{source_clean} --keep_modules '*{suffix}'"
             run_cmd(cmd)
         except Exception as e:
@@ -306,6 +307,29 @@ You should probably exit pyFormex, fix the problem and then restart pyFormex.
 
 logger.info(f"This is {fullVersion()}")
 logger.info(f"Installation type {installtype} at {pyformexdir}")
+
+################ Special import mechanisms ##############
+
+find_module = importlib.util.find_spec
+
+def lazy_import(name):
+    spec = importlib.util.find_spec(name)
+    loader = importlib.util.LazyLoader(spec.loader)
+    spec.loader = loader
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    loader.exec_module(module)
+    return module
+
+def direct_import(file):
+    import tokenize
+    file_path = tokenize.__file__
+    module_name = tokenize.__name__
+    spec = importlib.util.spec_from_file_location(module_name, file_path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = module
+    spec.loader.exec_module(module)
+    return module
 
 ################ pyFormex global variables and functions ###############
 

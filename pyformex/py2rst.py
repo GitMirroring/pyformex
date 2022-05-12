@@ -37,6 +37,7 @@ used by the Sphinx document preprocessor.
 """
 import sys
 import inspect
+import importlib
 
 from pyformex.utils import underlineHeader
 
@@ -288,7 +289,7 @@ def do_module(modname,):
         fullname = modname
     else:
         fullname = 'pyformex.' + modname
-    module = __import__(fullname, fromlist=[None])
+    module = importlib.import_module(fullname)
 
     members = inspect.getmembers(module)
     visible = [m for m in members if not m[0].startswith('_')]  # noqa: F841

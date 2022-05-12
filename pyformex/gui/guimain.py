@@ -30,7 +30,9 @@ This module contains the main functions responsible for constructing
 and starting the pyFormex GUI.
 """
 
-import sys, os
+import sys
+import os
+import importlib
 import types
 import warnings
 
@@ -517,8 +519,7 @@ class Gui(QtWidgets.QMainWindow):
         Also, register menu item enabler functions, if they exist.
         """
         modname = 'pyformex.gui.menus.'+name
-        __import__(modname)
-        module = sys.modules[modname]
+        module = importlib.import_module(modname)
         enabler = getattr(module, 'menu_enabler', None)
         if callable(enabler):
             self.menu_enablers.append(enabler)
@@ -1068,7 +1069,7 @@ class Gui(QtWidgets.QMainWindow):
             sys.stdout.flush()
             sys.stderr = sys.__stderr__
             sys.stdout = sys.__stdout__
-            print("EXIT GUI")
+            #print("EXIT GUI")
             self.drawlock.free()
             pf.debug("Executing registered exit functions", pf.DEBUG.GUI)
             for f in self.on_exit:

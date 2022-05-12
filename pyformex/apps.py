@@ -38,7 +38,7 @@ applications and manage application directories.
 
 import os
 import sys
-from importlib import reload
+import importlib
 
 import pyformex as pf
 from pyformex import utils
@@ -172,10 +172,10 @@ def load(appname, refresh=False, strict=False):
     pf.logger.info("Loading application %s " % appname)
     try:
         _traceback = ''
-        __import__(appname)
+        importlib.import_module(appname)
         app = sys.modules[appname]
         if refresh:
-            reload(app)
+            importlib.reload(app)
         if strict:
             if not hasattr(app, 'run') or not callable(app.run):
                 return None

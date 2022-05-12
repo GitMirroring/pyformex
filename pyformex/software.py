@@ -32,11 +32,11 @@ and to check the versions of it.
 
 import os
 import sys
+import importlib
 import re
 import operator
 import json
 from distutils.version import LooseVersion as SaneVersion
-from importlib import import_module
 
 import pyformex as pf
 from pyformex import process
@@ -428,7 +428,7 @@ class Module(Software):
         """
         try:
             pf.debug(self.name, pf.DEBUG.DETECT)
-            m = import_module(self.name)
+            m = importlib.import_module(self.name)
             pf.debug(m, pf.DEBUG.DETECT)
             if isinstance(self.attr, str):
                 # simple attribute in loaded module
@@ -436,7 +436,7 @@ class Module(Software):
             else:
                 # tuple of subsequent attributes, first is module name
                 if self.attr[0]:
-                    m = import_module(self.attr[0])
+                    m = importlib.import_module(self.attr[0])
                     pf.debug(m, pf.DEBUG.DETECT)
                 ver = self.attr[1:]
             for a in ver:
