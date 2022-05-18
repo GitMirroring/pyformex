@@ -141,12 +141,14 @@ def abq_eltype(eltype):
         d['pyf'] = pyf_eltype(d)
     else:
         d = {}
+    #print(d)
     return d
 
 
 known_eltypes = {
     1: {'point': ['SPRINGA', 'DASHPOTA']},
-    2: {'line2': ['CONN', 'FRAME', 'T', 'B', 'RB', 'RAX', ]},
+    2: {'line2': ['CONN', 'FRAME', 'T', 'B', 'RB', 'RAX',
+                  'SPRINGA', 'DASHPOTA']},
     3: {'line3': ['B', ],
         'tri3':  ['M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ]},
     4: {'quad4': ['M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ],
@@ -196,6 +198,7 @@ def print_catalog():
 
 
 #print_catalog()
+
 #
 #  TODO: S... and RAX elements are still scanned wrongly
 #
@@ -310,9 +313,14 @@ def _do_ELEMENT(opts, data):
     """Read element data"""
     print(f"ELEMENT: {len(data)}")
     sim_type = opts['TYPE']
-    nextranodes = 1 if sim_type.startswith('B3') else 0
+    if sim_type.startswith('B3') or sim_type in ('SPRINGA', 'DASHPOTA'):
+        nextranodes = 1
+    else:
+        nextranodes = 0
     d = abq_eltype(sim_type)
+    #print(d)
     eltype = d['pyf']
+    #print(eltype)
     if not eltype:
         msg = f"Element type '{sim_type}' can not yet be imported"
         if skip_unknown_eltype:
@@ -325,6 +333,7 @@ def _do_ELEMENT(opts, data):
     nelems = len(data)
     print(f"Read {nelems} elements of type {sim_type} "
           f"-> {eltype}, plexitude {nplex}")
+
     ndata = 1 + nplex + nextranodes  # elem number, nodes, extranodes
     ncomma = ndata-1
     if nextranodes > 0:
