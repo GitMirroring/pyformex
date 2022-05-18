@@ -44,7 +44,7 @@ _re_eltype = re.compile(r"^(?P<type>.*?)(?P<ndim>[23]D)?(?P<nplex>\d+)?(?P<mod>[
 #
 
 abq_elems = [
-    'SPRINGA',
+    'SPRINGA', 'DASHPOTA',
     'CONN3D2', 'CONN2D2',
     'FRAME3D', 'FRAME2D',
     'T2D2', 'T2D2H', 'T2D3', 'T2D3H',
@@ -120,7 +120,7 @@ def abq_eltype(eltype):
                     nplex = 2
             elif d['type'] == 'FRAME':
                 nplex = 2
-            elif d['type'] == 'SPRINGA':
+            elif d['type'] in ['SPRINGA', 'DASHPOTA']:
                 nplex = 1
             else:
                 nplex = 0
@@ -145,7 +145,7 @@ def abq_eltype(eltype):
 
 
 known_eltypes = {
-    1: {'point': ['SPRINGA', ]},
+    1: {'point': ['SPRINGA', 'DASHPOTA']},
     2: {'line2': ['CONN', 'FRAME', 'T', 'B', 'RB', 'RAX', ]},
     3: {'line3': ['B', ],
         'tri3':  ['M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ]},

@@ -881,11 +881,15 @@ def readINP(filename, tempdir=None):
             print("nodpos: %s" % nodpos)
             elems = []
             for t, e in part['elems']:
-                print("Orig els %s" % e)
-                el = nodpos[e]
-                print("Trl els %s" % el)
-                els = Connectivity(nodpos[e], eltype=t)
-                elems.append(els)
+                try:
+                    print(f"Converting elements of type {t}")
+                    el = nodpos[e]
+                    els = Connectivity(nodpos[e], eltype=t)
+                    elems.append(els)
+                except Exception:
+                    print(f"Conversion failed for elements of type {t}")
+                    print("Orig els %s" % e)
+                    print("Trl els %s" % el)
             print('ELEM TYPES: %s' % [e.eltype for e in elems])
             fem[part['name']] = fe.Model(coords, elems)
         except Exception as e:
