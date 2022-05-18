@@ -89,6 +89,21 @@ abq_elems = [
     'R2D2', 'RB2D2', 'RB3D2', 'RAX2', 'R3D3', 'R3D4',
     ]
 
+# Default pyFormex element types
+# The base key is nplex. the secondary key is the ndim
+pyf_eltypes = {
+    1:  'point',
+    2:  'line2',
+    3:  'tri3',
+    4:  {2: 'quad4', 3: 'tet4'},
+    6:  {2: '', 3: 'wedge6'},
+    8:  {2: 'quad8', 3: 'hex8'},
+    9:  'quad9',
+    10: 'tet10',
+    15: '',
+    20: 'hex20',
+}
+
 
 def abq_eltype(eltype):
     """Analyze an Abaqus element type and return eltype characteristics.
@@ -96,9 +111,11 @@ def abq_eltype(eltype):
     Returns a dictionary with:
 
     - type: the element base type
-    - ndim: the dimensionality of the element
+    - ndim: the dimensionality of the model space
     - nplex: the plexitude (number of nodes)
     - mod: a modifier string
+    - pyf: the corresponding pyFormex element type (this can be a dict
+      with nplex as key)
 
     Currently, all these fields are returned as strings. We should probably
     change ndim and nplex to an int.
@@ -109,21 +126,19 @@ def abq_eltype(eltype):
         m = _re_eltype.match(eltype)
     if m:
         d = m.groupdict()
-        try:
+        if d['type'] == 'B':
+            degree = int(d['degree'])
+            nplex = 3 if degree == 2 else 2
+        elif d['type'] == 'FRAME':
+            nplex = 2
+        elif d['type'] in ['SPRINGA', 'DASHPOTA']:
+            nplex = (1,2)
+            d['pyf'] = {1: 'point', 2:'line2'}
+        else:
             nplex = int(d['nplex'])
-        except Exception:
-            if 'degree' in d:
-                degree = int(m.group('degree'))
-                if degree == 2:
-                    nplex = 3
-                else:
-                    nplex = 2
-            elif d['type'] == 'FRAME':
-                nplex = 2
-            elif d['type'] in ['SPRINGA', 'DASHPOTA']:
-                nplex = 1
-            else:
-                nplex = 0
+
+        if d['type'] in ('B', 'T'):
+            d['pyf'] = f'line{nplex}'
         d['nplex'] = nplex
         if 'ndim' not in d or d['ndim'] is None:
             if d['type'][:2] in ['CP', 'CA', 'S']:
@@ -138,17 +153,21 @@ def abq_eltype(eltype):
         if 'mod' not in d or d['mod'] is None:
             d['mod'] = ''
         d['avail'] = 'A'   # Available in Abaqus
-        d['pyf'] = pyf_eltype(d)
+        if 'pyf' not in d:
+            eltype = pyf_eltypes.get(d['nplex'], '')
+            if isinstance(eltype, dict):
+                eltype = eltype[d['ndim']]
+            d['pyf'] = eltype
     else:
         d = {}
-    #print(d)
     return d
 
 
 known_eltypes = {
     1: {'point': ['SPRINGA', 'DASHPOTA']},
-    2: {'line2': ['CONN', 'FRAME', 'T', 'B', 'RB', 'RAX',
-                  'SPRINGA', 'DASHPOTA']},
+    2: {'line2': ['SPRINGA', 'DASHPOTA', 'CONN', 'FRAME',
+                  'T', 'B', 'RB', 'RAX',
+                  ]},
     3: {'line3': ['B', ],
         'tri3':  ['M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ]},
     4: {'quad4': ['M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ],
@@ -163,39 +182,17 @@ known_eltypes = {
     20: {'hex20': ['C', ]},
 }
 
-pyf_eltypes = {
-    1:  'point',
-    2:  'line2',
-    3:  {2: 'line3', 3: 'tri3'},
-    4:  {2: 'quad4', 3: 'tet4'},
-    6:  {2: '', 3: 'wedge6'},
-    8:  {2: 'quad8', 3: 'hex8'},
-    9:  'quad9',
-    10: 'tet10',
-    15: '',
-    20: 'hex20',
-}
 
-
-def pyf_eltype(d):
-    """Return the best matching pyFormex element type for an abq/ccx element
-
-    d is an element groupdict obtained by scanning the element name.
-    """
-    eltype = pyf_eltypes.get(d['nplex'], '')
-    if isinstance(eltype, dict):
-        eltype = eltype[d['ndim']]
-    return eltype
-
-
-def print_catalog():
+def print_catalog(short=False):
     for el in abq_elems:
         d = abq_eltype(el)
         if d:
-            print("Eltype %s = Type %s, ndim %s, nplex %s, mod %s, pyf_type %s" % (el, d['type'], d['ndim'], d['nplex'], d['mod'], d['pyf']))
+            if short:
+                print(f"Eltype {el} = {d['pyf']}")
+            else:
+                print(f"Eltype {el} = {d}")
         else:
             print("No match: %s" % el)
-
 
 #print_catalog()
 
@@ -311,16 +308,18 @@ def _do_NODE(opts, data):
 
 def _do_ELEMENT(opts, data):
     """Read element data"""
-    print(f"ELEMENT: {len(data)}")
+    if 'elems' not in part:
+        part['elems'] = []
+    if 'elid' not in part:
+        part['elid'] = []
     sim_type = opts['TYPE']
-    if sim_type.startswith('B3') or sim_type in ('SPRINGA', 'DASHPOTA'):
+    print(f"ELEMENT: {sim_type} {len(data)}")
+    if sim_type.startswith('B3'):
         nextranodes = 1
     else:
         nextranodes = 0
     d = abq_eltype(sim_type)
-    #print(d)
     eltype = d['pyf']
-    #print(eltype)
     if not eltype:
         msg = f"Element type '{sim_type}' can not yet be imported"
         if skip_unknown_eltype:
@@ -329,33 +328,46 @@ def _do_ELEMENT(opts, data):
             return
         else:
             raise ValueError(msg)
-    nplex = d['nplex']
-    nelems = len(data)
-    print(f"Read {nelems} elements of type {sim_type} "
-          f"-> {eltype}, plexitude {nplex}")
 
-    ndata = 1 + nplex + nextranodes  # elem number, nodes, extranodes
-    ncomma = ndata-1
-    if nextranodes > 0:
-        # add extranodes for elements missing them
-        missing = ncomma - np.asarray([d.count(',') for d in data])
-        if (missing > 0).any():
-            data = [d if c <= 0 else d+', -1'*c for c,d in zip(missing,data)]
-            print("Added missing extra nodes")
-    if isinstance(datadir, Path):
-        elemfile = datadir / '%s-ELEMENT.data'%part['name']
-        with open(elemfile, 'w') as f:
-            f.write(',\n'.join(data))
-    e = np.fromstring(','.join(data), dtype=np.int32, count=ndata*nelems,
-                      sep=',').reshape(-1, ndata)
-    elid = e[:, 0]
-    elems = e[:, 1:] if nextranodes <= 0 else e[:, 1:-nextranodes]
-    print(f"#ELEMS: {elems.shape} of type {eltype} "
-          f"using nodes {elems.min()}..{elems.max()}")
-    if 'elems' not in part:
-        part['elems'] = []
-    if 'elid' not in part:
-        part['elid'] = []
+    if isinstance(eltype, dict):
+        plex = np.asarray([d.count(',') for d in data])
+        plexes = np.unique(plex)
+        if len(plexes) > 1:
+            # We have to split the data
+            print(data)
+            print(plex)
+            raise ValueError(
+                'Mixed plexitude SPRINGA/DASHPOTA elements are not yet implemented')
+        else:
+            nplex = plexes[0]
+            split_data = {nplex: (eltype[nplex], data)}
+    else:
+        nplex = d['nplex']
+        split_data = {nplex: (eltype, data)}
+
+    for nplex in split_data:
+        eltype, data = split_data[nplex]
+        nelems = len(data)
+        print(f"Read {nelems} elements of type {sim_type} "
+              f"-> {eltype}, plexitude {nplex}")
+        ndata = 1 + nplex + nextranodes  # elem number, nodes, extranodes
+        ncomma = ndata-1
+        if nextranodes > 0:
+            # add extranodes for elements missing them
+            missing = ncomma - np.asarray([d.count(',') for d in data])
+            if (missing > 0).any():
+                data = [d if c <= 0 else d+', -1'*c for c,d in zip(missing,data)]
+                print("Added missing extra nodes")
+        if isinstance(datadir, Path):
+            elemfile = datadir / '%s-ELEMENT.data'%part['name']
+            with open(elemfile, 'w') as f:
+                f.write(',\n'.join(data))
+        e = np.fromstring(','.join(data), dtype=np.int32, count=ndata*nelems,
+                          sep=',').reshape(-1, ndata)
+        elid = e[:, 0]
+        elems = e[:, 1:] if nextranodes <= 0 else e[:, 1:-nextranodes]
+        print(f"#ELEMS: {elems.shape} of type {eltype} "
+              f"using nodes {elems.min()}..{elems.max()}")
     part['elems'].append((eltype, elems))
     part['elid'].append(elid)
     print(f"Element blocks: {len(part['elems'])}")
