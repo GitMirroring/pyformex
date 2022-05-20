@@ -434,7 +434,7 @@ tetgen is a quality tetrahedral mesh generator and a 3D Delaunay triangulator. S
 
     if Path(fn).exists():
         P = utils.command('tetgen -z%s %s' % (options, fn))
-        return P.returncode
+        return P
 
 
 def readTetgen(fn):

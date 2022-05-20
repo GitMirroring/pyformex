@@ -144,7 +144,8 @@ def _check_coords_faces(coords, faces):
     return coords, faces, ncoords, nfaces
 
 
-def writeOFF(fn, coords, faces=None, *, name=None, comment=None):
+def writeOFF(fn, coords, faces=None, *, name=None,
+             comment=None, signature=True):
     """Write polygons to a file in OFF format.
 
     Parameters
@@ -169,6 +170,11 @@ def writeOFF(fn, coords, faces=None, *, name=None, comment=None):
         The name of the object to be stored in the file.
     comment: str, optional
         An extra comment to be stored in the file.
+    signature: bool
+        If True (default), a comment is inserted with the creator name and
+        version and the creation date. This can be switch off for cases
+        where the file has to be further processed by software that does not
+        understand comments in .off files.
 
     Notes
     -----
@@ -222,7 +228,8 @@ def writeOFF(fn, coords, faces=None, *, name=None, comment=None):
     now = datetime.datetime.now().isoformat()
     with utils.File(fn, 'wb') as fil:
         writeText(fil, "OFF\n")
-        writeText(fil, f"# OFF file written by {pf.Version()} on {now}\n")
+        if signature:
+            writeText(fil, f"# OFF file written by {pf.Version()} on {now}\n")
         if comment is not None:
             writeText(fil, f"# {comment}\n")
         if name is not None:

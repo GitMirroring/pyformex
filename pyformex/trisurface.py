@@ -438,7 +438,8 @@ class TriSurface(Mesh):
         return TriSurface(*data)
 
 
-    def write(self, fn, ftype=None, *, name=None, binary=False, color=None):
+    def write(self, fn, ftype=None, *, name=None, binary=False, color=None,
+              **kargs):
         """Write the surface to file.
 
         Parameters
@@ -467,6 +468,8 @@ class TriSurface(Mesh):
         color: :term:`color_like`
             The color of the object to be written in case of a binary stl
             type (see also notes).
+        kargs:
+            Extra keyword arguments to be passed to the writer.
 
         Notes
         -----
@@ -511,7 +514,8 @@ class TriSurface(Mesh):
         elif ftype in ['off', 'obj', 'ply', 'stl', 'stla', 'stlb',
                        'smesh', 'vtp', 'vtk']:
             if ftype == 'off':
-                filewrite.writeOFF(fn, self.coords, [self.elems], name=name)
+                filewrite.writeOFF(fn, self.coords, [self.elems], name=name,
+                                   **kargs)
             elif ftype == 'obj':
                 filewrite.writeOBJ(fn, self.coords, [self.elems], name=name)
             elif ftype == 'ply':
@@ -3235,7 +3239,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
                 fn = filename.with_suffix('.off')
             else:
                 raise ValueError(f"Invalid filename specified: {filename}")
-        self.write(fn)
+        self.write(fn, signature=False)
         res = tetgen.tetMesh(fn, quality, volume)
         return res['tetgen.ele']
 
