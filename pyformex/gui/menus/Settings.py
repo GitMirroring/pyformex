@@ -61,21 +61,31 @@ def updateSettings(res, save=None):
     # Do not use 'pf.cfg.update(res)' here!
     # It will not work with our Config class!
 
-    # a set to uniquely register updatefunctions
-    todo = set([])
+    todo = set([])  # a set to uniquely register updatefunctions
+    if save:
+        print("Settings: set and saved")
+    else:
+        print("Settings: set for this session only")
     for k in res:
         if k.startswith('_'):  # skip temporary variables
             continue
 
         changed = False
+
+
         # first try to set in prefs, as these will cascade to cfg
         if save and pf.prefcfg[k] != res[k]:
+            print(f" prefcfg: {k} = {res[k]}")
+            # TODO, we could do a check if pf.prefcfg[k] == pf.refcfg[k],
+            # and if so, delete pf.prefcfg[k]
             pf.prefcfg[k] = res[k]
+            # We delete pf.cfg[k] here, to avoid having to set it twice
+            del pf.cfg[k]
             changed = True
 
         # if not saved, set in cfg
-        print("Setting %s = %s" % (k, res[k]))
         if pf.cfg[k] != res[k]:
+            print(f" cfg: {k} = {res[k]}")
             pf.cfg[k] = res[k]
             changed = True
 
@@ -118,7 +128,7 @@ def settings():
     def close():
         dia.close()
 
-    def accept(save=False):
+    def accept(w, save=False):
         if not dia.validate():
             print("Invalid data! Changes not accepted!")
             return
@@ -134,10 +144,9 @@ def settings():
         if res['webgl/guiscript'] == 'custom':
             res['webgl/guiscript'] = res['_webgl_guiscript']
         updateSettings(res)
-        print("accept DONE")
 
-    def acceptAndSave():
-        accept(save=True)
+    def acceptAndSave(w):
+        accept(w, save=True)
 
     def autoSettings(keylist):
         return [_I(k, pf.cfg[k]) for k in keylist]
@@ -168,7 +177,7 @@ def settings():
         _I('autorun', text='Startup script', tooltip='This script will automatically be run at pyFormex startup'),
         _I('scriptdirs', text='Script Paths', tooltip='pyFormex will look for scripts in these directories', buttons=[('Edit', changeScriptDirs)]),
         _I('appdirs', text='Applicationt Paths', tooltip='pyFormex will look for applications in these directories', buttons=[('Edit', changeAppDirs)]),
-        _I('scriptmode', text='Script Mode', choices=['lazy', 'strict'],
+        _I('scriptmode', text='Script Mode', choices=['strict', 'lazy'],
            itemtype='radio', spacer='r',
            tooltip="'strict' imports numpy as np, arraytools as at "
            "(recommended); 'lazy' imports everything (deprecated)"),
@@ -318,7 +327,7 @@ def settings():
         # enablers=enablers,
         actions=[
             ('Cancel', close),
-            ('Accept', accept),
+            ('Accept for this session', accept),
             ('Accept and Save', acceptAndSave),
         ],
     )
@@ -666,7 +675,7 @@ def updateToolbars():
     pf.GUI.updateToolBars()
 
 def updatePlugins():
-    print("UPDATEPLUGINS")
+    #print("UPDATEPLUGINS")
     plugins.loadConfiguredPlugins()
 
 def updateBackground():

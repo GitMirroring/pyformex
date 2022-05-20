@@ -125,7 +125,7 @@ def loadUserConfig():  # noqa: C901
             Path.mkdir(pf.preffile.parent, parents=True, exist_ok=True)
             pf.preffile.touch()
         except Exception:
-            pf.startup_warnings += (
+            pf.startup_warnings.append(
                 f"Could not create the user configuration file {pf.preffile}.\n"
                 "User preferences will not be saved.\n")
             pf.preffile = None
@@ -383,16 +383,10 @@ def run(args=[]):  # noqa: C901
             print(f"Could not start the pyFormex GUI: {res}")
             return res  # EXIT
 
-    # Display the startup warnings and messages
-    if pf.startup_warnings:
-        if pf.cfg['startup_warnings']:
-            pf.warning(pf.startup_warnings)
-        else:
-            print(
-                "*** WARNING ***\n" + pf.startup_warnings + "****************\n"
-            )
-    if pf.startup_messages:
-        print(pf.startup_messages)
+    # Display the startup warnings
+    for msg in pf.startup_warnings:
+        utils.warn(msg)
+        #pf.warning(msg)
 
     if pf.DEBUG.INFO in pf.options.debuglevel:
         # NOTE: inside an if to avoid computing the report when not printed

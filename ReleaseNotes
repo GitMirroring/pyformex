@@ -32,6 +32,24 @@
 	  and the upgrade of the primary OS target to Debian 11.
 
 
+pyFormex 3.1 Releasenotes
+=========================
+- New PZF file format to efficiently store almost anything. It is a ZIP
+  file format, and thus can be handled with may other tools as well.
+- improved reading of INP format files (SPRINGSA/DASHPOTA elements)
+- draw() now allows drawing objects in a dict
+- drawing a Camera object will set the camera accordingly
+- new Polygons class to store polygons with variable plexitude
+- new and improved functions in arraytools: where_1d, where_nd,
+  growAxis, cumsum0, renumberIndex
+- new Varray methods: rowslice, roll, index2d, fromArrays
+- Varray.width now returns minimum and maximum width
+- drawNumbers has a fuse option to draw multiple values at same position
+- utils.memoize decorator to automatically save computed values
+- 'polygon' element type
+- faster drawing of elements with plexitude > 3
+- many minor improvements and bug fixes
+
 pyFormex 3.0 Releasenotes
 =========================
 - default OS target is now Debian 11 (bullseye): Python 3.9,

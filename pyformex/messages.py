@@ -82,6 +82,14 @@ warn_formex_eltype = "Formex eltype currently needs to be a string!"
 warn_inertia_changed = "The Coords.inertia method has changed: it now returns an inertia.Inertia class instance, with attributes mass, ctr, tensor, and method principal() returning (Iprin,Iaxes)."
 warn_inputcombo_onselect = "InputCombo: the use of onselect is deprecated. Use 'func' instead. It receives the InputItem as parameter."
 warn_Interaction_changed = "Class fe_abq.Interaction has been changed, only allowed parameters are name, friction, surfacebehavior, surfaceinteraction, extra (see doc)."
+lazy_deprecated = """\
+The script mode now defaults to 'strict' and 'lazy' mode is deprecated.
+This means that there is no longer an import of * from numpy and
+pyformex.arraytools. The modules are available with aliases 'np' and 'at'.
+While you can (still) change the mode in the Settings menu, you are encouraged
+to rather change your code and explicitely add the module name where needed.
+"""
+
 warn_mesh_extrude = "Mesh.extrude parameters have changed. The signature is now  extrude(div,dir,length) where length is the total extrusion length."
 warn_mesh_connect = "Mesh.connect does no longer automatically compact the Meshes. You may have to use the Mesh.compact method to do so."
 mesh_connectedTo = "Mesh.connectedTo has changed! It now returns a list of element numbers instead of a Mesh. Use the select method on the result to extract the corresponding Mesh: Mesh.select(Mesh.connectedTo(...)."

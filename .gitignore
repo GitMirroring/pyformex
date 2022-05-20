@@ -20,9 +20,9 @@ pyformex/extra/gts/gts[^.]*
 
 # compiled docs
 ###############
-sphinx/ref/*.rst
-sphinx/_build/
-sphinx/*.help
+pyformex/sphinx/ref/*.rst
+pyformex/sphinx/_build/
+pyformex/sphinx/*.help
 
 # compiled packages
 ###################

@@ -52,33 +52,36 @@ from pyformex import arraytools as at
 from pyformex import simple
 from pyformex import fileread
 from pyformex import filewrite
+from pyformex import colors
 
 from pyformex.path import Path
 from pyformex.timer import Timer
 from pyformex.utils import system, command
 from pyformex.colors import *
-from pyformex.coords import *
-from pyformex.formex import *
+from pyformex.connectivity import Connectivity
+from pyformex.coords import (Coords, bbox, bboxIntersection, origin,
+                             pattern, xpattern, align)
+from pyformex.coordsys import CoordSys
+from pyformex.elements import Elems
+from pyformex.field import Field
+from pyformex.formex import Formex, connect
 from pyformex.mesh import Mesh
 from pyformex.polygons import Polygons
 from pyformex.olist import List
 from pyformex.varray import Varray
-from pyformex.connectivity import Connectivity
-from pyformex.elements import Elems
 from pyformex.trisurface import TriSurface
-from pyformex.coordsys import CoordSys
 from pyformex.plugins.curve import PolyLine, BezierSpline
 from pyformex.project import Project
-from pyformex.field import Field
 from pyformex.pzffile import PzfFile
+from pyformex.geomfile import GeometryFile
 
 from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
 from numpy.linalg import norm
 
 if pf.cfg['scriptmode'] == 'lazy':
-    from pyformex.arraytools import *
+    pf.startup_warnings.append("lazy_deprecated")
     from numpy import *
-    from pyformex.geomfile import *
+    from pyformex.arraytools import *
 
 
 def readGeometry(filename, filetype=None, target=None, **kargs):

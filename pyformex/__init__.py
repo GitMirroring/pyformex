@@ -64,8 +64,7 @@ def fullVersion():
 
 # set start date/time
 StartTime = datetime.datetime.now()
-startup_messages = ''
-startup_warnings = ''
+startup_warnings = []
 started = False
 
 #########  Check Python version #############
@@ -107,14 +106,14 @@ if sys.hexversion & 0xFFFF0000 > target_version:
     # Major,minor newer than target:
     y = human_version(sys.hexversion)
     t = human_version(target_version)
-    startup_warnings += f"""
+    startup_warnings.append(f"""
 #######################################################################
 ##  Your Python version is {y}, but pyFormex has only been tested
 ##  with Python <= {t}. We expect pyFormex to run correctly with
 ##  your Python version, but if you encounter problems, please
 ##  contact the developers at http://pyformex.org.
 #######################################################################
-"""
+""")
 
 ###################################################################
 ## Load Path class
@@ -235,7 +234,6 @@ if installtype == 'G':
     source_clean = pyformexdir / 'source_clean'
     if source_clean.exists():
         try:
-            #from importlib import machinery
             suffix = importlib.machinery.EXTENSION_SUFFIXES[0]
             cmd = f"{source_clean} --keep_modules '*{suffix}'"
             run_cmd(cmd)
@@ -280,7 +278,8 @@ if installtype == 'G':
 I had a problem rebuilding the libraries in {libdir}.
 You should probably exit pyFormex, fix the problem and then restart pyFormex.
 """
-    startup_warnings += msg
+    if msg:
+        startup_warnings.append(msg)
 
     # Set the proper revision number when running from git sources
 
@@ -312,7 +311,7 @@ logger.info(f"Installation type {installtype} at {pyformexdir}")
 
 find_module = importlib.util.find_spec
 
-def lazy_import(name):
+def import_lazy(name):
     spec = importlib.util.find_spec(name)
     loader = importlib.util.LazyLoader(spec.loader)
     spec.loader = loader
@@ -321,7 +320,7 @@ def lazy_import(name):
     loader.exec_module(module)
     return module
 
-def direct_import(file):
+def import_direct(file):
     import tokenize
     file_path = tokenize.__file__
     module_name = tokenize.__name__
