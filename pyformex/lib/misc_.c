@@ -1,9 +1,9 @@
 /* */
 //
-//  SPDX-FileCopyrightText: © 2007-2021 Benedict Verhegghe <bverheg@gmail.com>
+//  SPDX-FileCopyrightText: © 2007-2022 Benedict Verhegghe <bverheg@gmail.com>
 //  SPDX-License-Identifier: GPL-3.0-or-later
 //
-//  This file is part of pyFormex 3.0  (Mon Nov 22 14:32:59 CET 2021)
+//  This file is part of pyFormex 3.1  (Sat May 21 14:49:50 CEST 2022)
 //  pyFormex is a tool for generating, manipulating and transforming 3D
 //  geometrical models by sequences of mathematical operations.
 //  Home page: https://pyformex.org
@@ -38,7 +38,7 @@
 
 /****************** LIBRARY VERSION AND DOCSTRING *******************/
 
-static char *__version__ = "3.1.dev0";
+static char *__version__ = "3.1";
 static char *__doc__ = "pyformex.lib.misc_\n\
 \n\
 This module provides accelerated versions of miscellaneous pyFormex functions.\n\

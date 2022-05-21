@@ -12,4 +12,4 @@ DOCVERSION=3.0
 # Use 'make bumprelease' to increase .dev? number AFTER creating a .tar.gz.
 # Use 'make bumpversion' to increase VERSION and set a new tail in RELEASE
 # AFTER creating (and tagging) the release.
-RELEASE=${VERSION}.dev0
+RELEASE=${VERSION}

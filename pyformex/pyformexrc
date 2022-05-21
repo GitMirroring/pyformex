@@ -1,9 +1,9 @@
 # This is the default pyFormex config file. DO NOT CHANGE IT!  -*- Python -*-
 ##
-##  SPDX-FileCopyrightText: © 2007-2021 Benedict Verhegghe <bverheg@gmail.com>
+##  SPDX-FileCopyrightText: © 2007-2022 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
 ##
-##  This file is part of pyFormex 3.0  (Mon Nov 22 14:32:59 CET 2021)
+##  This file is part of pyFormex 3.1  (Sat May 21 14:49:50 CEST 2022)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: https://pyformex.org
@@ -376,12 +376,12 @@ secdb = datadir / 'sections.json'
 
 
 [webgl]
-script = "https://net.feops.com/public/webgl/fewgl-0.2.js"
-guiscript = "https://net.feops.com/public/webgl/xtk_xdat.gui.js"
+script = "http://pyformex.org/_static/fewgl-0.2.js"
+guiscript = "http://pyformex.org/_static/xtk_xdat.gui.js"
 autogui = True
 devel = False
 devpath = pyformexdir / 'opengl'
-logo = 'http://pyformex.org/images/pyformex_createdby.png'
+logo = 'http://pyformex.org/_images/pyformex_createdby.png'
 logo_link = 'http://pyformex.org'
 avoid_fewgl_read_pgf_bug = True
 

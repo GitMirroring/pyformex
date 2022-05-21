@@ -1,9 +1,9 @@
 #
 ##
-##  SPDX-FileCopyrightText: © 2007-2021 Benedict Verhegghe <bverheg@gmail.com>
+##  SPDX-FileCopyrightText: © 2007-2022 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
 ##
-##  This file is part of pyFormex 3.0  (Mon Nov 22 14:32:59 CET 2021)
+##  This file is part of pyFormex 3.1  (Sat May 21 14:49:50 CEST 2022)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: https://pyformex.org
@@ -39,10 +39,10 @@ import logging.config
 from getpass import getuser
 
 __prog__ = "pyformex"
-__version__ = "3.1.dev0"
+__version__ = "3.1"
 __revision__ = __version__
 __branch__ = "master"
-Copyright = 'Copyright (C) 2004-2021 Benedict Verhegghe'
+Copyright = 'Copyright (C) 2004-2022 Benedict Verhegghe'
 Url = 'http://pyformex.org'
 Description = ("pyFormex is a tool for generating, manipulating and "
                "transforming large geometrical models of 3D structures "
@@ -380,6 +380,12 @@ def busy(state=True):
     else:
         _busy(state)
 
+on_exit = []  # functions to run on exit
+
+def onExit(func):
+    """Register a function to be called on exit from pyFormex"""
+    if callable(func):
+        on_exit.append(func)
 
 ######################################################################
 ###  DEBUG items
