@@ -386,6 +386,8 @@ def onExit(func):
     """Register a function to be called on exit from pyFormex"""
     if callable(func):
         on_exit.append(func)
+    else:
+        raise ValueError("Expected a callable")
 
 ######################################################################
 ###  DEBUG items

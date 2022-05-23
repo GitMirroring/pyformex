@@ -58,7 +58,7 @@ OPENGLMODULES= $(addprefix opengl., \
 PLUGINMODULES= $(addprefix plugins., \
     bifmesh \
     cameratools ccxdat ccxinp curve datareader dicomstack dxf \
-    fe fe_abq fe_post flavia gts_itf \
+    fe fe_abq fe_post flavia gts_itf http_server \
     imagearray isopar isosurface lima mesh_io neu_exp nurbs objects \
     partition plot2d polygon polynomial \
     postproc properties section2d sectionize \

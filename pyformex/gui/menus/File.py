@@ -630,7 +630,7 @@ def showWebGL():
 
     """
     if last_exported_webgl and last_exported_webgl.exists():
-        draw.showHTML(last_exported_webgl)
+        draw.showHtml(last_exported_webgl)
 
 
 def recordSession():
@@ -681,7 +681,7 @@ MenuData = (_('&File'), [
     (_('&Export as WebGL'), exportWebGL),
     (_('&Export as multiscene WebGL'), multiWebGL),
     (_('&Show exported WebGL'), showWebGL),
-    (_('&Show HTML'), draw.showHTML),
+    (_('&Show HTML'), draw.showHtml),
     (_('&Record Session'), recordSession),
     (_('---2'), None),
     (_('E&xit'), draw.closeGui),

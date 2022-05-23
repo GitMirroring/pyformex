@@ -105,7 +105,7 @@ def properties(o):
     return utils.selectDict(o.__dict__, keys)
 
 
-class WebGL(object):
+class WebGL:
     """A class to export a 3D scene to WebGL.
 
     Exporting a WebGL model creates:
@@ -695,7 +695,7 @@ def surface2webgl(S, name, caption=None):
 
 def createMultiWebGL():
     """Creates a multimodel WebGL from single WebGL models"""
-    from pyformex.gui.draw import askFilename, askNewFilename, ack, showHTML
+    from pyformex.gui.draw import askFilename, askNewFilename, ack, showHtml
     models = askFilename(filter=['html', 'js'], mode='multi')
     if not models:
         return
@@ -756,6 +756,6 @@ def createMultiWebGL():
         )
 
     if ack("Show the scene in your browser?"):
-        showHTML(fn)
+        showHtml(fn)
 
 # End

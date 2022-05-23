@@ -165,26 +165,30 @@ def showText(text, itemtype='text', actions=[('OK',)], modal=True,
     Scrollbars are added if the text is too large to display at once.
     By default, the dialog has a single button to close the dialog.
 
-    Parameters:
+    Parameters
+    ----------
+    text: str
+        A multiline text to be displayed. It can be plain text or html
+        or reStructuredText (starting with '..').
+    itemtype: str
+        An :Class:`InputItem` type that can be used for text display.
+        Currently this should be either 'text' of 'info'.
+    actions: list
+        A list of action button definitions.
+    modal: bool
+        If True, a modal dialog is constructed. Else, the dialog is modeless.
+    mono: bool
+        If True, a monospace font will be used. This is only useful for
+        plain text, e.g. to show the output of an external command.
 
-    - `text`: a multiline text to be displayed. It can be plain text or html
-      or reStructuredText (starts with '..').
-    - `itemtype`: an InputItem type that can be used for text display. This
-      should be either 'text' of 'info'.
-    - `actions`: a list of action button definitions.
-    - `modal`: bool: if True, a modal dialog is constructed. Else, the dialog
-      is modeless.
-    - `mono`: if True, a monospace font will be used. This is only useful for
-      plain text, e.g. to show the output of an external command.
+    Returns
+    -------
+    If modal is True, the result of the dialog after closing.
+    This is a dictionary with a single key: 'text' having the
+    displayed text as a value. If an itemtype 'text' was used, it may
+    be a changed text.
 
-    Returns:
-
-    :modal dialog: the result of the dialog after closing.
-      The result is a dictionary with a single key: 'text' having the
-      displayed text as a value. If an itemtype 'text' was used, this may
-      be a changed text.
-    :modeless dialog: the open dialog window itself.
-
+    If modal is False, return the open dialog window.
     """
     if mono:
         font = "DejaVu Sans Mono"
@@ -206,7 +210,7 @@ def showText(text, itemtype='text', actions=[('OK',)], modal=True,
 def showFile(filename, mono=None, **kargs):
     """Display a text file.
 
-    This will use the :func:`showText()` function to display a text read
+    Uses the :func:`showText()` function to display a text read
     from a file.
     By default this uses a monospaced font.
     Other arguments may also be passed to ShowText.
@@ -245,39 +249,59 @@ def showURL(url):
     return ok
 
 
-def showHtml(fn):
-    """Show a local html file in the browser"""
-    from pyformex.plugins.view_html import view_html
-    return view_html(fn)
-
-
-utils.deprecated_by('showHTML', 'showHtml')
+utils.deprecated_by('showHTML', 'showHtml')  # release 3.1
 def showHTML(fn=None):
-    """Show a local .html file in the browser.
+    return showHtml(fn, server=False)
+
+
+def showHtml(path=None, http=True):
+    """Show a local html file in the browser.
 
     Parameters
     ----------
-    fn: filename
-        The name of the file to be displayed. If not specified, a dialog
-        will pop up to select a .html file.
+    path: :term:`path_like`
+        The path of the file to be displayed. This is normally a
+        file with suffix .html. If not provided, a dialog is popped up
+        to ask the user for a filename.
+    http: bool
+        If True (default) a local web server is created to serve the file's
+        directory over http: protocol to the browser.
+        If False, the file is directly served to the browser using the
+        file: protocol.
+
+    Notes
+    -----
+    Modern browsers with stricter security settings do not allow to include
+    files (especially scripts) in the document that are coming from another
+    origin. And with the file: protocol any other file, even in the same
+    directory is considered another origin. Therefore the use of a web server
+    and the http protocal is recommended and set as the default.
+
+    The browser command is configurable in the settings.
     """
-    if not fn:
-        fn = askFilename(filter='html')
-    if fn:
-        showURL('file:%s' % fn)
+    if path is None:
+        path = askFilename(filter='html')
+    if path:
+        if http:
+            from pyformex.plugins.http_server import showHtml
+            showHtml(path)
+        else:
+            showURL(f"file:{path}")
 
 
 def showDoc(obj=None, rst=True, modal=False):
     """Show the docstring of an object.
 
-    Parameters:
-
-    - `obj`: any object (module, class, method, function) that has a
-      __doc__ attribute. If None is specified, the docstring of the current
-      application is shown.
-    - `rst`: bool. If True (default) the docstring is treated as being
-      reStructuredText and will be nicely formatted accordingly.
-      If False, the docstring is shown as plain text.
+    Parameters
+    ----------
+    obj: object
+        Any object (module, class, method, function) that has a
+        __doc__ attribute. If not provided, the docstring of the current
+        script/app is shown.
+    rst: bool.
+        If True (default) the docstring is treated as being
+        reStructuredText and will be nicely formatted accordingly.
+        If False, the docstring is shown as plain text.
     """
     text = None
     if obj is None:
@@ -1383,7 +1407,7 @@ def exportWebGL(fn, createdby=50, **kargs):
 
     - `fn` : string: the (relative or absolute) filename of the .html, .js
       and .pgf files comprising the WebGL model. It can contain a directory
-      path and an any extension. The latter is dropped and not used.
+      path and any extension. The latter is dropped and not used.
     - `createdby`: int: width in pixels of the 'Created by pyFormex' logo
       appearing on the page. If < 0, the logo is displayed at its natural
       width. If 0, the logo is suppressed.
@@ -1398,12 +1422,14 @@ def exportWebGL(fn, createdby=50, **kargs):
     print("Exporting current scene to %s" % fn)
     curdir = Path.cwd()
     with busyCursor():
-        chdir(fn, create=True)
-        name = utils.projectName(fn.name)
-        W = WebGL(name=name, **kargs)
-        W.addScene(name)
-        fn = W.export(createdby=createdby)
-    chdir(curdir)
+        chdir(fn.parent, create=True)
+        try:
+            name = fn.stem
+            W = WebGL(name=name, **kargs)
+            W.addScene(name)
+            fn = W.export(createdby=createdby)
+        finally:
+            chdir(curdir)
     return fn
 
 
