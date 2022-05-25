@@ -108,7 +108,7 @@ EOF
 #
 # Define constants and default values for variables
 #
-RELEASE=3.1
+RELEASE=3.2.dev0
 PYFVER=pyformex-$RELEASE
 PYTHON=python3
 ECHO=

@@ -260,10 +260,6 @@ Start by making an official release number::
 
     text: pyFormex Version released....
 
-- Put the files on our local FTP server ::
-
-   # make publocal  # OBSOLETE
-
 - Put the HTML documentation on the web site (OBSOLETE) ::
 
    make pubdoc
@@ -281,7 +277,6 @@ Start by making an official release number::
    make lib3
    git commit -a -m 'Bump release after making official release'
    git push
-
 
 
 Create html documentation
