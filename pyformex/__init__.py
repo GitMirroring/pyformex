@@ -33,6 +33,8 @@ It is the very first thing that is loaded when starting pyFormex.
 """
 import sys
 import importlib
+import importlib.machinery
+import importlib.util
 import datetime
 import logging
 import logging.config
