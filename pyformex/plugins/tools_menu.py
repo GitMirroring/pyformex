@@ -49,10 +49,10 @@ _drawables = Globals.drawable
 
 def editFormex(F, name):
     """Edit a Formex"""
-    items = [('coords', repr(array(F.coords)), 'text')]
+    items = [_I('coords', repr(array(F.coords)), 'text')]
     if F.prop is not None:
-        items.append(('prop', repr(array(F.prop)), 'text'))
-    items.append(('eltype', F.eltype))
+        items.append(_I('prop', repr(array(F.prop)), 'text'))
+    items.append(_I('eltype', F.eltype))
     res = askItems(items)
     if res:
         x = eval(res['coords'])
@@ -71,7 +71,7 @@ Formex.edit = editFormex
 
 def command():
     """Execute an interactive command."""
-    res = askItems([('command', '', 'text')])
+    res = askItems([_I('command', '', 'text')])
     if res:
         cmd = res['command']
         print("Command: %s" % cmd)
@@ -100,9 +100,9 @@ planes = objects.DrawableObjects(clas=Plane)
 pname = utils.autoName(Plane)
 
 def editPlane(plane, name):
-    res = askItems([('Point', list(plane.point())),
-                    ('Normal', list(plane.normal())),
-                    ('Size', list(plane.size()))],
+    res = askItems([_I('Point', list(plane.point())),
+                    _I('Normal', list(plane.normal())),
+                    _I('Size', list(plane.size()))],
                    caption = 'Edit Plane')
     if res:
         plane.P = res['Point']
@@ -118,10 +118,10 @@ def exportDrawPlane(P, name):
 
 
 def createPlaneCoordsPointNormal():
-    res = askItems([('Name', pname.next()),
-                    ('Point', (0., 0., 0.)),
-                    ('Normal', (1., 0., 0.)),
-                    ('Size', (1., 1.))],
+    res = askItems([_I('Name', pname.next()),
+                    _I('Point', (0., 0., 0.)),
+                    _I('Normal', (1., 0., 0.)),
+                    _I('Size', (1., 1.))],
                    caption = 'Create a new Plane')
     if res:
         name = res['Name']
@@ -133,11 +133,11 @@ def createPlaneCoordsPointNormal():
 
 
 def createPlaneCoords3Points():
-    res = askItems([('Name', pname.next()),
-                    ('Point 1', (0., 0., 0.)),
-                    ('Point 2', (0., 1., 0.)),
-                    ('Point 3', (0., 0., 1.)),
-                    ('Size', (1., 1.))],
+    res = askItems([_I('Name', pname.next()),
+                    _I('Point 1', (0., 0., 0.)),
+                    _I('Point 2', (0., 1., 0.)),
+                    _I('Point 3', (0., 0., 1.)),
+                    _I('Size', (1., 1.))],
                    caption = 'Create a new Plane')
     if res:
         name = res['Name']
@@ -151,8 +151,8 @@ def createPlaneCoords3Points():
 
 
 def createPlaneVisual3Points():
-    res = askItems([('Name', pname.next()),
-                    ('Size', (1., 1.))],
+    res = askItems([_I('Name', pname.next()),
+                    _I('Size', (1., 1.))],
                    caption = 'Create a new Plane')
     if res:
         name = res['Name']
@@ -294,7 +294,7 @@ def setprop_selection():
         warning("You need to pick something first.")
         return
     print(selection)
-    res = askItems([['property', 0]],
+    res = askItems([_I('property', 0)],
                    caption = 'Set Property Number for Selection (negative value to remove)')
     if res:
         prop = int(res['property'])
@@ -333,8 +333,8 @@ def grow_selection():
         warning("You need to pick something first.")
         return
     print(selection)
-    res = askItems([('mode', 'node', 'radio', ['node', 'edge']),
-                    ('nsteps', 1),
+    res = askItems([_I('mode', 'node', 'radio', ['node', 'edge']),
+                    _I('nsteps', 1),
                     ],
                    caption = 'Grow method',
                    )
@@ -368,7 +368,7 @@ def get_partition():
     if not selection.obj_type in ['partition']:
         warning("You need to partition the selection first.")
         return
-    res = askItems([['property', [1]]],
+    res = askItems([_I('property', [1])],
                  caption='Partition property')
     if res:
         prop = res['property']
@@ -462,18 +462,6 @@ def createPointsOnSurface(S, npoints=-1, func=highlightDrawing):
         Q, i = P.projectOnSurface(S, dir=getCameraCS().w, missing='r', return_indices=True)
         P = Q[i]
     return P
-
-
-# TODO: This is BAD
-# - who decides which colors do not look good? For which user?
-# - who says these color names will always exist?
-# - better is to just use a color index, and let the default palette (which
-#   can be replaced by the user) decide the actual color.
-
-def mycolor(i):
-    """remove white and other not good looking colors from colors.palette.keys()  """
-    mycolors = ['darkgrey', 'red', 'green', 'blue', 'cyan', 'magenta', 'yellow',  'black', 'darkred', 'darkgreen', 'darkblue', 'darkcyan', 'darkmagenta', ]
-    return mycolors[i%(len(mycolors))]
 
 
 def pointlabels(color=0):

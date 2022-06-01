@@ -36,6 +36,7 @@ import pyformex as pf
 from pyformex import geomfile
 from pyformex.coords import bbox
 from pyformex.gui import draw as gs
+from pyformex.gui.draw import _I, _G, _C, _T
 
 
 class Objects():
@@ -500,7 +501,7 @@ class DrawableObjects(Objects):
         objects = self.check()
         if objects:
             if prop is None:
-                res = askItems(caption = 'Set Property Value', items=[
+                res = gs.askItems(caption = 'Set Property Value', items=[
                     _I('property', 0,
                        tooltip='A negative value will remove the props'),
                     ])
