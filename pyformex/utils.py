@@ -80,6 +80,7 @@ tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
 video = 'Video (*.mp4)'
 vtk = 'VTK types (*.vtk *.vtp)'
 vtp = 'vtkPolyData file (*.vtp)'
+geometry = 'All Geometry files (*.gts *.inp *.neu *.obj *.off *.pgf *.ply *.pzf *.stl *.vtk *.vtp)'
 """
 import os
 import re
