@@ -238,17 +238,41 @@ def set_selection(data='geometry'):
 ##################### read and write ##########################
 
 
-def importGeometry(select=True, draw=True, ftype=None, compr=False,
-                   target=None):
-    """Read geometry from file.
+def importGeometry(ftype=None, compr=False, multi=False, target=None,
+                   select=True, draw=True):
+    """Import geometry from file(s).
 
-    If select is True (default), the imported geometry becomes the current
-    selection.
-    If select and draw are True (default), the selection is drawn.
+    Pops up a :class:`FileDialog` to select one (or more) geometry file(s) to
+    be imported.
+
+    Parameters
+    ----------
+    ftype: :term:`file_types`
+        One or more file type strings. The popup dialog will contain a
+        filter for each of these file types. Only the files matching the
+        selected filte will be shown and selectable in the FileDialog.
+        If not provided, it is set to a list of all known geometry file
+        types in pyFormex.
+    compr: bool
+        If True, compressed files (with .gz or .bz2 suffices) of the
+        file types in ftype will also be selectable.
+    target: class
+        If a file type allows returning different Geometry classes, the
+        prefered target can be set.
+    multi: bool
+        If True, the FileDialog will allow to select multiple files and
+        they will all be imported at once.
+    select: bool
+        If True (default), the imported geometry becomes the current
+        selection in the Geometry menu.
+    draw: bool
+        If True (default) and ``select`` is also True, the selection
+        is drawn after importing.
+
     """
     from pyformex.gui.dialogs import FileDialog
     if ftype is None:
-        ftype = ['pgf', 'pyf', 'pzf', 'poly', 'surface', 'off', 'stl', 'gts', 'smesh', 'neu', 'inp', 'all']
+        ftype = ['geometry', 'all']
     elif isinstance(ftype, list):
         pass
     else:
@@ -257,22 +281,30 @@ def importGeometry(select=True, draw=True, ftype=None, compr=False,
     # if ftype == ['poly']:
     #     extra = [_I('mplex', 4)]
     # else:
+    mode = 'exist' if not multi else 'multi'
     extra = []
-    dia = FileDialog(filter=ftype, mode='exist', extra=extra, compr=compr)
+    dia = FileDialog(filter=ftype, mode=mode, extra=extra, compr=compr)
     res = dia.getResults()
+    all_obj = {}
     if res:
-        print("Reading geometry file %s" % res['filename'])
-        with busyCursor():
-            res = readGeometry(**res, target=target)
-            export(res)
-        print("Items read: " + ', '.join([
-            f"{k}:{res[k].__class__.__name__}" for k in res]))
+        files = res.pop('filename')
+        if not isinstance(files, list):
+            files = [files]
+        for path in files:
+            print(f"Reading geometry file {path}")
+            with busyCursor():
+                obj = readGeometry(filename=path, **res, target=target)
+                export(obj)
+            print("Items read: " + ', '.join([
+                f"{k}:{obj[k].__class__.__name__}" for k in obj]))
+            all_obj.update(obj)
+            print(list(all_obj.keys()))
         if select:
-            selection.set([k for k in res.keys() if not k.startswith('_')])
+            selection.set([k for k in all_obj.keys() if not k.startswith('_')])
             if draw:
                 selection.draw()
                 zoomAll()
-        return res
+        return all_obj
     return {}
 
 
@@ -298,9 +330,9 @@ def importPzf(_canvas=True, _camera=True):
 def importPoly():
     importGeometry(ftype=['poly'])
 
-def importSurface():
+def importSurface(multi=False):
     importGeometry(ftype=['surface', 'pgf', 'vtk', 'all'], compr=True,
-                   target='surface')
+                   multi=multi, target='surface')
 
 def importObj():
     importGeometry(ftype='obj')
@@ -314,9 +346,14 @@ def importInp():
 def importTetgen():
     importGeometry(ftype='tetgen')
 
-def importAny():
-    importGeometry(ftype=None)
+def importAny(multi=False):
+    importGeometry(ftype=['geometry', 'all'], multi=multi)
 
+def importSurfaceMulti():
+    importSurface(multi=True)
+
+def importAnyMulti():
+    importAny(multi=True)
 
 def importModel(*filenames):
     """Read one or more element meshes into pyFormex.
@@ -1205,10 +1242,12 @@ def create_menu(before='help'):
             (utils.fileDescription('pgf').replace('g', '&g'), importPgf),
             ('&'+utils.fileDescription('poly'), importPoly),
             ('&'+utils.fileDescription('surface'), importSurface),
+            ("Multiple surfaces", importSurfaceMulti),
             ('&'+utils.fileDescription('tetgen'), importTetgen),
             ('&'+utils.fileDescription('inp'), importInp),
             ('&'+utils.fileDescription('neu'), importNeu),
             ("All known geometry formats", importAny),
+            ("Multiple imports of any kind", importAnyMulti),
             ("Abaqus .inp", [
                 ("&Convert Abaqus .inp file", readInp),
                 ("&Import Converted Abaqus Model", importModel),

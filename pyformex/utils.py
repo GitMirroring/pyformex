@@ -547,6 +547,15 @@ def matchAll(regexps, target):
 
 FileTypes = {}
 
+def combined_suffixes(*args):
+    suff = set()
+    for arg in args:
+        try:
+            suff |= set(FileTypes[arg].suffixes())
+        except KeyError:
+            suff |= {arg}
+    return sorted(suff)
+
 
 class FileType:
     """A class for holding file types and the related filename patterns.
@@ -664,8 +673,6 @@ class FileType:
 
 # The builtin file types. Only types that are relevant for pyFormex
 # should be added here. Users can of course add their own types.
-
-# Some tests
 FileType('all', 'All files')
 FileType('ccx', 'CalCuliX files', 'dat', 'inp')
 FileType('dcm', 'DICOM images', 'dcm')
@@ -700,6 +707,8 @@ FileType('tetgen', 'Tetgen files', 'poly', 'smesh', 'ele', 'face',
 FileType('video', 'Video', 'mp4')
 FileType('vtk', 'VTK types', 'vtk', 'vtp')
 FileType('vtp', 'vtkPolyData file', 'vtp')
+FileType('geometry', 'All Geometry files', *combined_suffixes(
+    'pzf', 'pgf', 'surface', 'poly', 'vtk', 'inp', 'neu'))
 
 
 def fileDescription(ftype, compr=False):

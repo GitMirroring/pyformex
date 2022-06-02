@@ -502,17 +502,34 @@ class DrawableObjects(Objects):
         if objects:
             if prop is None:
                 res = gs.askItems(caption = 'Set Property Value', items=[
-                    _I('property', 0,
-                       tooltip='A negative value will remove the props'),
-                    ])
+                    _I('method', choices=['single', 'list', 'object',
+                                          'element', 'none']),
+                    _I('value', 0,
+                       tooltip='A single value given to all elements'),
+                    _I('list', [0, 1],
+                       tooltip='A list of values, repeated if needed'),
+                ], enablers=[
+                    ('method', 'single', 'value'),
+                    ('method', 'object', 'value'),
+                    ('method', 'list', 'list'),
+                ])
                 if res:
-                    prop = int(res['property'])
-                    if prop < 0:
+                    if res['method'] == 'single':
+                        prop = res['value']
+                    elif res['method'] == 'list':
+                        prop = res['list']
+                    elif res['method'] == 'object':
+                        prop = res['value']
+                    elif res['method'] == 'element':
+                        prop = 'range'
+                    else:
                         prop = None
-            for o in objects:
-                if hasattr(o, 'setProp'):
-                    o.setProp(prop)
-            self.draw()
+                    for o in objects:
+                        if hasattr(o, 'setProp'):
+                            o.setProp(prop)
+                        if res['method'] == 'object':
+                            prop += 1
+                    self.draw()
 
 
     def delProp(self):
