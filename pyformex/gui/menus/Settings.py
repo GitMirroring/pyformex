@@ -69,9 +69,7 @@ def updateSettings(res, save=None):
     for k in res:
         if k.startswith('_'):  # skip temporary variables
             continue
-
         changed = False
-
 
         # first try to set in prefs, as these will cascade to cfg
         if save and pf.prefcfg[k] != res[k]:
@@ -80,7 +78,8 @@ def updateSettings(res, save=None):
             # and if so, delete pf.prefcfg[k]
             pf.prefcfg[k] = res[k]
             # We delete pf.cfg[k] here, to avoid having to set it twice
-            del pf.cfg[k]
+            if k in pf.cfg:
+                del pf.cfg[k]
             changed = True
 
         # if not saved, set in cfg
@@ -93,7 +92,6 @@ def updateSettings(res, save=None):
             # register the corresponding update function
             if k in _activate_settings:
                 todo.add(_activate_settings[k])
-
 
     # We test for pf.GUI in case we want to call updateSettings before
     # the GUI is created
@@ -108,6 +106,7 @@ def updateSettings(res, save=None):
 
     pf.debug("\nNEW SETTINGS\n%s"%pf.cfg, pf.DEBUG.CONFIG)
     pf.debug("\nNEW PREFERENCES\n%s"%pf.prefcfg, pf.DEBUG.CONFIG)
+    savePreferences()
 
 
 def settings():
