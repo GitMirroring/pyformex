@@ -1329,6 +1329,7 @@ class Geometry(ABC):
     ##########################################################################
 
 
+    @utils.deprecated_by('Geometry.write', 'writeGeometry')
     def write(self, filename, sep=' ', mode='w', **kargs):
         """Write a Geometry to a PGF file.
 
@@ -1342,6 +1343,7 @@ class Geometry(ABC):
         filewrite.writePGF(filename, self, sep=sep, mode=mode, **kargs)
 
 
+    @utils.deprecated_by('Geometry.read', 'readGeometry')
     @classmethod
     def read(clas, filename):
         """Read a Geometry from a PGF file.
