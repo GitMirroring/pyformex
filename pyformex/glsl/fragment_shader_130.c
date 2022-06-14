@@ -61,11 +61,13 @@ void main(void) {
       fragmentColor = vec4( fragColor.rgb * (1.0-texColor.a) + texColor.rgb * texColor.a, fragColor.a);
     } else if (texmode == 3) {
       // Our own mixture using the object alpha
-      fragmentColor = vec4( fragColor.rgb * alpha + texColor.rgb * (1.-alpha), fragColor.a);
+      fragmentColor = vec4(fragColor.rgb * alpha + texColor.rgb * (1.-alpha), fragColor.a);
     } else if (texmode == 4) {
       // Color text
-      //fragmentColor = vec4(fragColor.xyz,texColor.a);
       fragmentColor = vec4(objectColor.xyz,texColor.a);
+    } else if (texmode == 5) {
+      // Text colored with element color, transparent background
+      fragmentColor = vec4(fragColor.rgb * texColor.a, texColor.a);
     }
   } else {
     fragmentColor = fragColor;

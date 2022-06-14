@@ -41,6 +41,8 @@ uniform vec3 objectColor;  // front and back color (1) or front color (2)
 
 uniform sampler2D tex;
 
+out vec4 fragmentColor;    // output fragment color
+
 void main(void) {
 
   //if (nNormal[2] < 0.0)
@@ -50,23 +52,25 @@ void main(void) {
     vec4 texColor = texture2D(tex,texCoord);
     if (texmode == 0) {
       // GL_REPLACE
-      gl_FragColor = texColor;
+      fragmentColor = texColor;
     } else if (texmode == 1) {
       // GL_MODULATE
-      gl_FragColor = fragColor * texColor;
+      fragmentColor = fragColor * texColor;
     } else if (texmode == 2) {
       // GL_DECAL
-      gl_FragColor = vec4( fragColor.rgb * (1.0-texColor.a) + texColor.rgb * texColor.a, fragColor.a);
+      fragmentColor = vec4( fragColor.rgb * (1.0-texColor.a) + texColor.rgb * texColor.a, fragColor.a);
     } else if (texmode == 3) {
       // Our own mixture using the object alpha
-      gl_FragColor = vec4( fragColor.rgb * alpha + texColor.rgb * (1.-alpha), fragColor.a);
+      fragmentColor = vec4(fragColor.rgb * alpha + texColor.rgb * (1.-alpha), fragColor.a);
     } else if (texmode == 4) {
       // Color text
-      //gl_FragColor = vec4(fragColor.xyz,texColor.a);
-      gl_FragColor = vec4(objectColor.xyz,texColor.a);
+      fragmentColor = vec4(objectColor.xyz,texColor.a);
+    } else if (texmode == 5) {
+      // Text colored with element color, transparent background
+      fragmentColor = vec4(fragColor.rgb * texColor.a, texColor.a);
     }
   } else {
-    gl_FragColor = fragColor;
+    fragmentColor = fragColor;
   }
 }
 

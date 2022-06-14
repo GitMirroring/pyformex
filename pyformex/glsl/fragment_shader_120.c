@@ -62,8 +62,10 @@ void main(void) {
       gl_FragColor = vec4( fragColor.rgb * alpha + texColor.rgb * (1.-alpha), fragColor.a);
     } else if (texmode == 4) {
       // Color text
-      //gl_FragColor = vec4(fragColor.xyz,texColor.a);
       gl_FragColor = vec4(objectColor.xyz,texColor.a);
+    } else if (texmode == 5) {
+      // Text colored with element color, transparent background
+      gl_FragColor = vec4(fragColor.rgb * texColor.a, texColor.a);
     }
   } else {
     gl_FragColor = fragColor;
