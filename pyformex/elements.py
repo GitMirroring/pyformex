@@ -981,9 +981,13 @@ class Elems(Connectivity):
             # else:
             eltype = ElementType.get(eltype, data.nplex())
             if data.nplex() != eltype.nplex:
-                raise InvalidElementType(
-                    f"Data plexitude ({data.nplex()}) != "
-                    f"eltype plexitude ({eltype.nplex})")
+                if data.nelems() == 0:
+                    # Set correct plexitude for empty Elems
+                    data = data.reshape(0, eltype.nplex)
+                else:
+                    raise InvalidElementType(
+                        f"Data plexitude ({data.nplex()}) != "
+                        f"eltype plexitude ({eltype.nplex})")
             if data.eltype != eltype:
                 data.eltype = eltype
         return data.view(self)

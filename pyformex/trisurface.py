@@ -995,6 +995,8 @@ class TriSurface(Mesh):
         >>> S.fuse().surfaceType()
         (True, False, True, 2, 2)
         """
+        if self.nelems() == 0:
+            return False, False, False, 0, 0
         ncon = self.nEdgeConnected()
         maxcon = ncon.max()
         mincon = ncon.min()
