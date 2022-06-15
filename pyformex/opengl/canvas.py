@@ -764,7 +764,6 @@ class Canvas(object):
             self.mode2D = False
 
 
-
     def addHighlight(self, itemlist):
         """Add a highlight or a list thereof to the 3D scene"""
         self.highlights.add(itemlist)

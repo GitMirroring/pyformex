@@ -29,6 +29,8 @@
 This module uses textures on quads to render text on an OpenGL canvas.
 It is dependent on freetype and the Python bindings freetype-py.
 """
+from itertools import cycle
+
 import numpy as np
 
 import pyformex as pf
@@ -155,24 +157,29 @@ class FontTexture(Texture):
     def texCoords(self, char):
         """Return the texture coordinates for a character or string.
 
-        Parameters:
+        Parameters
+        ----------
+        char: int | str
+            If an integer, it should be in the range 32..127 (printable ASCII
+            characters). If a string, all its characters
+            should be ASCII printable characters (have an ordinal value in the
+            range 32..127).
 
-        - `char`: integer or ascii string. If an integer, it should be in the range
-          32..127 (printable ASCII characters). If a string, all its characters
-          should be ASCII printable characters (have an ordinal value in the
-          range 32..127).
+        Returns
+        -------
+        tuple | array
+            If ``char`` is an int, returns a tuple with the texture coordinates
+            in the FontTexture corresponding with the specified character.
+            This is a sequence of four (x,y) pairs corresponding respectively
+            holding the lower left, lower right, upper right, upper left corners
+            of the character in the texture. Note that values for the lower
+            corners are higher than those for the upper corners. This is
+            because the FontTextures are stored from top to bottom (as in images
+            files), while opengl coordinates are from bottom to top.
 
-        If `char` is an integer, returns a tuple with the texture coordinates
-        in the FontTexture corresponding with the specified character. This is a
-        sequence of four (x,y) pairs corresponding respectively with the
-        lower left, lower right, upper right, upper left corners of the character
-        in the texture. Note that values for the lower corners are higher than those
-        for the upper corners. This is because the FontTextures are (currently)
-        stored from top to bottom, while opengl coordinates are from bottom to top.
-
-        If `char` is a string of length `ntext`, returns a float array with shape
-        (ntext,4,2) holding the texture coordinates needed to display
-        the given text on a grid of quad4 elements.
+            If `char` is a string of length `ntext`, returns a float array with
+            shape (ntext,4,2) holding the texture coordinates needed to display
+            the given text on a grid of quad4 elements.
         """
         nrows, ncols = FontTexture.layout
         if at.isInt(char):
@@ -205,43 +212,58 @@ class FontTexture(Texture):
 class Text(Actor):
     """A text drawn at a 2D or 3D position.
 
-    Parameters:
-
-    - `text`: string: the text to display. If not a string, the string
-      representation of the object will be drawn. Newlines in the string
-      are supported. After a newline, the remainder of the string is continued
-      from a lower vertical position and the initial horizontal position.
-      The vertical line offset is determined from the font.
-    - `pos`: a 2D or 3D position. If 2D, the values are measured in pixels.
-      If 3D, it is a point in global 3D space. The text is drawn in 2D,
-      inserted at the specified position.
-    - `gravity`: a string that determines the adjusting of the text with
-      respect to the insert position. It can be a combination of one of the
-      characters 'N or 'S' to specify the vertical positon, and 'W' or 'E'
-      for the horizontal. The default(empty) string will center the text.
-    - `size`: float: size (height) of the font. This is the displayed height.
-      The used font can have a different height and is scaled accordingly.
-    - `width`: float: width of the font. This is the displayed width o a single
-      character (currently only monospace fonts are supported).
-      The default is set from the `size` and the aspect ratio of the font.
-      Setting this to a different value allows the creation of condensed and
-      expanded font types. Condensed fonts are often used to save space.
-    - `font`: :class:`FontTexture` or string. The font to be used.
-      If a string, it is the filename of an existing monospace font on
-      the system.
-    - `lineskip`: float: distance in pixels between subsequent baselines
-      in case of multi-line text. Multi-line text results when the input
-      `text` contains newlines.
-    - `grid`: raster geometry for the text. This is the geometry where the
-      generate text will be rendered on as a texture. The default is a
-      grid of rectangles of size (`width`,`size`) which are juxtaposed
-      horizontally. Each rectangle will be rendered with a single character
-      on it.
-
+    Parameters
+    ----------
+    text: string
+        The text to display. If not a str, the string
+        representation of the object will be drawn. Newlines in the string
+        are supported. After a newline, the remainder of the string is continued
+        from a lower vertical position and the initial horizontal position.
+        The vertical line offset is determined from the font.
+    pos: tuple
+        Position where render the text: either a 2D (x,y) or a 3D (x,y,z) tuple.
+        If 2D, the values are measured in pixels. If 3D, it is a point in
+        global 3D space. The text is drawn in 2D, inserted at the specified
+        position.
+    gravity: str, optional
+        Specifies the adjustment of the text with respect to the insert position.
+        It can be a combination of one of the characters 'N or 'S' to specify
+        the vertical positon, and 'W' or 'E' for the horizontal.
+        The default(empty) string centers the text.
+    size: float, optional
+        The height of the font. This is the displayed height.
+        The used font can have a different height and is scaled accordingly.
+    width: float, optional
+        The width of the font. This is the displayed width of a single
+        character (currently only monospace fonts are supported).
+        The default is set from the ``size`` parameter and the aspect ratio
+        of the font.
+        Setting this to a different value allows the creation of condensed and
+        expanded font types. Condensed fonts are often used to save space.
+    font: :class:`FontTexture` or string, optional.
+        The font to be used. If a string, it is the filename of an monospace
+        font file existing on the system.
+    lineskip: float, loptional
+        The distance in pixels between subsequent baselines
+        in case of multi-line text. Multi-line text results when the input
+        ``text`` contains newlines.
+    grid: Geometry, optional
+        A grid geometry for rendering the text upon as a Texture.
+        The default is a grid of rectangles of size (``width``,``size``) which
+        are juxtaposed horizontally. Each rectangle will be rendered with a
+        single character on it.
+    colors: list, optional
+        A list of N color specifications, allowing to draw the subsequent
+        strings in different colors. If provided, it overrides a ``color``
+        parameter specified in kargs. If all strings are to be displayed with
+        the same color, the ``color`` parameter instead.
+    **kargs:
+        Other parameters (like color) to be passed to the Actor initalization.
     """
 
     def __init__(self, text, pos, gravity=None, size=18, width=None, font=None,
-                 lineskip=1.0, grid=None, texmode=4, rotate=None, **kargs):
+                 lineskip=1.0, grid=None, texmode=4, rotate=None, colors=None,
+                 **kargs):
         """Initialize the Text actor."""
 
         # split the string on newlines
@@ -300,20 +322,31 @@ class Text(Actor):
         if rotate is not None:
             grid = grid.rotate(rotate)
 
-        # Set default color if not specified
-        if 'color' not in kargs:
-            kargs['color'] = pf.cfg['canvas/textcolor']
+        color = kargs.pop('color',pf.cfg['canvas/textcolor'])
+        if colors is None:
+            colors = [ color ]
+        else:
+            texmode = 5
+            print(f"TEXT: colors={colors}")
+        # cycle line colors if not enough
+        colors = cycle(colors)
 
         # create the actor for the first line
         l = lt[0]
         g = grid.select(range(l)).align(alignment, pos)
-        Actor.__init__(self, g, rendertype=rendertype, texture=font, texmode=texmode, texcoords=texcoords[:l], opak=False, ontop=True, mode='flat', offset3d=offset3d, **kargs)
+        Actor.__init__(self, g, rendertype=rendertype, texture=font,
+                       texmode=texmode, texcoords=texcoords[:l],
+                       opak=False, ontop=True, mode='flat', offset3d=offset3d,
+                       color=next(colors), **kargs)
 
         for k in lt[1:]:
             # lower the canvas y-value
             pos[1] -= font.height * lineskip
             g = grid.select(range(k)).align(alignment, pos)
-            C = Actor(g, rendertype=rendertype, texture=font, texmode=texmode, texcoords=texcoords[l:l+k], opak=False, ontop=True, mode='flat', offset3d=offset3d, **kargs)
+            C = Actor(g, rendertype=rendertype, texture=font,
+                      texmode=texmode, texcoords=texcoords[l:l+k],
+                      opak=False, ontop=True, mode='flat', offset3d=offset3d,
+                      color=next(colors), **kargs)
             self.children.append(C)
             # do next line
             l += k
@@ -325,19 +358,27 @@ class TextArray(Text):
     The text is drawn in 2D, inserted at the specified (2D or 3D) position,
     with alignment specified by the gravity (see class :class:`Text`).
 
-    Parameters:
-
-    - `text`: a list of N strings: the texts to display. If an item is
-      not a string, the string representation of the object will be drawn.
-    - `pos`: either an [N,2] or [N,3] shaped array of 2D or 3D positions.
-      If 2D, the values are measured in pixels. If 3D, it is a point in
-      global 3D space.
-    - `prefix`: string. If specified, it is prepended to all drawn strings.
-
-    Other parameters can be passed to the :class:`Text` class.
+    Parameters
+    ----------
+    text: list of str
+        A list containing N strings to be displayed. If an item is
+        not a string, the string representation of the object will be drawn.
+    pos: float array
+        Either an [N,2] or [N,3] shaped array with the 2D or 3D positions
+        where to display the strings. If 2D, the values are measured in pixels.
+        If 3D, it is a point in the global 3D space.
+    prefix: str, optional
+        If specified, it is prepended to all drawn strings.
+    colors: list, optional
+        A list of N color specifications, allowing to draw the subsequent
+        strings in different colors. If provided, it overrides a ``color``
+        parameter specified in kargs. If all strings are to be displayed with
+        the same color, the ``color`` parameter instead.
+    **kargs:
+        Other parameters (like color) to be passed to the Actor initalization.
     """
 
-    def __init__(self, val, pos, prefix='', **kargs):
+    def __init__(self, val, pos, prefix='', colors=None, **kargs):
         # Make sure we have strings
         val = [str(i) for i in val]
         pos = at.checkArray(pos, shape=(len(val), -1))
@@ -348,11 +389,18 @@ class TextArray(Text):
         val = [prefix+str(v) for v in val]
         cs = at.cumsum0([len(v) for v in val])
         val = ''.join(val)
-        nc = cs[1:] - cs[:-1]
-
+        nc = cs[1:] - cs[:-1] # lengths of the strings including prefix
         pos = [at.multiplex(p, n, 0) for p, n in zip(pos, nc)]
         pos = np.concatenate(pos, axis=0)
         pos = at.multiplex(pos, 4, 1)
+
+        # multiplex the colors
+        if colors is not None:
+            mcolors = []
+            for n,c in zip(nc, cycle(colors)):
+                mcolors.extend([c] * n)
+            #print(f"EXTENDED COLORS {colors}")
+            kargs['color'] = mcolors
 
         # Create the grids for the strings
         F = Formex('4:0123')

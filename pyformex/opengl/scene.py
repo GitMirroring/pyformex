@@ -234,8 +234,6 @@ class Scene(object):
 
         Returns a list with the actors that point to the specifief object.
         """
-        #print(id(obj))
-        #print([id(a.object) for a in self.actors])
         return [a for a in self.actors if a.object is obj]
 
 
@@ -253,13 +251,6 @@ class Scene(object):
         self.annotations.clear(sticky)
         self.decorations.clear(sticky)
         self.backgrounds.clear(sticky)
-
-
-    ## def highlight(self, actors):
-    ##     """Highlight the actors in the list."""
-    ##     for  in actors:
-    ##         obj.removeHighlight()
-    ##         obj.highlight = 1
 
 
     def removeHighlight(self, actors=None):
@@ -283,8 +274,14 @@ class Scene(object):
         self.removeAny(self.highlighted())
 
 
-    def printTotals(self):
-        print("SCENE: %s actors, %s annotations, %s decorations" % (len(self.actors), len(self.annotations), len(self.decorations)))
+    def report(self):
+        """Report the contents of the scene"""
+        return (f"SCENE: "
+                f"{len(self.actors)} actors, "
+                f"{len(self.annotations)} annotations, "
+                f"{len(self.decorations)} decorations"
+                f"{len(self.backgrounds)} backgrounds"
+                )
 
 
 ##########################################

@@ -846,7 +846,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
 #################### Interactive drawing ####################################
 
-    def idraw(self, mode='point', npoints=-1, zplane=0., func=None, coords=None, preview=False):
+    def idraw(self, mode='point', npoints=-1, zplane=0., func=None,
+              coords=None, preview=False):
         """Interactively draw on the canvas.
 
         This function allows the user to interactively create points in 3D
@@ -872,7 +873,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         The drawing operation is finished when the number of requested points
         has been reached, or when the user clicks the right mouse button or
-        hits 'ENTER'.
+        hits 'ENTER' or presses the ESC-button.
         The return value is a (n,3) shaped Coords array.
         To know in which way the drawing was finished check
         pf.canvas.draw_accepted: True means mouse right click / ENTER,

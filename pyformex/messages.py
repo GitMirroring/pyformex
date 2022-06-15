@@ -55,7 +55,6 @@ warn_curve_approx = "Curve.approx has been changed. It is now an alias for Curve
 warn_curve_approximate = "Curve.approximate now defaults to equidistant=False"
 dialog_store_save = "The 'store' facility of a Dialog is now read/write by default: accepted values are written back to the store. This provides for automatic persistence of data between invocations. If you do want this behavior and prefer a read-only store, add the 'save=False' parameter"
 warn_drawImage_changed = "The `drawImage` function has changed: it now draws an image in 2D on the canvas. Use `drawImage3D` to get the old behavior of drawing a 3D grid colored like the image."
-warn_drawText = "The `drawText` and `drawText3D` have changed: both are now unified under a single name `drawText(text,pos,**kargs)`. If pos is a 2-tuple, positioning is in 2D (pixel) coordinates. If pos is a 3-tuple, positioning is in 3D world coordinates. All other parameters of the Text class can be passed."
 warn_dualMesh = "TriSurface.dualMesh has changed. It now only returns the Mesh. The nodal areas can be computed easily afterwards with arraytools.binsum(M.areas(), M.prop)"
 warn_dxf_export = "Objects of type '%s' can not be exported to DXF file"
 warn_dxf_noparser = """..

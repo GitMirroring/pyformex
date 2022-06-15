@@ -183,6 +183,7 @@ class Drawable(Attributes):
         #
         # This should probably be moved to Actor
         #
+        ##print("COLOR",self.color)
         if self.highlight:
             # we set single highlight color in shader
             # Currently do everything in Formex model
@@ -192,7 +193,6 @@ class Drawable(Attributes):
             self.objectColor = np.array(colors.red)
 
         elif self.color is not None:
-            #print("COLOR",self.color)
             if self.color.ndim == 1:
                 # here we only accept a single color for front and back
                 # different colors should have been handled before
@@ -209,9 +209,9 @@ class Drawable(Attributes):
                 self.useObjectColor = 0
                 self.vertexColor = self.color
             else:
-                print("OBJECT",self.object)
-                print("FCOORDS",self.fcoords)
-                print("COLOR",self.color)
+                ##print("OBJECT",self.object)
+                ##print("FCOORDS",self.fcoords)
+                ##print("COLOR",self.color)
                 raise ValueError(
                     "color should be an array with 1 or 3 dimensions")
 
@@ -239,6 +239,7 @@ class Drawable(Attributes):
 
         #if self.rendertype == 3:
         #    print("CBO DATA %s\n" % self.name,self.cbo.data)
+        ##print(self)
 
 
     def changeVertexColor(self, color):
@@ -718,13 +719,13 @@ class Actor(BaseActor):
         this method is called on each mode change.
         """
         #print(f"PREPARE {self.name}")
-        #print(f"Actor color in: {self.color}, {self.colormap}")
+        ##print(f"Actor color in: {self.color}, {self.colormap}")
         if self.color is not None:
             self.color = self.okColor(self.color, self.colormap)
-        #print(f"ok color: {self.color}, {self.colormap}")
+        ##print(f"ok color: {self.color}, {self.colormap}")
         if self.bkcolor is not None:
             self.bkcolor = self.okColor(self.bkcolor, self.bkcolormap)
-        #print("ok bkcolor", self.bkcolor)
+        ##print("ok bkcolor", self.bkcolor)
         if self.color is not None:
             if self.color.ndim == 1:
                 self.useObjectColor = 1
@@ -734,7 +735,7 @@ class Actor(BaseActor):
                     self.useObjectColor = 2
                     self.objectBkColor = self.bkcolor
                     self.bkcolor = None
-        #print("PREPARED COLOR ", self.color, self.bkcolor)
+        ##print("PREPARED COLOR ", self.color, self.bkcolor)
 
         self.setAlpha(self.alpha, self.bkalpha)
         self.setTexture(self.texture, self.texcoords, self.texmode)
@@ -1051,7 +1052,7 @@ class Actor(BaseActor):
     def addHighlightElements(self, sel=None):
         """Add a highlight for the selected elements. Default is all."""
         self.removeHighlight()
-        print(f"SEL {sel}")
+        ##print(f"SEL {sel}")
         faces = self.selectedFaces(sel)
         # if isinstance(self.eltype, ElementType):
         #     print(f"SEL {sel}")
@@ -1116,9 +1117,9 @@ class Actor(BaseActor):
             #print(color, shape)
         else:
             shape = self.fcoords.shape[:2]
-        #print(f"BEFORE SANITIZING {color}, {colormap}, {shape}")
+        ##print(f"BEFORE SANITIZING {color}, {colormap}, {shape}")
         color, colormap = saneColorSet(color, colormap, shape=shape)
-        #print(f"AFTER SANITIZING: {color}, {colormap}")
+        ##print(f"AFTER SANITIZING: {color}, {colormap}")
         if color is not None:
             if self.eltype == 'polygon':
                 #print(f"color is {color}")
@@ -1133,7 +1134,7 @@ class Actor(BaseActor):
                     colormap = np.array(colors.palette)
                 color = colormap[color]
 
-        #print("final color", color)
+        ##print("final color", color)
         return color
 
 

@@ -1138,10 +1138,6 @@ def updateGUI():
 
 ######### Highlighting ###############
 #
-# Most highlight functions have been moved to canvas.py
-# They are retained here for compatibility, but should be deprecated
-#
-
 
 def highlightActor(actor):
     """Highlight an actor in the scene."""
@@ -2036,26 +2032,49 @@ def drawPlane(P, N, size=(1.0,1.0), **drawOptions):
     return draw(p, bbox='last', **drawOptions)
 
 
-def drawMarks(X, M, color='black', prefix='', ontop=True, **kargs):
+def repeat_items(l, c):
+    return l * (c // len(l)) + l[:(c % len(l))]
+
+
+def drawMarks(X, M, *, color='black', prefix='', ontop=True, **kargs):
     """Draw a list of marks at points X.
 
-    Parameters:
+    Parameters
+    ----------
+    X: Coords
+        The 3D coordinates of the points where to insert the marks.
+    M: list of str
+        List of text marks to draw at points X. If the list is shorter than
+        the array X, the list is cycled. If the list is longer, it is cut
+        at the length of X. The string representation of the
+    prefix: str, optional
+        If specified, this string is prepended to all drawn strings.
+    ontop: bool, optional
+        If True (default), the marks are drawn on top, meaning they will
+        all be visible, even those drawn at points hidden by the geometry.
+        If False, marks at hidden points can be hidden by the drawn geometry.
+    **kargs:
+        Other parameters that will be passed to the :class:`actors.TextArray`
+        class.
 
-    - `X`: Coords.
-    - `M`: list of length X.ncoords(). The string representation of the
-      items in the list are drawn at the corresponding 3D coordinate of X.
-    - `prefix`: string. If specified, it is prepended to all drawn strings.
-    - `ontop`: bool. If True, the marks are drawn on top, meaning they will
-      all be visible, even those drawn at points hidden by the geometry.
-      If False, hidden marks can be hidden by the drawn geometry.
-
-    Other parameters can be passed to the :class:`actors.TextArray` class.
+    Returns
+    -------
+    TextArray
+        The drawn actor.
     """
     from pyformex.gui.draw import ack
     _large_ = 20000
+    if len(X) == 0 or len(M) == 0:
+        return None
+    if len(M) < len(X):
+        M *= (len(X) - 1) // len(M) + 1
+    if len(M) > len(X):
+        M = M[:len(X)]
     if len(M) > _large_:
-        if not ack("You are trying to draw marks at %s points. This may take a long time, and the results will most likely not be readible anyway. If you insist on drawing these marks, anwer YES." % len(M)):
+        if not ack("You are trying to draw marks at %s points. This may take a long time, and the results will most likely not be readible anyway. If you still insist on drawing these marks, answer YES." % len(M)):
             return None
+    if 'colors' in kargs and 'texmode' not in kargs:
+        kargs['texmode'] = 5
     A = actors.TextArray(val=M, pos=X, color=color, prefix=prefix, **kargs)
     drawActor(A)
     return A
@@ -2067,7 +2086,8 @@ def drawFreeEdges(M, color='black'):
     return draw(B, color=color, nolight=True)
 
 
-def drawNumbers(G, numbers=None, color='black', trl=None, offset=0, prefix='', ontop=None, fuse=False, **kargs):
+def drawNumbers(G, numbers=None, color='black', trl=None, offset=0, prefix='',
+                ontop=None, fuse=False, **kargs):
     """Draw numbers on all elements of a Geometry G.
 
     Parameters
@@ -2190,7 +2210,6 @@ def drawBboxGrid():
     G = actors.Grid(nx=nx, ox=bb[0], dx=(bb[1]-bb[0])/nx, planes='f')
 
 
-@utils.warning("warn_drawText")
 def drawText(text, pos, **kargs):
     """Show a text at position pos.
 
@@ -2212,8 +2231,6 @@ def drawText(text, pos, **kargs):
     A = actors.Text(text, pos, **kargs)
     drawActor(A)
     return A
-
-drawText3D = drawText
 
 
 # This function should be completed
@@ -2949,5 +2966,14 @@ def select(*args):
 #
 
 __all__ = [n for n in list(globals().keys()) if not n.startswith('_')] + ['_I', '_G', '_C', '_T']
+
+
+#######################################################
+## deprecated ##
+
+@utils.deprecated_by("drawText3D", "drawText")
+def drawText3D(*args, **kargs):
+    return drawText(*args, **kargs)
+
 
 ## End
