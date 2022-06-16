@@ -80,13 +80,13 @@ def formatDict(d, indent=4):
     global default_indent
     s = "{\n"
     for k, v in d.items():
-        s += "%s'%s': " % (' ' * indent, k)
+        s += ' ' * indent + f"'{k}': "
         if isinstance(v, Dict):
             s += formatDict(v, indent + 4)
         else:
-            s += "%r" % v
+            s += f"{v!r}"
         s += ",\n"
-    s += "%s}" % (' ' * (indent-4))
+    s += ' ' * (indent-4) + '}'
     return s
 
 

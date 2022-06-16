@@ -115,7 +115,7 @@ def annotation(name):
 @annotation('Object name')
 def draw_object_name(n):
     """Draw the name of an object at its center."""
-    return drawText3D(n, named(n).center())
+    return drawText(n, named(n).center())
 
 @annotation('Element numbers')
 def draw_elem_numbers(n):

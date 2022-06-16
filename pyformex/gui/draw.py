@@ -2036,7 +2036,8 @@ def repeat_items(l, c):
     return l * (c // len(l)) + l[:(c % len(l))]
 
 
-def drawMarks(X, M, *, color='black', prefix='', ontop=True, **kargs):
+def drawMarks(X, M, *, colors=None, prefix='', ontop=True, fuse=False,
+              color='black', **kargs):
     """Draw a list of marks at points X.
 
     Parameters
@@ -2047,12 +2048,27 @@ def drawMarks(X, M, *, color='black', prefix='', ontop=True, **kargs):
         List of text marks to draw at points X. If the list is shorter than
         the array X, the list is cycled. If the list is longer, it is cut
         at the length of X. The string representation of the
+    colors: list of :term:`color_like`
+        List of colors to be used for the subsequent marks. If not long
+        enough, the list will be cycled.
+        If not provided, all marks are drawn with the same color, specified
+        with the ``color`` argument, which defaults to the current foreground
+        color.
+        If ``colors`` is provided, it overrides any specified ``color`` value
+        and sets the ``texmode`` argument to 5.
     prefix: str, optional
         If specified, this string is prepended to all drawn strings.
     ontop: bool, optional
         If True (default), the marks are drawn on top, meaning they will
         all be visible, even those drawn at points hidden by the geometry.
         If False, marks at hidden points can be hidden by the drawn geometry.
+    fuse: bool, optional
+        If True, the drawing positions X will be fused, and marks
+        for the fused points will be collected in a single string separated
+        by commas. If False (default), labels at the same position are
+        drawn on top of each other, likely making them unreadable.
+        Note that using ``fuse=True`` together with a ``colors`` list may
+        garble up the order of the colors.
     **kargs:
         Other parameters that will be passed to the :class:`actors.TextArray`
         class.
@@ -2061,33 +2077,39 @@ def drawMarks(X, M, *, color='black', prefix='', ontop=True, **kargs):
     -------
     TextArray
         The drawn actor.
+
     """
     from pyformex.gui.draw import ack
     _large_ = 20000
-    if len(X) == 0 or len(M) == 0:
+    lenX, lenM = len(X), len(M)
+    if lenX == 0 or lenM == 0:
         return None
-    if len(M) < len(X):
-        M *= (len(X) - 1) // len(M) + 1
-    if len(M) > len(X):
-        M = M[:len(X)]
-    if len(M) > _large_:
-        if not ack("You are trying to draw marks at %s points. This may take a long time, and the results will most likely not be readible anyway. If you still insist on drawing these marks, answer YES." % len(M)):
+    if lenM < lenX:
+        M *= (lenX - 1) // lenM + 1
+    if lenM > lenX:
+        M = M[:lenX]
+    if lenM > _large_:
+        if not ack(
+                f"You are trying to draw marks at {lenM} points. This may "
+                "take a long time, and the results will most likely not be "
+                "readable. If you still insist on drawing these marks, "
+                "answer YES."):
             return None
-    if 'colors' in kargs and 'texmode' not in kargs:
-        kargs['texmode'] = 5
-    A = actors.TextArray(val=M, pos=X, color=color, prefix=prefix, **kargs)
+    if colors is not None:
+        kargs.setdefault('texmode', 5)
+    else:
+        kargs['color'] = color
+    if fuse:
+        X, ind = X.fuse()
+        ind = Varray(ind.reshape(-1,1)).inverse()
+        M = [','.join([str(M[i]) for i in row]) for row in ind]
+    #print(colors, kargs)
+    A = actors.TextArray(val=M, pos=X, colors=colors, prefix=prefix, **kargs)
     drawActor(A)
     return A
 
 
-def drawFreeEdges(M, color='black'):
-    """Draw the feature edges of a Mesh"""
-    B = M.getFreeEdgesMesh()
-    return draw(B, color=color, nolight=True)
-
-
-def drawNumbers(G, numbers=None, color='black', trl=None, offset=0, prefix='',
-                ontop=None, fuse=False, **kargs):
+def drawNumbers(G, numbers=None, *, offset=0, trl=None, ontop=True, **kargs):
     """Draw numbers on all elements of a Geometry G.
 
     Parameters
@@ -2098,27 +2120,24 @@ def drawNumbers(G, numbers=None, color='black', trl=None, offset=0, prefix='',
         numbers are drawn.
     numbers: int :term:`array_like`, optional
         The numbers to be drawn at the points of G
-        An int array of length G.nelems(). If not specified, the range from
+        An int array of length G.nelems(). If not provided, the range from
         0 to G.nelems()-1 is used.
-    color: :term:`color_like`, optional
-        The color to be used for drawing the numbers. Default is the
-        current foreground color.
-    trl: :term:`vector_like`, optional
-        If provided, the drawing positions are the centroids of G translated
-        over this vector.
     offset: int, optional
         If provided, this constant value is added to the numbers.
         This can e.g. be used to create an image for comparison with
         systems using base 1 numbering.
-    prefix: str, optional
-        If provided, this string is prepended to every drawn number.
-    fuse: bool, optional
-        If True, the drawing positions from G will be fused, and numbers
-        for the fused nodes will be collected in a single string.
+    trl: :term:`vector_like`, optional
+        If provided, the drawing positions are the centroids of G translated
+        over this vector.
+    ontop: bool, optional
+        If True, the marks are drawn on top, meaning they will all be visible,
+        even those drawn at points hidden by the geometry.
+        If False, marks at hidden points can be hidden by the drawn geometry.
+        If None, the value of the configuration variable
+        draw/numbersontop is used.
     kargs: optional
         Other keywork parameters are passed to the :func:`drawMarks` function
         for doing the real work.
-
     """
     if ontop is None:
         ontop = getcfg('draw/numbersontop')
@@ -2133,11 +2152,7 @@ def drawNumbers(G, numbers=None, color='black', trl=None, offset=0, prefix='',
         numbers = np.arange(X.shape[0])
     if offset:
         numbers = numbers + offset
-    if fuse:
-        X, ind = X.fuse()
-        ind = Varray(ind.reshape(-1,1)).inverse()
-        numbers = [','.join([str(i) for i in row]) for row in ind]
-    return drawMarks(X, numbers, color=color, prefix=prefix, ontop=ontop, **kargs)
+    return drawMarks(X, numbers, ontop=ontop, **kargs)
 
 
 def drawPropNumbers(F, **kargs):
@@ -2332,6 +2347,12 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
         # Draw the grid using the image colors
         FA = draw(F, color=color, colormap=colortable, nolight=True)
     return FA
+
+
+def drawFreeEdges(M, color='black'):
+    """Draw the feature edges of a Mesh"""
+    B = M.getFreeEdgesMesh()
+    return draw(B, color=color, nolight=True)
 
 
 def drawImage(image, w=0, h=0, x=-1, y=-1, color=colors.white, ontop=False):

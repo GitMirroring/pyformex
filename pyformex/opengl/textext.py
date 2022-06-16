@@ -325,9 +325,6 @@ class Text(Actor):
         color = kargs.pop('color',pf.cfg['canvas/textcolor'])
         if colors is None:
             colors = [ color ]
-        else:
-            texmode = 5
-            print(f"TEXT: colors={colors}")
         # cycle line colors if not enough
         colors = cycle(colors)
 
@@ -396,10 +393,11 @@ class TextArray(Text):
 
         # multiplex the colors
         if colors is not None:
+            if colors == 'range':
+                colors = np.arange(len(val))
             mcolors = []
             for n,c in zip(nc, cycle(colors)):
                 mcolors.extend([c] * n)
-            #print(f"EXTENDED COLORS {colors}")
             kargs['color'] = mcolors
 
         # Create the grids for the strings

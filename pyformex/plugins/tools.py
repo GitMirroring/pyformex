@@ -33,10 +33,11 @@ Graphic Tools for pyFormex.
 import pyformex as pf
 from pyformex.lazy import *
 from pyformex.collection import Collection
-from pyformex.mesh import Mesh
-from pyformex.formex import Formex
-from pyformex.trisurface import TriSurface
-from pyformex.plugins.nurbs import NurbsCurve, NurbsSurface
+#from pyformex.mesh import Mesh
+#from pyformex.formex import Formex
+#from pyformex.trisurface import TriSurface
+#from pyformex.plugins.nurbs import NurbsCurve, NurbsSurface
+from pyformex.gui.draw import _T, _G, _I, askItems
 
 class Plane(object):
 
@@ -273,7 +274,6 @@ def actorDialog(actorids):
     """Create an actor dialog for the specified actors (by index)
 
     """
-    from pyformex.gui.draw import _T, _G, _I, askItems
     print("actorDialog %s" % actorids)
     actors = [pf.canvas.actors[i] for i in actorids]
     items = [_T("actor_%s" % i, [
@@ -285,6 +285,5 @@ def actorDialog(actorids):
         ]) for i, a in zip(actorids, actors)]
     res = askItems(items)
     print(res)
-
 
 # End

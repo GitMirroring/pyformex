@@ -879,7 +879,7 @@ class Coords(np.ndarray):
         Notes
         -----
         This is not necessarily the absolute smallest bounding sphere,
-        because we use the center from lookin only in the global axes
+        because we use the center from looking only in the global axes
         directions.
 
         Examples

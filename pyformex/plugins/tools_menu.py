@@ -32,14 +32,17 @@ Graphic Tools plugin menu for pyFormex.
 
 import pyformex as pf
 from pyformex import utils
+from pyformex import colors
 from pyformex.gui import menu
 from pyformex.plugins import objects
 
+from pyformex.trisurface import TriSurface
+from pyformex.geomtools import rotationAngle
+
+# TODO: these should be removed !!
 from pyformex.lazy import *
 from pyformex.gui.draw import *
 from pyformex.plugins.tools import *
-from pyformex.trisurface import TriSurface
-from pyformex.geomtools import rotationAngle
 
 from pyformex.gui.menus import Globals
 
@@ -414,72 +417,160 @@ def actor_dialog():
 
 ##################### Create Points and Labels ###################
 
-def highlightDrawing(points, mode):
-    """Highlight a temporary drawing on the canvas.
 
-    pts is an array of points.
-    mode is a dummy argument.
+def mergedSurface(*objects):
+    surfaces = []
+    for i, obj in enumerate(objects):
+        if not isinstance(obj, TriSurface):
+            try:
+                obj = obj.toSurface()
+            except Exception:
+                print(type(obj))
+                print(f"Skipping object {i}: can not be converted to TriSurface")
+                continue
+        surfaces.append(obj)
+    if surfaces:
+        return TriSurface.concatenate(surfaces)
+    return TriSurface()
+
+
+def drawPointLabels(points, labels=None, colors='range', color=black,
+                    prefix='', ontop=True, **kargs):
+    A = draw(points, bbox='last', view=None, color=color, opak=True,
+             ontop=ontop, **kargs)
+    AN = drawNumbers(points, colors=colors, color=color, prefix=prefix,
+                     size=20, alpha=1.0, **kargs)
+    return [A, AN]
+
+
+_HA_showPoints = None
+def showPoints(X, Q=None):
+    global _HA_showPoints
+    if Q is not None:
+        # Feedback during operation
+        if len(Q) == 1:
+            HA = drawPointLabels(X, np.arange(len(X)), prefix='point-')
+            undraw(_HA_showPoints)
+            _HA_showPoints = HA
+            print(f"Created point {len(X)-1}: {Q}")
+    else:
+        # Operation ended
+        if X is not None:
+            HA = drawPointLabels(X, np.arange(len(X)), prefix='point-')
+            print(f"{X.shape[0]} points created:")
+            print(X)
+        else:
+            print("No points were created!")
+        undraw(_HA_showPoints)
+
+
+def createPoints(S=None, npoints=-1, func=showPoints, atend=showPoints):
+    """Interactively create points on a surface.
+
+    Puts the user in an interactive mode where each mouse click on a surface
+    actor generates a point with the clicked (x,y) values and a z-value thus
+    that the point is on the surface closest to the viewer. If the click
+    is outside any surface, no point is generated. All the points
+    are collected in a Coords array and returned at the end, if accepted.
+    The operation ends when either a required number of points is generated,
+    or the user stops the interactive mode by accepting (right mouse button
+    or ENTER) or cancelling (ESC).
+
+    Note that this function does not draw the surface itself. The caller
+    must make sure that the proper surface is drawn to guide the user in
+    putting the points.
+
+    Perspective mode is switched off during the operation, so the current
+    rendering may slightly change. Perspective is restored at the end
+    (if it was on).
+
+    Parameters
+    ----------
+    S: :class:`TriSurface`, optional
+        The surface on which to draw the points. If not provided, a temporary
+        surface will be created from all current Actors that can be converted
+        to surfaces. Thus it is possible to draw points on a quad Mesh or even
+        on the surface of a volume Mesh.
+    npoints: int, optional
+        The number of points to be created. If < 0, an unlimited number
+        of points can be created. It is stopped by clicking the right
+        mouse button of hitting ENTER.
+    func: function, optional
+        A function that is called after each mouse click. The function is
+        passed two Coords arguments: the first is the full set of points
+        created, the second is the last point created. The latter may be
+        empty if a point was clicked that is not on any surface actor.
+        The default function just draws the point and a label with its number,
+        and prints the created Coords at the end.
+    atend: function, optional
+        A function that is called at the end of the operation.
+        The function is passed the created Coords as an argument.
+        It can be used to draw the final configuration, print the created
+        Coords, or do any required cleanup.
+        The default function draws the points with their number,
+        and prints the created Coords.
+
+    Returns
+    -------
+    Coords | None
+        If the interactive mode was stopped by reaching the required number of
+        points or by clicking the right mouse button or pressing the ENTER key,
+        the generated points are returned in a Coords. Note that the number of
+        returned points may be smaller than the requested number, if some points
+        were clicked outside the surface.
+
+        If the ESC button was pressed, None is returned.
     """
-    pf.canvas.scene.removeHighlighted()
-    draw(points, bbox='last', highlight=True)
-
-
-def createPointsOnSurface(S, npoints=-1, func=highlightDrawing):
-    """Interactively create points on a given TriSurface.
-
-    Parameters:
-
-    - 'S': a TriSurface. This function does not draw the surface.
-      For convenience in locating the points, the surface can be drawn
-      beforehand. Perspective mode will be switched off though, so if
-      your current drawing has perspective on, the view will slightly change.
-    - `npoints`: number of points to create. If < 0, an unlimited number
-      of points can be created.
-    - `func`: a function that is called after each mouse click to display the
-      already created points.
-
-    After calling this function, the user gets in an interactive mode where
-    each mouse click will generate a point at the clicked (x,y) values and on
-    a z-plane located in front of the surface S. Each clicked point is drawn.
-    When the required number of points is reached or the user stops the
-    interactive mode, the created points are projected on the surface and the
-    array of projected points is returned. Points that do not project onto
-    the surface are discarded.
-
-    Returns a Coords with points on the surface (if interaction was stopped
-    by clicking the right mouse button or pressing the ENTER key) or None if
-    the ESC  button was pressed.
-    """
-    from .draw2d import draw2D
-    perspective(False)
+    if S is None:
+        S = mergedSurface(*[a.object for a in pf.canvas.actors])
     if not isinstance(S, TriSurface):
         raise ValueError("Expected a TriSurface as argument")
+
+    print("Left click anywhere on a triangle to create a point.")
+    print("Right click or ENTER to stop and accept, ESC to cancel.")
+
     # Use a z value guaranteeing the closest point to the viewer
     zmax = S.center()[2] + 0.5*S.dsize()
-    P = draw2D(mode='point', npoints=npoints, zvalue=zmax, func=highlightDrawing, coords=None, preview=None)
-    pf.canvas.scene.removeHighlighted()
-    if P.npoints() > 0:
-        Q, i = P.projectOnSurface(S, dir=getCameraCS().w, missing='r', return_indices=True)
-        P = Q[i]
-    return P
+    _save_perspective = pf.canvas.camera.perspective
+    perspective(False)
+    x, y, zplane = pf.canvas.project(0., 0., zmax)
+    X = Coords()
+    HA = None
+
+    while npoints < 0 or len(X) < npoints:
+        P = pf.canvas.idraw('points', 1, zplane, None, None, None)
+        if len(P) == 0:
+            break
+        Q, i = P.projectOnSurface(S, dir=getCameraCS().w, missing='r',
+                                  return_indices=True)
+        if len(Q) == 1:
+            X = Coords.concatenate([X,Q])
+        if callable(func):
+            func(X, Q)
+
+    if _save_perspective:
+        perspective(True)
+    X = X if pf.canvas.draw_accepted else None
+    if callable(atend):
+        atend(X)
+    return X
 
 
-def pointlabels(color=0):
-    """Interactively write text labels on points.
+def createPointLabels(point=0):
+    """Interactively add text labels to points.
 
     The point labelling is repeated until you push on ESC or click on Cancel
     In the dialog you make choose to make the label temporary or permanent.
     """
     D = []  # list of not permanent labels
     while True:
-        col = mycolor(color)
-        drawopt = dict(color=col, bbox='last', view=None)
+        drawopt = dict(color=mycolor(point), bbox='last', view=None)
         out = pickSinglePoint()
         if out is None:
             undraw(D)
             break
         pos = out[3]
-        items = [_I('label', "point-%s"%col),
+        items = [_I('label', f"point-{point}"),
         _I('permanent', False, text='Permanent', tooltip='If checked, the label will not disappear after exiting'),
         ]
         res = askItems(items)
@@ -487,13 +578,21 @@ def pointlabels(color=0):
             undraw(D)
             break
         label = res['label']
-        permanent =   res['permanent']
+        permanent = res['permanent']
         from pyformex.opengl.textext import TextArray
         d = drawMarks([pos], [label], size=20, **drawopt)
         if not permanent:
-            D+=[d]
-        color+=1
+            D += [d]
+        point += 1
 
+
+##################### Query ###################
+
+
+mypalette = ['darkgrey', 'red', 'green', 'blue', 'cyan', 'magenta', 'yellow',  'black', 'darkred', 'darkgreen', 'darkblue', 'darkcyan', 'darkmagenta', ]
+
+def mycolor(i):
+    return mypalette[i % len(mypalette)]
 
 ## GDS: in tools.py the reportDistances is no longer used
 def query_distances(color=0):
@@ -580,7 +679,7 @@ def getCameraCS(origin='global'):
     cam = pf.canvas.camera
     cz = cam.axis
     cy = cam.upvector
-    cx = cross(cy, cz)
+    cx = np.cross(cy, cz)
     CS = CoordSys(points=Coords([cx, cy, cz, [0., 0., 0.]]))
     if origin == 'global':
         return CS
@@ -614,8 +713,7 @@ def fromCameraCS(p):
 
 def isPerspective():
     import pyformex as pf
-    cam = pf.canvas.camera
-    return cam.perspective
+    return pf.canvas.camera.perspective
 
 
 ########################## DEPRECATED #######################
@@ -836,7 +934,7 @@ def query_point2D(color=0):
         p, CS = toCameraCS(P)
         p = p[:2]
         b, c, d = p[0]*CS.u, p[0]*CS.u + p[1]*CS.v, p[1]*CS.v
-        s = array2string(p, separator=',')
+        s = np.array2string(p, separator=',')
         printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
         D+=[
         draw(P, **drawopt),
@@ -847,7 +945,7 @@ def query_point2D(color=0):
         points.append(p)
     s = "*** Point 2D report ***\n"
     s += "[Horizontal Coordinate , Vertical Coordinate]\n"
-    s += array2string(asarray(points), separator=',')
+    s += np.array2string(np.asarray(points), separator=',')
     print(s)
 
 def query_distance2D(p0=None, p1=None, drawopt=None):
@@ -894,13 +992,13 @@ def query_distance2D(p0=None, p1=None, drawopt=None):
         undraw(D)
         return query_distance2D(*args)
     d = length(p1-p0)
-    s = array2string(array([h1-h0, v1-v0, d]), separator=',')
+    s = np.array2string(array([h1-h0, v1-v0, d]), separator=',')
     printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
     D+=[
     drawMarks([(p0+p1)*0.5], ['%.2e'%d], size=20, **drawopt),
     draw(Formex([[p0, p1]]), linewidth=3, **drawopt)
     ]
-    return D, array([h1-h0, v1-v0]), asarray(p1-p0)  # draw_object, 2D distance, 3D distance
+    return D, array([h1-h0, v1-v0]), np.asarray(p1-p0)  # draw_object, 2D distance, 3D distance
 
 
 def query_angle2D(p0=None, p1=None, p2=None, drawopt=None):
@@ -986,7 +1084,7 @@ def query_distances2D(color=0):
         dist.append(res[1].tolist()+[length(res[2])])
     s = "\n*** Distance 2D report ***\n"
     s += "[Horizontal Distance , Vertical Distance , Total Distance]\n"
-    s += array2string(asarray(dist), separator=',')
+    s += np.array2string(np.asarray(dist), separator=',')
     print(s)
 
 
@@ -1162,8 +1260,8 @@ def create_menu(before='help'):
             ('&Actor dialog', actor_dialog),
             ]),
         ('&Edit Points', edit_points),
-        ('&Create points', create_points),
-        ('&Create labels', pointlabels),
+        ('&Create points', createPoints),
+        ('&Add labels to points', createPointLabels),
         ("&Remove Highlights", removeHighlight),
         ("---", None),
         ('&Query', [

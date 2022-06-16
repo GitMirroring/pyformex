@@ -85,18 +85,18 @@ def createPointsOnSurface():
     from . import tools_menu
     S = selection.check(single=True)
     if S:
-        P = tools_menu.createPointsOnSurface(S)
-        draw(P, color=red)
-        pname = utils.autoName('coords').peek()
-        res = askItems([
-            _I('name', pname, text='Name for storing the object'),
-            ])
-        if res:
-            name = res['name']
-            if name == pname:
-                utils.autoName('coords').next()
-            export({name: P})
-        return P
+        P = tools_menu.createPoints(S)
+        if P is not None:
+            pname = utils.autoName('coords').peek()
+            res = askItems([
+                _I('name', pname, text='Name for storing the object'),
+                ])
+            if res:
+                name = res['name']
+                if name == pname:
+                    next(utils.autoName('coords'))
+                export({name: P})
+            return P
 
 #
 # Operations with surface type, border, ...

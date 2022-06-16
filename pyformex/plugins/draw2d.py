@@ -71,7 +71,8 @@ def toggle_preview(onoff=None):
     _preview = onoff
 
 
-def draw2D(mode='point', npoints=-1, zvalue=0., zplane=None, func=None, coords=None, preview=None):
+def draw2D(mode='point', npoints=-1, zvalue=0., zplane=None, func=None,
+           coords=None, preview=None):
     """Enter interactive drawing mode and return the 2D drawing.
 
     Drawing is done on a plane perpendicular to the camera axis, at a specified
@@ -94,7 +95,7 @@ def draw2D(mode='point', npoints=-1, zvalue=0., zplane=None, func=None, coords=N
         preview = _preview
     if zplane is None:
         x, y, zplane = pf.canvas.project(0., 0., zvalue)
-        print('Projected z = %s' % zplane)
+        print('Projected zplane = %s' % zplane)
     return pf.canvas.idraw(mode, npoints, zplane, func, coords, preview)
 
 
