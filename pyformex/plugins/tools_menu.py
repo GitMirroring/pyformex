@@ -121,7 +121,7 @@ def exportDrawPlane(P, name):
 
 
 def createPlaneCoordsPointNormal():
-    res = askItems([_I('Name', pname.next()),
+    res = askItems([_I('Name', next(pname)),
                     _I('Point', (0., 0., 0.)),
                     _I('Normal', (1., 0., 0.)),
                     _I('Size', (1., 1.))],
@@ -136,7 +136,7 @@ def createPlaneCoordsPointNormal():
 
 
 def createPlaneCoords3Points():
-    res = askItems([_I('Name', pname.next()),
+    res = askItems([_I('Name', next(pname)),
                     _I('Point 1', (0., 0., 0.)),
                     _I('Point 2', (0., 1., 0.)),
                     _I('Point 3', (0., 0., 1.)),
@@ -154,7 +154,7 @@ def createPlaneCoords3Points():
 
 
 def createPlaneVisual3Points():
-    res = askItems([_I('Name', pname.next()),
+    res = askItems([_I('Name', next(pname)),
                     _I('Size', (1., 1.))],
                    caption = 'Create a new Plane')
     if res:
@@ -219,22 +219,6 @@ def report_selection():
         warning("You need to pick something first.")
         return
     print(report(selection))
-
-
-def edit_point(pt):
-    x, y, z = pt
-    dia = None
-    def close():
-        dia.close()
-    def accept():
-        if dia.validate():
-            res = dia.results
-            return [res[i] for i in 'xyz']
-
-    dia = widgets.Dialog(
-        items = [_I(x=x, y=y, z=z), ]
-        )
-    dia.show()
 
 
 def edit_points(K):
@@ -436,10 +420,13 @@ def mergedSurface(*objects):
 
 def drawPointLabels(points, labels=None, colors='range', color=black,
                     prefix='', ontop=True, **kargs):
+    """Draw a list of labels at specified points."""
     A = draw(points, bbox='last', view=None, color=color, opak=True,
              ontop=ontop, **kargs)
-    AN = drawNumbers(points, colors=colors, color=color, prefix=prefix,
-                     size=20, alpha=1.0, **kargs)
+    if labels is None:
+        labels = np.arange(len(points))
+    AN = drawMarks(points, labels, colors=colors, color=color, prefix=prefix,
+                   **kargs)
     return [A, AN]
 
 
@@ -449,14 +436,14 @@ def showPoints(X, Q=None):
     if Q is not None:
         # Feedback during operation
         if len(Q) == 1:
-            HA = drawPointLabels(X, np.arange(len(X)), prefix='point-')
+            HA = drawPointLabels(X, prefix='point-')
             undraw(_HA_showPoints)
             _HA_showPoints = HA
             print(f"Created point {len(X)-1}: {Q}")
     else:
         # Operation ended
         if X is not None:
-            HA = drawPointLabels(X, np.arange(len(X)), prefix='point-')
+            HA = drawPointLabels(X, prefix='point-')
             print(f"{X.shape[0]} points created:")
             print(X)
         else:
@@ -556,35 +543,149 @@ def createPoints(S=None, npoints=-1, func=showPoints, atend=showPoints):
     return X
 
 
-def createPointLabels(point=0):
+def edit_labels(points, labels):
+    """This changes the points and labels inplace!"""
+    global _HA_labels
+    for i, point, label in zip(range(len(points)), points, labels):
+        res = askItems([
+            _I('point', point, itemtype='point'),
+            _I('label', label)
+            ])
+        if res:
+            points[i] = res['point']
+            labels[i] = res['label']
+            HA = drawPointLabels(points, labels, fuse=True)
+            undraw(_HA_labels)
+            _HA_labels = HA
+
+
+def add_labels(K, genlabel=None):
+    if K.obj_type != 'point':
+        raise ValueError("K should be a collection of points")
+    if genlabel is None:
+        genlabel = utils.autoName('point')
+    points = Coords()
+    labels = []
+    for k in K:
+        ids = K[k]
+        obj = pf.canvas.actors[k].object
+        points = points.append(obj.points()[ids])
+        labels.extend([next(genlabel) for i in range(len(ids))])
+    return points, labels
+
+
+_HA_labels = None
+def add_point_labels(genlabel=None, edit=False, pickargs={}):
     """Interactively add text labels to points.
 
     The point labelling is repeated until you push on ESC or click on Cancel
     In the dialog you make choose to make the label temporary or permanent.
     """
-    D = []  # list of not permanent labels
-    while True:
-        drawopt = dict(color=mycolor(point), bbox='last', view=None)
-        out = pickSinglePoint()
-        if out is None:
-            undraw(D)
-            break
-        pos = out[3]
-        items = [_I('label', f"point-{point}"),
-        _I('permanent', False, text='Permanent', tooltip='If checked, the label will not disappear after exiting'),
-        ]
-        res = askItems(items)
-        if len(res.keys())==0:
-            undraw(D)
-            break
-        label = res['label']
-        permanent = res['permanent']
-        from pyformex.opengl.textext import TextArray
-        d = drawMarks([pos], [label], size=20, **drawopt)
-        if not permanent:
-            D += [d]
-        point += 1
+    global _HA_labels
+    if genlabel is None:
+        genlabel = utils.autoName('point')
+    pickargs.setdefault('prompt',
+                        "Pick the points you want to label, ESC to exit")
+    K = pick('point', **pickargs)
+    if not pf.canvas.selection_accepted:
+        return None, None
+    points, labels = add_labels(K, genlabel)
+    pf.canvas.removeHighlight()
+    HA = drawPointLabels(points, labels, fuse=True)
+    undraw(_HA_labels)
+    _HA_labels = HA
+    if edit:
+        edit_labels(points, labels)
+    return points, labels
 
+
+def labelPoints(*, genlabel=None, edit=False, pickargs={},
+                drawargs={}):
+    """Interactively add text labels to points.
+
+    Enters an interactive mode where the user can pick points and add
+    labels to these points. Labels are added automatically but can be
+    edited afterwards.
+    The procedure can be stopped by pressing ESC or the Cancel button
+    in the statusbar.
+
+    Parameters
+    ----------
+    genlabel: generator
+        A generator for the subsequent labels. It can be any object
+        having a __next__ method to return the next label, and a peek
+        method to return the next label without advancing the generator.
+        Typically, the :func:`utils.autoName` function is used to create
+        such a generator. The default is ``utils.autoName('point')``.
+    edit: bool
+        If True, the user is given the option to change the autogenerated
+        label interactively, and to even change the label insertion point.
+    pickargs: dict
+        Options to be passed to the :func:`gui.draw.pick` function.
+        For example, ``pickargs={'filter':'single', 'minobj':1}`` will
+        perform the operations one point at a time.
+    drawargs: dict
+        Options to be passed to :func:`drawPointLabels`. For example,
+        'drawargs={'fuse':True} will collect labels at the same point
+        into a single label.
+
+    Returns
+    -------
+    points: Coords
+        The insertion points of the labels
+    labels: list
+        A list of strings with the labels inserted at the points.
+
+    Notes
+    -----
+    ``drawPointLabels(points, labels)`` draws the labels at the points with
+    different colors.
+    """
+    global _HA_labels
+    points = Coords()
+    labels = []
+    one_by_one = pickargs.get('filter',None) == 'single'
+    if not one_by_one:
+        drawargs.setdefault('fuse', True)
+    while True:
+        newpoints, newlabels = add_point_labels(
+            genlabel=genlabel, edit=edit, pickargs=pickargs)
+        if not pf.canvas.selection_accepted:
+            break
+        points = points.append(newpoints)
+        labels.extend(newlabels)
+        print(points)
+        print(labels)
+        HA = drawPointLabels(points, labels, **drawargs)
+        undraw(_HA_labels)
+        _HA_labels = HA
+        if not one_by_one:
+            break
+    return points, labels
+
+
+def removeLabels():
+    global _HA_labels
+    undraw(_HA_LABELS)
+
+
+def label_points():
+    _name = 'labelPoints'
+    _data = _name + '_data'
+    res = askItems(caption=_name, store=_data, items=[
+        _I('autoname', 'point'),
+        _I('start', utils.autoName('point').nr),
+        _I('edit', True),
+        _I('one by one',True),
+        _I('color', 'range',
+           tooltip="Single color name or 'range' for multiple colors"),
+        ])
+    if res:
+        genlabel = utils.autoName(res['autoname'])
+        genlabel.nr = res['start']
+        pickargs = {'filter':'single', 'minobj':1} if res['one by one'] else {}
+        return labelPoints(genlabel=genlabel, edit=res['edit'],
+                           pickargs=pickargs)
 
 ##################### Query ###################
 
@@ -1259,9 +1360,9 @@ def create_menu(before='help'):
             ('&Focus', focus_selection),
             ('&Actor dialog', actor_dialog),
             ]),
-        ('&Edit Points', edit_points),
-        ('&Create points', createPoints),
-        ('&Add labels to points', createPointLabels),
+#        ('&Edit Points', edit_points),
+        ('&Create Points', createPoints),
+        ('&Label Points', label_points),
         ("&Remove Highlights", removeHighlight),
         ("---", None),
         ('&Query', [

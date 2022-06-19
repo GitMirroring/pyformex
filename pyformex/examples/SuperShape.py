@@ -171,7 +171,7 @@ def save():
         print("Saving to file")
         savefile.write('%s\n' % str(dialog.results))
         savefile.flush()
-        globals().update({'grid_name': gname.next(), 'name': sname.next(), })
+        globals().update({'grid_name': next(gname), 'name': next(sname), })
         if dialog:
            dialog['grid_name'].setValue(grid_name)
            dialog['name'].setValue(name)

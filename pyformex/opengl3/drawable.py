@@ -615,7 +615,7 @@ class Actor(BaseActor):
             self['pointsize'] = self['marksize']
 
         if self.name is None:
-            self.name = Actor.defaultname.next()
+            self.name = next(Actor.defaultname)
 
         # Store minimal data
         coords = coords.astype(float32)

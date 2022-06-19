@@ -503,7 +503,7 @@ def createCalixInput():
 
     # ask job name from user
     res = askItems([
-        _I('jobname', feresult_name.next(), text='Job Name'),
+        _I('jobname', next(feresult_name), text='Job Name'),
         _I('header', 'A Calix example', text='Header Text'),
         _I('zem', '3', text='ZEM control', itemtype='radio', choices=['0', '3', '6'],),
         ])
@@ -1054,7 +1054,7 @@ def runCalpyAnalysis(jobname=None, verbose=False, flavia=False):
         DB.R['U'] = d
         DB.R['S'] = stresn
     postproc_menu.setDB(DB)
-    name = feresult_name.next()
+    name = next(feresult_name)
     export({name: DB})
 
     print("STEPS:", DB.getSteps())

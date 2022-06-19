@@ -126,7 +126,7 @@ def drawNurbs(points, pointtype, degree, strategy, closed, blended, weighted=Fal
     else:
         N = globalInterpolationCurve(X, degree=degree, strategy=strategy)
     draw(N, color=red)
-    pf.PF[AN.next()] = N
+    pf.PF[next(AN)] = N
     if showpoints:
         drawThePoints(N, npoints, color=black)
     if showcurv:

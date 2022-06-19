@@ -30,13 +30,13 @@
 This module defines the Collection class.
 """
 
-import pyformex as pf
 import numpy as np
+import pyformex as pf
 
 ################# Collection of Actors or Actor Elements ###############
 
 
-class Collection(object):
+class Collection:
 
     """A collection  is a set of (int,int) tuples.
 
@@ -47,8 +47,8 @@ class Collection(object):
     This is e.g. used to identify a set of individual parts of one or more
     OpenGL actors.
 
-    Examples:
-
+    Examples
+    --------
     >>> a = Collection()
     >>> a.add(range(7),3)
     >>> a.add(range(4))
@@ -58,6 +58,8 @@ class Collection(object):
     >>> a.add([[2,0],[2,3],[-1,7],[3,88]])
     >>> print(a)
     -1 [0 1 2 3 7]; 2 [0 3]; 3 [ 0  1  3  5  6 88];
+    >>> print(a.total())
+    13
     >>> a[2] = [1,2,3]
     >>> print(a)
     -1 [0 1 2 3 7]; 2 [1 2 3]; 3 [ 0  1  3  5  6 88];
@@ -82,6 +84,9 @@ class Collection(object):
 
     def __len__(self):
         return len(self.d)
+
+    def total(self):
+        return sum([len(v) for v in self.d.values()])
 
     def setType(self, obj_type):
         self.obj_type = obj_type
@@ -109,7 +114,6 @@ class Collection(object):
             if data.obj_type == self.obj_type:
                 for k in data.d:
                     self.add(data.d[k], k)
-                return
                 return
             else:
                 raise ValueError(

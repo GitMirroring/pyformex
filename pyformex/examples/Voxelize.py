@@ -114,7 +114,7 @@ def saveScan(scandata, surface, filename, showimages=False, **kargs):
             undraw(A)
             A = B
 
-        saveGreyImage(frame*255, fs.next())
+        saveGreyImage(frame*255, next(fs))
 
 
 def run():

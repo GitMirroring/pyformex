@@ -1151,7 +1151,8 @@ def removeHighlight():
     pf.canvas.update()
 
 
-def pick(mode='actor', filter=None, oneshot=False, func=None, pickable=None, prompt=None, _rect=None):
+def pick(mode='actor', filter=None, oneshot=False, func=None, pickable=None,
+         prompt=None, _rect=None, minobj=0):
     """Enter interactive picking mode and return selection.
 
     See :func:`canvas.Canvas.pick` for more details.
@@ -1192,6 +1193,7 @@ def pick(mode='actor', filter=None, oneshot=False, func=None, pickable=None, pro
         The text printed to prompt the user to start picking. If None,
         a default prompt is printed. Specify an empty string to avoid printing
         a prompt.
+    minobj: int
 
     Returns
     -------
@@ -1268,7 +1270,7 @@ def pick(mode='actor', filter=None, oneshot=False, func=None, pickable=None, pro
     if subsel_button:
         pf.GUI.statusbar.addWidget(subsel_button)
     try:
-        sel = pf.canvas.pick(mode, oneshot, func, filter, pickable, _rect)
+        sel = pf.canvas.pick(mode, oneshot, func, filter, pickable, _rect, minobj)
     finally:
         # cleanup
         if pf.canvas.pick_mode is not None:

@@ -635,7 +635,7 @@ class Actor(BaseActor):
             self['pointsize'] = self['marksize']
 
         if self.name is None:
-            self.name = Actor.defaultname.next()
+            self.name = next(Actor.defaultname)
 
         # Currently do everything in Formex model
         # And we always need this one

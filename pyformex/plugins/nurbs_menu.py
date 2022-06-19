@@ -120,7 +120,7 @@ def createNurbsCurve(N, name=None):
 
     name = res['name']
     if name == an.peek():
-        an.next()
+        next(an)
     print(name)
     print(pf.PF)
     export({name: N})

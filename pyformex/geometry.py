@@ -1331,29 +1331,13 @@ class Geometry(ABC):
 
     @utils.deprecated_by('Geometry.write', 'writeGeometry')
     def write(self, filename, sep=' ', mode='w', **kargs):
-        """Write a Geometry to a PGF file.
-
-        This writes the Geometry to a pyFormex Geometry File (PGF) with
-        the specified name.
-
-        See :func:`~filewrite.writePGF` for details.
-
-        """
         from pyformex import filewrite
         filewrite.writePGF(filename, self, sep=sep, mode=mode, **kargs)
 
 
-    @utils.deprecated_by('Geometry.read', 'readGeometry')
     @classmethod
+    @utils.deprecated_by('Geometry.read', 'readGeometry')
     def read(clas, filename):
-        """Read a Geometry from a PGF file.
-
-        This reads a single object (the object) from a PGF file
-        and returns it.
-
-        See :func:`~fileread.readPGF` for details.
-
-        """
         from pyformex import fileread
         res = fileread.readPGF(filename, 1)
         return next(iter(res.values()))

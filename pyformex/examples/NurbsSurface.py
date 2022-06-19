@@ -144,7 +144,7 @@ def run():
 
     # create the Nurbs surface
     S = NurbsSurface(X, degree=(px, py))
-    pf.PF[AN.next()] = S
+    pf.PF[next(AN)] = S
 
     if draw_surf:
         # draw the Nurbs surface, with random colors

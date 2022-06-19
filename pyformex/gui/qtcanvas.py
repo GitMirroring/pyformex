@@ -701,39 +701,51 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             pf.app.sendEvent(self, event)
 
 
-    def pick(self, mode='actor', oneshot=False, func=None, filter=None, pickable=None, _rect=None):
+    def pick(self, mode='actor', oneshot=False, func=None, filter=None,
+             pickable=None, _rect=None, minobj=0):
         """Interactively pick objects from the viewport.
 
-        - `mode`: defines what to pick : one of
-          ``['actor','element','point','number','edge']``
-        - `oneshot`: if True, the function returns as soon as the user ends
-          a picking operation. The default is to let the user
-          modify his selection and only to return after an explicit
-          cancel (ESC or right mouse button).
-        - `func`: if specified, this function will be called after each
-          atomic pick operation. The Collection with the currently selected
-          objects is passed as an argument. This can e.g. be used to highlight
-          the selected objects during picking.
-        - `filter`: defines what elements to retain from the selection: one of
-          ``[None,'single','closest,'connected']``.
+        Parameters
+        ----------
+        mode: str
+            Defines what to pick: one of ``actor``, ``element``, ``point``,
+            ``number`` or ``edge``.
+        oneshot: bool
+            If True, the function returns as soon as the user ends
+            an atomic picking operation (left mouse press and release).
+            If False (default) the user can modify his selection until
+            he explicitely accepts (right mouse button press or ENTER)
+            or cancels (ESC) the pick operation.
+        func: callable
+            If provided, this function will be called after each
+            atomic pick operation. The Collection with the currently selected
+            objects is passed as an argument. This can e.g. be used to
+            highlight the selected objects during picking.
+        filter: str
+            Defines a filter to retain only some of the picked items in
+            the selection. If not provided, all the picked items are retained.
+            Available filters:
 
-          - None (default) will return the complete selection.
-          - 'closest' will only keep the element closest to the user.
-          - 'connected' will only keep elements connected to
+            - single: keeps only a single item
+            - closest: keeps only the item closest to the user.
+            - connected: keeps only the items connected to the item closest
+              to the user, or to the already selected items.
+              This filter only works when picking mode is 'element' and
+              for Actors having a partitionByConnection method.
 
-            - the closest element (set picked)
-            - what is already in the selection (add picked).
+        Returns
+        -------
+        Collection:
+            A (possibly empty) Collection with the picked items.
+            After return, the value of the pf.canvas.selection_accepted
+            variable can be tested to find how the picking operation was
+            exited:
 
-            Currently this only works when picking mode is 'element' and
-            for Actors having a partitionByConnection method.
-
-        Returns a (possibly empty) Collection with the picked items.
-        After return, the value of the pf.canvas.selection_accepted variable
-        can be tested to find how the picking operation was exited:
-        True means accepted (right mouse click, ENTER key, or OK button),
-        False means canceled (ESC key, or Cancel button). In the latter case,
-        the returned Collection is always empty.
-
+            - True: the selection was accepted (right mouse click, ENTER key,
+              or OK button),
+            - False: the selection was canceled (ESC key, or Cancel button).
+              In the latter case, the returned Collection is always empty.
+              It is also possible to test on the length of the selection.
         """
         self.setFocus()
         self.selection_canceled = False
@@ -791,7 +803,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                 if func:
                     func(self, self.selection)
                 self.update()
-                if oneshot:
+                if oneshot or minobj > 0 and self.selection.total() >= minobj:
                     self.accept_selection()
         if func and not self.selection_accepted:
             func(self, self.selection)
