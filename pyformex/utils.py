@@ -953,7 +953,7 @@ def listIconNames(dirs=None, types=None):
     types = ['.+\\'+t for t in types]
     icons = []
     for icondir in dirs:
-        files = [Path(f).stem for f in icondir.files() if matchAny(types, f)]
+        files = [f.stem for f in icondir.files() if matchAny(types, f)]
         icons.extend(files)
     return sorted(icons)
 

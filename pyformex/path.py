@@ -76,8 +76,7 @@ import re
 
 
 class Path(str):
-    """
-    A filesystem path which also behaves like a str.
+    """A filesystem path which also behaves like a str.
 
     A Path instance represents a valid path to a file in the filesystem,
     existing or not. Path is thus a subclass of str that can only represent
@@ -216,37 +215,28 @@ class Path(str):
     """
 
     def __new__(self, *args):
-        """
-        Create a new Path instance
-        """
+        """Create a new Path instance"""
         if len(args) == 1 and isinstance(args[0], Path):
             return args[0]
         return str.__new__(self, os.path.normpath(os.path.join(*args)))
 
     def __truediv__(self, component):
-        """
-        Defines / operator for joining path components
-        """
+        """Defines / operator for joining path components"""
         return Path(os.path.join(self, component))
 
     # We do not define __rtruediv__: use Path('...') / instead
 
     def __add__(self, suffix):
-        """
-        Defines + operator for joining path suffixes
-        """
+        """Defines + operator for joining path suffixes"""
         return Path(str(self)+suffix)
 
     def __repr__(self):
-        """
-        String representation of a path
-        """
+        """String representation of a path"""
         return ''.join(["Path('", self, "')"])
 
     @property
     def parts(self):
-        """
-        Split the Path in its components.
+        """Split the Path in its components.
 
         Returns
         -------
@@ -282,8 +272,7 @@ class Path(str):
 
     @property
     def parents(self):
-        """
-        Return the parents of the Path.
+        """Return the parents of the Path.
 
         Returns
         -------
@@ -297,8 +286,7 @@ class Path(str):
 
     @property
     def parent(self):
-        """
-        Return the parent directory.
+        """Return the parent directory.
 
         Returns
         -------
@@ -320,8 +308,7 @@ class Path(str):
 
     @property
     def stem(self):
-        """
-        Return the final path component without its suffix.
+        """Return the final path component without its suffix.
 
         Returns
         -------
@@ -340,8 +327,7 @@ class Path(str):
 
     @property
     def suffix(self):
-        """
-        Return the file extension of the Path component.
+        """Return the file extension of the Path component.
 
         The file extension is the last substring of the final component
         starting at a dot that is neither the start nor the end
@@ -364,8 +350,7 @@ class Path(str):
 
     @property
     def lsuffix(self):
-        """
-        Return the file extension in lower case.
+        """Return the file extension in lower case.
 
         Returns
         -------
@@ -381,8 +366,7 @@ class Path(str):
 
     @property
     def ftype(self):
-        """
-        Return the file extension in lower case and with the leading dot.
+        """Return the file extension in lower case and with the leading dot.
 
         Returns
         -------
@@ -398,8 +382,7 @@ class Path(str):
 
     @property
     def without_suffix(self):
-        """
-        Return the Path without the suffix.
+        """Return the Path without the suffix.
 
         The file suffix is the last substring of the final component
         starting at a dot that is neither the start nor the end
@@ -429,54 +412,40 @@ class Path(str):
         return Path(os.path.splitext(self)[0])
 
     def exists(self):
-        """
-        Return True if the Path exists
-        """
+        """Return True if the Path exists"""
         return os.path.exists(self)
 
     def is_dir(self):
-        """
-        Return True if the Path exists and is a directory
-        """
+        """Return True if the Path exists and is a directory"""
         return os.path.isdir(self)
 
     def is_writable_dir(self):
-        """
-        Return True if the Path exists and is a writable directory
-        """
+        """Return True if the Path exists and is a writable directory"""
         return os.path.isdir(self) and os.access(
             self, os.R_OK | os.W_OK | os.X_OK)
 
     def is_file(self):
-        """
-        Return True if the Path exists and is a file
-        """
+        """Return True if the Path exists and is a file"""
         return os.path.isfile(self)
 
     def is_writable_file(self):
-        """
-        Return True if the Path exists and is a writable directory
-        """
+        """Return True if the Path exists and is a writable directory"""
         return os.path.isfile(self) and os.access(
             self, os.R_OK | os.W_OK)
 
     def is_symlink(self):
-        """
-        Return True if the Path exists and is a symlink
-        """
+        """Return True if the Path exists and is a symlink"""
         return os.path.islink(self)
 
     def is_badlink(self):
-        """
-        Return True if the Path exists and is a bad symlink
+        """Return True if the Path exists and is a bad symlink
 
         A bad symlink is a symlink that points to a non-existing file
         """
         return os.path.islink(self) and not os.path.exists(self.real())
 
     def is_absolute(self):
-        """
-        Return True if the Path is absolute.
+        """Return True if the Path is absolute.
 
         The Path is absolute if it start with a '/'.
 
@@ -488,8 +457,7 @@ class Path(str):
         return os.path.isabs(self)
 
     def with_name(self, name):
-        """
-        Return a new Path with the filename changed.
+        """Return a new Path with the filename changed.
 
         Parameters
         ----------
@@ -509,8 +477,7 @@ class Path(str):
         return self.parent / name    # noqa
 
     def with_suffix(self, suffix):
-        """
-        Return a new Path with the suffix changed.
+        """Return a new Path with the suffix changed.
 
         Parameters
         ----------
@@ -535,8 +502,7 @@ class Path(str):
         return Path(os.path.splitext(self)[0] + suffix)
 
     def absolute(self):
-        """
-        Return an absolute version of the path.
+        """Return an absolute version of the path.
 
         Returns
         -------
@@ -600,8 +566,7 @@ class Path(str):
         return Path(os.path.expanduser(self))
 
     def as_uri(self):
-        """
-        Return the Path as an URI.
+        """Return the Path as an URI.
 
         Returns
         -------
@@ -619,8 +584,7 @@ class Path(str):
         return 'file://' + self.expanduser().resolve()
 
     def samefile(self, other_file):
-        """
-        Test whether two pathnames reference the same actual file
+        """Test whether two pathnames reference the same actual file
 
         Parameters
         ----------
@@ -640,8 +604,7 @@ class Path(str):
         return os.path.samefile(self, other_file)
 
     def commonprefix(self, *other):
-        """
-        Return the longest common leading part in a list of paths.
+        """Return the longest common leading part in a list of paths.
 
         Parameters
         ----------
@@ -667,8 +630,7 @@ class Path(str):
         return Path(os.path.commonprefix([self]+list(other)))
 
     def commonpath(self, *other):
-        """
-        Return the longest common sub-path in a list of paths.
+        """Return the longest common sub-path in a list of paths.
 
         Parameters
         ----------
@@ -689,8 +651,7 @@ class Path(str):
         return Path(os.path.commonpath([self]+list(other)))
 
     def joinpath(self, *other):
-        """
-        Join two or more path components.
+        """Join two or more path components.
 
         Parameters
         ----------
@@ -713,8 +674,7 @@ class Path(str):
         return Path(os.path.join(self, *other))
 
     def relative_to(self, other):
-        """
-        Return a relative path version of a path.
+        """Return a relative path version of a path.
 
         Parameters
         ----------
@@ -739,8 +699,7 @@ class Path(str):
         return Path(os.path.relpath(self, start=other))
 
     def mkdir(self, mode=0o775, parents=False, exist_ok=False):
-        """
-        Create a directory.
+        """Create a directory.
 
         Parameters
         ----------
@@ -767,26 +726,20 @@ class Path(str):
                 os.mkdir(self, mode)
 
     def rmdir(self):
-        """
-        Remove an empty directory.
-        """
+        """Remove an empty directory."""
         os.rmdir(self)
 
     def unlink(self):
-        """
-        Remove an existing file.
-        """
+        """Remove an existing file."""
         os.unlink(self)
 
     def remove(self):
-        """
-        Remove a file, but silently ignores non-existing"""
+        """Remove a file, but silently ignores non-existing."""
         if self.exists():
             self.unlink()
 
     def removeTree(self, top=True):
-        """
-        Recursively delete a directory tree.
+        """Recursively delete a directory tree.
 
         Parameters
         ----------
@@ -800,8 +753,7 @@ class Path(str):
             self.mkdir(exist_ok=True)
 
     def move(self, dst):
-        """
-        Rename or move a file or directory
+        """Rename or move a file or directory
 
         Parameters
         ----------
@@ -823,8 +775,7 @@ class Path(str):
         return Path(dst)
 
     def copy(self, dst):
-        """
-        Copy the file under another name.
+        """Copy the file under another name.
 
         Parameters
         ----------
@@ -834,8 +785,7 @@ class Path(str):
         return Path(shutil.copy(self, dst))
 
     def symlink(self, dst):
-        """
-        Create a symlink for this Path.
+        """Create a symlink for this Path.
 
         Parameters
         ----------
@@ -847,8 +797,7 @@ class Path(str):
         return Path(dst)
 
     def touch(self):
-        """
-        Create an empty file or update an existing file's timestamp.
+        """Create an empty file or update an existing file's timestamp.
 
         If the file does not exist, it is create as an empty file.
         If the file exists, it remains unchanged but its time of last
@@ -857,8 +806,7 @@ class Path(str):
         self.open('a').close()
 
     def truncate(self):
-        """
-        Create an empty file or truncate an existing file.
+        """Create an empty file or truncate an existing file.
 
         If the file does not exist, it is create as an empty file.
         If the file exists, its contents is erased.
@@ -866,8 +814,7 @@ class Path(str):
         self.open('w').close()
 
     def chmod(self, mode):
-        """
-        Change the access permissions of a file.
+        """Change the access permissions of a file.
 
         Parameters
         ----------
@@ -882,8 +829,7 @@ class Path(str):
 
     @property
     def stat(self):
-        """
-        Return the full stat info for the file.
+        """Return the full stat info for the file.
 
         Returns
         -------
@@ -900,37 +846,28 @@ class Path(str):
 
     @property
     def mtime(self):
-        """
-        Return the (UNIX) time of last change
-        """
+        """Return the (UNIX) time of last change."""
         return self.stat.st_mtime
 
     @property
     def size(self):
-        """
-        Return the file size in bytes
-        """
+        """Return the file size in bytes."""
         return self.stat.st_size
 
     @property
     def owner(self):
-        """
-        Return the login name of the file owner.
-        """
+        """Return the login name of the file owner."""
         import pwd
         return pwd.getpwuid(self.stat.st_uid).pw_name
 
     @property
     def group(self):
-        """
-        Return the group name of the file gid.
-        """
+        """Return the group name of the file gid."""
         import grp
         return grp.getgrgid(self.stat.st_gid).gr_name
 
     def open(self, mode='r', buffering=-1, encoding=None, errors=None):
-        """
-        Open the file pointed to by the Path.
+        """Open the file pointed to by the Path.
 
         Parameters are like in Python's built-in :func:`.open` function.
         """
@@ -938,29 +875,22 @@ class Path(str):
                     encoding=encoding, errors=errors)
 
     def read_bytes(self):
-        """
-        Open the file in bytes mode, read it, and close the file.
-        """
+        """Open the file in bytes mode, read it, and close the file."""
         with self.open(mode='rb') as f:
             return f.read()
 
     def write_bytes(self, data):
-        """
-        Open the file in bytes mode, write to it, and close the file.
-        """
+        """Open the file in bytes mode, write to it, and close the file."""
         with self.open('wb') as f:
             return f.write(data)
 
     def read_text(self, encoding=None, errors=None):
-        """
-        Open the file in text mode, read it, and close the file.
-        """
+        """Open the file in text mode, read it, and close the file."""
         with self.open(mode='r', encoding=encoding, errors=errors) as f:
             return f.read()
 
     def write_text(self, text, encoding=None, errors=None):
-        """
-        Open the file in text mode, write to it, and close the file.
+        """Open the file in text mode, write to it, and close the file.
 
         Examples
         --------
@@ -969,14 +899,12 @@ class Path(str):
         18
         >>> p.read_text()
         'Text file contents'
-
         """
         with self.open('w', encoding=encoding, errors=errors) as f:
             return f.write(text)
 
     def walk(self):
-        """
-        Recursively walk through a directory.
+        """Recursively walk through a directory.
 
         This walks top-down through the directory, yielding tuples
         ``root, dirs, files``, like :func:`os.walk`.
@@ -984,14 +912,21 @@ class Path(str):
         return os.walk(self)
 
     def scandir(self):
-        """
-        Returns all entries in a directory
+        """Returns an iterator over all entries in a directory.
+
+        See also
+        --------
+        iterdir: yield Path objects for the entries in a directory
         """
         return os.scandir(self)
 
-    def dirs(self):
-        """
-        List the subdirectories in a directory path.
+    def iterdir(self):
+        """Yield Path objects of the directory contents."""
+        for child in self.scandir():
+            yield Path(child)
+
+    def dirs(self, sort=True):
+        """List the subdirectories in a directory path.
 
         Returns
         -------
@@ -1000,11 +935,13 @@ class Path(str):
             Path. If the Path is not a directory or not accessible,
             an exception is raised.
         """
-        return sorted([i.name for i in os.scandir(self) if i.is_dir()])
+        dirs =[Path(i.name) for i in os.scandir(self) if i.is_dir()]
+        if sort:
+            dirs.sort()
+        return dirs
 
     def files(self, sort=True):
-        """
-        List the files in a directory path.
+        """List the files in a directory path.
 
         Returns
         -------
@@ -1017,14 +954,17 @@ class Path(str):
         --------
         allfiles: list all files, including those in subdirectories
         """
-        files = [i.name for i in os.scandir(self) if i.is_file()]
+        files = [Path(i.name) for i in os.scandir(self) if i.is_file()]
         if sort:
             files.sort()
         return files
 
+    def symlinks(self):
+        """Returns all symlinks in a drirectory."""
+        return sorted([i.name for i in os.scandir(self) if i.is_symlink()])
+
     def allfiles(self, relative=True):
-        """
-        List all the files under a directory path and its subdirectories.
+        """List all the files under a directory path and its subdirectories.
 
         Parameters
         ----------
@@ -1049,15 +989,8 @@ class Path(str):
             allfiles.extend([d/f for f in files])
         return allfiles
 
-    def symlinks(self):
-        """
-        Returns all symlinks in a drirectory.
-        """
-        return sorted([i.name for i in os.scandir(self) if i.is_symlink()])
-
     def glob(self, pattern=None, *, recursive=False):
-        """
-        Return a list of paths matching a pathname pattern.
+        """Return a list of paths matching a pathname pattern.
 
         For a Path including wildcards (*, ?, [], **), finds all existing
         files (of any type, including directories) matching the Path.
@@ -1106,8 +1039,7 @@ class Path(str):
     def listTree(self, listdirs=False, topdown=True, sorted=False,
                  excludedirs=[], excludefiles=[],
                  includedirs=[], includefiles=[], symlinks=True):
-        """
-        List recursively all files matching some regular expressions.
+        """List recursively all files matching some regular expressions.
 
         This scans a directory tree for all files matching specified
         regular expressions.
@@ -1196,8 +1128,7 @@ class Path(str):
         return filelist
 
     def filetype(self, compressed=['.gz', '.bz2']):
-        """
-        Return a normalized file type based on the filename suffix.
+        """Return a normalized file type based on the filename suffix.
 
         The returned suffix is in most cases the part of the filename starting
         at the last dot. However, if the thus obtained suffix is one of the
@@ -1245,8 +1176,7 @@ class Path(str):
         return ext.lstrip('.')
 
     def ftype_compr(self, compressed=['.gz', '.bz2']):
-        """
-        Return the file type and compression based on suffix.
+        """Return the file type and compression based on suffix.
 
         Parameters
         ----------
@@ -1282,8 +1212,7 @@ class Path(str):
 
     @staticmethod
     def cwd():
-        """
-        Return the current working directory
+        """Return the current working directory
 
         Returns
         -------
@@ -1295,8 +1224,7 @@ class Path(str):
 
     @staticmethod
     def home():
-        """
-        Return the user's home directory.
+        """Return the user's home directory.
 
         Returns
         -------
@@ -1341,4 +1269,7 @@ def matchAny(target, *regexps):
 if __name__ == "__main__":
 
     import doctest
-    doctest.testmod()
+    os.chdir(os.path.dirname(os.path.dirname(__file__)))
+    doctest.testmod(optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
+
+# End

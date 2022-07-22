@@ -32,6 +32,14 @@
 	  and the upgrade of the primary OS target to Debian 11.
 
 
+pyFormex 3.2 Releasenotes
+=========================
+- TextArray, drawMarks, drawNumbers allow drawing texts with multiple colors
+- tools menu: new/improved functions createPoints, labelPoints, mergedSurface,
+  drawPointLabels
+- path: new method iterdir, dirs() and files() return now Path strings.
+
+
 pyFormex 3.1 Releasenotes
 =========================
 - New PZF file format to efficiently store almost anything. It is a ZIP
