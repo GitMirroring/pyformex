@@ -91,8 +91,8 @@ import types
 from functools import wraps
 
 import pyformex as pf
-from pyformex import Path
 from pyformex import process
+from pyformex.path import Path
 
 # These are here to re-export them as utils functions
 from pyformex.software import Module, External    # noqa: F401
@@ -953,8 +953,8 @@ def listIconNames(dirs=None, types=None):
     types = ['.+\\'+t for t in types]
     icons = []
     for icondir in dirs:
-        files = [f.stem for f in icondir.files() if matchAny(types, f)]
-        icons.extend(files)
+        icons += [Path(f).stem for f in icondir.filenames()
+                  if matchAny(types, f)]
     return sorted(icons)
 
 
@@ -2149,10 +2149,8 @@ def hsorted(l):
     >>> hsorted(['a1b','a11b','a1.1b','a2b','a1'])
     ['a1', 'a1.1b', 'a1b', 'a2b', 'a11b']
     """
-    def human(s):
-        s = _re_digits.split(s)+['0']
-        return list(zip(s[0::2], [int(i) for i in s[1::2]]))
-    return sorted(l, key=human)
+    from .path import hsortkey
+    return sorted(l, key=hsortkey)
 
 
 def numsplit(s):
@@ -2329,28 +2327,6 @@ class NameSequence:
             return f"{m.group(1)}*{ m.group(2)}"
         else:
             raise ValueError("Invalid template")
-
-
-def globFiles(pattern, sort=hsorted):
-    """Return a (sorted) list of files matching a filename pattern.
-
-    A function may be specified to sort/filter the list of file names.
-    The function should take a list of filenames as input. The output
-    of the function is returned. The default sort function will sort
-    the filenames in a human order. This will sort numeric fields in
-    order of increasing numbers instead of alphanumerically.
-
-    Examples
-    --------
-    >>> mydir = Path(__file__).parent
-    >>> globFiles(mydir / 'o*.py')
-    ['.../pyformex/olist.py', '.../pyformex/options.py']
-    """
-    import glob
-    files = glob.glob(pattern)
-    if callable(sort):
-        files = sort(files)
-    return files
 
 
 ################### automatic naming of objects ##########################
@@ -2929,6 +2905,11 @@ def memUsed():
 ####  Deprecated  #####
 
 is_pyFormex = is_script
+
+
+@deprecated_by('utils.globFiles', 'Path.glob')
+def globFiles(pattern, sort=hsorted):
+    return Path.glob(pattern)
 
 @deprecated_by('utils.listAllFonts','utils.listFonts')
 def listAllFonts():

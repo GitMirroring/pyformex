@@ -75,7 +75,7 @@ def run():
             return
 
         if len(fn) == 1:
-            files = utils.globFiles(utils.NameSequence(fn[0]).glob())
+            files = Path(utils.NameSequence(fn[0])).glob()
         else:
             files = fn
 

@@ -26,53 +26,138 @@
 ##
 """Object oriented filesystem paths.
 
-This module defines the Path class which is used throughout pyFormex
-for handling filesystem paths.
-
-The Path class provides object oriented handling of filesystem paths.
+This module defines the Path class providing object oriented handling
+of filesystem paths.
 It has many similarities to the classes in the :mod:`pathlib` module of
-Python3. But there are some important differences and these are
-mostly inpired by the specialized requirements of pyFormex as opposed
-to the more general requirements of Python.
+Python3. But we had some good reasons to not use that module and create
+our own instead:
 
-Our Path class derives from Python's :class:`str`. This was almost a necessity,
-because pyFormex uses a lot of external programs with their own file
-naming rules. Very often we need string methods to build the proper
-file names. The constant switching between Path and str is a real
-hindrance in using the Python pathlib classes. Because our Path is a
-str, it can be used immediately in all places and all functions as
-before, which allowed for a gradual transition from using os.path and
-other modules to our Path.
+- Python's pathlib is overly complex, with classes as Path, PosixPath,
+  WindowsPath, PurePath, PurePosixPath, PureWindowsPath. We just have one
+  class (Path) that does it all.
+- Despite nearly all OSes implementing paths as strings, Python's
+  pathlib.Path is not a string (str), and this creates a lot of problems
+  for transforming a program to the use of pathlib.Path.
+- By contrast, our Path class is subclassed  Python's :class:`str`.
+  This was seen as a requirement, as it was developed for pyFormex
+  (https://pyformex.org), which does a lot of string manipulations on
+  file paths, and uses a lot of external libraries using strings for
+  paths. In initially we tried to use pathlib, but the constant switching
+  between Path and str was a real hindrance and we decided to develop our
+  own Path class instead. Being a str, a Path can immediately be used in
+  all places where a str is used, and all str methods can be applied on a
+  Path.
+- We did not require compatibility with other OSes but Linux. Though the
+  class could likely be ported to other OSes with minor adjustments, the
+  author never did consider doing it by lack of knowledge about Windows file
+  systems. (I know it's case insensitive, but that's about it).
+- Our Path class offers a lot more functionality than Python's, as we have
+  concentrated all path related code of pyFormex into this single module.
+  Clearly, this could help a lot in porting pyFormex to other OSes.
 
-Unlike pathlib, we do not discern between pure paths and concrete paths.
-The basic usage of a file path in pyFormex is to use the file. There is
-hardly a need for file paths besides concrete paths.
+Despite the differences, there are also many similarities with
+the pathlib classes. We have tried as much as possible to use methods
+with the same name and functionality.
 
-While pyFormex is currently almost exclusively used on Linux, the Path
-class makes it rather straightforward to port it to other OSes, as all
-the path related code is concentrated in a single module.
+Because we wanted this module to be of general use, the only dependencies
+are some Python standard library modules.
 
-Despite the differences, there are also quite some similarities with
-the pathlib classes. Most of the methods are named likewise, so that
-even changing to the use of pathlib could be done inside this single
-module.
-
-Our Path class has however a lot more methods available that those of
-pathlib. Since we are not bound to pathlib, we can as well move all
-path and file related functionally into this module and extend the Path
-class with any interesting functionality that has common use.
-
-In order for this module to be of general use however, we have kept
-things that are strictly pyFormex oriented out of this module.
-
-This version is for Python3 only. See pyFormex 1.0.7 for a version that
-supports both Python2.7 and Python3.x.
-
+This version is for Python3 only. See pyFormex 1.0.7 for an older version
+(with less functionality) that supports both Python2.7 and Python3.x.
 """
 
 import os
 import shutil
 import re
+
+
+def hsortkey(s):
+    """Create a key for human sorting.
+
+    When humans sort a list of strings, they tend to interprete the
+    numerical fields as numbers and sort these parts numerically,
+    instead of using the lexicographic sorting as done by a computer.
+
+    This splits a string in digits and non-digits parts, and converts
+    the digits parts to int. The resulting list can be used to compare
+    the input strings for use in human sorting. This function can be
+    used in Python's list.sort method and in the sorted builtin function.
+
+    Parameters
+    ----------
+    s: str
+        The string for which to compute a human sorting key.
+
+    Returns
+    -------
+    list
+        A list of items which can be used in sorting methods to compare
+        two strings and sort them in a human way. The items are alternatively
+        of type str and int. There are always an uneven number of items. The
+        last item may be an empty string.
+
+    See Also
+    --------
+    hsortkey_ignore: similar, but ignores the case of the alphabetic parts
+
+    Examples
+    --------
+    >>> hsortkey('abc23def45ghi')
+    ['abc', 23, 'def', 45, 'ghi']
+    >>> hsortkey('abc23def45')
+    ['abc', 23, 'def', 45, '']
+    """
+    key = re.split(r'(\d+)', s)
+    for i in range(1, len(key), 2):
+        key[i] = int(key[i])
+    return key
+
+
+def hsortkey_ignore(s):
+    """Create a key for human sorting while ignoring case.
+
+    This is like hsortkey but ignores case.
+
+    Examples
+    --------
+    >>> hsortkey_ignore('abc23DEF45ghi')
+    ['abc', 23, 'def', 45, 'ghi']
+    """
+    key = hsortkey(s)
+    for i in range(0, len(key), 2):
+        key[i] = key[i].lower()
+    return key
+
+
+def matchAny(target, *regexps):
+    """Check whether target matches any of the regular expressions.
+
+    Parameters
+    ----------
+    target: str
+        String to match with the regular expressions.
+    *regexp: sequence of regular expressions.
+        The regular expressions to match the target string.
+
+    Returns
+    -------
+    bool
+        True, if target matches at least one of the provided regular
+        expressions. False if no matches.
+
+    Examples
+    --------
+    >>> matchAny('test.jpg', '.*[.]png', '.*[.]jpg')
+    True
+    >>> matchAny('test.jpeg', '.*[.]png', '.*[.]jpg')
+    False
+    >>> matchAny('test.jpg')
+    False
+    """
+    for r in regexps:
+        if re.match(r, target):
+            return True
+    return False
 
 
 class Path(str):
@@ -213,6 +298,8 @@ class Path(str):
     >>> Path('/var/run').is_symlink()
     True
     """
+
+    sortkey = hsortkey
 
     def __new__(self, *args):
         """Create a new Path instance"""
@@ -911,22 +998,125 @@ class Path(str):
         """
         return os.walk(self)
 
-    def scandir(self):
-        """Returns an iterator over all entries in a directory.
+    def scandir(self, types='H', pat=None):
+        """Iterate over all or some entries in a directory.
+
+        Parameters
+        ----------
+        types: str
+            A string with zero or more of the following characters limiting
+            the entries to be returned certain types:
+
+            h: a hidden path (its name is starting with a dot)
+            d: a directory path
+            f: a file path
+            s: asymlink path
+
+            The upper case of these characters are used to exclude those
+            types from the result. Thus, the default types='H' will return
+            all entries except the hidden ones.
+
+        Returns
+        -------
+        A generator for entries in the directory path. If the Path is not
+        a directory or not accessible, an exception is raised.
 
         See also
         --------
-        iterdir: yield Path objects for the entries in a directory
-        """
-        return os.scandir(self)
+        iterdir: yield Path strings for the entries in the directory
 
-    def iterdir(self):
-        """Yield Path objects of the directory contents."""
-        for child in self.scandir():
+        Examples
+        --------
+        >>> dirs = Path('/').scandir(types='Hd')
+        >>> libdirs = [e for e in dirs if e.name.startswith('lib')]
+        >>> print([e.path for e in libdirs])
+        ['/lib32', '/lib64', '/lib']
+        """
+        # TODO: In Python 3.10 use a match statement instead
+        def match(entry, c):
+            if c == 'h':
+                return entry.name[0] == '.'
+            elif c == 'd':
+                return entry.is_dir()
+            elif c == 'f':
+                return entry.is_file()
+            elif c == 's':
+                return entry.is_symlink()
+            else:
+                raise ValueError("Invalid type {c}")
+        for entry in os.scandir(self):
+            ok = True
+            for c in types:
+                lc = c.lower()
+                m = match(entry, lc)
+                ok &= m if lc == c else (not m)
+            if pat:
+                if not re.fullmatch(pat, entry.name):
+                    ok = False
+            if ok:
+                yield(entry)
+
+    def iterdir(self, *args, **kargs):
+        """Yield Path objects of the directory contents.
+
+        This is like :meth:`scandir` but returns the entries as
+        Path strings instead of plain strings.
+        """
+        for child in self.scandir(*args, **kargs):
             yield Path(child)
 
-    def dirs(self, sort=True):
+    def list(self, types='', sort=True, names=False):
+        """List the entries in a directory path.
+
+        Parameters
+        ----------
+        type: str, optional
+            A string specifying which entry types should be included
+            in the result. See :meth:`scandir`.
+        sort: callable | bool, optional
+            A callable to compute a sort key from the path name.
+            Any other value evaluating to True will use the default
+            :func:`Path.sortkey` providing case sensitive human sorting:
+            numerical parts of the path name are sorted in numerical order.
+            Any value evaluating to False leaves the list unsorted.
+        names: bool
+            If True, the names of the entries are returned as plain
+            strings. The default (False) returns the entries as Path
+            objects inside the self directory.
+
+        Returns
+        -------
+        list
+            The default is to return a sorted list of Path strings with all
+            entries of the specified types. These will thus be existing paths
+            (at the time of the call). If names=True however, the returned
+            list constains pure strings with the pure name component in the
+            self path.
+
+        Examples
+        --------
+        >>> Path('/').list('Hd')
+        [Path('/bin'), Path('/boot'), ...]
+        >>> Path('/').list('Hd', names=True)
+        ['bin', 'boot', ...]
+        """
+        if names:
+            entries = [i.name for i in self.scandir(types=types)]
+        else:
+            entries = list(self.iterdir(types=types))
+        if sort:
+            if not callable(sort):
+                sort = Path.sortkey
+            entries.sort(key=sort)
+        return entries
+
+    def dirnames(self, sort=True):
         """List the subdirectories in a directory path.
+
+        Parameters
+        ----------
+        sort: callable | bool, optional
+            Defines if and how to sort the entries. See :meth:`list`
 
         Returns
         -------
@@ -934,14 +1124,21 @@ class Path(str):
             A list of the names of all directory type entries in the
             Path. If the Path is not a directory or not accessible,
             an exception is raised.
-        """
-        dirs =[Path(i.name) for i in os.scandir(self) if i.is_dir()]
-        if sort:
-            dirs.sort()
-        return dirs
 
-    def files(self, sort=True):
+        Examples
+        --------
+        >>> Path('/').dirnames()
+        ['bin', 'boot', ...]
+        """
+        return self.list(types='Hd', sort=sort, names=True)
+
+    def filenames(self, sort=True):
         """List the files in a directory path.
+
+        Parameters
+        ----------
+        sort: callable | bool, optional
+            Defines if and how to sort the entries. See :meth:`list`
 
         Returns
         -------
@@ -950,18 +1147,16 @@ class Path(str):
             Path. If the Path is not a directory or not accessible,
             an exception is raised.
 
+        Examples
+        --------
+        >>> Path(__file__).parent.filenames()
+        [...'path.py'...]
+
         See also
         --------
         allfiles: list all files, including those in subdirectories
         """
-        files = [Path(i.name) for i in os.scandir(self) if i.is_file()]
-        if sort:
-            files.sort()
-        return files
-
-    def symlinks(self):
-        """Returns all symlinks in a drirectory."""
-        return sorted([i.name for i in os.scandir(self) if i.is_symlink()])
+        return self.list(types='Hf', sort=sort, names=True)
 
     def allfiles(self, relative=True):
         """List all the files under a directory path and its subdirectories.
@@ -989,30 +1184,34 @@ class Path(str):
             allfiles.extend([d/f for f in files])
         return allfiles
 
-    def glob(self, pattern=None, *, recursive=False):
-        """Return a list of paths matching a pathname pattern.
+    def glob(self, pattern=None, *, recursive=True):
+        """Return a list of paths matching a pattern.
 
-        For a Path including wildcards (*, ?, [], **), finds all existing
-        files (of any type, including directories) matching the Path.
-        The '**' wildcard matches all files and any number of
-        subdirectories.
+        Parameters
+        ----------
+        pattern: str, optional
+            A pattern to join to the Path to create the full search
+            pattern. The search pattern can contain \* and ? wildcards,
+            and [] character ranges, and the extended \*\* wildcard if
+            recursive is True.
+        recursive: bool
+            If True (default), match recursively. A \*\* wildcard
+            matches all existing files and all subdirectories
+            of any level. If followed by a /, it only matches
+            directories.
+            If False, \*\* behaves the same as a single \*.
 
         Returns
         -------
         list of Path
-            A sorted list of existing files matching the pattern.
+            A sorted list of existing paths matching the pattern.
 
-        Note
-        ----
+        Notes
+        -----
         This method works differently from :meth:`pathlib.Path.glob`.
-        The wildcards are part of the calling input Path and operation is
-        like that of :func:`glob.glob`.
-
-        Parameters
-        ----------
-        recursive: bool
-            If True, operation is recursive and a '**' wildcard matches
-            all files and zero or any subdirectories.
+        Wildcards can also be part of the calling Path.
+        Thus, ``Path(path).glob(pat)`` is equivalent to
+        ``(Path(path) / pat).glob()``.
 
         See Also
         --------
@@ -1028,13 +1227,14 @@ class Path(str):
         >>> (mydir / 'pa*.py').glob()
         [Path('.../pyformex/path.py')]
         >>> (mydir / '**/pa*t*.py').glob()
-        [Path('.../pyformex/plugins/partition.py')]
-        >>> (mydir / '**/pa*t*.py').glob(recursive=True)
         [Path('.../pyformex/path.py'), Path('.../pyformex/plugins/partition.py')]
+        >>> (mydir / '**/pa*t*.py').glob(recursive=False)
+        [Path('.../pyformex/plugins/partition.py')]
         """
         import glob
-        pattern = self / pattern if pattern else self
-        return sorted([Path(i) for i in glob.glob(pattern, recursive=recursive)])
+        pattern = self if pattern is None else self / pattern
+        return sorted([Path(i) for i in glob.glob(pattern, recursive=recursive)],
+                      key=Path.sortkey)
 
     def listTree(self, listdirs=False, topdown=True, sorted=False,
                  excludedirs=[], excludefiles=[],
@@ -1235,41 +1435,74 @@ class Path(str):
         return Path(os.environ['HOME'])
 
 
-def matchAny(target, *regexps):
-    """Check whether target matches any of the regular expressions.
-
-    Parameters
-    ----------
-    target: str
-        String to match with the regular expressions.
-    *regexp: sequence of regular expressions.
-        The regular expressions to match the target string.
-
-    Returns
-    -------
-    bool
-        True, if target matches at least one of the provided regular
-        expressions. False if no matches.
-
-    Examples
-    --------
-    >>> matchAny('test.jpg', '.*[.]png', '.*[.]jpg')
-    True
-    >>> matchAny('test.jpeg', '.*[.]png', '.*[.]jpg')
-    False
-    >>> matchAny('test.jpg')
-    False
-    """
-    for r in regexps:
-        if re.match(r, target):
-            return True
-    return False
-
-
 if __name__ == "__main__":
 
-    import doctest
-    os.chdir(os.path.dirname(os.path.dirname(__file__)))
-    doctest.testmod(optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
+    __version__ = '1.0'
+    mrk = '==='  # header marker string
+
+    def test():
+        import doctest
+        os.chdir(os.path.dirname(os.path.dirname(__file__)))
+        failures, tests = doctest.testmod(
+            optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
+        print(f"{mrk} Tests: {tests}; Fail: {failures} {mrk}")
+
+    def create_parser():
+        import argparse
+        __version__ = '1.0'
+        parser = argparse.ArgumentParser(
+            prog='path.py',
+            description='List directory entries',
+        )
+        def MO(*args, show_default=" (default: %(default)s)", **kargs):
+            if show_default and 'help' in kargs and 'default' in kargs:
+                kargs['help'] += show_default
+            parser.add_argument(*args, **kargs)
+
+        MO('-t', "--types", action='store', default='H',
+           help="Select the entry types.")
+        MO('-p', "--pattern", action="store",
+           help="Name pattern to match.")
+        MO("--version", action='version', version=f"path.py {__version__}",
+           help="Show the version and exit.")
+        MO("--test", action="store_true",
+           help="Run the tests and exit.")
+        MO('-v', "--verbose", action="store", type=int, default=2,
+           help="Set the verbosity level.")
+        MO("path", action="store", nargs='*', default=[''],
+           help="Directory path(s) to list the contents of.")
+        return parser
+
+    def show_list(options):
+        tcnt = 0
+        for path in options.path:
+            if options.verbose > 1:
+                print(f"{mrk} Path: {path} {mrk}")
+            out = sorted(Path(path).scandir(types=options.types,
+                                            pat=options.pattern),
+                         key=lambda e: Path.sortkey(e.name))
+            cnt = len(out)
+            if options.verbose > 0:
+                for e in out:
+                    print(f"{e.name}{'/' if e.is_dir() else ''}")
+            if options.verbose > 1:
+                print(f"{mrk} Total: {cnt} {mrk}")
+            tcnt += cnt
+        if len(options.path) > 1:
+            if options.verbose > 1:
+                print(f"{mrk} Grand total: {tcnt} {mrk}")
+
+    def main():
+        import sys
+        parser = create_parser()
+        options = parser.parse_args(sys.argv[1:])
+        if options.verbose > 2:
+            print(options)
+        if options.test:
+            test()
+        else:
+            show_list(options)
+
+    main()
 
 # End

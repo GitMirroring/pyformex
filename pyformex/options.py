@@ -62,7 +62,6 @@ def createParser():
         #formatter_class=argparse.ArgumentDefaultsHelpFormatter,
         add_help=False,  # Because we do not want to exit here on help!
     )
-    # String to add to help text to display default
     def MO(*args, show_default=" (default: %(default)s)", **kargs):
         """Add_argument with automatic showing of default in the help.
 

@@ -57,7 +57,7 @@ PDB = None
 feresult_base = 'FeResult'
 feresults = [k for k in pf.PF.keys() if k.startswith(feresult_base)]
 if feresults:
-    name = utils.hsorted(feresults)[-1]
+    name = sorted(feresults, key=Path.sortkey)[-1]
 else:
     name = feresult_base
 
