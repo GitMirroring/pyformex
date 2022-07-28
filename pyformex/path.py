@@ -1028,9 +1028,8 @@ class Path(str):
         Examples
         --------
         >>> dirs = Path('/').scandir(types='Hd')
-        >>> libdirs = [e for e in dirs if e.name.startswith('lib')]
-        >>> print([e.path for e in libdirs])
-        ['/lib32', '/lib64', '/lib']
+        >>> print(sorted(d.path for d in dirs if d.name.startswith('b')))
+        ['/bin', '/boot']
         """
         # TODO: In Python 3.10 use a match statement instead
         def match(entry, c):
