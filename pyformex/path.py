@@ -1027,9 +1027,9 @@ class Path(str):
 
         Examples
         --------
-        >>> dirs = Path('/').scandir(types='Hd')
-        >>> print(sorted(d.path for d in dirs if d.name.startswith('b')))
-        ['/bin', '/boot']
+        >>> rootdirs = Path('/').scandir(types='Hd')
+        >>> '/bin' in (d.path for d in rootdirs if d.name.startswith('b'))
+        True
         """
         # TODO: In Python 3.10 use a match statement instead
         def match(entry, c):
