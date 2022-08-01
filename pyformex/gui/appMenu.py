@@ -340,7 +340,7 @@ class AppMenu(menu.Menu):
 
     def loadSubmenus(self, dirs=[]):
         if not dirs:
-            dirs = self.dir.dirs()
+            dirs = self.dir.dirnames()
         for d in dirs:
             if d[0] not in '._':  # skip hidden and private dirs
                 m = AppMenu(d, self.dir / d, mode=self.mode, ext=self.ext,
@@ -350,7 +350,7 @@ class AppMenu(menu.Menu):
 
     def getFiles(self):
         """Get a list of scripts in self.dir"""
-        files = [f for f in self.dir.files() if f[0] not in '._']
+        files = [f for f in self.dir.filenames() if f[0] not in '._']
         if self.ext:
             filtr = lambda s: s.endswith(self.ext)
             n = len(self.ext)

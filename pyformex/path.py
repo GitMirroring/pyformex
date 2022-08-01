@@ -37,9 +37,11 @@ our own instead:
   class (Path) that does it all.
 - Despite nearly all OSes implementing paths as strings, Python's
   pathlib.Path is not a string (str), and this creates a lot of problems
-  for transforming a program to the use of pathlib.Path.
-- By contrast, our Path class is subclassed  Python's :class:`str`.
-  This was seen as a requirement, as it was developed for pyFormex
+  for transforming a program to the use of pathlib.Path. All file related
+  functions and methods need to be changed to accept str as well as
+  pathlib.Path as arguments.
+- By contrast, our Path class is subclassed from Python's :class:`str`.
+  This was set forward as a requirement, as it was developed for pyFormex
   (https://pyformex.org), which does a lot of string manipulations on
   file paths, and uses a lot of external libraries using strings for
   paths. In initially we tried to use pathlib, but the constant switching
@@ -82,6 +84,8 @@ def hsortkey(s):
     the digits parts to int. The resulting list can be used to compare
     the input strings for use in human sorting. This function can be
     used in Python's list.sort method and in the sorted builtin function.
+    This version also splits the string at the last occurring dot, and
+    makes sure that a numeric part before the dot is sorted after the
 
     Parameters
     ----------
@@ -93,7 +97,7 @@ def hsortkey(s):
     list
         A list of items which can be used in sorting methods to compare
         two strings and sort them in a human way. The items are alternatively
-        of type str and int. There are always an uneven number of items. The
+        of type str and int. There are always an odd number of items. The
         last item may be an empty string.
 
     See Also
@@ -106,8 +110,21 @@ def hsortkey(s):
     ['abc', 23, 'def', 45, 'ghi']
     >>> hsortkey('abc23def45')
     ['abc', 23, 'def', 45, '']
+    >>> hsortkey('abc.def')
+    ['abc', -1, 'def']
+    >>> hsortkey('abc23.def')
+    ['abc', 23, '', -1, 'def']
+    >>> sorted(['.b', '0b', '.0b', '_b', 'Ab', 'ab'], key=hsortkey)
+    ['.0b', '.b', '0b', 'Ab', '_b', 'ab']
+    >>> sorted(['a', 'ab', 'a.b', 'a1.b', 'a2.b', 'a10.b'])
+    ['a', 'a.b', 'a1.b', 'a10.b', 'a2.b', 'ab']
+    >>> sorted(['a', 'ab', 'a.b', 'a1.b', 'a2.b', 'a10.b'], key=hsortkey)
+    ['a', 'a.b', 'a1.b', 'a2.b', 'a10.b', 'ab']
     """
-    key = re.split(r'(\d+)', s)
+    t = s.split('.', maxsplit=1)
+    key = re.split(r'(\d+)', t[0])
+    if len(t) > 1:
+        key = key + [-1] + re.split(r'(\d+)', t[1])
     for i in range(1, len(key), 2):
         key[i] = int(key[i])
     return key
@@ -155,7 +172,7 @@ def matchAny(target, *regexps):
     False
     """
     for r in regexps:
-        if re.match(r, target):
+        if re.fullmatch(r, target):
             return True
     return False
 
@@ -246,6 +263,14 @@ class Path(str):
     pathlib: drive, root, anchor, suffixes
 
 
+    Attributes
+    ----------
+    sortkey: callable
+        This class attribute is a callable used as the key in sorting file
+        names. The default is set to :func:`path.hsortkey`, but it can be
+        changed in case the user want to have another sorting method by
+        default. Setting it to None will use lexical sorting.
+
     Examples
     --------
     >>> Path('/a/b')
@@ -300,6 +325,16 @@ class Path(str):
     """
 
     sortkey = hsortkey
+
+    # @property
+    # @classmethod
+    # def sortkey(clas):
+    #     return clas._sortkey
+    # @sortkey.setter
+    # @classmethod
+    # def sortkey(clas, key):
+    #     _sortkey = key
+
 
     def __new__(self, *args):
         """Create a new Path instance"""
@@ -506,19 +541,45 @@ class Path(str):
         """Return True if the Path exists and is a directory"""
         return os.path.isdir(self)
 
+    def is_readable_dir(self):
+        """Return True if the Path exists and is a readable directory"""
+        return (os.path.isdir(self) and
+                os.access(self, os.R_OK | os.X_OK))
+
     def is_writable_dir(self):
         """Return True if the Path exists and is a writable directory"""
-        return os.path.isdir(self) and os.access(
-            self, os.R_OK | os.W_OK | os.X_OK)
+        return (os.path.isdir(self) and
+                os.access(self, os.R_OK | os.W_OK | os.X_OK))
 
     def is_file(self):
         """Return True if the Path exists and is a file"""
         return os.path.isfile(self)
 
+    def is_readable_file(self):
+        """Return True if the Path exists and is a readable file"""
+        return (os.path.isfile(self) and
+                os.access(self, os.R_OK))
+
     def is_writable_file(self):
         """Return True if the Path exists and is a writable directory"""
-        return os.path.isfile(self) and os.access(
-            self, os.R_OK | os.W_OK)
+        return (os.path.isfile(self) and
+                os.access(self, os.R_OK | os.W_OK))
+
+    def is_readable(self):
+        """Return True if the Path exists and is readable (dir or file)"""
+        perm = os.R_OK
+        if self.is_dir():
+            perm |= os.X_OK
+        res = os.access(self, perm)
+        print(f"{self} is readable: {res}")
+        return res
+
+    def is_writable(self):
+        """Return True if the Path is writable (dir or file)"""
+        perm = os.R_OK | os.W_OK
+        if self.is_dir():
+            perm |= os.X_OK
+        return os.access(self, perm)
 
     def is_symlink(self):
         """Return True if the Path exists and is a symlink"""
@@ -990,15 +1051,28 @@ class Path(str):
         with self.open('w', encoding=encoding, errors=errors) as f:
             return f.write(text)
 
-    def walk(self):
-        """Recursively walk through a directory.
+    def read_lines(self, encoding=None, errors=None):
+        """Open the file in text mode, read line by line, and close the file."""
+        with self.open(mode='r', encoding=encoding, errors=errors) as f:
+            for line in f:
+                yield line.strip('\n')
 
-        This walks top-down through the directory, yielding tuples
-        ``root, dirs, files``, like :func:`os.walk`.
+    def write_lines(self, lines, end='\n', encoding=None, errors=None):
+        """Open the file in text mode, write lines it, and close the file.
+
+        Examples
+        --------
+        >>> p = Path('my_text_file1')
+        >>> p.write_lines(['line 1', 'line 2'])
+        >>> for line in p.read_lines(): print(line)
+        line 1
+        line 2
         """
-        return os.walk(self)
+        with self.open('w', encoding=encoding, errors=errors) as f:
+            for line in lines:
+                f.write(line+end)
 
-    def scandir(self, types='H', pat=None):
+    def scandir(self, types='H', pat=None, glob=None):
         """Iterate over all or some entries in a directory.
 
         Parameters
@@ -1010,7 +1084,7 @@ class Path(str):
             h: a hidden path (its name is starting with a dot)
             d: a directory path
             f: a file path
-            s: asymlink path
+            s: a symlink path
 
             The upper case of these characters are used to exclude those
             types from the result. Thus, the default types='H' will return
@@ -1032,7 +1106,7 @@ class Path(str):
         True
         """
         # TODO: In Python 3.10 use a match statement instead
-        def match(entry, c):
+        def match_type(entry, c):
             if c == 'h':
                 return entry.name[0] == '.'
             elif c == 'd':
@@ -1042,13 +1116,18 @@ class Path(str):
             elif c == 's':
                 return entry.is_symlink()
             else:
-                raise ValueError("Invalid type {c}")
+                raise ValueError(f"Invalid type {c}")
+        if glob:
+            import fnmatch
+            pat = fnmatch.translate(glob)
         for entry in os.scandir(self):
             ok = True
             for c in types:
                 lc = c.lower()
-                m = match(entry, lc)
+                m = match_type(entry, lc)
                 ok &= m if lc == c else (not m)
+                if not ok:
+                    break
             if pat:
                 if not re.fullmatch(pat, entry.name):
                     ok = False
@@ -1064,12 +1143,12 @@ class Path(str):
         for child in self.scandir(*args, **kargs):
             yield Path(child)
 
-    def list(self, types='', sort=True, names=False):
-        """List the entries in a directory path.
+    def list(self, types='', sort=True, include=(), exclude=()):
+        r"""List the entries in a directory path.
 
         Parameters
         ----------
-        type: str, optional
+        types: str, optional
             A string specifying which entry types should be included
             in the result. See :meth:`scandir`.
         sort: callable | bool, optional
@@ -1078,38 +1157,53 @@ class Path(str):
             :func:`Path.sortkey` providing case sensitive human sorting:
             numerical parts of the path name are sorted in numerical order.
             Any value evaluating to False leaves the list unsorted.
-        names: bool
-            If True, the names of the entries are returned as plain
-            strings. The default (False) returns the entries as Path
-            objects inside the self directory.
+        include: :term:`re` or tuple of re
+            Regular expression(s) for entry names to include in the list.
+            Entries will be included if they match any of the re's.
+        exclude: :term:`re` or tuple of re
+            Regular expression(s) for entry names to exclude from the list.
+            Entries will be excluded if they match any of the re's.
+            Exclude matching is done after the include matching, so if both
+            are provided and an entry maches both an include and an exclude re,
+            it will not be included in the output list.
 
         Returns
         -------
-        list
-            The default is to return a sorted list of Path strings with all
-            entries of the specified types. These will thus be existing paths
-            (at the time of the call). If names=True however, the returned
-            list constains pure strings with the pure name component in the
-            self path.
+        list of str
+            List of the names of the entries that are of the specified types
+            and match the include and exclude patterns, if provided.
+
+        Notes
+        -----
+        The include and exclude patters are Python regular expressions (re)
+        and the matches are done with re.fullmatch, thus the entire entry
+        name needs to match the re. Thus, to get all Python sourec files,
+        use ``include=r'.*\.py'``. Glob style file patterns can be translated
+        to re's with :func:`fnmatch.translate`.
 
         Examples
         --------
-        >>> Path('/').list('Hd')
-        [Path('/bin'), Path('/boot'), ...]
-        >>> Path('/').list('Hd', names=True)
-        ['bin', 'boot', ...]
+        >>> Path('/').list('Hd', include='.*bin')
+        ['bin', 'sbin']
+        >>> Path('/').list('Hd', include='b.*', exclude='bu.*')
+        ['bin', 'boot']
         """
-        if names:
-            entries = [i.name for i in self.scandir(types=types)]
-        else:
-            entries = list(self.iterdir(types=types))
+        entries = [i.name for i in self.scandir(types=types)]
+        if include:
+            if isinstance(include, (str, bytes)):
+                include = (include, )
+            entries = [e for e in entries if matchAny(e, *include)]
+        if exclude:
+            if isinstance(exclude, (str, bytes)):
+                exclude = (exclude, )
+            entries = [e for e in entries if not matchAny(e, *exclude)]
         if sort:
             if not callable(sort):
                 sort = Path.sortkey
             entries.sort(key=sort)
         return entries
 
-    def dirnames(self, sort=True):
+    def dirnames(self, types='Hd', sort=True):
         """List the subdirectories in a directory path.
 
         Parameters
@@ -1126,12 +1220,14 @@ class Path(str):
 
         Examples
         --------
-        >>> Path('/').dirnames()
+        >>> Path('/').dirnames(types='H')
         ['bin', 'boot', ...]
         """
-        return self.list(types='Hd', sort=sort, names=True)
+        if 'd' not in types:
+            types += 'd'
+        return self.list(types=types, sort=sort)
 
-    def filenames(self, sort=True):
+    def filenames(self, types='Hf', sort=True):
         """List the files in a directory path.
 
         Parameters
@@ -1148,43 +1244,192 @@ class Path(str):
 
         Examples
         --------
-        >>> Path(__file__).parent.filenames()
+        >>> Path(__file__).parent.filenames(types='H')
         [...'path.py'...]
 
         See also
         --------
         allfiles: list all files, including those in subdirectories
         """
-        return self.list(types='Hf', sort=sort, names=True)
+        if 'f' not in types:
+            types += 'f'
+        return self.list(types=types, sort=sort)
 
-    def allfiles(self, relative=True):
-        """List all the files under a directory path and its subdirectories.
+    def walk(self, *, sort=True, dtypes='HSd', ftypes='HSf',
+             includedir=(), excludedir=(), includefile=(), excludefile=(),
+             mindepth=0, maxdepth=-1, onerror=None,
+             ):
+        """Recursively walk through a directory.
+
+        This walks top-down through the directory, yielding tuples
+        ``root, dirs, files``, like :func:`os.walk`.
+
+        Regular expressions can be provided to exclude or include only
+        some specific directories or files.
+
+        Parameters
+        ----------
+        sort: callable | bool, optional
+            Defines if and how to sort the entries. See :meth:`list`
+        dtypes: str, optional
+            A string specifying which directory entry types should be included
+            in the result. See :meth:`scandir`. The string should at least
+            contain a 'd'. The default 'HSd' will not include hidden directories
+            nor follow symlinked directories.
+        ftypes: str, optional
+            A string specifying which directory entry types should be included
+            in the result. See :meth:`scandir`. The string should at least
+            contain a 'f'. The default 'HSf' will not include hidden files
+            nor symlinked files.
+        excludedir: :term:`re` or tuple of re's
+            Regular expression(s) for dirnames to exclude from the tree scan.
+        excludefile: :term:`re`
+            Regular expression(s) for filenames to exclude from the file list.
+        includedir: :term:`re` or tuple of re's, optional
+            Regular expression(s) for dirnames to include in the tree scan.
+        includefile: :term:`re`
+            Regular expression(s) for filenames to include in the file list.
+        maxdepth: int, optional
+            The maximum number of directory levels to descend. If < 0, descend
+            all the way.
+        onerror: callable, optional
+            Exception handler that will be called when the walk fails to access
+            some path. The callable is passed the exception and if it returns,
+            the path causing the exception is skipped. Providing a do nothing
+            function will just silently ignore the exceptions. If not provided,
+            the exception is raised.
+
+        Returns
+        -------
+        generator
+            A generator for walking through a directory top down.
+            The generator yields tuple (root, dirs, files) just like
+            :func:`os.walk`, but the items returned can be restricted by many
+            parameters.
+
+        Notes
+        -----
+        Include patterns are applied before exclude patterns.
+        If neither exclude nor include patterns are provided,
+        all subdirectories are scanned and all files are reported.
+        If only exclude patterns are provided, all directories and files
+        except those matching any of the exclude patterns.
+        If only include patterns are provided, only those matching at least
+        one of the patterns are included.
+        If both exclude and include patterns are provided, items are only
+        listed if they match at least one of the include patterns but none
+        of the exclude patterns.
+
+        Directories where the user has no access permissions are silently
+        skipped.
+        """
+        try:
+            dirs = self.list(types=dtypes, sort=sort,
+                             include=includedir, exclude=excludedir)
+            if mindepth <= 0:
+                yield self, dirs, self.list(
+                    types=ftypes, sort=sort,
+                    include=includefile, exclude=excludefile)
+        except Exception as e:
+            dirs = []
+            if callable(onerror):
+                onerror(e)
+            else:
+                raise e
+        if maxdepth == 0:
+            return
+        for d in dirs:
+            for res in (self / d).walk(
+                    sort=sort, dtypes=dtypes, ftypes=ftypes,
+                    includedir=includedir, excludedir=excludedir,
+                    includefile=includefile, excludefile=excludefile,
+                    maxdepth=maxdepth-1, mindepth=mindepth-1, onerror=onerror):
+                yield res
+
+    def walkTree(self, relative=False, include=[], exclude=[],
+                 **kargs):
+        """Generate a tree of directories and files under a directory path.
+
+        This is like walk, but yields (dirpath, files) tuples and provides
+        some extra options.
 
         Parameters
         ----------
         relative: bool
-            If True (default), the returned Paths are relative to self.
-            If set False, the returned paths will start with self.
+            If True, the reported dirpath is relative to self,
+            else it is relative to the current directory from
+            where the function is called.
+        include: :term:`re` or tuple of re
+            Regular expression(s) for files to be included in the list.
+            Files will be included if their path matches any of the re's.
+            If not provided, all files will be included.
+        exclude: :term:`re` or tuple of re
+            Regular expression(s) for files to be excluded from the list.
+            Entries will be excluded if their path matches any of the re's.
+            Exclude matching is done after the include matching, so if both
+            are provided and an file maches both an include and an exclude re,
+            it will not be included in the output list.
+        **kargs: any of the arguments of :meth:`walk` can be provided.
 
         Returns
         -------
-        list of Path
-            A list of the names of all file type entries under the
-            Path. If the Path is not a directory or not accessible,
-            an exception is raised.
-
-        See also
-        --------
-        files: list all files that are directly in the Path
+        generator
+            A generator for walking through a directory top down.
+            The generator yields tuples (dirpath, files).
         """
+        for root, dirs, files in self.walk(**kargs):
+            dirname = root.relative_to(self) if relative else root
+            files = [dirname / f for f in files]
+            if include:
+                if isinstance(include, (str, bytes)):
+                    include = (include, )
+                files = [f for f in files if matchAny(f, *include)]
+            if exclude:
+                if isinstance(exclude, (str, bytes)):
+                    exclude = (exclude, )
+                files = [f for f in files if not matchAny(f, *exclude)]
+            yield dirname, files
+
+    def listTree(self, relative=False, include=[], exclude=[],
+                 **kargs):
+        """List files under a directory path recursively.
+
+        Parameters
+        ----------
+        relative: bool
+            If True, the reported filenames are relative to self,
+            else, they are relative to the current directory from
+            where the function is called.
+        include: :term:`re` or tuple of re
+            Regular expression(s) for files to be included in the list.
+            Files will be included if their path matches any of the re's.
+        exclude: :term:`re` or tuple of re
+            Regular expression(s) for files to be excluded from the list.
+            Entries will be excluded if their path matches any of the re's.
+            Exclude matching is done after the include matching, so if both
+            are provided and an file maches both an include and an exclude re,
+            it will not be included in the output list.
+        """
+        # remove some undocumented parameters
+        kargs.pop('symlinks', None)
+        kargs.setdefault('sort', kargs.pop('sorted', True))
         allfiles = []
-        for root, dirs, files in self.walk():
+        for root, dirs, files in self.walk(**kargs):
             d = root.relative_to(self) if relative else root
-            allfiles.extend([d/f for f in files])
+            files = [d/f for f in files]
+            if include:
+                if isinstance(include, (str, bytes)):
+                    include = (include, )
+                files = [f for f in files if matchAny(f, *include)]
+            if exclude:
+                if isinstance(exclude, (str, bytes)):
+                    exclude = (exclude, )
+                files = [f for f in files if not matchAny(f, *exclude)]
+            allfiles.extend(files)
         return allfiles
 
     def glob(self, pattern=None, *, recursive=True):
-        """Return a list of paths matching a pattern.
+        r"""Return a list of paths matching a pattern.
 
         Parameters
         ----------
@@ -1234,97 +1479,6 @@ class Path(str):
         pattern = self if pattern is None else self / pattern
         return sorted([Path(i) for i in glob.glob(pattern, recursive=recursive)],
                       key=Path.sortkey)
-
-    def listTree(self, listdirs=False, topdown=True, sorted=False,
-                 excludedirs=[], excludefiles=[],
-                 includedirs=[], includefiles=[], symlinks=True):
-        """List recursively all files matching some regular expressions.
-
-        This scans a directory tree for all files matching specified
-        regular expressions.
-
-        Parameters
-        ----------
-        listdirs: bool
-            If True, matching directories are listed as well. The default
-            is to only list files.
-        topdown: bool
-            If True (default) the directories are scanned top down, and files
-            are listed in that order.
-        sorted: bool
-            If True, directories on the same level and files within a
-            directory, will be sorted. The default is to treat items on the
-            same level in an undefined order.
-        excludedirs: :term:`re` or list of re's
-            Regular expression(s) for dirnames to exclude from the tree scan.
-        excludefiles: :term:`re`
-            Regular expression(s) for filenames to exclude from the file list.
-        includedirs: :term:`re` or list of re's, optional
-            Regular expression(s) for dirnames to include in the tree scan.
-        includefiles: :term:`re`
-            Regular expression(s) for filenames to include in the file list.
-        symlinks: bool
-            If True, symlinks are included in the listed results. If False,
-            symlinks are removed.
-
-        Returns
-        -------
-        list of str
-            The list of all existing file names (and possibly directory names)
-            under the Path that satisfy the provided patterns. An exception
-            is raised if the Path is not an existing directory.
-
-        Notes
-        -----
-        If neither exclude nor include patterns are provided,
-        all subdirectories are scanned and all files are reported.
-        If only exclude patterns are provided, all directories and files
-        except those matching any of the exclude patterns.
-        If only include patterns are provided, only those matching at least
-        on of the patterns are included.
-        If both exclude and include patterns are provided, items are only
-        listed if they match at least one of the include patterns but none
-        of the exclude patterns
-
-        The use of ``excludedirs`` and/or ``includedirs`` forces top down
-        handling.
-
-        """
-        def force_list(s):
-            """Force a parameter to be a sequence (if it is a string"""
-            return (s,) if isinstance(s, (str, bytes)) else s
-
-        excludedirs = force_list(excludedirs)
-        includedirs = force_list(includedirs)
-        excludefiles = force_list(excludefiles)
-        includefiles = force_list(includefiles)
-        filelist = []
-        if excludedirs or includedirs:
-            topdown = True
-        for root, dirs, files in os.walk(self, topdown=topdown):
-            if sorted:
-                dirs.sort()
-                files.sort()
-            if excludedirs:
-                remove = [d for d in dirs if matchAny(d, *excludedirs)]
-                for d in remove:
-                    dirs.remove(d)
-            if includedirs:
-                remove = [d for d in dirs if not matchAny(d, *includedirs)]
-                for d in remove:
-                    dirs.remove(d)
-            if listdirs and topdown:
-                filelist.append(root)
-            if excludefiles:
-                files = [f for f in files if not matchAny(f, *excludefiles)]
-            if includefiles:
-                files = [f for f in files if matchAny(f, *includefiles)]
-            filelist.extend([root/f for f in files])
-            if listdirs and not topdown:
-                filelist.append(root)
-        if not symlinks:
-            filelist = [f for f in filelist if not os.path.islink(f)]
-        return filelist
 
     def filetype(self, compressed=['.gz', '.bz2']):
         """Return a normalized file type based on the filename suffix.
@@ -1436,72 +1590,9 @@ class Path(str):
 
 if __name__ == "__main__":
 
-    __version__ = '1.0'
-    mrk = '==='  # header marker string
-
-    def test():
-        import doctest
-        os.chdir(os.path.dirname(os.path.dirname(__file__)))
-        failures, tests = doctest.testmod(
-            optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
-        print(f"{mrk} Tests: {tests}; Fail: {failures} {mrk}")
-
-    def create_parser():
-        import argparse
-        __version__ = '1.0'
-        parser = argparse.ArgumentParser(
-            prog='path.py',
-            description='List directory entries',
-        )
-        def MO(*args, show_default=" (default: %(default)s)", **kargs):
-            if show_default and 'help' in kargs and 'default' in kargs:
-                kargs['help'] += show_default
-            parser.add_argument(*args, **kargs)
-
-        MO('-t', "--types", action='store', default='H',
-           help="Select the entry types.")
-        MO('-p', "--pattern", action="store",
-           help="Name pattern to match.")
-        MO("--version", action='version', version=f"path.py {__version__}",
-           help="Show the version and exit.")
-        MO("--test", action="store_true",
-           help="Run the tests and exit.")
-        MO('-v', "--verbose", action="store", type=int, default=2,
-           help="Set the verbosity level.")
-        MO("path", action="store", nargs='*', default=[''],
-           help="Directory path(s) to list the contents of.")
-        return parser
-
-    def show_list(options):
-        tcnt = 0
-        for path in options.path:
-            if options.verbose > 1:
-                print(f"{mrk} Path: {path} {mrk}")
-            out = sorted(Path(path).scandir(types=options.types,
-                                            pat=options.pattern),
-                         key=lambda e: Path.sortkey(e.name))
-            cnt = len(out)
-            if options.verbose > 0:
-                for e in out:
-                    print(f"{e.name}{'/' if e.is_dir() else ''}")
-            if options.verbose > 1:
-                print(f"{mrk} Total: {cnt} {mrk}")
-            tcnt += cnt
-        if len(options.path) > 1:
-            if options.verbose > 1:
-                print(f"{mrk} Grand total: {tcnt} {mrk}")
-
-    def main():
-        import sys
-        parser = create_parser()
-        options = parser.parse_args(sys.argv[1:])
-        if options.verbose > 2:
-            print(options)
-        if options.test:
-            test()
-        else:
-            show_list(options)
-
-    main()
+    import doctest
+    failures, tests = doctest.testmod(
+        optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
+    print(f"Testing path.py: Tests: {tests}; Failures: {failures}")
 
 # End

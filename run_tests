@@ -16,10 +16,21 @@ Runs the specified sets of pyFormex tests. Available tests:
 EOF
 }
 
+lib() {
+    make lib3
+}
+
 version() {
     python3 --version
-    pyformex/pyformex --whereami
-    pyformex/pyformex --detect
+    pyformex/pyformex -D --version
+    pyformex/pyformex -D --whereami
+    pyformex/pyformex -D --detect
+}
+
+import() {
+    pwd
+    export PYTHONPATH=$(pwd)
+    python3 test_import.py
 }
 
 # run doctests
@@ -38,6 +49,10 @@ doctest() {
     	echo "Invalid outcome of doctests"
     	exit 1
     fi
+}
+
+installall() {
+    ./install.sh all
 }
 
 # run pytests
@@ -65,5 +80,6 @@ all() {
 
 # Execute the specified tests
 for arg in "$@"; do
+    echo "=== run_tests $arg ==="
     $arg
 done

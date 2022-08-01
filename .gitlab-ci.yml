@@ -14,7 +14,7 @@ test:
   stage: test
   script:
     - bash apt_install_deps
-    - bash run_tests version doctest pytest
+    - bash run_tests lib import version doctest pytest
 
 test_debian_10:
   extends: test

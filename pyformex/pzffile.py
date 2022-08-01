@@ -232,10 +232,9 @@ def split_format_1_0(contents):
         }
 
 
-
 def convert_files_1_0(tmpdir):
     """Convert files from 1.0 format to 2.0"""
-    for name in tmpdir.files():
+    for name in tmpdir.filenames():
         if name.startswith('__'):
             # system file: should be skipped
             continue
@@ -850,7 +849,7 @@ class PzfFile:
         """
         path = Path(path)
         if files is None:
-            files = path.allfiles()
+            files = path.listTree()
         with zipfile.ZipFile(self.filename, 'w') as zipf:
             self.write_metadata(zipf, compress)
             for f in files:

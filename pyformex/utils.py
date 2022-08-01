@@ -985,20 +985,19 @@ def sourceFiles(relative=False, symlinks=True, extended=False):
         dirs as well.
     """
     path = pf.cfg['pyformexdir']
+    ftypes = 'Hf' if symlinks else 'HSf'
     if relative:
         path = path.relative_to(Path.cwd())
     files = path.listTree(
-        listdirs=False, sorted=True, includedirs=pf.cfg['sourcedirs'],
-        includefiles=['.*[.]py$', 'pyformexrc'],
-        excludefiles=['[.].*'],  # exclude hidden files, like autobackups
-        symlinks=symlinks)
+        includedir=pf.cfg['sourcedirs'],
+        includefile=[r'.*\.py', 'pyformexrc'],
+        ftypes=ftypes)
     if extended:
         searchdirs = [Path(i[1]) for i in pf.cfg['appdirs'] + pf.cfg['scriptdirs']]
         for path in set(searchdirs):
             if path.exists():
                 files += path.listTree(
-                    listdirs=False, sorted=True,
-                    includefiles=['.*[.]py$'], symlinks=symlinks)
+                    includefile=[r'.*\.py'], ftypes=ftypes)
     return files
 
 
@@ -2934,11 +2933,11 @@ def mtime(fn):
 
 @deprecated_by('utils.listDirs', 'Path.dirs')
 def listDirs(path):
-    return Path(path).dirs()
+    return Path(path).dirnames()
 
 @deprecated_by('utils.listFiles', 'Path.files')
 def listFiles(path):
-    return Path(path).files()
+    return Path(path).filenames()
 
 @deprecated_by('utils.splitFilename', 'Path')
 def splitFilename(path, *args, **kargs):

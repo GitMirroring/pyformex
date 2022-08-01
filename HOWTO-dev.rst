@@ -828,12 +828,6 @@ you can run pyFormex. The `git st` says::
 In the file, you will find the conflicting parts marked by markers such
 as the following::
 
-  <<<<<<< Updated upstream
-      Lines that were changed upstream and pulled in
-  =======
-      Lines that were changed in the local (stashed away) version
-  >>>>>>> Stashed changes
-
 In this case the stashed changes were wrong, so I just restored the checkout
 version::
 

@@ -30,104 +30,24 @@
 This script creates the list of files to be included in
 the pyFormex source distribution.
 """
-import os,re
+from importlib.machinery import SourceFileLoader
+path = SourceFileLoader("path","pyformex/path.py").load_module()
+from path import Path
+def listTree(path, *args, **kargs):
+    return Path(path).listTree(*args, **kargs)
 
-def prefixFiles(prefix,files):
-    """Prepend a prefix to a list of filenames."""
-    return [ os.path.join(prefix,f) for f in files ]
-
-def matchMany(regexps,target):
-    """Return multiple regular expression matches of the same target string."""
-    return [re.match(r,target) for r in regexps]
-
-
-def matchCount(regexps,target):
-    """Return the number of matches of target to regexps."""
-    return len([ m for m in matchMany(regexps,target) if m ])
-
-
-def matchAny(regexps,target):
-    """Check whether target matches any of the regular expressions."""
-    return matchCount(regexps,target) > 0
-
-
-def matchNone(regexps,target):
-    """Check whether targes matches none of the regular expressions."""
-    return matchCount(regexps,target) == 0
-
-
-def listTree(path,listdirs=False,topdown=True,sorted=True,excludedir=[],excludefile=[],excludepath=[],includedir=[],includefile=[],includepath=[],filtr=None):
-    """List all files in path.
-
-    If ``dirs==False``, directories are not listed.
-    By default the tree is listed top down and entries in the same directory
-    are unsorted.
-
-    `exludedir`, `excludefile`, `excludepath` are lists of regular expressions
-    with dirnames, resp. filenames, resp. path names to exclude from the result.
-
-    `includedir`, `includefile`, `includepath` can be given to include only the
-    directories, resp. files, resp. paths  matching any of those patterns.
-
-    The filters are applied in the following order: excludedir, includedir,
-    excludefile, includefile, excludepath, includepath.
-
-    Note that 'excludedirs' and 'includedirs' force top down handling.
-    """
-    filelist = []
-    if excludedir or includedir:
-        topdown = True
-    for root, dirs, files in os.walk(path, topdown=topdown):
-        if sorted:
-            dirs.sort()
-            files.sort()
-        if excludedir:
-            remove = [ d for d in dirs if matchAny(excludedir,d) ]
-            for d in remove:
-                dirs.remove(d)
-        if includedir:
-            remove = [ d for d in dirs if not matchAny(includedir,d) ]
-            for d in remove:
-                dirs.remove(d)
-        if listdirs and topdown:
-            filelist.append(root)
-        if excludefile:
-            files = [ f for f in files if not matchAny(excludefile,f) ]
-        if includefile:
-            files = [ f for f in files if matchAny(includefile,f) ]
-        files = prefixFiles(root,files)
-        if excludepath:
-            files = [ f for f in files if not matchAny(excludepath,f) ]
-        if includepath:
-            files = [ f for f in files if matchAny(includepath,f) ]
-        filelist.extend(files)
-        if listdirs and not topdown:
-            filelist.append(root)
-    if filtr:
-        filelist = [ f for f in filelist if filtr(f) ]
-    return filelist
-
-
-# pyFormex documentation (installed in the pyformex tree)
-SPHINX_DIR = 'pyformex/sphinx'
-DOC_FILES = []
-# DOC_FILES += listTree(
-#     SPHINX_DIR, excludedir=['_build', '__pycache__'],
-#     excludepath=[f'{SPHINX_DIR}/ref/.*\.rst',
-#                  f'{SPHINX_DIR}/pyformex\.help',
-#                  f'{SPHINX_DIR}/static/.*\.png'
-#     ])
-DOC_FILES += listTree('pyformex/doc/html',)
-DOC_FILES += listTree(
-    'pyformex/doc',
-    excludedir=['dutch','doctree'],
+# pyFormex documentation files
+DOC_FILES = listTree(
+    'pyformex/doc', maxdepth=0, ftypes='f',
     includefile=[
         'README.rst',
         'Description',
         'LICENSE',
         'ReleaseNotes',
-        ],
-    )
+    ],
+) + listTree(
+    'pyformex/doc/html', ftypes='f',
+)
 
 
 # pyFormex data files (installed in the pyformex tree)
@@ -159,23 +79,14 @@ DATA_FILES = listTree(
         'world\.jpg',
         'xtk_xdat\.gui\.js',
         ],
-) + listTree(
-    'pyformex/scripts',
-) + listTree(
-    'pyformex/glsl',
-    includefile=[
-        '.*\.c',
-    ],
-) + listTree(
-    'pyformex/fonts',
-    includefile=[
-        '.*\.png',
-    ],
+) + listTree('pyformex/scripts',
+) + listTree('pyformex/glsl', ftypes='f', includefile=['.*\.c',],
+) + listTree('pyformex/fonts', includefile=['.*\.png',],
 )
 
 # scripts to install extra programs
 EXTRA_FILES = listTree(
-    'pyformex/extra', listdirs=False,
+    'pyformex/extra',
     includedir=[
         'calpy',
         'dxfparser',
@@ -237,7 +148,7 @@ DIST_FILES = [
              includedir=['ft_enums'],
              includefile=['.*\.py$'],
              ) + \
-    listTree('pyformex/icons',
+    listTree('pyformex/icons', ftypes='f',
              includefile=['README','.*\.xpm$','.*\.png$','.*\.gif$']
              ) + \
     listTree('pyformex/lib',

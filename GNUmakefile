@@ -143,8 +143,11 @@ FTPPUB= bverheg@dl.sv.nongnu.org:/releases/pyformex/
 default:
 	@echo Please specify a target
 
+# To delete the files we do not use
+#   find . -name '*~' -delete
+# because that fails on dirs with no access rights
 clean:
-	find . -name '*~' -delete
+	pyformex/bin/listtree.py -p . --includefile '.*~' -v1 --ignore-errors --delete
 	make -C pyformex/extra clean
 
 distclean: clean

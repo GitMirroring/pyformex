@@ -719,10 +719,18 @@ class PolyLine(Curve):
             raise ValueError("Expected an (npoints,3) shaped coordinate array "
                              f"with npoints >= 2, got shape {coords.shape}")
         self.coords = coords
+        # TODO: make nparts a property
         self.nparts = self.coords.shape[0]
         if not closed:
             self.nparts -= 1
         self.closed = closed
+
+
+    # TODO: nparts as a property
+    # @property
+    # def nparts(self):
+    #     n = self.coords.shape[0]
+    #     return n if closed else n-1
 
 
     def close(self, atol=0.):
@@ -1273,7 +1281,7 @@ class PolyLine(Curve):
           :meth:`Coords.fuse` method. The `ppb` parameter is not allowed.
         - `smart`: bool. If True, `PL` will be connected to `self` by the
           endpoint that is closest to the last point of self, thus possibly
-          reversing the sense of PL.
+          reverting the sense of PL.
 
         The same result (with the default parameter values) can also be
         achieved using operator syntax: `PolyLine1 + PolyLine2`.

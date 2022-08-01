@@ -13,11 +13,9 @@ In case of failures, set the PROJECT debug flag to get more info.
 """
 
 
-
 dirname = pf.pyformexdir / 'pyformex' / 'data'
 dirname = askDirname(dirname)
-
-files = dirname.listTree(listdirs=False, includefiles='.*pyf$')
+files = dirname.listTree(includefile='.*\.pyf')
 
 
 def test_open_project(f):

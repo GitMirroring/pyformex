@@ -616,8 +616,7 @@ def listShaders():
         command.
     """
     files = pf.cfg['shaderdir'].listTree(
-        listdirs=False, sorted=True,
-        includefiles=['vertex_shader_.*[.]c$', 'fragment_shader_.*[.]c$'])
+        includefile=['vertex_shader_.*[.]c$', 'fragment_shader_.*[.]c$'])
     files = [f.name for f in files]
     vshaders = [f[14:-2] for f in files if f.startswith('v')]
     fshaders = [f[16:-2] for f in files if f.startswith('f')]
