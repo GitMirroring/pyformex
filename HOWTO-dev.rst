@@ -111,6 +111,23 @@ Or you can create temporary ad-hoc branches for fixing some bug or for
 creating a new feature. Such temporary branches can be flagged to be
 deleted after the merge.
 
+Prune branches that were delete remotely
+----------------------------------------
+If you want to locally delete a branch that was removed from the remote repo,
+doing::
+
+  git branch -d branch_name
+
+may not be enough. You may still have some reference to the (deleted)
+remote branch. It would e.g. turn up if you do::
+
+  gitk --all
+
+To delete this reference, do::
+
+  git remote prune origin
+
+
 CI/CD pipeline
 --------------
 Every push to a branch will cause a continuous integration pipeline to be

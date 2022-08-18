@@ -719,18 +719,18 @@ class PolyLine(Curve):
             raise ValueError("Expected an (npoints,3) shaped coordinate array "
                              f"with npoints >= 2, got shape {coords.shape}")
         self.coords = coords
-        # TODO: make nparts a property
-        self.nparts = self.coords.shape[0]
-        if not closed:
-            self.nparts -= 1
+        # # TODO: make nparts a property
+        # self.nparts = self.coords.shape[0]
+        # if not closed:
+        #     self.nparts -= 1
         self.closed = closed
 
 
-    # TODO: nparts as a property
-    # @property
-    # def nparts(self):
-    #     n = self.coords.shape[0]
-    #     return n if closed else n-1
+    # # TODO: nparts as a property
+    @property
+    def nparts(self):
+        n = self.coords.shape[0]
+        return n if self.closed else n-1
 
 
     def close(self, atol=0.):
@@ -763,7 +763,8 @@ class PolyLine(Curve):
                 self.coords = self.coords[:-1]
                 ret = True
             else:
-                self.nparts += 1
+                # TODO
+                # self.nparts += 1
                 ret = False
             self.closed = True
             return ret
@@ -795,8 +796,9 @@ class PolyLine(Curve):
         if self.closed:
             if keep_last:
                 self.coords = Coords.concatenate([self.coords, self.coords[0]])
-            else:
-                self.nparts -= 1
+            # TODO
+            # else:
+            #     self.nparts -= 1
             self.closed = False
 
 
