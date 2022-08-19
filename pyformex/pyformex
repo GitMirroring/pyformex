@@ -102,7 +102,6 @@ if [ "$ECHO" = "echo" ]; then
     printf '"%b" ' "$@"
     printf '\n'
 fi
-#python3 $scriptdir/__main__.py dummy --help
-eval "$@"
+"$@"
 
 # End
