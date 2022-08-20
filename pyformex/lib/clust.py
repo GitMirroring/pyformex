@@ -79,7 +79,7 @@ class Clustering(object):
         self._area, self._wcent = weighted_points(self.S)
         # neighbors and edges
         self._neigh, self._nneigh = neighbors_from_mesh(S)
-        self._edges = S.getEdges().astype(at.Int)
+        self._edges = S.edges.astype(at.Int)
         self._opt = _opt
 
     def cluster(self, nclus, maxiter=100):

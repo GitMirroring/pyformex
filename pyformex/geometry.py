@@ -211,6 +211,8 @@ class Geometry(ABC):
         self.coords = None
         self.attrib = Attributes()
 
+    # TODO: put Attributes in self._attrib, make self.attrib a property
+    #       and setAttrib a property setter
 
     def setAttrib(self, **kargs):
         """Set attributes on the Geometry.

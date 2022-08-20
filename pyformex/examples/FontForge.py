@@ -68,9 +68,7 @@ try:
         """Partition the surface by splitting it at a contour on the surface.
 
         """
-        self.getElemEdges()
-        edg = self.edges
-
+        #edg = self.edges
         feat = self.featureEdges(angle=angle)
         p = self.maskedEdgeFrontWalk(mask=~feat, frontinc=0)
 

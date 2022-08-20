@@ -137,7 +137,7 @@ def draw_edge_numbers(n):
     """Draw the edge numbers of an object."""
     O = named(n)
     if isinstance(O, Mesh):
-        E = Formex(O.coords[O.getEdges()])
+        E = Formex(O.coords[O.edges])
         return drawNumbers(E, color='blue')
 
 @annotation('Free edges')

@@ -65,8 +65,7 @@ __all__ = ['Mesh', 'mergeNodes', 'mergeMeshes', 'quadgrid', 'rectangle',
 # TODO: replace Connectivity with Elems wherever needed
 @utils.pzf_register
 class Mesh(Geometry):
-    """
-    A Mesh is a discrete geometrical model defined by nodes and elements.
+    """A Mesh is a discrete geometrical model defined by nodes and elements.
 
     The Mesh class is one of the two basic geometrical models in pyFormex,
     the other one being the :class:`Formex`. Both classes have a lot in
@@ -276,13 +275,10 @@ class Mesh(Geometry):
     fieldtypes = ['node', 'elemc', 'elemn']
 
     def __init__(self, coords=None, elems=None, prop=None, eltype=None):
-        """
-        Initialize a new Mesh.
-        """
+        """Initialize a new Mesh."""
         Geometry.__init__(self)
         self.coords = self.elems = self.prop = None
-        self.nodes = self.edges = self.faces = self.cells = None
-        self.elem_edges = self.eadj = None
+        self.eadj = None
         self.conn = self.econn = self.fconn = None
 
         if coords is None:
@@ -332,8 +328,7 @@ class Mesh(Geometry):
 
 
     def _set_coords(self, coords):
-        """
-        Replace the current coords with new ones.
+        """Replace the current coords with new ones.
 
         Parameters
         ----------
@@ -359,8 +354,7 @@ class Mesh(Geometry):
 
     @property
     def eltype(self):
-        """
-        Return the element type of the Mesh.
+        """Return the element type of the Mesh.
 
         Returns
         -------
@@ -393,8 +387,7 @@ class Mesh(Geometry):
 
     @eltype.setter
     def eltype(self, eltype):
-        """
-        Set the eltype from a character string.
+        """Set the eltype from a character string.
 
         Parameters
         ----------
@@ -435,8 +428,7 @@ class Mesh(Geometry):
 
     def elName(self):
         # TODO: deprecate this in favor of self.eltype.name?
-        """
-        Return the element name of the Mesh.
+        """Return the element name of the Mesh.
 
         Returns
         -------
@@ -456,8 +448,7 @@ class Mesh(Geometry):
 
 
     def setNormals(self, normals=None):
-        """
-        Set/Remove the normals of the mesh.
+        """Set/Remove the normals of the mesh.
 
         Parameters
         ----------
@@ -483,8 +474,7 @@ class Mesh(Geometry):
 
 
     def __getitem__(self, i):
-        """
-        Return element i of the Mesh.
+        """Return element i of the Mesh.
 
         This allows addressing element i of Mesh M as M[i].
 
@@ -511,8 +501,7 @@ class Mesh(Geometry):
 
 
     def __setstate__(self, state):
-        """
-        Set the object from serialized state.
+        """Set the object from serialized state.
 
         This allows to read back old pyFormex Project files where the Mesh
         class did not set element type yet.
@@ -541,8 +530,7 @@ class Mesh(Geometry):
 
 
     def level(self):
-        """
-        Return the level of the elements in the Mesh.
+        """Return the level of the elements in the Mesh.
 
         Returns
         -------
@@ -554,25 +542,34 @@ class Mesh(Geometry):
 
 
     def nelems(self):
-        """
-        Return the number of elements in the Mesh. This is the first
-        dimension of the :attr:`elems` array.
+        """Return the number of elements in the Mesh.
+
+        Returns
+        -------
+        int
+            The first dimension of the :attr:`elems` array.
         """
         return self.elems.shape[0]
 
 
     def nplex(self):
-        """
-        Return the plexitude of the elements in the Mesh. This is the
-        second dimension of the :attr:`elems` array.
+        """Return the plexitude of the elements in the Mesh.
+
+        Returns
+        -------
+        int
+            The second dimension of the :attr:`elems` array.
         """
         return self.elems.shape[1]
 
 
     def ncoords(self):
-        """
-        Return the number of nodes in the Mesh. This is the first
-        dimension of the :attr:`~mesh.Mesh.coords` array.
+        """Return the number of nodes in the Mesh.
+
+        Returns
+        -------
+        int
+             The first dimension of the :attr:`~mesh.Mesh.coords` array.
         """
         return self.coords.shape[0]
 
@@ -581,28 +578,8 @@ class Mesh(Geometry):
 
 
     def shape(self):
-        """
-        Return the shape of the :attr:`elems` array.
-        """
+        """Returns the shape of the :attr:`elems` array."""
         return self.elems.shape
-
-
-    def nedges(self):
-        """
-        Return the number of edges.
-
-        Returns
-        -------
-        int
-            The number of rows that would be returned by :meth:`getEdges`,
-            without actually constructing the edges.
-
-        Notes
-        -----
-        This is the total number of edges for all elements.
-        Edges shared by multiple elements are counted multiple times.
-        """
-        return self.nelems() * self.eltype.nedges()
 
 
     def info(self):
@@ -978,8 +955,25 @@ class Mesh(Geometry):
         """
         return self.coords[self.getNodes()]
 
+    # Only for use in self.edges and self.elem_edges
+    def _get_elem_edges(self):
+        """Compute edges and elem_edges and memoize them"""
+        res = self.elems.insertLevel(1)
+        self._memory['elem_edges'], self._memory['edges'] = res
+        return res
 
-    def getEdges(self):
+
+    # Only for use in self.faces and self.elem_faces
+    def _get_elem_faces(self):
+        """Compute faces and elem_faces and memoize them"""
+        res = self.elems.insertLevel(2)
+        self._memory['elem_faces'], self._memory['faces'] = res
+        return res
+
+
+    @property
+    @utils.memoize
+    def edges(self):
         """Return the unique edges of all the elements in the Mesh.
 
         Returns
@@ -987,69 +981,34 @@ class Mesh(Geometry):
         :class:`~elements.Elems`
             A connectivity table defining the unique element edges in function
             of the nodes.
-            This is like ``self.getLowerEntities(1,unique=True)``, but
-            the result is stored internally in the Mesh object so that
-            it does not need recomputation on a next call.
+
+        Notes
+        -----
+        This is like ``self.insertLevel(1)[1] but the result is memoized in
+        the Mesh object so that it does not need recomputation on a next call.
+
+        Examples
+        --------
+        >>> Mesh(eltype='quad4').subdivide(2,1).edges
+        Elems([[0, 1],
+               [3, 0],
+               [1, 2],
+               [1, 4],
+               [2, 5],
+               [4, 3],
+               [5, 4]], eltype=Line2)
         """
-        if self.edges is None:
-            self.edges = self.elems.insertLevel(1)[1]
-        return self.edges
+        return self._get_elem_edges()[1]
 
 
-    def getFaces(self):
-        """Return the unique faces of all the elements in the Mesh.
-
-        Returns
-        -------
-        :class:`~elements.Elems`
-            A connectivity table defining all the element faces in function
-            of the nodes.
-            This is like ``self.getLowerEntities(2,unique=True)``, but
-            the result is stored internally in the Mesh object so that
-            it does not need recomputation on a next call.
-        """
-        if self.faces is None:
-            self.faces = self.elems.insertLevel(2)[1]
-        return self.faces
-
-
-    def getCells(self):
-        # TODO: Can this anyhow be different from self.elems or None?
-        # Is there any purpose then on storing the cells?
-        """Return the cells of the elements.
-
-        This is a convenient function to create a table with the element
-        cells. It is equivalent to ``self.getLowerEntities(3,unique=True)``,
-        but this also stores the result internally so that future
-        requests can return it without the need for computing it again.
-        """
-        if self.cells is None:
-            self.cells = self.elems.insertLevel(3)[1]
-        return self.cells
-
-
-    def edgeMesh(self):
-        """Return a Mesh with the unique edges of the elements.
-
-        This can only be used with a Mesh of level >= 1.
-        """
-        return Mesh(self.coords, self.getEdges())
-
-
-    def faceMesh(self):
-        """Return a Mesh with the unique faces of the elements.
-
-        This can only be used with a Mesh of level >= 2.
-        """
-        return Mesh(self.coords, self.getFaces())
-
-
-    def getElemEdges(self):
+    @property
+    @utils.memoize
+    def elem_edges(self):
         """Defines the elements in function of its edges.
 
         Returns
         -------
-        :class:`~elements.Elems`
+        :class:`~connectivity.Connectivity`
             A connectivity table with the elements defined in
             function of the edges.
 
@@ -1058,10 +1017,125 @@ class Mesh(Geometry):
         As a side effect, this also stores the definition of the edges
         and the returned element to edge connectivity in the attributes
         `edges`, resp. `elem_edges`.
+
+        See Also
+        --------
+        edges: Return the definition of the edges
+
+        Examples
+        --------
+        >>> Mesh(eltype='quad4').subdivide(2,1).elem_edges
+        Connectivity([[0, 3, 5, 1],
+                      [2, 4, 6, 3]])
         """
-        if self.elem_edges is None:
-            self.elem_edges, self.edges = self.elems.insertLevel(1)
-        return self.elem_edges
+        return self._get_elem_edges()[0]
+
+
+    @property
+    @utils.memoize
+    def faces(self):
+        """Return the unique faces of all the elements in the Mesh.
+
+        Returns
+        -------
+        :class:`~elements.Elems`
+            A connectivity table defining all the element faces in function
+            of the nodes.
+
+        Notes
+        -----
+        This is like ``self.insertLevel(1)[1] but the result is memoized in
+        the Mesh object so that it does not need recomputation on a next call.
+
+        Examples
+        --------
+        >>> Mesh(eltype='hex8').subdivide(2,1,1).faces
+        Elems([[ 0,  3,  4,  1],
+               [ 0,  1,  7,  6],
+               [ 0,  6,  9,  3],
+               [ 1,  4,  5,  2],
+               [ 1,  2,  8,  7],
+               [ 1,  4, 10,  7],
+               [ 2,  5, 11,  8],
+               [ 3,  9, 10,  4],
+               [ 4, 10, 11,  5],
+               [ 6,  7, 10,  9],
+               [ 7,  8, 11, 10]], eltype=Quad4)
+        """
+        return self._get_elem_faces()[1]
+
+
+    @property
+    @utils.memoize
+    def elem_faces(self):
+        """Defines the elements in function of its faces.
+
+        Returns
+        -------
+        :class:`~elements.Elems`
+            A connectivity table with the elements defined in
+            function of the faces.
+
+        Notes
+        -----
+        As a side effect, this also stores the definition of the faces
+        and the returned element to face connectivity in the attributes
+        `faces`, resp. `elem_faces`.
+
+        See Also
+        --------
+        faces: Return the definition of the faces
+
+        Examples
+        --------
+        >>> Mesh(eltype='hex8').subdivide(2,1,1).elem_faces
+        Connectivity([[ 2,  5,  1,  7,  0,  9],
+                      [ 5,  6,  4,  8,  3, 10]])
+        """
+        return self._get_elem_faces()[0]
+
+
+    @property
+    def cells(self):
+        """Return the 3D cells in the Mesh.
+
+        For a level 3 Mesh, this is equivalent to self.elems.
+        For other Meshes, an empty connectivity is returned.
+        """
+        return self.elems.insertLevel(3)[1]
+
+
+    @utils.deprecated('depr_mesh_getedges')
+    def getElemEdges(self):
+       return self.elem_edges
+
+    @utils.deprecated('depr_mesh_getedges')
+    def getEdges(self):
+        return self.edges
+
+    @utils.deprecated('depr_mesh_getedges')
+    def getFaces(self):
+        return self.faces
+
+    @utils.deprecated('depr_mesh_getedges')
+    def getCells(self):
+        return self.cells
+
+
+    def edgeMesh(self):
+        """Return a Mesh with the unique edges of the elements.
+
+        This can only be used with a Mesh of level >= 1.
+        """
+        return Mesh(self.coords, self.edges)
+
+
+    def faceMesh(self):
+        """Return a Mesh with the unique faces of the elements.
+
+        This can only be used with a Mesh of level >= 2.
+        """
+        return Mesh(self.coords, self.faces)
 
 
     def getFreeEntities(self, level=-1, return_indices=False):
@@ -1309,9 +1383,9 @@ class Mesh(Geometry):
 
         """
         if nodal:
-            brd=self.connectedTo(self.getBorderNodes())
+            brd = self.connectedTo(self.getBorderNodes())
         else:
-            brd=self.getBorderElems()
+            brd = self.getBorderElems()
         return self.cselect(brd)
 
 
@@ -1655,10 +1729,10 @@ class Mesh(Geometry):
         edges: bool or int :term:`array_like` | level-1 Mesh
             If a bool type array, it flags for every edge with a True value
             whether the edge is part of the partitioning curve(s).
-            The ordering of the edges is that as obtained from :meth:`getEdges`.
+            The ordering of the edges is that as obtained from :attr:`edges`.
 
             If an int type array, it is a list of edge nummers that constitute
-            the curve(s). Numbers refer to the :meth:`getEdges` order of edges.
+            the curve(s). Numbers refer to the :attr:`edges` order of edges.
             The order in which the edge numbers are given is irrelevant though.
 
             If a level-1 Mesh, it is a Mesh containing the edges that constitute
@@ -1695,7 +1769,7 @@ class Mesh(Geometry):
                     "edges should be a level-1 Mesh")
             edges = self.edgeMesh().matchCentroids(edges)
 
-        nedges = self.getEdges().shape[0]
+        nedges = self.edges.shape[0]
         mask = at.complement(edges, nedges)
         p = self.maskedEdgeFrontWalk(mask=mask, frontinc=0)
 
@@ -1735,27 +1809,60 @@ class Mesh(Geometry):
     #
 
 
+    #@utils.warn("Mesh.nodeConnections now returns a Varray")
     def nodeConnections(self):
-        """Find and store the elems connected to nodes."""
+        """Find and store the elems connected to nodes.
+
+        Examples
+        --------
+        >>> M = Mesh(eltype='quad4').subdivide(2,2)
+        >>> M.nodeConnections()
+        Varray([[0], [0, 1], [1], [0, 2], [0, 1, 2, 3], [1, 3], [2], [2, 3], [3]])
+        """
         if self.conn is None:
-            self.conn = self.elems.inverse(expand=True)
+            self.conn = self.elems.inverse()
         return self.conn
 
 
     def nNodeConnected(self):
-        """Find the number of elems connected to nodes."""
-        return (self.nodeConnections() >=0).sum(axis=-1)
+        """Find the number of elems connected to nodes.
+
+        Examples
+        --------
+        >>> M = Mesh(eltype='quad4').subdivide(2,2)
+        >>> M.nNodeConnected()
+        array([1, 2, 1, 2, 4, 2, 1, 2, 1])
+        """
+        return self.nodeConnections().lengths
 
 
     def edgeConnections(self):
-        """Find and store the elems connected to edges."""
+        """Find and store the elems connected to edges.
+
+        Examples
+        --------
+        >>> Mesh(eltype='quad4').subdivide(2,1).edgeConnections()
+        array([[-1,  0],
+               [-1,  0],
+               [-1,  1],
+               [ 0,  1],
+               [-1,  1],
+               [-1,  0],
+               [-1,  1]])
+        """
         if self.econn is None:
-            self.econn = self.getElemEdges().inverse(expand=True)
+            self.econn = self.elem_edges.inverse(expand=True)
         return self.econn
 
 
     def nEdgeConnected(self):
-        """Find the number of elems connected to edges."""
+        """Find the number of elems connected to edges.
+
+        Examples
+        --------
+        >>> Mesh(eltype='quad4').subdivide(2,1).nEdgeConnected()
+        array([1, 1, 1, 2, 1, 1, 1])
+        """
         return (self.edgeConnections() >=0).sum(axis=-1)
 
 
@@ -1774,8 +1881,15 @@ class Mesh(Geometry):
 
 
     def edgeAdjacency(self):
-        """Find the elems adjacent to elems via an edge."""
-        return self.getElemEdges().adjacency()
+        """Find the elems adjacent to elems via an edge.
+
+        Examples
+        --------
+        >>> Mesh(eltype='quad4').subdivide(2,1).edgeAdjacency()
+        Adjacency([[1],
+                   [0]])
+        """
+        return self.elem_edges.adjacency()
 
 
     def nEdgeAdjacent(self):
@@ -1822,7 +1936,7 @@ class Mesh(Geometry):
         if self.level() < 3:
             return []
 
-        elems = self.getElemEdges()
+        elems = self.elem_edges
         p = self.partitionByConnection(2, sort='')
         eL = [elems[p==i] for i in np.unique(p)]
         nm = [np.intersect1d(ei, ej) for ei, ej in itertools.combinations(eL, 2)]

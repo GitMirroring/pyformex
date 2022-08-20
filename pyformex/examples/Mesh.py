@@ -116,7 +116,7 @@ def run():
     drawNumbers(e)
     pause(msg="%s edges" % e.nelems())
 
-    e = Mesh(m.coords, m.getEdges()).setProp(2)
+    e = Mesh(m.coords, m.edges).setProp(2)
     clear()
     draw(e)
     drawNumbers(e)
@@ -129,7 +129,7 @@ def run():
     drawNumbers(e)
     pause(msg="%s faces" % e.nelems())
 
-    e = Mesh(m.coords, m.getFaces()).setProp(3)
+    e = Mesh(m.coords, m.faces).setProp(3)
     clear()
     draw(e)
     drawNumbers(e)

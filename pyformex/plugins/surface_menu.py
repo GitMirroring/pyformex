@@ -366,7 +366,7 @@ def showSurfaceValue(S, txt, val, onEdges):
     """Display a scalar value on the surface or its edges"""
     from pyformex.field import Field
     if onEdges:
-        M = Mesh(S.coords, S.getEdges())
+        M = Mesh(S.coords, S.edges)
     else:
         M = S
     fld = Field(M, 'elemc', val)

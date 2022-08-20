@@ -575,8 +575,8 @@ def writeGTS(fn, surf):
         raise ValueError("Expected TriSurface as second argument'")
     pf.verbose(1, f"Write GTS file {fn.absolute()}")
     coords = surf.coords
-    edges = surf.getEdges()
-    faces = surf.getElemEdges()
+    edges = surf.edges
+    faces = surf.elem_edges
     with utils.File(fn, 'wb') as fil:
         writeText(fil, f"{coords.shape[0]} {edges.shape[0]} "
                        f"{faces.shape[0]}\n")

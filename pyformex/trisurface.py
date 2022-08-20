@@ -220,9 +220,10 @@ class TriSurface(Mesh):
                 Mesh.__init__(self, coords, elems, None, 'tri3')
 
                 # since we have the extra data available, keep them
-                self.edges = edges
-                self.elem_edges = faces
-
+                self._memory = {
+                    'edges': edges,
+                    'elem_edges': faces,
+                    }
             else:
                 raise RuntimeError("Too many positional arguments")
 
@@ -248,28 +249,29 @@ class TriSurface(Mesh):
     #   Return information about a TriSurface
     #
 
-    # TODO: this is different from Mesh.nedges, which counts all the
-    # edges of all the elements!! We should used different names!!
     def nedges(self):
         """Return the number of edges of the TriSurface.
 
         Note
         ----
-        As a side-effect, this computes and stores the edge definitions
-        from :meth:`~mesh.getEdges()`.
+        As a side-effect, this computes and stores the
+        :attr:`~mesh.Mesh.edges` and :attr:`~mesh.Mesh.elem_edges` arrays.
+        The returned value is the first dimension of self.edges.
         """
-        return self.getEdges().shape[0]
+        return self.edges.shape[0]
 
     def nfaces(self):
         """Return the number of faces of the TriSurface.
 
         Note
         ----
-        As a side-effect, this computes and stores the edge definitions and
-        the connectivity of the faces to the edges
-        from  :meth:`~mesh.getElemEdges()`.       .
+        As a side-effect, this computes and stores the
+        :attr:`~mesh.Mesh.edges` and :attr:`~mesh.Mesh.elem_edges` arrays.
+        The returned value is the first dimension of self.elem_edges.
+        Use self.nelems() to get the number of faces without having the
+        side effect.
         """
-        return self.getElemEdges().shape[0]
+        return self.elem_edges.shape[0]
 
     def vertices(self):
         """Return the coordinates of the nodes of the TriSurface.
@@ -865,7 +867,7 @@ class TriSurface(Mesh):
          -1        -5/8       -3/8            3/8        5/8         1
         """
         # calculate neigh-ring neighborhood of the nodes
-        adj = _adjacency_arrays(self.getEdges(), nsteps=neigh)[-1]
+        adj = _adjacency_arrays(self.edges, nsteps=neigh)[-1]
         adjNotOk = adj<0
         # remove the nodes that have less than three adjacent nodes,
         adjNotOk[(adj>=0).sum(-1) <= 2] = True
@@ -1092,8 +1094,8 @@ class TriSurface(Mesh):
         -------
         int array
             The indices of the non-manifold edges in a TriSurface.
-            These indices refer to the list of edges as obtained by
-            :meth:`~Mesh.getEdges`.
+            These indices refer to the list of edges as stored in
+            :attr:`~Mesh.edges`.
         """
         return np.where(self.nEdgeConnected()>2)[0]
 
@@ -1207,8 +1209,8 @@ class TriSurface(Mesh):
         -------
         int array
             The indices of the border edges.
-            These indices refer to the list of edges as obtained by
-            :meth:`~Mesh.getEdges`.
+            These indices refer to the list of edges as stored in
+            :attr:`~Mesh.edges`.
 
         Examples
         --------
@@ -1229,7 +1231,7 @@ class TriSurface(Mesh):
         int array
             The indices of the border nodes.
         """
-        border = self.getEdges()[self.borderEdgeNrs()]
+        border = self.edges[self.borderEdgeNrs()]
         return np.unique(border)
 
 
@@ -1253,7 +1255,7 @@ class TriSurface(Mesh):
                [3, 0]], eltype=Line2)]
 
         """
-        border = self.getEdges()[self.borderEdges()]
+        border = self.edges[self.borderEdges()]
         if len(border) > 0:
             return border.chained()
         else:
@@ -1370,8 +1372,7 @@ class TriSurface(Mesh):
         Returns
         -------
         float array
-            The length of all the edges, in the order as returned by
-            :meth:`getEdges`.
+            The length of all the edges, in the order of :attr:`Mesh.edges`.
 
         Notes
         -----
@@ -1379,7 +1380,7 @@ class TriSurface(Mesh):
         of the edges to nodes and of the elements to edges in the
         attributes ``edges``, resp. ``elem_edges``.
         """
-        edg = self.coords[self.getEdges()]
+        edg = self.coords[self.edges]
         return at.length(edg[:, 1]-edg[:, 0])
 
 
@@ -1419,7 +1420,7 @@ class TriSurface(Mesh):
         elem_edges and edges attributes.
         """
         # get connections of edges to faces
-        conn = self.getElemEdges().inverse(expand=True)
+        conn = self.elem_edges.inverse(expand=True)
         if conn.shape[1] > 2:
             raise RuntimeError("The TriSurface is not a manifold")
         # get normals on all faces
@@ -1428,7 +1429,7 @@ class TriSurface(Mesh):
         conn2 = (conn >= 0).sum(axis=-1) == 2
         # get adjacent facet normals for 2-connected edges
         n = n[conn[conn2]]
-        edg = self.coords[self.getEdges()]
+        edg = self.coords[self.edges]
         edg = edg[:, 1]-edg[:, 0]
         ang = geomtools.rotationAngle(n[:, 0], n[:, 1], m=edg[conn2],
                                       angle_spec=at.DEG)
@@ -1498,7 +1499,7 @@ class TriSurface(Mesh):
             return
         areas = self.areas()
         self.edglen = self.edgeLengths()
-        facedg = self.edglen[self.getElemEdges()]
+        facedg = self.edglen[self.elem_edges]
         self.peri = facedg.sum(axis=-1)
         self.edgmin = facedg.min(axis=-1)
         self.edgmax = facedg.max(axis=-1)
@@ -1665,7 +1666,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
 
         with t.tag("Edge distance"):
             # distance from edges
-            Ep = self.coords[self.getEdges()]
+            Ep = self.coords[self.edges]
             res = geomtools.edgeDistance(X, Ep, return_points)  # OKpid, OKdist, (OKpoints)
             okE, distE = res[:2]
             closer = distE < dist[okE]
@@ -1738,7 +1739,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         ----------
         edg: int
             The index of the edg to be removed. This is an index in the
-            array of edges as returned by :meth:`getElemEdges`.
+            :attr:`edges` array.
 
         Returns
         -------
@@ -1746,7 +1747,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
             An almost equivalent surface with the specified edge removed.
         """
         # remove the elements connected to the collapsing edge
-        invee = self.getElemEdges().inverse(expand=True)
+        invee = self.elem_edges.inverse(expand=True)
         els = invee[edg]
         els = els[els>=0]
         keep = at.complement(els, n=self.nelems())
@@ -1967,8 +1968,8 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         #######################
         # First define facets in terms of edges
         coords = S.coords
-        edg = S.getEdges()
-        fac = S.getElemEdges()
+        edg = S.edges
+        fac = S.elem_edges
         ele = S.elems
 
         # Get the edges intersecting with the plane: 1 up and 1 down vertex
@@ -2235,8 +2236,8 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
 
         Mparts = []
         coords = S.coords
-        edg = S.getEdges()
-        fac = S.getElemEdges()
+        edg = S.edges
+        fac = S.elem_edges
         ele = S.elems
         d = coords.distanceFromPlane(p,n)
         d_edg = d[edg]
@@ -2376,7 +2377,6 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
             return self.gts_refine(max_edges, min_cost, log)
 
         # THIS IS WORK IN PROGRESS
-        self.getElemEdges()
         edglen = at.length(self.coords[self.edges[:, 1]]
                            - self.coords[self.edges[:, 0]])
         print(edglen)
@@ -2502,7 +2502,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         See :meth:`fixNormals`.
         """
         # define elems in function of edges
-        hi = self.getElemEdges()
+        hi = self.elem_edges
         # find amboriented edges
         ambo = self.amborientedEdges()
         if len(ambo) == 0:
