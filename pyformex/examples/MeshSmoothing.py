@@ -37,8 +37,7 @@ The user can choose the element type (quadrilateral, triangular, hexahedral
 or tetrahedral), the number of elements in the regular grid, the amount of
 noise to be added, and the number of smoothing iterations
 """
-
-
+_name = 'MeshSmoothing'
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'mesh']
@@ -80,7 +79,7 @@ def noiseSmooth(M, noise, **kargs):
 
 def run():
     clear()
-    res = askItems(caption=__name__, store=__name__+'data', items=[
+    res = askItems(caption=_name, store=_name+'data', items=[
         _I('eltype', text='Element type', itemtype='radio', choices=['quad4', 'tri3', 'hex8', 'tet4']),
         _I('n', 6, text='Grid size', itemtype='slider', min=2, max=24,
            tooltip='Number of elements in each direction'),

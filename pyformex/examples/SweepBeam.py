@@ -38,7 +38,7 @@ _topics = ['geometry', 'surface']
 _techniques = ['color', 'sweep', 'extrude', 'connect', 'revolve', 'timer']
 
 from pyformex.gui.draw import *
-from pyformex.plugins import curve
+from pyformex import curve
 from pyformex import simple
 
 def run():

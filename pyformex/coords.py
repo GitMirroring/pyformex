@@ -33,7 +33,7 @@ This module implements a data class for storing large sets of 3D coordinates
 and provides an extensive set of methods for transforming these coordinates.
 Most of pyFormex's classes which represent geometry (e.g.
 :class:`~formex.Formex`, :class:`~mesh.Mesh`, :class:`~trisurface.TriSurface`,
-:class:`~plugins.curve.Curve`) use a
+:class:`~curve.Curve`) use a
 :class:`Coords` object to store their coordinates, and thus inherit all the
 transformation methods of this class.
 
@@ -72,7 +72,7 @@ class Coords(np.ndarray):
     pyFormex to store the coordinates of points in a 3D space.
     It is used by other classes, such as :class:`~formex.Formex`,
     :class:`~mesh.Mesh`, :class:`~trisurface.TriSurface`,
-    :class:`~plugins.curve.Curve`, which thus inherit the same transformation
+    :class:`~curve.Curve`, which thus inherit the same transformation
     capabilities. Applications will mostly use the higher level
     classes, which have more elaborated consistency checking
     and error handling.
@@ -2378,7 +2378,7 @@ class Coords(np.ndarray):
             (latitude) direction. The default value 1 turns constant r-values
             into circular meridians. See notes.
         e: float, >=0
-            Exponent defining the variation of the distance in nort-south
+            Exponent defining the variation of the distance in north-south
             (latitude) direction. The default value 1 turns constant r-values
             into a circular latitude lines. See notes.
         k: float, -1 < k < 1
@@ -2447,8 +2447,6 @@ class Coords(np.ndarray):
                 [-0.  , -0.  ,  1.  ]])
 
         The result is smaller radius at angle 45.
-
-
         """
         if n < 0. or e < 0. or k <= -1. or k >= 1.:
             raise ValueError("n, e or k out of acceptable range")

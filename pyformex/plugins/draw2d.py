@@ -36,7 +36,7 @@ has 3D coordinates in the global cartesian coordinate system.
 import numpy as np
 
 from pyformex.geomtools import triangleCircumCircle
-from pyformex.plugins.curve import *
+from pyformex.curve import *
 from pyformex.plugins.nurbs import *
 from pyformex.simple import circle
 from pyformex.plugins import objects
@@ -171,9 +171,9 @@ def highlightDrawing(points, mode):
     pf.canvas.update()
 
 
-def drawPoints2D(npoints=-1, zvalue=0., coords=None):
-    """Draw points in 2D on the xy-plane with given z-value"""
-    return draw2D(mode='point', npoints=npoints, zvalue=zvalue, coords=coords)
+# def drawPoints2D(mode='point', npoints=-1, zvalue=0., coords=None):
+#     """Draw points in 2D on the xy-plane with given z-value"""
+#     return draw2D(mode='point', npoints=npoints, zvalue=zvalue, coords=coords)
 
 
 def drawObject2D(mode, npoints=-1, zvalue=0., coords=None):

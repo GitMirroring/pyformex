@@ -29,17 +29,12 @@
 Examples of PolyLine approximation of curves and coarsening of PolyLines.
 
 """
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['widgets', 'persistence', 'import', 'polyline', 'coarsening']
 
 from pyformex.gui.draw import *
-
-from pyformex.plugins.curve import *
-from pyformex.plugins.nurbs import *
-from collections import OrderedDict
 
 
 def drawCurve(dset, closed, nseg, chordal, method, coarsen, tol, maxlen, refine, numbers):
@@ -94,7 +89,7 @@ _items = [
         _I('UseMaxlen', False),
         _I('Maxlen', 0.1),
         _I('Refine', False),
-        ], checked=False),
+        ], check=False),
     _I('Clear', True),
     _I('ShowNumbers', True),
     ]

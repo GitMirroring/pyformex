@@ -123,13 +123,17 @@ def memoize(func):
 
     This is a decorator function that saves the result of an instance
     method call into the instance.
-    Subsequent uses of the property will return the result from
+    Subsequent use of the function will return the result from
     memory instead of recomputing it.
 
-    Note
-    ----
+    Notes
+    ----_
     If the decorated function has no arguments other than self, this
     decorator can be stacked with @property to create a cached property.
+
+    The result is saved in a dict with the function name and its arguments
+    as key. The dict is stored as an instance attribute _memory. It is
+    created automatically on first used of a memoizing method.
 
     Examples
     --------
@@ -150,7 +154,7 @@ def memoize(func):
     >>> print(len(a), min(a) >= 0, max(a) <= 20)
     10 True True
 
-    When call the random_ints method again, the method is not actually
+    When calling the random_ints method again, the method is not actually
     executed, but the memoized values are returned, so they are the same
     as the previous.
 

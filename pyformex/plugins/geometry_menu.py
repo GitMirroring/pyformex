@@ -182,10 +182,10 @@ def draw_normals(n, avg=False):
         N = S.avgVertexNormals()
     else:
         C = S.centroids()
-        A, N = S.areaNormals()
+        N = S.normals()
     siz = pf.cfg['draw/normalsize']
     if siz == 'area' and not avg:
-        siz = sqrt(A).reshape(-1, 1)
+        siz = sqrt(S.areas()).reshape(-1, 1)
     else:
         try:
             siz = float(siz)

@@ -43,8 +43,10 @@ from pyformex.varray import Varray
 from pyformex.connectivity import Connectivity
 from pyformex.coords import Coords
 from pyformex.mesh import Mesh
+from pyformex.pzffile import loadPZF as readPZF
 
-__all__ = ['readPGF', 'readOFF', 'readOBJ', 'readPLY', 'readGTS', 'readSTL']
+__all__ = ['readPZF', 'readPGF', 'readOFF', 'readOBJ', 'readPLY', 'readGTS',
+           'readSTL']
 
 
 def readPGF(filename, count=-1):
@@ -272,7 +274,7 @@ def readOBJ(filename):
     faces.data -= 1   # OBJ format starts at 1
     try:
         poly = Polygons(Coords(coords['']), faces)
-    except:
+    except Exception:
         raise ValueError("This file is too complex for our current .OBJ reader")
     if coords['n']:
         normals = Coords(coords['n'])

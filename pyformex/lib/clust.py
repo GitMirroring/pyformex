@@ -26,30 +26,7 @@
 ##
 #
 
-#
-# This is a modification of the pyvista/pyacvd extension module
-# from https://github.com/pyvista/pyacvd.
-# It was modified to not use pyvista or vtk data structures,
-# but directly use the pyFormex data instead.
-#
-# The original pyvista/pyacvd is distributed under the MIT license
-#
-# MIT License
-#
-# Copyright (c) 2017-2021 The PyVista Developers
-#
-# Permission is hereby granted, free of charge, to any person obtaining a copy
-# of this software and associated documentation files (the "Software"), to deal
-# in the Software without restriction, including without limitation the rights
-# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-# copies of the Software, and to permit persons to whom the Software is
-# furnished to do so, subject to the following conditions:
-#
-# The above copyright notice and this permission notice shall be included in all
-# copies or substantial portions of the Software.
-#
-
-"""Point based clustering module
+"""Point based clustering module.
 
 """
 import numpy as np
@@ -67,6 +44,10 @@ class Clustering(object):
     ----------
     mesh : TriSurface
 
+    Notes
+    -----
+    The algorithm is based on pyvista/pyacvd but is a reimplementation
+    using pyFormex data types and techniques.
     """
 
     def __init__(self, S, _opt=False):
@@ -160,10 +141,6 @@ def create_mesh(S, area, clusters, cnorm, flipnorm=True):
     points = S.coords
     if points.dtype != np.double:
         points = points.astype(np.double)
-    # print(f"points {points.shape}")
-    # print(f"elems {elems.shape}")
-    # print(f"clusters {clusters.shape}")
-    # print(f"cnorm {cnorm.shape}")
 
     # Compute centroids
     ccent = np.ascontiguousarray(cluster_centroid(points, area, clusters))

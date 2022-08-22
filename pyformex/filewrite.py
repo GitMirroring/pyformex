@@ -50,10 +50,11 @@ from pyformex.varray import Varray
 from pyformex.coords import Coords
 from pyformex.formex import Formex
 from pyformex.plugins.neu_exp import writeNEU
+from pyformex.pzffile import savePZF as writePZF
 
 
-__all__ = ['writePGF', 'writeOFF', 'writeOBJ', 'writePLY', 'writeGTS',
-           'writeSTL', 'writeNEU', 'writeData', 'writeIData']
+__all__ = ['writePZF', 'writePGF', 'writeOFF', 'writeOBJ', 'writePLY',
+           'writeGTS', 'writeSTL', 'writeNEU', 'writeData', 'writeIData']
 
 
 def writePGF(filename, objects, sep=' ', mode='w', shortlines=False,

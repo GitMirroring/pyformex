@@ -886,7 +886,7 @@ class GeometryFile():
         The coordinate array for ncoords points is read from the file
         and a Curve of type `objtype` is returned.
         """
-        from pyformex.plugins.curve import PolyLine
+        from pyformex.curve import PolyLine
         ndim = 3
         coords = at.readArray(self.fil, at.Float, (ncoords, ndim), sep=sep)
         return PolyLine(control=coords, closed=closed)
@@ -898,7 +898,7 @@ class GeometryFile():
         The coordinate array for ncoords points is read from the file
         and a BezierSpline of the given degree is returned.
         """
-        from pyformex.plugins.curve import BezierSpline
+        from pyformex.curve import BezierSpline
         ndim = 3
         coords = at.readArray(self.fil, at.Float, (ncoords, ndim), sep=sep)
         return BezierSpline(control=coords, closed=closed, degree=degree)
@@ -1049,7 +1049,7 @@ class GeometryFile():
         for (nparts,2) control points are read from the file.
         A BezierSpline is constructed and returned.
         """
-        from pyformex.plugins.curve import BezierSpline
+        from pyformex.curve import BezierSpline
         ndim = 3
         coords = at.readArray(self.fil, at.Float, (ncoords, ndim), sep=sep)
         control = at.readArray(self.fil, at.Float, (nparts, 2, ndim), sep=sep)

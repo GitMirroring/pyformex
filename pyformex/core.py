@@ -18,7 +18,7 @@ from pyformex.timer import Timer
 from pyformex.connectivity import Connectivity
 from pyformex.coords import *
 from pyformex.coordsys import *
-from pyformex.plugins.curve import PolyLine, BezierSpline
+from pyformex.curve import PolyLine, BezierSpline
 from pyformex.elements import Elems
 from pyformex.field import Field
 from pyformex.formex import *

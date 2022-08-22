@@ -614,7 +614,7 @@ def slicer():
 def spliner():
     """Slice the surface to a sequence of cross sections."""
     from pyformex import olist
-    from pyformex.plugins.curve import BezierSpline
+    from pyformex.curve import BezierSpline
     S = selection.check(single=True)
     if not S:
         return

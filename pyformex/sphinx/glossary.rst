@@ -77,7 +77,6 @@ Glossary
     file_types
         A :term:`file_type` string or a tuple or list of such strings.
 
-
     index
         An object that can be used as an index in a numpy ndarray.
         This includes Python style slicing and numpy advanced indexing.

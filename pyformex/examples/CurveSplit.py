@@ -29,16 +29,12 @@
 Examples showing the use of the 'curve' plugin
 
 """
-
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['widgets', 'persistence', 'import', 'spline', 'frenet']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.curve import *
-from pyformex.plugins.nurbs import *
 
 def run():
 

@@ -278,7 +278,6 @@ class Mesh(Geometry):
         """Initialize a new Mesh."""
         Geometry.__init__(self)
         self.coords = self.elems = self.prop = None
-        self.eadj = None
         self.conn = self.econn = self.fconn = None
 
         if coords is None:
@@ -987,8 +986,8 @@ class Mesh(Geometry):
 
         Notes
         -----
-        This is like ``self.insertLevel(1)[1] but the result is memoized in
-        the Mesh object so that it does not need recomputation on a next call.
+        This is like ``self.elems.insertLevel(1)[1]`` but the result is
+        memoized in the Mesh object to avoid recomputation on a next call.
 
         Examples
         --------
@@ -1047,8 +1046,8 @@ class Mesh(Geometry):
 
         Notes
         -----
-        This is like ``self.insertLevel(1)[1] but the result is memoized in
-        the Mesh object so that it does not need recomputation on a next call.
+        This is like ``self.elems.insertLevel(2)[1]`` but the result is
+        memoized in the Mesh object to avoid recomputation on a next call.
 
         Examples
         --------
@@ -1110,7 +1109,7 @@ class Mesh(Geometry):
 
     @utils.deprecated('depr_mesh_getedges')
     def getElemEdges(self):
-       return self.elem_edges
+        return self.elem_edges
 
     @utils.deprecated('depr_mesh_getedges')
     def getEdges(self):
@@ -1228,7 +1227,7 @@ class Mesh(Geometry):
 
         else:
             brd, indices = self.getFreeEntities(return_indices=True, level=level)
-            enr = indices[:, 0]
+            enr = indices[:, 0]  # pylint: disable=E1126
             M = Mesh(self.coords, brd, prop=self.prop[enr])
 
         if compact:
@@ -1333,7 +1332,7 @@ class Mesh(Geometry):
             by a vertex or an edge are not considered border elements.
         """
         brd, ind = self.getBorder(True)
-        return np.unique(ind[:, 0])
+        return np.unique(ind[:, 0])  # pylint: disable=E1126
 
 
     def borderNodes(self):
@@ -1420,11 +1419,6 @@ class Mesh(Geometry):
         else:
             elems, lo = self.elems.insertLevel(level)
         return elems.connectedTo(entities)
-
-
-    @utils.deprecated("mesh_notConnectedTo")
-    def notConnectedTo(self, nodes):
-        pass
 
 
     def adjacentTo(self, elements, level=0):
@@ -4402,22 +4396,23 @@ def continuousCurves(c0, c1):
     c0.coords[-1] = c1.coords[0] = 0.5 * (c0.coords[-1] + c1.coords[0])
 
 
-def triangleQuadMesh(P0, C0, n, P0wgt=1.0):
-    """Create a quad Mesh over a triangular region.
+def triangleQuadMesh(P0, C0, n, P0wgt=0.0):
+    """Create a quad Mesh over a (quasi-)triangular domain.
 
-    The triangle can have a single non-straight edge. The domain is
-    described by a curve and a point. The curve and the two straight
-    lines between the curve ends and the point are the three lines
-    bounding the domain. For example, a circular sector is defined by
-    a circular arc and the center of the circle.
+    The domain is described by a point and a curve. The point is
+    connected with straight lines to the curve end points. The result
+    is a quasi-triangular domain with possibly one non-straight edge.
+    For example, a circular sector is defined by a circular arc and the
+    center of the circle.
 
     Parameters
     ----------
-    P0: tuple of 3 floats
-        The coordinates of a point.
-    C: :class:`Curve`
-        A Curve defining one side of the domain. The other two sides
-        are the lines connecting the point with the curve endpoints.
+    P0: :term:`coords_like` (3,)
+        The coordinates of the point connecting two straight edges.
+    C0: :class:`Curve`
+        A Curve defining the edge of the domain opposite to the point P0.
+        Use a :class:`Line` ([P1, P2]) to create a triangular domain
+        (P0, P1,P2).
     n: tuple of 3 ints
         Specifies the number of elements along the subdomain edges.
         Near the point is a quad kernel with n0*n1 elements (n0 along the
@@ -4426,7 +4421,7 @@ def triangleQuadMesh(P0, C0, n, P0wgt=1.0):
         The boundary zone near the curve has n0+n1 elements along the curve,
         and n2 elements perpendicular to the curve.
     """
-    from pyformex.plugins.curve import PolyLine
+    from pyformex.curve import PolyLine
     # Make sure we have PolyLines
     P0 = Coords(P0)
     C = [
@@ -4445,7 +4440,7 @@ def triangleQuadMesh(P0, C0, n, P0wgt=1.0):
     C = [C[i].split(n[i]) for i in range(3)]
     # Create the center point
     P1 = Coords.concatenate([Ci[1].coords[0] for Ci in C]).mean(axis=0)
-    if P0wgt > 0.0:
+    if P0wgt != 0.0:
         P1 = (3.*P1 + P0wgt*P0) / (3.+P0wgt)
     # Create the central PolyLines
     D = [PolyLine([C[i][1].coords[0], P1]).approx(
@@ -4460,9 +4455,9 @@ def triangleQuadMesh(P0, C0, n, P0wgt=1.0):
     return Mesh.concatenate(M)
 
 
+# This is retained for convenience.
 def quarterCircle(n1, n2):
-    """
-    Create a mesh of quadrilaterals filling a quarter circle.
+    """Create a mesh of quadrilaterals filling a quarter circle.
 
     Parameters
     ----------
@@ -4483,25 +4478,10 @@ def quarterCircle(n1, n2):
     border meshes of n1*n2 cells. The resulting mesh has n1+n2 cells
     in radial direction and 2*n1 cells in tangential direction (in the
     border mesh).
-
     """
-    from pyformex.plugins.curve import Arc, PolyLine
-    r = float(n1)/(n1+n2)  # radius of the kernel
-    P0, P1 = Coords([[0., 0., 0.], [r, 0., 0.]])
-    P2 = P1.rot(45.)
-    P3 = P1.rot(90.)
-    # Kernel is a quadrilateral
-    C0 = PolyLine([P0, P1]).approx(ndiv=n1).toMesh()
-    C1 = PolyLine([P3, P2]).approx(ndiv=n1).toMesh()
-    M0 = C0.connect(C1, div=n1)
-    # Border meshes
-    C0 = Arc(center=P0, radius=1., angles=(0., 45.)).approx(ndiv=n1).toMesh()
-    C1 = PolyLine([P1, P2]).approx(ndiv=n1).toMesh()
-    M1 = C0.connect(C1, div=n2)
-    C0 = Arc(center=P0, radius=1., angles=(45., 90.)).approx(ndiv=n1).toMesh()
-    C1 = PolyLine([P2, P3]).approx(ndiv=n1).toMesh()
-    M2 = C0.connect(C1, div=n2)
-    return M0+M1+M2
+    from pyformex.curve import Arc
+    A = Arc(angles=(0, 90))
+    return triangleQuadMesh(A.center, A, n=(n1,n1,n2), P0wgt=0.4)
 
 
 def wedge6_roll(elems):

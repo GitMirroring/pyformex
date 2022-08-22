@@ -1399,7 +1399,7 @@ def degenerate(area, normals):
     area,normals are equal sized arrays with the areas and normals of a
     list of faces, such as the output of the :func:`areaNormals` function.
 
-    A face is degenerate if its area is less or equal to zero or the
+    A face is degenerate if its area is less or equal than zero or the
     normal has a nan (not-a-number) value.
 
     Returns a list of the degenerate element numbers as a sorted array.
@@ -1510,15 +1510,14 @@ def smallestDirection(x, method='inertia', return_size=False):
             return N[0]
     elif method == 'random':
         # Take the mean of the normals on randomly created triangles
-        from pyformex.trisurface import TriSurface
         n = x.shape[0]
         m = 3 * (n // 3)
         e = np.arange(m)
         np.random.shuffle(e)
         if n > m:
             e = np.concatenate([e, [0, 1, n-1]])
-        S = TriSurface(x, e.reshape(-1, 3))
-        A, N = S.areaNormals()
+        e = e.reshape(-1, 3)
+        N = areaNormals(x[e])[1]
         ok = np.where(np.isnan(N).sum(axis=1) == 0)[0]
         N = N[ok]
         N = N*N

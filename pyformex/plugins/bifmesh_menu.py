@@ -46,7 +46,7 @@ from pyformex.gui import menu
 from pyformex.gui.draw import *
 from pyformex.plugins.fe import FEModel
 from pyformex.trisurface import fillBorder
-from pyformex.plugins.curve import *
+from pyformex.curve import *
 
 # keys for global data
 

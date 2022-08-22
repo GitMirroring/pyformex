@@ -41,10 +41,10 @@ _techniques = ['bezier', 'borderfill']
 import sys
 
 from pyformex.gui.draw import *
+from pyformex import curve
 from collections import OrderedDict
-from pyformex.plugins.curve import BezierSpline, PolyLine
 from pyformex.trisurface import fillBorder
-from pyformex.plugins.polygon import Polygon  # , delaunay
+from pyformex.plugins.polygon import Polygon
 from pyformex import geomtools
 from pyformex import utils
 
@@ -75,7 +75,7 @@ try:
         if sort == 'number':
             p = sortSubsets(p)
         elif sort == 'area':
-            p = sortSubsets(p, self.areaNormals()[0])
+            p = sortSubsets(p, self.areas())
 
         return p
 
@@ -124,7 +124,7 @@ try:
     def contourCurve(c):
         """Convert a fontforge contour to a pyFormex curve"""
         points, control = glyphCurve(c)
-        return BezierSpline(coords=points[:-1], control=control, degree=2, closed=True)
+        return curve.BezierSpline(coords=points[:-1], control=control, degree=2, closed=True)
 
 
     def charContours(fontfile, character):
@@ -161,7 +161,7 @@ try:
         x1 = c1.coords
         i, j, d = geomtools.closestPair(x0, x1)
         x = np.concatenate([roll(x0, -i, axis=0), roll(x1, -j, axis=0)])
-        return BezierSpline(control=x, degree=2, closed=True)
+        return curve.BezierSpline(control=x, degree=2, closed=True)
 
 
 

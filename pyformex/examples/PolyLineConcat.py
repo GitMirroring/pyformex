@@ -47,7 +47,6 @@ _topics = ['geometry', 'curve']
 _techniques = ['polyline', 'concatenate']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.curve import *
 
 def run():
     resetAll()

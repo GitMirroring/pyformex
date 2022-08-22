@@ -92,7 +92,7 @@ class Geometry(ABC):
     derived classes.
     Examples of derived classes are :class:`~formex.Formex`,
     :class:`~mesh.Mesh`, :class:`~trisurface.TriSurface`,
-    :class:`~plugins.curve.PolyLine`, :class:`~plugins.curve.BezierSpline`,
+    :class:`~curve.PolyLine`, :class:`~curve.BezierSpline`,
     :class:`~plugins.nurbs.NurbsCurve, :class:`~plugins.nurbs.NurbsCurve,
     :class:`~polygons.Polygons`.
 

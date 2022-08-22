@@ -54,7 +54,7 @@ input_data = [
             _I('maxcol', [1., 0., 0.], text='Maximum color', itemtype='color'),
             _I('medcol', [1., 1., 0.], text='Medium color', itemtype='color'),
             _I('mincol', [1., 1., 1.], text='Minimum color', itemtype='color'),
-            ], checked=False),
+            ], check=False),
         _I('maxexp', 1.0, text='High exponent'),
         _I('minexp', 1.0, text='Low exponent'),
         _I('ncolors', 200, text='Number of colors'),

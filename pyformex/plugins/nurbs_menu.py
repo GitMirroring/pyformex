@@ -28,7 +28,7 @@
 """Nurbs menu
 
 """
-
+#from pyformex.lazy import *
 from pyformex.gui import menu
 
 from pyformex.plugins.draw2d import *
@@ -108,7 +108,7 @@ def createNurbsCurve(N, name=None):
 
     If no name is returned, the curve is not stored.
     """
-    an = utils.autoname('nurbscurve')
+    an = utils.autoName('nurbscurve')
     drawNurbs(N)
     if name is None:
         name = an.peek()
@@ -134,7 +134,7 @@ def createInteractive():
     res = askItems([('degree', 3), ('closed', False)])
     obj_params.update(res)
     print("z value = %s" % the_zvalue)
-    points = drawPoints2D(mode, npoints=-1, zvalue=the_zvalue)
+    points = draw2D(mode='point', npoints=-1, zvalue=the_zvalue)
     if points is None:
         return
     print("POINTS %s" % points)

@@ -29,7 +29,7 @@
 Create, measure and approximate cross section of a Formex.
 """
 import pyformex as pf
-from pyformex.plugins.curve import PolyLine
+from pyformex.curve import PolyLine
 from pyformex import simple
 from pyformex.gui.draw import *
 

@@ -29,18 +29,15 @@
 Examples showing the use of the 'curve' plugin
 
 """
-
-
+_name = 'Curves'
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['widgets', 'persistence', 'import', 'spline', 'frenet']
 
 from pyformex.gui.draw import *
-
-from pyformex.plugins.curve import *
-from pyformex.plugins.nurbs import *
-from collections import OrderedDict
+from pyformex import curve
+from pyformex.plugins import nurbs
 
 
 ctype_color = ['red', 'green', 'blue', 'cyan', 'magenta', 'yellow', 'white']
@@ -50,16 +47,20 @@ open_or_closed = {True: 'A closed', False: 'An open'}
 
 TA = None
 
-
 curvetypes = [
     'PolyLine',
     'BezierSpline',
-    'BezierSpline2',
     'NaturalSpline',
     'NurbsCurve',
 ]
 
-
+all_curves = (
+    ('PolyLine', None),
+    ('BezierSpline', 3),
+    ('BezierSpline', 2),
+    ('NaturalSpline', 3),
+    ('NurbsCurve', 3),
+    )
 
 def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method, approx, extend, scale=None, cutWP=False, frenet=False, avgdir=True, upvector=None, sweep=False):
     global S, TA
@@ -71,16 +72,18 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
     draw(P, color='black', nolight=True)
     drawNumbers(Formex(P))
     if ctype == 'PolyLine':
-        S = PolyLine(P, closed=closed)
+        S = curve.PolyLine(P, closed=closed)
+        color = 0
     elif ctype == 'BezierSpline':
-        S = BezierSpline(P, degree=degree, curl=curl, closed=closed, endzerocurv=(endcond, endcond))
-    elif ctype == 'BezierSpline2':
-        S = BezierSpline(P, degree=2, closed=closed)
+        S = curve.BezierSpline(P, degree=degree, curl=curl, closed=closed, endzerocurv=(endcond, endcond))
+        color = 4-degree
     elif ctype == 'NaturalSpline':
-        S = NaturalSpline(P, closed=closed, endzerocurv=(endcond, endcond))
+        S = curve.NaturalSpline(P, closed=closed, endzerocurv=(endcond, endcond))
+        color = 3
         directions = False
     elif ctype == 'NurbsCurve':
-        S = NurbsCurve(P, closed=closed)  # ,blended=closed)
+        S = nurbs.NurbsCurve(P, closed=closed)  # ,blended=closed)
+        color = 4
         scale = None
         directions = False
         drawtype = 'Curve'
@@ -90,7 +93,7 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
 
     im = curvetypes.index(ctype)
     print("%s control points" % S.coords.shape[0])
-    draw(S.approx(), color=black)
+    draw(S.approx(), color=color)
 
     if approx:
         print(method)
@@ -118,7 +121,8 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
         drawVectors(X, N, size=1., nolight=True, color='green')
         drawVectors(X, B, size=1., nolight=True, color='blue')
         if  C.closed:
-            X, T, N, B = C.frenet(upvector=upvector, avgdir=avgdir, compensate=True)[:4]
+            X, T, N, B = C.frenet(upvector=upvector, avgdir=avgdir,
+                                  compensate=True)[:4]
             drawVectors(X, T, size=1., nolight=True, color='magenta')
             drawVectors(X, N, size=1., nolight=True, color='yellow')
             drawVectors(X, B, size=1., nolight=True, color='cyan')
@@ -162,36 +166,36 @@ dataset = [
     ]
 
 _items = [
-    _I('DataSet', '0', choices=[str(i) for i in range(len(dataset))]),
-    _I('CurveType', choices=curvetypes),
-    _I('Closed', False),
-    _I('Degree', 3, min=1, max=3),
-    _I('Curl', 1./3.),
-    _I('EndCurvatureZero', False),
-    _G('Approximation', [
-        _I('Method', choices=['chordal', 'parametric', 'equidistant']),
-        _I('Chordal', 0.01),
-        _I('Nseg', 4),
-        ], checked=False),
-    _I('ExtendAtStart', 0.0),
-    _I('ExtendAtEnd', 0.0),
-    _I('Scale', [1.0, 1.0, 1.0]),
-    _I('CutWithPlane', False),
-    _I('Clear', True),
-    _G('FrenetFrame', [
-        _I('AvgDirections', True),
-        _I('AutoUpVector', True),
-        _I('UpVector', [0., 0., 1.]),
-        ], checked=False),
-    _I('Sweep', False),
+    _I('dset', text='DataSet', choices=[str(i) for i in range(len(dataset))]),
+    _I('ctype', text='CurveType', choices=curvetypes),
+    _I('closed', False, text='Closed'),
+    _I('degree', 3, text='Degree', min=1, max=3),
+    _I('curl', 1./3., text='Curl'),
+    _I('endcond', False, text='EndCurvatureZero'),
+    _G('approx', text='Approximation', items=[
+        _I('method', text='Method', choices=['chordal', 'parametric', 'equidistant']),
+        _I('chordal', 0.01, text='Chordal'),
+        _I('nseg', 4, text='Nseg'),
+        ], check=False),
+    _I('extend0', 0.0, text='ExtendAtStart'),
+    _I('extend1', 0.0, text='ExtendAtEnd'),
+    _I('scale', [1.0, 1.0, 1.0], text='Scale'),
+    _I('cutWP', False, text='CutWithPlane'),
+    _I('clear', True, text='Clear'),
+    _G('frenet', text='FrenetFrame', items=[
+        _I('avgdir', True, text='AvgDirections'),
+        _I('autoup', True, text='AutoUpVector'),
+        _I('upvector', [0., 0., 1.], text='UpVector'),
+        ], check=False),
+    _I('sweep', False, text='Sweep'),
     ]
 
 _enablers = [
-    ('CurveType', 'BezierSpline', 'Degree', 'Curl', 'EndCurvatureZero'),
-    ('Method', 'chordal', 'Chordal'),
-    ('Method', 'parametric', 'Nseg'),
-    ('Method', 'equidistant', 'Nseg'),
-    ('AutoUpVector', False, 'UpVector'),
+    ('ctype', 'BezierSpline', 'degree', 'curl', 'endcond'),
+    ('method', 'chordal', 'chordal'),
+    ('method', 'parametric', 'nseg'),
+    ('method', 'equidistant', 'nseg'),
+    ('autoup', False, 'upvector'),
     ]
 
 
@@ -201,8 +205,6 @@ linewidth(2)
 flat()
 
 dialog = None
-
-from pyformex import script
 
 #
 # TODO: closing the window (by a button) should also
@@ -216,26 +218,25 @@ def close():
     # Release script lock
     scriptRelease(__file__)
 
-
-
-def show(all=False):
+def show(w=None, all=False):
     if not dialog.validate():
         return
     res = dialog.results
-    if res['AutoUpVector']:
-        res['UpVector'] = None
-    globals().update(res)
-    export({'_Curves_data_': res})
-    if Clear:
+    res['dset'] = int(res['dset'])
+    res['extend'] = (res.pop('extend0'), res.pop('extend1'))
+    if res.pop('autoup'):
+        res['upvector'] = None
+    if res.pop('clear'):
         clear()
-    if all:
-        Types = curvetypes
-    else:
-        Types = [CurveType]
     setDrawOptions({'bbox': 'auto'})
-    for Type in Types:
-        drawCurve(Type, int(DataSet), Closed, Degree, EndCurvatureZero, Curl, Nseg, Chordal, Method, Approximation, [ExtendAtStart, ExtendAtEnd], Scale, CutWithPlane, FrenetFrame, AvgDirections, UpVector, Sweep)
-        setDrawOptions({'bbox': None})
+    if all:
+        res.pop('ctype')
+        res.pop('degree')
+        for ctype, degree in all_curves:
+            drawCurve(ctype=ctype, degree=degree, **res)
+            setDrawOptions({'bbox': None})
+    else:
+        drawCurve(**res)
 
 def showAll():
     show(all=True)
@@ -248,10 +249,9 @@ def timeOut():
 
 def run():
     global dialog
-    dialog = Dialog(
+    dialog = Dialog(caption=_name, #store=_name+'_data',
         items=_items,
         enablers=_enablers,
-        caption='Curve parameters',
         actions = [('Close', close), ('Clear', clear), ('Show All', showAll), ('Show', show)],
         default='Show')
 

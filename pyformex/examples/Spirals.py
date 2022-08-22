@@ -31,15 +31,12 @@ evenly along a curve.
 
 See also the Sweep example for a more sophisticated application of spirals.
 """
-
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['transform', 'spiral']
 
 from pyformex.gui.draw import *
-from pyformex.plugins import curve
 
 def spiral(X, dir=[0, 1, 2], rfunc=lambda x: 1, zfunc=lambda x: 0):
     """Perform a spiral transformation on a coordinate array"""
@@ -67,7 +64,7 @@ def createSpiral(nseg=100, turns=1., phi=30., alpha=70., c=0.):
     zf = lambda x: c * np.exp(b*x)
     rf = lambda x: a * np.exp(b*x)
     S = spiral(F.coords, [0, 1, 2], rf, zf)
-    PL = curve.PolyLine(S[:, 0, :])
+    PL = PolyLine(S[:, 0, :])
     return PL
 
 def run():
@@ -75,8 +72,8 @@ def run():
     clear()
     flat()
     view('front')
-    F = createLine(100, 1.)
-    PL = createSpiral(100, 1.)
+    F = createLine(10, 1.)
+    PL = createSpiral(10, 1.)
     draw(origin())
     draw(F, color=blue)
     drawNumbers(F, color=blue)
@@ -84,16 +81,6 @@ def run():
     draw(PL.coords, color=red)
     drawNumbers(PL.coords, color=red)
     zoomAll()
-    return
-
-
-    if ack("Spread point evenly?"):
-        at = PL.atLength(PL.nparts)
-        X = PL.pointsAt(at)
-        PL2 = curve.PolyLine(X)
-        clear()
-        draw(PL2, color=blue)
-        draw(PL2.coords, color=blue)
 
 if __name__ == '__draw__':
     run()

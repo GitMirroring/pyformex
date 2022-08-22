@@ -95,9 +95,9 @@ def run():
     draw([F, G])
     _items =\
         [_I('op', text='Operation', choices=[
-            '+ (Union)',
-            '* (Intersection)',
             '- (Difference 1-2)',
+            '* (Intersection)',
+            '+ (Union)',
             '2- (Difference 2-1)',
             '^ (Symmetric difference)',
             'I (Intersection curve)',

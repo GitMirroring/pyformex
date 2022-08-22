@@ -360,10 +360,10 @@ class FeResult(object):
                             data = str(v)
                         print("Step %s, Inc %s, Res %s (%s)" % (i, j, k, data))
 
-
-    def save(self, filename):
-        from pyformex.pzffile import savePZF
-        savePZF(filename, _type="FeResult", **self.__dict__)
+    # TODO: experimental
+    # def save(self, filename):
+    #     from pyformex.pzffile import PzfFile
+    #     PzfFile(filename).save(_type="FeResult", **self.__dict__)
 
 
 # End

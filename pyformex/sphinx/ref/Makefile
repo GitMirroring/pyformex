@@ -37,7 +37,7 @@
 AUTOMODULES= coords formex mesh arraytools script gui.draw colors
 
 COREMODULES= adjacency apps attributes \
-    candy cmdtools collection config connectivity coords coordsys \
+    candy cmdtools collection config connectivity coords coordsys curve \
     database elements field fileread filewrite flatkeydb \
     geometry geomfile geomtools inertia \
     main multi mydict olist options path polygons process project pzffile \
@@ -57,7 +57,7 @@ OPENGLMODULES= $(addprefix opengl., \
     )
 PLUGINMODULES= $(addprefix plugins., \
     bifmesh \
-    cameratools ccxdat ccxinp curve datareader dicomstack dxf \
+    cameratools ccxdat ccxinp datareader dicomstack dxf \
     fe fe_abq fe_post flavia gts_itf http_server \
     imagearray isopar isosurface lima mesh_io neu_exp nurbs objects \
     partition plot2d polygon polynomial \
@@ -92,15 +92,15 @@ clean:
 	${PYFORMEX} --docmodule $* > $@
 
 gui.%.rst: ${PYFORMEXDIR}/gui/%.py
-	@echo "====== $* ======="
+	@echo "====== gui.$* ======="
 	${PYFORMEX} --docmodule gui.$* > $@
 
 opengl.%.rst: ${PYFORMEXDIR}/opengl/%.py
-	@echo "====== $* ======="
+	@echo "====== opengl.$* ======="
 	${PYFORMEX} --docmodule opengl.$* > $@
 
 plugins.%.rst: ${PYFORMEXDIR}/plugins/%.py
-	@echo "====== $* ======="
+	@echo "====== plugins.$* ======="
 	${PYFORMEX} --docmodule plugins.$* > $@
 
 # End

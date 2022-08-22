@@ -24,7 +24,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""SplineSurface
+"""SplineSurfac
 
 This example illustrates some advanced geometrical modeling tools using
 spline curves and surfaces.
@@ -71,8 +71,8 @@ two-dimensional geometry in pyFormex.
 """
 
 import numpy as np
+from pyformex import curve
 from pyformex.geometry import Geometry
-from pyformex.plugins.curve import *
 
 
 ##############################################################################
@@ -210,7 +210,7 @@ def createCircles(n):
     They are non-uniformously scaled to yield ellipses, and then rotated
     and translated.
     """
-    C = circle()
+    C = curve.circle()
     t = np.arange(n+1) /float(n)
     CL = [C.scale([1., a, 0.]) for a in 0.5 + np.arange(n+1) /float(n)]
     CL = [Ci.rot(a, 2) for Ci, a in zip(CL, np.arange(n+1)/float(n)*45.)]

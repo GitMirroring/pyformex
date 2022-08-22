@@ -40,7 +40,7 @@ from pyformex.attributes import Attributes
 from pyformex.mesh import Mesh
 from pyformex.elements import Quad4
 from pyformex.lib import nurbs
-from pyformex.plugins import curve
+from pyformex import curve
 from pyformex import utils
 
 
@@ -1252,7 +1252,7 @@ class NurbsCurve(Geometry4):
         straight segments of nearly equal length. The lengths are computed
         based on the first approximation with `ndiv` segments.
         """
-        from pyformex.plugins.curve import PolyLine
+        from pyformex.curve import PolyLine
         if ndiv is None:
             ndiv = self.N_approx
         umin, umax = self.urange()
@@ -1564,7 +1564,7 @@ def globalInterpolationCurve(Q, degree=3, strategy=0.5):
     0.5: centripetal (default, recommended)
     1.0: chord length (often used)
     """
-    from pyformex.plugins.curve import PolyLine
+    from pyformex.curve import PolyLine
     # set the knot values at the points
     # nc = Q.shape[0]
     # n = nc-1
@@ -1687,51 +1687,6 @@ def pointsOnBezierCurve(P, u):
     return Coords.concatenate([
         (nurbs.allBernstein(n, ui).reshape(1, -1, 1) * P).sum(axis=1)
         for ui in u], axis=0)
-
-
-def deCasteljau(P, u):
-    """Compute points on a Bezier curve using deCasteljau algorithm
-
-    Parameters:
-
-    P is an array with n+1 points defining a Bezier curve of degree n.
-    u is a single parameter value between 0 and 1.
-
-    Returns:
-
-    A list with point sets obtained in the subsequent deCasteljau
-    approximations. The first one is the set of control points, the last one
-    is the point on the Bezier curve.
-
-    This function works with Coords as well as Coords4 points.
-    """
-    n = P.shape[0]-1
-    C = [P]
-    for k in range(n):
-        Q = C[-1]
-        Q = (1.-u) * Q[:-1] + u * Q[1:]
-        C.append(Q)
-    return C
-
-
-def splitBezierCurve(P, u):
-    """Split a Bezier curve at parametric values
-
-    Parameters:
-
-    P is an array with n+1 points defining a Bezier curve of degree n.
-    u is a single parameter value between 0 and 1.
-
-    Returns two arrays of n+1 points, defining the Bezier curves of degree n
-    obtained by splitting the input curve at parametric value u. These results
-    can be used with the control argument of BezierSpline to create the
-    corresponding curve.
-
-    """
-    C = deCasteljau(P, u)
-    L = np.stack([x[0] for x in C])
-    R = np.stack([x[-1] for x in C[::-1]])
-    return L, R
 
 
 def frenet(d1, d2, d3=None):

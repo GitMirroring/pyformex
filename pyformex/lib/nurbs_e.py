@@ -43,8 +43,8 @@ import pyformex
 __version__ = pyformex.__version__
 accelerated = False
 
-# Since binomial is already defined in plugins.curve, we can just import it here.
-from pyformex.plugins.curve import binomial
+# Since binomial is already defined in curve, we can just import it here.
+from pyformex.curve import binomial
 
 
 def length(A):
@@ -422,7 +422,7 @@ def curveDegreeReduce(Qw, U):
         print("bpts =\n", bpts)
         # Degree reducee Bezier segment
         rbpts, maxErr = BezDegreeReduce(bpts)
-        #from pyformex.plugins.curve import PolyLine
+        #from pyformex.curve import PolyLine
         #from pyformex.gui.draw import draw
         #draw(PolyLine(rbpts[:,:3]),color='darkgreen')
         #draw(Coords(rbpts[:,:3]),color='black',marksize=5)

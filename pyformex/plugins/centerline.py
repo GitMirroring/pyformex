@@ -119,7 +119,7 @@ def voronoiInner(fn):
     nodes = tetgen.readNodeFile(fn.with_suffix('.1.node'))[0]
     #calculate surface normal for each point
     elemsS = np.array(S.elems)
-    NT = S.areaNormals()[1]
+    NT = S.normals()
     NP = np.zeros([nodes.shape[0], 3])
     for i in [0, 1, 2]:
         NP[elemsS[:, i]] = NT

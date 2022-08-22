@@ -115,6 +115,7 @@ main pyformex path are considered to belong to the pyformex core functionality.
    ref/config
    ref/connectivity
    ref/coordsys
+   ref/curve
    ref/database
    ref/elements
    ref/field
@@ -198,7 +199,6 @@ path, these modules are in no way different from other pyFormex modules.
    ref/plugins.cameratools
    ref/plugins.ccxdat
    ref/plugins.ccxinp
-   ref/plugins.curve
    ref/plugins.datareader
    ref/plugins.dicomstack
    ref/plugins.dxf

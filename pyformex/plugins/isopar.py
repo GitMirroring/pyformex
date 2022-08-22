@@ -28,31 +28,11 @@
 """Isoparametric transformations
 
 """
-
+import numpy as np
 
 from pyformex import arraytools as at
 from pyformex.coords import Coords
-from .polynomial import Polynomial
-
-import numpy as np
-
-#
-# TODO: Remove this? It is nowhere used
-#
-# def evaluate(atoms, x, y=0, z=0):
-#     """Build a matrix of functions of coords.
-
-#     - `atoms`: a list of text strings representing a mathematical function of
-#       `x`, and possibly of `y` and `z`.
-#     - `x`, `y`, `z`: a list of x- (and optionally y-, z-) values at which the
-#       `atoms` will be evaluated. The lists should have the same length.
-
-#     Returns a matrix with `nvalues` rows and `natoms` colums.
-#     """
-#     aa = np.zeros((len(x), len(atoms)), at.Float)
-#     for k, a in enumerate(atoms):
-#         aa[:, k] = eval(a)
-#     return aa
+from pyformex.plugins.polynomial import Polynomial
 
 
 def exponents(n, layout='lag'):

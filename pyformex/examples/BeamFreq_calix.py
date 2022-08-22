@@ -40,7 +40,7 @@ _topics = ['FEA', 'curve', 'drawing']
 _techniques = ['external', 'viewport']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.curve import NaturalSpline
+from pyformex import curve
 
 def check_calix(version='>= 1.5-a8'):
     """Check that we have the required calix version"""
@@ -192,7 +192,7 @@ stop
 def drawDeformed(M, u, r):
     xd = M.coords.copy()
     xd[:, 0] += u
-    c = NaturalSpline(xd)
+    c = curve.NaturalSpline(xd)
     draw(c, color=red)
     draw(c.pointsOn())
 

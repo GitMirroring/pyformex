@@ -70,7 +70,7 @@ from pyformex.polygons import Polygons
 from pyformex.olist import List
 from pyformex.varray import Varray
 from pyformex.trisurface import TriSurface
-from pyformex.plugins.curve import PolyLine, BezierSpline
+from pyformex.curve import PolyLine, BezierSpline
 from pyformex.project import Project
 from pyformex.pzffile import PzfFile
 from pyformex.geomfile import GeometryFile
@@ -107,8 +107,8 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
         The file type. If not specified, it is derived from the filename
         suffix. Currently the following file types can be handled:
 
-        pzf: pyFormex Zip File, see :func:`pzffile.loadPZF`,
-        pyf: pyFormex Project File,
+        pzf: pyFormex Zip File, see :class:`PzfFile`,
+        pyf: pyFormex Project File, see :class:`GeometryFile`,
         pgf: pyFormex Geometry File, see :func:`fileread.readPGF`,
         obj: Wavefront .obj file, see :func:`fileread.readOBJ`,
         off: Geomview .off file, see :func:`fileread.readOFF`,
@@ -313,17 +313,18 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
     return nobj
 
 # Retained for compatibility 2021-11-05
-# TODO: to be removed in 3.1 or after 2022-06-01
-@utils.deprecated("The use of readGeomFile is deprecated. Either use the"
-                  " more general readGeometry, or fileread.readPGF")
-def readGeomFile(*args, **kargs):
-    from pyformex import fileread
-    return fileread.readPGF(*args, **kargs)
+# to be removed in 3.1 or after 2022-06-01
+# REMOVED 2022-08-22
+# @utils.deprecated("The use of readGeomFile is deprecated. Either use the"
+#                   " more general readGeometry, or fileread.readPGF")
+# def readGeomFile(*args, **kargs):
+#     from pyformex import fileread
+#     return fileread.readPGF(*args, **kargs)
 
-@utils.deprecated("The use of writeGeomFile is deprecated. Either use the"
-                  " more general writeGeometry, or fileread.writePGF")
-def writeGeomFile(*args, **kargs):
-    from pyformex import filewrite
-    return filewrite.writePGF(*args, **kargs)
+# @utils.deprecated("The use of writeGeomFile is deprecated. Either use the"
+#                   " more general writeGeometry, or fileread.writePGF")
+# def writeGeomFile(*args, **kargs):
+#     from pyformex import filewrite
+#     return filewrite.writePGF(*args, **kargs)
 
 # End

@@ -56,6 +56,7 @@ _topics = ['geometry', 'curve']
 _techniques = ['pattern', 'delay']
 
 from pyformex.gui.draw import *
+from pyformex import curve
 from pyformex.plugins import nurbs
 
 # Some strings defining line patterns
@@ -110,7 +111,7 @@ def run():
     setDrawOptions({'bbox': None})
 
     # Compute and show the deCasteljau construction
-    Q = nurbs.deCasteljau(C.coords, value)
+    Q = curve.deCasteljau(C.coords, value)
     delay(1)
     wait()
     for q in Q[1:-1]:

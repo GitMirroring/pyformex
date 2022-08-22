@@ -59,12 +59,11 @@ def glObjType(nplex):
         # everything higher is a polygon, and it better be convex ;)
         return GL.GL_TRIANGLE_FAN
 
-def showBuffers(d):
+def _show_buffers(d):
     """Return a dict where the buffers are shown"""
     for key in ['vbo', 'nbo', 'ibo', 'tbo']:
         if key in d:
             d[key] = d[key].data
-
 
 
 class Drawable(Attributes):
@@ -446,11 +445,13 @@ class Drawable(Attributes):
         GL.glDisableVertexAttribArray(renderer.shader.attribute['vertexCoords'])
 
 
-    def __str__(self):
+    def report(self):
         keys = sorted(set(self.keys()) - set(('_default_dict_',)))
         d = utils.selectDict(self, keys)
-        showBuffers(d)
+        _show_buffers(d)
         return utils.formatDict(d)
+
+
 
 ########################################################################
 
@@ -1304,14 +1305,14 @@ class Actor(BaseActor):
             return ok
 
 
-    def __str__(self):
+    def report(self):
         keys = sorted(set(self.keys()) - set(('drawable',)))
         d = utils.selectDict(self, keys)
-        showBuffers(d)
+        _show_buffers(d)
         s = utils.formatDict(d)
         for i, d in enumerate(self.drawable):
             s += "\n** Drawable %s **\n" % i
-            s += d.__str__()
+            s += d.report()
         return s
 
 

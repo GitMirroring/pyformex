@@ -34,7 +34,7 @@ from pyformex.trisurface import *
 from pyformex.lazy import *
 from pyformex.simple import *
 from pyformex.connectivity import *
-from pyformex.plugins.curve import *
+from pyformex.curve import *
 from pyformex.plugins.isopar import *
 from pyformex.elements import *
 

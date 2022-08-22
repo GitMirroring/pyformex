@@ -45,7 +45,7 @@ import pyformex as pf
 from pyformex import utils
 from pyformex.path import Path
 
-__all__ = ['PzfFile', 'savePZF', 'loadPZF']
+__all__ = ['PzfFile']
 
 _pzf_version = '2.0'
 _text_encoding = 'utf-8'

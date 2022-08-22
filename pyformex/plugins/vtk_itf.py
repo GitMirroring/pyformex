@@ -48,7 +48,7 @@ from pyformex.formex import Formex
 from pyformex.mesh import Mesh
 from pyformex.coords import Coords
 from pyformex.varray import Varray
-from pyformex.plugins.curve import PolyLine
+from pyformex.curve import PolyLine
 
 
 # Make sure we have vtk
@@ -986,7 +986,7 @@ def _vtkSurfacePlanes(self):
     """ Convert a convex closed manifold surface into vtkPlanes"""
     if self.isClosedManifold() and self.isConvexManifold():
         raise warning('The input should be a convex closed manifold TriSurface. Results may be incorrect.')
-    return _vtkPlanes(p=self.centroids(), n=self.areaNormals()[1])
+    return _vtkPlanes(p=self.centroids(), n=self.ndt ormals())
 
 
 def _vtkSphere(c, r):

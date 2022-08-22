@@ -33,7 +33,7 @@ import numpy as np
 import pyformex as pf
 from pyformex.lazy import *
 from pyformex.geometry import Geometry
-from pyformex.plugins.curve import PolyLine
+from pyformex.curve import PolyLine
 from pyformex.trisurface import TriSurface
 from pyformex import utils
 

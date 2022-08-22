@@ -30,8 +30,6 @@
 A collection of NurbsCurve examples taken from the Nurbs book.
 
 """
-
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['Geometry', 'Curve']
@@ -39,13 +37,11 @@ _techniques = ['nurbs']
 
 from pyformex.gui.draw import *
 from pyformex.plugins.nurbs import *
-from pyformex.plugins.curve import *
-from pyformex.plugins.nurbs_menu import _options  # , drawNurbs
+from pyformex.plugins.nurbs_menu import _options
 
 _options.color = blue
 _options.pcolor = magenta
 _options.ctrl = True
-
 
 
 class _decors:

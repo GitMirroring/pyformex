@@ -43,7 +43,7 @@ from pyformex.plugins import dxf, geometry_menu
 
 from pyformex.connectivity import Connectivity
 from pyformex.gui.draw import *
-from pyformex.plugins.curve import *
+from pyformex.curve import *
 
 _name_ = 'dxf_menu'
 
@@ -224,7 +224,7 @@ def exportDxf():
 
 
 def editArc(p):
-    a = p.getAngles()
+    a = p.angles
     res = askItems([
         _I('part_number', p.prop, readonly=True),
         _I('center', p._center, itemtype='point'),
@@ -279,7 +279,7 @@ def splitArcs():
             break
         i = selection[0]
         p = parts[i]
-        a = p.getAngles()
+        a = p.angles
         if type(p).__name__ == 'Arc':
             res = askItems([
                 _I('part_number', p.prop, readonly=True),

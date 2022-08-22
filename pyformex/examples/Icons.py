@@ -31,16 +31,13 @@ Create an icon file from a pyFormex model rendering.
 
 This application was used to create some of the toolbar icons for pyFormex
 """
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry']
 _techniques = ['image', 'icon']
 
 from pyformex.gui.draw import *
-
 from pyformex.gui.image import saveIcon
-from pyformex.plugins.curve import *
 from pyformex.simple import rectangle
 from pyformex.examples.Cube import cube_quad
 

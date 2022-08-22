@@ -1659,7 +1659,7 @@ def createDatabases():
     from pyformex.formex import Formex
     from pyformex.mesh import Mesh
     from pyformex.trisurface import TriSurface
-    from pyformex.plugins.curve import PolyLine, BezierSpline
+    from pyformex.curve import PolyLine, BezierSpline
     from pyformex.plugins.nurbs import NurbsCurve
     pf.GUI.database = objects.Objects()
     pf.GUI.drawable = objects.DrawableObjects()

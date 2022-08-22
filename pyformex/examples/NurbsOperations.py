@@ -34,18 +34,15 @@ Illustrates some special techniques on Nurbs Curves:
 - curve decomposing
 - degree elevation
 """
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['Geometry', 'Curve']
 _techniques = ['nurbs']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.nurbs_menu import _options  # , drawNurbs
-from pyformex.plugins.curve import BezierSpline
+from pyformex.plugins.nurbs_menu import _options
 from pyformex.examples.NurbsCurveExamples import drawNurbs, nurbs_book_examples, createNurbs
 from pyformex import simple
-
 from pyformex.lib import nurbs
 
 

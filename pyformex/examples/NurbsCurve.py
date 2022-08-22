@@ -38,7 +38,6 @@ _techniques = ['nurbs', 'connect', 'border', 'frenet']
 
 from pyformex.gui.draw import *
 from pyformex import simple
-from pyformex.plugins.curve import *
 from pyformex.plugins.nurbs import *
 
 AN = utils.autoName('Nurbscurve')

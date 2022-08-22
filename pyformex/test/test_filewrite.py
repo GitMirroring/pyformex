@@ -58,7 +58,7 @@ writeGTS('test/filewrite.gts', M.toSurface())
 writeSTL('test/filewrite.stl', M.toFormex())
 writeSTL('test/filewrite_binary.stl', M.toFormex(), binary=True)
 writePGF('test/filewrite.pgf', [M])
-savePZF('test/filewrite.pzf', mesh=M)
+writePZF('test/filewrite.pzf', mesh=M)
 
 pf.verbose(1,"\n===> Writing compressed files")
 
@@ -87,7 +87,7 @@ readGTS('test/filewrite.gts')
 readSTL('test/filewrite.stl')
 readSTL('test/filewrite_binary.stl')
 readPGF('test/filewrite.pgf')
-loadPZF('test/filewrite.pzf')
+readPZF('test/filewrite.pzf')
 
 pf.verbose(1,"\n===> Reading back compressed files")
 

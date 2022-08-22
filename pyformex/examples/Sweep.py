@@ -39,7 +39,6 @@ import re
 import random
 
 from pyformex.gui.draw import *
-from pyformex.plugins import curve
 from pyformex import simple
 
 linewidth(2)
@@ -147,7 +146,7 @@ def createSpiralCurve(turns, nmod):
 
     S = spiral(F.coords, [0, 1, 2], rf, zf)
 
-    PL = curve.PolyLine(S[:, 0, :])
+    PL = PolyLine(S[:, 0, :])
 
     return PL
 
@@ -166,7 +165,7 @@ def show():
     if spread:
         at = PL.atLength(PL.nparts)
         X = PL.pointsAt(at)
-        PL = curve.PolyLine(X)
+        PL = PolyLine(X)
         clear()
         drawSpiralCurves(PL, nwires, blue, red)
 

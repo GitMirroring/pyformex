@@ -148,8 +148,6 @@ class TriSurface(Mesh):
 
     def __init__(self, *args, prop=None, **kargs):
         """Create a new surface."""
-        self._areas = self._fnormals = None
-        # self.adj = None    # NOT USED ??
         if hasattr(self, 'edglen'):
             del self.edglen
 
@@ -162,7 +160,6 @@ class TriSurface(Mesh):
             # TriSurface, Mesh, Formex, Coords, ndarray, ...
             a = args[0]
 
-            #print(f"GOT {type(a)}")
             if isinstance(a, Mesh):
                 if a.nplex() != 3 or a.elName() != 'tri3':
                     raise ValueError(
@@ -184,11 +181,7 @@ class TriSurface(Mesh):
                 if a.nplex() != 3:
                     raise ValueError("Expected an object with plexitude 3!")
 
-                #print(f"GOT SHAPE {a.coords.shape}")
-                #print(a.coords)
                 coords, elems = a.coords.fuse()
-                #print(coords)
-                #print(elems)
                 Mesh.__init__(self, coords, elems, a.prop, 'tri3')
 
         else:
@@ -475,7 +468,7 @@ class TriSurface(Mesh):
         -----
         If the surface has 'color' in its :class:`Attributes`, the color
         will be written to the file in the case of the formats:
-        'pgf', 'stlb', 'stl' with ``binary=True`.
+        'pgf', 'stlb', 'stl' with ``binary=True``.
 
         Examples
         --------
@@ -542,13 +535,13 @@ class TriSurface(Mesh):
 
 
     def areaNormals(self):
-        """Compute the areaa and normal vectors of the surface triangles.
+        """Compute the area and normal vectors of the surface triangles.
 
         Returns
         -------
         areas: ndarray
             A float (nelems,) shaped array with the areas of the triangles.
-        normals: ndarray
+        fnormals: ndarray
             A float (nelems, 3) shaped array with the normalized normal
             vectors on the triangles.
 
@@ -573,10 +566,15 @@ class TriSurface(Mesh):
         [[0. 0. 1.]
          [0. 0. 1.]]
         """
-        if self._areas is None or self._fnormals is None:
-            self._areas, self._fnormals = geomtools.areaNormals(
-                self.coords[self.elems])
-        return self._areas, self._fnormals
+        areas = self.getField('_areas')
+        fnormals = self.getField('_fnormals')
+        if areas is None or fnormals is None:
+            areas, fnormals = geomtools.areaNormals(self.coords[self.elems])
+            self.addField('elemc', areas, '_areas')
+            self.addField('elemc', fnormals, '_fnormals')
+            return areas, fnormals
+        else:
+            return areas.data, fnormals.data
 
 
     def areas(self):
@@ -594,7 +592,6 @@ class TriSurface(Mesh):
 
         See Also
         --------
-        areaNormals: return areas and normals
         :meth:`~mesh.Mesh.area`: return the total area of the surface
 
         Examples
@@ -622,7 +619,6 @@ class TriSurface(Mesh):
 
         See Also
         --------
-        areaNormals: return areas and normals
         avgVertexNormals: return averaged normals at the vertices
 
         Examples
@@ -1423,7 +1419,7 @@ class TriSurface(Mesh):
         if conn.shape[1] > 2:
             raise RuntimeError("The TriSurface is not a manifold")
         # get normals on all faces
-        n = self.areaNormals()[1]
+        n = self.normals()
         # Flag edges that connect two faces
         conn2 = (conn >= 0).sum(axis=-1) == 2
         # get adjacent facet normals for 2-connected edges
@@ -1491,6 +1487,8 @@ class TriSurface(Mesh):
         angles = self.edgeAngles()
         return (angles < minangle) | (angles > angle)
 
+
+    # TODO: store these data in Fields
 
     def _compute_data(self):
         """Compute data for all edges and faces."""
@@ -1610,7 +1608,7 @@ Size: {self.ncoords()} vertices, {self.nedges()} edges and {self.nfaces()} faces
 Bounding box: min {bbox[0]}, max {bbox[1]}
 Minimal/maximal number of connected faces per edge: {mincon}/{maxcon}
 Surface is{'' if manifold else ' not'} a{' closed' if closed else ''} manifold
-Facet area: min {self._areas.min():.4f}; mean {self._areas.mean():.4f}; max {self._areas.max():.4f}
+Facet area: min {self.areas().min():.4f}; mean {self.areas().mean():.4f}; max {self.areas().max():.4f}
 Edge length: min {self.edglen.min():.4f}; mean {self.edglen.mean():.4f}; max {self.edglen.max():.4f}
 Smallest altitude: {self.altmin.min():.4f}; largest aspect ratio: {self.aspect.max():.4f}
 Quality: {qual.min():.4f} .. {qual.max():.4f}
@@ -3326,7 +3324,7 @@ def fillBorder(border, method='radial', dir=None):
     The resulting surface can be checked for intersecting triangles with the
     :meth:`check` method.
     """
-    from pyformex.plugins.curve import PolyLine
+    from pyformex.curve import PolyLine
     if isinstance(border, Mesh) and border.nplex()==2:
         if method == 'radial':
             border = border.compact()

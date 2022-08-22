@@ -367,7 +367,7 @@ def createParser():
         nargs='*',
         help="Run the docstring tests for the specified pyFormex modules "
         "and exit. MODULE name is specified in Python syntax, relative "
-        "to the pyformex package (e.g. coords, plugins.curve).",
+        "to the pyformex package (e.g. coords, curve).",
         show_default=False,
     )
     MO(
@@ -378,7 +378,7 @@ def createParser():
         nargs='*',
         help="Run the pytest tests for the specified pyFormex modules "
         "and exit. MODULE name is specified in Python syntax, relative "
-        "to the pyformex package (e.g. coords, plugins.curve).",
+        "to the pyformex package (e.g. coords, curve).",
         show_default=False,
     )
     MO(

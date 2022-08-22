@@ -127,7 +127,7 @@ def settings():
     def close():
         dia.close()
 
-    def accept(w, save=False):
+    def accept(save=False):
         if not dia.validate():
             print("Invalid data! Changes not accepted!")
             return
@@ -144,8 +144,8 @@ def settings():
             res['webgl/guiscript'] = res['_webgl_guiscript']
         updateSettings(res)
 
-    def acceptAndSave(w):
-        accept(w, save=True)
+    def acceptAndSave():
+        accept(save=True)
 
     def autoSettings(keylist):
         return [_I(k, pf.cfg[k]) for k in keylist]

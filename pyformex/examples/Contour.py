@@ -38,9 +38,12 @@ _topics = ['text']
 _techniques = ['contour', 'font']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.curve import Contour
+from pyformex import curve
 from pyformex import freetype as ft
 
+
+# TODO: put this is a separate module
+# TODO: make a Contours class, having multiple Contour objects with same Coords
 
 class FontOutline(object):
     """A class for font outlines.
@@ -82,7 +85,7 @@ def pointsToContour(points, tags):
         elem.append(i)
     i = 0
     store()
-    return Contour(Coords(points), elems)
+    return curve.Contour(Coords(points), elems)
 
 
 def outlineToCurves(outline):
@@ -91,7 +94,7 @@ def outlineToCurves(outline):
     for k in outline.contours:
         j = k+1
         C = pointsToContour(outline.points[i:j], outline.tags[i:j])
-        print(C.elems)
+        print(C)
         i = j
         out.append(C)
     return out

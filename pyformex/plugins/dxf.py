@@ -32,7 +32,7 @@ in DXF format.
 
 
 from pyformex.lazy import *
-from pyformex.plugins import curve
+from pyformex import curve
 from pyformex import utils
 
 
@@ -126,9 +126,9 @@ def convertDXF(text):
         =============         ================================
         function name         object
         =============         ================================
-        Arc                   :class:`plugins.curve.Arc`
-        Line                  :class:`plugins.curve.Line`
-        Polyline              :class:`plugins.curve.PolyLine`
+        Arc                   :class:`curve.Arc`
+        Line                  :class:`plugins.dxf.Line`
+        Polyline              :class:`curve.PolyLine`
         =============         ================================
 
     No object is returned for the `Vertex` function: they define the
@@ -167,7 +167,7 @@ def convertDXF(text):
     def Line(x0, y0, z0, x1, y1, z1):
         global Entities, Vertices
         count = len(Entities)
-        part = curve.Line([[x0, y0, z0], [x1, y1, z1]]).setProp(count)
+        part = curve.PolyLine([[x0, y0, z0], [x1, y1, z1]]).setProp(count)
         part.dxftype = 'Line'
         Entities.append(part)
 
@@ -373,7 +373,7 @@ def exportDxf(filename, coll):
         if isinstance(ent, curve.Line):
             dxf.line(ent.coords)
         elif isinstance(ent, curve.Arc):
-            dxf.arc(ent.getCenter(), ent.radius, ent.getAngles())
+            dxf.arc(ent.getCenter(), ent.radius, ent.angles)
         elif isinstance(ent, curve.PolyLine):
             dxf.polyline(ent.coords)
         else:
@@ -383,11 +383,31 @@ def exportDxf(filename, coll):
     dxf.close()
 
 
+
+def dxftext(obj):
+    """
+    Examples
+    --------
+    >>> L = curve.Line([[0.,0.,0.], [0.,1.,0.]])
+    >>> print(dxftext(L))
+    Line(0.0, 0.0, 0.0, 0.0, 1.0, 0.0)
+    >>> A = curve.Arc(center=[0.,0.,0.], radius=1., angles=(-90., 90.))
+    >>> print(dxftext(A))
+    Arc(0.0, 0.0, 0.0, 1.0, 270.0, 450.0)
+    """
+    if isinstance(obj, curve.Line):
+        d = tuple(obj.coords.ravel())
+        s = f"Line{d}"
+    elif isinstance(obj, curve.Arc):
+        d = (*obj.center, obj.radius, *obj.angles)
+        s = f"Arc{d}"
+    return s
+
 def exportDxfText(filename, parts):
     """Export a set of dxf entities to a .dxftext file."""
     fil = open(filename, 'w')
     for p in parts:
-        fil.write(p.dxftext()+'\n')
+        fil.write(dxftext(p)+'\n')
     fil.close()
 
 
