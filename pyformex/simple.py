@@ -333,16 +333,14 @@ def circle(a1=2., a2=0., a3=360., r=None, n=None, c=None, eltype='line2',
     a3 = a3 * angle_spec
     ns = int(round(a3/a2))
     if eltype=='line2':
-        F = Formex(
-            [[[1., 0., 0.],
-              [np.cos(a1), np.sin(a1), 0.]]]
-        ).rosette(ns, a2, axis=2, around=[0., 0., 0.], angle_spec=at.RAD)
+        F = Formex([[[1., 0., 0.],
+                     [np.cos(a1), np.sin(a1), 0.]]])
+
     elif eltype=='line3':
-        F = Formex(
-            [[[1., 0., 0.],
-              [np.cos(a1/2.), np.sin(a1/2.), 0.],
-              [np.cos(a1), np.sin(a1), 0.]]], eltype=eltype
-        ).rosette(ns, a2, axis=2, around=[0., 0., 0.], angle_spec=at.RAD)
+        F = Formex([[[1., 0., 0.],
+                     [np.cos(a1/2.), np.sin(a1/2.), 0.],
+                     [np.cos(a1), np.sin(a1), 0.]]], eltype=eltype)
+    F = F.rosette(ns, a2, axis=2, around=[0., 0., 0.], angle_spec=at.RAD)
     if r is not None:
         F = F.scale(r)
     if n is not None:

@@ -3415,7 +3415,6 @@ class Coords(np.ndarray):
     #   Transformations that change the shape of the Coords array
     #
 
-
     def replicate(self, n, dir=0, step=1.):
         """Replicate a Coords n times with a fixed translation step.
 
@@ -3474,6 +3473,56 @@ class Coords(np.ndarray):
             for i in range(1, n):
                 f[i] += i*dir
         return Coords(f)
+
+
+    def rosette(self, n, angle=None, axis=2, around=(0., 0., 0.),
+                angle_spec=at.DEG):
+        """Create rotational replications of a Coords.
+
+        Parameters
+        ----------
+        n: int
+            Number of copies to create
+        angle: float
+            Angle in between successive copies. If not provided, it is set to
+            360 / n.
+        axis: int (0,1,2) or float :term:`array_like` (3,)
+            The rotation axis. An int speficies one of the global axes.
+            Else, it is the direction vector of the axis.
+        around: float :term:`array_like` (3,), optional
+            If provided, it species a point on the rotation axis. If not,
+            the rotation axis goes through the origin of the global axes.
+        angle_spec: float, DEG or RAD, optional
+            The default (DEG) interpretes the angle in degrees. Use RAD to
+            specify the angle in radians.
+
+        Returns
+        -------
+        Coords
+            A Coords array with an extra first dimension equal to n.
+            The Coords holds n rotational replications with given angular step.
+            The input Coords is the first of the n replicas.
+
+        Examples
+        --------
+        >>> Coords([1., 0., 0.]).rosette(4, 90.)
+        Coords([[ 1.,  0.,  0.],
+                [ 0.,  1.,  0.],
+                [-1.,  0.,  0.],
+                [-0., -1.,  0.]])
+        >>> Coords([1., 0., 0.]).rosette(3, 90., around=(0.,1.,0.))
+        Coords([[ 1.,  0.,  0.],
+                [ 1.,  2.,  0.],
+                [-1.,  2.,  0.]])
+        """
+        if angle is None:
+            angle = 360. / n
+        f = self - around
+        f = np.array([f for i in range(n)])
+        for i in range(1, n):
+            m = np.array(at.rotationMatrix(i*angle, axis, angle_spec))
+            f[i] = np.dot(f[i], m)
+        return Coords(f + around)
 
 
     def split(self):

@@ -1696,6 +1696,7 @@ maxprop  = %s
 
         See Also
         --------
+        rep: short alias for replicate
         repm: replicate in multiple directions
         replic2: replicate in two directions with bias and taper
 
@@ -1722,6 +1723,7 @@ maxprop  = %s
 
     # Easy to use alias
     rep = replicate
+
 
     def repm(self, n, dir=(0, 1, 2), step=(1., 1., 1.)):
         """Repeatedly replication in different directions
@@ -1862,7 +1864,7 @@ maxprop  = %s
         """
         return self.repm(n, dir=dir, step=step)
 
-    # TODO: can be moved to Coords class
+
     def rosette(self, n, angle=None, axis=2, around=(0., 0., 0.),
                 angle_spec=at.DEG):
         """Create rotational replications of a Formex.
@@ -1872,13 +1874,12 @@ maxprop  = %s
         n: int
             Number of copies to create
         angle: float
-            Angle between successive copies. If not provided, it is set to
+            Angle in between successive copies. If not provided, it is set to
             360 / n.
-        axis: int or (3,) float :term:`array_like`
-            The rotation axis. If an int
-            one of 0,1,2, specifying a global axis, or a vector with 3 components
-            specifying an axis through the origin. The returned matrix is 3D.
-        around: float :term:`array_like` (3,)
+        axis: int (0,1,2) or float :term:`array_like` (3,)
+            The rotation axis. An int speficies one of the global axes.
+            Else, it is the direction vector of the axis.
+        around: float :term:`array_like` (3,), optional
             If provided, it species a point on the rotation axis. If not,
             the rotation axis goes through the origin of the global axes.
         angle_spec: float, DEG or RAD, optional
@@ -1916,15 +1917,9 @@ maxprop  = %s
                  [-1.,  2.,  0.]]])
 
         """
-        if angle is None:
-            angle = 360. / n
-        f = self.coords - around
-        f = np.array([f for i in range(n)])
-        for i in range(1, n):
-            m = np.array(at.rotationMatrix(i*angle, axis, angle_spec))
-            f[i] = np.dot(f[i], m)
+        f = self.coords.rosette(n, angle, axis, around, angle_spec)
         f.shape = (f.shape[0]*f.shape[1], f.shape[2], f.shape[3])
-        return Formex(f + around, self.prop, self.eltype)
+        return Formex(f, self.prop, self.eltype)
 
     ##########################################################################
     #
