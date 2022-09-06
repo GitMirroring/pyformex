@@ -2430,6 +2430,28 @@ def trfmat(x, y):
     return r, t
 
 
+def any_perp(u):
+    """Return any vector perpendicular to u
+
+    The vector doesn't have to be normalized.
+
+    Examples
+    --------
+    >>> any_perp([1., 1., 1.])
+    array([ 0.,  1., -1.])
+    >>> any_perp([1., 1.e-6, -1.e-6])
+    array([0., 0., 1.])
+    >>> any_perp([6., 4., 5.])
+    array([-5.,  0.,  6.])
+    """
+    i = np.argmin(np.abs(u))
+    v = np.roll(u, 2-i)
+    v[0], v[1] = v[1], -v[0]
+    v[2] = 0
+    v = np.roll(v, i-2)
+    return v
+
+
 def rotMatrix(u, w=[0., 0., 1.]):
     # TODO: we could allow here a None value for w, like in rotMatrix2
     """Create a rotation matrix that rotates global axis 0 to a given vector.
@@ -2441,7 +2463,7 @@ def rotMatrix(u, w=[0., 0., 1.]):
         be rotated by the returned rotation matrix.
     w: (3,) :term:`array_like`
         Vector that is not parallel to u. This vector is used to uniquely
-        define the resulting rotation. It will be equivalen to rotating
+        define the resulting rotation. It will be equivalent to rotating
         first around ``w``, until the target ``u`` lies in the plane
         of the rotated axis 0 and ``w``, then rotated in that plane until
         the rotated axis 0 coincides with ``u``. See also Note.
@@ -2473,9 +2495,9 @@ def rotMatrix(u, w=[0., 0., 1.]):
            [-1.,  0.,  0.],
            [ 0., -0.,  1.]])
     >>> rotMatrix([0,0,1])
-    array([[0., 0., 1.],
-           [1., 0., 0.],
-           [0., 1., 0.]])
+    array([[ 0.,  0.,  1.],
+           [ 1., -0.,  0.],
+           [ 0.,  1., -0.]])
     >>> rotMatrix([0,1,1])
     array([[ 0.  ,  0.71,  0.71],
            [-1.  ,  0.  ,  0.  ],
@@ -2501,8 +2523,7 @@ def rotMatrix(u, w=[0., 0., 1.]):
     v = np.cross(w, u)
     if length(v) == 0:
         # u and w are parallel
-        x, y, z = u
-        w = np.array([0., 1., 0.]) if x==0. and y==0. else np.array([-y, x, 0.])
+        w = any_perp(u)
         v = np.cross(w, u)
     v = unitVector(v)
     w = unitVector(np.cross(u, v))
@@ -2523,12 +2544,12 @@ def rotMatrix2(vec1, vec2, upvec=None):
         If provided, the rotation matrix will be such that the plane of
         vec2 and the rotated upvec will be parallel to the original upvec.
         If not provided, the rotation matrix will perform a rotation
-        around the normal to the plane ov the two vectors.
+        around the normal to the plane on the two vectors.
 
     Returns
     -------
     : float array (3,3)
-        Rotation matrix that transforms a vector [1.,0.,0.] into ``u``.
+        Rotation matrix that transforms a vector ``vec1`` into ``vec2``.
         The returned matrix should be used in postmultiplication to the
         coordinates.
 
@@ -2545,6 +2566,10 @@ def rotMatrix2(vec1, vec2, upvec=None):
     array([[1., 0., 0.],
            [0., 1., 0.],
            [0., 0., 1.]])
+    >>> rotMatrix2([1,0,0],[-1,0,0])
+    array([[-1., -0., -0.],
+           [-0., -1., -0.],
+           [-0., -0., -1.]])
     >>> rotMatrix2([1,0,0],[0,1,0])
     array([[ 0., 1., 0.],
            [-1., 0., 0.],
@@ -2604,14 +2629,14 @@ def rotMatrix2(vec1, vec2, upvec=None):
     if upvec is None:
         upvec = np.cross(vec1, vec2)
         if length(upvec) == 0.:  # vec1 and vec2 are parallel
-            return np.eye(3, 3, dtype=Float)
-
+            mat = np.eye(3, 3, dtype=Float)
+            if vec1 @ vec2 < 0.:
+                mat = -mat
+            return mat
     mat1 = rotMatrix(vec1, upvec)
     mat2 = rotMatrix(vec2, upvec)
     mat = np.dot(mat1.T, mat2)
     return mat
-
-
 
 
 def abat(a, b):
