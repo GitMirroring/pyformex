@@ -27,16 +27,20 @@
 
 """Interface with Abaqus/Calculix FE input files (.inp).
 
+Attributes
+----------
+skip_unknown_eltype: bool
+    If True, element blocks with an unrecognized element type are skipped.
+    If False (default), an exception will be raised.
 
 """
-
 import re
 import numpy as np
 from pyformex import Path
 from pyformex import utils
 
 _re_eltypeB = re.compile(r"^(?P<type>B)(?P<ndim>[23])(?P<degree>\d)?(?P<mod>(OS)?H*)$")
-_re_eltype = re.compile(r"^(?P<type>.*?)(?P<ndim>[23]D)?(?P<nplex>\d+)?(?P<mod>[HIMRSW]*)$")
+_re_eltype = re.compile(r"^(?P<type>[A-Z]+)(?P<ndim>[23]D)?(?P<nplex>\d+)?(?P<mod>[HIMRSW]*)$")
 
 #
 # List of known Abaqus/Calculix element type
@@ -44,22 +48,16 @@ _re_eltype = re.compile(r"^(?P<type>.*?)(?P<ndim>[23]D)?(?P<nplex>\d+)?(?P<mod>[
 #
 
 abq_elems = [
-    'SPRINGA', 'DASHPOTA',
-    'CONN3D2', 'CONN2D2',
-    'FRAME3D', 'FRAME2D',
-    'T2D2', 'T2D2H', 'T2D3', 'T2D3H',
-    'T3D2', 'T3D2H', 'T3D3', 'T3D3H',
     'B21', 'B21H', 'B22', 'B22H', 'B23', 'B23H',
     'B31', 'B31H', 'B32', 'B32H', 'B33', 'B33H',
-    'M3D3',
-    'M3D4', 'M3D4R',
-    'M3D6', 'M3D8',
-    'M3D8R',
-    'M3D9', 'M3D9R',
-    'CPS3',
-    'CPS4', 'CPS4I', 'CPS4R',
-    'CPS6', 'CPS6M',
-    'CPS8', 'CPS8R', 'CPS8M',
+    'C3D4', 'C3D4H',
+    'C3D6', 'C3D6H',
+    'C3D8', 'C3D8I', 'C3D8H', 'C3D8R', 'C3D8RH', 'C3D10',
+    'C3D10H', 'C3D10M', 'C3D10MH',
+    'C3D15', 'C3D15H',
+    'C3D20', 'C3D20H', 'C3D20R', 'C3D20RH',
+    'CAX6', 'CAX8', 'CAX8R',
+    'CONN2D2', 'CONN3D2',
     'CPE3', 'CPE3H',
     'CPE4', 'CPE4H', 'CPE4I', 'CPE4IH', 'CPE4R', 'CPE4RH',
     'CPE6', 'CPE6H', 'CPE6M', 'CPE6MH',
@@ -68,26 +66,60 @@ abq_elems = [
     'CPEG4', 'CPEG4H', 'CPEG4I', 'CPEG4IH', 'CPEG4R', 'CPEG4RH',
     'CPEG6', 'CPEG6H', 'CPEG6M', 'CPEG6MH',
     'CPEG8', 'CPEG8H', 'CPEG8R', 'CPEG8RH',
-    'CAX6', 'CAX8', 'CAX8R',
+    'CPS3',
+    'CPS4', 'CPS4I', 'CPS4R',
+    'CPS6', 'CPS6M',
+    'CPS8', 'CPS8R', 'CPS8M',
+    'DASHPOTA',
+    'FRAME2D', 'FRAME3D',
+    'M3D3',
+    'M3D4', 'M3D4R',
+    'M3D6', 'M3D8',
+    'M3D8R',
+    'M3D9', 'M3D9R',
+    'MASS',
     'S3', 'S3R', 'S3RS',
     'S4', 'S4R', 'S4RS', 'S4RSW', 'S4R5',
     'S8R', 'S8R5',
     'S9R5',
-    'STRI3',
-    'STRI65',
+    'SPRINGA',
+    'STRI3', 'STRI65',
     'SC8R',
     'SFM3D3',
     'SFM3D4', 'SFM3D4R',
     'SFM3D6',
     'SFM3D8', 'SFM3D8R',
-    'C3D4', 'C3D4H',
-    'C3D6', 'C3D6H',
-    'C3D8', 'C3D8I', 'C3D8H', 'C3D8R', 'C3D8RH', 'C3D10',
-    'C3D10H', 'C3D10M', 'C3D10MH',
-    'C3D15', 'C3D15H',
-    'C3D20', 'C3D20H', 'C3D20R', 'C3D20RH',
-    'R2D2', 'RB2D2', 'RB3D2', 'RAX2', 'R3D3', 'R3D4',
+    'T2D2', 'T2D2H', 'T2D3', 'T2D3H',
+    'T3D2', 'T3D2H', 'T3D3', 'T3D3H',
+    'R2D2', 'RB2D2', 'RB3D2', 'R3D3', 'R3D4',
+    'RAX2',
     ]
+
+ccx_elems = [
+    'B31', 'B32', 'B32R',
+    'C3D6', 'C3D8', 'C3D8I', 'C3D10', 'C3D15', 'C3D20', 'C3D20R',
+    'CAX6', 'CAX8', 'CAX8R',
+    'CPE4', 'CPE8', 'CPE8R', 'CPS4', 'CPS8', 'CPS8R',
+    'D',
+    'DASHPOTA',
+    'DCOUP3D',
+    'F3D8', 'F3D8R',
+    'GAPUNI',
+    'M3D3', 'M3D4', 'M3D8',
+    'MASS',
+    'S4', 'S6', 'S8', 'S8R',
+    'SPRING1', 'SPRING2', 'SPRINGA',
+    'T2D2',
+    'T3D2',
+    'T3D3',
+    'U1',
+]
+
+# Element types with a single fixed plexitude
+# Fill these in for unknown eltypes to make them recognized
+fixed_nplex = {
+    'MASS': 1,
+    }
 
 # Default pyFormex element types
 # The base key is nplex. the secondary key is the ndim
@@ -121,9 +153,9 @@ def abq_eltype(eltype):
     change ndim and nplex to an int.
     """
     if eltype.startswith('B'):
-        m = _re_eltypeB.match(eltype)
+        m = _re_eltypeB.fullmatch(eltype)
     else:
-        m = _re_eltype.match(eltype)
+        m = _re_eltype.fullmatch(eltype)
     if m:
         d = m.groupdict()
         if d['type'] == 'B':
@@ -135,7 +167,12 @@ def abq_eltype(eltype):
             nplex = (1,2)
             d['pyf'] = {1: 'point', 2:'line2'}
         else:
-            nplex = int(d['nplex'])
+            if d['nplex'] is not None:
+                nplex = int(d['nplex'])
+            else:
+                nplex = fixed_nplex.get(d['type'], None)
+                if nplex is None:
+                    return {}
 
         if d['type'] in ('B', 'T'):
             d['pyf'] = f'line{nplex}'
@@ -164,7 +201,7 @@ def abq_eltype(eltype):
 
 
 known_eltypes = {
-    1: {'point': ['SPRINGA', 'DASHPOTA']},
+    1: {'point': ['SPRINGA', 'DASHPOTA', 'MASS']},
     2: {'line2': ['SPRINGA', 'DASHPOTA', 'CONN', 'FRAME',
                   'T', 'B', 'RB', 'RAX',
                   ]},
@@ -194,10 +231,8 @@ def print_catalog(short=False):
         else:
             print("No match: %s" % el)
 
-#print_catalog()
-
 #
-#  TODO: S... and RAX elements are still scanned wrongly
+#  TODO: S?R5 elements are scanned wrongly
 #
 
 class InpModel(object):
@@ -205,7 +240,7 @@ class InpModel(object):
 
 model = None
 system = None
-skip_unknown_eltype = True
+skip_unknown_eltype = False
 log = None
 part = None
 datadir = None
@@ -319,7 +354,7 @@ def _do_ELEMENT(opts, data):
     else:
         nextranodes = 0
     d = abq_eltype(sim_type)
-    eltype = d['pyf']
+    eltype = d.get('pyf', None)
     if not eltype:
         msg = f"Element type '{sim_type}' can not yet be imported"
         if skip_unknown_eltype:
@@ -375,14 +410,14 @@ def _do_ELEMENT(opts, data):
 
 def endCommand(cmd, opts, data):
     global log
-    func = '_do_%s' % cmd
+    func = f"_do_{cmd}"
     if func in globals():
         globals()[func](opts, data)
     else:
-        #print("Data %s" % data)
         log.write("Don't know how to handle keyword '%s'\n" % cmd)
 
 
+#  TODO: Add a abaqus/calculix flavour argument
 def readInpFile(fn, tempdir=None):
     """Read an input file (.inp)
 
@@ -396,6 +431,11 @@ def readInpFile(fn, tempdir=None):
     tempdir: :term:`path_like`, optional
         The pathname to a directory where intermediary data can be stored.
         If not provided, no intermediary data are stored.
+
+    Warning
+    -------
+    Element blocks with an unrecognized element type will raise an exception,
+    unless :attr:`~plugins.ccxinp.skip_unknown_eltype` is set to True.
 
     Returns
     -------
@@ -414,6 +454,10 @@ def readInpFile(fn, tempdir=None):
     - `nodid`: int (nnod,) array: node numbers; default is np.arange(nnod)
     - `elems`: int (nelems,nplex) array: element connectivity
     - `elid`: int (nelems,) array: element numbers; default is np.arange(nelems)
+
+    See Also
+    --------
+    :func:`fileread.readINP`: read an INP file and return FEModel objects.
     """
     global line, part, log, model, datadir
     fn = Path(fn)
@@ -459,5 +503,23 @@ def readInpFile(fn, tempdir=None):
 
     print("Number of parts in model: %s" % len(model.parts))
     return model
+
+
+if __name__ in ('__draw__', '__script__'):
+
+    def print_match():
+        for eltype in abq_elems:
+            if eltype.startswith('B'):
+                m = _re_eltypeB.fullmatch(eltype)
+            else:
+                m = _re_eltype.fullmatch(eltype)
+            if m:
+                print(f"{eltype}: {m.groupdict()}")
+            else:
+                print(f"{eltype} NOT RECOGNIZED")
+
+    print_match()
+    print_catalog()
+
 
 # End

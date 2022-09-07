@@ -30,6 +30,7 @@
 This module defines basic routines to read geometrical data
 from a file and the specialized importers to read files in a number of
 well known standardized formats.
+
 """
 import re
 import numpy as np
@@ -843,27 +844,29 @@ def convertInp(filename):
 def readINP(filename, tempdir=None):
     """Read the geometry from an Abaqus/Calculix .inp file
 
-    This is a replacement for the convertInp/readMeshFile combination.
-    It uses the ccxinp plugin to provide a direct import of the Finite
-    Element meshes from an Abaqus or Calculix input file.
-    Currently still experimental and limited in functionality (aimed
-    primarily at Calculix). But also many simple meshes from Abaqus can
-    already be read.
+    This uses :func:`plugins.ccxinp.readInpFile` to import the Finite
+    Element meshes from an Abaqus or Calculix INP format file.
 
     Parameters
     ----------
     filename: :term:`path_like`
-        The path of the input file.
+        The path of the input file, usually with a .inp suffix.
     tempdir: :term:`path_like`, optional
         The path of a directory where intermediary results can be stored.
         If provided but not existent, it will be created. If not provided,
-        intermediary data are not saved.
+        a temporary directory is used and intermediary data are not saved.
 
     Returns
     -------
     dict
         A dict where the keys are part names and the values are
-        :class:`FeModel` instances.
+        :class:`FeModel` instances. If the .inp file does not contain parts,
+        default part names are generated.
+
+    Warning
+    -------
+    Element blocks with an unrecognized element type will raise an exception,
+    unless :attr:`plugins.ccxinp.skip_unknown_eltype` is set to True.
     """
     from pyformex.plugins import ccxinp
     from pyformex.plugins import fe
