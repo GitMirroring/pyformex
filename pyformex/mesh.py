@@ -4439,5 +4439,39 @@ def wedge6_tet4(M):
     Mr = M.select(wr).selectNodes(sr, 'tet4')
     return Ml+Mr
 
+# Some functions to help fixing badly connected quad surfaces.
+
+def quad4_checkFolded(self):
+    """Check which quads are folded. Returns two sets for different unfold."""
+    from pyformex import geomtools as gt
+    normals = gt.polygonNormals(self.coords[self.elems])
+    p = at.projection(normals[:, 0], normals[:, 1])
+    q = at.projection(normals[:, 0], normals[:, 3])
+    return at.where_1d(p < 0.), at.where_1d(q < 0.)
+
+def quad4_unFold(self, ids, jds):
+    """Unfold quad elements: ids switch node 1,2; jds switch node 2,3"""
+    self.elems[ids, 1:3] = self.elems[ids, 2:0:-1]
+    self.elems[jds, 2:4] = self.elems[jds, 3:1:-1]
+
+def quad4_checkNormals(self):
+    """Find out which elements have reversed surface orientation"""
+    from pyformex.trisurface import TriSurface
+    t0 = TriSurface(self.convert('tri3'))
+    t1 = t0.fixNormals_internal()[0]
+    return (t0.elems[range(0,t0.nelems(),2)] !=
+            t1.elems[range(0,t1.nelems(),2)]).any(axis=1)
+
+def quad4_fixNormals(self, ids):
+    """Fixes orientation of some quad4 surface elements"""
+    return self.reverse(sel=ids, inplace=True)
+
+def quad4_fixSurface(self):
+    """Do all fixes inplace"""
+    if self.elName() != 'quad4':
+        raise ValueError("fixSurface is currently only available for Quad4 Mesh")
+    quad4_unFold(self, *quad4_checkFolded(self))
+    quad4_fixNormals(self, quad4_checkNormals(self))
+
 
 # End
