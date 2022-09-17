@@ -1326,20 +1326,21 @@ class Geometry(ABC):
 
     ##########################################################################
     #
-    #  Export/import to/from PGF files
+    #  Export/import to/from PGF/PZF files
     #
     ##########################################################################
 
 
-    @utils.deprecated_by('Geometry.write', 'writeGeometry')
+    # TODO: this should allow pzf as well
     def write(self, filename, sep=' ', mode='w', **kargs):
+        """Write a Geometry object to a PGF file"""
         from pyformex import filewrite
         filewrite.writePGF(filename, self, sep=sep, mode=mode, **kargs)
 
 
     @classmethod
-    @utils.deprecated_by('Geometry.read', 'readGeometry')
     def read(clas, filename):
+        """Read a single Geometry object from a PGF file"""
         from pyformex import fileread
         res = fileread.readPGF(filename, 1)
         return next(iter(res.values()))
