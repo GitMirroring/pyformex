@@ -208,6 +208,7 @@ class Mesh(Geometry):
     Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
       BBox: [0.  0.  0.], [1.  1.  0.]
       Size: [1.  1.  0.]
+      Length: 4.0
       Area: 1.0
       Coords: [[0.  0.  0.]
                [1.  0.  0.]
@@ -618,9 +619,9 @@ class Mesh(Geometry):
              f"eltype: {self.elName()}"
              f"\n  BBox: {bb[0]}, {bb[1]}"
              f"\n  Size: {bb[1]-bb[0]}")
-        if self.level() == 1:
+        if self.level() in (1,2):
             s += f"\n  Length: {self.length()}"
-        if self.level() == 2:
+        if self.level() in (2,3):
             s += f"\n  Area: {self.area()}"
         if self.level() == 3 or (
                 self.__class__.__name__ == 'TriSurface' and
@@ -1171,6 +1172,7 @@ class Mesh(Geometry):
         Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
           BBox: [0.  0.  0.], [1.  1.  0.]
           Size: [1.  1.  0.]
+          Length: 4.0
           Area: 1.0
           Coords: [[0.  0.  0.]
                    [1.  0.  0.]
@@ -2638,6 +2640,7 @@ class Mesh(Geometry):
         Mesh: nnodes: 12, nelems: 6, nplex: 4, level: 2, eltype: quad4
           BBox: [0.  0.  0.], [1.  1.  0.]
           Size: [1.  1.  0.]
+          Length: 4.0
           Area: 1.0
         >>> print(M.coords)
         [[0.    0.    0.  ]
@@ -2664,7 +2667,8 @@ class Mesh(Geometry):
         Mesh: nnodes: 12, nelems: 2, nplex: 8, level: 3, eltype: hex8
           BBox: [0. 0. 0.], [1. 1. 1.]
           Size: [1. 1. 1.]
-          Volume: 0.999999...
+          Area: 6.0
+          Volume: 0.9999...
         >>> print(M.coords)
         [[0.  0.  0. ]
          [0.5 0.  0. ]
@@ -2771,10 +2775,12 @@ class Mesh(Geometry):
         Mesh: nnodes: 4, nelems: 1, nplex: 4, level: 2, eltype: quad4
           BBox: [0.  0.  0.], [0.  0.  0.]
           Size: [0.  0.  0.]
+          Length: 0.0
           Area: 0.0
         Mesh: nnodes: 4, nelems: 5, nplex: 3, level: 2, eltype: tri3
           BBox: [0.  0.  0.], [0.  0.  0.]
           Size: [0.  0.  0.]
+          Length: 0.0
           Area: 0.0
         >>> conn,ind = M.splitDegenerate(return_indices=True)
         >>> print(ind[0],ind[1])
@@ -3627,54 +3633,118 @@ class Mesh(Geometry):
 
 
     def lengths(self):
-        """Return the length of all elements in a level-1 Mesh.
+        """Return element or perimeter lengths for a Mesh of level 1 or 2.
 
-        For a Mesh with eltype 'line2', the lengths are exact. For other
-        eltypes, a conversion to 'line2' is done before computing the lengths.
-        This may produce an exact result, an approximated result or no result
-        (if the conversion fails).
+        Returns
+        -------
+        array | None
+            For a level 1 Mesh, the length of the elements.
+            For a level 2 Mesh, the length of the elements' perimeter.
+            If the elements or its edges are of eltype 'line2', the lengths are
+            exact. For other eltypes, a conversion to 'line2' is done before
+            computing the lengths. This can produce an exact result,
+            an approximate result or no result (if the conversion fails).
+            If successful, returns an (nelems,) float array with the lengths.
 
-        If successful, returns an (nelems,) float array with the lengths.
-        Returns None if the Mesh level is not 1, or the conversion to 'line2'
-        does not succeed.
+            Returns None if the Mesh level is not 1 or 2, or the conversion to
+            'line2' does not succeed.
+
+        Examples
+        --------
+        >>> nx = 4
+        >>> M = Mesh(eltype='line2').subdivide(nx)
+        >>> a = M.lengths()
+        >>> print(a)        # each equals 1. / nx
+        [0.25 0.25 0.25 0.25]
+        >>> print(a.sum())  # equals 1.
+        1.0
+
+        >>> nx, ny = 3, 2
+        >>> M = Mesh(eltype='quad4').subdivide(nx, ny)
+        >>> a = M.lengths()
+        >>> print(a)        # each equals (nx + ny) * 2 / (nx * ny)
+        [1.67 1.67 1.67 1.67 1.67 1.67]
+        >>> print(a.sum())  # equals (nx + ny) * 2
+        10.0...
         """
         if self.level() == 1:
             return self.levelVolumes()
+        elif self.level() == 2:
+            lens = Mesh(self.coords, self.edges).lengths()
+            return lens[self.elem_edges].sum(axis=1)
         else:
             return None
 
 
     def areas(self):
-        """Return the area of all elements in a level-2 Mesh.
+        """Return the areas of all elements in a Mesh of level 2 or 3.
 
-        For a Mesh with eltype 'tri3', the areas are exact. For other
-        eltypes, a conversion to 'tri3' is done before computing the areas.
-        This may produce an exact result, an approximate result or no result
-        (if the conversion fails).
+        Returns
+        -------
+        array | None
+            For a level 2 Mesh, the area of the elements.
+            For a level 3 Mesh, the area of the elements' surface.
+            If the elements or its faces are of eltype 'tri3', the areas are
+            exact. For other eltypes, a conversion to 'tri3' is done before
+            computing the areas. This can produce an exact result,
+            an approximate result or no result (if the conversion fails).
+            If successful, returns an (nelems,) float array with the areas.
 
-        If successful, returns an (nelems,) float array with the areas.
-        Returns None if the Mesh level is not 2, or the conversion to 'tri3'
-        does not succeed.
+            Returns None if the Mesh level is < 2, or the conversion to
+            'tri3' does not succeed.
+
+        Examples
+        --------
+        >>> nx, ny = 3, 2
+        >>> M = Mesh(eltype='quad4').subdivide(nx, ny)
+        >>> a = M.areas()
+        >>> print(a)        # each equals 1. / (nx * ny)
+        [0.17 0.17 0.17 0.17 0.17 0.17]
+        >>> print(a.sum())  # equals 1.
+        1.0
+
+        >>> nx, ny, nz = 4, 3, 2
+        >>> M = Mesh(eltype='hex8').subdivide(nx, ny, nz)
+        >>> a = M.areas()
+        >>> print(a)        # each equals (nx + ny + nz) * 2 / (nx * ny * nz)
+        [0.75 0.75 ...
+        >>> print(a.sum())  # equals (nx + ny + nz) * 2
+        18.0...
         """
         if self.level() == 2:
             return self.levelVolumes()
+        elif self.level() == 3:
+            ars = Mesh(self.coords, self.faces).areas()
+            return ars[self.elem_faces].sum(axis=1)
         else:
             return None
 
 
     def volumes(self):
-        """Return the signed volume of all the mesh elements
+        """Return the signed volume of the elements in Mesh of level 3.
 
-        For a 'tet4' tetraeder Mesh, the volume of the elements is calculated
-        as 1/3 * surface of base * height.
+        Returns
+        -------
+        array | None
+            For a level 3 Mesh, the signed volume of the elements.
+            If the elements are of eltype 'tet4', the volumes are exact.
+            For other eltypes, a conversion to 'tet4' is done before
+            computing the volumes. This can produce an exact result,
+            an approximate result or no result (if the conversion fails).
+            If successful, returns an (nelems,) float array with the volumes.
 
-        For other Mesh types the volumes are calculated by first splitting
-        the elements into tetraeder elements.
+            Returns None if the Mesh level is < 3, or the conversion to
+            'tri3' does not succeed.
 
-        The return value is an array of float values with length equal to the
-        number of elements.
-        If the Mesh conversion to tetraeder does not succeed, the return
-        value is None.
+        Examples
+        --------
+        >>> nx, ny, nz = 2, 2, 1
+        >>> M = Mesh(eltype='hex8').subdivide(nx, ny, nz)
+        >>> a = M.volumes()
+        >>> print(a)        # each equals 1. / (nx * ny * nz)
+        [0.25 0.25 0.25 0.25]
+        >>> print(a.sum())  # equals 1.
+        1.0
         """
         if self.level() == 3:
             return self.levelVolumes()
@@ -3685,9 +3755,29 @@ class Mesh(Geometry):
     def length(self):
         """Return the total length of a Mesh.
 
-        Returns the sum of self.lengths(), or 0.0 if the self.lengths()
-        returned None.
+        Returns
+        -------
+        float
+            For a level 1 Mesh, the sum of all element :meth:`lengths`;
+            for a level 2 Mesh, the length of the :meth:`borderMesh`;
+            0.0 if :meth:`lengths` returned None.
+
+        Examples
+        --------
+        >>> Mesh(eltype='line2').subdivide(4).length()
+        1.0
+
+        For a level 2 Mesh, note the difference between these three:
+        the length of the border, the length of all edges (includes non-border
+        edges), the sum of all element perimeters (includes edges multiple
+        times).
+
+        >>> M = Mesh(eltype='quad4').subdivide(2,1)
+        >>> M.length(), M.edgeMesh().length(), M.lengths().sum()
+        (4.0, 5.0, 6.0)
         """
+        if self.level() == 2:
+            return self.borderMesh().length()
         try:
             return self.lengths().sum()
         except Exception:
@@ -3697,9 +3787,30 @@ class Mesh(Geometry):
     def area(self):
         """Return the total area of a Mesh.
 
-        Returns the sum of self.areas(), or 0.0 if the self.areas()
-        returned None.
+        Returns
+        -------
+        float
+            For a level 2 Mesh, the sum of all element :meth:`areas`;
+            for a level 3 Mesh, the area of the :meth:`borderMesh`;
+            0.0 if :meth:`lengths` returned None.
+
+        Examples
+        --------
+        >>> Mesh(eltype='quad4').subdivide(3,2).area()
+        1.0
+
+        For a level 3 Mesh, note the difference between these three:
+        the area of the border, the area of all faces (includes non-border
+        faces), the sum of all element face areas (includes faces multiple
+        times).
+
+        >>> M = Mesh(eltype='hex8').subdivide(4,3,2)
+        >>> M.area(), M.faceMesh().area(), M.areas().sum()
+        (6.0..., 12.0..., 18.0...)
+
         """
+        if self.level() == 3:
+            return self.borderMesh().area()
         try:
             return self.areas().sum()
         except Exception:
@@ -3709,14 +3820,30 @@ class Mesh(Geometry):
     def volume(self):
         """Return the total volume of a Mesh.
 
-        For a Mesh of level < 3, a value 0.0 is returned.
-        For a Mesh of level 3, the volume is computed by converting its
-        border to a surface and taking the volume inside that surface.
-        It is equivalent with ::
+        Returns
+        -------
+        float
+            For a level 3 Mesh, the total volume of all elements
+            (see Notes). For a Mesh of level < 3, returns 0.
 
-            self.toSurface().volume()
+        Notes
+        -----
+            The total volume of the Mesh is computed by taking its border
+            surface (see :meth:`toSurface`) and computing the volume inside
+            that surface. It is equivalent with::
 
-        This is far more efficient than `self.volumes().sum()`.
+                self.toSurface().volume()
+
+            This is far more efficient than::
+
+                self.volumes().sum().
+
+        Examples
+        --------
+        >>> nx, ny, nz = 4, 3, 2
+        >>> M = Mesh(eltype='hex8').subdivide(nx, ny, nz)
+        >>> print(M.volume(), M.volumes().sum())
+        1.0... 1.0...
         """
         if self.level() == 3:
             return self.toSurface().volume()
@@ -3724,6 +3851,7 @@ class Mesh(Geometry):
             return 0.0
 
 
+    # TODO: there are likely folding schemes that are not fixed by reverse
     def fixVolumes(self):
         """Reverse the elements with negative volume.
 
