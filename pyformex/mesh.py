@@ -208,8 +208,7 @@ class Mesh(Geometry):
     Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
       BBox: [0.  0.  0.], [1.  1.  0.]
       Size: [1.  1.  0.]
-      Length: 4.0
-      Area: 1.0
+      Length: 4.0  Area: 1.0
       Coords: [[0.  0.  0.]
                [1.  0.  0.]
                [1.  1.  0.]
@@ -619,14 +618,17 @@ class Mesh(Geometry):
              f"eltype: {self.elName()}"
              f"\n  BBox: {bb[0]}, {bb[1]}"
              f"\n  Size: {bb[1]-bb[0]}")
+        metrics = ''
         if self.level() in (1,2):
-            s += f"\n  Length: {self.length()}"
+            metrics += f"  Length: {self.length()}"
         if self.level() in (2,3):
-            s += f"\n  Area: {self.area()}"
+            metrics += f"  Area: {self.area()}"
         if self.level() == 3 or (
                 self.__class__.__name__ == 'TriSurface' and
                 self.isClosedManifold() ):
-            s += f"\n  Volume: {self.volume()}"
+            metrics += f"  Volume: {self.volume()}"
+        if metrics:
+            s += f"\n{metrics}"
 
         if full:
             s += '\n' + at.stringar("  Coords: ", self.coords) + \
@@ -1172,8 +1174,7 @@ class Mesh(Geometry):
         Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
           BBox: [0.  0.  0.], [1.  1.  0.]
           Size: [1.  1.  0.]
-          Length: 4.0
-          Area: 1.0
+          Length: 4.0  Area: 1.0
           Coords: [[0.  0.  0.]
                    [1.  0.  0.]
                    [0.  1.  0.]
@@ -2640,8 +2641,7 @@ class Mesh(Geometry):
         Mesh: nnodes: 12, nelems: 6, nplex: 4, level: 2, eltype: quad4
           BBox: [0.  0.  0.], [1.  1.  0.]
           Size: [1.  1.  0.]
-          Length: 4.0
-          Area: 1.0
+          Length: 4.0  Area: 1.0
         >>> print(M.coords)
         [[0.    0.    0.  ]
          [0.33  0.    0.  ]
@@ -2667,8 +2667,7 @@ class Mesh(Geometry):
         Mesh: nnodes: 12, nelems: 2, nplex: 8, level: 3, eltype: hex8
           BBox: [0. 0. 0.], [1. 1. 1.]
           Size: [1. 1. 1.]
-          Area: 6.0
-          Volume: 0.9999...
+          Area: 6.0  Volume: 0.9999...
         >>> print(M.coords)
         [[0.  0.  0. ]
          [0.5 0.  0. ]
@@ -2775,13 +2774,11 @@ class Mesh(Geometry):
         Mesh: nnodes: 4, nelems: 1, nplex: 4, level: 2, eltype: quad4
           BBox: [0.  0.  0.], [0.  0.  0.]
           Size: [0.  0.  0.]
-          Length: 0.0
-          Area: 0.0
+          Length: 0.0  Area: 0.0
         Mesh: nnodes: 4, nelems: 5, nplex: 3, level: 2, eltype: tri3
           BBox: [0.  0.  0.], [0.  0.  0.]
           Size: [0.  0.  0.]
-          Length: 0.0
-          Area: 0.0
+          Length: 0.0  Area: 0.0
         >>> conn,ind = M.splitDegenerate(return_indices=True)
         >>> print(ind[0],ind[1])
         [3] [0 1 2 5 4]

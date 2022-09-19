@@ -84,11 +84,11 @@ class FEModel():
     Mesh: nnodes: 7, nelems: 2, nplex: 4, level: 2, eltype: quad4
       BBox: [-1. -1.  0.], [1. 1. 0.]
       Size: [2. 2. 0.]
-      Area: 2.0
+      Length: 6.0  Area: 2.0
     Mesh: nnodes: 7, nelems: 2, nplex: 3, level: 2, eltype: tri3
       BBox: [-1. -1.  0.], [1. 1. 0.]
       Size: [2. 2. 0.]
-      Area: 1.0
+      Length: 4.82...  Area: 1.0
     >>> glo, loc = FEM.splitElems([0,1,2])
     >>> print(glo)
     [array([0, 1]), array([2])]

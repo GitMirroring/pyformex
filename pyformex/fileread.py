@@ -954,7 +954,7 @@ def readNEU(filename, return_numbering=False):
     Mesh: nnodes: 64, nelems: 27, nplex: 8, level: 3, eltype: hex8
       BBox: [0.  0.  0.], [1.  1.  1.]
       Size: [1.  1.  1.]
-      Volume: 0.999999...
+      Area: 6.0  Volume: 0.999999...
     """
 
     from pyformex.plugins.neu_exp import pyf_neu_eltype, neu_pyf_order

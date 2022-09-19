@@ -122,8 +122,7 @@ class TriSurface(Mesh):
     TriSurface: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
       BBox: [0. 0. 0.], [1. 1. 0.]
       Size: [1. 1. 0.]
-      Area: 1.0
-      Volume: 0.0
+      Length: 4.0  Area: 1.0  Volume: 0.0
     >>> print(S.coords)
     [[0. 0. 0.]
      [1. 0. 0.]
@@ -391,8 +390,7 @@ class TriSurface(Mesh):
         TriSurface: nnodes: 669, nelems: 1334, nplex: 3, level: 2, eltype: tri3
           BBox: [-0.09 -0.08 -0.04], [0.09 0.08 0.04]
           Size: [0.18 0.15 0.09]
-          Area: 0.036...
-          Volume: 0.00026...
+          Length: 0.0  Area: 0.036...  Volume: 0.00026...
         """
         fn = Path(fn)
         if ftype is None:

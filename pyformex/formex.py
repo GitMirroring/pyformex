@@ -821,8 +821,7 @@ class Formex(Geometry):
         TriSurface: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
           BBox: [0.  0.  0.], [1.  1.  0.]
           Size: [1.  1.  0.]
-          Area: 1.0
-          Volume: 0.0
+          Length: 4.0  Area: 1.0  Volume: 0.0
        """
         return self.toMesh().toSurface()
 
