@@ -32,7 +32,6 @@ import pyformex as pf
 from pyformex.plugins.curve import PolyLine
 from pyformex import simple
 from pyformex.gui.draw import *
-from pyformex.arraytools import isInt
 
 def connectPoints(F, close=False):
     """Return a Formex with straight segments connecting subsequent points.
@@ -91,7 +90,7 @@ def createSegments(F, ns=None, th=None):
         if res:
             ns = int(res['number of sections'])
             th = float(res['relative thickness'])
-    if isInt(ns) and isinstance(th, float):
+    if at.isInt(ns) and isinstance(th, float):
         xmin, ymin, zmin = bb[0]
         xmax, ymax, zmax = bb[1]
         xgem, ygem, zgem = F.center()
@@ -129,7 +128,7 @@ def sectionize(F, segments, th=0.1, visual=True):
     for s in segments:
         c = 0.5 * (s[0]+s[1])
         d = s[1]-s[0]
-        l = length(d)
+        l = at.length(d)
         n = d/l
         t = th*l
         test = abs(F.distanceFromPlane(c, n)) < th*l

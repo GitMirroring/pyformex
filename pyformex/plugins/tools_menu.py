@@ -31,6 +31,7 @@ Graphic Tools plugin menu for pyFormex.
 """
 
 import pyformex as pf
+from pyformex import arraytools as at
 from pyformex import utils
 from pyformex import colors
 from pyformex.gui import menu
@@ -40,6 +41,7 @@ from pyformex.trisurface import TriSurface
 from pyformex.geomtools import rotationAngle
 
 # TODO: these should be removed !!
+# Only thing to keep is maybe from pyformex.core import *
 from pyformex.lazy import *
 from pyformex.gui.draw import *
 from pyformex.plugins.tools import *
@@ -725,7 +727,7 @@ def query_distances(color=0):
             x = A.object.points()
             for p in v:
                 d = x[p] - p0
-                ld = length(d)
+                ld = at.length(d)
                 s += "actor %s, point %s: [%s, %s, %s] %s \n" % (k, p, d[0], d[1], d[2], ld)
                 D+=[drawMarks([(p0+x[p])*0.5], ['%.2e'%ld], size=20, **drawopt)]
                 D+=[draw(Formex([[p0, x[p]]]), linewidth=3, **drawopt)]
@@ -1092,7 +1094,7 @@ def query_distance2D(p0=None, p1=None, drawopt=None):
         warning('You can not perform 2D measurements if you rotate the camera. Repeat.')
         undraw(D)
         return query_distance2D(*args)
-    d = length(p1-p0)
+    d = at.length(p1-p0)
     s = np.array2string(array([h1-h0, v1-v0, d]), separator=',')
     printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
     D+=[
@@ -1182,7 +1184,7 @@ def query_distances2D(color=0):
             break
         D+=res[0]
         color+=1
-        dist.append(res[1].tolist()+[length(res[2])])
+        dist.append(res[1].tolist()+[at.length(res[2])])
     s = "\n*** Distance 2D report ***\n"
     s += "[Horizontal Distance , Vertical Distance , Total Distance]\n"
     s += np.array2string(np.asarray(dist), separator=',')

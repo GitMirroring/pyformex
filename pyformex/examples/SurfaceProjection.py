@@ -156,7 +156,7 @@ def run():
         # translate the points that miss the surface in projection
         # over the maximum distance of projected points (in -z direction)
         x = mH0.coords.reshape(-1, 3)
-        d = length(x[ind] - pts)
+        d = at.length(x[ind] - pts)
         x = x.trl(v, -d.max())
         # fill in the projected points
         x[ind] = pts
