@@ -299,6 +299,8 @@ class Text(Actor):
         # set the alignment
         if gravity is None:
             gravity = 'E'
+        else:
+            gravity = gravity.upper()
         alignment = ['0', '0', '0']
         if 'W' in gravity:
             alignment[0] = '+'
