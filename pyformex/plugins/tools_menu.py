@@ -1095,13 +1095,13 @@ def query_distance2D(p0=None, p1=None, drawopt=None):
         undraw(D)
         return query_distance2D(*args)
     d = at.length(p1-p0)
-    s = np.array2string(array([h1-h0, v1-v0, d]), separator=',')
+    s = np.array2string(np.array([h1-h0, v1-v0, d]), separator=',')
     printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
     D+=[
     drawMarks([(p0+p1)*0.5], ['%.2e'%d], size=20, **drawopt),
     draw(Formex([[p0, p1]]), linewidth=3, **drawopt)
     ]
-    return D, array([h1-h0, v1-v0]), np.asarray(p1-p0)  # draw_object, 2D distance, 3D distance
+    return D, np.array([h1-h0, v1-v0]), np.asarray(p1-p0)  # draw_object, 2D distance, 3D distance
 
 
 def query_angle2D(p0=None, p1=None, p2=None, drawopt=None):
