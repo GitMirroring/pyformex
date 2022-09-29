@@ -2235,6 +2235,7 @@ class Dialog(QtWidgets.QDialog):
             if d is None:
                 pf.GUI.dialogs.append(self)
             else:
+                d.show()
                 d.raise_()
                 raise ValueError(
                     f"A Dialog with the name '{caption}' already exists."
@@ -2915,7 +2916,7 @@ class ButtonBox(QtWidgets.QWidget):
         parameterless callable, and icon is an icon name to be displayed on
         the button. If icon is omitted, the button only shows text. If func
         is omitted and text is a recognized standard value, a default func
-        is is installed (see parent parameter below)
+        is installed (see parent parameter below)
         If the actions parameter is used, the choices, func and icons
         parameters should not be specified.
     parent: Dialog or :class:`QtWidget.QDialog`, optional
@@ -3040,11 +3041,8 @@ class ButtonBox(QtWidgets.QWidget):
     def myFunc(self, but):
         f = self.funcs[self.bg.id(but)]
         if callable(f):
-            try:
-                f(self)
-            except:
-                # TODO: this is here because originally there was no parameter
-                f()
+            # functions set with the actions parameter do not get a parameter
+            f()
 
 
 class ListWidget(QtWidgets.QListWidget):
