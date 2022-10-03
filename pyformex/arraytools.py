@@ -84,6 +84,14 @@ golden_ratio = 0.5 * (1.0 + sqrt(5.))
 """golden ratio is defined as  0.5 * (1.0 + sqrt(5.))"""
 
 #
+#  Exceptions
+#
+class InvalidShape(ValueError):
+    pass
+class InvalidKind(ValueError):
+    pass
+
+#
 # Functions for checking types, values and array dimensions
 ###########################################################
 
@@ -352,9 +360,12 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
 
     Raises
     ------
-    ValueError: invalid array
-        The input data failed for one of more of the tests requested by the
-        provided parameters.
+    InvalidShape:
+        The shape of the input data is invalid.
+    InvalidKind:
+        The kind of the input data is invalid.
+    ValueError:
+        The input data are invalid for some other reason.
 
     Notes
     -----
@@ -401,17 +412,17 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
                 while a.ndim < ndim:
                     a = np.expand_dims(a, axis=0)
             else:
-                raise ValueError(
+                raise InvalidShape(
                     f"Nonmatching ndim: expected {ndim}, got {a.ndim}")
     if size is not None:
         if a.size != size:
-            raise ValueError(
+            raise InvalidShape(
                 f"Nonmatching size: expected {size}, got {a.size}")
     if shape is not None:
         shape = np.asarray(shape)
         w = where_1d(shape >= 0)
         if (np.asarray(a.shape)[w] != shape[w]).any():
-            raise ValueError(
+            raise InvalidShape(
                 f"Nonmatching shape: expected {shape}, got {a.shape}")
     if kind is not None:
         if a.dtype.kind != kind:
@@ -421,7 +432,7 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
                 elif kind == 'i':
                     a = a.astype(Int)
             else:
-                raise ValueError(
+                raise InvalidKind(
                     f"Nonmatching kind: expected {kind}, got {a.dtype.kind}")
         if kind == 'f':
             # FORCE TO float32, otherwise we break some opengl function
@@ -485,7 +496,7 @@ def checkUniqueNumbers(nrs, nmin=0, nmax=None):
     ------
     ValueError
         If the numbers are not unique or some input value surpasses one of
-        the specified limmits.
+        the specified limits.
 
     Examples
     --------

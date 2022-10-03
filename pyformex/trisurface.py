@@ -474,7 +474,8 @@ class TriSurface(Mesh):
         Notes
         -----
         If the surface has 'color' in its :class:`Attributes`, the color
-        will be written to the file in the case of 'pgf' and 'stlb' formats.
+        will be written to the file in the case of the formats:
+        'pgf', 'stlb', 'stl' with ``binary=True`.
 
         Examples
         --------
@@ -523,7 +524,7 @@ class TriSurface(Mesh):
                                    binary=binary)
             elif ftype in ['stl', 'stla', 'stlb']:
                 kargs = {
-                    'binary': ftype == 'stlb',
+                    'binary': binary or ftype == 'stlb',
                     'color': color if color is not None else self.attrib['color']
                 }
                 filewrite.writeSTL(fn, self.coords[self.elems], **kargs)

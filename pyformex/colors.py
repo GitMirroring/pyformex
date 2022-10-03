@@ -83,7 +83,7 @@ def GLcolor(color):
     Returns
     -------
     tuple | ndarray
-        A tuple of three RGB float values, nomally in the range 0.0..1.0.
+        A tuple of three RGB float values, normally in the range 0.0..1.0.
 
     Warning
     -------
@@ -166,6 +166,26 @@ def GLcolor(color):
         raise ValueError(f"GLcolor: invalid input {color} (type {type(color)})")
 
 
+def GLcolor4(color, alpha=0.5):
+    """Like GLcolor with alpha.
+
+    Returns tuple of shape (4,)
+    If color does not contain alpha, adds 0.5
+    """
+    try:
+        color = GLcolor(color)
+        return *color, alpha
+    except Exception as e:
+        # probably a 4 component color?
+        color = np.asarray(color)
+        if color.dtype.kind in 'ui':
+            color = color / 255
+        if len(color) == 4:
+            return tuple(color)
+        else:
+            raise e
+
+
 # TODO: Should convert result to Int8 ?
 def RGBcolor(color):
     """Return an RGB (0-255) tuple for a color
@@ -184,15 +204,34 @@ def RGBcolor(color):
     return col.round().astype(np.uint8)
 
 
-def RGBAcolor(color, alpha):
+def RGBAcolor(color, alpha=0.5):
     """Return an RGBA (0-255) tuple for a color and alpha value.
 
     color can be anything that is accepted by GLcolor.
 
     Returns the corresponding RGBA colors as a numpy array of type uint8
-    and shape (..,4).
+    and shape (..., 4).
+
+    Examples
+    --------
+    >>> RGBAcolor(yellow)
+    array([255, 255,   0, 128], dtype=uint8)
+    >>> RGBAcolor('yellow')
+    array([255, 255,   0, 128], dtype=uint8)
+    >>> RGBAcolor((1., 1., 0.))
+    array([255, 255,   0, 128], dtype=uint8)
+    >>> RGBAcolor((1., 1., 0., 0.5))
+    array([255, 255,   0, 128], dtype=uint8)
+    >>> RGBAcolor((255, 255, 0))
+    array([255, 255,   0, 128], dtype=uint8)
+    >>> RGBAcolor((255, 255, 0, 128))
+    array([255, 255,   0, 128], dtype=uint8)
+    >>> RGBAcolor(yellow, 1.0)
+    array([255, 255,   0, 255], dtype=uint8)
+    >>> RGBAcolor((255, 255, 255, 255))
+    array([255, 255, 255, 255], dtype=uint8)
     """
-    col = np.concatenate([np.array(GLcolor(color)), [alpha]])*255
+    col = np.array(GLcolor4(color, alpha))*255
     return col.round().astype(np.uint8)
 
 

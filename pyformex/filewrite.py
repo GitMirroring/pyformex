@@ -606,16 +606,16 @@ def writeSTL(fn, x, n=None, binary=False, color=None):
     binary: bool
         If True, the output file format  will be a binary STL.
         The default is an ascii STL.
-    color: (4,) int array
-        An int array with 4 values in the range 0..255. These are
-        the red, green, blue and alpha components of a single color for all
-        the triangles. It will be stored in the header of a binary
-        STL file.
-
-    Note
-    ----
-    The color can only be used with a binary STL format, and
-    is not recognized by all STL processing software.
+    color: array
+        An int of float array with the color to be added to the header of
+        a binary STL (in Magics format).
+        If float, values are in the range 0..1.
+        If int, values are in the range 0..255. Either 3 (RGB) or 4 (RGBA)
+        components should be given. If only 3, an alpha value will be added:
+        pf.canvas.transparency if float, or 128 in int type was used.
+        Float values are converted to int using :func:`colors.RGBAcolors`.
+        Note that color can only be used with a binary STL format, and
+        is not recognized by all STL processing software.
 
     Warning
     -------
@@ -726,9 +726,8 @@ def write_stl_bin(fil, x, color=None):
 
     """
     if color is not None:
-        color = at.checkArray(color, shape=(4,),
-                              kind='u', allow='i').astype(np.uint8)
-
+        from pyformex.colors import RGBAcolor
+        color = RGBAcolor(color)
     ver = pf.fullVersion().encode('latin1')
     if len(ver) > 50:
         ver = ver[:50]
