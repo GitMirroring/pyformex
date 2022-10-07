@@ -3552,7 +3552,7 @@ class Mesh(Geometry):
 
 
     def intersectionWithLines(self, approximated=True, **kargs):
-        """Return the intersections of a level-2 Mesh with lines.
+        """Return the intersections of a surface Mesh with lines.
 
         The Mesh is intersected with lines. The arguments and return values are
         the same as in :meth:`trisurface.TriSurface.intersectionWithLines`,

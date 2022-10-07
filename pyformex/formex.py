@@ -2192,6 +2192,8 @@ maxprop  = %s
         if self.nplex() == 2:
             x, i = geomtools.intersectSegmentWithPlane(
                 self.coords, p, n, mode='pair', atol=atol, returns='xi')
+            print("x",x)
+            print("i",i)
             return Formex(x.reshape(-1,1,3))
         elif self.nplex() == 3:
             m = self.toSurface().intersectionWithPlane(p, n, atol=atol)
@@ -2209,7 +2211,7 @@ maxprop  = %s
     # can just as well do the cutting one by one. Therefore, we should
     # probably remove this possibility, because the concave case is
     # difficult to fix. The best option is to do sequential cutting
-    # and then past the parts together again with gts.
+    # and then merge the parts together again with gts.
     # Anyhow, the docstring does not mention the multiple plane case.
 
     def cutWithPlane(self, p, n, side='', atol=None, newprops=None):

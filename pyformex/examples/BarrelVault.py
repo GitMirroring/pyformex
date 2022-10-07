@@ -29,7 +29,6 @@
 Create a parametric barrel vault.
 """
 
-
 _status = 'checked'
 _level = 'beginner'
 _topics = ['frame']

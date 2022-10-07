@@ -2830,7 +2830,7 @@ def solveMany(A, B):
                 X = dotpr(BB, C, axis=1) / N[:,np.newaxis]
 
     else:
-       X = np.stack([np.linalg.solve(A[i], B[i]) for i in range(nsys)])
+        X = np.stack([np.linalg.solve(A[i], B[i]) for i in range(nsys)])
 
     return X
 

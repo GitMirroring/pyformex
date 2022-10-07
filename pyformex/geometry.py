@@ -42,8 +42,50 @@ from pyformex.attributes import Attributes
 from pyformex.olist import List
 
 
+#####################
+# Decorators
+
+def _coords_property1(funcname):
+    """Export a property on the .coords attribute of the object.
+
+    This is NOT a decorator function.
+    It would be good to make it into a decorator though.
+    """
+    doc ="""Return the ``%s`` property of the ``coords`` attribute of the Geometry object.
+
+    See :attr:`coords.Coords.%s` for details.
+    """ % (funcname, funcname)
+    return property(lambda s: getattr(s.coords, funcname), doc=doc)
+
+def _coords_transform(func):
+    """Perform a transformation on the .coords attribute of the object."""
+    coords_func = getattr(Coords, func.__name__)
+    def newf(self, *args, **kargs):
+        return self._set_coords(coords_func(self.coords, *args, **kargs))
+    newf.__name__ = func.__name__
+    newf.__doc__ = (
+        f"Apply the :class:`~coords.Coords.{func.__name__}` transformation "
+        "to the Geometry object.\n\n"
+        f"See :meth:`coords.Coords.{func.__name__}` for details.")
+    return newf
+
+def _coords_method(func):
+    """Call a method on the .coords attribute of the object."""
+    coords_func = getattr(Coords, func.__name__)
+    def newf(self, *args, **kargs):
+        return coords_func(self.coords, *args, **kargs)
+    newf.__name__ = func.__name__
+    newf.__doc__ = (
+        f"Call Coords.{func.__name__} method "
+        "on the Geometry object's coords.\n\n"
+        f"See :meth:`coords.Coords.{func.__name__}` for details.")
+    return newf
+
+
+################################
+
 class Geometry(ABC):
-    """A generic class for large sets of geometrical data.
+    """A virtual base class for all geometry classes in pyFormex.
 
     The Geometry class is a generic parent class for all geometry classes
     in pyFormex. It is not intended to be used directly, but only through
@@ -265,36 +307,6 @@ class Geometry(ABC):
     _set_coords = _set_coords_copy
 
 
-    def _coords_property1(funcname):
-        """Export a property on the .coords attribute of the object.
-
-        This is NOT a decorator function.
-        It would be good to make it into a decorator though.
-        """
-        doc ="""Return the ``%s`` property of the ``coords`` attribute of the Geometry object.
-
-        See :attr:`coords.Coords.%s` for details.
-""" % (funcname, funcname)
-        return property(lambda s: getattr(s.coords, funcname), doc=doc)
-
-
-    def _coords_property3(func):
-        """Call a method on the .coords attribute of the object.
-
-        This is a decorator function.
-        """
-        funcname = func.__name__
-        print(func.__code__.co_firstlineno)
-
-        @property
-        def newf(self, *args, **kargs):
-            """Call the Coords %s method on the coords attribute"""
-            return getattr(self.coords, funcname)
-        # newf.__name__ = func.__name__
-        newf.fget.__doc__ ="""NEWDOC"""
-        print(newf.fget.__code__.co_firstlineno)  # = func.__code__.co_firstlineno
-        return newf
-
 
     xyz = _coords_property1('xyz')
     x = _coords_property1('x')
@@ -382,22 +394,6 @@ class Geometry(ABC):
         return "Geometry: coords shape = %s; level = %s" % (
             self.coords.shape, self.level())
 
-
-    def _coords_method(func):
-        """Call a method on the .coords attribute of the object.
-
-        This is a decorator function.
-        """
-        coords_func = getattr(Coords, func.__name__)
-
-        def newf(self, *args, **kargs):
-            return coords_func(self.coords, *args, **kargs)
-        newf.__name__ = func.__name__
-        newf.__doc__ = (
-            f"Call Coords.{func.__name__} method "
-            "on the Geometry object's coords.\n\n"
-            f"See :meth:`coords.Coords.{func.__name__}` for details.")
-        return newf
 
     @_coords_method
     def points(self):
@@ -550,23 +546,6 @@ class Geometry(ABC):
 
 
     ########### Coords transformations #################
-
-
-    def _coords_transform(func):
-        """Perform a transformation on the .coords attribute of the object.
-
-        This is a decorator function.
-        """
-        coords_func = getattr(Coords, func.__name__)
-
-        def newf(self, *args, **kargs):
-            return self._set_coords(coords_func(self.coords, *args, **kargs))
-        newf.__name__ = func.__name__
-        newf.__doc__ = (
-            f"Apply the :class:`~coords.Coords.{func.__name__}` transformation "
-            "to the Geometry object.\n\n"
-            f"See :meth:`coords.Coords.{func.__name__}` for details.")
-        return newf
 
     @_coords_transform
     def scale(self, *args, **kargs):

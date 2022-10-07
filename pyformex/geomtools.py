@@ -570,15 +570,23 @@ def intersectSegmentWithPlane(s, p, n, mode='all', atol=0., returns='x'):
     >>> P = np.array([(0.3,0,0), (0.5,0.5,0), (0.7,0,0)])
     >>> n = np.array([(1.0,0,0), (0,1.0,0), (1.0, -1.0,0)])
 
-    Compute the intersection parameter values for the three lines
-    with the first two planes.
+    Compute the intersection points of the three lines with the first
+    two planes.
+
+    >>> intersectSegmentWithPlane(X, P[:2], n[:2], returns='x')
+    Coords([[0.3, 0. , 0. ],
+            [1. , 0.5, 0. ],
+            [0.3, 0.3, 0. ],
+            [0.5, 0.5, 0. ]])
+
+    Compute the intersection parameter values
 
     >>> intersectSegmentWithPlane(X, P[:2], n[:2], returns='t')
     array([[ 0.3,  inf],
            [-inf,  0.5],
            [ 0.7,  0.5]])
 
-    Compute the intersection points and the indices for the same case:
+    Compute the intersection points and the indices:
 
     >>> x, ind = intersectSegmentWithPlane(X, P[:2], n[:2], returns='xi')
     >>> print(x)
@@ -621,16 +629,16 @@ def intersectSegmentWithPlane(s, p, n, mode='all', atol=0., returns='x'):
     if returns == 't':
         return t
 
+    # Find the actual intersections
+    ok = (t >= 0.0-atol) * (t <= 1.0+atol)
     if 'i' in returns:
-        # Find the actual intersections and remember the indices
-        ok = (t >= 0.0-atol) * (t <= 1.0+atol)
+        # remember the indices
         if mode == 'all':
             i = np.column_stack(np.where(ok))
         elif mode == 'pair':
             s = s[ok]
             t = t[ok]
             i = np.where(ok)[0]
-
     if len(t) > 0:
         if mode == 'all':
             s = s[:, np.newaxis]
@@ -643,6 +651,7 @@ def intersectSegmentWithPlane(s, p, n, mode='all', atol=0., returns='x'):
         # No intersection: return empty Coords
         x = Coords()
 
+    # Prepare return value
     d = locals()  # Do not put locals() in the following statement!
     if len(returns) == 1:
         return d[returns]
