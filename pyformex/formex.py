@@ -2192,8 +2192,6 @@ maxprop  = %s
         if self.nplex() == 2:
             x, i = geomtools.intersectSegmentWithPlane(
                 self.coords, p, n, mode='pair', atol=atol, returns='xi')
-            print("x",x)
-            print("i",i)
             return Formex(x.reshape(-1,1,3))
         elif self.nplex() == 3:
             m = self.toSurface().intersectionWithPlane(p, n, atol=atol)
