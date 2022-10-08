@@ -45,7 +45,6 @@ _techniques = ['color', 'image']
 from pyformex.gui.draw import *
 from pyformex.gui.widgets import ImageView
 from pyformex.plugins.imagearray import *
-from collections import OrderedDict
 
 resetAll()
 
@@ -97,14 +96,14 @@ def run():
     # image viewer widget
     viewer = ImageView(filename)
 
-    transforms = OrderedDict([
-        ('flat', lambda F: F),
-        ('cylindrical', lambda F: F.cylindrical(
-            [2, 0, 1], [2., 90./float(nx), 1.]).rollAxes(-1)),
-        ('spherical', lambda F: F.spherical(
-            scale=[1., 90./float(nx), 2.]).rollAxes(-1)),
-        ('projected_on_cylinder', lambda F: F.projectOnCylinder(2*R, 1)),
-        ])
+    transforms = {
+        'flat': lambda F: F,
+        'cylindrical': lambda F: F.cylindrical(
+            [2, 0, 1], [2., 90./float(nx), 1.]).rollAxes(-1),
+        'spherical': lambda F: F.spherical(
+            scale=[1., 90./float(nx), 2.]).rollAxes(-1),
+        'projected_on_cylinder': lambda F: F.projectOnCylinder(2*R, 1),
+        }
 
     res = askItems([
         _I('filename', filename, text='Image file', itemtype='push',

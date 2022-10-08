@@ -188,8 +188,8 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
         for name in parts:
             for i, mesh in enumerate(parts[name].meshes()):
                 p = j if color_by_part else i
-                print("Color %s" % p)
-                res["%s-%s" % (name, i)] = mesh.setProp(p)
+                print(f"Color {p}")
+                res[f"{name}-{i}"] = mesh.setProp(p)
             j += 1
 
     elif filetype in utils.fileTypes('tetgen'):
@@ -247,7 +247,7 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
     if ftype is None:
         ftype, compr = filename.ftype_compr()
 
-    print("Writing file of type %s" % ftype)
+    print(f"Writing file of type {ftype}")
 
     if ftype == 'pzf':
         PzfFile(filename).save(**obj, **kargs)
@@ -308,7 +308,7 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
             nobj += 1
 
     else:
-        pf.error("Don't know how to export in '%s' format" % ftype)
+        pf.error("Don't know how to export in '{ftype}' format")
 
     return nobj
 

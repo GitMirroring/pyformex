@@ -81,13 +81,14 @@ video = 'Video (*.mp4)'
 vtk = 'VTK types (*.vtk *.vtp)'
 vtp = 'vtkPolyData file (*.vtp)'
 geometry = 'All Geometry files (*.gts *.inp *.neu *.obj *.off *.pgf *.ply *.pzf *.stl *.vtk *.vtp)'
-"""
+"""  # noqa: E501
 import os
 import re
 import tempfile
 import time
 import random
 import types
+import warnings
 from functools import wraps
 
 import pyformex as pf
@@ -108,6 +109,7 @@ def pzf_register(clas):
     from pyformex import pzffile
     pzffile.register(clas)
     return clas
+
 
 shuffle = random.shuffle
 
@@ -188,11 +190,9 @@ def memoize(func):
         if key in self._memory:
             # return saved result
             res = self._memory[key]
-            #print(f"USING SAVED RESULT {res}")
         else:
             # compute and memoize result
             self._memory[key] = res = func(self, *args, **kargs)
-            #print(f"COMPUTED RESULT {res}")
         return res
     return wrapper
 
@@ -264,7 +264,6 @@ def filterWarning(message, module='', category='U', action='i', save=False):
     If save is True, the filter is saved in the user settings for future
     sessions.
     """
-    import warnings
     message = str(message)
     if message.isidentifier() or len(message) < 40:
         # Avoid short messages hiding longer ones starting with
@@ -284,7 +283,7 @@ def filterWarning(message, module='', category='U', action='i', save=False):
             newfilter = (*newfilter, a)
         filters.add(newfilter)
         pf.debug(f"Saved warning filters: {pf.prefcfg['warnings/filters']}",
-             pf.DEBUG.WARNING)
+                 pf.DEBUG.WARNING)
 
 
 _saved_warnings = None
@@ -295,15 +294,8 @@ def resetWarningFilters():
     Reset the warning filters to the Python defaults plus the ones
     listed in the 'warnings/filters' configuration variable.
     """
-    # global _saved_warnings
-    # import copy
-    # if _saved_warnings is None:
-    #     _saved_warnings = copy.copy(warnings.filters)
     if pf.cfg['warnings/reset']:
         warnings.resetwarnings()
-    #else:
-    #    warnings.filters = _saved_warnings
-
     pf.debug(
         f"Current warning filters: {pf.cfg['warnings/filters']}",
         pf.DEBUG.WARNING
@@ -322,9 +314,7 @@ def resetWarningFilters():
 
 
 def warn(message, level=UserWarning, stacklevel=2, uplevel=0, data=None):
-    import warnings
     from pyformex import messages
-    # pass the data into the message
     messages._message_data = data
     warnings.warn(message, level, stacklevel+uplevel)
 
@@ -501,19 +491,20 @@ def killProcesses(pids, signal=15):
             pf.debug(f"Error in killing of process {pid}", pf.DEBUG.INFO)
 
 
-def execSource(script, glob={}):
-    """Execute Python code in another thread.
+# NOT USED.
+# def execSource(script, glob={}):
+#     """Execute Python code in another thread.
 
-    Parameters
-    ----------
-    script: str
-        A string containing some executable Python/pyFormex code.
-    glob: dict, optional
-        A dict with globals specifying the environment in which the
-        source code is executed.
-    """
-    pf.interpreter.locals = glob
-    pf.interpreter.runsource(script, '<input>', 'exec')
+#     Parameters
+#     ----------
+#     script: str
+#         A string containing some executable Python/pyFormex code.
+#     glob: dict, optional
+#         A dict with globals specifying the environment in which the
+#         source code is executed.
+#     """
+#     pf.interpreter.locals = glob
+#     pf.interpreter.runsource(script, '<input>', 'exec')
 
 
 ##########################################################################
@@ -826,24 +817,42 @@ def fileTypesFromFilter(fdesc):
     ['pgf', 'pgf.gz', 'pgf.bz2']
     >>> fileTypesFromFilter('* *.png')
     ['', 'png']
+    >>> fileTypesFromFilter('Images (*.png *.jpg *.jpeg)')
+    ['png', 'jpg', 'jpeg']
     """
     m = _re_filedesc.match(fdesc)
     ext = m.groups()[0] if m else fdesc
     return [e.lstrip('*').lstrip('.') for e in ext.split(' ')]
 
 
-def setFiletypeFromFilter(filename, filter):
-    """Set the extension of a filename to an accepted one for filter
+def setFiletypeFromFilter(filename, fdesc):
+    """Make sure a filename has an acceptable suffix.
 
+    Parameters
+    ----------
+    filename: :class:`~path.Path`
+        The filename to chaeck and set the suffix.
+    fdesc: str
+        A file descriptor string.
+
+    Returns
+    -------
+    Path
+        If `filename` had a suffix included in `accept`, returns the
+        input filename unaltered. Else returns the filename with a dot
+        and the first suffix from `accepted` appeded to it.
+
+    Examples
+    --------
+    >>> setFiletypeFromFilter('image01.jpg', 'Images (*.png *.jpg *.jpeg)')
+    Path('image01.jpg')
+    >>> setFiletypeFromFilter('image01', 'Images (*.png *.jpg *.jpeg)')
+    Path('image01.png')
     """
-    #print(f"Original: {filename}")
-    # Check and force extension for single new file
-    #print(f"Selected filter: {filter}")
-    okext = fileTypesFromFilter(filter)
-    #print(f"Accepted extensions: {okext}")
+    filename = Path(filename)
+    okext = fileTypesFromFilter(fdesc)
     if not ('' in okext or filename.filetype() in okext):
         filename = filename.with_suffix('.'+okext[0])
-    #print(f"Got filename {filename}")
     return filename
 
 
@@ -1035,7 +1044,7 @@ def moduleList(package='all'):
     This is like :func:`sourceFiles`, but returns the files in a
     Python module syntax.
     """
-    exclude = [ 'examples', 'scripts', 'opengl3' ]
+    exclude = ['examples', 'scripts', 'opengl3']
     files = sourceFiles(relative=True)
     directory = os.path.split(files[0])[0]
     dirlen = len(directory)
@@ -1055,7 +1064,7 @@ def moduleList(package='all'):
         pass
     else:
         modules = [m for m in modules if m.startswith(package+'.')]
-    for i,m in enumerate(modules):
+    for i, m in enumerate(modules):
         if m.endswith('__init__'):
             if m == '__init__':
                 modules[i] = 'pyformex'
@@ -1313,12 +1322,7 @@ def zipExtract(filename, members=None):
     """
     from zipfile import ZipFile
     zfil = ZipFile(filename, 'r')
-    if members is None:
-        zfil.extractAll()
-    elif isinstance(members, str):
-        zfil.extract(members)
-    else:
-        zfil.extractAll(members=members)
+    zfil.extractall(members=members)
 
 
 ###################### locale ###################
@@ -1346,8 +1350,6 @@ def setSaneLocale(localestring=''):
     import locale
     if localestring:
         locale.setlocale(locale.LC_ALL, localestring)
-    #locale.setlocale(locale.LC_NUMERIC, 'C')
-    #locale.setlocale(locale.LC_COLLATE, 'C')
     locale.setlocale(locale.LC_ALL, 'C.UTF-8')
 
 
@@ -1454,7 +1456,6 @@ def slugify(text, delim='-'):
 
 if Module.has('docutils', quiet=True):
     def rst2html(text, writer='html'):
-        import warnings
         from docutils.core import publish_string
         warnings.filterwarnings("ignore", category=DeprecationWarning)
         return publish_string(text, writer_name=writer)
@@ -1612,7 +1613,7 @@ def sameLength(lines, length=-1, adjust='l'):
     """
     if length < 0:
         length = max([len(l) for l in lines])
-    _adjust = {'c': str.center, 'l':str.ljust, 'r':str.rjust}[adjust]
+    _adjust = {'c': str.center, 'l': str.ljust, 'r': str.rjust}[adjust]
     return [_adjust(line, length) if len(line) <= length else line[:length]
             for line in lines]
 
@@ -2152,7 +2153,7 @@ def hsorted(l):
     >>> hsorted(['a1b','a11b','a1.1b','a2b','a1'])
     ['a1', 'a1.1b', 'a1b', 'a2b', 'a11b']
     """
-    from .path import hsortkey
+    from pyformex.path import hsortkey
     return sorted(l, key=hsortkey)
 
 
@@ -2764,10 +2765,13 @@ class Namespace(types.SimpleNamespace):
     """
     def __getitem__(self, k):
         return self.__getattribute__(k)
+
     def __setitem__(self, k, v):
-        self.__setattr__(k,v)
+        self.__setattr__(k, v)
+
     def __delitem__(self, k):
         self.__delattr__(k)
+
     def _attrs(self):
         return list(self.__dict__)
 
@@ -2860,7 +2864,7 @@ def totalMemSize(o, handlers={}, verbose=False):
     """
     from sys import getsizeof, stderr
     from itertools import chain
-    from pyformex.collections import deque
+    from collections import deque
     try:
         from reprlib import repr
     except ImportError:
@@ -2914,7 +2918,7 @@ is_pyFormex = is_script
 def globFiles(pattern, sort=hsorted):
     return Path.glob(pattern)
 
-@deprecated_by('utils.listAllFonts','utils.listFonts')
+@deprecated_by('utils.listAllFonts', 'utils.listFonts')
 def listAllFonts():
     return listFonts()
 

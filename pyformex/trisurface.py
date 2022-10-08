@@ -215,7 +215,7 @@ class TriSurface(Mesh):
                 self._memory = {
                     'edges': edges,
                     'elem_edges': faces,
-                    }
+                }
             else:
                 raise RuntimeError("Too many positional arguments")
 
@@ -418,13 +418,7 @@ class TriSurface(Mesh):
             M = fileread.readNEU(fn)
             return M.toSurface()
         elif ftype in ['vtp', 'vtk'] and not compr:
-            try:
-                from pyformex.plugins import vtk_itf
-            except ImportError as e:
-                utils.warn(
-                    "I could not import VTK. This probably means that Python3"
-                    "VTK bindings are not installed on your machine.")
-                raise e
+            from pyformex.plugins import vtk_itf
             return vtk_itf.read_vtk_surface(fn)
         else:
             raise ValueError(f"Unknown TriSurface type, cannot read file {fn}")
@@ -950,7 +944,7 @@ class TriSurface(Mesh):
         return utils.Namespace(K=K, H=H, S=S, C=C, k1=k1, k2=k2, d1=e1, d2=e2)
 
 
-    #TODO: store this information internally
+    # TODO: store this information internally
     def surfaceType(self):
         """Check whether the TriSurface is a manifold, orientable and closed.
 
@@ -1050,7 +1044,7 @@ class TriSurface(Mesh):
         >>> simple.sphere(4).isConvexManifold()
         True
         """
-        return self.isManifold() and self.edgeSignedAngles().min()>=0.
+        return self.isManifold() and self.edgeAngles().min()>=0.
 
 
     def isOrientable(self):
@@ -1439,12 +1433,6 @@ class TriSurface(Mesh):
         else:
             return sangles
 
-    # TODO: DEPRECATED, remove after 2022-06-01
-    def edgeCosAngles(*args, **kargs):
-        utils.warn("trisurface_edgeangles")
-        return at.cosd(self.edgeAngles)
-    edgeSignedAngles = edgeAngles
-
 
     def featureEdges(self, angle=60., minangle=None):
         """Return the feature edges of the surface.
@@ -1489,7 +1477,6 @@ class TriSurface(Mesh):
 
 
     # TODO: store these data in Fields
-
     def _compute_data(self):
         """Compute data for all edges and faces."""
         if hasattr(self, 'edglen'):
@@ -1612,7 +1599,7 @@ Facet area: min {self.areas().min():.4f}; mean {self.areas().mean():.4f}; max {s
 Edge length: min {self.edglen.min():.4f}; mean {self.edglen.mean():.4f}; max {self.edglen.max():.4f}
 Smallest altitude: {self.altmin.min():.4f}; largest aspect ratio: {self.aspect.max():.4f}
 Quality: {qual.min():.4f} .. {qual.max():.4f}
-"""
+"""  # noqa: E501
         if manifold:
             angles = self.edgeAngles()
             if closed:
@@ -1948,9 +1935,9 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         # negative side of the elements.
         all_p = p_posin[self.elems].all(axis=-1)
         all_n = p_negin[self.elems].all(axis=-1)
-        S = self.cclip(all_p+all_n, compact=False)  # DOES THIS COMPACT? NO
-        Sp = self.clip(all_p, compact=False)
-        Sn = self.clip(all_n, compact=False)
+        S = self.cselect(all_p+all_n)
+        Sp = self.select(all_p)
+        Sn = self.select(all_n)
         # Restore properties
         self.prop = save_prop
 
@@ -2236,7 +2223,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         edg = S.edges
         fac = S.elem_edges
         ele = S.elems
-        d = coords.distanceFromPlane(p,n)
+        d = coords.distanceFromPlane(p, n)
         d_edg = d[edg]
         edg_1_up = (d_edg > 0.).sum(axis=1) == 1
         edg_1_do = (d_edg < 0.).sum(axis=1) == 1
@@ -2247,8 +2234,8 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         if ind.size != 0:
             rev = at.inverseUniqueIndex(ind)
             M = Mesh(S.coords, edg[w])
-            x = geomtools.intersectSegmentWithPlane(M.toFormex().coords,
-                p, n, mode='pair', atol=atol, returns='x')
+            x = geomtools.intersectSegmentWithPlane(
+                M.toFormex().coords, p, n, mode='pair', atol=atol, returns='x')
 
         # For each triangle, compute the number of cutting edges
         cut = w[fac]
@@ -3482,7 +3469,7 @@ def instant_meshes(infile, outfile=None, **kargs):
     :meth:`TriSurface.remesh`: apply remeshing on a TriSurface
     """
     # This is currently not useful
-    #knn: int
+    # knn: int
     #    Point cloud mode: number of adjacent points to consider.
     utils.External.require('instant-meshes')
     infile = Path(infile)
@@ -3558,7 +3545,7 @@ def remesh_instant(S, *, infile=None, outfile=None, nplex=None, **kargs):
         infile = fil.path
     S.write(infile)
     if outfile:
-        outfile = Path(output)
+        outfile = Path(outfile)
     else:
         if infile:
             outfile = infile.with_suffix('_remesh.obj')

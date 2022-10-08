@@ -32,19 +32,17 @@ discrete geometrical models consisting of polygons.
 """
 import numpy as np
 
-import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex import geomtools as gt
 from pyformex.coords import Coords
-from pyformex.formex import Formex
 from pyformex.mesh import Mesh
 from pyformex.varray import Varray
 from pyformex.geometry import Geometry
 from pyformex.elements import Elems, ElementType
 
 # These are here for the read/write functions
-from pyformex.path import Path
+# from pyformex.path import Path
 
 __all__ = ['Polygons', 'nodalVSum']
 
@@ -196,7 +194,7 @@ class Polygons(Geometry):
         return 'polygon'
 
 
-    #@property
+    # @property
     def level(self):
         """Return the level of dimensionality of the polygons.
 
@@ -212,7 +210,7 @@ class Polygons(Geometry):
         """Return the shape of the :attr:`elems` Varray."""
         return self.elems.shape
 
-    #@property
+    # @property
     def nelems(self):
         """Return the number of polygons.
 
@@ -220,7 +218,7 @@ class Polygons(Geometry):
         """
         return self.elems.shape[0]
 
-    #@property
+    # @property
     def nplex(self):
         """Return the plexitude of the polygon elements.
 
@@ -234,7 +232,7 @@ class Polygons(Geometry):
         """Return the plexitude of each of the elements"""
         return self.elems.lengths
 
-    #@property
+    # @property
     def ncoords(self):
         """Return the number of points used to define the polygons.
 
@@ -428,7 +426,7 @@ class Polygons(Geometry):
         faces = self.elems
         edges = np.row_stack([
             faces.data[i:j][Polygons.edgeSelector(j-i)]
-            for i,j in faces.rowlimits()])
+            for i, j in faces.rowlimits()])
         uniq, uniqid = at.uniqueRowsIndex(edges, permutations='all')
         self._memory['f_v'] = faces
         self._memory['f_e'] = Varray(uniqid, ind=faces.ind)
@@ -588,7 +586,7 @@ class Polygons(Geometry):
         w = np.where(np.isnan(vnormals).any(axis=-1))[0]
         if len(w) > 0:
             # replace nans with mean for polygon
-            v = self.elems.where(w)[:,0]
+            v = self.elems.where(w)[:, 0]
             for r, p in zip(w, v):
                 vnormals[r] = np.nanmean(
                     vnormals[self.elems.rowslice(p)], axis=0)
@@ -636,7 +634,7 @@ class Polygons(Geometry):
          [ 0.  0. -1.]]
         """
         n = self.vnormals
-        f = np.empty((self.nelems(),3), dtype=at.Float)
+        f = np.empty((self.nelems(), 3), dtype=at.Float)
         for i in range(self.nelems()):
             f[i] = n[self.elems.rowslice(i)].mean(axis=0)
         return f
@@ -740,7 +738,7 @@ class Polygons(Geometry):
 
     def centroids(self):
         return Coords.concatenate([
-            self.coords[r].mean(axis=0) for r in self.elems ])
+            self.coords[r].mean(axis=0) for r in self.elems])
 
 
     ##############################################
@@ -851,10 +849,10 @@ class Polygons(Geometry):
         if nodes is None:
             coords, index = self.coords.fuse(**kargs)
         else:
-            keep = at.complement(nodes, self.nnodes())
+            keep = at.complement(nodes, self.ncoords())
             coords, fusindex = self.coords[nodes].fuse(**kargs)
             coords = Coords.concatenate([self.coords[keep], coords])
-            index = -np.ones(self.nnodes(), dtype=at.Int)
+            index = -np.ones(self.ncoords(), dtype=at.Int)
             index[keep] = np.arange(len(keep), dtype=at.Int)
             index[nodes] = len(keep) + fusindex
         elems = Varray(index[self.elems.data], ind=self.elems.ind)
@@ -1079,7 +1077,7 @@ class Polygons(Geometry):
         -----
         Currently, the 'reduce' method does not retain the 'prop' values.
         """
-        from .trisurface import TriSurface
+        from pyformex.trisurface import TriSurface
         prop = self.prop
         if method == 'fan':
             elems = self.triangles('fan')
@@ -1136,7 +1134,8 @@ def _install_writePOLYGONS():
         """
         objtype = F.__class__.__name__
         if not isinstance(F, Polygons):
-            raise ValueError(f"Invalid object type, expected Polygons")
+            raise ValueError(
+                f"Invalid object type {type(F)}, expected Polygons")
         if sep is None:
             sep = self.sep
         hasprop = F.prop is not None
@@ -1167,7 +1166,7 @@ def _install_writePOLYGONS():
                 else:
                     raise ValueError(f"Incorrect color shape: {str(colorshape)}")
 
-        head = (    # use parentheses to allow string continuation
+        head = (    # parentheses to allow string continuation
             f"# objtype='{objtype}'; "
             f"ncoords={F.ncoords()}; nelems={F.nelems()}; size={F.size}; "
             f"props={hasprop}; normals={hasnorm};  "
@@ -1196,7 +1195,7 @@ def _install_writePOLYGONS():
             self.writeData(fld.data, sep)
 
     def readPolygons(self, ncoords, nelems, size, props, sep):
-        """Read a Polygond from a pyFormex geometry file.
+        """Read a Polygons from a pyFormex geometry file.
 
         The following arrays are read from the file:
         - a coordinate array with `ncoords` points,
@@ -1220,6 +1219,7 @@ def _install_writePOLYGONS():
     from pyformex import geomfile
     geomfile.GeometryFile.writePolygons = writePolygons
     geomfile.GeometryFile.readPolygons = readPolygons
+
 
 _install_writePOLYGONS()
 
@@ -1256,19 +1256,13 @@ def nodalVSum(val, elems, nnod=None):
 
     # create return arrays
     nval = val.shape[-1]
-    #print(nval)
     sum = np.zeros((nnod, nval), dtype=np.float32)
     cnt = np.zeros((nnod,), dtype=np.int32)
-    #print(sum.shape)
-    #print(cnt.shape)
-
     for i in range(elems.nrows):
         ind = elems.rowslice(i)
         nodes = elems.data[ind]
-        #print(f"elem {i}: {ind} = {nodes}")
         sum[nodes] += val[ind]
         cnt[nodes] += 1
-        #print(cnt)
 
     return sum, cnt
 

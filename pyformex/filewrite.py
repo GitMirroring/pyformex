@@ -103,7 +103,8 @@ def writePGF(filename, objects, sep=' ', mode='w', shortlines=False,
     1
     >>> print(f.read_text())
     # pyFormex Geometry File (http://pyformex.org) version='2.1'; sep=' '
-    # objtype='Mesh'; ncoords=4; nelems=2; nplex=3; props=False; normals=False; color=None; sep=' '; name='test_filewrite-0'; eltype='tri3'
+    # objtype='Mesh'; ncoords=4; nelems=2; nplex=3; props=False; normals=False;\
+    color=None; sep=' '; name='test_filewrite-0'; eltype='tri3'
     0.0 0.0 0.0 1.0 0.0 0.0 1.0 1.0 0.0 0.0 1.0 0.0
     0 1 2 2 3 0
     <BLANKLINE>
@@ -245,7 +246,7 @@ def writeOFF(fn, coords, faces=None, *, name=None,
                 writeData(fil, elemdata, fmt='%i', sep=' ')
         else:
             for fplex in faces:
-                elemdata = np.pad(fplex, ((0,0), (1,0)),
+                elemdata = np.pad(fplex, ((0, 0), (1, 0)),
                                   constant_values=fplex.shape[1])
                 writeData(fil, elemdata, fmt='%i', sep=' ')
     pf.verbose(2, f"File size: {fn.size} bytes")
@@ -329,11 +330,12 @@ def writeOBJ(fn, coords, faces=None, *, edges=None, points=None,
     >>> f.remove()
     """
     _format_ = {}
+
     def _format(nplex):
         """Return the output format for a give plexitude"""
         try:
             fmt = _format_[nplex]
-        except:
+        except Exception:
             # element code: p(oint), l(ine) or f(ace)
             code = {1: 'p', 2: 'l'}.get(nplex, 'f')
             fmt = _format_[nplex] = code + (' %s'*nplex) + '\n'
@@ -348,7 +350,7 @@ def writeOBJ(fn, coords, faces=None, *, edges=None, points=None,
         if comment:
             fil.write(f"# {comment}\n")
         if name is not None:
-            fil.write("o %s\n" % str(name))
+            fil.write(f"o {name}\n")
         pf.verbose(2, f"Writing {ncoords} vertices")
         for v in coords:
             fil.write("v %s %s %s\n" % tuple(v))
@@ -357,7 +359,7 @@ def writeOBJ(fn, coords, faces=None, *, edges=None, points=None,
             faces = [faces]
         for fplex in faces:
             for e in fplex:
-                fil.write(_format(len(e)) % tuple(e+1)) # OBJ format starts at 1
+                fil.write(_format(len(e)) % tuple(e+1))  # OBJ format starts at 1
         fil.write('# End\n')
     pf.verbose(2, f"File size: {fn.size} bytes")
 
@@ -454,8 +456,9 @@ def writePLY(fn, coords, faces=None, *, edges=None,
       Size: [2. 1. 0.]
     >>> f.remove()
     """
+
     def int_color(color):
-         return (255*vcolor).astype(Int).clip(0,255)
+        return (255*vcolor).astype(at.Int).clip(0, 255)
 
     coords, faces, ncoords, nfaces = _check_coords_faces(coords, faces)
     fn = Path(fn)
@@ -465,10 +468,9 @@ def writePLY(fn, coords, faces=None, *, edges=None,
         fmt = f"binary_{sys.byteorder}_endian 1.0"
     else:
         fmt = "ascii 1.0"
-    header = [ "ply",
-               f"format {fmt}",
-               f"comment PLY file written by {pf.Version()} on {now}"
-    ]
+    header = ["ply",
+              f"format {fmt}",
+              f"comment PLY file written by {pf.Version()} on {now}"]
     if comment is not None:
         header.append(f"comment {comment}")
     if name is not None:
@@ -480,23 +482,21 @@ def writePLY(fn, coords, faces=None, *, edges=None,
     header.extend([f"element vertex {ncoords}",
                    "property float x",
                    "property float y",
-                   "property float z",
-    ])
+                   "property float z"])
     if vcolor:
         header.extend(color_type)
         vcolor = int_color(vcolor)
     # faces
     header.extend([f"element face {nfaces}",
-                   "property list int int vertex_indices",
-    ])
+                   "property list int int vertex_indices"])
     if fcolor:
         header.extend(color_type)
         fcolor = int_color(fcolor)
     # edges
     if edges is not None:
         nedges = edges.shape[0]
-        header.append("element edge {nedges}")
-        header.extend(["property int vertex{%i}" for i in (1,2)])
+        header.append(f"element edge {nedges}")
+        header.extend([f"property int vertex{i}" for i in (1, 2)])
         if ecolor:
             header.append(color_type)
             ecolor = int_color(ecolor)
@@ -523,7 +523,7 @@ def writePLY(fn, coords, faces=None, *, edges=None,
             for fplex in faces:
                 # print(fplex.dtype) !! sometimes it's int64!!
                 # which is a disaster for the binary file
-                elemdata = np.pad(fplex, ((0,0), (1,0)),
+                elemdata = np.pad(fplex, ((0, 0), (1, 0)),
                                   constant_values=fplex.shape[1])
                 elemdata = elemdata.astype(np.int32)
                 if binary:
@@ -659,7 +659,7 @@ def writeSTL(fn, x, n=None, binary=False, color=None):
     if isinstance(x, Formex):
         x = x.coords
     if not x.shape[1:] == (3, 3):
-        raise ValueError("Expected an (ntri,3,3) array, got %s" % x.shape)
+        raise ValueError(f"Expected an (ntri,3,3) array, got {x.shape}")
 
     stltype = 'binary' if binary else 'ascii'
     pf.verbose(1, f"Write {stltype} STL file {fn.absolute()}")
@@ -736,7 +736,7 @@ def write_stl_bin(fil, x, color=None):
         color = b''
     else:
         color = b" COLOR=%c%c%c%c" % tuple(color)
-        pf.verbose(2, "Adding %s to the header" % color)
+        pf.verbose(2, f"Adding {color} to the header")
 
     head = b"%-50s %-29s" % (ver, color)
     fil.write(head)
@@ -764,7 +764,7 @@ def write_stl_asc(fil, x):
     x: (ntri,4,3) float array
         Array with 1 normal and 3 vertices and 1 normal per triangle.
     """
-    fil.write("solid  Created by %s\n" % pf.fullVersion())
+    fil.write(f"solid  Created by {pf.fullVersion()}\n")
     for e in x:
         fil.write("  facet normal %s %s %s\n" % tuple(e[0]))
         fil.write("    outer loop\n")

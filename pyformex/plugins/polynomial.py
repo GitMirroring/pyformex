@@ -36,7 +36,21 @@ import numpy as np
 from pyformex import arraytools as at
 
 class Polynomial(object):
-    """A polynomial in ndim dimensions.
+    """A polynomial in `n` dimensions.
+
+    An n-dimensional polynomial is the sum of `nterms` terms, where each
+    term is the product of a coefficient (a float constant) and a monomial
+    in the `n` variables. A monomial is the product of each of the variables
+    raised to a specific exponent. For example, in a 2-dim space, a
+    polynomial in (x,y) could be::
+
+        2 + 3 * x - x * y - y**2
+
+    This contains four terms. We store the monomials as an int array with
+    shape (nterms, ndim) specifying for each term the exponents of each of
+    the variables in the monomial. For the above example this becomes:
+    [(0,0), (1,0), (1,1), 0,1)]. The `nterms` coefficients are stored
+    as floats: [2.0, 3.0, -1.0, -1.0].
 
     Parameters
     ----------
@@ -46,29 +60,42 @@ class Polynomial(object):
     coeff: :term:`array_like`
         A float array with the coefficients of the terms.
         If not specified, all coefficients are set to 1.
+    symbol:str, optional
+        A string of length at least `ndim` with the symbols to be used
+        for each of the `ndim` independent variables. The default
+        is set for a 3-d polynomial.
 
     Examples
     --------
     >>> p = Polynomial([(0,0),(1,0),(1,1),(0,2)],(2,3,-1,-1))
+    >>> p.exp
+    array([[0, 0],
+           [1, 0],
+           [1, 1],
+           [0, 2]])
+    >>> p.coeff
+    array([ 2.,  3., -1., -1.])
     >>> print(p.atoms())
     ['1', 'x', 'x*y', 'y**2']
-    >>> print(p.human())
-    2.0 + 3.0*x -1.0*x*y -1.0*y**2
-    >>> print(p.evalAtoms([[1,2],[3,0],[2,1]]))
-    [[1. 1. 2. 4.]
-     [1. 3. 0. 0.]
-     [1. 2. 2. 1.]]
-    >>> print(p.eval([[1,2],[3,0],[2,1]]))
-    [-1. 11.  5.]
+    >>> print(p)
+    2.0 +3.0*x -1.0*x*y -1.0*y**2
+    >>> print(repr(p))
+    Polynomial([[0, 0], [1, 0], [1, 1], [0, 2]], [2.0, 3.0, -1.0, -1.0], 'xyz')
+    >>> print(Polynomial([(2,0), (1,1), (0,2)], (1,2,1), 'ab'))
+    a**2 +2.0*a*b +b**2
     """
 
-    def __init__(self, exp, coeff=None):
+    def __init__(self, exp, coeff=None, symbol='xyz'):
         """Create an n-d polynomial"""
         self.exp = at.checkArray(exp, kind='i', ndim=2)
         if coeff is None:
             self.coeff = np.ones(self.nterms)
         else:
             self.coeff = at.checkArray(coeff, (self.nterms,), 'f', 'i')
+        if len(symbol) < self.ndim:
+            raise ValueError(
+                f"Insufficient symbols for {self.ndim}-dim Polynimial")
+        self.symbol = symbol
 
 
     @property
@@ -88,6 +115,7 @@ class Polynomial(object):
         """
         return self.exp.max(axis=0)
 
+
     def degree(self):
         """Return the total degree of the polynomial.
 
@@ -96,33 +124,72 @@ class Polynomial(object):
         return self.degrees().sum()
 
 
-    def evalAtoms1(self, x):
-        """Evaluate the monomials at the given points
+    def atoms(self):
+        """Return a human representation of the monomials
 
-        x is an (npoints,ndim) array of points where the polynomial is to
-        be evaluated. The result is an (npoints,nterms) array of values.
+        Returns
+        -------
+        list of str
+            A list of the monomials in the Polynomial
+
+        Examples
+        --------
+        >>> Polynomial([(0,0),(1,0),(1,1),(0,2)]).atoms()
+        ['1', 'x', 'x*y', 'y**2']
         """
-        x = at.checkArray(x, (-1, self.ndim), 'f', 'i')
-        maxd = self.degrees()
-        mon = [at.powers(x[:, j], maxd[j]) for j in range(self.ndim)]
-        terms = [[mon[j][e[j]] for j in range(self.ndim)] for e in self.exp]
-        terms = np.dstack([np.column_stack([mon[j][e[j]] for j in range(self.ndim)]) for e in self.exp])
-        return terms.prod(axis=1)
+        return [monomial(e, self.symbol) for e in self.exp]
 
 
-    #### ALTERNATIVE evalAtoms
-    # This implementation first computes the monomial strings and
-    #    then evals the strings. It is currrently faster than evalAtoms1.
+    def human(self):
+        """Return a human representation
+
+        Returns
+        -------
+        str:
+            A string representation of the Polynomial
+
+        Examples
+        --------
+        >>> Polynomial([(0,0),(1,0),(1,1),(0,2)]).human()
+        '1 +x +x*y +y**2'
+        """
+        mon = self.atoms()
+        mon = [str(c)+'*'+m if c != 1 else m for c, m in zip(self.coeff, mon)]
+        return ' +'.join(mon).replace('*1', '').replace('+-', '-')
+
+    __str__ = human
+
+    def __repr__(self):
+        return (f"Polynomial({self.exp.tolist()}, {self.coeff.tolist()}, "
+                f"{self.symbol!r})")
+
+
     def evalAtoms(self, x):
         """Evaluate the monomials at the given points
 
-        x is an (npoints,ndim) array of points where the polynomial is to
-        be evaluated. The result is an (npoints,nterms) array of values.
+        Parameters
+        ----------
+        x: :term:`array_like`
+            An (npoints,ndim) array of points where the polynomial is to
+            be evaluated.
+
+        Returns
+        -------
+        array
+            The (npoints,nterms) array of values of the `nterms` monomials
+            at the `npoints` points.
+
+        Examples
+        --------
+        >>> p = Polynomial([(0,0),(1,0),(1,1),(0,2)],(2,3,-1,-1))
+        >>> p.evalAtoms([[1,2],[3,0],[2,1]])
+        array([[1., 1., 2., 4.],
+               [1., 3., 0., 0.],
+               [1., 2., 2., 1.]])
         """
         x = at.checkArray(x, (-1, self.ndim), 'f', 'i')
-        symbol = 'xyz'
-        g = dict([(symbol[i], x[:, i]) for i in range(self.ndim)])
-        atoms = self.atoms(symbol)
+        g = dict([(self.symbol[i], x[:, i]) for i in range(self.ndim)])
+        atoms = self.atoms()
         aa = np.zeros((len(x), len(atoms)), at.Float)
         for k, a in enumerate(atoms):
             aa[:, k] = eval(a, g)
@@ -132,59 +199,96 @@ class Polynomial(object):
     def eval(self, x):
         """Evaluate the polynomial at the given points
 
-        x is an (npoints,ndim) array of points where the polynomial is to
-        be evaluated. The result is an (npoints,) array of values.
+        Parameters
+        ----------
+        x: :term:`array_like`
+            An (npoints,ndim) array of points where the polynomial is to
+            be evaluated.
+
+        Returns
+        -------
+        array
+            The value of the polynomial at the `npoints` points.
+
+        Examples
+        --------
+        >>> p = Polynomial([(0,0),(1,0),(1,1),(0,2)],(2,3,-1,-1))
+        >>> print(p.eval([[1,2],[3,0],[2,1]]))
+        [-1. 11.  5.]
         """
         terms = self.evalAtoms(x)
         return (self.coeff*terms).sum(axis=-1)
 
 
-    def atoms(self, symbol='xyz'):
-        """Return a human representation of the monomials"""
-        return [monomial(e, symbol) for e in self.exp]
+# def polynomial(atoms, x, y=0, z=0):
+#     """Build a matrix of functions of coords.
+
+#     - `atoms`: a list of text strings representing a mathematical function of
+#       `x`, and possibly of `y` and `z`.
+#     - `x`, `y`, `z`: a list of x- (and optionally y-, z-) values at which the
+#       `atoms` will be evaluated. The lists should have the same length.
+
+#     Returns a matrix with `nvalues` rows and `natoms` colums.
+#     """
+#     aa = np.zeros((len(x), len(atoms)), Float)
+#     for k, a in enumerate(atoms):
+#         aa[:, k] = eval(a)
+#     return aa
 
 
-    def human(self, symbol='xyz'):
-        """Return a human representation"""
-        mon = self.atoms(symbol)
-        mon = [str(c)+'*'+m if c != 1 else m for c, m in zip(self.coeff, mon)]
-        return ' + '.join(mon).replace('*1', '').replace('+ -', '-')
+def factor(sym, exp):
+    """Return a string with a variable to some exponent
 
-    __str__ = human
+    Parameters
+    ----------
+    sum: str
+        The name of the variable
+    exp: int
+        The exponent to which the variable is raised
 
+    Returns
+    -------
+    str:
+        The expression with the variable `sym` raised to the power `exp`.
 
-def polynomial(atoms, x, y=0, z=0):
-    """Build a matrix of functions of coords.
-
-    - `atoms`: a list of text strings representing a mathematical function of
-      `x`, and possibly of `y` and `z`.
-    - `x`, `y`, `z`: a list of x- (and optionally y-, z-) values at which the
-      `atoms` will be evaluated. The lists should have the same length.
-
-    Returns a matrix with `nvalues` rows and `natoms` colums.
+    Examples
+    --------
+    >>> factor('x', 3), factor('y', 1), factor('z', 0)
+    ('x**3', 'y', '1')
     """
-    aa = np.zeros((len(x), len(atoms)), Float)
-    for k, a in enumerate(atoms):
-        aa[:, k] = eval(a)
-    return aa
+    if exp == 0:
+        return '1'
+    elif exp == 1:
+        return sym
+    else:
+        return sym+'**'+str(exp)
 
 
 def monomial(exp, symbol='xyz'):
-    """Compute the monomials for the given exponents
+    """Return the monomial for the given exponents.
 
-    - `exp`: a tuple of integer exponents
-    - `symbol`: a string of at least the same length as `exp`
+    Parameters
+    ----------
+    exp: tuple of int
+        The integer exponents to which to raise the ndim independent variables.
+    symbol: str
+        A string of at least the same length as `exp`, containing the
+        variables to use for each of the ndim independent variables.
+        The default is set for a 3-dimensional space.
 
-    Returns a string representation of a monomial created by raising
-    the symbols to the corresponding exponent.
+    Returns
+    -------
+    str
+        A string representation of a monomial created by raising
+        the symbols to the corresponding exponent.
 
-    Example:
-
+    Examples
+    --------
     >>> monomial((2,1))
     'x**2*y'
-
+    >>> monomial((0,3,2))
+    'y**3*z**2'
     """
-    factor = lambda sym, exp: '1' if exp == 0 else sym if exp == 1 else sym+'**'+str(exp)
     factors = [factor(symbol[i], j) for i, j in enumerate(exp)]
     # Join and sanitize (note we do not have '**1')
     return '*'.join(factors).replace('1*', '').replace('*1', '')

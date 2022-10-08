@@ -41,8 +41,6 @@ ElementType instance as the eltype. The Elems class is one of the basic
 data holders in the :class:`Mesh` model.
 """
 
-#flake8: noqa
-
 import re
 
 import numpy as np
@@ -51,9 +49,10 @@ import pyformex as pf
 from pyformex import arraytools as at
 from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity
-from pyformex import simple
-from pyformex import utils
-from pyformex.exceptions import InvalidElementType
+
+class InvalidElementType(Exception):
+    """Raised for invalid element types."""
+    pass
 
 class ElementType():
     """Element types for :class:`Mesh` models.
@@ -692,8 +691,9 @@ class ElementType():
         return self._name
 
     def report(self):
-        return "ElementType %s: ndim=%s, nplex=%s, nedges=%s, nfaces=%s" % (
-            self._name, self.ndim, self.nplex, self.nedges(), self.nfaces())
+        return (f"ElementType {self._name}: "
+                f"ndim={self.ndim}, nplex={self.nplex}, "
+                f"nedges={self.nedges()}, nfaces={self.nfaces()}")
 
     def isLinear(self):
         return getattr(self, 'linear', None) == self.lname
@@ -766,7 +766,7 @@ class ElementType():
         """
         print("Available Element Types:")
         for ndim in range(4):
-            print("  %s-dimensional elements: %s" % (ndim, clas.list(ndim)))
+            print(f"  {ndim}-dimensional elements: {clas.list(ndim)}")
 
 
     @classmethod
@@ -797,7 +797,7 @@ class ElementType():
         """
         elname = elname.lower()
         if elname in clas.register:
-            del clas.register[eltype]
+            del clas.register[elname]
 
 
     @classmethod
@@ -1340,8 +1340,8 @@ class Elems(Connectivity):
                     sel = np.where(w)[0]
                 except Exception:
                     raise ValueError(
-                        "Invalid data in %s.degenerate:\n%s = %s" % (
-                            self.eltype, totype, (conditions, selector)))
+                        f"Invalid data in {self.eltype}.degenerate:\n"
+                        f"{totype} = {(conditions, selector)}")
                     sel = []
                 if len(sel) > 0:
                     elems.append(e[sel][:, selector])
@@ -1416,7 +1416,7 @@ class Elems(Connectivity):
             except Exception:
                 eltype = None
             raise ValueError("I don't know how to extrude an Elems"
-                             "of eltype '%s' in degree %s" % (eltype, degree))
+                             "of eltype '{eltype}' in degree {degree}")
         # create hypermesh Elems
         elems = np.concatenate([self+i*nnod for i in range(degree+1)], axis=-1)
         # Reorder nodes if necessary
@@ -1510,7 +1510,7 @@ lagrange = {
         lambda r: 2*(0.5-r)*(1.-r),
         lambda r: 4*r*(1.-r),
         lambda r: -2*r*(0.5-r),
-        ],
+    ],
     3: [
         lambda r: 9/2*(e3-r)*(f3-r)*(1.-r),
         lambda r: 27/2*r*(f3-r)*(1.-r),
@@ -1535,7 +1535,7 @@ def seeds(div, degree):
         r = np.asarray(div)
         if degree > 1:
             a = np.linspace(0., 1., degree+1)[:-1]
-            b = [ (1.-a)*b + a*c for b,c in zip(r[:-1], r[1:]) ]
+            b = [(1.-a)*b + a*c for b,c in zip(r[:-1], r[1:])]
             b.append([1.])
             r = np.concatenate(b)
     return r
@@ -1614,7 +1614,7 @@ def tri3_wts(self, rdiv, sdiv=None):
                              " directions should be equal")
     ij = np.row_stack([(i,j) for j in range(ns) for i in range(nr-j)])
     rst = np.column_stack(
-        [( r[i], s[j]) for j in range(ns) for i in range(nr-j)])
+        [(r[i], s[j]) for j in range(ns) for i in range(nr-j)])
     # Fix for unequal divisions
     for m in range(ij.shape[0]):
         i, j = ij[m]
@@ -1630,14 +1630,16 @@ def tri6_els(self, nr, ns=None):
     # ns is not used: always equal to nr
     n5 = 2*nr+1
     n9 = 4*nr+1
-    els1 = [np.row_stack([np.array(
-        [0, 2, n9-4*j, 1, n5+1-2*j, n5-2*j])
-                          + 2*i for i in range(nr-j)])
-            + j * n9 - 2*j*(j-1) for j in range(nr)]
-    els2 = [np.row_stack([np.array(
-        [2, n9+2-4*j, n9-4*j, n5+2-2*j, n9+1-4*j, n5+1-2*j])
-                          + 2*i for i in range(nr-j-1)])
-            + j * n9 - 2*j*(j-1) for j in range(nr-1)]
+    els1 = [
+        np.row_stack([
+            np.array([0, 2, n9-4*j, 1, n5+1-2*j, n5-2*j])
+            + 2*i for i in range(nr-j)])
+        + j * n9 - 2*j*(j-1) for j in range(nr)]
+    els2 = [
+        np.row_stack([
+            np.array([2, n9+2-4*j, n9-4*j, n5+2-2*j, n9+1-4*j, n5+1-2*j])
+            + 2*i for i in range(nr-j-1)]) +
+        + j * n9 - 2*j*(j-1) for j in range(nr-1)]
     elems = np.row_stack(els1+els2)
     return elems
 
@@ -1654,7 +1656,7 @@ def tri6_wts(self, rdiv, sdiv=None):
                              " directions should be equal")
     ij = np.row_stack([(i,j) for j in range(ns) for i in range(nr-j)])
     rst = np.column_stack(
-        [( r[i], s[j]) for j in range(ns) for i in range(nr-j)])
+        [(r[i], s[j]) for j in range(ns) for i in range(nr-j)])
     # Fix for unequal divisions
     for m in range(ij.shape[0]):
         i, j = ij[m]
@@ -1680,8 +1682,8 @@ Tri3 = ElementType(
     edges = Elems([(0, 1), (1, 2), (2, 0)], Line2),
     els = tri3_els,
     wts = tri3_wts,
-    rst = [[ 0., 1., 0. ],
-           [ 0., 0., 1. ]],
+    rst = [[0., 1., 0.],
+           [0., 0., 1.]],
     h = [
         lambda r, s: 1.-r-s,
         lambda r, s: r,
@@ -1700,8 +1702,8 @@ Tri6 = ElementType(
     gl2edges = Elems([(0, 3), (3, 1), (1, 4), (4, 2), (2, 5), (5, 0)], Line2),
     els = tri6_els,
     wts = tri6_wts,
-    rst = [[ 0., 1., 0., 0.5, 0.5, 0.0],
-           [ 0., 0., 1., 0.0, 0.5, 0.5]],
+    rst = [[0., 1., 0., 0.5, 0.5, 0.0],
+           [0., 0., 1., 0.0, 0.5, 0.5]],
     h = [
         lambda r, s: (1.-r-s)*(1.-2*r-2*s),
         lambda r, s: r*(2*r-1.),
@@ -1733,7 +1735,7 @@ class Lagrange2D(ElementType):
         s = np.linspace(0, 1, ds+1)
         r, s = np.meshgrid(r, s)
         rst = np.row_stack([r.ravel(), s.ravel()])
-        h =[ lagrange2(dr, ds, i, j) for j in range(ds+1) for i in range(dr+1)]
+        h =[lagrange2(dr, ds, i, j) for j in range(ds+1) for i in range(dr+1)]
         super().__init__(name=name, doc=doc, ndim=ndim, degree=degree,
                          nplex=nplex, rst=rst, h=h, **kargs)
 
@@ -1775,7 +1777,7 @@ Quad4 = Lagrange2D(
     1, 1,
     order = [0, 1, 3, 2],
     edges = Elems([(0, 1), (1, 2), (2, 3), (3, 0)], Line2),
-    )
+)
 
 Quad6 = Lagrange2D(
     2, 1,
@@ -1785,9 +1787,10 @@ Quad6 = Lagrange2D(
     edges = Elems([(0, 4, 1), (1, 1, 2), (2, 5, 3), (3, 3, 0)], Line3),
     gl2edges = Elems([(0, 4), (4, 1), (1, 2), (2, 5), (5, 3), (3, 0)], Line2),
     gl2faces = Elems([(0, 4, 5, 3), (4, 1, 2, 5)], Quad4),
-    )
+)
 
-Quad9 = Lagrange2D(2, 2,
+Quad9 = Lagrange2D(
+    2, 2,
     order = [0, 2, 8, 6, 1, 5, 7, 3, 4],
     reverse = (3, 2, 1, 0, 6, 5, 4, 7, 8),
     edges = Elems([(0, 4, 1), (1, 5, 2), (2, 6, 3), (3, 7, 0)], Line3),
@@ -1795,9 +1798,10 @@ Quad9 = Lagrange2D(2, 2,
                       (3, 7), (7, 0)], Line2),
     gl2faces = Elems([(0, 4, 8, 7), (1, 5, 8, 4), (2, 6, 8, 5),
                       (3, 7, 8, 6), ], Quad4),
-    )
+)
 
-Quad16 = Lagrange2D(3, 3,
+Quad16 = Lagrange2D(
+    3, 3,
     reverse = (3, 2, 1, 0, 7, 6, 5, 4, 11, 10, 9, 8, 15, 14, 13, 12),
     edges = Elems([(0, 1, 2, 3), (3, 7, 11, 15), (15, 14, 13, 12),
                    (12, 8, 4, 0)], Line4),
@@ -1805,7 +1809,7 @@ Quad16 = Lagrange2D(3, 3,
                       (15, 14), (14, 13), (13, 12), (12, 8), (8, 4), (4, 0)],
                      Line2),
     gl2faces = Elems(Quad4.els(3)[:,[(0,1,2),(2,3,0)]].reshape(-1,3), Tri3),
-    )
+)
 
 ## Serendipity ##
 
@@ -1866,24 +1870,21 @@ Quad8 = ElementType(
 
 # Two not registered Lagrange type elements
 # So that we have their automatically generated interpolation functions
-Lag2D_3_1 = Lagrange2D(3, 1,
-    # reverse = (3, 2, 1, 0, 7, 6, 5, 4),
-    # edges = Elems([(0, 1, 2, 3), (3, 7, 7, 7), (7, 6, 5, 4),
-    #                (4, 0, 0, 0)], Line4),
-    # gl2edges = Elems([(0, 1), (1, 2), (2, 3), (3, 7), (7, 6), (6, 5),
-    #                   (5, 4), (4, 0)], Line2),
-    # gl2faces = Elems(Quad4.els(3,1)[:,[(0,1,2),(2,3,0)]].reshape(-1,3), Tri3),
-    register = False,
-    )
-Lag2D_1_3 = Lagrange2D(1, 3,
-    # reverse = (3, 2, 1, 0, 7, 6, 5, 4),
-    # edges = Elems([(0, 1, 1, 1), (1, 3, 5, 7), (7, 6, 6, 6),
-    #                (6, 4, 2, 0)], Line4),
-    # gl2edges = Elems([(0, 1), (1, 3), (3, 5), (5, 7), (7, 6), (6, 4),
-    #                   (4, 2), (2, 0)], Line2),
-    # gl2faces = Elems(Quad4.els(1,3)[:,[(0,1,2),(2,3,0)]].reshape(-1,3), Tri3),
-    register = False,
-    )
+Lag2D_3_1 = Lagrange2D(3, 1, register=False)
+# reverse = (3, 2, 1, 0, 7, 6, 5, 4),
+# edges = Elems([(0, 1, 2, 3), (3, 7, 7, 7), (7, 6, 5, 4),
+#                (4, 0, 0, 0)], Line4),
+# gl2edges = Elems([(0, 1), (1, 2), (2, 3), (3, 7), (7, 6), (6, 5),
+#                   (5, 4), (4, 0)], Line2),
+# gl2faces = Elems(Quad4.els(3,1)[:,[(0,1,2),(2,3,0)]].reshape(-1,3), Tri3),
+Lag2D_1_3 = Lagrange2D(1, 3, register=False)
+# reverse = (3, 2, 1, 0, 7, 6, 5, 4),
+# edges = Elems([(0, 1, 1, 1), (1, 3, 5, 7), (7, 6, 6, 6),
+#                (6, 4, 2, 0)], Line4),
+# gl2edges = Elems([(0, 1), (1, 3), (3, 5), (5, 7), (7, 6), (6, 4),
+#                   (4, 2), (2, 0)], Line2),
+# gl2faces = Elems(Quad4.els(1,3)[:,[(0,1,2),(2,3,0)]].reshape(-1,3), Tri3),
+
 
 def Quad12_fixh(self):
     """Compute the 4 corner interpolation functions"""
@@ -1947,7 +1948,8 @@ def tet4_els(self, nr, ns=None, nt=None):
             for i in range(n-j-k):
                 a[k,j,i] = nodid
                 nodid += 1
-    els1 = np.row_stack([(a[k,j,i], a[k,j,i+1], a[k,j+1,i], a[k+1,j,i])
+    els1 = np.row_stack([
+        (a[k,j,i], a[k,j,i+1], a[k,j+1,i], a[k+1,j,i])
         for k in range(nr) for j in range(nr-k) for i in range(nr-j-k)])
     n1 = nr-1
     els2 = [np.row_stack([
@@ -1955,7 +1957,7 @@ def tet4_els(self, nr, ns=None, nt=None):
         (a[k,j+1,i], a[k,j+1,i+1], a[k+1,j+1,i], a[k+1,j,i+1]),
         (a[k,j+1,i], a[k+1,j,i], a[k,j,i+1], a[k+1,j,i+1]),
         (a[k+1,j,i+1], a[k,j+1,i+1], a[k,j,i+1], a[k,j+1,i]),
-    ])  for k in range(n1) for j in range(n1-k) for i in range(n1-j-k)]
+    ]) for k in range(n1) for j in range(n1-k) for i in range(n1-j-k)]
     return np.concatenate([els1] + els2)
 
 
@@ -1998,9 +2000,9 @@ Tet4 = ElementType(
     reverse = (0, 1, 3, 2),
     edges = Elems([(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)], Line2),
     faces = Elems([(0, 3, 2), (0, 1, 3), (0, 2, 1), (1, 2, 3),], Tri3),
-    rst = [[ 0., 1., 0., 0.],
-           [ 0., 0., 1., 0.],
-           [ 0., 0., 0., 1.]],
+    rst = [[0., 1., 0., 0.],
+           [0., 0., 1., 0.],
+           [0., 0., 0., 1.]],
     h = [
         lambda r, s, t: 1.-r-s-t,
         lambda r, s, t: r,
@@ -2021,9 +2023,9 @@ Tet10 = ElementType(
                    (2, 8, 3)], Line3),
     faces = Elems([(0, 3, 2, 6, 8, 5), (0, 1, 3, 4, 9, 6),
                    (0, 2, 1, 5, 7, 4), (1, 2, 3, 7, 8, 9)], Tri6),
-    rst = [[ 0., 1., 0., 0., 0.5, 0.0, 0.0, 0.5, 0.0, 0.5],
-           [ 0., 0., 1., 0., 0.0, 0.5, 0.0, 0.5, 0.5, 0.0],
-           [ 0., 0., 0., 1., 0.0, 0.0, 0.5, 0.0, 0.5, 0.5]],
+    rst = [[0., 1., 0., 0., 0.5, 0.0, 0.0, 0.5, 0.0, 0.5],
+           [0., 0., 1., 0., 0.0, 0.5, 0.0, 0.5, 0.5, 0.0],
+           [0., 0., 0., 1., 0.0, 0.0, 0.5, 0.0, 0.5, 0.5]],
     h = [
         lambda r, s, t: 2*(r+s+t-1.)*(r+s+t-0.5),
         lambda r, s, t: 2*r*(r-0.5),
@@ -2051,7 +2053,7 @@ Tet14 = ElementType(
          (0.0, e3, e3),
          (e3, 0.0, e3),
          (e3, e3, e3),
-        ]]),
+         ]]),
     edges = Tet10.edges,
     faces = Tet10.faces,  # We do not have a Tri7 yet!
     # faces = Elems([(0, 2, 1, 5, 7, 4, 10), (0, 1, 3, 4, 9, 6, 11),
@@ -2069,7 +2071,7 @@ Tet15 = ElementType(
     vertices = Coords.concatenate([
         Tet14.vertices,
         [(0.25, 0.25, 0.25),
-        ]]),
+         ]]),
     edges = Tet14.edges,
     faces = Tet14.faces,
     reverse = (0, 1, 3, 2, 4, 6, 5, 9, 8, 7, 12, 11, 10, 13, 14),
@@ -2090,15 +2092,15 @@ Wedge6 = ElementType(
     nplex = 6,
     degree = (1,1,1),
     reverse = (3, 4, 5, 0, 1, 2),
-    rst = [[ 0., 1., 0., 0., 1., 0.],
-           [ 0., 0., 1., 0., 0., 1.],
-           [ 0., 0., 0., 1., 1., 1.]],
+    rst = [[0., 1., 0., 0., 1., 0.],
+           [0., 0., 1., 0., 0., 1.],
+           [0., 0., 0., 1., 1., 1.]],
     edges = Elems([(0, 1), (1, 2), (2, 0), (0, 3), (1, 4), (2, 5), (3, 4),
                    (4, 5), (5, 3)], 'line2'),
     faces = Elems([(0, 2, 1, 1), (3, 4, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4),
                    (0, 3, 5, 2)], Quad4),
 )
-#Wedge6.gl2faces = Wedge6.faces.selectNodes(Quad4.gl2faces).removeDegenerate()
+# Wedge6.gl2faces = Wedge6.faces.selectNodes(Quad4.gl2faces).removeDegenerate()
 
 #############
 # Family: hex
@@ -2116,7 +2118,7 @@ class Lagrange3D(ElementType):
         t = np.linspace(0, 1, dt+1)
         t, s, r = np.meshgrid(t, s, r, indexing='ij')  # !!! Notice order
         rst = np.row_stack([r.ravel(), s.ravel(), t.ravel()])
-        h =[ lagrange3(dr, ds, dt, i, j, k)
+        h = [lagrange3(dr, ds, dt, i, j, k)
              for k in range(dt+1) for j in range(ds+1) for i in range(dr+1)]
         super().__init__(name=name, doc=doc, ndim=ndim, degree=degree,
                          nplex=nplex, rst=rst, h=h, **kargs)
@@ -2176,7 +2178,7 @@ Hex8 = Lagrange3D(
                    (0, 1, 5, 4), (3, 7, 6, 2),
                    (0, 3, 2, 1), (4, 5, 6, 7)], Quad4),
 )
-#Hex8.gl2faces = Hex8.faces.selectNodes(Quad4.gl2faces)
+# Hex8.gl2faces = Hex8.faces.selectNodes(Quad4.gl2faces)
 
 
 # THIS ELEMENT USES A REGULAR NODE NUMBERING!!
@@ -2208,7 +2210,7 @@ Hex20 = ElementType(
     degree = (2,2,2),
     order = (0, 1, 2, 3, 8, 9, 10, 11, 4, 5, 6, 7, 12, 13, 14, 15, 16,17,18,19),
     reverse = (4, 5, 6, 7, 0, 1, 2, 3, 12, 13, 14, 15, 8, 9, 10, 11, 16, 17,
-                18, 19),
+               18, 19),
     edges = Elems([(0, 8, 1), (1, 9, 2), (2, 10, 3), (3, 11, 0),
                    (4, 12, 5), (5, 13, 6), (6, 14, 7), (7, 15, 4),
                    (0, 16, 4), (1, 17, 5), (2, 18, 6), (3, 19, 7)], Line3),
@@ -2217,16 +2219,12 @@ Hex20 = ElementType(
                    (0, 3, 2, 1, 11, 10, 9, 8), (4, 5, 6, 7, 12, 13, 14, 15)],
                   Quad8),
     rst = np.row_stack([
-        np.concatenate([ Quad8.rst, Quad8.rst, Quad8.rst[:,:4] ], axis=-1),
-        np.concatenate([[ 0. ]*8, [1.]*8, [0.5]*4]),
-        ]),
-    h = [
-        lambda r,s,t, hj=hi: hj(r,s)*lagrange[2][0](t) for hi in Quad8.h
-    ] + [
-        lambda r,s,t, hj=hi: hj(r,s)*lagrange[2][2](t) for hi in Quad8.h
-    ] + [
-        lambda r,s,t, hj=hi: hj(r,s)*lagrange[2][1](t) for hi in Quad8.h[:4]
-    ],
+        np.concatenate([Quad8.rst, Quad8.rst, Quad8.rst[:,:4]], axis=-1),
+        np.concatenate([[0.]*8, [1.]*8, [0.5]*4]),
+    ]),
+    h = [lambda r,s,t, hj=hi: hj(r,s)*lagrange[2][0](t) for hi in Quad8.h] +
+        [lambda r,s,t, hj=hi: hj(r,s)*lagrange[2][2](t) for hi in Quad8.h] +
+        [lambda r,s,t, hj=hi: hj(r,s)*lagrange[2][1](t) for hi in Quad8.h[:4]],
     subdiv_proxy = Hex27,
 )
 Hex20.gl2edges = Hex20.edges.selectNodes(Line3.gl2faces)
@@ -2247,15 +2245,12 @@ Hex16 = ElementType(
                    (0, 3, 2, 1, 11, 10, 9, 8), (4, 5, 6, 7, 12, 13, 14, 15)],
                   Quad8),
     rst = np.row_stack([
-        np.concatenate([ Quad8.rst, Quad8.rst], axis=-1),
-        np.concatenate([[ 0. ]*8, [1.]*8]),
-        ]),
-    h = [
-        # !! Notice the use of a local variable hj to replace global hi !!
-        lambda r,s,t, hj=hi: hj(r,s)*(1.-t) for hi in Quad8.h
-    ] + [
-        lambda r,s,t, hj=hi: hj(r,s)*t for hi in Quad8.h
-    ],
+        np.concatenate([Quad8.rst, Quad8.rst], axis=-1),
+        np.concatenate([[0.]*8, [1.]*8]),
+    ]),
+    # !! Notice the use of a local variable hj to replace global hi !!
+    h = [lambda r,s,t, hj=hi: hj(r,s)*(1.-t) for hi in Quad8.h] +
+        [lambda r,s,t, hj=hi: hj(r,s)*t for hi in Quad8.h],
     subdiv_proxy = Hex20,
 )
 Hex16.gl2edges = Hex16.edges.selectNodes(Line3.gl2faces).removeDegenerate()
@@ -2331,12 +2326,12 @@ Octa = ElementType(
     ndim = 3,
     nplex = 6,
     vertices = [(1.0,  0.0,  0.0),
-                 (0.0,  1.0,  0.0),
-                 (0.0,  0.0,  1.0),
-                 (-1.0,  0.0,  0.0),
-                 (0.0, -1.0,  0.0),
-                 (0.0,  0.0, -1.0),
-                 ],
+                (0.0,  1.0,  0.0),
+                (0.0,  0.0,  1.0),
+                (-1.0,  0.0,  0.0),
+                (0.0, -1.0,  0.0),
+                (0.0,  0.0, -1.0),
+                ],
     edges = Elems([(0, 1),  (1, 3), (3, 4), (4, 0),
                   (0, 5),  (5, 3), (3, 2), (2, 0),
                   (1, 2),  (2, 4), (4, 5), (5, 1)], 'line2'),
@@ -2346,7 +2341,7 @@ Octa = ElementType(
 )
 
 
-from pyformex.arraytools import golden_ratio as phi
+from pyformex.arraytools import golden_ratio as phi  # noqa: E402
 
 Icosa = ElementType(
     'icosa',
@@ -2355,6 +2350,7 @@ Icosa = ElementType(
     nfaces = 20, nedges = 30, nvertices = 12
 
     All points of the icosahedron lie on a sphere with unit radius.
+
     """,
     ndim = 3,
     nplex = 12,
@@ -2370,7 +2366,7 @@ Icosa = ElementType(
                        (phi, 0.0, -1.0),
                        (-phi, 0.0, 1.0),
                        (-phi, 0.0, -1.0),
-    ]),
+                       ]),
     edges = Elems([(0, 1),  (0, 8), (1, 8), (0, 10), (1, 10),
                   (2, 3),  (2, 9), (3, 9), (2, 11), (3, 11),
                   (4, 5),  (4, 0), (5, 0), (4, 2), (5, 2),
@@ -2399,7 +2395,7 @@ ElementType.default = {
     4: Quad4,
     6: Wedge6,
     8: Hex8,
-    }
+}
 
 
 ######################################################################
@@ -2408,10 +2404,10 @@ ElementType.default = {
 Line2.linear = 'line2'
 Line2.conversions = {
     'line3': [('a', [(0, 1)]),
-               ('s', [(0, 2, 1)]),
-    ],
+              ('s', [(0, 2, 1)]),
+              ],
     'line2-2': [('v', 'line3'),
-                 ('s', [(0, 2), (2, 1)]), ],
+                ('s', [(0, 2), (2, 1)]), ],
 }
 Line3.linear = 'line2'
 Line3.conversions = {
@@ -2421,8 +2417,8 @@ Line3.conversions = {
 Tri3.linear = 'tri3'
 Tri3.conversions = {
     'tri3-3': [('a', [(0, 1, 2), ]),
-                ('s', [(0, 1, 3), (1, 2, 3), (2, 0, 3)]),
-    ],
+               ('s', [(0, 1, 3), (1, 2, 3), (2, 0, 3)]),
+               ],
     'tri3-4': [('v', 'tri6'), ],
     'tri6': [('a', [(0, 1), (1, 2), (2, 0)]), ],
     'quad4': [('v', 'tri6'), ],
@@ -2432,8 +2428,8 @@ Tri6.conversions = {
     'tri3': [('s', [(0, 1, 2)]), ],
     'tri3-4': [('s', [(0, 3, 5), (3, 1, 4), (4, 2, 5), (3, 4, 5)]), ],
     'quad4': [('a', [(0, 1, 2), ]),
-               ('s', [(0, 3, 6, 5), (1, 4, 6, 3), (2, 5, 6, 4)]),
-    ],
+              ('s', [(0, 3, 6, 5), (1, 4, 6, 3), (2, 5, 6, 4)]),
+              ],
 }
 Quad4.linear = 'quad4'
 Quad4.conversions = {
@@ -2442,8 +2438,8 @@ Quad4.conversions = {
     'tri3-u': [('s', [(0, 1, 2), (2, 3, 0)]), ],
     'tri3-d': [('s', [(0, 1, 3), (2, 3, 1)]), ],
     'tri3-x': [('a', [(0, 1, 2, 3)]),
-                ('s', [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)]),
-    ],
+               ('s', [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)]),
+               ],
     'tri3-*': [('v', 'quad9'), ],
     'quad8': [('a', [(0, 1), (1, 2), (2, 3), (3, 0)])],
     'quad4-4': [('v', 'quad9'), ],
@@ -2478,22 +2474,22 @@ Quad9.conversions = {
         ('s', [(0, 4, 8, 7), (4, 1, 5, 8), (7, 8, 6, 3), (8, 5, 2, 6)]), ],
     'tri3': 'tri3-d',
     'tri3-d': [('s', [(0, 4, 7), (4, 1, 5), (5, 2, 6), (6, 3, 7),
-                        (7, 4, 8), (4, 5, 8), (5, 6, 8), (6, 7, 8)]), ],
+                      (7, 4, 8), (4, 5, 8), (5, 6, 8), (6, 7, 8)]), ],
     'tri3-*': [('s', [(0, 4, 8), (4, 1, 8), (1, 5, 8), (5, 2, 8),
-                        (2, 6, 8), (6, 3, 8), (3, 7, 8), (7, 0, 8)]), ],
+                      (2, 6, 8), (6, 3, 8), (3, 7, 8), (7, 0, 8)]), ],
 }
 Quad16.linear = 'quad4'
 Quad16.conversions = {
     'quad12': [('s', [(0,3,15,12,1,2,7,11,14,13,8,4)]), ],
     'quad4': [('s', [(0,3,15,12)]), ],
     'quad4-9': [('s', Quad4.els(3)[:,Quad4.order]), ],
-    }
+}
 Quad12.linear = 'quad4'
 Quad12.conversions = {
     'quad16': [('n', [[e3, f3, e3, f3], [e3, e3, f3, f3]]),
                ('s', [(0,4,5,1,11,12,13,6,10,14,15,7,3,9,8,2)]), ],
     'quad4': [('s', [(0,1,2,3)]), ],
-    }
+}
 
 Tet4.linear = 'tet4'
 Tet4.conversions = {
@@ -2584,7 +2580,7 @@ Hex8.conversions = {
                (1, 5, 11, 14), (5, 6, 11, 14), (6, 2, 11, 14), (2, 1, 11, 14),
                (2, 6, 12, 14), (6, 7, 12, 14), (7, 3, 12, 14), (3, 2, 12, 14),
                (4, 7, 13, 14), (7, 6, 13, 14), (6, 5, 13, 14), (5, 4, 13, 14),
-        ]), ],
+               ]), ],
     'wedge6': [('s', [(0, 1, 2, 4, 5, 6), (2, 3, 0, 6, 7, 4)]), ],
     'wedge6-r': [('s', [(0, 4, 5, 3, 7, 6), (0, 5, 1, 3, 6, 2)]), ],
     'hex8-8': [('v', 'hex20'), ],
@@ -2597,8 +2593,8 @@ Hex16.linear = 'hex8'
 Hex16.conversions = {
     'hex8': [('v', 'hex20'), ],
     'hex20': [('a', [(0, 4), (1, 5), (2, 6), (3, 7)]),
-               ('s', [(0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
-                       10, 11, 12, 13, 14, 15, 16, 17, 18, 19)])],
+              ('s', [(0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+                      10, 11, 12, 13, 14, 15, 16, 17, 18, 19)])],
 }
 Hex20.linear = 'hex8'
 Hex20.conversions = {
@@ -2610,7 +2606,7 @@ Hex20.conversions = {
               ('a', [(20, 21, 22, 23, 24, 25), ]),
               ('s', [(0, 8, 1, 11, 20, 9, 3, 10, 2, 16, 21, 17, 22, 26, 23,
                       19, 24, 18, 4, 12, 5, 15, 25, 13, 7, 14, 6), ]),
-    ],
+              ],
     'tet4': [('v', 'hex8'), ],
 }
 Hex27.linear = 'hex8'

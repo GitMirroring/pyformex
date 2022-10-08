@@ -42,7 +42,6 @@ import sys
 
 from pyformex.gui.draw import *
 from pyformex import curve
-from collections import OrderedDict
 from pyformex.trisurface import fillBorder
 from pyformex.plugins.polygon import Polygon
 from pyformex import geomtools

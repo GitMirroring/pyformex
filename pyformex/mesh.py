@@ -185,7 +185,7 @@ class Mesh(Geometry):
         Element property numbers. See :attr:`geometry.Geometry.prop`.
     attrib: :class:`~attributes.Attributes`
         An Attributes object. See :attr:`geometry.Geometry.attrib`.
-    fields: OrderedDict
+    fields: dict
         The Fields defined on the Mesh. See :attr:`geometry.Geometry.fields`.
 
     Note
@@ -379,7 +379,7 @@ class Mesh(Geometry):
         >>> M.eltype = 'quad4'
         Traceback (most recent call last):
         ...
-        pyformex.exceptions.InvalidElementType: Data plexitude (3) != eltype plexitude (4)
+        p...InvalidElementType: Data plexitude (3) != eltype plexitude (4)
         """
         return self.elems.eltype
 
@@ -446,6 +446,7 @@ class Mesh(Geometry):
         return self.eltype.lname
 
 
+    # TODO: this needs sanitizing: purpose, normals(), see also TriSurface
     def setNormals(self, normals=None):
         """Set/Remove the normals of the mesh.
 
@@ -469,7 +470,7 @@ class Mesh(Geometry):
                                                atnodes=False)
         else:
             normals = at.checkArray(normals, (self.nelems(), self.nplex(), 3), 'f')
-        self.normals = normals
+        self._normals = normals
 
 
     def __getitem__(self, i):
@@ -618,13 +619,13 @@ class Mesh(Geometry):
              f"\n  BBox: {bb[0]}, {bb[1]}"
              f"\n  Size: {bb[1]-bb[0]}")
         metrics = ''
-        if self.level() in (1,2):
+        if self.level() in (1, 2):
             metrics += f"  Length: {self.length()}"
-        if self.level() in (2,3):
+        if self.level() in (2, 3):
             metrics += f"  Area: {self.area()}"
         if self.level() == 3 or (
                 self.__class__.__name__ == 'TriSurface' and
-                self.isClosedManifold() ):
+                self.isClosedManifold()):
             metrics += f"  Volume: {self.volume()}"
         if metrics:
             s += f"\n{metrics}"
@@ -800,7 +801,6 @@ class Mesh(Geometry):
                     # BV: This should be done without conversion to Formex
                     M = Mesh(self.coords, elems, eltype=self.eltype)
                     return M.toFormex().toCurve(closed=closed)
-
 
             else:
                 closed = self.elems[-1, -1] == self.elems[0, 0]
@@ -1806,7 +1806,7 @@ class Mesh(Geometry):
     #
 
 
-    #@utils.warn("Mesh.nodeConnections now returns a Varray")
+    # @utils.warn("Mesh.nodeConnections now returns a Varray")
     def nodeConnections(self):
         """Find and store the elems connected to nodes.
 
@@ -2343,7 +2343,7 @@ class Mesh(Geometry):
         rst = at.checkArray(rst, shape=(self.eltype.ndim, -1), kind='f')
         H = self.elems.eltype.H(rst)
         X = self.coords[self.elems]
-        X =  np.dot(X.transpose((0,2,1)), H).transpose((0,2,1))
+        X = np.dot(X.transpose((0, 2, 1)), H).transpose((0, 2, 1))
         return X
 
 
@@ -2694,7 +2694,7 @@ class Mesh(Geometry):
 
         try:
             lndiv = [nd if isint else len(nd)-1
-                     for nd,isint,d in zip(ndiv, ndiv_isint, eltype.degree)]
+                     for nd, isint, d in zip(ndiv, ndiv_isint, eltype.degree)]
             els = eltype.els(*lndiv)
             wts = eltype.wts(*ndiv)
         except AttributeError:
@@ -3897,7 +3897,7 @@ class Mesh(Geometry):
 
         ne = self.nelems()
         if blksize>0 and ne>blksize:
-            slices = splitrange(n=self.nelems(), nblk=self.nelems()//blksize)
+            slices = at.splitrange(n=self.nelems(), nblk=self.nelems()//blksize)
             return np.concatenate([
                 self.select(np.arange(slices[i], slices[i+1])).scaledJacobian(
                     scaled=scaled, blksize=-1) for i in range(len(slices)-1)])
@@ -3907,16 +3907,16 @@ class Mesh(Geometry):
             self = self.convert('tet4')
         if self.elName()=='tet4':
             iacre=np.array([
-            [[0, 1], [1, 2], [2, 0], [3, 2]],
-            [[0, 2], [1, 0], [2, 1], [3, 1]],
-            [[0, 3], [1, 3], [2, 3], [3, 0]],
+                [[0, 1], [1, 2], [2, 0], [3, 2]],
+                [[0, 2], [1, 0], [2, 1], [3, 1]],
+                [[0, 3], [1, 3], [2, 3], [3, 0]],
             ], dtype=int)
             nc = 4
         elif self.elName()=='hex8':
             iacre=np.array([
-            [[0, 4], [1, 5], [2, 6], [3, 7], [4, 7], [5, 4], [6, 5], [7, 6]],
-            [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4]],
-            [[0, 3], [1, 0], [2, 1], [3, 2], [4, 0], [5, 1], [6, 2], [7, 3]],
+                [[0, 4], [1, 5], [2, 6], [3, 7], [4, 7], [5, 4], [6, 5], [7, 6]],
+                [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4]],
+                [[0, 3], [1, 0], [2, 1], [3, 2], [4, 0], [5, 1], [6, 2], [7, 3]],
             ], dtype=int)
             nc = 8
         acre = self.coords[self.elems][:, iacre]
@@ -4481,7 +4481,7 @@ def quarterCircle(n1, n2):
     """
     from pyformex.curve import Arc
     A = Arc(angles=(0, 90))
-    return triangleQuadMesh(A.center, A, n=(n1,n1,n2), P0wgt=0.4)
+    return triangleQuadMesh(A.center, A, n=(n1, n1, n2), P0wgt=0.4)
 
 
 def wedge6_roll(elems):
@@ -4564,8 +4564,8 @@ def quad4_checkNormals(self):
     from pyformex.trisurface import TriSurface
     t0 = TriSurface(self.convert('tri3'))
     t1 = t0.fixNormals_internal()[0]
-    return (t0.elems[range(0,t0.nelems(),2)] !=
-            t1.elems[range(0,t1.nelems(),2)]).any(axis=1)
+    return (t0.elems[range(0, t0.nelems(), 2)] !=
+            t1.elems[range(0, t1.nelems(), 2)]).any(axis=1)
 
 def quad4_fixNormals(self, ids):
     """Fixes orientation of some quad4 surface elements"""

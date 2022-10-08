@@ -42,6 +42,14 @@ import warnings
 
 import numpy as np
 
+# NOTE: this overrides the Python builtin function abs. This is no
+# problem because np.abs works just like abs on a simple values and arrays.
+# But do not be tempted to override Python's sum with np.sum, because
+# these work very differently on multidimensional arrays and have other
+# optional arguments.
+from numpy import (pi, sin, cos, tan, arcsin, arccos, arctan,  # noqa: F401
+                   arctan2, sqrt, abs, inf, nan)
+
 def numpy_version():
     """Return the numpy version as a tuple of ints.
 
@@ -59,14 +67,6 @@ def numpy_version():
     """
     return tuple(map(int, np.__version__.split('.')))
 
-
-# NOTE: this overrides the Python builtin function abs. This is no
-# problem because np.abs works just like abs on a simple values and arrays.
-# But do not be tempted to override Python's sum with np.sum, because
-# these work very differently on multidimensional arrays and have other
-# optional arguments.
-from numpy import (pi, sin, cos, tan, arcsin, arccos, arctan,  # noqa: F401
-                   arctan2, sqrt, abs, inf, nan)
 
 _attributes_ = ['Float', 'Int', 'DEG', 'RAD', 'golden_ratio']
 
@@ -612,12 +612,12 @@ def growAxis(a, add, axis=-1, fill=0):
     """
     a = np.asarray(a)
     if axis >= a.ndim or axis < -a.ndim:
-        raise ValueError("Array with ndim %s has no axis %s" % (a.ndim, axis))
+        raise ValueError(f"Array with ndim {a.ndim} has no axis {axis}")
     if add <= 0:
         return a
     else:
-        pad_width = [(0,0)] * a.ndim
-        pad_width[axis] = (0,add)
+        pad_width = [(0, 0)] * a.ndim
+        pad_width[axis] = (0, add)
         if fill is None:
             res = np.pad(a, pad_width, method='empty')
         else:
@@ -669,19 +669,19 @@ def resizeAxis(a, length, axis=-1):
     """
     a = np.asarray(a)
     if axis >= a.ndim or axis < -a.ndim:
-        raise ValueError("Array with ndim %s has no axis %s" % (a.ndim, axis))
+        raise ValueError(f"Array with ndim {a.ndim} has no axis {axis}")
     if a.shape[axis] != length:
         # always put the axis to change in front
         # np.resize only copies correctly along axis 0
         # and taking a slice is also easier
         if axis != 0:
-            a = a.swapaxes(0,axis)
+            a = a.swapaxes(0, axis)
         if a.shape[0] < length:
             a = np.resize(a, (length,) + a.shape[1:])
         else:
             a = a[:length]
         if axis != 0:
-            a = a.swapaxes(0,axis)
+            a = a.swapaxes(0, axis)
     return a
 
 
@@ -1259,7 +1259,6 @@ def array2str(a):
 
     """
     import re
-    from numpy.core import arrayprint
     return re.sub(r", dtype=[^u]\w*", "", np.array_repr(a))
 
 
@@ -1729,7 +1728,7 @@ def niceNumber(f, round=np.ceil):
     ['0.08', '0.9', '8.0', '80.0', '90.0']
     """
     fa = abs(f)
-    s = "%.1e" % fa
+    s = f"{fa:.1e}"
     m, n = s.split('e')
     m = int(round(float(m)))
     n = int(n)
@@ -1762,7 +1761,7 @@ def isqrt(n):
     import math
     i = int(math.sqrt(n) + 0.5)
     if i*i != n:
-        raise ValueError('Input is not a perfect square: %s' % n)
+        raise ValueError(f"Input is not a perfect square: {n}")
     return i
 
 
@@ -2300,9 +2299,7 @@ def cardanAngles(R, angle_spec=DEG):
         0.00    -90.00     50.00
 
     """
-
     if abs(R[0, 2]) < 1.:
-
         theta = -arcsin(R[0, 2])
         if theta < -pi/2:
             theta = pi - theta
@@ -2808,26 +2805,26 @@ def solveMany(A, B):
     """
     B = checkArray(B, ndim=3, kind='f', allow='i')
     nsys, ndof, nrhs = B.shape
-    A = checkArray(A, shape=(nsys,ndof,ndof), kind='f', allow='i')
+    A = checkArray(A, shape=(nsys, ndof, ndof), kind='f', allow='i')
 
     if ndof < 4:
         if ndof == 1:
             X = B / A
 
         else:
-            AA = np.expand_dims(A,3)
-            BB = np.expand_dims(B,2)
+            AA = np.expand_dims(A, 3)
+            BB = np.expand_dims(B, 2)
             if ndof == 2:
                 N = np.cross(AA[:, :, 0], AA[:, :, 1], axis=1)
                 AS = np.roll(AA, -1, axis=2)
                 AS[:, :, 1] *= -1.
-                X = np.cross(BB, AS, axis=1) / N[:,np.newaxis]
+                X = np.cross(BB, AS, axis=1) / N[:, np.newaxis]
 
             elif ndof == 3:
                 C = np.cross(np.roll(AA, -1, axis=2),
                              np.roll(AA, -2, axis=2), axis=1)
                 N = dotpr(AA[:, :, 0], C[:, :, 0], axis=1)
-                X = dotpr(BB, C, axis=1) / N[:,np.newaxis]
+                X = dotpr(BB, C, axis=1) / N[:, np.newaxis]
 
     else:
         X = np.stack([np.linalg.solve(A[i], B[i]) for i in range(nsys)])
@@ -3142,7 +3139,7 @@ def cumsum0(a):
     >>> print(C)
     [0 1 2 3 4 5 6 7 8 9]
     >>> for i,j in zip(n[:-1],n[1:]):
-    ...     print("%s:%s = %s" % (i,j,C[i:j]))
+    ...     print(f"{i}:{j} = {C[i:j]}")
     ...
     0:2 = [0 1]
     2:6 = [2 3 4 5]
@@ -4434,9 +4431,9 @@ def percentile(values, perc=[25., 50., 75.], wts=None):
     values = checkArray1D(values)
     perc = checkArray1D(perc)
     if perc.min() < 0. or perc.max() > 100.:
-        raise ValueError("Percentiles should be between 0 and 100, got %s." % perc)
+        raise ValueError(f"Percentiles should be between 0 and 100, got {perc}")
     if wts is not None and wts.min() <= 0.:
-        raise ValueError("Weights should be positive, got %s." % wts.min())
+        raise ValueError(f"Weights should be positive, got {wts.min()}")
     ind = values.argsort()
     values = values[ind]
     if wts is None:
@@ -5003,7 +5000,8 @@ def smartSeed(n):
     elif isinstance(n, (list, np.ndarray)):
         return np.asarray(n)
     else:
-        raise ValueError("Expected an integer, tuple or list; got %s = %s" % (type(n), n))
+        raise ValueError(f"Expected an integer, tuple or list; "
+                         f"got {type(n)} = {n}")
 
 
 def gridpoints(seed0, seed1=None, seed2=None):
@@ -5193,7 +5191,8 @@ def fmtData1d(data, npl=8, sep=', ', linesep='\n', fmt=str):
     >>> print(fmtData1d([1.25, 3, 'no', 2.50, 4, 'yes'],npl=3))
     1.25, 3, no
     2.5, 4, yes
-    >>> myformat = lambda x: "%10s" % str(x)
+
+    >>> myformat = lambda x: f"{str(x):>10s}"
     >>> print(fmtData1d([1.25, 3, 'no', 2.50, 4, 'yes'],npl=3,fmt=myformat))
           1.25,         3,        no
            2.5,         4,       yes

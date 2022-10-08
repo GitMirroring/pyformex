@@ -221,7 +221,7 @@ class FlatDB(dict):
         Default is to raise a runtime error.
         This method can safely be overriden in subclasses.
         """
-        raise ValueError("FlatDB: invalid record : %s" % record)
+        raise ValueError(f"FlatDB: invalid record : {record}")
 
     def key_error_handler(self, key):
         """Error handler called when a duplicate key is found.
@@ -229,7 +229,7 @@ class FlatDB(dict):
         Default is to raise a runtime error.
         This method can safely be overriden in subclasses.
         """
-        raise ValueError("FlatDB: duplicate key : '%s'" % key)
+        raise ValueError(f"FlatDB: duplicate key : '{key}'")
 
     def __setitem__(self, key, record):
         """Sets the record with specified primary key (if record is valid).
@@ -331,7 +331,7 @@ class FlatDB(dict):
                 if self.beginrec == '':
                     self.record = self.newRecord()
                 else:
-                    self.error_msg = "Unrecognized line '%s'" % line
+                    self.error_msg = f"Unrecognized line '{line}'"
                     return 1
             key, value = self.splitKeyValue(line)
             self.record[key] = value
@@ -354,10 +354,9 @@ class FlatDB(dict):
             linenr += 1
             if self.parseLine(line) != 0 and not ignore:
                 raise RuntimeError(
-                    "FlatDB: error while reading line %d of database (File: %s)\n%s"
-                    % (linenr, filename, self.error_msg)
-                )
-                break
+                    f"FlatDB: error while reading line {linenr}"
+                    f" of database (File: {filename})\n{self.error_msg}")
+
 
     def readFile(self, filename, ignore=False):
         """Read a database from file.

@@ -179,7 +179,7 @@ class CoordSys(object):
             if rot is None:
                 rot = np.eye(3, 3)
             else:
-                rot = at.checkArray(rot,(3,3),'f')
+                rot = at.checkArray(rot, (3, 3), 'f')
                 # perform a check
                 # I = np.dot(rot, rot.T)
                 # print(I)
@@ -187,7 +187,7 @@ class CoordSys(object):
             if trl is None:
                 trl = np.zeros((3,))
             else:
-                trl = at.checkArray(trl,(3,),'f')
+                trl = at.checkArray(trl, (3,), 'f')
 
         self.rot = rot
         self.trl = trl
@@ -402,14 +402,14 @@ class CoordSys(object):
 
     def __str__(self):
         """User friendly string representation"""
-        return at.stringar("CoordSys: trl=%s; rot=" % self.trl, self.rot)
+        return at.stringar(f"CoordSys: trl={self.trl}; rot=", self.rot)
 
 
     def pzf_dict(self):
         return {
             'rot': self.rot,
             'trl': self.trl
-            }
+        }
 
 
 ### End

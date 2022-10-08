@@ -194,7 +194,7 @@ class Lines(object):
             p = at.checkArray(data[0], shape=(-1, 3))
             n = at.checkArray(data[1], shape=(p.shape[0], 3))
             self.p, self.n = p, n
-        else: # should have shape (nlines,2,3)
+        else:  # should have shape (nlines,2,3)
             P = at.checkArray(data, shape=(-1, 2, 3))
             self.p, self.n = P[:, 0], P[:, 1] - P[:, 0]
 
@@ -621,8 +621,8 @@ def intersectSegmentWithPlane(s, p, n, mode='all', atol=0., returns='x'):
     [ 0.3 -inf  0.7]
     """
     s = at.checkArray(s, (-1, 2, 3), 'f', 'i')
-    p = np.reshape(p, (-1,3))
-    n = np.reshape(n, (-1,3))
+    p = np.reshape(p, (-1, 3))
+    n = np.reshape(n, (-1, 3))
     q = s[..., 0, :]
     m = s[..., 1, :] - q
     t = intersectLineWithPlane(q, m, p, n, mode=mode, times=True)
@@ -743,7 +743,7 @@ def intersectLineWithTriangle(T, p, p1, method='line', atol=1.e-5):
     # of the triangle to the line should not be more than the radius
     # This is a lengthy procedure, so use multiprocessing
     it = pointNearLine(C, p, m, r+atol, -1)
-    il = np.concatenate([np.full_like(iti,i) for i,iti in enumerate(it)])
+    il = np.concatenate([np.full_like(iti, i) for i, iti in enumerate(it)])
     it = np.concatenate(it)
     # intersect candidate lines/triangles
     P = intersectLineWithPlane(p[il], m[il], C[it], areaNormals(T)[1][it],
@@ -867,7 +867,7 @@ def intersectionTimesSWT(S, F, mode='all'):
 
     """
     Fn = np.cross(F[..., 1, :]-F[..., 0, :], F[..., 2, :]-F[..., 1, :])
-    return intersectionSegmentWithPlane(S, F[..., 0, :], Fn, mode, times=True)
+    return intersectSegmentWithPlane(S, F[..., 0, :], Fn, mode, returns='t')
 
 
 def intersectionPointsSWT(S, F, mode='all', return_all=False):
@@ -993,7 +993,7 @@ def intersectionSphereSphere(R, r, d):
 
     """
     if d > R+r:
-        raise ValueError("d (%s) should not be larger than R+r (%s)" % (d, R+r))
+        raise ValueError(f"d ({d}) should not be larger than R+r ({R+r})")
     dd = R**2-r**2+d**2
     d2 = 2*d
     x = dd/d2
@@ -1283,7 +1283,7 @@ def faceDistance(X, Fp, return_points=False):
     # Compute projection of points X on facets F
     Y = projectPointOnPlane(X, Fp[:, 0, :], Fn)
     # Find intersection points Y inside the facets
-    inside = insideTriangle(Fp, Y.swapaxes(0,1)).swapaxes(0,1)
+    inside = insideTriangle(Fp, Y.swapaxes(0, 1)).swapaxes(0, 1)
     pid = np.where(inside)[0]
     if pid.size == 0:
         if return_points:
@@ -1467,7 +1467,7 @@ def levelVolumes(x):
         return at.vectorTripleProduct(x[:, 1]-x[:, 0], x[:, 2]-x[:, 1],
                                       x[:, 3]-x[:, 0]) / 6
     else:
-        raise ValueError("Plexitude should be one of 2, 3 or 4; got %s" % nplex)
+        raise ValueError("Plexitude should be one of 2, 3 or 4; got {nplex}")
 
 
 # TODO: move to Coords, rename to principalSizes(order=False)
@@ -1832,8 +1832,8 @@ def polygonAvgNormals(coords, elems, weights='angle',
     if not atnodes:
         normals = normals[elems]
         if treshold is not None:
-            fnormals = at.normalize(fnormals.reshape(-1,3))
-            normals = normals.reshape(-1,3)
+            fnormals = at.normalize(fnormals.reshape(-1, 3))
+            normals = normals.reshape(-1, 3)
             cosa = at.vectorPairCosAngle(normals, fnormals)
             w = np.where(cosa<treshold)[0]
             normals[w, :] = fnormals[w, :]
@@ -1897,14 +1897,14 @@ def split_polygon(coords, faces):
     # selector for the diagonals
     sel = np.array([(i, i+nplus) for i in range(ndiag)]) % nplex
     # vertex indices of the diagonals
-    diags = faces[:,sel]
+    diags = faces[:, sel]
     # compute lengths of the diagonals
-    diag = [Mesh(coords, diags[:,i,:], eltype='line2').lengths()
+    diag = [Mesh(coords, diags[:, i, :], eltype='line2').lengths()
             for i in range(diags.shape[1])]
     diag = np.row_stack(diag)
     # find the shortest diagonal for each element
-    diag = diag.argmin(axis=0).reshape(-1,1)
-    csel = np.arange(nelems).reshape(-1,1)
+    diag = diag.argmin(axis=0).reshape(-1, 1)
+    csel = np.arange(nelems).reshape(-1, 1)
     # first selector
     rsel = np.column_stack([(diag+i) % nplex for i in range(nplex1)])
     elems1 = faces[csel, rsel]
@@ -1961,7 +1961,7 @@ def splitPolygon(coords, faces, mplex=4):
         d = faces.copy()
     else:
         c = Connectivity(faces)
-        d = { c.nplex(): c }
+        d = {c.nplex(): c}
     while max(d) > mplex:
         add_dict(d, split_polygon(coords, d.pop(max(d))))
     return d
@@ -2291,18 +2291,18 @@ def baryCoords(S, P):
             [-0.2,  0.5,  0.7]]])
 
     """
-    S = at.checkArray(S, shape=(-1,-1,3), kind='f', allow='i')
-    P = at.checkArray(P, shape=(-1,-1,3), kind='f', allow='i')
+    S = at.checkArray(S, shape=(-1, -1, 3), kind='f', allow='i')
+    P = at.checkArray(P, shape=(-1, -1, 3), kind='f', allow='i')
     if not (P.shape[0] == 1 or P.shape[0] == S.shape[0]):
         raise ValueError(
             "First dimension of P should 1 or equal to S.shape[0]")
-    vs = S[:,1:] - S[:,:1]
-    vp = P - S[:,:1]
+    vs = S[:, 1:] - S[:, :1]
+    vp = P - S[:, :1]
     A = at.dotpr(vs[:, :, np.newaxis], vs[:, np.newaxis])
     B = at.dotpr(vp[:, :, np.newaxis], vs[:, np.newaxis])
     # TODO: We could change axis order in solveMany to avoid transposing here
-    t = at.solveMany(A, B.transpose(0,2,1)).transpose(0,2,1)
-    t0 = (1. - t.sum(axis=-1))[:,:,np.newaxis]
+    t = at.solveMany(A, B.transpose(0, 2, 1)).transpose(0, 2, 1)
+    t0 = (1. - t.sum(axis=-1))[:, :, np.newaxis]
     t = np.concatenate([t0, t], axis=-1)
     return t
 

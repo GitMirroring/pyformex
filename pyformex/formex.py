@@ -33,18 +33,16 @@ major classes for representing geometry in pyFormex (the other one being
 This allows an implementation of most functionality
 of Formex algebra with a consistent and easy to use syntax.
 """
-
-import re
 import numpy as np
 
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex import geomtools
-from pyformex.coords import Coords, origin, pattern, xpattern
+from pyformex.coords import Coords, fpattern, origin  # noqa: F401
 from pyformex.geometry import Geometry
 from pyformex.olist import List
 
-__all__ = [ 'Formex', 'connect' ]
+__all__ = ['Formex', 'connect']
 
 
 ###########################################################################
@@ -133,8 +131,8 @@ class Formex(Geometry):
 
     The Formex coordinate data can be initialized by another :class:`Formex`,
     by a :class:`Coords`, by a 1D, 2D or 3D :term:`array_like`, or by a string
-    to be used in one of the
-    pattern functions to create a coordinate list.
+    that will be passed to :func:`coords.fpattern` to generate the
+    coordinates.
     If 2D coordinates are given, a 3-rd coordinate 0.0 is added.
     Internally, Formices always work with 3D coordinates.
     Thus::
@@ -150,33 +148,13 @@ class Formex(Geometry):
     This number is called the plexitude of the Formex.
 
     A Formex may be initialized with a string instead of the numerical
-    coordinate data. The string has the format `#:data` where `#` is a
-    leader specifying the plexitude of the elements to be created.
-    The `data` part of the string is passed to the :func:`~coords.pattern`
-    function to generate a list of points on a regular grid of unit distances.
-    Then the generated points are grouped in elements. If `#` is a number
-    it just specifies the plexitude::
-
-      F = Formex('3:012034')
-
-    This creates six points, grouped by 3, thus leading to two elements
-    (triangles).
-
-    The leader can als be the character `l`. In that case
-    each generated point is turned into a 2-point (line) element, by
-    connecting it to the previous point, thus creating a connected polyline.
-    For the first point the 'previous' point is the origin.
-    A '/' will make the next point not being connected to the previous and
-    the point thus becomes the start of a new polyline.
-    A '+' is equivalent to '/0' and thus creates a disconnection and starts
-    again from the origin.
-
+    coordinate data. The string is passed to :func:`coords.fpattern` to
+    generate the coordinates.
     The following are two equivalent definitions of (the circumference of)
     a triangle::
 
       F = Formex('2:010207')
       G = Formex('l:127')
-
 
     Because the :class:`Formex` class is derived from
     :class:`~geometry.Geometry`, it has the following attributes:
@@ -306,8 +284,6 @@ class Formex(Geometry):
     _special_members_ = ['__add__']
     _exclude_members_ = ['nnodes', 'append', 'actor']
 
-    _re_str_data = re.compile(r"(((?P<base>[^:]*):)?(?P<data>.*))")
-
     fieldtypes = ['elemc', 'elemn']
 
     #######################################################################
@@ -319,45 +295,17 @@ class Formex(Geometry):
         """Create a new Formex."""
         Geometry.__init__(self)
         if isinstance(data, Formex):
+            coords = data.coords
             if prop is None:
                 prop = data.prop
             if eltype is None:
                 eltype = data.eltype
-            data = data.coords
+        elif isinstance(data, str):
+            coords = fpattern(data)
+        elif data is None:
+            coords = Coords().reshape(0, 1, 3)
         else:
-            if data is None:
-                # allow empty Formex
-                data = []
-            elif isinstance(data, str):
-                d = Formex._re_str_data.match(data).groupdict()
-                base, data = d['base'], d['data']
-                if base is None:
-                    raise ValueError("Missing base in string data for Formex")
-                elif base == 'l':
-                    # The '+' must be handled differently: replace with '/0'
-                    data = data.replace('+', '/0')
-                    # The '/' must be handled differently in this case !!!
-                    # Remove the '/' characters, and remember their positions
-                    slashes = []
-                    while True:
-                        i = data.find('/')
-                        if i >= 0:
-                            slashes.append(i)
-                            data = data[:i] + data[i+1:]
-                        else:
-                            break
-                    data = Coords.concatenate([origin(), pattern(data)])
-                    data = np.stack([data[:-1], data[1:]], axis=1)
-                    if slashes:
-                        keep = at.complement(slashes, data.shape[0])
-                        data = data[keep]
-                else:
-                    try:
-                        nplex = int(base)
-                        data = xpattern(data, nplex)
-                    except ValueError:
-                        raise ValueError("Invalid string data for Formex")
-
+            # TODO: can we just put coords = Coords(data) ?
             data = np.asarray(data).astype(at.Float)
 
             if data.size == 0:   # TODO: MAYBE THIS SHOULD BE CHANGED ?????
@@ -382,16 +330,10 @@ class Formex(Geometry):
                     raise ValueError(
                         f"Formex init: last axis dimension of data array "
                         f"should be 1, 2 or 3, got shape {data.shape}")
-                # # add 3-rd dimension if data are 1-d or 2-d
-                # # this will be done by Coords
-                # if data.shape[-1] == 2:
-                #     z = np.zeros((data.shape[0], data.shape[1], 1), dtype=at.Float)
-                #     data = np.concatenate([data, z], axis=-1)
+                coords = Coords(data)
 
-        # data should be OK now
-        self.coords = Coords(data)    # make sure coordinates are a Coords object
+        self.coords = coords
         self.setProp(prop)
-
         if utils.isString(eltype):
             self.eltype = eltype.lower()
         else:
@@ -825,6 +767,49 @@ class Formex(Geometry):
        """
         return self.toMesh().toSurface()
 
+
+    def toCurve(self, closed=False):
+        """Convert a Formex to a Curve.
+
+        The following Formices can be converted to a Curve:
+        - plex 1 : to PolyLine, connecting the points
+        - plex 2 : to PolyLine
+        - plex 3 : to BezierSpline of degree 2
+        - plex 4 : to BezierSpline of degree 3
+
+        Parameters
+        ----------
+        closed: bool
+            Create a closed curve
+
+        Returns
+        -------
+        BezierSpline | PolyLine
+            A BezierSpline or PolyLine created from the points in the Formex.
+
+        Notes
+        -----
+        It is expected that the elements of the Formex form a continuous
+        line, i.e. each element of the Formex starts with the same
+        point as the previous element ends.
+        """
+        from pyformex.curve import PolyLine, BezierSpline
+        if self.nplex() == 1:
+            curve = PolyLine(self.points(), closed=closed)
+        elif self.nplex() == 2:
+            curve = PolyLine(
+                Coords.concatenate([self.coords[:, 0], self.coords[-1, 1]]),
+                closed=closed)
+        elif self.nplex() in (3, 4):
+            curve = BezierSpline(
+                Coords.concatenate([self.coords[:, :-1], self.coords[-1, -1]]),
+                closed=closed, degree=self.nplex()-1)
+        else:
+            raise ValueError(
+                f"Can not convert {self.nplex()}-plex Formex to a Curve")
+        return curve
+
+
     #######################################################################
     #
     #  String representations of a Formex
@@ -851,12 +836,11 @@ class Formex(Geometry):
 
         """
         bb = self.bbox()
-        return """shape    = %s
-bbox[lo] = %s
-bbox[hi] = %s
-center   = %s
-maxprop  = %s
-""" % (self.shape, bb[0], bb[1], self.center(), self.maxProp())
+        return (f"shape    = {self.shape}\n"
+                f"bbox[lo] = {bb[0]}\n"
+                f"bbox[hi] = {bb[1]}\n"
+                f"center   = {self.center()}\n"
+                f"maxprop  = {self.maxProp()}")
 
     @classmethod
     def point2str(clas, point):
@@ -2192,13 +2176,13 @@ maxprop  = %s
         if self.nplex() == 2:
             x, i = geomtools.intersectSegmentWithPlane(
                 self.coords, p, n, mode='pair', atol=atol, returns='xi')
-            return Formex(x.reshape(-1,1,3))
+            return Formex(x.reshape(-1, 1, 3))
         elif self.nplex() == 3:
             m = self.toSurface().intersectionWithPlane(p, n, atol=atol)
             if m.nelems() > 0:
                 return m.toFormex()
             else:
-                return Formex(np.array([], dtype=at.Float).reshape(0, 2, 3))
+                return Formex(np.asarray([], dtype=at.Float).reshape(0, 2, 3))
         else:
             # OTHER PLEXITUDES NEED TO BE IMPLEMENTED
             raise ValueError("Formex should be plex-2 or plex-3")
@@ -2286,7 +2270,7 @@ maxprop  = %s
 
         """
         if self.nplex() != 2:
-            raise ValueError("Expected a 2-plex Formex, got %s" % self.nplex())
+            raise ValueError(f"Expected a 2-plex Formex, got {self.nplex()}")
         return geomtools.levelVolumes(self.coords)
 
     def areas(self):
@@ -2312,7 +2296,7 @@ maxprop  = %s
 
         """
         if self.nplex() != 3:
-            raise ValueError("Expected a 3-plex Formex, got %s" % self.nplex())
+            raise ValueError(f"Expected a 3-plex Formex, got {self.nplex()}")
         return geomtools.levelVolumes(self.coords)
 
     def volumes(self):
@@ -2338,7 +2322,7 @@ maxprop  = %s
 
         """
         if self.nplex() != 4:
-            raise ValueError("Expected a 4-plex Formex, got %s" % self.nplex())
+            raise ValueError(f"Expected a 4-plex Formex, got {self.nplex()}")
         return geomtools.levelVolumes(self.coords)
 
     #################### Read from string/file ################################
@@ -2398,7 +2382,7 @@ maxprop  = %s
         if x.shape[0] % nplex != 0:
             raise RuntimeError(f"Number of points read: {x.shape[0]}, "
                                f"expected a multiple of {nplex}!")
-        return Formex(x.reshape(-1, nplex, 3))
+        return clas(x.reshape(-1, nplex, 3))
 
     @classmethod
     def fromfile(clas, fil, nplex=1, **kargs):
@@ -2441,7 +2425,7 @@ maxprop  = %s
             raise RuntimeError(
                 f"Number of points read: {x.shape[0]}, "
                 f"should be multiple of {nplex}!")
-        return Formex(x.reshape(-1, nplex, 3))
+        return clas(x.reshape(-1, nplex, 3))
 
     def actor(self, **kargs):
         """Create a drawable representation of the Formex"""
@@ -2673,7 +2657,7 @@ def _cut2AtPlane(F, p, n, side='', atol=None, newprops=None):
         H = G.copy()
         x = geomtools.intersectSegmentWithPlane(
             G.coords, p, n, mode='pair', atol=atol)
-        i0 = G.coords[:,1].distanceFromPlane(p,n) >= 0.0
+        i0 = G.coords[:, 1].distanceFromPlane(p, n) >= 0.0
         i1 = ~i0
         G[i0, 0, :] = H[i0, 1, :] = x[i0]
         G[i1, 1, :] = H[i1, 0, :] = x[i1]
@@ -2836,8 +2820,8 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):
     C = [connect([F, F], nodid=ax) for ax in [[0, 1], [1, 2], [2, 0]]]
     with np.errstate(divide='ignore', invalid='ignore'):
         res = [geomtools.intersectSegmentWithPlane(
-            Ci.coords, p, n, mode='pair', atol=atol, returns='tx')
-               for Ci in C]
+            Ci.coords, p, n, mode='pair', atol=atol, returns='tx'
+        ) for Ci in C]
     t = np.column_stack([r[0] for r in res])
     P = np.stack([r[1] for r in res], axis=1)
     del res

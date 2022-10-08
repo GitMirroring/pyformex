@@ -28,9 +28,7 @@
 """A class for holding results from Finite Element simulations.
 
 """
-
 import re
-from collections import OrderedDict
 
 import numpy as np
 
@@ -171,7 +169,7 @@ class FeResult(object):
             self.elems[k] = np.asarray(self.nid[v])
         self.modeldone = True
         # we use lists, to keep the cases in order
-        self.res = OrderedDict()
+        self.res = {}
         self.step = None
         self.inc = None
 
@@ -188,13 +186,13 @@ class FeResult(object):
             self.Finalize()
         if step != self.step:
             if step not in self.res:
-                self.res[step] = OrderedDict()
+                self.res[step] = {}
             self.step = step
             self.inc = None
         res = self.res[self.step]
         if inc != self.inc:
             if inc not in res:
-                res[inc] = OrderedDict()
+                res[inc] = {}
             self.inc = inc
         self.R = self.res[self.step][self.inc]
 

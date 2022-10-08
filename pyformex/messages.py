@@ -49,7 +49,6 @@ def getMessage(msg):
 
 warn_Connectivity_inverse = "The default behavior of Connectivity.inverse has changed. It now returns a Varray by default. To get the old return value (a -1 padded array), you can either add the 'expand=True' parameter or (preferably) explicitely convert the returned Varray:  conn.inverse().toArray()."
 
-warn_clip_changed = "The clip and cclip methods have changed. If the selector contains negative numbers, these will be selected as in the (c)select methods."
 warn_coords_match_changed = "The Coords.match function has changed. The argument 'clean' has been removed. The behavior with clean=True can be obtained with the hasMatch method"
 warn_curve_approx = "Curve.approx has been changed. It is now an alias for Curve.approximate. To get the same results as with the old ndiv parameter, you can still specify ndiv as a keyword parameter. The old parameter ntot should be replaced with nseg."
 warn_curve_approximate = "Curve.approximate now defaults to equidistant=False"
@@ -117,7 +116,6 @@ warn_select_changed = "The select and cselect methods have changed for Mesh type
 warn_radio_enabler = "A 'radio' type input item can currently not be used as an enabler for other input fields."
 
 trisurface_remesh = "TriSurface.remesh now uses the instant-meshes program. If you don't have it, you can install if from the pyformex/extra/instant directory or from the Help menu"
-trisurface_edgeangles = "TriSurface.cosAngles and TriSurface.edgeSignedAngles are deprecated. TriSurface.edgeAngles now returns the signed angles previously returned by TriSurface.edgeSignedAngles."
 
 varray_width = "Varray.width now returns a tuple with the minimum and maximu width. Use maxwidth to get the old behavior."
 

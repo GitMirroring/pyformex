@@ -43,6 +43,8 @@ from pyformex.mesh import *
 from pyformex.project import *
 from pyformex.geomtools import triangleCircumCircle
 
+from pyformex.gui.draw import draw, zoomAll, sleep, undraw
+
 
 def structuredQuadMeshGrid(sgx=3, sgy=3, isopquad=None):
     """it returns nodes (2D) and elems of a structured quadrilateral grid. nodes and elements are both ordered first vertically (y) and then orizontally (x). This function is the equivalent of simple.rectangularGrid but on the mesh level."""
@@ -156,9 +158,6 @@ def cpQuarterLumen(lumb, centp, edgesq=0.75, diag=0.6*2**0.5, verbos=False):
 #        undraw(di)
 #    exit()
     return gridint, gridext
-
-
-
 
 
 def visualizeSubmappingQuadRegion(sqr, timewait=None):

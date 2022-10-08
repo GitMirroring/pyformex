@@ -172,7 +172,7 @@ class Connectivity(np.ndarray):
             if ar.max() >= 2**31 or (ar.min() < 0):
                 raise ValueError("Negative or too large positive value in data")
             if nplex > 0 and ar.shape[1] != nplex:
-                raise ValueError("Expected data of plexitude %s" % nplex)
+                raise ValueError(f"Expected data of plexitude {nplex}")
         else:
             if nplex > 0:
                 ar = ar.reshape(0, nplex)
@@ -249,7 +249,7 @@ class Connectivity(np.ndarray):
         if self.dtype == at.Int:
             res = res.replace(', dtype=int32', '')
         if self.eltype is not None:
-            res = res.replace(')', ", eltype='%s')" % self.eltype)
+            res = res.replace(')', f", eltype='{self.eltype}')")
         return res
 
 
@@ -320,7 +320,7 @@ class Connectivity(np.ndarray):
 
     def report(self):
         """Format a Connectivity table"""
-        s = "Connectivity %s, eltype=%s" % (self.shape, self.eltype)
+        s = f"Connectivity {self.shape}, eltype={self/eltype}"
         return s + '\n' + np.ndarray.__str__(self)
 
 
@@ -845,7 +845,8 @@ class Connectivity(np.ndarray):
                    [-1],
                    [ 0],
                    [-1]])
-        >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacency('e',mask=[False,True,True,True,False,True])
+        >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacency(
+        ...     'e',mask=[False,True,True,True,False,True])
         Adjacency([[ 2],
                    [-1],
                    [ 0],
@@ -903,7 +904,7 @@ class Connectivity(np.ndarray):
             adj = np.concatenate([np.where(inv>=0, self[:, i][inv], inv)
                                   for i in range(self.nplex())], axis=1)
         else:
-            raise ValueError("kind should be 'e' or 'n', got %s" % str(kind))
+            raise ValueError(f"kind should be 'e' or 'n', got {kind}")
 
         adj = Adjacency(adj)
         # Store the adjacency, because it is expensive to compute
@@ -1410,9 +1411,9 @@ class Connectivity(np.ndarray):
             eltype = self.elName()
             key = eltype.lname
             if key in schemes:
-                print('key = %s' % key)
+                print(f"key = {key}")
                 trl = schemes[key]
-                print('trl = %s' % trl)
+                print(f"trl = {trl}")
                 elems = self[trl]
                 if not reverse:
                     delattr(self, 'eltype')

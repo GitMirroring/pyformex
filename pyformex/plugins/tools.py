@@ -31,13 +31,9 @@ Graphic Tools for pyFormex.
 """
 
 import pyformex as pf
-from pyformex.lazy import *
+from pyformex.core import np, Coords, Formex, Mesh, TriSurface
 from pyformex.collection import Collection
-#from pyformex.mesh import Mesh
-#from pyformex.formex import Formex
-#from pyformex.trisurface import TriSurface
-#from pyformex.plugins.nurbs import NurbsCurve, NurbsSurface
-from pyformex.gui.draw import _T, _G, _I, askItems
+from pyformex.gui.draw import _T, _I, askItems
 
 class Plane(object):
 
@@ -50,7 +46,7 @@ class Plane(object):
                 raise ValueError("normal does not have correct shape")
         elif pts.shape == (3, 3,):
             P = pts.centroid()
-            n = cross(pts[1]-pts[0], pts[2]-pts[0])
+            n = np.cross(pts[1]-pts[0], pts[2]-pts[0])
         else:
             raise ValueError("points has incorrect shape (%s)" % str(pts.shape))
         s = Coords(size)
@@ -121,7 +117,7 @@ def reportElements(K):
         s += "Actor %s (type %s); Elements %s\n" % (k, t, v)
         if t == Formex:
             e = A.coords
-        elif t == TriSurface or  t == Mesh:
+        elif t == TriSurface or t == Mesh:
             e = A.elems
         for p in v:
             s += "  Element %s: %s\n" % (p, e[p])
@@ -198,11 +194,14 @@ def getObjectItems(obj, items, mode):
 def getCollection(K):
     """Returns a collection."""
     if K.obj_type == 'actor':
-        return [pf.canvas.actors[int(i)].object for i in K.get(-1, []) if hasattr(pf.canvas.actors[int(i)], 'object')]
+        return [pf.canvas.actors[int(i)].object for i in K.get(-1, [])
+                if hasattr(pf.canvas.actors[int(i)], 'object')]
     elif K.obj_type in ['element', 'point']:
-        return [getObjectItems(pf.canvas.actors[k], K[k], K.obj_type) for k in K.keys()]
+        return [getObjectItems(pf.canvas.actors[k], K[k], K.obj_type)
+                for k in K.keys()]
     elif K.obj_type == 'partition':
-        return [getObjectItems(pf.canvas.actors[k], K[k][0][prop], K.obj_type) for k in K.keys() for prop in K[k][0].keys()]
+        return [getObjectItems(pf.canvas.actors[k], K[k][0][prop], K.obj_type)
+                for k in K.keys() for prop in K[k][0].keys()]
     else:
         return None
 
@@ -242,7 +241,7 @@ def partitionCollection(K):
         p = sel[j].partitionByConnection() + prop
         print("Actor %s partitioned in %s parts" % (i, p.max()-p.min()+1))
         C = Collection()
-        C.set(transpose(asarray([p, K[i]])))
+        C.set(np.transpose(np.asarray([p, K[i]])))
         K[i] = C
         prop += p.max()-p.min()+1
         j += 1
@@ -253,7 +252,7 @@ def getPartition(K, prop):
     """ Remove all partitions with property not in prop."""
     for k in K.keys():
         for p in K[k][0].keys():
-            if not p in prop:
+            if p not in prop:
                 K[k][0].remove(K[k][0][p], p)
 
 
@@ -264,8 +263,9 @@ def exportObjects(obj, name, single=False):
     as a single item. The items will be given the names name-0, name-1, etc.
     Else, the obj is exported as is under the name.
     """
+    from pyformex.script import export
     if single and isinstance(obj, list):
-        export(dict([("name-%s"%i, v) for i, v in enumerate(obj)]))
+        export(dict([(f"name-{i}", v) for i, v in enumerate(obj)]))
     else:
         export({name: obj})
 
@@ -276,14 +276,13 @@ def actorDialog(actorids):
     """
     print("actorDialog %s" % actorids)
     actors = [pf.canvas.actors[i] for i in actorids]
-    items = [_T("actor_%s" % i, [
+    res = askItems([_T("actor_%s" % i, [
         _I('name', str(a.name)),
         _I('type', str(a.getType()), readonly=True),
         _I('visible', bool(a.visible)),
         _I('alpha', float(a.alpha)),
         _I('objcolor', str(a.objcolor), itemtype='color'),
-        ]) for i, a in zip(actorids, actors)]
-    res = askItems(items)
+    ]) for i, a in zip(actorids, actors)])
     print(res)
 
 # End

@@ -48,7 +48,7 @@ class BoundVectors(Coords):
     def __new__(clas, coords=None, origins=None, vectors=None):
         """Initialize the BoundVectors."""
         if coords is None:
-            coords = eye(2, 3, -1)
+            coords = np.eye(2, 3, -1)
             if vectors is not None:
                 coords = np.resize(coords, vectors.shape[:-1]+(2, 3))
                 coords[..., 1, :] = vectors

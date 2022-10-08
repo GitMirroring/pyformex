@@ -27,8 +27,6 @@
 """Postprocessing Menu
 
 """
-from collections import OrderedDict
-
 import numpy as np
 
 import pyformex as pf
@@ -514,36 +512,36 @@ def animateScenes(scenes, count=1, sleeptime=None):
 
 ########## Postproc results dialog #######
 
-result_types = OrderedDict([
-    ('', 'None'),
-    ('U0', 'X-Displacement'),
-    ('U1', 'Y-Displacement'),
-    ('U2', 'Z-Displacement'),
-    ('U', '[Displacement]'),
-    ('S0', 'X-Normal Stress'),
-    ('S1', 'Y-Normal Stress'),
-    ('S2', 'Z-Normal Stress'),
-    ('S3', 'XY-Shear Stress'),
-    ('S4', 'XZ-Shear Stress'),
-    ('S5', 'YZ-Shear Stress'),
-    ('SP0', '1-Principal Stress'),
-    ('SP1', '2-Principal Stress'),
-    ('SP2', '3-Principal Stress'),
-    ('SF0', 'x-Normal Membrane Force'),
-    ('SF1', 'y-Normal Membrane Force'),
-    ('SF2', 'xy-Shear Membrane Force'),
-    ('SF3', 'x-Bending Moment'),
-    ('SF4', 'y-Bending Moment'),
-    ('SF5', 'xy-Twisting Moment'),
-    ('SINV0', 'Mises Stress'),
-    ('SINV1', 'Tresca Stress'),
-    ('SINV2', 'Hydrostatic Pressure'),
-    ('SINV6', 'Third Invariant'),
-    ('COORD0', 'X-Coordinate'),
-    ('COORD1', 'Y-Coordinate'),
-    ('COORD2', 'Z-Coordinate'),
-    ('Computed', 'Distance from a point'),
-    ])
+result_types = {
+    '': 'None',
+    'U0': 'X-Displacement',
+    'U1': 'Y-Displacement',
+    'U2': 'Z-Displacement',
+    'U': '[Displacement]',
+    'S0': 'X-Normal Stress',
+    'S1': 'Y-Normal Stress',
+    'S2': 'Z-Normal Stress',
+    'S3': 'XY-Shear Stress',
+    'S4': 'XZ-Shear Stress',
+    'S5': 'YZ-Shear Stress',
+    'SP0': '1-Principal Stress',
+    'SP1': '2-Principal Stress',
+    'SP2': '3-Principal Stress',
+    'SF0': 'x-Normal Membrane Force',
+    'SF1': 'y-Normal Membrane Force',
+    'SF2': 'xy-Shear Membrane Force',
+    'SF3': 'x-Bending Moment',
+    'SF4': 'y-Bending Moment',
+    'SF5': 'xy-Twisting Moment',
+    'SINV0': 'Mises Stress',
+    'SINV1': 'Tresca Stress',
+    'SINV2': 'Hydrostatic Pressure',
+    'SINV6': 'Third Invariant',
+    'COORD0': 'X-Coordinate',
+    'COORD1': 'Y-Coordinate',
+    'COORD2': 'Z-Coordinate',
+    'Computed': 'Distance from a point',
+}
 
 
 selection = Objects(clas=FeResult)

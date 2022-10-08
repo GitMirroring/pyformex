@@ -69,6 +69,25 @@ StartTime = datetime.datetime.now()
 startup_warnings = []
 started = False
 
+# Fatal errors
+class FatalError(Exception):
+    """Raised on fatal or grave errors"""
+    def __init__(self, msg):
+        from inspect import cleandoc as dedent
+        s = '\n' + '#' * 72
+        s = '\n##  '.join([s] + dedent(msg).split('\n')) + s
+        Exception.__init__(self, s)
+
+
+class RequirementsError(FatalError):
+    """Raised on missing or invalid requirements"""
+    pass
+
+class ImplementationError(FatalError):
+    """Raised on clear implementation errors"""
+    pass
+
+
 #########  Check Python version #############
 
 # intended Python version
@@ -121,7 +140,7 @@ if sys.hexversion & 0xFFFF0000 > target_version:
 ## Load Path class
 ##################
 
-from pyformex.path import Path
+from pyformex.path import Path  # noqa: E402
 
 # Placeholder for excutable, if pyformex: filled in by startup.py
 executable = Path(sys.executable)
@@ -150,9 +169,9 @@ installtype = 'R'
 pyformexdir = Path(__file__).parent
 if (pyformexdir.parent / '.git').exists():
     installtype = 'G'
-if (installtype == 'R' and getuser() != 'root' and
-    (pyformexdir / 'doc').is_writable_dir()):
-    installtype = 'U'
+if installtype == 'R':
+    if getuser() != 'root' and (pyformexdir / 'doc').is_writable_dir():
+        installtype = 'U'
 
 ########## start the logger ####################
 # TODO: this is work in progress
@@ -332,6 +351,7 @@ def import_direct(file):
     spec.loader.exec_module(module)
     return module
 
+
 ################ pyFormex global variables and functions ###############
 
 # The GUI parts
@@ -358,7 +378,7 @@ class options:
 
 # Important pyFormex globals
 PF = {}  # explicitely exported globals
-GS = None # only set in gui mode
+GS = None  # only set in gui mode
 
 scriptName = None
 scriptlock = set()
@@ -382,6 +402,7 @@ def busy(state=True):
     else:
         _busy(state)
 
+
 on_exit = []  # functions to run on exit
 
 def onExit(func):
@@ -391,13 +412,12 @@ def onExit(func):
     else:
         raise ValueError("Expected a callable")
 
+
 ######################################################################
 ###  DEBUG items
 ################################
 
-from enum import Flag
-from operator import or_
-from functools import reduce
+from enum import Flag  # noqa: E402
 
 class DEBUG(Flag):
     """A class with debug items.
@@ -412,7 +432,7 @@ class DEBUG(Flag):
     (WARNING, CONFIG, DETECT, MEM, SCRIPT, GUI, MENU, DRAW,
      CANVAS, OPENGL, LIB, MOUSE, APPS, IMAGE, MISC, ABQ, WIDGET, PROJECT,
      WEBGL, MULTI, LEGACY, PLUGIN, UNICODE, FONT, PGF, VTK, DOCTEST, INFO,
-    ) = [2**i for i in range(28)]
+     ) = [2**i for i in range(28)]
     ALL = -1
 
     @classmethod
@@ -440,6 +460,8 @@ class DEBUG(Flag):
         ValueError
             If any of the names is not a DEBUG item.
         """
+        from operator import or_
+        from functools import reduce
         return reduce(or_, [cls.item(name) for name in names])
 
 

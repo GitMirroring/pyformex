@@ -30,14 +30,10 @@
 This module defines the PzfFile class which is the new implementation of
 the PZF file format.
 """
-
-import os
-import sys
 import time
 import json
 import zipfile
 import re
-from distutils.version import LooseVersion as SaneVersion
 
 import numpy as np
 
@@ -83,8 +79,8 @@ class Config:
         """Dump a dict to a string in Config format."""
         D = {}
         for k in d:
-            if (not isinstance(k, str) or k.startswith(' ') or
-                k.endswith(' ')):
+            if (not isinstance(k, str) or k.startswith(' ')
+                    or k.endswith(' ')):
                 print(repr(k))
                 raise ValueError("Invalid key for Config")
             v = d[k]
@@ -137,7 +133,7 @@ def register(clas, name=None):
         a decorator. Normally though, one uses the :func:`utils.pzf_register`
         as decorator.
     """
-    dummy = clas.pzf_dict # force an AttributeError if no pzf_dict
+    _ = clas.pzf_dict  # force an AttributeError if no pzf_dict
     _register[name if name else clas.__name__] = clas
     return clas
 
@@ -195,7 +191,7 @@ str_decode = {
     'i': int,
     'f': float,
     's': str,
-    }
+}
 
 
 def convert_load_1_0(name, clas, attr, val):
@@ -229,7 +225,7 @@ def split_format_1_0(contents):
         'format': s[0],
         'version': s[1],
         'creator': s[2],
-        }
+    }
 
 
 def convert_files_1_0(tmpdir):
@@ -287,7 +283,7 @@ def load_object(clas, kargs):
         raise ClassNotRegistered(f"Objects of class '{clas}' can not be loaded")
     # Get the positional arguments
     args = [kargs.pop(arg) for arg in getattr(Clas, 'pzf_args', [])]
-    pf.verbose(3,f"Got {len(args)} args, kargs: {list(kargs.keys())})")
+    pf.verbose(3, f"Got {len(args)} args, kargs: {list(kargs.keys())})")
     if hasattr(Clas, 'pzf_load'):
         O = Clas.pzf_load(*args, **kargs)
     else:
@@ -425,7 +421,7 @@ class PzfFile:
         }
         # Currently write meta data in a file and comments
         zipf.writestr(_metafile, Config.dumps(meta))
-        #zipf.comment = meta.encode(_text_encoding)
+        # zipf.comment = meta.encode(_text_encoding)
         self.meta = meta
 
 
@@ -571,7 +567,7 @@ class PzfFile:
                     info = {
                         'format': s[2],
                         'version': s[3],
-                        }
+                    }
                 elif f == '__FORMAT.txt':
                     # read legacy format
                     self.legacy = True
@@ -908,6 +904,7 @@ class PzfFile:
         External.require('zip')
         args = ('zip', '-d', self.filename) + files
         P = utils.command(args)
+        return P
 
 
     def remove(self, *objects):

@@ -36,8 +36,6 @@ some small task and exit.
 
 Furthermore it contains some functions for handling the user preferences.
 """
-
-import sys
 import os
 import warnings
 
@@ -48,7 +46,10 @@ from pyformex import software
 
 # Note: This module and all of the above should NOT import numpy
 
-###########################  main  ################################
+
+class UninstallError(pf.FatalError):
+    """Raised on invalid remove request"""
+    pass
 
 
 def remove_pyFormex(pyformexdir, executable):
@@ -70,7 +71,6 @@ def remove_pyFormex(pyformexdir, executable):
     -----
     This implements the `pyformex --remove` functionality.
     """
-    from pyformex.exceptions import UninstallError
     if not executable.stem == 'pyformex':
         raise UninstallError("""
 The --remove option can only be used from the pyformex command.
@@ -128,7 +128,7 @@ executed from outside the source.
         homedir = Path.home()
         bindir = Path('/usr/local/bin')
     else:
-        raise ImplementationError("This should not happen")
+        raise pf.ImplementationError("This should not happen")
     otherfiles = []
     script = bindir / pyfver
     if script.exists():
@@ -281,7 +281,7 @@ def run_doctest(modules):
     numpy.set_string_function(arraytools.array2str)
     pf.doctest = True
     # safe_verbosityset verbosity to 0
-    #pf.options.verbose = 0
+    # pf.options.verbose = 0
     # This has to be run from parentdir
     save_dir = Path.cwd()
     run_dir = pf.pyformexdir.parent
@@ -309,7 +309,7 @@ def run_doctest(modules):
         todo.append(m)
 
     # Remove modules that we can not test:
-    todo = [ m for m in todo if 'vtk' not in m ]
+    todo = [m for m in todo if 'vtk' not in m]
     if not software.Module.has('meshio'):
         todo.remove('meshio')
 
@@ -356,7 +356,6 @@ def doctest_module(module):
     mod = importlib.import_module(module)
     printoptions = getattr(mod, '_numpy_printoptions_', {})
     if printoptions:
-        #print(f"Set numpy print options: {printoptions}")
         numpy.set_printoptions(**printoptions)
 
     pf.options.verbose = 0
@@ -421,7 +420,8 @@ def _sanitize_config(cfg):
 
     # Adhoc changes
     if cfg['gui/plugins'] is not None:
-        cfg['gui/pluginmenus'] = [p.split('_')[0].capitalize() for p in cfg['gui/plugins']]
+        cfg['gui/pluginmenus'] = [
+            p.split('_')[0].capitalize() for p in cfg['gui/plugins']]
         del cfg['gui/plugins']
 
     if isinstance(cfg['gui/dynazoom'], str):

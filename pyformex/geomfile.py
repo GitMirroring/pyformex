@@ -40,7 +40,6 @@ import pyformex as pf
 from pyformex import Path
 from pyformex import utils
 from pyformex import filewrite
-from collections import OrderedDict
 from pyformex import arraytools as at
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh
@@ -626,7 +625,7 @@ class GeometryFile():
             print("File is opened for writing, not reading.")
             return {}
 
-        self.results = OrderedDict()
+        self.results = {}
         self.geometry = None  # used to make sure fields follow geom block
 
         if Version(self.version) < Version('1.6'):
@@ -739,8 +738,9 @@ class GeometryFile():
         elif objtype in ['Mesh', 'TriSurface']:
             obj = self.readMesh(ncoords, nelems, nplex, props, eltype,
                                 normals, sep, objtype)
-        elif objtype == 'Polygons':
-            obj = self.readPolygons(ncoords, nelems, size, props, sep)
+        # Can not yet write Polygons
+        # elif objtype == 'Polygons':
+        #     obj = self.readPolygons(ncoords, nelems, size, props, sep)
         elif objtype == 'PolyLine':
             obj = self.readPolyLine(ncoords, closed, sep)
         elif objtype == 'BezierSpline':

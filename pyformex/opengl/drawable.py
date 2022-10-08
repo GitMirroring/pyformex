@@ -201,7 +201,7 @@ class Drawable(Attributes):
             #     # TODO: this can probably be removed, as we now convert
             #     # element color to vertex color in the sanitize module
             #     # ? DO WE ?
-            #     raise ImplementationError("This shouldn't happen")
+            #     raise pf.ImplementationError("This shouldn't happen")
             #     self.useObjectColor = 0
             #     self.vertexColor = at.multiplex(self.color, self.object.nplex(), axis=-2, warn=False)
             elif self.color.ndim == 3:
@@ -873,7 +873,7 @@ class Actor(BaseActor):
                 'indexptr': (4 * obj.elems.ind[:-1]).astype(int32),
                 }
         else:
-            raise ImplementationError("This shouldn't happen")
+            raise pf.ImplementationError("This shouldn't happen")
         #print(f"FACES COMPUTED RESULT {res}")
         return res
 
@@ -916,7 +916,7 @@ class Actor(BaseActor):
                 'indexptr': (4 * obj.elems.ind[:-1]).astype(int32),
                 }
         else:
-            raise ImplementationError("This shouldn't happen")
+            raise pf.ImplementationError("This shouldn't happen")
         #print(f"FACES COMPUTED RESULT {res}")
         return res
 
@@ -941,7 +941,7 @@ class Actor(BaseActor):
             elems = np.row_stack([f[i] for f, i in zip(face_ind, edge_sel)])
             #print("EDGES", elems)
         else:
-            raise ImplementationError("This shouldn't happen")
+            raise pf.ImplementationError("This shouldn't happen")
         #print(f"EDGES SHAPE: {elems.shape}")
         return {
             'indices': elems.astype(np.int32),

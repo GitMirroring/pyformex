@@ -54,7 +54,7 @@ def track_decorator(func):
 
     def wrapper(*args, **kw):
         """Wrapper function for a class method."""
-        # print "NOTIF %s %s" % (func.__name__, id(args[0]))
+        # print(f"NOTIF {func.__name__} {id(args[0])}")
         args[0].hits += 1
         return func(*args, **kw)
 
@@ -122,10 +122,7 @@ def track_class_factory(cls, name='', methods=track_methods):
             new_value = track_decorator(value)
             new_dct[key] = new_value
     new_dct['hits'] = 0
-    new_dct['__doc__'] = """Tracked %s class
-
-""" % cls.__name__
-
+    new_dct['__doc__'] = f"Tracked {cls.__name__} class"
     if not name:
         name = 'Tracked' + cls.__name__.capitalize()
     return type(name, (cls,), new_dct)

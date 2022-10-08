@@ -2048,6 +2048,18 @@ def fmtEquation(prop):
     return cmd.out
 
 
+def fmtMass(prop):
+    """Format a MASS command.
+
+    Required:
+
+    - mass: float: mass magnitude
+    - set: name of the element set on which mass is applied
+    """
+    cmd = Command('MASS', elset=prop.name, data=prop.mass)
+    return cmd.out
+
+
 def fmtInertia(prop):
     """Format rotary inertia
 
@@ -3253,7 +3265,7 @@ Script: %s
         prop = self.prop.getProp('', attr=['mass'])
         if prop:
             pf.verbose(2, "Writing masses")
-            fil.write(fmtMassSection(prop))
+            fil.write(fmtMass(prop))
 
         prop = self.prop.getProp('', attr=['inertia'])
         if prop:
@@ -3299,18 +3311,18 @@ Script: %s
 
         prop = self.prop.getProp('', attr=['generalinteraction'])
         if prop:
-                pf.verbose(2, "Writing general contact")
-                fil.write(fmtGeneralContact(prop))
+            pf.verbose(2, "Writing general contact")
+            fil.write(fmtGeneralContact(prop))
 
         prop = self.prop.getProp('', attr=['constraint'])
         if prop:
-                pf.verbose(2, "Writing constraints")
-                fil.write(fmtConstraint(prop))
+            pf.verbose(2, "Writing constraints")
+            fil.write(fmtConstraint(prop))
 
         prop = self.prop.getProp('', attr=['initialcondition'])
         if prop:
-                pf.verbose(2, "Writing initial conditions")
-                fil.write(fmtInitialConditions(prop))
+            pf.verbose(2, "Writing initial conditions")
+            fil.write(fmtInitialConditions(prop))
 
         prop = self.prop.getProp('n', tag=self.initial, attr=['bound'])
         if prop:

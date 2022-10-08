@@ -75,7 +75,7 @@ def show3dzip(fn):
     print("Zip file %s" % fn)
     for f in find3ds(fn):
         print("Extracting %s" % f)
-        utils.zipExtract(fn, f)
+        utils.zipExtract(fn, members=[f])
         show3ds(f)
 
 

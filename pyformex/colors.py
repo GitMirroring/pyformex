@@ -59,7 +59,6 @@ import numpy as np
 
 import pyformex as pf
 import pyformex.arraytools as at
-from collections import OrderedDict
 
 
 def GLcolor(color):
@@ -131,7 +130,7 @@ def GLcolor(color):
             [1.,  0.,  1.]]])
 
     """
-    from pyformex.gui import QtCore, QtGui
+    from pyformex.gui import QtGui
 
     col = color
 
@@ -284,7 +283,7 @@ def luminance(color, gamma=True):
 
     Examples
     --------
-    >>> print(["%0.2f" % luminance(c) for c in ['black','red','green','blue']])
+    >>> print([f"{luminance(c):0.2f}" for c in ['black','red','green','blue']])
     ['0.00', '0.21', '0.72', '0.07']
     >>> print(luminance(np.array([black,red,green,blue])))
     [0.    0.21  0.72  0.07]
@@ -301,7 +300,6 @@ def luminance(color, gamma=True):
 
     R, G, B = color[..., 0], color[..., 1], color[..., 2]
     return 0.2126 * R + 0.7152 * G + 0.0722 * B
-
 
 
 def closestColorName(color):
@@ -348,6 +346,7 @@ def setPalette(colors):
     # Change the palette with a list of colors
     global palette
     palette = dict([(k, GLcolor(k)) for k in colors])
+
 
 # make the PF-colors available as names
 globals().update(PF_colors)

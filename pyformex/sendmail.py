@@ -58,7 +58,6 @@ Distributed under the GNU General Public License, version 3 or later
 """
 
 import os
-import sys
 import smtplib
 import socket
 import getpass

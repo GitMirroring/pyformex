@@ -40,6 +40,7 @@ transformation methods of this class.
 While the user will mostly use the higher level classes, he might occasionally
 find good reason to use the :class:`Coords` class directly as well.
 """
+import re
 
 import numpy as np
 
@@ -54,7 +55,7 @@ __all__ = ['Coords', 'bbox', 'bboxIntersection', 'origin',
 ##   class Coords
 ##
 #########################
-#
+
 
 @utils.pzf_register
 class Coords(np.ndarray):
@@ -191,7 +192,7 @@ class Coords(np.ndarray):
      [0. 1. 0.]]
 
     """
-    # REMOVED from docrstring:
+    # REMOVED from docstring:
 
     # Attributes
     # ----------
@@ -216,7 +217,7 @@ class Coords(np.ndarray):
     #     The Y and Z coordinates of the points as an ndarray with shape
     #     :meth:`pshape()` + (2,).
 
-    _exclude_members_ = ['actor', 'swapaxes' ]
+    _exclude_members_ = ['actor', 'swapaxes']
 
     #
     # TODO
@@ -2215,16 +2216,16 @@ class Coords(np.ndarray):
         cylindrical: similar but without the rfunc and zfunc options.
 
         """
-        if rfunc is None:
-            rfunc = lambda x: 1
-        if zfunc is None:
-            zfunc = lambda x: 1
         f = np.zeros_like(self)
         theta = (scale[1]*angle_spec) * self[..., dir[1]]
         r = scale[0] * rfunc(theta) * self[..., dir[0]]
+        if rfunc is not None:
+            r *= rfunc(theta)
         f[..., 0] = r * np.cos(theta)
         f[..., 1] = r * np.sin(theta)
-        f[..., 2] = scale[2] * zfunc(theta) * self[..., dir[2]]
+        f[..., 2] = scale[2] * self[..., dir[2]]
+        if zfunc is not None:
+            f[..., 2] = zfunc(theta)
         return f
 
 
@@ -2546,7 +2547,6 @@ class Coords(np.ndarray):
         Coords([[ 1.  , 0.  , 0.  ],
                 [ 0.71, 0.71, 0.  ],
                 [-0.  , 1.  , 0.  ]])
-
         """
         if n < 3:
             raise ValueError("n should be at least 3")
@@ -4491,14 +4491,15 @@ def pattern(s, aslist=False):
 
     Returns
     -------
-    Coords or list of ints
+    Coords | list
         The default is to return the generated points as a Coords.
         With ``aslist=True`` however, the points are returned as a list
         of tuples holding 3 integer grid coordinates.
 
     See Also
     --------
-    xpattern
+    xpattern: create a Coords from a pattern and group them into elements
+    fpattern: create a Coords from a pattern with a grouping prefix
 
     Examples
     --------
@@ -4533,7 +4534,7 @@ def pattern(s, aslist=False):
             elif j == 6:
                 z -= 1
             else:
-                raise RuntimeError("Unknown character '%c' in pattern input" % c)
+                raise RuntimeError(f"Invalid character '{c}' in pattern input")
             if i == 1:
                 x += 1
             elif i == 2:
@@ -4557,7 +4558,7 @@ def pattern(s, aslist=False):
             elif i == 9:
                 pass
             else:
-                raise RuntimeError("Unknown character '%c' in pattern input" % c)
+                raise RuntimeError(f"Unknown character '{c}' in pattern input")
         if insert:
             L.append((x, y, z))
         insert = True
@@ -4567,9 +4568,9 @@ def pattern(s, aslist=False):
 
 
 def xpattern(s, nplex=1):
-    """Create a Coords object from a string pattern.
+    """Create a Coords from a string pattern and group them into elements.
 
-    Create a sequence of points using :func:`pattern`, and groups the
+    Creates a sequence of points using :func:`pattern`, and groups the
     points by ``nplex`` to create a Coords with shape ``(-1,nplex,3)``.
 
     Parameters
@@ -4605,9 +4606,116 @@ def xpattern(s, nplex=1):
     """
     x = Coords(pattern(s))
     try:
-        return x.reshape(-1, nplex, 3)
+        x = x.reshape(-1, nplex, 3)
     except Exception:
-        raise ValueError("Could not reshape points list to plexitude {nplex}")
+        raise ValueError(f"Can not reshape {len(x)} points to plexitude {nplex}"
+                         ) from None  # avoids printing numpy exception
+
+    return x
+
+
+# re for fpattern strings
+_re_fpattern = re.compile(r"(((?P<base>([0-9]+|l)):)?(?P<data>.*))")
+
+def fpattern(s, nplex=1):
+    """Create a Coords from a string pattern containing a grouping prefix.
+
+    Create a sequence of points using :func:`pattern`, and group the
+    points as described by the string prefix. The input string is of the
+    form '#:pattern' where # is either a number or 'l', and pattern is a
+    valid input string for :func:`pattern`.
+    The pattern is used to generate a series of points on a regular grid.
+    Then # prefix is then used to create point groups:
+
+    - If # is an int, its value is the plexitude of the point groups
+      to be created by :func:`xpattern`.
+    - If # is an 'l' (line), a first point equal to the origin is added,
+      and then plex-2 elements are created from each point to the next.
+      This is an efficient way to create line elements connected into
+      a polyline. In this case the
+      '/' character in the pattern makes the next point not being
+      connected to the previous and the point thus becomes the start of
+      a new polyline. A '+' in the pattern is equivalent to '/0' and
+      creates a disconnected line starting again from the origin.
+
+    Parameters
+    ----------
+    s: str
+        A string of the form '#:pattern' where # is either an int
+        or 'l', and pattern is a valid input string for :func:`pattern`.
+
+    Returns
+    -------
+    Coords
+        A Coords with shape (-1,nplex,3), where nplex is # if it was an
+        int, or 2 if it was an 'l'.
+
+    Raises
+    ------
+    ValueError
+        If the pattern is invalid, if the prefix is invalid or absent, or
+        if the number of points produced by the pattern is not a multiple
+        of the plexitude specified in the prefix.
+
+    Examples
+    --------
+    Create six points and split them in elements per three.
+
+    >>> print(fpattern('3:.12.34'))
+    [[[0. 0. 0.]
+      [1. 0. 0.]
+      [1. 1. 0.]]
+    <BLANKLINE>
+     [[1. 1. 0.]
+      [0. 1. 0.]
+      [0. 0. 0.]]]
+    >>> fpattern('3:012')
+    Coords([[[0., 0., 0.],
+             [1., 0., 0.],
+             [1., 1., 0.]]])
+    >>> fpattern('l:012')
+    Coords([[[0., 0., 0.],
+             [0., 0., 0.]],
+    <BLANKLINE>
+            [[0., 0., 0.],
+             [1., 0., 0.]],
+    <BLANKLINE>
+            [[1., 0., 0.],
+             [1., 1., 0.]]])
+    >>> fpattern('012')
+    Traceback (most recent call last):
+    ...
+    ValueError: Invalid or missing prefix in fpattern string
+    >>> fpattern('4:012')
+    Traceback (most recent call last):
+    ...
+    ValueError: Can not reshape 3 points to plexitude 4
+    """
+    d = _re_fpattern.match(s).groupdict()
+    base, data = d['base'], d['data']
+    if base is None:
+        raise ValueError("Invalid or missing prefix in fpattern string")
+    elif base == 'l':
+        # The '+' must be handled differently: replace with '/0'
+        data = data.replace('+', '/0')
+        # The '/' must be handled differently in this case !!!
+        # Remove the '/' characters, and remember their positions
+        slashes = []
+        while True:
+            i = data.find('/')
+            if i >= 0:
+                slashes.append(i)
+                data = data[:i] + data[i+1:]
+            else:
+                break
+        data = Coords.concatenate([origin(), pattern(data)])
+        data = np.stack([data[:-1], data[1:]], axis=1)
+        if slashes:
+            keep = at.complement(slashes, data.shape[0])
+            data = data[keep]
+        return Coords(data)
+    else:
+        return xpattern(data, int(base))
 
 
 def align(L, align='|--', offset=(0., 0., 0.)):

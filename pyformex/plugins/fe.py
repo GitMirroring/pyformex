@@ -32,7 +32,6 @@ set of nodal coordinates and one of more sets of elements.
 
 import numpy as np
 
-import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex.coords import Coords
@@ -123,11 +122,11 @@ class FEModel():
         self.cnodes = np.cumsum([0] + nnodes)
         self.celems = np.cumsum([0] + nelems)
         print("Finite Element Model")
-        print("Number of nodes: %s" % self.coords.shape[0])
-        print("Number of elements: %s" % self.celems[-1])
-        print("Number of element groups: %s" % len(nelems))
-        print("Number of elements per group: %s" % nelems)
-        print("Plexitude of each group: %s" % nplex)
+        print(f"Number of nodes: {self.coords.shape[0]}")
+        print(f"Number of elements: {self.celems[-1]}")
+        print(f"Number of element groups: {len(nelems)}")
+        print(f"Number of elements per group: {nelems}")
+        print(f"Plexitude of each group: {nplex}")
 
     def nelems(self):
         """Return the total number of elements in the model."""
@@ -158,7 +157,8 @@ class FEModel():
             A list with the prop array for each of the element groups
             in the model.
         """
-        return [self.prop[i:j] for i,j in zip(self.celems[:-1],self.celems[1:])]
+        return [self.prop[i:j] for i, j in
+                zip(self.celems[:-1], self.celems[1:])]
 
 
     def meshes(self, sel=None):
@@ -184,7 +184,7 @@ class FEModel():
             elist = self.splitElems(sel)[1]
             elems = self.getElems(elist)
             props = self.getProps(elist)
-        return [Mesh(self.coords, e, prop=p) for e,p in zip(elems,props)]
+        return [Mesh(self.coords, e, prop=p) for e, p in zip(elems, props)]
 
 
     def splitElems(self, sel=None):
@@ -316,7 +316,7 @@ class FEModel():
         return oldnew, newold
 
 
-@utils.deprecated_by('fe.mergedModel','fe.FEModel')
+@utils.deprecated_by('fe.mergedModel', 'fe.FEModel')
 def mergedModel(meshes, **kargs):
     """Returns the fe Model obtained from merging individual meshes.
 
@@ -345,16 +345,17 @@ def Model(coords, elems, prop=None, fuse=False, **kargs):
         they need to be given for all the meshes.
     """
     if 'meshes' in kargs:
-        raise ValueError("The use of the 'meshes' argument in fe.Model is forbidden. Use fe.FEModel instead.")
+        raise ValueError("The use of the 'meshes' argument in fe.Model "
+                         "is forbidden. Use fe.FEModel instead.")
 
     if not isinstance(elems, list):
         elems = [elems]
     if not isinstance(coords, Coords):
         coords = Coords(coords)
     elems = [Elems(e, eltype=e.eltype) for e in elems]
-    meshes = [Mesh(coords,e) for e in elems]
-    if prop and not None in prop:
-        meshes = [m.setProp(p) for p in prop]
+    meshes = [Mesh(coords, e) for e in elems]
+    if prop and None not in prop:
+        meshes = [m.setProp(p) for m, p in zip(meshes, prop)]
     return FEModel(meshes, fuse=fuse, **kargs)
 
 

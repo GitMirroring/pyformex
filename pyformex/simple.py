@@ -84,7 +84,7 @@ def randomPoints(n, bbox=[[0., 0., 0.], [1., 1., 1.]]):
     >>> np.asarray(X >= 1.).all(), np.asarray(X <= 2.).all()
     (True, True)
     """
-    bbox = at.checkArray(bbox,(2,3),'f')
+    bbox = at.checkArray(bbox, (2, 3), 'f')
     return Coords(at.randomNoise((n, 3))).scale(bbox[1]-bbox[0]).trl(bbox[0])
 
 
@@ -250,7 +250,7 @@ def Cube(level=2):
         as its 6 faces, as its 12 edges or as its 8 vertices.
     """
     from pyformex.elements import Hex8
-    if not level in range(4):
+    if level not in range(4):
         level = 2
     M = Hex8.toMesh(level)
     return M
@@ -522,7 +522,10 @@ def MoebiusRing(nturns=1, nw=2, nl=30):
     strip = cell.replicm((nl, nw)).translate(1, -0.5*nw)
     a = nturns*180./nl
     torded = strip.map(lambda x, y, z: [x, y*at.cosd(x*a), y*at.sind(x*a)])
-    ring = torded.trl(2, nl/at.pi).scale([360./nl, 1., 1.]).trl(0, -90).cylindrical(dir=[2, 0, 1])
+    ring = torded.trl(2, nl/at.pi)\
+                 .scale([360./nl, 1., 1.])\
+                 .trl(0, -90)\
+                 .cylindrical(dir=[2, 0, 1])
     return ring.toMesh()
 
 

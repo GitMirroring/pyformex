@@ -27,13 +27,9 @@
 """A simple Database class
 
 """
-
-import copy
 import json
-from collections import defaultdict
 
 import pyformex as pf
-from pyformex import Path
 from pyformex.mydict import Dict
 
 
@@ -178,10 +174,10 @@ class Database(dict):
             },
         ...
         """
-        with open(filename,'r') as fil:
+        with open(filename, 'r') as fil:
             contents = json.load(fil)
             header = contents.pop(0)
-            if header.get('format',None) != Database.format:
+            if header.get('format', None) != Database.format:
                 raise ValueError(
                     f"{filename} is not a pyFormex Database file")
             self.add(contents, key=header['key'])

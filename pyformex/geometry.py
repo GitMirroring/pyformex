@@ -51,15 +51,16 @@ def _coords_property1(funcname):
     This is NOT a decorator function.
     It would be good to make it into a decorator though.
     """
-    doc ="""Return the ``%s`` property of the ``coords`` attribute of the Geometry object.
+    doc = f"""Return the `{funcname}` property of the `coords` attribute of the Geometry object.
 
-    See :attr:`coords.Coords.%s` for details.
-    """ % (funcname, funcname)
+    See :attr:`coords.Coords.{funcname}` for details.
+    """
     return property(lambda s: getattr(s.coords, funcname), doc=doc)
 
 def _coords_transform(func):
     """Perform a transformation on the .coords attribute of the object."""
     coords_func = getattr(Coords, func.__name__)
+
     def newf(self, *args, **kargs):
         return self._set_coords(coords_func(self.coords, *args, **kargs))
     newf.__name__ = func.__name__
@@ -72,6 +73,7 @@ def _coords_transform(func):
 def _coords_method(func):
     """Call a method on the .coords attribute of the object."""
     coords_func = getattr(Coords, func.__name__)
+
     def newf(self, *args, **kargs):
         return coords_func(self.coords, *args, **kargs)
     newf.__name__ = func.__name__
@@ -391,8 +393,8 @@ class Geometry(ABC):
         """Return a short string representation about the object
 
         """
-        return "Geometry: coords shape = %s; level = %s" % (
-            self.coords.shape, self.level())
+        return (f"Geometry: coords shape = {self.coords.shape}; "
+                f"level = {self.level()}")
 
 
     @_coords_method
@@ -997,8 +999,7 @@ class Geometry(ABC):
     def clip(self, sel):
         """Return a Geometry only containing the selected elements.
 
-        This is equivalent with :meth:`select` but having ``compact=True``
-        as default.
+        This is equivalent to :meth:`select` with ``compact=True``.
 
         See Also
         --------
@@ -1006,22 +1007,19 @@ class Geometry(ABC):
         cclip: The complement of clip, returning all but the selected elements.
 
         """
-        utils.warn("warn_clip_changed")
         return self.select(sel, compact=True)
 
 
     def cclip(self, sel):
         """Return a Geometry with the selected elements removed.
 
-        This is equivalent with :meth:`select` but having ``compact=True``
-        as default.
+        This is equivalent to :meth:`select` with ``compact=True``.
 
         See Also
         --------
         cselect: Return a Geometry with only the selected elements.
         clip: The complement of cclip, returning only the selected elements.
         """
-        utils.warn("warn_clip_changed")
         return self.cselect(sel, compact=True)
 
 

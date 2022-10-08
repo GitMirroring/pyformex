@@ -53,7 +53,7 @@ def run():
     S = S1.gts_set(S2, 'a', prop=[1,1,6,6], verbose=True)
 
     # Collect everything in a nice dialog to present
-    result = OrderedDict(zip(
+    result = dict(zip(
         ['s1 && s2', 's1', 's2', 's1 in s2', 's1 out s2', 's2 in s1',
          's2 out s1', 's1 + s2', 's1 * s2', 's1 - s2', 's2 - s1', 'symdiff'],
         [S1 + S2, S1, S2] + S))

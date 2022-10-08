@@ -51,10 +51,12 @@ class IsotropicElasticity(object):
        E, G, nu, K, lmbda, mu, D
     """
 
-    def __init__(self, E=None, G=None, nu=None, K=None, lmbda=None, mu=None, D=None):
+    def __init__(self, E=None, G=None, nu=None, K=None, lmbda=None, mu=None,
+                 D=None):
 
         # convert None values to float
-        E, G, nu, K, lmbda, mu, D = [float(var) if var is not None else None for var in  [E, G, nu, K, lmbda, mu, D]]
+        E, G, nu, K, lmbda, mu, D = [float(var) if var is not None else None
+                                     for var in (E, G, nu, K, lmbda, mu, D)]
 
         if G is None and mu is not None:
             G = mu
@@ -86,7 +88,8 @@ class IsotropicElasticity(object):
             if nu is not None:
                 E = 2.*G*(1.+nu)
 
-        # After setting the young modulus E computes G only the few checks below are needed
+        # After setting the young modulus E computes G
+        # only the few checks below are needed
         if lmbda is not None:
             R = (E**2.+9.*lmbda**2.+2.*E*lmbda)**0.5
             G = (E-3.*lmbda+R)/4.
@@ -130,7 +133,8 @@ class IsotropicElasticity(object):
         return self._G
 
     def __str__(self):
-        return "E = %s; G=mu=%s; nu=%s; K=%s; lmbda=%s; D=%s" % (self.E, self.G, self.nu, self.K, self.lmbda, self.D)
+        return (f"E={self.E}; G=mu={self.G}; nu={self.nu}; "
+                f"K={self.K}; lmbda={self.lmbda}; D={self.D}")
 
 
 class UniaxialStrain(object):
@@ -165,9 +169,9 @@ class UniaxialStrain(object):
         elif type == 'log':
             data = np.exp(data)
         elif type == 'green':
-            data = sqrt(2*data + 1.)
+            data = np.sqrt(2*data + 1.)
         elif type == 'almansi':
-            data = 1. / sqrt(1. - 2*data)
+            data = 1. / np.sqrt(1. - 2*data)
         elif type != 'stretch':
             raise ValueError("Invalid strain type: %s" % type)
 
@@ -254,80 +258,105 @@ class UniaxialStress(object):
 def smoothAmp(a, n=50):
     """ Compute a single abaqus smooth amplitude.
 
-    Parameters:
-    -`a`: arraylike of floats of shape(2,2) storing  initial and final amplitudes/time pairs
-    -`n`: int. number of of intervals for the time variable
+    Parameters
+    ----------
+    a: :term:`array_like` (2,2)
+        Initial and final (amplitude,time) pairs
+    n: int
+        Number of intervals for the time variable
     """
-
-    tc=np.linspace(a[0, 0], a[1, 0], n)
-    eps=(tc-a[0, 0])/ (a[1, 0]-a[0, 0])
-    amp= a[0, 1] + (a[1, 1]-a[0, 1]) *  eps**3 * (10.-15.*eps+6.*eps**2.)
+    tc = np.linspace(a[0, 0], a[1, 0], n)
+    eps = (tc-a[0, 0])/ (a[1, 0]-a[0, 0])
+    amp = a[0, 1] + (a[1, 1]-a[0, 1]) * eps**3 * (10.-15.*eps+6.*eps**2.)
     return np.column_stack([tc, amp])
 
 
 def ampSequence(a, n=100, f=smoothAmp):
-    """ Compute a final amplitude from a sequence of amplitudes.
+    """Compute a final amplitude from a sequence of amplitudes.
 
-    Parameters:
-    -`a`: arraylike of floats. every row is a pair of subsequent initial and final amplitudes/time value
-    -`n`: int. number of of intervals for the time variable
-    -`f`: function of the amplitude
+    Parameters
+    ----------
+    a: :term:`array_like` (namp,2)
+        Every row is a pair of subsequent (amplitude,time) values
+    n: int
+        Number of of intervals for the time variable
+    f: callable
+        Amplitude function
     """
-
-    amp= np.empty((0, 2))
-    for i  in range(len(a)-1):
-        amp=np.concatenate([amp, f(a[i:i+2], n=n)], axis=0)
+    amp = np.empty((0, 2))
+    for i in range(len(a)-1):
+        amp = np.concatenate([amp, f(a[i:i+2], n=n)], axis=0)
     return amp
 
 
 def transverseShear(E, nu, c, type='generalized'):
     """ Compute the shear stiffness for beam and shell element theory
-    for a homogeneous beams/shells made of a linear, orthotropic elastic material.
 
-    Parameters:
+    For homogeneous beams/shells made of a linear, orthotropic elastic material.
 
-    -`E`: float or arraylike of shape (2,). Elastic modulus in the two directions.
-        If float the values in each directions are considerd the same.
-    -`nu`: float. Poisson modulus
-    -`c`: float. Characteristic dimension. For beam elements is the cross-
-        sectional area, for shell elements is the thickness of the element
-    -`type`: str. Can assume value 'shell' or one of the allowed beam cross
-        section names as defined in abaqus.
+    Parameters
+    ----------
+    E: float (1 or 2)
+        Elastic modulus in the one or two directions. If only one given,
+        the values in each directions are taken the same.
+    nu: float
+        Poisson modulus
+    c: float
+        Characteristic dimension. For beam elements it is the cross-
+        sectional area, for shell elements the thickness of the element.
+    type: str
+        Either 'shell' or one of the allowed beam cross section names as
+        defined in abaqus.
 
-    Return a list of 3 values for the transverse shear. If `type` == 'shell' returns a list
-    [shear stiffness in the 1st direction, shear stiffness in the 2nd direction,coupling term ]
-    where the coupling term is assumed to be 0. In all the other cases refers to beam
-    sections and returns a list [shear stiffness, shear stiffness,  slenderness compensation factor ]
-    (See abaqus documentation for meanings and usage).
+    Returns
+    -------
+    list
+        A list of 3 values for the transverse shear.
+        For `type` == 'shell':
+
+            - shear stiffness in the 1st direction,
+            - shear stiffness in the 2nd direction,
+            - coupling term, assumed to be 0.
+
+        In all other cases (beam sections):
+
+            - shear stiffness,
+            - shear stiffness,
+            - slenderness compensation factor
+
+    See abaqus documentation for meanings and usage.
     """
-    k = {'arbitrary': 1.0,\
-        'box': 0.44,\
-        'circular': 0.89,\
-        'elbow': 0.85,\
-        'generalized': 1.0,\
-        'hexagonal': 0.53,\
-        'i': 0.44,\
-        't': 0.44,\
-        'l': 1.0,\
-        'meshed': 1.0,\
-        'nonlinear': 1.0,\
-        'pipe': 0.53,\
-        'rectangular': 0.85,\
-        'thick pipe1': 0.53,\
-        'thick pipe2': 0.89,\
-        'trapezoidal': 0.822,\
-        'shell': 5/6.}
+    k = {
+        'arbitrary': 1.0,
+        'box': 0.44,
+        'circular': 0.89,
+        'elbow': 0.85,
+        'generalized': 1.0,
+        'hexagonal': 0.53,
+        'i': 0.44,
+        't': 0.44,
+        'l': 1.0,
+        'meshed': 1.0,
+        'nonlinear': 1.0,
+        'pipe': 0.53,
+        'rectangular': 0.85,
+        'thick pipe1': 0.53,
+        'thick pipe2': 0.89,
+        'trapezoidal': 0.822,
+        'shell': 5/6.,
+    }
 
     if np.asarray(E).size == 1:
         E = [E, E]
 
     sh = []
-    for  em in E:
+    for em in E:
         G = IsotropicElasticity(E=em, nu=nu).G
         sh.append(k[type]*c*G)  # Actual transverse shear stiffness
 
     if type != 'shell':
-        sh.append(k[type]/(2.*(1.+nu)))  # default slenderness compensation factor, has sense only for beam elements
+        # default slenderness compensation factor is only for beam elements
+        sh.append(k[type]/(2.*(1.+nu)))
     else:
         sh.append(0.)
     return sh

@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Interface with Abaqus/Calculix FE input files (.inp).
 
 Attributes
@@ -37,7 +36,7 @@ skip_unknown_eltype: bool
 import re
 import numpy as np
 from pyformex import Path
-from pyformex import utils
+from pyformex import arraytools as at
 
 _re_eltypeB = re.compile(r"^(?P<type>B)(?P<ndim>[23])(?P<degree>\d)?(?P<mod>(OS)?H*)$")
 _re_eltype = re.compile(r"^(?P<type>[A-Z]+)(?P<ndim>[23]D)?(?P<nplex>\d+)?(?P<mod>[HIMRSW]*)$")
@@ -93,7 +92,7 @@ abq_elems = [
     'T3D2', 'T3D2H', 'T3D3', 'T3D3H',
     'R2D2', 'RB2D2', 'RB3D2', 'R3D3', 'R3D4',
     'RAX2',
-    ]
+]
 
 ccx_elems = [
     'B31', 'B32', 'B32R',
@@ -119,18 +118,18 @@ ccx_elems = [
 # Fill these in for unknown eltypes to make them recognized
 fixed_nplex = {
     'MASS': 1,
-    }
+}
 
 # Default pyFormex element types
 # The base key is nplex. the secondary key is the ndim
 pyf_eltypes = {
-    1:  'point',
-    2:  'line2',
-    3:  'tri3',
-    4:  {2: 'quad4', 3: 'tet4'},
-    6:  {2: '', 3: 'wedge6'},
-    8:  {2: 'quad8', 3: 'hex8'},
-    9:  'quad9',
+    1: 'point',
+    2: 'line2',
+    3: 'tri3',
+    4: {2: 'quad4', 3: 'tet4'},
+    6: {2: '', 3: 'wedge6'},
+    8: {2: 'quad8', 3: 'hex8'},
+    9: 'quad9',
     10: 'tet10',
     15: '',
     20: 'hex20',
@@ -164,8 +163,8 @@ def abq_eltype(eltype):
         elif d['type'] == 'FRAME':
             nplex = 2
         elif d['type'] in ['SPRINGA', 'DASHPOTA']:
-            nplex = (1,2)
-            d['pyf'] = {1: 'point', 2:'line2'}
+            nplex = (1, 2)
+            d['pyf'] = {1: 'point', 2: 'line2'}
         else:
             if d['nplex'] is not None:
                 nplex = int(d['nplex'])
@@ -206,13 +205,13 @@ known_eltypes = {
                   'T', 'B', 'RB', 'RAX',
                   ]},
     3: {'line3': ['B', ],
-        'tri3':  ['M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ]},
+        'tri3': ['M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ]},
     4: {'quad4': ['M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ],
-        'tet4':  ['C', ]},
-    6: {'':  ['M', 'CPS', 'CPE', 'CPEG', 'SFM', ],
+        'tet4': ['C', ]},
+    6: {'': ['M', 'CPS', 'CPE', 'CPEG', 'SFM', ],
         'wedge6': ['C', ]},
     8: {'quad8': ['M', 'CPS', 'CPE', 'CPEG', 'CAX', 'S', 'SFM', ],
-        'hex8':  ['C', ]},
+        'hex8': ['C', ]},
     9: {'quad9': ['M', 'S']},
     10: {'tet10': ['C', ]},
     15: {'': ['C', ]},
@@ -229,7 +228,7 @@ def print_catalog(short=False):
             else:
                 print(f"Eltype {el} = {d}")
         else:
-            print("No match: %s" % el)
+            print(f"No match: {el}")
 
 #
 #  TODO: S?R5 elements are scanned wrongly
@@ -237,6 +236,7 @@ def print_catalog(short=False):
 
 class InpModel(object):
     pass
+
 
 model = None
 system = None
@@ -249,7 +249,7 @@ datadir = None
 def startPart(name):
     """Start a new part."""
     global part
-    print("Start part %s" % name)
+    print(f"Start part {name}")
     model.parts.append({'name': name})
     part = model.parts[-1]
 
@@ -306,7 +306,7 @@ def _do_SYSTEM(opts, data):
     if B is None:
         r = None
     else:
-        r = rotmat(array([A, B, C]))
+        r = at.rotmat(np.array([A, B, C]))
     system = (t, r)
 
 
@@ -314,22 +314,23 @@ def _do_NODE(opts, data):
     """Read the nodal data"""
     print(f"NODES: {len(data)}")
     nnodes = len(data)
-    print("Read %s nodes" % nnodes)
+    print(f"Read {nnodes} nodes")
     ndata = len(data[0].split())
     if isinstance(datadir, Path):
-        filename = datadir / '%s-NODE.data'%part['name']
+        filename = datadir / f"{part['name']}-NODE.data"
         print(f"Write nodes to {filename}")
         with open(filename, 'w') as f:
             f.write(',\n'.join(data))
     data = ','.join(data)
-    x = np.fromstring(data, dtype=np.float32, count=ndata*nnodes, sep=',').reshape(-1, ndata)
+    x = np.fromstring(data, dtype=np.float32, count=ndata*nnodes,
+                      sep=',').reshape(-1, ndata)
     nodid = x[:, 0].astype(np.int32)
     coords = x[:, 1:]
 
     if system:
         t, r = system
         if r is not None:
-            coords = dot(coords, r)
+            coords = np.dot(coords, r)
         coords += t
 
     if 'coords' in part:
@@ -391,10 +392,11 @@ def _do_ELEMENT(opts, data):
             # add extranodes for elements missing them
             missing = ncomma - np.asarray([d.count(',') for d in data])
             if (missing > 0).any():
-                data = [d if c <= 0 else d+', -1'*c for c,d in zip(missing,data)]
+                data = [d if c <= 0 else d + ', -1'*c
+                        for c, d in zip(missing, data)]
                 print("Added missing extra nodes")
         if isinstance(datadir, Path):
-            elemfile = datadir / '%s-ELEMENT.data'%part['name']
+            elemfile = datadir / f"{part['name']}-ELEMENT.data"
             with open(elemfile, 'w') as f:
                 f.write(',\n'.join(data))
         e = np.fromstring(','.join(data), dtype=np.int32, count=ndata*nelems,
@@ -414,7 +416,7 @@ def endCommand(cmd, opts, data):
     if func in globals():
         globals()[func](opts, data)
     else:
-        log.write("Don't know how to handle keyword '%s'\n" % cmd)
+        log.write(f"Don't know how to handle keyword '{cmd}'\n")
 
 
 #  TODO: Add a abaqus/calculix flavour argument
@@ -465,7 +467,7 @@ def readInpFile(fn, tempdir=None):
     model = InpModel()
     model.parts = []
     startPart('DEFAULT')
-    cmd = ''
+    cmd, opts = '', None
     if tempdir is None:
         datadir = None
     else:
@@ -491,7 +493,7 @@ def readInpFile(fn, tempdir=None):
                     if line[1] != '*':
                         data = []
                         cmd, opts = readCommand(line[1:])
-                        log.write("Keyword %s; Options %s\n" % (cmd, opts))
+                        log.write(f"Keyword {cmd}; Options {opts}\n")
                         data_cont = False
                 else:
                     line = line.strip()
@@ -501,7 +503,7 @@ def readInpFile(fn, tempdir=None):
                         data.append(line)
                     data_cont = line.endswith(',')
 
-    print("Number of parts in model: %s" % len(model.parts))
+    print(f"Number of parts in model: {len(model.parts)}")
     return model
 
 

@@ -435,10 +435,12 @@ def seeding3zones(nseeds=[10, 10], zonesizes=[0.3, 0.3]):
 def drawLongitudinalSeeding(H, at):
     for i, j in zip([0, 2, 4], range(3)):  # semibranch,at
         l0=H[i][0].subPoints(10)  # 0,2,4,napproxlong
-        draw(divPolyLine(l0, at[j][0]), color='green', marksize=7, flat=True, alpha=1)
-        draw(divPolyLine(l0, at[j][1]), color='yellow', marksize=7, flat=True, alpha=1)
-        draw(divPolyLine(l0, at[j][2]), color='red', marksize=7, flat=True, alpha=1)
+        SA = [draw(
+            divPolyLine(l0, at[j][i]), color=c, marksize=7, flat=True, alpha=1)
+              for i,c in ((0, 'green'), (1, 'yellow'), (2, 'red'))]
     zoomAll()
+    return SA
+
 
 dialog = None
 SA = None
@@ -701,7 +703,7 @@ def writeMeshFile():
         print("Exporting surface model to %s (%s)" % (fn, ftype))
         with busyCursor():
             if ftype == 'pgf':
-                writeGeomFile(fn, [cfdmesh], sep=' ', mode='w', shortlines=False)
+                writeGeometry(fn, [cfdmesh], sep=' ', mode='w', shortlines=False)
             if ftype == 'inp':
                 from pyformex.plugins.fe_abq import exportMesh
                 exportMesh(fn, cfdmesh, 'C3D8R')
@@ -982,10 +984,12 @@ def drawAll():
 #############################################################################
 ######### Create a menu with interactive tasks #############
 
+stepwise = False
+
 def nextStep(msg):
     global stepwise
     if stepwise:
-        ans = ask(msg, ['Quit', 'Continue', 'Step'], align='--')
+        ans = ask(msg, ['Quit', 'Continue', 'Step'])
         if ans == 'Continue':
             stepwise = False
         return ans != 'Quit'

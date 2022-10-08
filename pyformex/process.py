@@ -88,7 +88,7 @@ class DoneProcess(subprocess.CompletedProcess):
         """
         s = super().__repr__()
         i = s.rfind(')')
-        s = [ s[:i], s[i:] ]
+        s = [s[:i], s[i:]]
         if self.failed:
             s.insert(-1, f", failed={self.failed!r}")
         if self.timedout:
@@ -112,7 +112,7 @@ class DoneProcess(subprocess.CompletedProcess):
         """
         s = f"DoneProcess report\nargs: {self.args}\n"
         if self.failed:
-            s += f"Command failed to run!\n"
+            s += "Command failed to run!\n"
         s += f"returncode: {self.returncode}\n"
         for atr in ['stdout', 'stderr']:
             val = getattr(self, atr)
@@ -285,9 +285,9 @@ def run(args, *, input=None, capture_output=True, timeout=None,
 
     try:
         P = subprocess.Popen(args, **kargs)
-    except:
+    except Exception as e:
         if check:
-            raise
+            raise e
         return DoneProcess(args, 127, failed=True)
 
     if not wait:
@@ -303,10 +303,10 @@ def run(args, *, input=None, capture_output=True, timeout=None,
             stdout, stderr = P.communicate()
             return DoneProcess(args, -1, stdout=stdout, stderr=stderr,
                                timedout=True)
-        except :
+        except Exception as e:
             # Unexpected error
             P.kill()
-            raise
+            raise e
         retcode = P.poll()
         if retcode and check:
             raise subprocess.CalledProcessError(

@@ -253,7 +253,7 @@ def writeNEU(filename, M, bcsets={}, heading=None):
     ncoords = M.ncoords()
     nelems = M.nelems()
     if nplex != M.nplex():
-        raise ImplementationError("Non-matching plexitude!")
+        raise pf.ImplementationError("Non-matching plexitude!")
     if elname in neu_pyf_order:
         order = at.inverseUniqueIndex(neu_pyf_order[elname])
         elems = M.elems[:, order]

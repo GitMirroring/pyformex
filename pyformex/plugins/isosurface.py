@@ -27,14 +27,12 @@
 #
 """Isosurface: surface reconstruction algorithms
 
-This module contains the marching cube algorithm.
-
-Some of the code is based on the example by Paul Bourke from
-http://paulbourke.net/geometry/polygonise/
+This module contains
 
 """
-
 import numpy as np
+
+from pyformex.lib import misc
 from pyformex.multi import multitask, cpu_count, splitar
 
 
@@ -54,12 +52,23 @@ def isosurface(data, level, nproc=-1, tet=0):
         this may be used to speed up the processing. If <= 0 , the number of
         processes will be set equal to the number of available processors,
         to achieve a maximal speedup.
+    tet: int
+        If zero (default), a marching cubes algiorithm is used. If nonzero,
+        a marching tetrahedrons algorithm is used. The latter is slower and
+        produces a lot more triangles, but results in a smoother surface.
+        The tetraeders algorithm is currently only available in the compiled
+        pyFormex library.
 
     Returns
     -------
     array:
         An (ntr,3,3) float array defining the triangles of the isosurface.
         The result may be empty (if level is outside the data range).
+
+    Notes
+    -----
+    Currently only a marching cubes algorithm is used. Marching tetraeders
+    is not implemented yet.
     """
     if nproc is None:
         nproc = -1
@@ -68,7 +77,6 @@ def isosurface(data, level, nproc=-1, tet=0):
 
     if nproc == 1:
         # Perform single process isosurface (accelerated)
-        from pyformex.lib import misc
         data = data.astype(np.float32)
         level = np.float32(level)
         tri = misc.isosurface(data, level, tet)

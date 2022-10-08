@@ -145,8 +145,7 @@ class Tensor(np.ndarray):
         if obj is None:
             return
         self.cs = getattr(obj, 'cs', CoordSys())
-        # currently no new attributes defined in __new__
-        # self._newattr = getattr(obj, '_newattr', None)
+
 
     @property
     def xx(self):
@@ -310,6 +309,20 @@ class Inertia(Tensor):
         ar.mass = float(mass)
         ar.ctr = Coords(at.checkArray(ctr, shape=(3,), kind='f'))
         return ar
+
+
+    def __array_finalize__(self, obj):
+        """Finalize the new inertia object.
+
+        When a class is derived from numpy.ndarray and the constructor (the
+        :meth:`__new__` method) defines new attributes, these atttributes
+        need to be reset in this method.
+        """
+        if obj is None:
+            return
+        super().__array_finalize__(obj)
+        self.mass = getattr(obj, 'mass', None)
+        self.ctr = getattr(obj, 'ctr', None)
 
 
     def translate(self, trl, toG=False):

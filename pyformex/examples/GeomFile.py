@@ -28,8 +28,6 @@
 
 Test the GeomFile export and import
 """
-
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry']
@@ -43,7 +41,7 @@ def run():
 
     colormode = [None, 'Single', 'Face', 'Full']
     n = len(colormode)
-    obj = OrderedDict({})
+    obj = {}
     layout(2*n, 4)
     for vp, color in enumerate(colormode):
         viewport(vp)

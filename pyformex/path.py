@@ -222,6 +222,12 @@ class Path(str):
     The collapsing of double dots is different from the :mod:`pathlib` behavior.
     Our Path class follows the :func:`os.path.normpath` behavior here.
 
+    Empty string and no arguments create a Path to the current directory:
+
+    >>> Path('')
+    Path('.')
+    >>> Path()
+    Path('.')
 
     **Operators**:
     The slash operator helps create child paths, similarly to
@@ -323,7 +329,9 @@ class Path(str):
     >>> Path('/var/run').is_symlink()
     True
     """
-
+    # This is here to avoid double index (we have explicit Attribute above
+    # Maybe define a property/setter with that doc and the remove this
+    _exclude_members_ = ['sortkey']
     sortkey = hsortkey
 
     # @property
@@ -336,11 +344,13 @@ class Path(str):
     #     _sortkey = key
 
 
-    def __new__(self, *args):
+    def __new__(clas, *args):
         """Create a new Path instance"""
         if len(args) == 1 and isinstance(args[0], Path):
             return args[0]
-        return str.__new__(self, os.path.normpath(os.path.join(*args)))
+        if len(args) == 0:
+            args = ['']
+        return str.__new__(clas, os.path.normpath(os.path.join(*args)))
 
     def __truediv__(self, component):
         """Defines / operator for joining path components"""
@@ -590,7 +600,7 @@ class Path(str):
 
         A bad symlink is a symlink that points to a non-existing file
         """
-        return os.path.islink(self) and not os.path.exists(self.real())
+        return os.path.islink(self) and not os.path.exists(self.resolve())
 
     def is_absolute(self):
         """Return True if the Path is absolute.
@@ -866,7 +876,7 @@ class Path(str):
             if exist_ok and self.resolve().is_dir():
                 self.chmod(mode)
             else:
-                raise ValueError("%r exists already" % self)
+                raise ValueError(f"{self!r} exists already")
         else:
             if parents:
                 os.makedirs(self, mode)

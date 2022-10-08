@@ -36,7 +36,6 @@ from gettext import gettext as _
 import pyformex as pf
 from pyformex import utils
 from pyformex import script
-from collections import OrderedDict
 
 from pyformex.gui import QtGui, QtCore, QtWidgets, Signal, QPixmap
 
@@ -73,7 +72,7 @@ class BaseMenu(object):
         self._title = title
         pf.debug("Creating menu %s" % title, pf.DEBUG.MENU)
         self.parent = parent
-        self.separators = OrderedDict()
+        self.separators = {}
         self._actions_ = []
         self._submenus_ = []
         if items:
@@ -423,7 +422,8 @@ class ActionList(object):
     connected to this signal to act dependent on the string value.
     """
 
-    def __init__(self, actions=[], function=None, menu=None, toolbar=None, icons=None, text=None):
+    def __init__(self, actions=[], function=None, menu=None, toolbar=None,
+                 icons=None, text=None):
         """Create an new action list, empty by default.
 
         A list of strings can be passed to initialize the actions.
@@ -436,7 +436,7 @@ class ActionList(object):
         action names. Icons will be taken from the installed icon directory.
         If you want to specify other icons, use the add() method.
         """
-        self.actions = OrderedDict()
+        self.actions = {}
         self.function = function
         self.menu = menu
         self.toolbar = toolbar

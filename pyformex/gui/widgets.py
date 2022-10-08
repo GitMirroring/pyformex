@@ -44,7 +44,10 @@ from pyformex.gui import image
 from pyformex.path import Path
 from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
 from pyformex.mydict import Dict
-from pyformex.exceptions import ValidationError
+
+class ValidationError(Exception):
+    """Raised in input fields that do not have an acceptable value."""
+    pass
 
 # timeout value for all widgets providing timeout feature
 #  (currently: Dialog, MessageBox)

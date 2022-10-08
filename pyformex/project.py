@@ -24,13 +24,10 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """project.py
 
 Functions for managing a project in pyFormex.
 """
-
-import sys
 import gzip
 import pickle
 import importlib

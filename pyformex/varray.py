@@ -294,7 +294,7 @@ class Varray(object):
         else:
             # A 2-d int array or a nested list was specified
             # remove the negative elements
-            data = [ np.array(row) for row in data ]
+            data = [np.array(row) for row in data]
             data = [row[row >= 0] for row in data]
             rowlen = [len(row) for row in data]
             ind = at.cumsum0(rowlen)
@@ -340,7 +340,7 @@ class Varray(object):
         if len(l) > 0:
             return l.min(), l.max()
         else:
-            return 0,0
+            return 0, 0
 
     @property
     def minwidth(self):
@@ -410,6 +410,9 @@ class Varray(object):
         if i < 0:
             i += self.nrows
         return self.data[self.ind[i]:self.ind[i + 1]]
+
+
+    __getitem__ = row
 
 
     def rowslice(self, i):
@@ -511,9 +514,6 @@ class Varray(object):
         return i, j
 
 
-    __getitem__ = row
-
-
     def __setitem__(self, i, data):
         """Set the data for the row i.
 
@@ -546,14 +546,6 @@ class Varray(object):
         if i < 0:
             i += self.nrows
         self.data[self.ind[i]:self.ind[i + 1]] = data
-
-
-    def row(self, i):
-        """Return the data for row i
-
-        This returns self[i].
-        """
-        return self[i]
 
 
     def setRow(self, i, data):
@@ -697,7 +689,6 @@ class Varray(object):
                [2, 2],
                [3, 1]])
         """
-        #return np.column_stack([self.rowindex(sel), self.colindex(sel)])
         return np.row_stack([self.index2d(i) for i in self.index(sel)])
 
 
@@ -1035,8 +1026,8 @@ class Varray(object):
         lengths = [a.size for a in arrays]
         offsets = at.cumsum0(lengths)
         data = np.concatenate([a.flat for a in arrays])
-        indices = np.concatenate([i + o for i,o in zip(indices, offsets)])
-        return Varray(data,indices)
+        indices = np.concatenate([i + o for i, o in zip(indices, offsets)])
+        return Varray(data, indices)
 
 
 def graphColors(adj):
@@ -1073,7 +1064,7 @@ def graphColors(adj):
             for j in adj[i]:
                 if colors[j] == color:
                     break
-            else: #no break
+            else:  # no break
                 colors[i] = color
                 break
     return colors

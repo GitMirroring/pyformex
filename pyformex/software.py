@@ -35,7 +35,6 @@ import sys
 import importlib
 import re
 import operator
-import json
 from distutils.version import LooseVersion as SaneVersion
 
 import pyformex as pf
@@ -135,10 +134,11 @@ class Software():
             raise ValueError(f"A {self.__class__.__name__} "
                              f"with name '{name}' is already registered")
         self.name = name
-        self.version = None
+        self._version = None
         self.__class__.register[name] = self
 
 
+    @property
     def version(self):
         """Return the version of the software, if installed.
 
@@ -152,9 +152,13 @@ class Software():
             The version of the software, or an empty string if the software
             can not be detected.
         """
-        if self.version is None:
+        if self._version is None:
             self.detect()
-        return self.version
+        return self._version
+
+    @version.setter
+    def version(self, value):
+        self._version = value
 
 
     def detect(self, version='', fatal=False, quiet=False):
@@ -194,8 +198,7 @@ class Software():
                 pf.debug(f"ALAS! I could not find {self.__class__.__name__} "
                          f"'{self.name}' on your system", pf.DEBUG.DETECT)
             if fatal:
-                from pyformex.exceptions import RequirementsError
-                raise RequirementsError(
+                raise pf.RequirementsError(
                     f"""\
                     A required {self.__class__.__name__} was not found:
                     {self.name}
@@ -238,7 +241,7 @@ class Software():
             as value.
         """
         return dict([(k, clas.register[k].version) for k in
-                clas.register if all or clas.register[k].version])
+                     clas.register if all or clas.register[k].version])
 
 
     @classmethod
@@ -356,7 +359,7 @@ class Module(Software):
     >>> np = Module('numpy')
     >>> pil = Module('pil', modname='PIL', attr='VERSION')
     >>> Module.print_all()
-      numpy (** Not Found **)
+      numpy (1...)
       pil (** Not Found **)
     >>> SaneVersion(Module.has('numpy')) >= SaneVersion('1.16')
     True

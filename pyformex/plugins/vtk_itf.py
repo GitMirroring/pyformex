@@ -986,7 +986,7 @@ def _vtkSurfacePlanes(self):
     """ Convert a convex closed manifold surface into vtkPlanes"""
     if self.isClosedManifold() and self.isConvexManifold():
         raise warning('The input should be a convex closed manifold TriSurface. Results may be incorrect.')
-    return _vtkPlanes(p=self.centroids(), n=self.ndt ormals())
+    return _vtkPlanes(p=self.centroids(), n=self.normals())
 
 
 def _vtkSphere(c, r):

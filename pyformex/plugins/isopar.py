@@ -124,7 +124,9 @@ def exponents(n, layout='lag'):
     layout = layout[:3]
     if layout in ['tri', 'ser']:
         if not (n == n[0]).all():
-            raise RuntimeError("For triangular and serendipity grids, all axes should have the same number of points")
+            raise RuntimeError(
+                "For triangular and serendipity grids, all axes should "
+                "have the same number of points")
 
     # First create the full lagrangian set
     exp = np.indices(n+1).transpose().reshape(-1, ndim)
@@ -196,7 +198,7 @@ class Isopar(object):
     # Store the interpolation polynomials corresponding with
     # some element
     isodata = {
-        }
+    }
 
     isodata_alias = {
         'line2': 'lag-1',
@@ -218,7 +220,7 @@ class Isopar(object):
         'hex27': 'lag-2-2-2',
         'hex36': 'lag-2-2-3',
         'hex64': 'lag-3-3-3',
-        }
+    }
 
     def __init__(self, eltype, coords, oldcoords):
         """Create an isoparametric transformation.

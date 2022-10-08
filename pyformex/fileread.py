@@ -30,7 +30,6 @@
 This module defines basic routines to read geometrical data
 from a file and the specialized importers to read files in a number of
 well known standardized formats.
-
 """
 import re
 import numpy as np
@@ -135,6 +134,7 @@ def readOFF(filename):
     from pyformex.polygons import Polygons
     filename = Path(filename)
     pf.verbose(1, f"Read OFF file {filename.absolute()}")
+
     class STAGE():
         INIT, HEADER, COORDS, ELEMS, EDGES = range(5)
 
@@ -168,7 +168,7 @@ def readOFF(filename):
                 pf.verbose(2, f"  {nnodes} vertices, {nelems} faces, {nedges} edges")
                 stage += 1
                 # Prepare for reading nodes
-                coords = np.empty((nnodes,3), dtype=at.Float)
+                coords = np.empty((nnodes, 3), dtype=at.Float)
                 i = 0
             elif stage == STAGE.COORDS:
                 s = line.split()
@@ -186,7 +186,7 @@ def readOFF(filename):
                     stage += 1
                     i = 0
             elif stage == STAGE.EDGES:
-                pv.verbose(2, "Reading of edges is not yet implemented")
+                pf.verbose(2, "Reading of edges is not yet implemented")
 
     if coords is None or not faces:
         raise ValueError("Could not read any vertices and/or faces")
@@ -243,6 +243,7 @@ def readOBJ(filename):
       [0 1 2 3]
     """
     from pyformex.polygons import Polygons
+
     def vertex_data(s):
         t = s.split('/')
         vid = int(t[0])
@@ -253,10 +254,10 @@ def readOBJ(filename):
     filename = Path(filename)
     pf.verbose(1, f"Read OBJ file {filename.absolute()}")
     # storage for coords, normals, texture coords
-    coords = { '':[], 'n':[], 't':[] }
+    coords = {'': [], 'n': [], 't': []}
     # storage for faces and edges
     faces = []
-    lines = []
+    # lines = []
     name = None
     with utils.File(filename, 'r') as fil:
         for line in fil:
@@ -724,25 +725,20 @@ def stlConvert(stlname, outname=None, binary=False, options='-d'):
         if outname.resolve() == stlname.resolve():
             raise ValueError("stlname and outname resolve to the same file")
     if outname.exists() and stlname.mtime < outname.mtime:
-        return outname, 0, "File '%s' seems to be up to date" % outname
+        return outname, 0, "File '{outname}' seems to be up to date"
 
     ftype = outname.ftype
     if ftype == 'stl' and binary:
         ftype = 'stlb'
 
-    if ftype == 'off':
+    if ftype in ['off', 'stl', 'stla', 'stlb']:
         utils.External.has('admesh')
-        cmd = "admesh %s --write-off '%s' '%s'" % (options, outname, stlname)
-    elif ftype in ['stl', 'stla']:
-        utils.External.has('admesh')
-        cmd = "admesh %s -a '%s' '%s'" % (options, outname, stlname)
-    elif ftype == 'stlb':
-        utils.External.has('admesh')
-        cmd = "admesh %s -b '%s' '%s'" % (options, outname, stlname)
+        cmdopt = {'off': '--write-off', 'stlb':'-b'}.get(ftype, '-a')
+        cmd = f"admesh {options} {cmdopt} '{outname}' '{stlname}'"
     elif ftype == 'gts':
-        cmd = "stl2gts < '%s' > '%s'" % (stlname, outname)
+        cmd = f"stl2gts < '{stlname}' > '{outname}'"
     else:
-        return outname, 1, "Can not convert file '%s' to '%s'" % (stlname, outname)
+        return outname, 1, f"Can not convert file '{stlname}' to '{outname}'"
 
     P = utils.command(cmd, shell=True)
     return outname, P.returncode, P.stdout
@@ -772,7 +768,7 @@ def readNodes(fil):
 
 def readElems(fil, nplex):
     """Read a set of elems of plexitude nplex from an open mesh file"""
-    print("Reading elements of plexitude %s" % nplex)
+    print(f"Reading elements of plexitude {nplex}")
     e = np.fromfile(fil, sep=" ", dtype=at.Int).reshape(-1, nplex)
     e = Connectivity(e)
     return e
@@ -813,7 +809,7 @@ def readMeshFile(filename):
         elif mode == 'esets':
             d['esets'] = readEsets(dfil)
         else:
-            print("Skipping unrecognized line: %s" % line)
+            print(f"Skipping unrecognized line: {line}")
         dfil.close()
 
     fil.close()
@@ -833,7 +829,7 @@ def convertInp(filename):
     """Convert an Abaqus .inp to a .mesh set of files"""
     filename = Path(filename).resolve()
     converter = pf.cfg['bindir'] / 'read_abq_inp.awk'
-    cmd = 'cd %s;awk -f %s %s' % (filename.parent, converter, filename.name)
+    cmd = "cd {filename.parent}; awk -f {converter} {filename.name}"
     print(cmd)
     P = utils.command(cmd, shell=True)
     print(P.stdout)
@@ -874,16 +870,16 @@ def readINP(filename, tempdir=None):
     from pyformex.plugins import fe
 
     model = ccxinp.readInpFile(filename, tempdir=tempdir)
-    print("Number of parts: %s" % len(model.parts))
+    print(f"Number of parts: {len(model.parts)}")
     fem = {}
     for part in model.parts:
         try:
             coords = Coords(part['coords'])
             nodid = part['nodid']
             nodpos = at.inverseUniqueIndex(nodid)
-            print("nnodes = %s" % coords.shape[0])
-            print("nodid: %s" % nodid)
-            print("nodpos: %s" % nodpos)
+            print(f"nnodes = {coords.shape[0]}")
+            print(f"nodid: {nodid}")
+            print(f"nodpos: {nodpos}")
             elems = []
             for t, e in part['elems']:
                 try:
@@ -893,12 +889,12 @@ def readINP(filename, tempdir=None):
                     elems.append(els)
                 except Exception:
                     print(f"Conversion failed for elements of type {t}")
-                    print("Orig els %s" % e)
-                    print("Trl els %s" % el)
-            print('ELEM TYPES: %s' % [e.eltype for e in elems])
+                    print(f"Orig els {e}")
+                    print(f"Trl els {el}")
+            print(f"ELEM TYPES: {[e.eltype for e in elems]}")
             fem[part['name']] = fe.Model(coords, elems)
         except Exception as e:
-            print("Skipping part %s" % part['name'])
+            print(f"Skipping part {part['name']}")
             print(e)
     return fem
 
@@ -907,8 +903,8 @@ def readINP(filename, tempdir=None):
 
 # convert Gambit neutral node order to pyFormex order
 neu_pyf_order = {
-    4: (0, 1, 3, 2, 4, 5, 7, 6)
-    }
+    4: (0, 1, 3, 2, 4, 5, 7, 6),
+}
 
 def readNEU(filename, return_numbering=False):
     """Read a Mesh from a Gambit neutral file.

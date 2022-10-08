@@ -59,9 +59,10 @@ def createParser():
         # usage = "%(prog)s [<options>] [ [ scriptname [scriptargs] ] ...]",
         description=pf.Description,
         epilog="More info on http://pyformex.org",
-        #formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+        # formatter_class=argparse.ArgumentDefaultsHelpFormatter,
         add_help=False,  # Because we do not want to exit here on help!
     )
+
     def MO(*args, show_default=" (default: %(default)s)", **kargs):
         """Add_argument with automatic showing of default in the help.
 

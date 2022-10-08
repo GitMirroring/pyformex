@@ -308,9 +308,9 @@ def run(args=[]):  # noqa: C901
             if "'" in search:
                 search.replace("'", "\'")
             print(f"SEARCH = [{search}]", file=sys.stderr)
-            cmd = 'grep %s "%s" %s' % (
-                ' '.join(opts), search, ''.join([" '%s'" % f for f in files])
-            )
+            options = ' '.join(opts)
+            quotedfiles = ' '.join([f"'{f}'" for f in files])
+            cmd = f'grep {options} "{search}" {quotedfiles}'
             os.system(cmd)
         return 0
 
@@ -328,7 +328,7 @@ def run(args=[]):  # noqa: C901
     }
     for setting in config_option:
         option = config_option[setting]
-        value = getattr(pf.options,option)
+        value = getattr(pf.options, option)
         if value is not None and value != pf.cfg[setting]:
             print(f"Override config value '{setting}' with value '{value}'")
             pf.cfg[setting] = value
@@ -339,7 +339,7 @@ def run(args=[]):  # noqa: C901
     ## Check required modules ##
     software.Module.has('numpy', fatal=True)
     # minimal supported numpy version
-    software.Module.require('numpy', '>=1.16') # recommended is 1.19
+    software.Module.require('numpy', '>=1.16')  # recommended is 1.19
     # Minimal pyside2/pyqt5 is 5.11; recommended is 5.15
 
     # Initialize the libraries
@@ -366,13 +366,14 @@ def run(args=[]):  # noqa: C901
     from pyformex import apps
     apps.setAppDirs()
 
-    # Start the GUI if needed
-    # Importing the gui should be done after the config is set !!
-    # Set default --nogui if -c script option used or
-    #   first remaining argument is a pyFormex script.
     args = pf.options.args
-    pf.options.gui = not ( pf.options.script or (
-        len(args) > 0 and utils.is_pyFormex(args[0])))
+    if pf.options.gui is None:
+        # Set default value for options.gui:
+        #   False if -c script option used or
+        #   first remaining argument is a pyFormex script.
+        pf.options.gui = not (pf.options.script or (
+            len(args) > 0 and utils.is_pyFormex(args[0])))
+    # Start the GUI if needed (should be done after the config is set)
     if pf.options.gui:
         if pf.options.mesa:
             os.environ['LIBGL_ALWAYS_SOFTWARE'] = '1'
@@ -386,7 +387,6 @@ def run(args=[]):  # noqa: C901
     # Display the startup warnings
     for msg in pf.startup_warnings:
         utils.warn(msg)
-        #pf.warning(msg)
 
     if pf.DEBUG.INFO in pf.options.debuglevel:
         # NOTE: inside an if to avoid computing the report when not printed
@@ -424,7 +424,7 @@ def run(args=[]):  # noqa: C901
             if pf.options.gui:
                 print("There was an error while executing a script")
             else:
-                pass  # EXIT
+                return res  # EXIT
 
     else:
         pf.debug(f"stdin is a tty: {sys.stdin.isatty()}", pf.DEBUG.INFO)
@@ -442,7 +442,7 @@ def run(args=[]):  # noqa: C901
             print("!!! Preferences could not be saved !!!")
 
     elif pf.options.interactive:
-        import readline # optional, will allow Up/Down/History in the console
+        import readline  # noqa: F401 (allows Up/Down/History in the console)
         import code
         variables = globals().copy()
         variables.update(locals())

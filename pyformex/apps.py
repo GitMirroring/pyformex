@@ -72,7 +72,7 @@ def guessDir(n, s):
 
     This works for dirs having a matching cfg['NAMEdir'] entry
     """
-    return Path(s) if s else pf.cfg['%sdir' % n.lower()]
+    return Path(s) if s else pf.cfg[f"{n.lower()}dir"]
 
 
 class AppDir(object):
@@ -86,7 +86,7 @@ class AppDir(object):
         path = guessDir(name, path)
         self.path = checkAppdir(path)
         if self.path is None:
-            raise ValueError("Invalid application path %s" % self.path)
+            raise ValueError(f"Invalid application path {self.path}")
 
         # Add the parent path to sys.path if it is not there
         parent = self.path.parent
@@ -99,10 +99,10 @@ class AppDir(object):
             self.name = self.pkg.capitalize()
         else:
             self.name = name
-        pf.debug("Created %s" % self, pf.DEBUG.APPS)
+        pf.debug(f"Created {self}", pf.DEBUG.APPS)
 
     def __repr__(self):
-        return "AppDir %s at %s (%s)" % (self.name, self.path, self.pkg)
+        return f"AppDir {self.name} at {self.path} ({self.pkg})"
 
 
 def setAppDirs():
@@ -120,7 +120,7 @@ def setAppDirs():
     for p in pf.cfg['appdirs']:
         try:
             pf.appdirs.append(AppDir(p[1], p[0]))
-        except:
+        except Exception:
             # Silently skip invalid paths
             pf.debug(f"Invalid appdir path: {p}", pf.DEBUG.CONFIG)
     for p in pf.appdirs:
@@ -160,7 +160,7 @@ directory as a pyFormex application path.
     if initfile.exists():
         return d
     else:
-        print("Invalid appdir %s" % d)
+        print(f"Invalid appdir {d}")
         return None
 
 
@@ -183,8 +183,8 @@ def load(appname, refresh=False, strict=False):
     global _traceback
     if not appname:
         raise RuntimeError("No appname specified!")
-    pf.debug("Loading %s with refresh=%s" % (appname, refresh), pf.DEBUG.APPS)
-    pf.logger.info("Loading application %s " % appname)
+    pf.debug(f"Loading {appname} with refresh={refresh}", pf.DEBUG.APPS)
+    pf.logger.info(f"Loading application {appname}")
     try:
         _traceback = ''
         importlib.import_module(appname)
@@ -229,14 +229,14 @@ def unload(appname):
         app = sys.modules[name]
         refcnt = sys.getrefcount(app)
         if refcnt == 4:
-            pf.debug("Unloading %s" % name, pf.DEBUG.APPS)
+            pf.debug(f"Unloading {name}", pf.DEBUG.APPS)
             del globals()[appname]
             del sys.modules[name]
             del app
         else:
-            print("Can not unload %s" % name)
+            print(f"Can not unload {name}")
     else:
-        print("Module %s is not loaded" % name)
+        print(f"Module {name} is not loaded")
 
 
 def listLoaded(appsdir='appsdir'):
@@ -279,24 +279,24 @@ def detect(appdir):
     >>> 'RunAll' in detect(pf.cfg.appsdir)
     True
     """
-    pf.debug("Detect apps in %s" % appdir, pf.DEBUG.APPS)
+    pf.debug(f"Detect apps in {appdir}", pf.DEBUG.APPS)
     # Detect, but do not load!!!!
     # because we are using this on import (before some applications can load)
     appdir = Path(appdir)
     appsdirfile = appdir / '.apps.dir'
     if appsdirfile.exists():
-        pf.debug("Detect apps: read %s" % appsdirfile, pf.DEBUG.APPS)
+        pf.debug(f"Detect apps: read {appsdirfile}", pf.DEBUG.APPS)
         with appsdirfile.open('r') as fil:
             apps = fil.readlines()
             return [a.strip('\n').strip() for a in apps]
     else:
-        pf.debug("Detect apps: scan %s" % appdir, pf.DEBUG.APPS)
+        pf.debug(f"Detect apps: scan {appdir}", pf.DEBUG.APPS)
 
         files = appdir.listTree(
             maxdepth=0, includefile=[r'.*[.]py$'])
         apps = [f.stem for f in files if f.stem[0] not in '._']
         apps = sorted(apps)
-        pf.debug("%s" % apps, pf.DEBUG.APPS)
+        pf.debug(f"{apps}", pf.DEBUG.APPS)
         return apps
 
 

@@ -33,16 +33,12 @@ the pyFormex GUI menu system.
 from gettext import gettext as _
 
 import pyformex as pf
-from pyformex import (
-    utils, script,
-    )
+from pyformex import utils
+from pyformex import script
 from pyformex.gui import (
     QtGui, QtCore, Signal,
     toolbar, image, draw,
     )
-
-from collections import OrderedDict
-
 
 # The menu actions can be simply function names instead of strings, if the
 # functions have already been defined here.

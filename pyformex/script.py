@@ -461,12 +461,12 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
     if check:
         while len(pf.scriptlock) > 0:
             if wait:
-                 print(f"!!Waiting for lock {pf.scriptlock} to be released")
-                 time.sleep(5)
+                print(f"!!Waiting for lock {pf.scriptlock} to be released")
+                time.sleep(5)
             else:
-                 print("!!Not executing because a script lock has been set: "
-                       f"{pf.scriptlock}")
-                 return
+                print("!!Not executing because a script lock has been set: "
+                      f"{pf.scriptlock}")
+                return
 
     from pyformex import apps
     print(f"Loading application {appname} with refresh={refresh}")
@@ -579,7 +579,7 @@ def runAny(appname=None, argv=[], remember=True, refresh=False, wait=False):
     if not appname:
         return
 
-    if scriptInit:
+    if callable(scriptInit):
         scriptInit()
 
     if pf.GUI and remember:

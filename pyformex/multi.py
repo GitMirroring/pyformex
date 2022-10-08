@@ -25,7 +25,6 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 #
-
 """Framework for multi-processing in pyFormex
 
 This module contains some functions to perform multiprocessing
@@ -33,7 +32,7 @@ in pyFormex in a unified way.
 
 """
 import multiprocessing as mp
-from multiprocessing import cpu_count
+from multiprocessing import cpu_count  # noqa: F401 (imported from here)
 import numpy as np
 
 import pyformex as pf
@@ -192,7 +191,7 @@ def multitask(tasks, nproc=-1, _async=True):
     """
     if nproc < 0:
         nproc = min(len(tasks), mp.cpu_count())
-    pf.debug("Multiprocessing using %s processors" % nproc, pf.DEBUG.MULTI)
+    pf.debug(f"Multiprocessing using {nproc} processors", pf.DEBUG.MULTI)
 
     pool = mp.Pool(nproc)
     if _async:

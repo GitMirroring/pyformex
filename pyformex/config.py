@@ -68,17 +68,23 @@ def formatDict(d):
     on a file and executed.
 
     This format is the storage format of the Config class.
-    """
 
+    Examples
+    --------
+    >>> print(formatDict({'str':'abc', 'path':Path(), 'int':4}))
+    str = 'abc'
+    path = Path('.')
+    int = 4
+    """
     s = ""
     if isinstance(d, dict):
         for k, v in d.items():
             if isinstance(v, (str, bytes)):
-                s += "%s = %r\n" % (k, v)
+                s += f"{k} = {v!r}\n"
             elif isinstance(v, Path):
-                s += "%s = Path('%s')\n" % (k, v)
+                s += f"{k} = Path(v!r)\n"
             else:
-                s += "%s = %s\n" % (k, v)
+                s += f"{k} = {v}\n"
     return s
 
 
@@ -305,10 +311,10 @@ class Config(Dict):
 
     def _read_error(self, lineno, line):
         if self._filename:
-            where = 'config file %s,' % Config._filename
+            where = f"config file {Config._filename}"
         else:
             where = ''
-        raise RuntimeError('Error in %s line %d:\n%s' % (where, lineno, line))
+        raise RuntimeError(f"Error in {where} line {lineno}:\n{line}")
 
 
     def load(self, filename, debug=False):
@@ -397,7 +403,7 @@ class Config(Dict):
                     self.read_error(lineno, line)
                 section = s[1:i]
                 if debug:
-                    print("Starting new section '%s'" % section)
+                    print(f"Starting new section '{section}'")
                 continue
             else:
                 if debug:
@@ -495,7 +501,7 @@ class Config(Dict):
                 s += formatDict({k: v})
         for k, v in self.items():
             if isinstance(v, Section):
-                s += "\n[%s]\n" % k
+                s += f"\n[{k}]\n"
                 s += formatDict(v)
         return s
 
@@ -517,7 +523,7 @@ class Config(Dict):
         filename = Path(filename)
         with filename.open('w') as fil:
             fil.write(header)
-            fil.write("%s" % self)
+            fil.write(f"{self}")
             fil.write(trailer)
 
         return filename
@@ -538,7 +544,7 @@ class Config(Dict):
         if descend:
             for k, v in self.items():
                 if isinstance(v, Section):
-                    keys += ['%s/%s' % (k, ki) for ki in v]
+                    keys += [f"{k}/{ki}" for ki in v]
 
         return keys
 

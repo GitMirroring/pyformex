@@ -170,10 +170,8 @@ class Collection:
                 else:
                     del self.d[key]
             else:
-                pf.debug(
-                    "Not removing from non-existing selection for actor %s" %
-                    key, pf.DEBUG.DRAW
-                )
+                pf.debug(f"Not removing from non-existing selection "
+                         f"for actor {key}", pf.DEBUG.DRAW)
 
     def __contains__(self, key):
         """Check whether the collection has an entry for the key.
@@ -222,7 +220,7 @@ class Collection:
         else:
             s = ''
             for k in self.keys():
-                s += "%s %s; " % (k, self.d[k])
+                s += f"{k} {self.d[k]}; "
             s = s.rstrip()
         return s
 

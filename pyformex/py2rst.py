@@ -97,31 +97,27 @@ def debug(s):
 
 def ship_module(name, docstring):
     shortdoc, longdoc = split_doc(docstring)
-    ship(
-        """..  -*- rst -*-
-.. pyformex reference manual --- %s
+    ship(f"""\
+..  -*- rst -*-
+.. pyformex reference manual --- {name}
 .. CREATED WITH pyformex --docmodule: DO NOT EDIT
 
 .. include:: <isonum.txt>
 .. include:: ../defines.inc
 .. include:: ../links.inc
 
-.. _sec:ref-%s:
+.. _sec:ref-{name}:
 
-:mod:`%s` --- %s
-%s
+:mod:`{name}` --- {shortdoc}
+{'=' * (12 + len(name) + len(shortdoc))}
 
-.. automodule:: %s
-   :synopsis: %s""" % (
-            name, name, name, shortdoc, '=' * (12 + len(name) + len(shortdoc)),
-            name, shortdoc
-        )
-    )
+.. automodule:: {name}
+   :synopsis: {shortdoc}"""
+         )
 
 
 def ship_end():
-    ship(
-        """
+    ship("""
 
 .. moduleauthor:: pyFormex project (http://pyformex.org)
 
@@ -132,30 +128,27 @@ def ship_end():
 
 def ship_functions(members=[]):
     if members:
-        ship("""   :members: %s""" % (','.join(members)))
+        ship(f"   :members: {','.join(members)}")
 
 
 def ship_class(name, members=[], special=[], exclude=[]):
-    ship(
-        """
-   .. autoclass:: %s
-      :members: %s""" % (name, ','.join(members))
-    )
+    ship(f"   .. autoclass:: {name}")
+    ship(f"      :members: {','.join(members)}")
     if special:
-        ship("      :special-members: %s" % ','.join(special))
+        ship(f"      :special-members: {','.join(special)}")
     if exclude:
-        ship("      :exclude-members: %s" % ','.join(exclude))
+        ship(f"      :exclude-members: {','.join(exclude)}")
 
 
 def ship_attribute(name):
-    ship("   .. autodata:: %s" % name)
+    ship(f"   .. autodata:: {name}")
 
 
 def ship_section_init(secname, modname):
     ship(
         indent(
             '\n' + underlineHeader(
-                "%s defined in module %s" % (secname, modname), '~'
+                f"{secname} defined in module {modname}", '~'
             ) + '\n', 3
         )
     )
@@ -198,7 +191,6 @@ def property_key(i):
         val = obj.fget.__code__.co_firstlineno
     else:
         val = 0
-    # print("Property %s is at %s\n" % (i[0],val))
     return val
 
 
@@ -275,7 +267,7 @@ def do_list(module):
         print(m)
 
     for name, obj in visible:
-        print("%s docstring: %s" % (name, inspect.getdoc(obj)))
+        print(f"{name} docstring: {inspect.getdoc(obj)}")
 
 
 def do_module(modname,):

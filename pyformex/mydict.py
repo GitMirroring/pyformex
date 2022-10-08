@@ -401,7 +401,7 @@ class CDict(Dict):
         We use the format Dict({}), so that the string is a valid Python
         representation of the Dict.
         """
-        return "CDict(%s)" % dict.__repr__(self)
+        return f"CDict({dict.__repr__(self)})"
 
 
 # for compatibility (reading .pyf files)

@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Handling curves in pyFormex.
 
 This module defines classes and functions specialized for handling curves
@@ -43,13 +42,9 @@ The most important curve type classes defined in this module are:
 
 Another important curve type, :class:`~plugins.nurbs.NurbsCurve`, is defined
 in the :mod:`plugins.nurbs` module.
-
 """
 import math
 import functools
-# TODO: remove this when we make 3.9 the minimum version
-import sys
-cache = functools.cache if sys.hexversion >= 0x03090000 else functools.lru_cache
 
 import numpy as np
 
@@ -63,6 +58,10 @@ from pyformex.formex import Formex, connect
 from pyformex.mesh import Mesh
 from pyformex import geomtools as gt
 from pyformex.varray import Varray
+
+# TODO: remove this when we make 3.9 the minimum version
+import sys
+cache = functools.cache if sys.hexversion >= 0x03090000 else functools.lru_cache
 
 
 class Curve(Geometry):
@@ -90,7 +89,7 @@ class Curve(Geometry):
         it is still open, and its behvior may be different from that of a
         closed curve.
     """
-    _exclude_members_ = [ 'nelems', '_select']
+    _exclude_members_ = ['nelems', '_select']
 
     # Required implementation of abstract Geometry methods
     # Keep undocumented as they are not relevant
@@ -427,7 +426,7 @@ class Curve(Geometry):
         """
         i, t = self.localParam(u)
         return Coords.concatenate([self.sub_directions(tj, ij)
-                                for tj, ij in zip(t, i)])
+                                   for tj, ij in zip(t, i)])
 
 
     def approx(self, nseg=None, *, ndiv=None, chordal=0.02,
@@ -585,7 +584,7 @@ class Curve(Geometry):
         return atl
 
 
-    def atApprox(self, nseg=None, ndiv=None,  chordal=0.02,
+    def atApprox(self, nseg=None, ndiv=None, chordal=0.02,
                  equidistant=False, npre=None, atl=None):
         """Return parameter values for approximating a Curve with a PolyLine.
 
@@ -705,8 +704,8 @@ class Curve(Geometry):
         i, r = self.localParam(u0)
         j, s = self.localParam(u1)
         l0 = self.lengths(t=(r, 1.), j=i)
-        l1 = self.lengths(j=np.arange(i+1,j))
-        l2 = self.lengths(t=(0.,s), j=j)
+        l1 = self.lengths(j=np.arange(i+1, j))
+        l2 = self.lengths(t=(0., s), j=j)
         return np.concatenate([l0, l1, l2]).sum()
 
 
@@ -1161,7 +1160,8 @@ class BezierSpline(Curve):
     See Also
     --------
     :class:`PolyLine`: a BezierSpline of degree 1 with more specialized methods
-    :class:`~plugins.nurbs.NurbsCurve`: Industry standard curves with a fine control of smoothness.
+    :class:`~plugins.nurbs.NurbsCurve`: Industry standard curves with a fine \
+    control of smoothness.
 
     Examples
     --------
@@ -1347,8 +1347,8 @@ class BezierSpline(Curve):
                     control = np.asarray(control).reshape(nparts, degree-1, 3)
                     control = Coords(control)
                 except Exception:
-                    print("coords array has shape %s" % str(coords.shape))
-                    print("control array has shape %s" % str(control.shape))
+                    print(f"coords array has shape {coords.shape}")
+                    print(f"control array has shape {control.shape}")
                     raise ValueError("Invalid control points for BezierSpline "
                                      f"of degree {degree}")
 
@@ -1505,7 +1505,7 @@ class BezierSpline(Curve):
             return self.coords
         if k is None:
             k = j + 1
-        if any(i not in range(0, self.nparts) for i in (j,k-1)):
+        if any(i not in range(0, self.nparts) for i in (j, k-1)):
             raise ValueError(
                 f"j, k-1 should be in range(0,nparts) with nparts={self.nparts}")
         degree = getattr(self, 'degree', 1)
@@ -1697,7 +1697,7 @@ class BezierSpline(Curve):
         if np.isscalar(j):
             return self.points(j)
         else:
-            j = np.asarray(j).reshape(-1) #  force a 1-d array
+            j = np.asarray(j).reshape(-1)  # force a 1-d array
             return np.stack([self.points(i) for i in j])
 
 
@@ -1753,12 +1753,12 @@ class BezierSpline(Curve):
         P = self.part_points(j)
         C = np.dot(self.coeffs, P)
         if C.ndim > 2:
-            C = C.transpose(1,0,2)
+            C = C.transpose(1, 0, 2)
         U = [t**d for d in range(0, self.degree+1)]
         U = np.column_stack(U)
         X = np.dot(U, C)
         if X.ndim > 2:
-            X = X.transpose(1,0,2)
+            X = X.transpose(1, 0, 2)
         return Coords(X)
 
 
@@ -1805,13 +1805,13 @@ class BezierSpline(Curve):
         P = self.part_points(j)
         C = np.dot(self.coeffs, P)
         if C.ndim > 2:
-            C = C.transpose(1,0,2)
+            C = C.transpose(1, 0, 2)
         U = [d*(t**(d-1)) if d >= 1 else np.zeros_like(t)
              for d in range(0, self.degree+1)]
         U = np.column_stack(U)
         T = np.dot(U, C)
         if T.ndim > 2:
-            T = T.transpose(1,0,2)
+            T = T.transpose(1, 0, 2)
         T = at.normalize(T)
         return T
 
@@ -1853,7 +1853,7 @@ class BezierSpline(Curve):
         P = self.part_points(j)
         C = np.dot(self.coeffs, P)
         if C.ndim > 2:
-            C = C.transpose(1,0,2)
+            C = C.transpose(1, 0, 2)
         U1 = [d*(t**(d-1)) if d >= 1 else np.zeros_like(t)
               for d in range(0, self.degree+1)]
         U1 = np.column_stack(U1)
@@ -1864,7 +1864,7 @@ class BezierSpline(Curve):
         T2 = np.dot(U2, C)
         K = at.length(np.cross(T1, T2))/(at.length(T1)**3)
         if T1.ndim > 2:
-            K = K.transpose(1,0)
+            K = K.transpose(1, 0)
         return K
 
 
@@ -2233,9 +2233,9 @@ Most likely because 'python-scipy' is not installed on your system.""")
         coords = self.pointsOn() if smooth else self.coords
         kargs = {
             'coords' if smooth else 'control': coords,
-            'degree' : self.degree,
-            'closed' : True,
-            }
+            'degree': self.degree,
+            'closed': True,
+        }
         return self.__class__(**kargs)
 
 
@@ -2290,7 +2290,7 @@ Most likely because 'python-scipy' is not installed on your system.""")
         if not self.closed:
             raise ValueError("""Can only roll a closed curve""")
         return self.__class__(
-            control = np.roll(self.coords, n*self.degree, axis=0),
+            control=np.roll(self.coords, n*self.degree, axis=0),
             degree=self.degree, closed=True)
 
 
@@ -2320,7 +2320,7 @@ Most likely because 'python-scipy' is not installed on your system.""")
         nplex = self.degree + 1
         e = np.empty((nelems, nplex), dtype=at.Int)
         for i in range(nplex):
-            e[:,i] = np.arange(i, i + nplex*nelems, nplex)
+            e[:, i] = np.arange(i, i + nplex*nelems, nplex)
         return Mesh(X, e, eltype=f"line{nplex}", prop=self.prop)
 
 
@@ -2822,7 +2822,7 @@ class PolyLine(BezierSpline):
         for i in range(1, len(L)):
             if cosa[i] <= cosangle:
                 break
-        print("HOLDING AT i=%s" % i)
+        print(f"HOLDING AT i={i}")
         L = L[:i]
         print(len(L), L)
         L = L[::-1].cumsum()
@@ -2921,13 +2921,13 @@ class PolyLine(BezierSpline):
                     print("NORMAL PLANES COINCIDE")
                     BM = (B0 + B[0])/2
 
-                print("COMPENSATED B0: %s" % BM)
+                print(f"COMPENSATED B0: {BM}")
                 print("Compensate at start")
                 print(BM, B[0])
                 a = at.vectorPairAngle(B[0], BM)
-                print("ANGLE to compensate: %s" % a)
+                print(f"ANGLE to compensate: {a}")
                 sa = np.sign(at.projection(np.cross(B[0], BM), T[0]))
-                print("Sign of angle: %s" % sa)
+                print(f"Sign of angle: {sa}")
                 a *= sa
                 torsion = a * self._compensate(0)
                 print("COMPENSATION ANGLE", torsion)
@@ -2937,9 +2937,9 @@ class PolyLine(BezierSpline):
                 print("Compensate at end")
                 print(BM, B0)
                 a = at.vectorPairAngle(B0, BM)
-                print("ANGLE to compensate: %s" % a)
+                print(f"ANGLE to compensate: {a}")
                 sa = np.sign(at.projection(np.cross(BM, B0), T[-1]))
-                print("Sign of angle: %s" % sa)
+                print(f"Sign of angle: {sa}")
                 a *= sa
                 torsion = a * self._compensate(-1)
                 print("COMPENSATION ANGLE", torsion)
@@ -3063,7 +3063,7 @@ class PolyLine(BezierSpline):
             raise RuntimeError("Closed PolyLines cannot be concatenated.")
         if smart:
             d = PL.coords[[0, -1]].distanceFromPoint(self.coords[-1])
-            print("Dist: %s" % d)
+            print(f"Dist: {d}")
             if d[1] < d[0]:
                 PL = PL.reverse()
         X = PL.coords
@@ -3374,12 +3374,12 @@ class Contour(Curve):
 
     def compact(self):
         """Compact the data, removing unused points"""
-        pass # TODO: needs to be implemented
+        pass  # TODO: needs to be implemented
 
     def parts(self, j, k):
         """Return a Contour only containing parts j to k"""
         # TODO: this should compact the data
-        return Contour(self.coords, self.elems.select(range(j,k)))
+        return Contour(self.coords, self.elems.select(range(j, k)))
 
 
     def stroke(self, i):
@@ -3653,8 +3653,8 @@ class Arc(Curve):
       Angles=(270.0, 450.0)
       P0=[ 0. -1.  0.]; P1=[1. 0. 0.]; P2=[0. 1. 0.]
     """
-    def __init__(self, *, p3=None, cbe=None, center=(0.,0.,0.), radius=1.,
-                 normal=(0.,0.,1.), angles=(0., 360.), angle_spec=at.DEG):
+    def __init__(self, *, p3=None, cbe=None, center=(0., 0., 0.), radius=1.,
+                 normal=(0., 0., 1.), angles=(0., 360.), angle_spec=at.DEG):
         """Initialize the arc."""
         super().__init__()
         self.nparts = 1
@@ -3670,7 +3670,7 @@ class Arc(Curve):
                 radius = at.length(points[1] - points[0]) / 2
                 center = (points[0] + points[1]) / 2
             else:
-                r, c, n = gt.triangleCircumCircle(points.reshape(1,3,3))
+                r, c, n = gt.triangleCircumCircle(points.reshape(1, 3, 3))
                 if np.isnan(r).any():
                     raise ValueError(
                         "The three points are colinear and the first "
@@ -3748,9 +3748,9 @@ Arc
 
 
     def sub_directions(self, t, j):
-        a = t*(self._angles[-1]-self._angles[0])
+        a = t*(self.angles[-1]-self.angles[0])
         X = Coords(np.column_stack([-at.sind(a), at.cosd(a), np.zeros_like(a)]))
-        X = X.rotate(self._angles[0]).rotate(
+        X = X.rotate(self.angles[0]).rotate(
             at.rotMatrix2([0., 0., 1.], self.normal))
         return X
 
@@ -3799,7 +3799,7 @@ def arc2points(x0, x1, R, pos='-'):
     do = at.normalize([xd[1], -xd[0], 0])  # direction of center
     xl = np.dot(xd, xd)    # square length
     if R**2 < xl:
-        raise ValueError("The radius should at least be %s" % np.sqrt(xl))
+        raise ValueError(f"The radius should at least be {np.sqrt(xl)}")
     dd = np.sqrt(R**2 - xl)   # distance of center to xm
     if pos == '+':
         xc = xm - dd * do  # Center is to the left when going from x0 to x1
@@ -4003,38 +4003,6 @@ def splitBezier(P, u):
     L = np.stack([x[0] for x in C])
     R = np.stack([x[-1] for x in C[::-1]])
     return L, R
-
-
-def convertFormexToCurve(self, closed=False):
-    """Convert a Formex to a Curve.
-
-    The following Formices can be converted to a Curve:
-    - plex 1 : to PolyLine, connecting the points
-    - plex 2 : to PolyLine
-    - plex 3 : to BezierSpline of degree 2
-    - plex 4 : to BezierSpline of degree 3
-
-    The result will only
-    """
-    # TODO !!
-    if self.nplex() == 1:
-        curve = PolyLine(self.points(), closed=closed)
-    elif self.nplex() == 2:
-        curve = PolyLine(Coords.concatenate(
-            [self.coords[:, 0, :], self.coords[-1, 1, :]]), closed=closed)
-    elif self.nplex() == 3:
-        control = self.coords[:, 1, :]
-        curve = BezierSpline(points, control=control, closed=closed, degree=2)
-    elif self.nplex() == 4:
-        control = self.coords[:, 1:3, :]
-        curve = BezierSpline(points, control=control, closed=closed)
-    else:
-        raise ValueError(
-            f"Can not convert {self.nplex()}-plex Formex to a Curve")
-    return curve
-
-
-Formex.toCurve = convertFormexToCurve
 
 
 # End
