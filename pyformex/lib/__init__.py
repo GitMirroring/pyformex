@@ -57,13 +57,13 @@ if pf.options:
 if accelerate:
 
     try:
-        from pyformex.lib import misc_ as misc
+        from pyformex.lib import misc_c as misc
         checkVersion(misc)
     except ImportError:
         pf.debug("Error while loading the pyFormex compiled misc library", pf.DEBUG.LIB)
 
     try:
-        from pyformex.lib import nurbs_ as nurbs
+        from pyformex.lib import nurbs_c as nurbs
         checkVersion(nurbs)
     except ImportError:
         pf.debug("Error while loading the pyFormex compiled nurbs library", pf.DEBUG.LIB)

@@ -96,7 +96,8 @@ else:
 extensions = [
     'sphinx.ext.autodoc', 'sphinx.ext.imgmath', 'sphinx.ext.autosummary',
     'sphinx.ext.intersphinx', 'sphinx.ext.napoleon', 'sphinx.ext.doctest',
-    'sphinx.ext.viewcode', 'sphinx_qt_documentation' ]
+#    'sphinx.ext.viewcode',
+    'sphinx_qt_documentation' ]
 
 # Add both class and __init__ docstrings
 autoclass_content = 'class'  # 'class', 'init' or 'both'

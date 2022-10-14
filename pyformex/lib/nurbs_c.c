@@ -42,10 +42,17 @@
 /****************** LIBRARY VERSION AND DOCSTRING *******************/
 
 static char *__version__ = "3.2.dev1";
-static char *__doc__ = "pyformex.lib.nurbs_ module\n\
+static char *__doc__ = "Accelerated NURBS functions\n\
 \n\
-This module provides accelerated versions of the pyFormex NURBS\n\
-functions.\n\
+This module provides compiled C versions of the pyFormex low level\n\
+NURBS functions. Internally, the functions use double (float64) as\n\
+floating point accuracy, but they accept any floating point type as\n\
+input. Return values are either float or numpy.float64 arrays.\n\
+\n\
+.. warning:: These functions are not intended for the end user.\n\
+   Using them with invalid input may crash your program.\n\
+   Normally they are invoked from the classes and functions in\n\
+   :mod:`plugins.nurbs`.\n\
 ";
 
 
@@ -142,17 +149,17 @@ static void freematrix(double **mat)
   free(mat);
 }
 
-static void print_mat(double *mat,int nrows,int ncols)
-{
-  int i,j;
-  for (i=0;  i<nrows; i++) {
-    for (j=0; j<ncols; j++) printf(" %e",mat[i*ncols+j]);
-    printf("\n");
-  }
-}
+/* static void print_mat(double *mat,int nrows,int ncols) */
+/* { */
+/*   int i,j; */
+/*   for (i=0;  i<nrows; i++) { */
+/*     for (j=0; j<ncols; j++) printf(" %e",mat[i*ncols+j]); */
+/*     printf("\n"); */
+/*   } */
+/* } */
 
 // Compute logarithm of the gamma function
-// Algorithm from 'Numerical Recipes in C, 2nd Edition' pg214.
+// Algorithm from 'Numerical Recipes in C, 2nd Edition' p.214.
 static double _gammaln(double xx)
 {
   double x,y,tmp,ser;
@@ -169,7 +176,7 @@ static double _gammaln(double xx)
 }
 
 // computes ln(n!)
-// Algorithm from 'Numerical Recipes in C, 2nd Edition' pg215.
+// Algorithm from 'Numerical Recipes in C, 2nd Edition' p.215.
 static double _factln(int n)
 {
   static int ntop = 0;
@@ -189,7 +196,7 @@ static double _factln(int n)
 //  ( n )      n!
 //  (   ) = --------
 //  ( k )   k!(n-k)!
-// Algorithm from 'Numerical Recipes in C, 2nd Edition' pg215.
+// Algorithm from 'Numerical Recipes in C, 2nd Edition' p.215.
 
 static double _binomial(int n, int k)
 {
@@ -207,10 +214,10 @@ Input:
 - n: int, degree of the polynomial
 - u: double, parametric value where the polynomial is evaluated
 
-Returns:
+Output:
 double, the value of the polynomial
 
-Algorithm A1.1 from 'The NURBS Book' p7.
+Algorithm A1.1 from 'The NURBS Book' p.7.
 */
 
 static double _horner(double *a, int n, double u)
@@ -230,10 +237,10 @@ Input:
 - n: int, degree of the polynomial
 - u: double, parametric value where the polynomial is evaluated
 
-Returns:
+Output:
 The value of the Bernstein polynomial B(i,n) at parameter value u.
 
-Algorithm A1.2 from 'The NURBS Book' p20.
+Algorithm A1.2 from 'The NURBS Book' p.20.
 */
 
 static double _bernstein(int i, int n, double u)
@@ -241,11 +248,11 @@ static double _bernstein(int i, int n, double u)
   int j, k;
   double u1;
   double *temp  = (double*) malloc((n+1)*sizeof(double));
-  for (j=0; i<+n; j++) temp[j] = 0.0;
+  for (j=0; j<=n; j++) temp[j] = 0.0;
   temp[n-i] = 1.0;
   u1 = 1.0-u;
   for (k=1; k<=n; k++)
-    for (j=n; j<=k; j--)
+    for (j=n; j>=k; j--)
       temp[j] = u1*temp[j] + u*temp[j-1];
   return temp[n];
 }
@@ -263,7 +270,7 @@ Output:
 - B: double(n+1), the value of all n-th degree Bernstein polynomials B(i,n)
 at parameter value u.
 
-Algorithm A1.3 from 'The NURBS Book' p20.
+Algorithm A1.3 from 'The NURBS Book' p.20.
 */
 
 static void all_bernstein(int n, double u, double *B)
@@ -317,7 +324,7 @@ Returns:
 
 - index of the knot span
 
-Algorithm A2.1 from 'The NURBS Book' pg68.
+Algorithm A2.1 from 'The NURBS Book' p.68.
 */
 static int find_span(double *U, double u, int p, int n)
 {
@@ -357,7 +364,7 @@ Input:
 Output:
 - N: (p+1) values of nonzero basis functions at u
 
-Algorithm A2.2 from 'The NURBS Book' pg70.
+Algorithm A2.2 from 'The NURBS Book' p.70.
 */
 static void basis_funs(double *U, double u, int p, int i, double *N)
 {
@@ -401,7 +408,7 @@ Output:
 - dN: (n+1,p+1) values of the nonzero basis functions and their first n
       derivatives at u
 
-Algorithm A2.3 from 'The NURBS Book' pg72.
+Algorithm A2.3 from 'The NURBS Book' p.72.
 */
 static void basis_derivs(double *U, double u, int p, int i, int n, double *dN)
 {
@@ -499,7 +506,7 @@ Input:
 Output:
 - pnt: (nu,nd) points on the B-spline
 
-Modified algorithm A3.1 from 'The NURBS Book' pg82.
+Modified algorithm A3.1 from 'The NURBS Book' p.82.
 */
 static void curve_points(double *P, int nc, int nd, double *U, int nk, double *u, int nu, double *pnt)
 {
@@ -545,7 +552,7 @@ Input:
 Output:
 - pnt: (n+1,nu,nd) points and derivatives on the B-spline
 
-Modified algorithm A3.2 from 'The NURBS Book' pg93.
+Modified algorithm A3.2 from 'The NURBS Book' p.93.
 */
 static void curve_derivs(int n, double *P, int nc, int nd, double *U, int nk, double *u, int nu, double *pnt)
 {
@@ -566,9 +573,8 @@ static void curve_derivs(int n, double *P, int nc, int nd, double *U, int nk, do
     s = find_span(U,u[j],p,nc-1);
     basis_derivs(U,u[j],p,s,du,dN);
 
-    /* for each nonzero dervative */
+    /* for each nonzero derivative */
     for (l = 0; l <= du; l++) {
-
       t = (s-p) * nd;
       for (i = 0; i < nd; i++) {
 	pnt[(l*nu+j)*nd+i] = dotprod(dN+l*(p+1),1,P+t+i,nd,p+1);
@@ -583,6 +589,49 @@ static void curve_derivs(int n, double *P, int nc, int nd, double *U, int nk, do
   free(dN);
 }
 
+
+/* curve_deriv_cpts */
+/*
+Compute (some) control points of curve derivatives.
+
+Input:
+
+- P: control points P(nc,nd)
+- nc: number of control points
+- nd: dimension of the points (3 or 4)
+- U: knot sequence: U[0] .. U[m]
+- nk: number of knot values = m+1
+- d: highest derivative to compute
+- r1: first control point to compute
+- r2: last control point to compute
+
+Output:
+- PK: (d+1,r2-r1+1,nd) points and derivatives on the B-spline
+Only points PK[k,i] where r1 <= i <= r2-k are computed.
+For r1=0 and r2=k, all points are computed.
+
+Modified algorithm A3.3 from 'The NURBS Book' p.99.
+*/
+static void curve_deriv_cpts(double *P, int nc, int nd, double *U, int nk, int d, int r1, int r2, double *PK)
+{
+    int i, j, k, nr, p, r, tmp;
+
+  /* degree of the spline */
+  p = nk - nc - 1;
+  r = r2-r1;
+  nr = r+1; /* rowsize */
+  for (j=0; j<=r; j++)
+      for (i=0; i < nd; i++)
+	  PK[j*nd+i] = P[(r1+j)*nd+i];
+  for (k=1; k<=d; k++) {
+      tmp = p-k+1;
+      for (j=0; j<=r-k; j++)
+	  for (i=0; i < nd; i++)
+	      PK[(k*nr+j)*nd+i] = tmp *
+		  (PK[((k-1)*nr+j+1)*nd+i] - PK[((k-1)*nr+j)*nd+i]) /
+		  (U[r1+j+p+1] - U[r1+i+k]);
+  }
+}
 
 /* curve_knot_refine */
 /*
@@ -602,7 +651,7 @@ Output:
 - newP: (nc+nu,nd) new control points
 - newU: (nc+p+nu) new knot vector
 
-Modified algorithm A5.4 from 'The NURBS Book' pg164.
+Modified algorithm A5.4 from 'The NURBS Book' p.164.
 */
 static void curve_knot_refine(double *P, int nc, int nd, double *U, int nk, double *u, int nu, double *newP, double *newU)
 {
@@ -669,7 +718,7 @@ Output:
 - newP: (nb*p+1,nd) new control points
 - nb: number of Bezier segments
 
-Modified algorithm A5.6 from 'The NURBS Book' pg173.
+Modified algorithm A5.6 from 'The NURBS Book' p.173.
 */
 static void curve_decompose(double *P, int nc, int nd, double *U, int nk, double *newP)
 {
@@ -715,10 +764,10 @@ static void curve_decompose(double *P, int nc, int nd, double *U, int nk, double
         s = mult + j; 	/* Number of new points */
         for (k = p; k >= s; k--) {
 	  alpha = alfa[k-s];
-	  //printf("alpha = %f\n",alpha);
+	  /* printf("alpha = %f\n",alpha); */
           for (ii = 0; ii < nd; ii++) {
             newP[(nb+k)*nd+ii] = alpha*newP[(nb+k)*nd+ii] + (1.0-alpha)*newP[(nb+k-1)*nd+ii];
-	    //printf("Setting element %d to %f\n",(nb+k)*nd+ii,newP[(nb+k)*nd+ii]);
+	    /* printf("Setting element %d to %f\n",(nb+k)*nd+ii,newP[(nb+k)*nd+ii]); */
 	  }
 	}
 	if (b < m)
@@ -770,7 +819,7 @@ Output:
 - t: actual number of times that u was removed
 P and U are replaced with the new control points and knot vector
 
-Modified algorithm A5.8 from 'The NURBS Book' pg185.
+Modified algorithm A5.8 from 'The NURBS Book' p.185.
 */
 static int curve_knot_remove(double *P, int nc, int nd, double *U, int nk, double u, int num, int r, int s, double tol)
 {
@@ -891,7 +940,7 @@ Output:
 - nq: number of new control points = nh+1
 - nu: number of new knots = mh+1
 
-Modified algorithm A5.9 from 'The NURBS Book' pg206.
+Modified algorithm A5.9 from 'The NURBS Book' p.206.
 */
 static void curve_degree_elevate(double *P, int nc, int nd, double *U, int nk, int t, double *Pw, double* Uw, int *nq, int *nu)
 {
@@ -1108,7 +1157,7 @@ Output:
 - P: new control points P(nc-1,nd)
 - maxerr: error bound for the degree reduction
 
-Based on eqs. 5.41 .. 5.46 from 'The NURBS Book' pg220.
+Based on eqs. 5.41 .. 5.46 from 'The NURBS Book' p.220.
 */
 static void bezier_degree_reduce(double* Q, int nc, int nd, double* P, double *maxerr)
 {
@@ -1121,10 +1170,10 @@ static void bezier_degree_reduce(double* Q, int nc, int nd, double* P, double *m
   /* Degree elevation coeffs for p-1 -> p */
   double *alfs = (double *) malloc(p*sizeof(double));
   for (i=0; i<p; ++i) alfs[i] = (double) i / p;
-  printf("Bezier alfs; p = %d; r = %d\n",p,r);
-  print_mat(alfs,1,p);
-  printf("Input Q\n");
-  print_mat(Q,nc,nd);
+  /* printf("Bezier alfs; p = %d; r = %d\n",p,r); */
+  /* print_mat(alfs,1,p); */
+  /* printf("Input Q\n"); */
+  /* print_mat(Q,nc,nd); */
   for (kk=0; kk<nd; ++kk)
     P[0*nd+kk] = Q[0*nd+kk];
   for (i=0; i<=r; ++i)
@@ -1146,8 +1195,8 @@ static void bezier_degree_reduce(double* Q, int nc, int nd, double* P, double *m
   } else {
       //Err = length(Q[r+1]-0.5*(P[r]+P[r+1]));
   }
-  printf("Output P\n");
-  print_mat(P,p,nd);
+  /* printf("Output P\n"); */
+  /* print_mat(P,p,nd); */
 
 }
 
@@ -1171,7 +1220,7 @@ Output:
 - nq: number of new control points = nh+1
 - nu: number of new knots = mh+1
 
-Modified algorithm A5.9 from 'The NURBS Book' pg206.
+Modified algorithm A5.9 from 'The NURBS Book' p.206.
 */
 static void curve_degree_reduce(double *P, int nc, int nd, double *U, int nk, double *Pw, double* Uw, int *nq, int *nu)
 {
@@ -1245,8 +1294,8 @@ static void curve_degree_reduce(double *P, int nc, int nd, double *U, int nk, do
         for (kk=0; kk<nd; ++kk)
           nbpts[save*nd+kk] = bpts[p*nd+kk];
       }
-      printf("bpts =\n");
-      print_mat(bpts,p,nd);
+      /* printf("bpts =\n"); */
+      /* print_mat(bpts,p,nd); */
     }
 
     /* Degree reduce bezier */
@@ -1321,11 +1370,11 @@ static void curve_degree_reduce(double *P, int nc, int nd, double *U, int nk, do
   *nu = kind;
   *nq = *nu - ph - 1;
 
-  printf("Return arrays\n");
-  print_mat(Pw,*nq,nd);
-  print_mat(Uw,1,*nu);
+  /* printf("Return arrays\n"); */
+  /* print_mat(Pw,*nq,nd); */
+  /* print_mat(Uw,1,*nu); */
 
-  printf("Free the work spaces\n");
+  /* printf("Free the work spaces\n"); */
   free(bpts);
   free(rbpts);
   free(nbpts);
@@ -1357,7 +1406,7 @@ Output:
 - U: knot sequence: U[0] .. U[m]   m = n+p+1 = nc+p
 - A: coefficient matrix (nc,nc)
 
-Modified algorithm A9.1 from 'The NURBS Book' pg369.
+Modified algorithm A9.1 from 'The NURBS Book' p.369.
 */
 
 static void curve_global_interp_mat(int p, double *Q, int nc, int nd, double *u, double *U, double *A)
@@ -1408,7 +1457,7 @@ Input:
 Output:
 - pnt: (nu,nd) points on the B-spline
 
-Modified algorithm A3.5 from 'The NURBS Book' pg103.
+Modified algorithm A3.5 from 'The NURBS Book' p.103.
 */
 static void surface_points(double *P, int ns, int nt, int nd, double *U, int nU, double *V, int nV, double *u, int nu, double *pnt)
 {
@@ -1470,7 +1519,7 @@ Output:
 
 - pnt: (mu+1,mv+1,nu,nd) points and derivatives on the B-spline surface
 
-Modified algorithm A3.6 from 'The NURBS Book' pg111.
+Modified algorithm A3.6 from 'The NURBS Book' p.111.
 */
 static void surface_derivs(int mu, int mv, double *P,int ns, int nt, int nd, double *U, int nU, double *V, int nV, double *u, int nu, double *pnt)
 {
@@ -1550,7 +1599,7 @@ Output:
 - newP: (nb*p+1,nd) new control points
 - nb: number of Bezier segments
 
-Modified algorithm A5.7 from 'The NURBS Book' pg177.
+Modified algorithm A5.7 from 'The NURBS Book' p.177.
 */
 
 
@@ -1631,14 +1680,29 @@ Modified algorithm A5.7 from 'The NURBS Book' pg177.
 /********************************************************/
 
 
-static char binomial_doc[] =
-"Computes the binomial coefficient.\n\
+static char binomial_doc[] = "\
+binomial(n, k) \n\
+\n\n\
+Compute the binomial coefficient C(n,k). This is the number of\n\
+different subsets of size k that can be taken from a set of size n::\n\
 \n\
- ( n )      n!\n\
- (   ) = --------\n\
- ( k )   k!(n-k)!\n\
+  C(n,k) = n! / (k! * (n-k)!)\n\
 \n\
- Algorithm from 'Numerical Recipes in C, 2nd Edition' pg215.\n\
+Parameters\n\
+----------\n\
+n: int\n\
+    The set size\n\
+k: int\n\
+    The subset size\n\
+\n\
+Returns\n\
+-------\n\
+float\n\
+    The binomial coefficient C(n,k)\n\
+\n\
+Notes\n\
+-----\n\
+Algorithm from 'Numerical Recipes in C, 2nd Edition' p.215.\n\
 ";
 
 static PyObject * binomial(PyObject *self, PyObject *args)
@@ -1652,17 +1716,27 @@ static PyObject * binomial(PyObject *self, PyObject *args)
 }
 
 
-static char horner_doc[] =
-"Compute points on a power base curve using Horner's rule.\n\
+static char horner_doc[] = "\
+horner(a, u)\n\
+\n\n\
+Compute points on a power base curve using Horner's rule.\n\
 \n\
-Input:\n\
-- a: double(nd,n+1), nd-dimensional coefficients of the polynom of\n\
-     degree n, starting from lowest degree\n\
-- u: double(nu), parametric values where the polynom is evaluated\n\
+Parameters\n\
+----------\n\
+a: float64 array (nd, n+1)\n\
+    The nd-dimensional coefficients of a polynom of degree n\n\
+    in a scalar variable u. The coefficients start from lowest degree.\n\
+u: float64 array (nu)\n\
+    Parametric values where the polynom is evaluated\n\
 \n\
-Returns: double(nu,nd), nu nd-dimensonal points\n\
+Returns\n\
+-------\n\
+float64 array (nu, nd)\n\
+    The nu nd-dimensonal points on the curve\n\
 \n\
-Extended algorithm A1.1 from 'The NURBS Book' p7.\n\
+Notes\n\
+-----\n\
+Extended algorithm A1.1 from'The NURBS Book' p.7.\n\
 ";
 
 static PyObject * horner(PyObject *self, PyObject *args)
@@ -1711,50 +1785,76 @@ static PyObject * horner(PyObject *self, PyObject *args)
   return ret;
 
  fail:
-  printf("error cleanup and return\n");
+  /* printf("error cleanup and return\n"); */
   Py_XDECREF(arr1);
   Py_XDECREF(arr2);
   return NULL;
 }
 
 
-static char bernstein_doc[] =
-"Compute the value of a Bernstein polynomial.\n\
+static char bernstein_doc[] = "\
+bernstein(n, i, u)\n\
+\n\n\
+Compute the value of a Bernstein polynomial of degree n::\n\
 \n\
-Input:\n\
-- i: int, index of the polynomial\n\
-- n: int, degree of the polynomial\n\
-- u: double, parametric value where the polynomial is evaluated\n\
+    B(i,n) = n! / (i! * (n-i)! * u**i * (1-u)**(n-i)\n\
 \n\
-Returns:\n\
-  The value of the Bernstein polynomial B(i,n) at parameter value u.\n\
+Usually one needs all the Bernstein polynomials, so\n\
+:func:`allBernstein` is recommend.\n\
 \n\
-Algorithm A1.2 from 'The NURBS Book' p20.\n\
+Parameters\n\
+----------\n\
+i: int\n\
+    Index of the polynomial (0..n).\n\
+n: int\n\
+    Degree of the polynomial (> 0).\n\
+u: float\n\
+    Parametric value where the polynomial is evaluated\n\
+\n\
+Returns\n\
+-------\n\
+float\n\
+    The value of the Bernstein polynomial B(i,n) at parameter value u.\n\
+\n\
+Notes\n\
+-----\n\
+Algorithm A1.2 from'The NURBS Book' p.20.\n\
 ";
 
 static PyObject * bernstein(PyObject *self, PyObject *args)
 {
-  int n, k;
+  int n, i;
   double u, ret;
-  if(!PyArg_ParseTuple(args, "iid", &n, &k, &u))
+  if(!PyArg_ParseTuple(args, "iid", &i, &n, &u))
     return NULL;
-  ret = _bernstein(n,k,u);
-  return Py_BuildValue("d",ret);
+
+  ret = _bernstein(i, n, u);
+  return Py_BuildValue("d", ret);
 }
 
 
-static char allBernstein_doc[] =
-"Compute the value of all n-th degree Bernstein polynomials.\n\
+static char allBernstein_doc[] = "\
+allBernstein(n, u)\n\
+\n\n\
+Compute the value of all n-th degree Bernstein polynomials.\n\
+See :func:`bernstein` for definition.\n\
 \n\
-Input:\n\
-- n: int, degree of the polynomials\n\
-- u: double, parametric value where the polynomials are evaluated\n\
+Parameters\n\
+----------\n\
+n: int\n\
+    Degree of the polynomials\n\
+u: float\n\
+    Parametric value where the polynomials are evaluated\n\
 \n\
-Returns:\n\
-double(n+1), the value of all n-th degree Bernstein polynomials B(i,n)\n\
-at parameter value u.\n\
+Returns\n\
+-------\n\
+float array (n+1)\n\
+    The value of all n-th degree Bernstein polynomials B(i,n)\n\
+    at parameter value u.\n\
 \n\
-Algorithm A1.3 from The NURBS Book.\n\
+Notes\n\
+-----\n\
+Algorithm A1.3 from'The NURBS Book' p.20.\n\
 ";
 
 static PyObject * allBernstein(PyObject *self, PyObject *args)
@@ -1780,23 +1880,42 @@ static PyObject * allBernstein(PyObject *self, PyObject *args)
 }
 
 
-static char curvePoints_doc[] =
-"Compute a point on a B-spline curve.\n\
+static char curvePoints_doc[] = "\
+curvePoints(P, U, u)\n\
+\n\n\
+Compute a point on a B-spline curve.\n\
+The B-spline is defined by nc control points P of dimension\n\
+nd (3 or 4), and m+1 knots U defining the parameter values where\n\
+the mathematical representation of the curve is discontinuous.\n\
+The knots form a non-decreasing sequence. Values can be repeated\n\
+to model discontinuities.\n\
+The degree of the curve is p = m - nc.\n\
+The curve is evaluated at nu parametric values u.\n\
 \n\
-Input:\n\
+Parameters\n\
+----------\n\
+P: float array (nc, nd)\n\
+    The nc control points (with nd being 3 or 4)\n\
+U: float array (m+1)\n\
+    The knot sequence: U[0] .. U[m]\n\
+u: float array (nu)\n\
+    Parametric values where the curve is to be evaluated. All values\n\
+    should be in the range U[0] <= ui <= U[m].\n\
 \n\
-- p: degree of the B-spline\n\
-- P: control points P(nc,nd)\n\
-- nc: number of control points\n\
-- nd: dimension of the points (3 or 4)\n\
-- U: knot sequence: U[0] .. U[m]\n\
-- u: parametric values: U[0] <= ui <= U[m]\n\
-- nu: number of parametric values\n\
+Returns\n\
+-------\n\
+float array (nu,nd)\n\
+    The nu points on the B-spline.\n\
 \n\
-Output:\n\
-- pnt: (nu,nd) points on the B-spline\n\
+See Also\n\
+--------\n\
+:meth:`plugins.nurbs.NurbsCurve.pointsAt`: \n\
+    the safe way to use this function\n\
+curveDerivs: compute points and derivatives for the B-spline curve\n\
 \n\
-Modified algorithm A3.1 from 'The NURBS Book' pg82.\n\
+Notes\n\
+-----\n\
+Modified algorithm A3.1 from 'The NURBS Book' p.82.\n\
 ";
 
 static PyObject * curvePoints(PyObject *self, PyObject *args)
@@ -1854,24 +1973,38 @@ static PyObject * curvePoints(PyObject *self, PyObject *args)
 }
 
 
-static char curveDerivs_doc[] =
-"Compute derivatives of a B-spline curve.\n\
+static char curveDerivs_doc[] = "\
+curveDerivs(P, U, u, n)\n\
+\n\n\
+Compute points and derivatives of a B-spline curve.\n\
 \n\
-Input:\n\
+Parameters\n\
+----------\n\
+P: float array (nc, nd)\n\
+    The nc control points (with nd being 3 or 4)\n\
+U: float array (m+1)\n\
+    The knot sequence: U[0] .. U[m]\n\
+u: float array (nu)\n\
+    Parametric values where the curve is to be evaluated. All values\n\
+    should be in the range U[0] <= ui <= U[m].\n\
+n: int\n\
+    Highest derivative to compute\n\
 \n\
-- p: degree of the B-spline\n\
-- P: control points P(nc,nd)\n\
-- nc: number of control points\n\
-- nd: dimension of the points (3 or 4)\n\
-- U: knot sequence: U[0] .. U[m]\n\
-- u: parametric values: U[0] <= ui <= U[m]\n\
-- nu: number of parametric values\n\
-- n: number of derivatives to compute\n\
+Returns\n\
+-------\n\
 \n\
-Output:\n\
-- pnt: (n+1,nu,nd) points and derivatives on the B-spline\n\
+float array (n+1,nu,nd)\n\
+    Points and derivatives on the B-spline\n\
 \n\
-Modified algorithm A3.2 from 'The NURBS Book' pg93.\n\
+See Also\n\
+--------\n\
+:meth:`plugins.nurbs.NurbsCurve.derivs`: \n\
+    the safe way to use this function\n\
+curvePoints: compute points on the B-spline curve\n\
+\n\
+Notes\n\
+-----\n\
+Modified algorithm A3.2 from 'The NURBS Book' p.93.\n\
 ";
 
 static PyObject * curveDerivs(PyObject *self, PyObject *args)
@@ -1929,94 +2062,26 @@ static PyObject * curveDerivs(PyObject *self, PyObject *args)
 }
 
 
-static char curveKnotRefine_doc[] =
-"Refine curve knot vector.\n\
+static char curveDecompose_doc[] = "\
+curveDecompose(P, U)\n\
+\n\n\
+Decompose a Nurbs curve in Bezier segments.\n\
 \n\
-Input:\n\
+Parameters\n\
+----------\n\
+P: float array (nc, nd)\n\
+    The nc control points (with nd being 3 or 4)\n\
+U: float array (m+1)\n\
+    The knot sequence: U[0] .. U[m]\n\
 \n\
-- P: control points P(nc,nd)\n\
-- U: knot sequence: U(nk) (nk = nc+p+1)\n\
-- u: (nu) parametric values of new knots: U[0] <= u[i] <= U[m]\n\
+Returns\n\
+-------\n\
+float array (nb*p+1, nd)\n\
+    The control points defining nb Bezier segments of degree p = m - nc.\n\
 \n\
-Output:\n\
-- newP: (nc+nu,nd) new control points\n\
-- newU: (m+nu) new knot vector\n\
-\n\
-Modified algorithm A5.4 from 'The NURBS Book' pg164.\n\
-";
-
-static PyObject * curveKnotRefine(PyObject *self, PyObject *args)
-{
-  int nd, nc, nk, nu;
-  npy_intp *P_dim, *U_dim, *u_dim, dim[2];
-  double *P, *U, *u, *newP, *newU;
-  PyObject *a1, *a2, *a3;
-  PyObject *arr1=NULL, *arr2=NULL, *arr3=NULL, *ret1=NULL, *ret2=NULL;
-
-  if(!PyArg_ParseTuple(args, "OOO", &a1, &a2, &a3))
-    return NULL;
-  arr1 = PyArray_FROM_OTF(a1, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
-  if(arr1 == NULL)
-    return NULL;
-  arr2 = PyArray_FROM_OTF(a2, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
-  if(arr2 == NULL)
-    goto fail;
-  arr3 = PyArray_FROM_OTF(a3, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
-  if(arr3 == NULL)
-    goto fail;
-
-  P_dim = PYARRAY_DIMS(arr1);
-  U_dim = PYARRAY_DIMS(arr2);
-  u_dim = PYARRAY_DIMS(arr3);
-  nc = P_dim[0];
-  nd = P_dim[1];
-  nk = U_dim[0];
-  nu = u_dim[0];
-  P = (double *)PYARRAY_DATA(arr1);
-  U = (double *)PYARRAY_DATA(arr2);
-  u = (double *)PYARRAY_DATA(arr3);
-
-  /* Create the return arrays */
-  dim[0] = nc+nu;
-  dim[1] = nd;
-  ret1 = PyArray_SimpleNew(2,dim, NPY_DOUBLE);
-  newP = (double *)PYARRAY_DATA(ret1);
-  dim[0] = nk+nu;
-  ret2 = PyArray_SimpleNew(1,dim, NPY_DOUBLE);
-  newU = (double *)PYARRAY_DATA(ret2);
-
-  /* Compute */
-  curve_knot_refine(P, nc, nd, U, nk, u, nu, newP, newU);
-
-  /* Clean up and return */
-  Py_DECREF(arr1);
-  Py_DECREF(arr2);
-  Py_DECREF(arr3);
-  return Py_BuildValue("(OO)", ret1, ret2);
-
- fail:
-  Py_XDECREF(arr1);
-  Py_XDECREF(arr2);
-  Py_XDECREF(arr3);
-  return NULL;
-}
-
-
-static char curveDecompose_doc[] =
-"Decompose a Nurbs curve in Bezier segments.\n\
-\n\
-Input:\n\
-\n\
-- P: control points P(nc,nd)\n\
-- nc: number of control points = n+1\n\
-- nd: dimension of the points (3 or 4)\n\
-- U: knot sequence U(nk) with nk = nc+p+1 = nc+p\n\
-\n\
-Returns:\n\
-\n\
-- newP: (nb*p+1,nd) new control points defining nb Bezier segments\n\
-\n\
-Modified algorithm A5.6 from 'The NURBS Book' pg173.\n\
+Notes\n\
+-----\n\
+Modified algorithm A5.6 from 'The NURBS Book' p.173.\n\
 ";
 
 static PyObject * curveDecompose(PyObject *self, PyObject *args)
@@ -2082,23 +2147,138 @@ static PyObject * curveDecompose(PyObject *self, PyObject *args)
 }
 
 
-static char curveKnotRemove_doc[] =
-"Coarsen curve knot vector.\n\
+static char curveKnotRefine_doc[] = "\
+curveKnotRefine(P, U, u)\n\
+\n\n\
+Add values to the curve knot vector.\n\
+This does not change the curve shape.\n\
 \n\
-Input:\n\
+Parameters\n\
+----------\n\
+P: float array (nc, nd)\n\
+    The nc control points (with nd being 3 or 4)\n\
+U: float array (m+1)\n\
+    The knot sequence: U[0] .. U[m]\n\
+u: float array (nu)\n\
+    Parametric values of the new knots to insert. All values\n\
+    should be in the range U[0] <= ui <= U[m].\n\
 \n\
-- P: control points P(nc,nd)\n\
-- Uv: knot values (nv)\n\
-- Um: knot multiplicities (nv): sum(Um) =  m = n+p+1 = nc+p\n\
-- iv: knot value index to remove: 0 <= iv < nv\n\
-- num: number of times to remove u\n\
-- tol: allowable tolerance for deviation of the curve. See NURBS book, p. 185\n\
+Returns\n\
+-------\n\
+newP: float array (nc+nu, nd)\n\
+    The new control points\n\
+newU: float array (m+nu)\n\
+    The new knot vector\n\
 \n\
-Output:\n\
-- t: actual number of times that u was removed\n\
-P and U are replaced with the new control points and knot vector\n\
+See Also\n\
+--------\n\
+:meth:`plugins.nurbs.NurbsCurve.insertKnots`: \n\
+    the safe way to use this function\n\
+curveKnotRemove: remove values from the knot vector\n\
 \n\
-Modified algorithm A5.8 from 'The NURBS Book' pg185.\n\
+Notes\n\
+-----\n\
+Modified algorithm A5.4 from 'The NURBS Book' p.164.\n\
+";
+
+static PyObject * curveKnotRefine(PyObject *self, PyObject *args)
+{
+  int nd, nc, nk, nu;
+  npy_intp *P_dim, *U_dim, *u_dim, dim[2];
+  double *P, *U, *u, *newP, *newU;
+  PyObject *a1, *a2, *a3;
+  PyObject *arr1=NULL, *arr2=NULL, *arr3=NULL, *ret1=NULL, *ret2=NULL;
+
+  if(!PyArg_ParseTuple(args, "OOO", &a1, &a2, &a3))
+    return NULL;
+  arr1 = PyArray_FROM_OTF(a1, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
+  if(arr1 == NULL)
+    return NULL;
+  arr2 = PyArray_FROM_OTF(a2, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
+  if(arr2 == NULL)
+    goto fail;
+  arr3 = PyArray_FROM_OTF(a3, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
+  if(arr3 == NULL)
+    goto fail;
+
+  P_dim = PYARRAY_DIMS(arr1);
+  U_dim = PYARRAY_DIMS(arr2);
+  u_dim = PYARRAY_DIMS(arr3);
+  nc = P_dim[0];
+  nd = P_dim[1];
+  nk = U_dim[0];
+  nu = u_dim[0];
+  P = (double *)PYARRAY_DATA(arr1);
+  U = (double *)PYARRAY_DATA(arr2);
+  u = (double *)PYARRAY_DATA(arr3);
+
+  /* Create the return arrays */
+  dim[0] = nc+nu;
+  dim[1] = nd;
+  ret1 = PyArray_SimpleNew(2,dim, NPY_DOUBLE);
+  newP = (double *)PYARRAY_DATA(ret1);
+  dim[0] = nk+nu;
+  ret2 = PyArray_SimpleNew(1,dim, NPY_DOUBLE);
+  newU = (double *)PYARRAY_DATA(ret2);
+
+  /* Compute */
+  curve_knot_refine(P, nc, nd, U, nk, u, nu, newP, newU);
+
+  /* Clean up and return */
+  Py_DECREF(arr1);
+  Py_DECREF(arr2);
+  Py_DECREF(arr3);
+  return Py_BuildValue("(OO)", ret1, ret2);
+
+ fail:
+  Py_XDECREF(arr1);
+  Py_XDECREF(arr2);
+  Py_XDECREF(arr3);
+  return NULL;
+}
+
+
+static char curveKnotRemove_doc[] = "\
+curveKnotRemove(P, Uv, Um, iv, num)\n\
+\n\n\
+Remove values from the curve knot vector.\n\
+This may change the shape of the curve.\n\
+\n\
+Parameters\n\
+----------\n\
+P: float array (nc, nd)\n\
+    The nc control points (with nd being 3 or 4)\n\
+Uv: float array (nv)\n\
+    The unique values in the knot sequence.\n\
+Um: int array (nv)\n\
+    The multiplicity of the Uv values in the knot sequence.\n\
+    Clearly sum(Um) must be equal to the number of values in \n\
+    the curve's knot vector.\n\
+iv: int\n\
+    The index in Uv of the knot value to remove: 0 <= iv < nv\n\
+num: int\n\
+    The number of times to remove knot value Uv[iv]: num <= Um[iv].\n\
+tol: float\n\
+    Allowable tolerance for deviation of the curve. See NURBS book, p.185\n\
+\n\
+Returns\n\
+-------\n\
+t: int\n\
+    The actual number of times that Uv[iv] was removed\n\
+newP: float array (nc-num, nd)\n\
+    The new control points\n\
+newU: float array (m-num)\n\
+    The new knot vector\n\
+\n\
+See Also\n\
+--------\n\
+:meth:`plugins.nurbs.NurbsCurve.removeKnot`: \n\
+    the safe way to use this function\n\
+curveKnotRefine: add values to the knot vector\n\
+\n\
+Notes\n\
+-----\n\
+Modified algorithm A5.8 from 'The NURBS Book' p.185.\n\
 ";
 
 static PyObject * curveKnotRemove(PyObject *self, PyObject *args)
@@ -2178,22 +2358,36 @@ static PyObject * curveKnotRemove(PyObject *self, PyObject *args)
 }
 
 
-static char curveDegreeElevate_doc[] =
-"Degree elevate a curve t times.\n\
+static char curveDegreeElevate_doc[] = "\
+curveDegreeElevate(P, U, t)\n\
+\n\n\
+Degree elevate a curve t times. This keeps the curve's shape.\n\
 \n\
-Input:\n\
+Parameters\n\
+----------\n\
+P: float array (nc, nd)\n\
+    The nc control points (with nd being 3 or 4)\n\
+U: float array (m+1)\n\
+    The knot sequence: U[0] .. U[m]\n\
+t: int\n\
+    The value to increase the degree with\n\
 \n\
-- P: control points P(nc,nd)\n\
-- U: knot sequence: U[0] .. U[m]   m = n+p+1 = nc+p\n\
-- t: degree elevation\n\
+Returns\n\
+-------\n\
+newP: float array (nq, nd)\n\
+    The new control points.\n\
+newU: float array (nu)\n\
+    The new knot sequence.\n\
 \n\
-Output:\n\
-- newP: new control points newP(nq,nd)\n\
-- nq: number of new control points = nh+1\n\
-- newU: new knot sequence: newU[0] .. newU[mh]   mh = nh+p+t+1 = nq+p+t\n\
-- nu: number of new knots = mh+1\n\
+See Also\n\
+--------\n\
+:meth:`plugins.nurbs.NurbsCurve.elevateDegree`: \n\
+    the safe way to use this function\n\
+curveDegreeReduce: reduce the degree of the curve\n\
 \n\
-Modified algorithm A5.9 from 'The NURBS Book' pg206.\n\
+Notes\n\
+-----\n\
+Modified algorithm A5.9 from 'The NURBS Book' p.206.\n\
 ";
 
 static PyObject * curveDegreeElevate(PyObject *self, PyObject *args)
@@ -2221,29 +2415,29 @@ static PyObject * curveDegreeElevate(PyObject *self, PyObject *args)
   P = (double *)PYARRAY_DATA(arr1);
   U = (double *)PYARRAY_DATA(arr2);
 
-  /* Create thework spaces */
+  /* Create the work spaces */
   nq = nc*(t+1);
   nu = (t+1)*nk;
-  printf("Create work spaces for %d new control points and %d new knots\n",nq,nu);
+  /* printf("Create work spaces for %d new control points and %d new knots\n",nq,nu); */
   double *Pw = (double*) malloc(nq*nd*sizeof(double));
   double *Uw = (double*) malloc(nu*sizeof(double));
 
   /* Compute */
   curve_degree_elevate(P, nc, nd, U, nk, t, Pw, Uw, &nq, &nu);
-  printf("Computed %d new control points\n",nq);
-  print_mat(Pw,nq,nd);
-  printf("Computed %d new knots\n",nu);
-  print_mat(Uw,1,nu);
+  /* printf("Computed %d new control points\n",nq); */
+  /* print_mat(Pw,nq,nd); */
+  /* printf("Computed %d new knots\n",nu); */
+  /* print_mat(Uw,1,nu); */
 
   /* Create the return arrays */
   dim[0] = nq;
   dim[1] = nd;
-  printf("Create space for %d new control points\n",nq);
-  ret1 = PyArray_SimpleNew(2,dim, NPY_DOUBLE);
+  /* printf("Create space for %d new control points\n",nq); */
+  ret1 = PyArray_SimpleNew(2, dim, NPY_DOUBLE);
   newP = (double *)PYARRAY_DATA(ret1);
   dim[0] = nu;
-  ret2 = PyArray_SimpleNew(1,dim, NPY_DOUBLE);
-  printf("Create space for %d new knots\n",nu);
+  ret2 = PyArray_SimpleNew(1, dim, NPY_DOUBLE);
+  /* printf("Create space for %d new knots\n",nu); */
   newU = (double *)PYARRAY_DATA(ret2);
   for (i=0; i<nq*nd; ++i) newP[i] = Pw[i];
   for (i=0; i<nu; ++i) newU[i] = Uw[i];
@@ -2255,7 +2449,7 @@ static PyObject * curveDegreeElevate(PyObject *self, PyObject *args)
   /* Clean up and return */
   Py_DECREF(arr1);
   Py_DECREF(arr2);
-  return Py_BuildValue("OOii",ret1,ret2, nq-1, nu-1);
+  return Py_BuildValue("OO",ret1,ret2);
 
  fail:
   Py_XDECREF(arr1);
@@ -2264,21 +2458,34 @@ static PyObject * curveDegreeElevate(PyObject *self, PyObject *args)
 }
 
 
-static char curveDegreeReduce_doc[] =
-"Degree reducee a curve.\n\
+static char curveDegreeReduce_doc[] = "\
+curveDegreeReduce(P, U)\n\
+\n\n\
+Reduce the degree of the B-spline with 1.\n\
 \n\
-Input:\n\
+Parameters\n\
+----------\n\
+P: float array (nc, nd)\n\
+    The nc control points (with nd being 3 or 4)\n\
+U: float array (m+1)\n\
+    The knot sequence: U[0] .. U[m]\n\
 \n\
-- P: control points P(nc,nd)\n\
-- U: knot sequence: U[0] .. U[m]   m = n+p+1 = nc+p\n\
+Returns\n\
+-------\n\
+newP: float array (nq, nd)\n\
+    The new control points.\n\
+newU: float array (nu)\n\
+    The new knot sequence.\n\
 \n\
-Output:\n\
-- newP: new control points newP(nq,nd)\n\
-- nq: number of new control points = nh+1\n\
-- newU: new knot sequence: newU[0] .. newU[mh]   mh = nh+p+t+1 = nq+p+t\n\
-- nu: number of new knots = mh+1\n\
+See Also\n\
+--------\n\
+:meth:`plugins.nurbs.NurbsCurve.reduceDegree`: \n\
+    the safe way to use this function\n\
+curveDegreeElevate: elevate the degree of the curve\n\
 \n\
-Modified algorithm A5.9 from 'The NURBS Book' pg206.\n\
+Notes\n\
+-----\n\
+Modified algorithm A5.9 from 'The NURBS Book' p.206.\n\
 ";
 
 static PyObject * curveDegreeReduce(PyObject *self, PyObject *args)
@@ -2307,28 +2514,28 @@ static PyObject * curveDegreeReduce(PyObject *self, PyObject *args)
   U = (double *)PYARRAY_DATA(arr2);
 
   /* Create the work spaces */
-  nq = nc*2;
+  nq = 2*nc;
   nu = 2*nk;
-  printf("Create work spaces for %d new control points and %d new knots\n",nq,nu);
+  /* printf("Create work spaces for %d new control points and %d new knots\n",nq,nu); */
   double *Pw = (double*) malloc(nq*nd*sizeof(double));
   double *Uw = (double*) malloc(nu*sizeof(double));
 
   /* Compute */
   curve_degree_reduce(P, nc, nd, U, nk, Pw, Uw, &nq, &nu);
-  printf("Computed %d new control points\n",nq);
-  print_mat(Pw,nq,nd);
-  printf("Computed %d new knots\n",nu);
-  print_mat(Uw,1,nu);
+  /* printf("Computed %d new control points\n",nq); */
+  /* print_mat(Pw,nq,nd); */
+  /* printf("Computed %d new knots\n",nu); */
+  /* print_mat(Uw,1,nu); */
 
   /* Create the return arrays */
   dim[0] = nq;
   dim[1] = nd;
-  printf("Create space for %d new control points\n",nq);
-  ret1 = PyArray_SimpleNew(2,dim, NPY_DOUBLE);
+  /* printf("Create space for %d new control points\n",nq); */
+  ret1 = PyArray_SimpleNew(2, dim, NPY_DOUBLE);
   newP = (double *)PYARRAY_DATA(ret1);
   dim[0] = nu;
-  ret2 = PyArray_SimpleNew(1,dim, NPY_DOUBLE);
-  printf("Create space for %d new knots\n",nu);
+  ret2 = PyArray_SimpleNew(1, dim, NPY_DOUBLE);
+  /* printf("Create space for %d new knots\n",nu); */
   newU = (double *)PYARRAY_DATA(ret2);
   for (i=0; i<nq*nd; ++i) newP[i] = Pw[i];
   for (i=0; i<nu; ++i) newU[i] = Uw[i];
@@ -2340,7 +2547,7 @@ static PyObject * curveDegreeReduce(PyObject *self, PyObject *args)
   /* Clean up and return */
   Py_DECREF(arr1);
   Py_DECREF(arr2);
-  return Py_BuildValue("OOii",ret1,ret2, nq-1, nu-1);
+  return Py_BuildValue("OO", ret1, ret2);
 
  fail:
   Py_XDECREF(arr1);
@@ -2349,27 +2556,38 @@ static PyObject * curveDegreeReduce(PyObject *self, PyObject *args)
 }
 
 
-static char curveGlobalInterpolationMatrix_doc[] =
-"Compute the global curve interpolation matrix.\n\
+static char curveGlobalInterpolationMatrix_doc[] = "\
+curveGlobalInterpolationMatrix(Q, u, p)\n\
+\n\n\
+Compute the global curve interpolation matrix.\n\
 \n\
-Input:\n\
+Parameters\n\
+----------\n\
+Q: float array (nc, nd)\n\
+    The points through which the curve should pass (nc,nd), where\n\
+    nc is the number of points = number of control points and\n\
+    nd is the dimension of the points (3 or 4).\n\
+u: float array (nc)\n\
+    The parameter values at the nc points\n\
+p: int\n\
+    The degree of the B-spline to construct.\n\
 \n\
-- Q: points through which the curve should pass (nc,nd), where\n\
-  nc is the number of points = number of control points = n+1 and\n\
-  nd is the dimension of the points (3 or 4)\n\
-- u: parameter values at the points (nc)\n\
-- p: degree of the B-spline\n\
-strategies:\n\
-  0 : equally spaced (not recommended)\n\
-  1 : chord length\n\
-  2 : centripetal (recommended)\n\
+Returns\n\
+-------\n\
+U: float array (nu)\n\
+    The knot sequence, with nu = np + p + 1.\n\
+A: float array (nc, nc)\n\
+    The coefficient matrix for the interpolation. The control points P\n\
+    can be found by solving the system of linear equations: A * P = Q.\n\
 \n\
-Output:\n\
-- P: control points P(nc,nd)\n\
-- U: knot sequence: U[0] .. U[m]   m = n+p+1 = nc+p\n\
-- A: coefficient matrix (nc,nc)\n\
+See Also\n\
+--------\n\
+:func:`plugins.nurbs.globalInterpolationCurve`: \n\
+    the safe way to use this function\n\
 \n\
-Modified algorithm A9.1 from 'The NURBS Book' pg369.\n\
+Notes\n\
+-----\n\
+Modified algorithm A9.1 from 'The NURBS Book' p.369.\n\
 ";
 
 static PyObject * curveGlobalInterpolationMatrix(PyObject *self, PyObject *args)
@@ -2425,25 +2643,46 @@ static PyObject * curveGlobalInterpolationMatrix(PyObject *self, PyObject *args)
 }
 
 
-static char surfacePoints_doc[] =
-"Compute points on a B-spline surface.\n\
+static char surfacePoints_doc[] = "\
+surfacePoints(P, U, V, u)\n\
+\n\n\
+Compute points on a B-spline surface.\n\
+The B-spline surface is defined by a grid of ns * nt control points P\n\
+of dimension nd (3 or 4), nU knots U in the first parametric direction\n\
+and nV knots V in the second parametric direction. The knot valuess define\n\
+where the mathematical representation of the surface changes.\n\
+The knot vectors form a non-decreasing sequence. Values can be repeated\n\
+to model discontinuities.\n\
+The degree of the surface is p = nU - ns - 1 in the parametric direction u\n\
+and q = nV - nt - 1 in the parametric direction v.\n\
+The surface is evaluated at nu parametric values (u,v).\n\
 \n\
-Input:\n\
+Parameters\n\
+----------\n\
+P: float array (ns, nt, nd)\n\
+    The grid of ns * nt control points of dimension 3 or 4\n\
+U: float array (nU)\n\
+    The knot sequence in direction u\n\
+V: float array (nV)\n\
+    The knot sequence in direction c\n\
+u: float array (nu, 2)\n\
+    The nu parametric values (u, v) where the surface should be evaluated.\n\
+    All values should be in their respective parameter range.\n\
 \n\
-- P: control points P(ns,nt,nd)\n\
-- ns,nt: number of control points\n\
-- nd: dimension of the points (3 or 4)\n\
-- U: knot sequence: U[0] .. U[m]\n\
-- nU: number of knot values U = m+1\n\
-- V: knot sequence: V[0] .. V[n]\n\
-- nV: number of knot values V = n+1\n\
-- u: parametric values (nu,2): U[0] <= ui[0] <= U[m], V[0] <= ui[1] <= V[m]\n\
-- nu: number of parametric values\n\
+Returns\n\
+-------\n\
+float array (nu,nd)\n\
+    The nu points on the B-spline surface.\n\
 \n\
-Output:\n\
-- pnt: (nu,nd) points on the B-spline\n\
+See Also\n\
+--------\n\
+:func:`plugins.nurbs.NurbsSurface.pointsAt`: \n\
+    the safe way to use this function\n\
+curveDerivs: compute points and derivatives for a B-spline surface\n\
 \n\
-Modified algorithm A3.5 from 'The NURBS Book' pg103.\n\
+Notes\n\
+-----\n\
+Modified algorithm A3.5 from 'The NURBS Book' p.103.\n\
 ";
 
 
@@ -2511,26 +2750,44 @@ static PyObject * surfacePoints(PyObject *self, PyObject *args)
 }
 
 
-static char surfaceDerivs_doc[] =
-"Compute derivatives of a B-spline surface.\n\
+static char surfaceDerivs_doc[] = "\
+surfaceDerivs(P, U, V, u, mu, mv)\n\
+\n\n\
+Compute points and derivatives of a B-spline surface.\n\
 \n\
-Input:\n\
+Parameters\n\
+----------\n\
+P: float array (ns, nt, nd)\n\
+    The grid of ns * nt control points of dimension 3 or 4\n\
+U: float array (nU)\n\
+    The knot sequence in direction u\n\
+V: float array (nV)\n\
+    The knot sequence in direction c\n\
+u: float array (nu, 2)\n\
+    The nu parametric values (u, v) where the surface should be evaluated.\n\
+    All values should be in their respective parameter range.\n\
+mu: int\n\
+    The highest requested derivative in direction u.\n\
+mv: int\n\
+    The highest requested derivative in direction v.\n\
 \n\
-- n: number of derivatives to compute\n\
-- P: control points P(ns,nt,nd)\n\
-- ns,nt: number of control points\n\
-- nd: dimension of the points (3 or 4)\n\
-- U: knot sequence: U[0] .. U[m]\n\
-- nU: number of knot values U = m+1\n\
-- V: knot sequence: V[0] .. V[n]\n\
-- nV: number of knot values V = n+1\n\
-- u: parametric values (nu,2): U[0] <= ui[0] <= U[m], V[0] <= ui[1] <= V[m]\n\
-- nu: number of parametric values\n\
+Returns\n\
+-------\n\
+float array (mu+1, mv+1, nu, nd)\n\
+    The nu points on the B-spline surface and the derivatives up to (mu,mv).\n\
+    Thus, the slice [0,0] of the resulting array contains the coordinates\n\
+    of the nu points, slice [1,0] contains the first derivative in direction\n\
+    u, slice [1,1] contains the mixed second derivative: d2 / du.dv, etc.\n\
 \n\
-Output:\n\
-- pnt: (n+1,nu,nd) points and derivatives on the B-spline surface\n\
+See Also\n\
+--------\n\
+:func:`plugins.nurbs.NurbsSurface.derivs`: \n\
+    the safe way to use this function\n\
+surfacePoints: compute points on a B-spline surface\n\
 \n\
-Modified algorithm A3.6 from 'The NURBS Book' pg111.\n\
+Notes\n\
+-----\n\
+Modified algorithm A3.6 from 'The NURBS Book' p.111.\n\
 ";
 
 static PyObject * surfaceDerivs(PyObject *self, PyObject *args)
@@ -2577,7 +2834,7 @@ static PyObject * surfaceDerivs(PyObject *self, PyObject *args)
   dim[1] = mv+1;
   dim[2] = nu;
   dim[3] = nd;
-  ret = PyArray_SimpleNew(4,dim, NPY_DOUBLE);
+  ret = PyArray_SimpleNew(4, dim, NPY_DOUBLE);
   pnt = (double *)PYARRAY_DATA(ret);
 
   /* Compute */
@@ -2608,8 +2865,8 @@ static PyMethodDef extension_methods[] =
   {"allBernstein", allBernstein, METH_VARARGS, allBernstein_doc},
   {"curvePoints", curvePoints, METH_VARARGS, curvePoints_doc},
   {"curveDerivs", curveDerivs, METH_VARARGS, curveDerivs_doc},
-  {"curveKnotRefine", curveKnotRefine, METH_VARARGS, curveKnotRefine_doc},
   {"curveDecompose", curveDecompose, METH_VARARGS, curveDecompose_doc},
+  {"curveKnotRefine", curveKnotRefine, METH_VARARGS, curveKnotRefine_doc},
   {"curveKnotRemove", curveKnotRemove, METH_VARARGS, curveKnotRemove_doc},
   {"curveDegreeElevate", curveDegreeElevate, METH_VARARGS, curveDegreeElevate_doc},
   {"curveDegreeReduce", curveDegreeReduce, METH_VARARGS, curveDegreeReduce_doc},
@@ -2622,7 +2879,7 @@ static PyMethodDef extension_methods[] =
 /* Initialize the module */
 static struct PyModuleDef moduledef = {
   PyModuleDef_HEAD_INIT,
-  "nurbs_",   // module name
+  "nurbs_c",   // module name
   NULL,      // module doc
   -1,        //sizeof(struct module_state),
   extension_methods,
@@ -2632,7 +2889,7 @@ static struct PyModuleDef moduledef = {
   NULL
 };
 
-PyObject *PyInit_nurbs_(void)
+PyObject *PyInit_nurbs_c(void)
 {
   PyObject* m;
   m = PyModule_Create(&moduledef);
@@ -2640,7 +2897,7 @@ PyObject *PyInit_nurbs_(void)
     return NULL;
   PyModule_AddStringConstant(m,"__version__",__version__);
   PyModule_AddStringConstant(m,"__doc__",__doc__);
-  PyModule_AddIntConstant(m,"accelerated",1);
+  PyModule_AddIntConstant(m,"_accelerated",1);
   import_array(); /* Get access to numpy array API */
   return m;
 }

@@ -25,11 +25,11 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 #
-"""Python equivalents of the functions in lib.nurbs_
+"""Python equivalents of the functions in lib.nurbs_c
 
 The functions in this module should be exact emulations of the
 external functions in the compiled library. Currently however this
-module only contains a few of the functions in lib.nurbs_, making
+module only contains a few of the functions in lib.nurbs_c, making
 nurbs functionality in pyFormex currently only available when using
 the compiled lib.
 """
@@ -41,7 +41,7 @@ import numpy as np
 # And Set the version from pyformexld be defined
 import pyformex
 __version__ = pyformex.__version__
-accelerated = False
+_accelerated = False
 
 # Since binomial is already defined in curve, we can just import it here.
 from pyformex.curve import binomial

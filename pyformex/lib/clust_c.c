@@ -40,11 +40,14 @@
 
 /****************** LIBRARY VERSION AND DOCSTRING *******************/
 
-static char *__version__ = "3.0.dev0";
-static char *__doc__ = "pyformex.lib.clust_\n\
+static char *__version__ = "3.2.dev1";
+static char *__doc__ = "\
+Accelerated cluster optimization\n\
 \n\
-This module provides accelerated versions of clustering functions.\n\
-\n";
+This module provides compiled C clustering functions.\n\
+These functions are not intended for the end user. They are called\n\
+internally by other pyFormex functions to speed up their operation.\n\
+";
 
 typedef unsigned char uint8;
 
@@ -688,15 +691,21 @@ static int optimize_cluster(int *clusters, int *neigh, int *nneigh,
 
 /************************************************ cluster ****/
 /* Python interface function for cluster optimization */
-/* args:
-   int neigh (npoints, maxneigh)
-   int nneigh (npoints)
-   float area (npoints)
-   float cent (npoints, 3)
-   int edges (nedges, 2)
-   int nclus  : the targeted number of points
-   int maxiter : max number if iterations
-*/
+static char cluster__doc__[] = "\
+\n\
+Parameters\n\
+----------\n\
+neigh: int32 array (npoints, maxneigh)\n\
+nneigh: int32 array (npoints)\n\
+area: float32 array (npoints)\n\
+cent: float32 array (npoints, 3)\n\
+edges: int32 array (nedges, 2)\n\
+nclus: int32\n\
+    The targeted number of points\n\
+maxiter: int32\n\
+    The maximum number of iterations\n\
+";
+
 PyObject * cluster(PyObject *dummy, PyObject *args)
 {
     PyObject *a1=NULL, *a2=NULL, *a3=NULL, *a4=NULL, *a5=NULL;
@@ -766,14 +775,14 @@ fail:
 /********************************************************/
 /* The public methods defined in this module */
 static PyMethodDef extension_methods[] = {
-  {"cluster", cluster, METH_VARARGS, "Optimize clusters."},
+  {"cluster", cluster, METH_VARARGS, cluster__doc__},
   {NULL, NULL, 0, NULL}        /* Sentinel */
 };
 
 /* Initialize the module */
 static struct PyModuleDef moduledef = {
   PyModuleDef_HEAD_INIT,
-  "clust_",   // module name
+  "clust_c",   // module name
   NULL,      // module doc
   -1,        //sizeof(struct module_state),
   extension_methods,
@@ -783,7 +792,7 @@ static struct PyModuleDef moduledef = {
   NULL
 };
 
-PyObject *PyInit_clust_(void)
+PyObject *PyInit_clust_c(void)
 {
   PyObject* m;
   m = PyModule_Create(&moduledef);
@@ -791,7 +800,7 @@ PyObject *PyInit_clust_(void)
     return NULL;
   PyModule_AddStringConstant(m,"__version__",__version__);
   PyModule_AddStringConstant(m,"__doc__",__doc__);
-  PyModule_AddIntConstant(m,"accelerated",1);
+  PyModule_AddIntConstant(m,"_accelerated",1);
   import_array(); /* Get access to numpy array API */
   return m;
 }

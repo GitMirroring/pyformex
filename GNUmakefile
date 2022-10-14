@@ -54,7 +54,7 @@ SOURCE= ${PYFORMEXDIR}/pyformex \
 	$(wildcard ${PYFORMEXDIR}/test/*.py) \
 	$(wildcard ${LIBDIR}/*.py) \
 
-LIBSOURCE= ${addprefix ${LIBDIR}/, misc_.c nurbs_.c}
+LIBSOURCE= ${addprefix ${LIBDIR}/, misc_c.c nurbs_c.c clust_c.c}
 LIBOBJECTS= $(CSOURCE:.c=.o)
 LIBOBJECTS= $(CSOURCE:.c=.so)
 
@@ -136,7 +136,7 @@ FTPLOCAL= bumps:/var/ftp/pub/pyformex
 # ftp server on Savannah
 FTPPUB= bverheg@dl.sv.nongnu.org:/releases/pyformex/
 
-.PHONY: manifest dist sdist signdist cleandist pub clean distclean html latexpdf pubdoc minutes website dist.stamped showversion version tag register bumprelease bumpversion setversion stampall stampstatic stampstaticdirs pubrelease html
+.PHONY: manifest dist sdist signdist cleandist pub clean distclean html latexpdf pubdoc minutes website dist.stamped showversion version tag register bumprelease bumpversion setversion stampall stampstatic stampstaticdirs pubrelease html lib lib3
 
 ##############################
 
@@ -437,6 +437,6 @@ lib3:
 	find build -name '*.so' -exec mv {} pyformex/lib \;
 	#rm -rf build
 
-
+lib: lib3
 
 # End

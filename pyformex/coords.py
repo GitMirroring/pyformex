@@ -3796,7 +3796,7 @@ class Coords(np.ndarray):
         flag = np.ones((nnod,), dtype=np.int32)   # 1 = new, 0 = existing node
         # new fusing algorithm
         sel = np.arange(nnod).astype(np.int32)      # replacement unique node nr
-        misc._fuse(x, val, flag, sel, tol)     # fuse the close points
+        misc.coordsfuse(x, val, flag, sel, tol)     # fuse the close points
         x = x[flag>0]          # extract unique nodes
         s = sel[np.argsort(srt)]  # and indices for old nodes
         return (x, s.reshape(self.shape[:-1]))

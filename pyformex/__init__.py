@@ -232,7 +232,7 @@ sphinx = 'sphinx' in sys.modules
 
 ########## acceleration libraries ##############
 
-libraries = ['misc_', 'nurbs_', 'clust_']
+libraries = ['misc_c', 'nurbs_c', 'clust_c']
 
 ########## Special adjustements for source versions ############
 
@@ -287,8 +287,7 @@ if installtype == 'G':
     if msg and not sphinx:
         print(msg)
         print("Rebuilding pyFormex libraries, please wait")
-        target = 'lib3'
-        cmd = f"cd {pyformexdir.parent}; PYTHON={sys.executable} make {target}"
+        cmd = f"cd {pyformexdir.parent}; PYTHON={sys.executable} make lib 1&>2"
         run_cmd(cmd)
         msg = checkLibraries()
 

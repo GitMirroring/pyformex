@@ -289,10 +289,49 @@ Currently avaliable:
 - draw2d_menu
 - nurbs_menu
 - dxf_tools
-- jobs menu
 - postproc_menu
 - bifmesh_menu
 
 .. - fe_menu     used?
+
+.. _sec:lib-modules:
+
+pyFormex acceleration library
+=============================
+
+The acceleration library contains some compiled C-versions of critical (parts of)
+algorithms that are known to take long computing times that are unacceptable
+for large data sets. Most of the functions in our C-libraries also
+exist in a Python version. Those versions are intended for studying the
+algorithm and as a last resort in case the C versions do not compile
+on your system.
+By default, pyFormex will try to compile and use the accelerated versions. You
+can force the use of the slower Python versions by adding the ``--nouselib``
+option to the pyformex command.
+
+Normally the user should not have to call any of the library functions directly.
+They can be accessed from Python wrapper functions
+in the appropriate places. Be aware that, especially in the case of the
+accelerated versions, one should pass the precise C-type objects.
+The accelerated C-extensions have a name ending in _, the Python
+versions end in _e. To import the modules, just use the name with underscore::
+
+  from pyformex.lib import misc
+  from pyformex.lib import nurbs
+  from pyformex.lib import clust
+
+The initialization code will have loaded the appropriate version already.
+
+.. mytoctree::
+   :maxdepth: 1
+   :numbered:
+   :numberedfrom: -1
+
+   ref/lib.misc_c
+   ref/lib.misc_e
+   ref/lib.nurbs_c
+   ref/lib.nurbs_e
+   ref/lib.clust_c
+   ref/lib.clust
 
 .. End

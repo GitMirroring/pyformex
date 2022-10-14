@@ -60,9 +60,9 @@ def drawThePoints(N, n, color=None):
     #print t
 
     #k = 1./k
-    #k[isnan(k)] = 0.
-    k /= k[isnan(k) == 0].max()
-    tmax = t[isnan(t) == 0].max()
+    #k[np.isnan(k)] = 0.
+    k /= k[np.isnan(k) == 0].max()
+    tmax = t[np.isnan(t) == 0].max()
     if tmax > 0:
         t /= tmax
     #print t

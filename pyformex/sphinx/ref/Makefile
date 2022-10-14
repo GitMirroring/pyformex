@@ -64,12 +64,15 @@ PLUGINMODULES= $(addprefix plugins., \
     postproc properties section2d sectionize \
     tetgen tools turtle units web webgl \
     )
+LIBMODULES= $(addprefix lib., \
+    misc_c nurbs_c clust_c misc_e nurbs_e clust \
+    )
 
-AUTOREF= $(AUTOMODULES) $(COREMODULES) $(GUIMODULES) $(OPENGLMODULES) $(PLUGINMODULES)
+AUTOREF= $(AUTOMODULES) $(COREMODULES) $(GUIMODULES) $(OPENGLMODULES) $(PLUGINMODULES) $(LIBMODULES)
 AUTOSRC= $(addsuffix .rst, ${AUTOREF})
 
-MANUALREF = matrix
-MANUALSRC = $(addsuffix .rst, ${MANUALREF})
+# MANUALREF = lib.misc_c lib.nurbs_c
+# MANUALSRC = $(addsuffix .rst, ${MANUALREF})
 
 .PHONY: ref
 
@@ -89,18 +92,26 @@ clean:
 
 %.rst: ${PYFORMEXDIR}/%.py
 	@echo "====== $* ======="
-	${PYFORMEX} --docmodule $* > $@
+	${PYFORMEX} --docmodule $*
 
 gui.%.rst: ${PYFORMEXDIR}/gui/%.py
 	@echo "====== gui.$* ======="
-	${PYFORMEX} --docmodule gui.$* > $@
+	${PYFORMEX} --docmodule gui.$*
 
 opengl.%.rst: ${PYFORMEXDIR}/opengl/%.py
 	@echo "====== opengl.$* ======="
-	${PYFORMEX} --docmodule opengl.$* > $@
+	${PYFORMEX} --docmodule opengl.$*
 
 plugins.%.rst: ${PYFORMEXDIR}/plugins/%.py
 	@echo "====== plugins.$* ======="
-	${PYFORMEX} --docmodule plugins.$* > $@
+	${PYFORMEX} --docmodule plugins.$*
+
+lib.%.rst: ${PYFORMEXDIR}/lib/%.py
+	@echo "====== lib.$* ======="
+	${PYFORMEX} --docmodule lib.$*
+
+lib.%.rst: ${PYFORMEXDIR}/lib/%.c
+	@echo "====== lib.$* ======="
+	${PYFORMEX} --docmodule lib.$*
 
 # End

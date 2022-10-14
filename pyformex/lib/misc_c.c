@@ -39,10 +39,14 @@
 /****************** LIBRARY VERSION AND DOCSTRING *******************/
 
 static char *__version__ = "3.2.dev1";
-static char *__doc__ = "pyformex.lib.misc_\n\
+static char *__doc__ = "\
+Miscellaneous accelerated low level functions.\n\
 \n\
-This module provides accelerated versions of miscellaneous pyFormex functions.\n\
-\n";
+This module contains miscellaneous compiled C-versions of some\n\
+time-critical low level functions in pyFormex.\n\
+These functions are not intended for the end user. They are called\n\
+internally by other pyFormex functions to speed up their operation.\n\
+";
 
 
 /****** INTERNAL FUNCTIONS (not callable from Python) ********/
@@ -63,17 +67,42 @@ float dotprod(float *a, int ia, float *b, int ib, int n)
 }
 
 
-/**************************************************** coords_fuse ****/
-/* Fuse nodes : new and much faster algorithm */
-/* args:  x, val, flag, sel, tol
-     x   : (nnod,3) coordinates
-     val : (nnod) gives the point a code, such that only points with equal val
-         are close. points in x are sorted according to val.
-     flag: (nnod) initially 1, set to 0 if point is fused with another.
-     sel : (nnod)
-     tol : tolerance for defining equality of coordinates
-*/
-static PyObject * coords_fuse(PyObject *dummy, PyObject *args)
+/**************************************************** coordsfuse ****/
+static char coordsfuse_doc[] = "\
+coordsfuse(x, val, flag, sel, tol)\n\
+\n\n\
+Fuse points whose coordinates are (almost) the same.\n\
+\n\
+Parameters\n\
+----------\n\
+x: float32 array (npts, 3)\n\
+    The coordinates of npts points.\n\
+val: int32 array (npts)\n\
+    An integer code for each point, such that points with the same code\n\
+    are in the same neighborhood. Any point will only be compared with\n\
+    the other points in its neighborhood. The points in x and the values in\n\
+    val should be sorted according to increasing value.\n\
+flag: int32 array (npts)\n\
+    A value 1 if the point is not fused and 0 if it is already fused.\n\
+sel: int32 array (npts)\n\
+    The index of the point that this point is fused with (the point\n\
+    itself if it is not fused).\n\
+tol: float\n\
+    The absolute tolerance to define equality between coordinates.\n\
+\n\
+Returns\n\
+-------\n\
+None\n\
+    After return the flag and sel arrays are changed. The flag array flags\n\
+    with a 1 the points that remain in the fused set. For the merged points, \n\
+    the sel array contains the index of the point they are merged with.\n\
+\n\
+See Also\n\
+--------\n\
+:meth:`coords.Coords.fuse`: the user oriented method to fuse points\n\
+";
+
+static PyObject * coordsfuse(PyObject *dummy, PyObject *args)
 {
   PyObject *arg1=NULL, *arg2=NULL, *arg3=NULL, *arg4=NULL;
   PyObject *arr1=NULL, *arr2=NULL, *arr3=NULL, *arr4=NULL;
@@ -137,12 +166,8 @@ static PyObject * coords_fuse(PyObject *dummy, PyObject *args)
 }
 
 
-/**************************************************** nodal_sum ****/
+/**************************************************** nodalsum ****/
 /* Nodal sum of values defined on elements */
-/*
-   Arguments: see nodalSum
-*/
-
 
 void nodal_sum(float *val, int *elems, float *sum, int *cnt, int nelems, int nplex, int nval, int nnod)
 {
@@ -159,27 +184,34 @@ void nodal_sum(float *val, int *elems, float *sum, int *cnt, int nelems, int npl
   }
 }
 
-/* nodalSum(val, elems, nnod)
+static char nodalsum_doc[] = "\
+nodalsum(val, elems, nnod)\n\
+\n\n\
+Compute the nodal sum of values defined on elements.\n\
+\n\
+Parameters\n\
+----------\n\
+val: float32 array (nelems, nplex, nval)\n\
+    The data sets: nval values at nplex nodes of nelems elements.\n\
+elems: int32 array (nelems, nplex)\n\
+    The node indices of the elements.\n\
+nnod: int\n\
+    The number of nodes. It should be higher than the highest node\n\
+    number used in elems (maxnod). If negative, it will be set to maxnod+1.\n\
+\n\
+Returns\n\
+-------\n\
+sum: float32 array (nnod, nval)\n\
+    The sum of all the values at same node\n\
+cnt: int32 array (nnod)\n\
+    The number of values that were summed at each node\n\
+\n\
+See Also\n\
+--------\n\
+:meth:`arraytools.nodalSum`: the user oriented function to use this\n\
+";
 
-    """Compute the nodal sum of values defined on elements.
-
-    Parameters:
-
-    - `val`   : float (nelems,nplex,nval): nval values at nplex nodes
-      of nelems elements.
-    - `elems` : int (nelems,nplex): node indices of the elements.
-    - `nnod`  : int: the number of nodes. Should be higher than the maxnod,
-      the highest node number in elems. If negative, will be set to
-      maxnod+1.
-
-    Returns a tuple of two arrays:
-
-    - `sum`: float: (nnod, nval): sum of all the values at same node
-    - `cnt`: int: (nnod): number of values summed at each node
-
-    """
-*/
-static PyObject * nodalSum(PyObject *dummy, PyObject *args)
+static PyObject * nodalsum(PyObject *dummy, PyObject *args)
 {
   PyObject *arg1=NULL, *arg2=NULL, *ret1=NULL, *ret2=NULL;
   PyObject *arr1=NULL, *arr2=NULL;
@@ -516,18 +548,35 @@ int Polygonise2(FLOAT *segments, XY *pos, FLOAT *val, FLOAT level)
 }
 
 
-static char isoline__doc__[] =
-  "Create an isocontour through data at given level.\n\
+
+/**************************************************** isoline ****/
+static char isoline_doc[] = "\
+isoline(data, level)\n\
+\n\n\
+Create an isocontour through data at given level.\n\
 \n\
-    - `data`: (nx,ny) shaped array of data values at points with\n\
-      coordinates equal to their indices. This defines a 2D area\n\
-      [0,nx-1], [0,ny-1]\n\
-    - `level`: data value at which the isocontour is to be constructed\n\
+Parameters\n\
+----------\n\
+data: float32 array (nx,ny)\n\
+    The data values at points with coordinates equal to their indices.\n\
+    This defines a 2D area (0..nx-1, 0..ny-1)\n\
+level: float\n\
+    Data value at which the isocontour is to be constructed\n\
 \n\
-    Returns an (ntr,2,2) array defining the segments of the isocontour.\n\
-    The result may be empty (if level is outside the data range).\n\
+Returns\n\
+-------\n\
+float32 array (nseg, 2, 2)\n\
+    The line segments of the isocontour. Each segment consist of two\n\
+    points with two coordinates. The result is empty if level is outside\n\
+    the data range.\n\
 \n\
-    This function uses a marching square algorithm.\n\
+See Also\n\
+--------\n\
+:meth:`plugins.isosurface.isoline`: the user oriented function to use this\n\
+\n\
+Notes\n\
+-----\n\
+This function uses a marching square algorithm.\n\
 ";
 
 static PyObject * isoline(PyObject *dummy, PyObject *args)
@@ -1147,22 +1196,38 @@ int PolygoniseTet(FLOAT *triangles, XYZ *pos, FLOAT *val, FLOAT level)
 }
 
 
-static char isosurface__doc__[] = "Create an isosurface through data at given level.\n\
+static char isosurface_doc[] = "\
+isosurface(data, level, tet)\n\
+\n\n\
+Create an isosurface through data at given level.\n\
 \n\
-    - `data`: (nx,ny,nz) shaped array of data values at points with\n\
-      coordinates equal to their indices. This defines a 3D volume\n\
-      [0,nx-1], [0,ny-1], [0,nz-1]\n\
-    - `level`: data value at which the isosurface is to be constructed\n\
+Parameters\n\
+----------\n\
+data: float32 array (nx,ny,nz)\n\
+    The data values at points with coordinates equal to their indices.\n\
+    This defines a 3D volume (0..nx-1, 0..ny-1, 0..nz-1)\n\
+level: float\n\
+    The data value at which the isosurface is to be constructed\n\
+tet: int\n\
+    If zero, a marching cubes algorithm is used. If nonzero,\n\
+    a marching tetrahedrons algorithm is used. The latter is slower and\n\
+    produces a lot more triangles, but results in a smoother surface.\n\
 \n\
-    - `tet`: int: if zero, a marching cubes algiorithm is used. If nonzero,\n\
-      a marching tetrahedrons algorithm is used. The latter is slower and\n\
-      produces a lot more triangles, but results in a smoother surface.\n\
+Returns\n\
+-------\n\
+float32 array (ntri, 3, 3)\n\
+    The triangles defining the isosurface. Each triangle consists of\n\
+    3 points with 3 coordinates.\n\
+    The result is empty if level is outside the data range.\n\
 \n\
-    Returns an (ntr,3,3) array defining the triangles of the isosurface.\n\
-    The result may be empty (if level is outside the data range).\n\
+See Also\n\
+--------\n\
+:meth:`plugins.isosurface.isosurface`: the user oriented function to use this\n\
 \n\
-    The algorithms are adapted versions of those found on\n\
-    http://paulbourke.net/geometry/polygonise/ \n\
+Notes\n\
+-----\n\
+The algorithms are based on those from\n\
+http://paulbourke.net/geometry/polygonise/ \n\
 ";
 
 static PyObject * isosurface(PyObject *dummy, PyObject *args)
@@ -1256,19 +1321,19 @@ static PyObject * isosurface(PyObject *dummy, PyObject *args)
 /********************************************************/
 /* The methods defined in this module */
 static PyMethodDef extension_methods[] = {
-  {"_fuse", coords_fuse, METH_VARARGS, "Fuse nodes."},
-  {"nodalSum", nodalSum, METH_VARARGS, "Nodal sum."},
-  {"averageDirection", averageDirection, METH_VARARGS, "Average directions."},
-  {"averageDirectionIndexed", averageDirectionIndexed, METH_VARARGS, "Average directions."},
-  {"isoline", isoline, METH_VARARGS, isoline__doc__},
-  {"isosurface", isosurface, METH_VARARGS, isosurface__doc__},
+  {"coordsfuse", coordsfuse, METH_VARARGS, coordsfuse_doc},
+  {"nodalsum", nodalsum, METH_VARARGS, nodalsum_doc},
+  {"averageDirection", averageDirection, METH_VARARGS, "_Average directions."},
+  {"averageDirectionIndexed", averageDirectionIndexed, METH_VARARGS, "_Average directions."},
+  {"isoline", isoline, METH_VARARGS, isoline_doc},
+  {"isosurface", isosurface, METH_VARARGS, isosurface_doc},
   {NULL, NULL, 0, NULL}        /* Sentinel */
 };
 
 /* Initialize the module */
 static struct PyModuleDef moduledef = {
   PyModuleDef_HEAD_INIT,
-  "misc_",   // module name
+  "misc_c",   // module name
   NULL,      // module doc
   -1,        //sizeof(struct module_state),
   extension_methods,
@@ -1278,7 +1343,7 @@ static struct PyModuleDef moduledef = {
   NULL
 };
 
-PyObject *PyInit_misc_(void)
+PyObject *PyInit_misc_c(void)
 {
   PyObject* m;
   m = PyModule_Create(&moduledef);
@@ -1286,7 +1351,7 @@ PyObject *PyInit_misc_(void)
     return NULL;
   PyModule_AddStringConstant(m,"__version__",__version__);
   PyModule_AddStringConstant(m,"__doc__",__doc__);
-  PyModule_AddIntConstant(m,"accelerated",1);
+  PyModule_AddIntConstant(m,"_accelerated",1);
   import_array(); /* Get access to numpy array API */
   return m;
 }

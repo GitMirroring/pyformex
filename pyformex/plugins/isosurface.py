@@ -128,7 +128,6 @@ def isoline(data, level, nproc=-1):
 
     if nproc == 1:
         # Perform single process isoline (accelerated)
-        from pyformex.lib import misc
         data = data.astype(np.float32)
         level = np.float32(level)
         seg = misc.isoline(data, level)

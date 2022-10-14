@@ -47,8 +47,8 @@ _debug = False
 ############# Output formatting ##########################
 
 
-def indent(s, n):
-    """Indent all lines of a multinline string with n blanks."""
+def add_indent(s, n):
+    """Indent all lines of a multiline string with n blanks."""
     return '\n'.join([' ' * n + si for si in s.split('\n')])
 
 
@@ -97,6 +97,7 @@ def debug(s):
 
 def ship_module(name, docstring):
     shortdoc, longdoc = split_doc(docstring)
+    auto = 'auto' #'' if name.endswith('_c') else 'auto'
     ship(f"""\
 ..  -*- rst -*-
 .. pyformex reference manual --- {name}
@@ -111,7 +112,7 @@ def ship_module(name, docstring):
 :mod:`{name}` --- {shortdoc}
 {'=' * (12 + len(name) + len(shortdoc))}
 
-.. automodule:: {name}
+.. {auto}module:: {name}
    :synopsis: {shortdoc}"""
          )
 
@@ -126,9 +127,15 @@ def ship_end():
     )
 
 
-def ship_functions(members=[]):
+def ship_funcnames(members=[]):
     if members:
         ship(f"   :members: {','.join(members)}")
+
+
+def ship_functions(members=[]):
+    if members:
+        for f in members:
+            ship(f".. autofunction:: {f}")
 
 
 def ship_class(name, members=[], special=[], exclude=[]):
@@ -145,11 +152,12 @@ def ship_attribute(name):
 
 
 def ship_section_init(secname, modname):
+    indent = 3 # 0 if modname.endswith('_c') else 3
     ship(
-        indent(
+        add_indent(
             '\n' + underlineHeader(
                 f"{secname} defined in module {modname}", '~'
-            ) + '\n', 3
+            ) + '\n', indent
         )
     )
 
@@ -194,16 +202,21 @@ def property_key(i):
     return val
 
 
+_py2rst_order = []
+
 def class_key(i):
-    obj = i[1]
     try:
-        key = inspect.getsourcelines(obj)[1]
+        key = inspect.getsourcelines(i[1])[1]
     except Exception:
-        # occasionally, inspect does not find the source code
-        # return a large number then
         key = 999999
     return key
 
+def class_key_1(i):
+    try:
+        key = _py2rst_order.index(i[0])
+    except ValueError:
+        key = 99999
+    return key
 
 def check_declared_members(obj):
     """Check if obj has declared members
@@ -270,30 +283,13 @@ def do_list(module):
         print(f"{name} docstring: {inspect.getdoc(obj)}")
 
 
-def do_module(modname,):
-    """Process a module.
-
-    Parameters:
-    modname: str
-        Name of the module.
-    """
-    if modname.startswith('pyformex.'):
-        fullname = modname
-    else:
-        fullname = 'pyformex.' + modname
-    module = importlib.import_module(fullname)
-
-    members = inspect.getmembers(module)
-    visible = [m for m in members if not m[0].startswith('_')]  # noqa: F841
+def get_py_members(module, fullname):
+    """Select the attributes, classes and functions from module"""
+    global _py2rst_order
+    _py2rst_order = getattr(module, '_py2rst_order_', [])
 
     # Attributes #
-    try:
-        attrnames = getattr(module, '_attributes_')
-    except Exception:
-        # attributes = [m for m in visible if not inspect.isclass(m[1])
-        #               and not inspect.isfunction(m[1])]
-        # attrnames = [m[0] for m in attributes]
-        attrnames = []
+    attrnames = getattr(module, '_attributes_', [])
 
     # Classes #
     classes = [
@@ -302,7 +298,8 @@ def do_module(modname,):
     ]
     classes = filter_names(classes)
     classes = filter_docstrings(classes)
-    classes = sorted(classes, key=class_key)
+    keyfunc = class_key_1 if _py2rst_order else class_key
+    classes = sorted(classes, key=keyfunc)
 
     # Functions #
     functions = [
@@ -314,12 +311,55 @@ def do_module(modname,):
     functions = sorted(functions, key=function_key)
     funcnames = [f[0] for f in functions]
 
+    return attrnames, classes, funcnames
+
+
+def get_c_members(members):
+    """Select the attributes, classes and functions from module"""
+    attrnames = [] # 'accelerated' ]
+    functions = [m for m in members if callable(m[1])]
+    functions = filter_names(functions)
+    functions = filter_docstrings(functions)
+    # sigs = [inspect.signature(m[1]) for m in functions]
+    # print(sigs)
+    funcnames = [f[0] for f in functions]
+    return attrnames, [], funcnames
+
+
+def do_module(modname, outfile=None):
+    """Process a module.
+
+    Prints the documentation of the module in .rst format.
+    The output has to be processes by sphinx using autodoc to generate
+    the full documentation. This is done with the ``make html`` command
+    in the top directory of the pyFormex source.
+
+    Parameters
+    ----------
+    modname: str
+        Name of the module in Python dotted style. The ``pyformex.`` part
+        may be omitted.
+    """
+    if modname.startswith('pyformex.'):
+        fullname = modname
+    else:
+        fullname = 'pyformex.' + modname
+    module = importlib.import_module(fullname)
+
+    members = inspect.getmembers(module)
+    visible = [m for m in members if not m[0].startswith('_')]  # noqa: F841
+
+    if modname.endswith('_c'):
+        attrnames, classes, funcnames = get_c_members(members)
+    else:
+        attrnames, classes, funcnames = get_py_members(module, fullname)
+
     # Shipout
 
     ship_start()
     ship_module(modname, module.__doc__)
-    if funcnames:
-        ship_functions(funcnames)
+    if funcnames: # and not modname.endswith('_c'):
+        ship_funcnames(funcnames)
     if attrnames:
         ship_section_init('Variables', modname)
         for n in attrnames:
@@ -333,9 +373,10 @@ def do_module(modname,):
             do_class(*c)
     if funcnames:
         ship_section_init('Functions', modname)
+    # if funcnames and modname.endswith('_c'):
+    #     ship_functions(funcnames)
     ship_end()
 
-    sys.__stdout__.write(out)
-
+    return out
 
 # End

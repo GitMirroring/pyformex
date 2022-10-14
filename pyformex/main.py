@@ -57,7 +57,10 @@ def run_docmodule(module):
     may be omitted.
     """
     from . import py2rst
-    return py2rst.do_module(module)
+    out = py2rst.do_module(module)
+    outfile = pf.cfg['sphinxdir'] / 'ref' / module + '.rst'
+    outfile.write_text(out)
+    print(f"Wrote {outfile}")
 
 
 def loadUserConfig():  # noqa: C901

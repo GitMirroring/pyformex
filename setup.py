@@ -69,7 +69,7 @@ def print_msgs(msgs):
 def run_setup(options):
 
     # The acceleration libraries
-    LIB_MODULES = ['misc_', 'nurbs_', 'clust_']
+    LIB_MODULES = ['misc_c', 'nurbs_c', 'clust_c']
 
     ext_modules = [Extension(f"pyformex.lib.{m}",
                              [f"pyformex/lib/{m}.c"],

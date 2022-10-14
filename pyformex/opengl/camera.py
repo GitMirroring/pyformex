@@ -223,6 +223,34 @@ class Camera(object):
     #    For operations in other modes, an explicit switch before the operations
     #    and afterwards back to Modelview should be performed.
 
+# With a traditional camera, there were two ways to zoom in (move the object closer to the viewer):
+# - bring the camera closer to the object (Camera.dolly)
+# - change the focal distance of the lens (Camera.zoom)
+# Likewise, there were two ways to pan left (move the object left as seen by the viewer):
+# - move the camera to the right (Camera.truck)
+# - rotate the camera to the right (Camera.pan)
+
+# All these function change the perspective of the view.
+
+# With a digital camera, there is another way of doing it. Since the image is captured on a sensor and stored in memory, it can be transformed before showing it to the viewer.
+# Thus, we can zoom in by:
+# - mapping a smaller image area to the viewport (Camera.zoomArea)
+# and we can pan left by
+# - moving the viewport to the on the image (Camera.transArea)
+
+# These functions do not change the image, only the part that is shown to the user.
+
+# When I implemented the *Area functions, I found that I found that the digital zoom and pan is precisely what one wants in most cases. I use zoom in/out mostly to enlarge the image or to fit more on the viewport.
+# And I pan usually to move (some part of) the image more centrally on the sceen. But I agree that the classical zoom/pan functions may occasionally be more appropriate and should work also.
+
+# For zoom, this the case (these are default settings):
+# - zooming with mouse wheel does a digital zoom
+# - zooming with the -/+ toolbar buttons does a lens zoom.
+# - zooming with the right mouse button pressed does a digital zoom when moving horizontally and a lens zoom when moving vertically (You can actually just change the perspective while keeping the object size, by moving the mouse diagonally right-down or left up).
+
+# For pan, this is currently broken (I noticed the 'broken' comment in the Camera source, and some commented out functions). I guess the panning with perspective change was never missed so much, as it took quite some years before someone noticed it. And clearly I forgot about it being broken. But if I have some time left, maybe someday I will fix it.
+# Maybe we should do like for zoom: connect the toolbar buttons with camera panning (translate or rotate?) and bind them also to moving the mouse with the middle button pressed plus some modifier keys (CTRL+ALT?). Notice however that with transArea, the image nicely follows the mouse movement. That won't be the case with camera panning.
+
 
     def __init__(self, focus=(0., 0., 0.), angles=(0., 0., 0.), dist=1.,
                  fovy=45., aspect=4./3., clip=(0.01, 100.), perspective=True,
@@ -686,7 +714,7 @@ class Camera(object):
 
 
     def transArea(self, dx, dy):
-        """Pan by moving the vamera area.
+        """Pan by moving the camera area.
 
         dx and dy are relative movements in fractions of the
         current area size.

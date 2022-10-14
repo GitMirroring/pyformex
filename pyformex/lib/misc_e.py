@@ -25,7 +25,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 #
-"""Python equivalents of the functions in lib.misc
+"""Python equivalents of the functions in :mod:`lib.misc_c`
 
 The functions in this module should be exact emulations of the
 external functions in the compiled library.
@@ -36,10 +36,10 @@ import pyformex as pf
 import numpy as np
 
 __version__ = pf.__version__
-accelerated = False
+_accelerated = False
 
 
-def _fuse(x, val, flag, sel, tol):
+def coordsfuse(x, val, flag, sel, tol):
     """Fusing nodes.
 
     This is a low level function performing the internal loop of
@@ -62,7 +62,7 @@ def _fuse(x, val, flag, sel, tol):
             nexti += 1
 
 
-def nodalSum(val, elems, nnod):
+def nodalsum(val, elems, nnod):
     """Compute the nodal sum of values defined on elements.
 
     Parameters:
@@ -608,16 +608,38 @@ grid = np.array([
 def isosurface(data, level, tet=False):
     """Create an isosurface through data at given level.
 
-    - `data`: (nx,ny,nz) shaped array of data values at points with
-      coordinates equal to their indices. This defines a 3D volume
-      [0,nx-1], [0,ny-1], [0,nz-1]
-    - `level`: data value at which the isosurface is to be constructed
+    Parameters
+    ----------
+    data: :term:`array_like`
+        An (nx,ny,nz) shaped array of data values at points with
+        coordinates equal to their indices. This defines a 3D volume
+        [0,nx-1], [0,ny-1], [0,nz-1]
+    level: float
+        Data value at which the isosurface is to be constructed.
 
-    Returns an (ntr,3,3) array defining the triangles of the isosurface.
-    The result may be empty (if level is outside the data range).
+    Returns
+    -------
+    array
+        An (ntr,3,3) array defining the triangles of the isosurface.
+        The result is empty if level is outside the data range.
+
+    See Also
+    --------
+    :func:`plugins.isosurface.isosurface`: a faster parallel version
+
+    Notes
+    -----
+    This function was inspired by the example by Paul Bourke on
+    http://paulbourke.net/geometry/polygonise/.
+
+    Normally this function is invoked from the higer level function
+    :func:`plugins.isosurface.isosurface`, which allows multiprocessing
+    to further speed up the process.
     """
     if tet:
-        raise ValueError("Marching tetrahedrons has not been implemented yet in the emulation library. Use the acceleration library.")
+        raise ValueError(
+            "Marching tetrahedrons has not been implemented yet "
+            "in the emulation library. Use the acceleration library.")
     triangles=[]
     def addTriangles(x, y, z):
         pos = grid + [x, y, z]

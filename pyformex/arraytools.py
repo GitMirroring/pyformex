@@ -5121,7 +5121,7 @@ def nodalSum(val, elems, nnod=-1):
                            f"({val.shape[:2]}) do not match")
     val = val.astype(Float)
     elems = elems.astype(Int)
-    return misc.nodalSum(val, elems, nnod)
+    return misc.nodalsum(val, elems, nnod)
 
 
 def nodalAvg(val, elems, nnod=-1):
