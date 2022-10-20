@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """NurbsDecompose
 
 Illustrates some special techniques on Nurbs Curves:
@@ -38,6 +37,7 @@ _status = 'checked'
 _level = 'advanced'
 _topics = ['Geometry', 'Curve']
 _techniques = ['nurbs']
+_name = 'NurbsOperations'
 
 from pyformex.gui.draw import *
 from pyformex.plugins.nurbs_menu import _options
@@ -103,6 +103,14 @@ def removeAllKnots():
         zoomAll()
 
 
+def distance(self, N, ndiv=100):
+    """Evaluate the distance between two Nurbs Curves"""
+    u0, u1 = N.urange()
+    u = u0 + np.arange(ndiv+1) * (u1-u0) / ndiv
+    pts = N.pointsAt(u)
+    return pts
+
+
 def elevateDegree():
     """Elevate the degree of the Nurbs curve N."""
     global N, dialog
@@ -113,7 +121,17 @@ def elevateDegree():
         if nd > 0:
             N = N.elevateDegree(nd)
         elif nd < 0:
+            M = N
             N = N.reduceDegree(-nd)
+            P = distance(M,N,10)
+            draw(P)
+            Q = Coords([M.projectPoint(Pi)[1] for Pi in P])
+            #Q = distance(M,M,10)
+            draw(Q, color=blue)
+            d = at.length(P-Q)
+            draw(Formex(np.stack([P,Q]).transpose(1,0,2)))
+            print(f"Distances: {d}")
+            print(f"Max: {d.max()}")
         else:
             return
         print(N)
@@ -207,7 +225,7 @@ def run():
 
     if dialog:
         dialog.close()
-    dialog = Dialog([
+    dialog = Dialog(caption=_name, store=_name+'_data', items=[
             _G('Curve Selection', [
                 _I('curv', 'default', choices=utils.hsorted(nurbs_book_examples.keys()),
                    buttons=[('Show Curve', showCurve), ('Show Reverse', showReverse)]),

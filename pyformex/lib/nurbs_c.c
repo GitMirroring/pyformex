@@ -612,26 +612,26 @@ For r1=0 and r2=k, all points are computed.
 
 Modified algorithm A3.3 from 'The NURBS Book' p.99.
 */
-static void curve_deriv_cpts(double *P, int nc, int nd, double *U, int nk, int d, int r1, int r2, double *PK)
-{
-    int i, j, k, nr, p, r, tmp;
+/* static void curve_deriv_cpts(double *P, int nc, int nd, double *U, int nk, int d, int r1, int r2, double *PK) */
+/* { */
+/*     int i, j, k, nr, p, r, tmp; */
 
-  /* degree of the spline */
-  p = nk - nc - 1;
-  r = r2-r1;
-  nr = r+1; /* rowsize */
-  for (j=0; j<=r; j++)
-      for (i=0; i < nd; i++)
-	  PK[j*nd+i] = P[(r1+j)*nd+i];
-  for (k=1; k<=d; k++) {
-      tmp = p-k+1;
-      for (j=0; j<=r-k; j++)
-	  for (i=0; i < nd; i++)
-	      PK[(k*nr+j)*nd+i] = tmp *
-		  (PK[((k-1)*nr+j+1)*nd+i] - PK[((k-1)*nr+j)*nd+i]) /
-		  (U[r1+j+p+1] - U[r1+i+k]);
-  }
-}
+/*   /\* degree of the spline *\/ */
+/*   p = nk - nc - 1; */
+/*   r = r2-r1; */
+/*   nr = r+1; /\* rowsize *\/ */
+/*   for (j=0; j<=r; j++) */
+/*       for (i=0; i < nd; i++) */
+/* 	  PK[j*nd+i] = P[(r1+j)*nd+i]; */
+/*   for (k=1; k<=d; k++) { */
+/*       tmp = p-k+1; */
+/*       for (j=0; j<=r-k; j++) */
+/* 	  for (i=0; i < nd; i++) */
+/* 	      PK[(k*nr+j)*nd+i] = tmp * */
+/* 		  (PK[((k-1)*nr+j+1)*nd+i] - PK[((k-1)*nr+j)*nd+i]) / */
+/* 		  (U[r1+j+p+1] - U[r1+i+k]); */
+/*   } */
+/* } */
 
 /* curve_knot_refine */
 /*
@@ -1793,7 +1793,7 @@ static PyObject * horner(PyObject *self, PyObject *args)
 
 
 static char bernstein_doc[] = "\
-bernstein(n, i, u)\n\
+bernstein(i, n, u)\n\
 \n\n\
 Compute the value of a Bernstein polynomial of degree n::\n\
 \n\
@@ -1823,7 +1823,7 @@ Algorithm A1.2 from'The NURBS Book' p.20.\n\
 
 static PyObject * bernstein(PyObject *self, PyObject *args)
 {
-  int n, i;
+    int i, n;
   double u, ret;
   if(!PyArg_ParseTuple(args, "iid", &i, &n, &u))
     return NULL;

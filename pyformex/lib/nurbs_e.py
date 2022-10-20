@@ -52,21 +52,25 @@ def length(A):
     return np.linalg.norm(A)
 
 
-def Bernstein(n, i, u):
-    """Compute the value of the Bernstein polynomial Bi,n at u.
+def bernstein(i, n, u):
+    """Compute the value of the Bernstein polynomial B(i,n) at u.
 
-    Parameters:
+    Parameters
+    ----------
+    i: int
+        The index of the polynomial
+    n: int
+        The degree of the polynomial
+    u: float
+        The parametric value where the polynomial is evaluated
 
-    - `n`: int: degree of the polynomials
-    - `i`: int: degree of the polynomials
-    - `u`: float, parametric value where the polynomials are evaluated
+    Returns
+    -------
+    float
+        The value of the i-th Bernstein polynomials of degree n at parameter
+        value u.
 
-    Returns: an (n+1,) shaped float array with the value of all n-th
-    degree Bernstein polynomials B(i,n) at parameter value u.
-
-    Algorithm A1.3 from 'The NURBS Book' p20.
-
-    >>> Bernstein(5,2,0.4)
+    >>> bernstein(2, 5, 0.4)
     0.3456
     """
     # THIS IS NOT OPTIMIZED !
@@ -266,32 +270,47 @@ def curveDegreeElevate(Pw, U, t):
     return np.array(Pw), np.array(Uh), nh, mh
 
 
+# def drawCtrlPts(pts, color=black, marksize=5, linewidth=0, scurve=False):
+#     from pyformex.gui.draw import draw
+#     X = Coords4(pts).toCoords()
+#     draw(X, color=color, marksize=marksize)
+#     if linewidth > 0:
+#         draw(PolyLine(X), color=color, linewidth=linewidth)
+#     if scurve:
+#         N = BezierSpline(control=X, degree=len(X)-1)
+#         draw(N, color=color)
+
+
 def BezDegreeReduce(Q, return_errfunc=False):
     """Degree reduce a Bezier curve.
 
-    Parameters:
+    Parameters
+    ----------
+    Q: float array (nk, nd)
+        The control points of a Bezier curve of degree p = nk-1
+    return_errfunc: bool
+        If True, also returns a function to evaluate the error along
+        the parametric values.
 
-    - `Q`: float array (nk,nd): control points of a Bezier curve of degree
-      p = nk-1
-    - `return_errfunc`: bool: if True, also returns a function to evaluate the
-      error along the parametric values.
+    Returns
+    -------
+    P: float array (nk-1, nd)
+        The control points of a Bezier curve of degree p-1 that is as
+        close as possible to the original curve.
+    maxerr: float
+        An upper bound on the error introduced by the degree reduction.
+    errfunc: function
+        A callable to evaluate the error as function of the parameter u.
+        Only returned if return_errfunc is True.
 
-    Returns a tuple:
-
-    - `P`: float array (nk-1,nd): control points of a Bezier curve of
-      degree p-1
-    - `maxerr`: float: an upper bound on the error introduced by the degree
-      reduction
-
-    Based on The NURBS Book.
+    Notes
+    -----
+    Based on The NURBS Book 5.6.
     """
     nk, nd = Q.shape
     p = nk - 1
     r = (p-1) // 2
-    alfs = np.arange(p) / float(p)
-    print("Bezier alfs: %s" % alfs)
-    print("Input Q")
-    print(Q)
+    alfs = np.arange(p) / p
     P = np.zeros((p, nd))
     P[0] = Q[0]
     for i in range(1, r+1):
@@ -305,57 +324,51 @@ def BezDegreeReduce(Q, return_errfunc=False):
         P[r] = 0.5 * (P[r] + PrR)
     else:
         Err = length(Q[r+1]-0.5*(P[r]+P[r+1]))
-    #print("Err = %s" % Err)
 
     # Max error
     # Note that maximum of Bernstein polynom (i,p) is at i/p
     if p % 2 == 0:
-        errfunc = lambda u: Err * Bernstein(p, r+1, u)
+        errfunc = lambda u: Err * bernstein(r+1, p, u)
         # Note that maximum of Bernstein polynom (i,p) is at i/p
-        #print("Bernstein(%s,%s,%s) = %s" %(p,r+1,(r+1.)/p,errfunc((r+1.)/p)))
         maxerr = errfunc((r+1.)/p)
     else:
-        #print("Bernstein(%s,%s,%s) = %s" %(p,r+1,(r+1.)/p,Bernstein(p,r+1,(r+1.)/p)))
-        #print("Bernstein(%s,%s,%s) = %s" %(p,r+1,(r+0.)/p,Bernstein(p,r+1,(r+0.)/p)))
-        #print("Bernstein(%s,%s,%s) = %s" %(p,r,(r+1.)/p,Bernstein(p,r,(r+1.)/p)))
-        #print("Bernstein(%s,%s,%s) = %s" %(p,r,(r+0.)/p,Bernstein(p,r,(r+0.)/p)))
-        errfunc = lambda u: Err * abs(Bernstein(p, r, u) - Bernstein(p, r+1, u))
+        errfunc = lambda u: Err * abs(bernstein(r, p, u) - bernstein(r+1, p, u))
         # We guess that maximum is close to middle of r/p and r+1/p
         maxerr = max(errfunc(float(r)/p), errfunc(float(r+1)/p))
 
-    #print("maxerr = %s" % maxerr)
-    print("Output P")
-    print(P)
     if return_errfunc:
         return P, maxerr, errfunc
     else:
         return P, maxerr
 
 
-def curveDegreeReduce(Qw, U):
+#from pyformex.plugins.nurbs import *
+def curveDegreeReduce(Qw, U, tol=1.0):
     """Reduce the degree of the Nurbs curve.
 
-    Parameters:
+    Parameters
+    ----------
+    Qw: float array (nc, nd)
+        The nc control points of the Nurbs curve
+    U: float array (nu)
+        The nu knot values of the Nurbs curve
 
-    - `Qw`: float array (nc,nd): nc=n+1 control points
-    - `U`: int array(nu): nu=m+1 knot values
+    Returns
+    -------
+    Pw: float array (nctrl, nd)
+        The new control points
+    U: float array (nknots)
+        The new knot vector
+    err: float array (nerr)
+        The error vector
 
-    Returns a tuple:
-
-    - `Pw`: nh+1 new control points
-    - `Uh`: mh+1 new knot values
-    - `nh`: highest control point index
-    - `mh`: highest knot index
-    - `err`: error vector
-
-    This is based on algorithm A5.11 from 'The NURBS Book' pg223.
-
+    This is algorithm A5.11 from 'The NURBS Book' pg223.
     """
     nc, nd = Qw.shape
     n = nc-1
     m = U.shape[0]-1
     p = m-n-1
-    print("Reduce degree of curve from %s to %s" % (p, p-1))
+    #print("Reduce degree of curve from %s to %s" % (p, p-1))
     # Workspace for return arrays
     Uh = np.zeros((2*m+1,))
     Pw = np.zeros((2*nc+1, nd))
@@ -369,20 +382,19 @@ def curveDegreeReduce(Qw, U):
     # Initialize some variables
     ph = p-1
     mh = ph
-    kind = p
+    kind = ph+1
     r = -1
     a = p
     b = p+1
     cind = 1
     mult = p
+    m = n+p+1
     Pw[0] = Qw[0]
-    # Compute left end of knot vector
-    Uh[:ph+1] = U[0]
-    # Initialize first Bezier segment
-    bpts[:p+1] = Qw[:p+1]
-
-    print("Initial Uh")
-    print(Uh[:ph+1])
+    Uh[:ph+1] = U[0]  # Compute left end of knot vector
+    bpts[:p+1] = Qw[:p+1]  # Initialize first Bezier segment
+    # error vector is initialized
+    #print("Initial Uh")
+    #print(Uh[:ph+1])
      # Loop through the knot vector
     while b < m:
         # Compute knot multiplicity
@@ -391,49 +403,47 @@ def curveDegreeReduce(Qw, U):
             b += 1;
         mult = b-i+1
         mh += mult-1
-        print("Big loop b=%s < m=%s (mult=%s, mh=%s, )" % (b, m, mult, mh))
-        print("a=%s;b=%s;u[a]..u[b]=%s" % (a, b, U[a:b+1]))
-        print("Initial bpts\n", bpts)
+        #print("Big loop b=%s < m=%s (mult=%s, mh=%s, )" % (b, m, mult, mh))
+        #print("a=%s;b=%s;u[a]..u[b]=%s" % (a, b, U[a:b+1]))
+        #print("Segment bpts\n", bpts)
         oldr = r
         r = p-mult
         lbz = (oldr+2)//2 if oldr > 0 else 1
-        print("oldr=%s; r=%s; lbz=%s" % (oldr, r, lbz))
-#
-#        ua = U[a]
-#        ub = U[b]
+        #print("oldr=%s; r=%s; lbz=%s" % (oldr, r, lbz))
 
         # Insert knot U[b] r times
         if r > 0:
             # Insert knot to get Bezier segment
-            print("Insert knot %s %s times" % (U[b], r))
+            #print("Insert knot %s %s times" % (U[b], r))
             numer = U[b]-U[a]
             for k in range(p, mult-1, -1):
                 alfs[k-mult-1] = numer / (U[a+k] - U[a])
-            print("alfs = %s" % alfs[:p])
+            #print("alfs = %s" % alfs[:p])
             for j in range(1, r+1):
                 save = r-j
                 s = mult+j
                 for k in range(p, s-1, -1):
                     bpts[k] = alfs[k-s]*bpts[k] + (1.0-alfs[k-s])*bpts[k-1]
                 Nextbpts[save] = bpts[p]
-                print("Nextbpts %s = %s" %(save, Nextbpts[save]))
+                #print("Nextbpts %s = %s" %(save, Nextbpts[save]))
 
-        print("Bezier segment degree reduction")
-        print("bpts =\n", bpts)
-        # Degree reducee Bezier segment
+        # Degree reduce Bezier segment
+        # if debug:
+        #     print("Bezier segment degree reduction")
+        #     print("bpts =\n", bpts)
+        #     drawCtrlPts(bpts, color=magenta, marksize=8)
         rbpts, maxErr = BezDegreeReduce(bpts)
-        #from pyformex.curve import PolyLine
-        #from pyformex.gui.draw import draw
-        #draw(PolyLine(rbpts[:,:3]),color='darkgreen')
-        #draw(Coords(rbpts[:,:3]),color='black',marksize=5)
-        print("Reduced ctrl points: \n", rbpts[:p])
-        print("Degree reduce error = %s"%maxErr)
+        # if debug:
+        #     print(f"Reduced ctrl points: {rbpts.shape}\n", rbpts[:p])
+        #     print("Degree reduce error = %s"%maxErr)
+        #     drawCtrlPts(rbpts, color=cyan, marksize=8, linewidth=1, scurve=True)
         err[a] += maxErr
-#        if err[a] > TOL:
-#            return None  # Curve not degree reducible
+        if err[a] > tol:
+            raise ValueError("Curve not degree reducible")
+            return None  # Curve not degree reducible
 
         if oldr > 0:
-            print("Remove knot %s %s times" % (U[a], oldr))
+            #print("Remove knot %s %s times" % (U[a], oldr))
             first = kind
             last = kind
             for k in range(oldr):
@@ -456,67 +466,55 @@ def curveDegreeReduce(Qw, U):
                     delta = (U[a]-Uh[i-1]) / (U[b]-Uh[i-1])
                     A = delta*rbpts[kj+1] + (1.0-delta)*Pw[i-2]
                     Br = length(Pw[i-1] - A)
-                print("Knot removal error = %s" % Br)
+                #print("Knot removal error = %s" % Br)
                 # Update the error vector
                 K = a+oldr-k
                 q = (2*p-k+1)//2
                 L = K-q
                 for ii in range(L, a+1):  # These knot spans were affected
                     err[ii] += Br
-#                    if err[ii] > TOL:
-#                        return None
+                    if err[ii] > tol:
+                        raise ValueError("Curve not degree reducible")
 
                 first -= 1
-                last +=1
+                last += 1
 
             cind = i-1
 
+        # Load knot vector and control points
         if a != p:
             # Load the knot U[a]
-            for i in range(ph-oldr+1):
-                print("Load the knot ua=%s in Uh[%s]" % (U[a], kind))
+            for i in range(ph-oldr):
+                #print("Load the knot ua=%s in Uh[%s]" % (U[a], kind))
                 Uh[kind] = U[a]
                 kind += 1
-        print("Uh is now (%s)" % kind)
-        print(Uh[:kind])
 
         for i in range(lbz, ph+1):
             # Load control points into Pw
-            print("Load control point %s from rbpts %s = %s" % (cind, i, rbpts[i]))
+            #print("Load control point %s from rbpts %s = %s" % (cind, i, rbpts[i]))
             Pw[cind] = rbpts[i]
             cind += 1
-        print("Pw is now (%s)" % cind)
-        print(Pw[:cind])
-        #pause()
-        #draw(Coords(Pw[:cind,:3]),color='black',marksize=5)
-
-        #pause()
         if b < m:
-            print("%s < %s: Set up for next pass thru loop" % (b, m))
+            # Set up for next pass thru loop
             for i in range(r):
                 bpts[i] = Nextbpts[i]
             for i in range(r, p+1):
                 bpts[i] = Qw[b-p+i]
             a = b
             b += 1
-
         else:
             # End knot
             for i in range(ph+1):
-                Uh[kind] = U[b]
-                kind += 1
+                Uh[kind+i] = U[b]
 
-    print("cind = %s; kind = %s; mh=%s; ph=%s" % (cind, kind, mh, ph))
-    mh = kind-1
+        # if debug:
+        #     pause()
+
     nh = mh - ph - 1
-    print("nh = %s" % nh)
     Uh = Uh[:mh+1]
     Pw = Pw[:nh+1]
 
-    draw(PolyLine(Pw[:, :3]), color='red', linewidth=3)
-    print("New control points:\n", Pw)
-    print("New knot vector:\n", Uh)
-    return Pw, Uh, nh, mh, err
+    return Pw, Uh, err
 
 
 def curveUnclamp(P, U):
@@ -560,5 +558,37 @@ def curveUnclamp(P, U):
     return P, U
 
 
+
+
+if __name__ == '__draw__':
+    from pyformex.plugins.nurbs import NurbsCurve
+    N = NurbsCurve([
+        [6.2, -7.3],
+        [4.5, -6.7],
+        [4.0, -5.2],
+        [4.9, -3.5],
+        [7.6, -2.5],
+        [10.3, -3.3],
+        [11.2, -5.0],
+        [10.7, -6.7],
+        [9.0, -7.5],
+        ], degree=4, knots=
+        [0., 0., 0., 0., 0., 1/3., 1/3., 2/3., 2/3., 1., 1., 1., 1., 1.])
+    clear()
+    #B = BezierSpline(control=Coords('0121'))
+    #B = BezierSpline('012')
+    def drawNurbs(N, color=black):
+        draw(N, color=color)
+        draw(N.knotPoints(), color=color, marksize=5)
+        X = N.coords.toCoords()
+        draw(PolyLine(X), color=color)
+        draw(X, color=color)
+        drawNumbers(X, color=color)
+    drawNurbs(N, color=red)
+    P4, U, err = curveDegreeReduce(N.coords, N.knots, 1.0)
+    print(P4.shape, len(U), len(err))
+    print(f"Maximum error {err}")
+    N = NurbsCurve(control=P4, knots=U)
+    drawNurbs(N, color=black)
 
 # End
