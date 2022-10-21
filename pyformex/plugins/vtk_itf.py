@@ -512,6 +512,9 @@ def writeVTP(fn, mesh, fielddata={}, celldata={}, pointdata={}, checkMesh=True, 
         elif ftype == '.vtk':
             writer = vtk.vtkDataSetWriter()
             lvtk = convert2VTU(mesh)
+        elif ftype == '.vtu':
+            writer = vtk.vtkXMLDataSetWriter()
+            lvtk = convert2VTU(mesh)
         else:
             raise ValueError('extension not recongnized')
     elif writernm == 'vtkPolyDataWriter':
@@ -567,7 +570,7 @@ def writeVTPmany(fn, items):
         writer = vtk.vtkXMLPolyDataWriter()
         apd = vtk.vtkAppendPolyData()
         vtkitems = [convert2VPD(M=m) for m in items]
-    if ftype=='.vtk':
+    elif ftype=='.vtk':
         writer = vtk.vtkDataSetWriter()
         apd = vtk.vtkAppendFilter()
         vtkitems = [convert2VTU(M=m) for m in items]
