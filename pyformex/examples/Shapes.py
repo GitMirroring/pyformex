@@ -64,7 +64,7 @@ def square():
     return Formex([[[0., 0., 0.], [1., 0., 0.], [1., 1., 0.], [0., 1., 0.]]])
 
 
-class Shape(object):
+class Shape():
     def __init__(self, shape, size, position, color):
         self.shape = shape
         self.size = np.resize(size, (3))

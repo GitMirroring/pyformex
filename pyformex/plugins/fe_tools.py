@@ -43,7 +43,7 @@ import numpy as np
 #  mat = IsotropicElasticity(E='21GPa',K='7000kN/cm**2')
 #  mat.E('Mpa')  # would give value in MPa
 #
-class IsotropicElasticity(object):
+class IsotropicElasticity():
     """Material constants for an isotropic linear elastic material.
 
        Exactly 2 out of the following need to be specified:
@@ -137,7 +137,7 @@ class IsotropicElasticity(object):
                 f"K={self.K}; lmbda={self.lmbda}; D={self.D}")
 
 
-class UniaxialStrain(object):
+class UniaxialStrain():
     """Uniaxial finite deformation strain measures.
 
     This class provides a way to store finite deformation strain measures
@@ -199,7 +199,7 @@ class UniaxialStrain(object):
         return 0.5 * (1. - 1. / (self.data * self.data))
 
 
-class UniaxialStress(object):
+class UniaxialStress():
     """Uniaxial finite deformation stress measures.
 
     This class provides a way to store finite deformation stress measures

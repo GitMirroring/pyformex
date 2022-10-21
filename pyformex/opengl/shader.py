@@ -86,7 +86,7 @@ def defaultShaders():
     return vertexshader, fragmentshader
 
 
-class Shader(object):
+class Shader():
     """An OpenGL shader consisting of a vertex and a fragment shader pair.
 
     Class attributes:

@@ -78,7 +78,7 @@ from pyformex import arraytools as at
 from pyformex import utils
 
 
-class Varray(object):
+class Varray():
 
     """A variable width 2D integer array
 

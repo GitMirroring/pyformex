@@ -391,7 +391,7 @@ def animateScenes(scenes, count=1, sleeptime=None):
 
 
 ############################# PostProc #################################
-## class PostProc(object):
+## class PostProc():
 ##     """A class to visualize Fe Results."""
 
 ##     def __init__(self,DB=None):

@@ -268,7 +268,7 @@ class EdgeLoad(CDict):
         Dict.__init__(self, {'edge': edge, 'label': label, 'value': value})
 
 
-class CoordSystem(object):
+class CoordSystem():
     """A class for storing coordinate systems."""
 
     valid_csys = 'RSC'
@@ -294,7 +294,7 @@ class CoordSystem(object):
         self.data = cdata
 
 
-class Amplitude(object):
+class Amplitude():
     """A class for storing an amplitude.
 
     The amplitude is a list of tuples (time,value).

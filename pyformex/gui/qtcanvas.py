@@ -118,7 +118,7 @@ _PICK_REMOVE = modifierFlag(pf.cfg['gui/mouse_mod_remove'])
 
 ################# Canvas Mouse Event Handler #########################
 
-class CursorShapeHandler(object):
+class CursorShapeHandler():
     """A class for handling the mouse cursor shape on the Canvas.
 
     """
@@ -147,7 +147,7 @@ class CursorShapeHandler(object):
         self.setCursorShape(shape)
 
 
-class CanvasMouseHandler(object):
+class CanvasMouseHandler():
     """A class for handling the mouse events on the Canvas.
 
     """

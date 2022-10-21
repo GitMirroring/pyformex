@@ -37,7 +37,7 @@ from pyformex.trisurface import TriSurface
 from pyformex.lib import clust_c
 
 
-class Clustering(object):
+class Clustering():
     """Uniform point clustering based on ACVD.
 
     Parameters

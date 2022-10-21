@@ -80,7 +80,7 @@ from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity
 
 
-class Lines(object):
+class Lines():
     """A collection of lines, half-lines(rays) or segments.
 
     This class is intended as a common interface for a collection of

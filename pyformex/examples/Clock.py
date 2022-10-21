@@ -41,7 +41,7 @@ from datetime import datetime
 from pyformex.gui import QtCore
 from pyformex.opengl.textext import *
 
-class AnalogClock(object):
+class AnalogClock():
     """An analog clock built from Formices"""
 
     def __init__(self, lw=2, mm=0.75, hm=0.85, mh=0.7, hh=0.6, sh=0.9):

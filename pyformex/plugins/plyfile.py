@@ -128,7 +128,7 @@ def make2d(array, cols=None, dtype=None):
     return _np.vstack(array)
 
 
-class _PlyHeaderParser(object):
+class _PlyHeaderParser():
     def __init__(self):
         self.format = None
         self.elements = []
@@ -304,7 +304,7 @@ class PlyHeaderParseError(PlyParseError):
                  self.message, self.line))
 
 
-class PlyData(object):
+class PlyData():
 
     '''
     PLY file header and data.
@@ -499,7 +499,7 @@ def _open_stream(stream, read_or_write):
         raise RuntimeError("expected open file or filename")
 
 
-class PlyElement(object):
+class PlyElement():
 
     '''
     PLY file element.
@@ -824,7 +824,7 @@ def _check_comments(comments):
                 raise ValueError("embedded newline in comment")
 
 
-class PlyProperty(object):
+class PlyProperty():
 
     '''
     PLY property description.  This class is pure metadata; the data

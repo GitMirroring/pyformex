@@ -67,7 +67,7 @@ def convertUnits(From, To):
     return str(P.stdout.split()[1])
 
 
-class UnitsSystem(object):
+class UnitsSystem():
     """A class for handling and converting units of physical quantities.
 
     The units class provides two built-in consistent units systems:

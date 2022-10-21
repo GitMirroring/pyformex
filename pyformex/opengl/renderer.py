@@ -48,7 +48,7 @@ else:
     from .shader import Shader
 
 
-class Renderer(object):
+class Renderer():
 
     def __init__(self, canvas, shader=None):
         self.canvas = canvas

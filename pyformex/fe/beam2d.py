@@ -58,10 +58,10 @@ class Beam2d:
 
 # units are N, m, kg, s
 
-class steel(object):
+class steel():
     E = 210.e9
 
-class IPE100(object):
+class IPE100():
     rho = 8.26 # kg/m
     A = 1032.e-6
     I = 171.e-12

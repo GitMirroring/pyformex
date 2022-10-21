@@ -116,7 +116,7 @@ def alignCurvePoints(curve, axis=1, max=True):
     rollCurvePoints(curve, ind)
 
 
-class SplineSurface(object):
+class SplineSurface():
     """A surface created by a sequence of splines.
 
     The surface consists of a list of curves. The parametric value of

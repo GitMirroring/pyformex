@@ -37,7 +37,7 @@ from .sanitize import saneColor
 
 ############### OpenGL Lighting #################################
 
-class Material(object):
+class Material():
     def __init__(self, name, ambient=0.2, diffuse=0.2, specular=0.9,
                  emission=0.1, shininess=2.0):
         self.name = str(name)
@@ -88,7 +88,7 @@ def createMaterials():
     return matdb
 
 
-class Light(object):
+class Light():
     """A class representing an OpenGL light.
 
     The light can emit 3 types of light: ambient, diffuse and specular,
@@ -128,7 +128,7 @@ class Light(object):
 """ % (name, self.enabled, self.ambient, self.diffuse, self.specular, self.position)
 
 
-class LightProfile(object):
+class LightProfile():
     """A lightprofile contains all the lighting parameters.
 
     Currently this consists off:

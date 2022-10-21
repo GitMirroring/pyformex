@@ -36,7 +36,7 @@ _techniques = ['color']
 
 from pyformex.gui.draw import *
 
-class X_truss(object):
+class X_truss():
     """An X-shaped truss girder.
 
     The truss has a constant height and consists of n modules of the same

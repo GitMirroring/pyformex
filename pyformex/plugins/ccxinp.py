@@ -234,7 +234,7 @@ def print_catalog(short=False):
 #  TODO: S?R5 elements are scanned wrongly
 #
 
-class InpModel(object):
+class InpModel():
     pass
 
 

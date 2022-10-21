@@ -256,7 +256,7 @@ class Coords4(np.ndarray):
         return self.toCoords().actor()
 
 
-class Geometry4(object):
+class Geometry4():
     """This is a preliminary class intended to provide some transforms in 4D
 
     """

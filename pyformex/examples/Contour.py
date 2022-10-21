@@ -45,7 +45,7 @@ from pyformex import freetype as ft
 # TODO: put this is a separate module
 # TODO: make a Contours class, having multiple Contour objects with same Coords
 
-class FontOutline(object):
+class FontOutline():
     """A class for font outlines.
 
     """

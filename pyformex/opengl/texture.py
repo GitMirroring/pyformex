@@ -36,7 +36,7 @@ from .gl import GL
 ### Textures ###############################################
 
 
-class Texture(object):
+class Texture():
     """An OpenGL 2D Texture.
 
     Parameters

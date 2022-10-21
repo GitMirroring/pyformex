@@ -61,7 +61,7 @@ def classify(appdir, pkg, nmax=0):
     """Classify the files in submenus according to keywords.
 
     """
-    class failed(object):
+    class failed():
         """A class to allow failing examples in the catalog"""
         _status = 'failed'
 

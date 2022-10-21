@@ -48,7 +48,7 @@ import pyformex.arraytools as at
 ##############################################################
 
 
-class Field(object):
+class Field():
 
     """Scalar or vectorial field data defined over a geometric domain.
 

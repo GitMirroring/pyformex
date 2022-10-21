@@ -83,7 +83,7 @@ Palette = {
 }
 
 
-class ColorScale(object):
+class ColorScale():
     """Mapping floating point values into colors.
 
     The ColorScale maps a range of float values minval..maxval or
@@ -209,7 +209,7 @@ class ColorScale(object):
         return tuple([(1.-x)*p + x*q for p, q in zip(c0, c1)])
 
 
-class ColorLegend(object):
+class ColorLegend():
     """A colorlegend divides a ColorScale in a number of subranges.
 
     Parameters:

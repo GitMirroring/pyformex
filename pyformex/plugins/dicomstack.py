@@ -37,7 +37,7 @@ Some of this code was based on ideas found on the PyQwt mailing list.
 import numpy as np
 
 
-class DicomStack(object):
+class DicomStack():
     """
     A stack of DICOM images.
 
@@ -72,7 +72,7 @@ class DicomStack(object):
 
     """
 
-    class Object(object):
+    class Object():
         """_A dummy object to allow attributes"""
         # pass
 

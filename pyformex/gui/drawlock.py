@@ -33,7 +33,7 @@ import time
 
 # TODO: WE SHOULD REIMPLEMENT THIS USING PYTHON threading.Condition?
 
-class DrawLock(object):
+class DrawLock():
     """A timed lock to slow down drawing processes"""
 
     def __init__(self):
@@ -102,7 +102,7 @@ class DrawLock(object):
         self.allowed = True
 
 
-class Repeater(object):
+class Repeater():
     """Repeatedly execute a function.
 
     The Repeater class provides functionality to repeatedly execute a

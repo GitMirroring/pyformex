@@ -39,7 +39,7 @@ from numpy import *
 
 ## initialization should be with a closed PolyLine, after checking it is plane
 
-class PlaneSection(object):
+class PlaneSection():
     """A class describing a general 2D section.
 
     The 2D section is the area inside a closed curve in the (x,y) plane.

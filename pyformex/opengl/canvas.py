@@ -129,7 +129,7 @@ def print_lighting(s):
         print("No settings yet")
 
 
-class Canvas(object):
+class Canvas():
     """A canvas for OpenGL rendering.
 
     The Canvas is a class holding all global data of an OpenGL scene rendering.

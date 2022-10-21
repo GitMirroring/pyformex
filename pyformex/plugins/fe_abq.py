@@ -305,7 +305,7 @@ def fmtKeyword(keyword, options='', data=None, extra='', **kargs):
     return out
 
 
-class Command(object):
+class Command():
     """A class to format a keyword block in an INP file.
 
     Parameters
@@ -3041,7 +3041,7 @@ class Step(Dict):
 ############################################################ AbqData
 
 
-class AbqData(object):
+class AbqData():
     """A class collecting all data required to write the Abaqus input file.
 
     Parameters

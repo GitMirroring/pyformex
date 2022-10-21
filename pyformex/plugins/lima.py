@@ -31,7 +31,7 @@
 
 from pyformex.plugins import turtle
 
-class Lima(object):
+class Lima():
     """A class for operations on Lindenmayer Systems."""
 
     def __init__(self, axiom="", rules={}):

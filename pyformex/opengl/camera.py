@@ -129,7 +129,7 @@ def pick_matrix(x, y, w, h, viewport):
 
 
 @utils.pzf_register
-class Camera(object):
+class Camera():
     """A camera for 3D model rendering.
 
     The Camera class holds all the camera parameters related to the

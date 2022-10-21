@@ -226,7 +226,7 @@ def toLines(coll, chordal=0.01, arcdiv=None):
     return Formex.concatenate(Lines)
 
 
-class DxfExporter(object):
+class DxfExporter():
     """Export geometry in DXF format.
 
     While we certainly do not want to promote proprietary software,

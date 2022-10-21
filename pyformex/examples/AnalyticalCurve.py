@@ -38,7 +38,7 @@ from pyformex.gui.draw import *
 
 from pyformex.plugins.nurbs import *
 
-class AnalyticalCurve(object):
+class AnalyticalCurve():
     """Analytical curve
 
     An analytical curve can be defined by a function of a parameter

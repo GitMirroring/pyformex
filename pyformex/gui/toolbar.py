@@ -158,7 +158,7 @@ def addCameraButtons(toolbar):
 ###########################
 
 
-class Toggle(object):
+class Toggle():
     def __init__(self, state=False):
         self.state = state
     def toggle(self, onoff=None):
@@ -168,7 +168,7 @@ class Toggle(object):
 
 
 
-class ViewportToggleButton(object):
+class ViewportToggleButton():
     def __init__(self, toolbar, tooltip, icon, func, attr, checked=False, icon0=None):
         self.button = addButton(toolbar, tooltip, icon, func, toggle=True, icon0=icon0)
         self.attr = attr

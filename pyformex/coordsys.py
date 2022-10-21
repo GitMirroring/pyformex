@@ -49,7 +49,7 @@ __all__ = ['CoordSys']
 #
 
 @utils.pzf_register
-class CoordSys(object):
+class CoordSys():
     """A Cartesian coordinate system in 3D space.
 
     The coordinate system is stored as a rotation matrix and a translation

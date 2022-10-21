@@ -110,7 +110,7 @@ class ItemList(list):
 #  The Scene
 #
 
-class Scene(object):
+class Scene():
     """An OpenGL scene.
 
     The Scene is a class holding a collection of Actors, Decorations and

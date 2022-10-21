@@ -463,7 +463,7 @@ class BitmapSize( object ):
 
 
 # -----------------------------------------------------------------------------
-class Bitmap(object):
+class Bitmap():
     '''
     FT_Bitmap wrapper
 

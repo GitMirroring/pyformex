@@ -368,7 +368,7 @@ def fmtSections(prop):
     return out1 + out2 + out3
 
 
-class AstData(object):
+class AstData():
     """Contains all data required to write the Code Aster mesh (.mail) and command (.comm) files.
 
     - `model` : a :class:`Model` instance.

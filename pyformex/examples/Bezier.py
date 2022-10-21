@@ -61,7 +61,7 @@ def build_matrix(atoms, vars):
     return aa
 
 
-class Bezier(object):
+class Bezier():
     """A class representing a Bezier curve"""
 
     atoms = {

@@ -42,7 +42,7 @@ def drawFull(M):
     draw(M.coords)
     drawNumbers(M.coords, gravity='NE')
 
-class DoubleHelixStent(object):
+class DoubleHelixStent():
     """Constructs a double helix wire stent.
 
     A stent is a tubular shape such as used for opening obstructed

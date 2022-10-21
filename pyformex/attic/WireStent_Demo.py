@@ -38,7 +38,7 @@ reference manual.
 # needed if we import this from another script
 from pyformex.formex import *
 pf.message = print
-class DoubleHelixStent(object):
+class DoubleHelixStent():
     """Constructs a double helix wire stent.
 
     A stent is a tubular shape such as used for opening obstructed

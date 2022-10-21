@@ -35,7 +35,7 @@ in n variables.
 import numpy as np
 from pyformex import arraytools as at
 
-class Polynomial(object):
+class Polynomial():
     """A polynomial in `n` dimensions.
 
     An n-dimensional polynomial is the sum of `nterms` terms, where each

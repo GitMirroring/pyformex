@@ -58,7 +58,7 @@ import numpy as np
 from pyformex import arraytools as at
 
 
-class Dynarray(object):
+class Dynarray():
     """A variable width 2D integer array
 
     This class provides an efficient way to store tables of

@@ -38,7 +38,7 @@ import pyformex.arraytools as at
 from pyformex.script import export
 
 
-class FeResult(object):
+class FeResult():
     """Finite Element Results Database.
 
     This class can hold a collection of results from a Finite Element

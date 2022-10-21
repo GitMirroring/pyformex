@@ -35,7 +35,7 @@ from pyformex.core import np, Coords, Formex, Mesh, TriSurface
 from pyformex.collection import Collection
 from pyformex.gui.draw import _T, _I, askItems
 
-class Plane(object):
+class Plane():
 
     def __init__(self, points, normal=None, size=(1.0, 1.0)):
         pts = Coords(points)

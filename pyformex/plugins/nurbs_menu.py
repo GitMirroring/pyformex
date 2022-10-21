@@ -76,7 +76,7 @@ def toggleAvgNormals():
 ##                               [draw_avg_normals,False],
 ##                               ])
 
-class _options(object):
+class _options():
     color = 'blue';
     ctrl = True;
     ctrl_numbers = False;

@@ -176,7 +176,7 @@ def interpoly(n, layout='lag'):
     return Polynomial(exponents(n, layout))
 
 
-class Isopar(object):
+class Isopar():
     """A class representing an isoparametric transformation
 
         eltype is one of the keys in Isopar.isodata

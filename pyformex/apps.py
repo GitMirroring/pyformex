@@ -75,7 +75,7 @@ def guessDir(n, s):
     return Path(s) if s else pf.cfg[f"{n.lower()}dir"]
 
 
-class AppDir(object):
+class AppDir():
     """Application directory
 
     An AppDir is a directory containing pyFormex applications.

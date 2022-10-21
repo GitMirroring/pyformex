@@ -46,7 +46,7 @@ from pyformex.gui import *
 ############################# Menu ##############################
 
 
-class BaseMenu(object):
+class BaseMenu():
     """A general menu class.
 
     A hierarchical menu that keeps a list of its item names and actions.
@@ -412,7 +412,7 @@ class DAction(QtWidgets.QAction):
         self.signal.emit(self.data())
 
 
-class ActionList(object):
+class ActionList():
     """Menu and toolbar with named actions.
 
     An action list is a list of strings, each connected to some action.
