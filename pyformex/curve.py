@@ -429,7 +429,7 @@ class Curve(Geometry):
                                    for tj, ij in zip(t, i)])
 
 
-    def approx(self, nseg=None, *, ndiv=None, chordal=0.02,
+    def approx(self, nseg=None, *, ndiv=None, chordal=0.01,
                equidistant=False, npre=None, atl=None):
         """Approximate a Curve with a PolyLine
 
@@ -2309,18 +2309,53 @@ Most likely because 'python-scipy' is not installed on your system.""")
         -----
         Currently, only BezierSplines of degree <= 3 can be converted to a Mesh.
         For higher degrees, create an approximation of degree <= 3 first.
+
+        Examples
+        --------
+        >>> M = PolyLine('0123').toMesh()
+        >>> print(M.coords)
+        [[0. 0. 0.]
+         [1. 0. 0.]
+         [1. 1. 0.]
+         [0. 1. 0.]]
+        >>> print(M.elems)
+        [[0 1]
+         [1 2]
+         [2 3]]
+        >>> M = BezierSpline('0123',degree=2,closed=True).toMesh()
+        >>> print(M.coords)
+        [[ 0.    0.    0.  ]
+         [ 0.5  -0.12  0.  ]
+         [ 1.    0.    0.  ]
+         [ 1.12  0.5   0.  ]
+         [ 1.    1.    0.  ]
+         [ 0.5   1.12  0.  ]
+         [ 0.    1.    0.  ]
+         [-0.12  0.5   0.  ]]
+        >>> print(M.elems)
+        [[0 1 2]
+         [2 3 4]
+         [4 5 6]
+         [6 7 0]]
         """
         if self.degree > 3:
             raise ValueError(
                 "BezierSpline of degree > 3 can not be converted to Mesh")
 
-        t = at.unitDivisor(self.degree)
-        X = Coords.concatenate([self.sub_points(t, j) for j in range(self.nparts)])
-        nelems = self.nparts
+        if self.degree == 1:
+            X = self.coords
+        else:
+            t = {2: (0., 0.5), 3: (0., 1/3, 2/3)}[self.degree]
+            X = [self.sub_points(t, j) for j in range(self.nparts)]
+            if not self.closed:
+                X.append(self.coords[-1:])
+            X = Coords.concatenate(X)
+
         nplex = self.degree + 1
-        e = np.empty((nelems, nplex), dtype=at.Int)
-        for i in range(nplex):
-            e[:, i] = np.arange(i, i + nplex*nelems, nplex)
+        c1 = np.arange(0, self.degree*self.nparts, self.degree)
+        e = np.column_stack([c1+i for i in range(nplex)])
+        if self.closed:
+            e[-1,-1] = e[0,0]
         return Mesh(X, e, eltype=f"line{nplex}", prop=self.prop)
 
 
@@ -4003,6 +4038,5 @@ def splitBezier(P, u):
     L = np.stack([x[0] for x in C])
     R = np.stack([x[-1] for x in C[::-1]])
     return L, R
-
 
 # End
