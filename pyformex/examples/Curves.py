@@ -48,41 +48,42 @@ open_or_closed = {True: 'A closed', False: 'An open'}
 TA = None
 
 curvetypes = [
-    'PolyLine',
     'BezierSpline',
+    'PolyLine',
     'NaturalSpline',
     'NurbsCurve',
 ]
 
 all_curves = (
-    ('PolyLine', None),
     ('BezierSpline', 3),
     ('BezierSpline', 2),
+    ('PolyLine', None),
     ('NaturalSpline', 3),
     ('NurbsCurve', 3),
     )
 
 def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method, approx, extend, scale=None, cutWP=False, frenet=False, avgdir=True, upvector=None, sweep=False):
     global S, TA
-    P = dataset[dset]
+    dset = coordset.get(dset, dset)
+    P = Coords(dset)
     text = "%s %s with %s points" % (open_or_closed[closed], ctype.lower(), len(P))
     if TA is not None:
         undecorate(TA)
     TA = drawText(text, (10, 20), size=20)
     draw(P, color='black', nolight=True)
-    drawNumbers(Formex(P))
+    drawNumbers(P)
     if ctype == 'PolyLine':
         S = curve.PolyLine(P, closed=closed)
         color = 0
     elif ctype == 'BezierSpline':
-        S = curve.BezierSpline(P, degree=degree, curl=curl, closed=closed, endzerocurv=(endcond, endcond))
+        S = curve.BezierSpline(P, degree=degree, curl=curl, closed=closed)
         color = 4-degree
     elif ctype == 'NaturalSpline':
         S = curve.NaturalSpline(P, closed=closed, endzerocurv=(endcond, endcond))
         color = 3
         directions = False
     elif ctype == 'NurbsCurve':
-        S = nurbs.NurbsCurve(P, closed=closed)  # ,blended=closed)
+        S = nurbs.globalInterpolationCurve(P, degree=degree)
         color = 4
         scale = None
         directions = False
@@ -134,39 +135,41 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
         smoothwire()
         draw(F, color=red, mode='smoothwire')
 
+coordset = {
+    'gianluca': ((-1., 1., -4.), (1., 1., 2.), (2.6, 2., -4.), (2.9,  3.5, 4.),
+            (2., 4., -1.), (1., 3., 1.), (0., 0., 0.), (0., -3., 0.),
+            (2., -1.5, -2.), (1.5, -1.5, 2.), (0., -8., 0.), (-1., -8., -1.),
+                 (3., -3., 1.)),
+    'strange': ((1.49626994, 30.21483994,  17.10247993),
+                (9.15044022, 27.19248009, 15.05076027),
+                (15.75351048, 24.26766014, 12.36573982),
+                (13.35517025, 17.80452919,  9.27042007),
+                (31.15517044, 18.58106995,  0.63323998),
+                (27.05437088, -0.60475999, -2.6461401),
+                (7.66548014, -12.33625031, 17.51568985),
+                (-3.34934998, -12.35941029, 28.64728928),
+                (-9.86301041, -10.66467953, 38.48815918),
+                (-19.86301041, -10.66467953, 0.),
+                (-19.86301041, 10.66467953, 0.),
+                (-19.86301041, 10.66467953, 10.)),
+}
 
-dataset = [
-    Coords([[1., 0., 0.], [0., 1., 0.], [-1., 0., 0.],  [0., -1., 0.]]),
-    Coords([[6., 7., 12.], [9., 5., 6.], [11., -2., 6.],  [9.,  -4., 14.]]),
-    Coords([[-5., -10., -4.], [-3., -5., 2.], [-4., 0., -4.], [-4.,  5, 4.],
-            [6., 3., -1.], [6., -9., -1.]]),
-    Coords([[-1., 7., -14.], [-4., 7., -8.], [-7., 5., -14.], [-8., 2., -14.],
-            [-7.,  0, -6.], [-5., -3., -11.], [-7., -4., -11.]]),
-    Coords([[-1., 1., -4.], [1., 1., 2.], [2.6, 2., -4.], [2.9,  3.5, 4.],
-            [2., 4., -1.], [1., 3., 1.], [0., 0., 0.], [0., -3., 0.],
-            [2., -1.5, -2.], [1.5, -1.5, 2.], [0., -8., 0.], [-1., -8., -1.],
-            [3., -3., 1.]]),
-    Coords([[0., 1., 0.], [0., 0.1, 0.], [0.1, 0., 0.],  [1., 0., 0.]]),
-    Coords([[0., 1., 0.], [0., 0., 0.], [0., 0., 0.], [1., 0., 0.]]),
-    Coords([[0., 0., 0.], [1., 0., 0.], [1., 1., 1.], [0., 1., 0.]]).scale(3),
-    Coords([
-[1.49626994, 30.21483994,  17.10247993],
-[9.15044022, 27.19248009, 15.05076027],
-[15.75351048, 24.26766014, 12.36573982],
-[13.35517025, 17.80452919,  9.27042007],
-[31.15517044, 18.58106995,  0.63323998],
-[27.05437088, -0.60475999, -2.6461401],
-[7.66548014, -12.33625031, 17.51568985],
-[-3.34934998, -12.35941029, 28.64728928],
-[-9.86301041, -10.66467953, 38.48815918],
-[-19.86301041, -10.66467953, 0.],
-[-19.86301041, 10.66467953, 0.],
-[-19.86301041, 10.66467953, 10.],
-]),
-    ]
+dataset = (
+    '0123',
+    '01234',
+    '012',
+    '012141214',
+    '0678',
+    '021Da',
+    '0Fg4Dh7',
+    'gianluca',
+    '0/4/4/4/4/4/4/4/448/1/1/1/1/1/1/1/11',
+    '04.1',
+    'strange',
+    )
 
 _items = [
-    _I('dset', text='DataSet', choices=[str(i) for i in range(len(dataset))]),
+    _I('dset', text='DataSet', choices=dataset),
     _I('ctype', text='CurveType', choices=curvetypes),
     _I('closed', False, text='Closed'),
     _I('degree', 3, text='Degree', min=1, max=3),
@@ -191,7 +194,9 @@ _items = [
     ]
 
 _enablers = [
-    ('ctype', 'BezierSpline', 'degree', 'curl', 'endcond'),
+    ('ctype', 'BezierSpline', 'degree', 'curl',),
+    ('ctype', 'NaturalSpline', 'endcond'),
+    ('ctype', 'NurbsCurve', 'degree'),
     ('method', 'chordal', 'chordal'),
     ('method', 'parametric', 'nseg'),
     ('method', 'equidistant', 'nseg'),
@@ -222,7 +227,6 @@ def show(w=None, all=False):
     if not dialog.validate():
         return
     res = dialog.results
-    res['dset'] = int(res['dset'])
     res['extend'] = (res.pop('extend0'), res.pop('extend1'))
     if res.pop('autoup'):
         res['upvector'] = None
@@ -249,15 +253,11 @@ def timeOut():
 
 def run():
     global dialog
-    dialog = Dialog(caption=_name, #store=_name+'_data',
+    dialog = Dialog(caption=_name, store=_name+'_data',
         items=_items,
         enablers=_enablers,
         actions = [('Close', close), ('Clear', clear), ('Show All', showAll), ('Show', show)],
         default='Show')
-
-    if '_Curves_data_' in pf.PF:
-        #print pf.PF['_Curves_data_']
-        dialog.updateData(pf.PF['_Curves_data_'])
 
     dialog.show(timeoutfunc=timeOut)
     # Block other scripts

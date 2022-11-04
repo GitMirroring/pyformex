@@ -82,7 +82,7 @@ def run():
         drawNumbers(pts)
         for d, c in zip(degrees, colors):
             print("Degree %s, %s" % (d, closed))
-            B = BezierSpline(coords=pts, closed=closed, degree=d)
+            B = BezierSpline(pts, closed=closed, degree=d)
             collection["BezierSpline-degree:%s-closed:%s" % (d, closed)] = B
             draw(B, color=c)
 

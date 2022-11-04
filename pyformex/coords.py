@@ -4262,7 +4262,6 @@ class Coords(np.ndarray):
 
     def actor(self, **kargs):
         """This allows a Coords object to be drawn as Geometry"""
-
         if self.npoints() == 0:
             return None
 

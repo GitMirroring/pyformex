@@ -104,6 +104,174 @@ def allBernstein(n, u):
     return B
 
 
+def find_span(U, u, p, n):
+    """Find the knot span index of the parametric point u.
+
+    Parameters
+    ----------
+    U: float array (m+1,)
+        The non-descending knot sequence: U[0] .. U[m]
+    u: float
+        The parametric value U[0] <= u <= U[m] for which to find the span
+    p: int
+        The degree of the B-spline basis functions
+    n: int
+        The number of control points - 1 = m - p - 1
+
+    Returns
+    -------
+    int
+       The index of the knot span.
+
+    Notes
+    -----
+    Algorithm A2.1 from 'The NURBS Book' p.68.
+    """
+    if u == U[n+1]:  # special case
+        return(n)
+
+    # do binary search
+    low = p
+    high = n + 1
+    mid = (low + high) // 2
+    cnt = 0
+    while u < U[mid] or u >= U[mid+1]:
+        if u < U[mid]:
+            high = mid
+        else:
+            low = mid
+        mid = (low + high) // 2
+        cnt += 1
+        if cnt > 20:
+            break
+    return mid
+
+
+def basis_funs(U, u, p, i):
+    """Compute the nonvanishing B-spline basis functions for index span i.
+
+    Parameters
+    ----------
+    U: float array (m+1,)
+        The knot sequence: U[0] .. U[m], non-descending.
+    u: float
+        The parametric value U[0] <= u <= U[m] where to compute the functions.
+    p: int
+        Degree of the B-spline basis functions
+    i: int
+        Index of the knot span for value u (from find_span())
+
+    Returns
+    -------
+    float array (p+1)
+        The (p+1) values of nonzero basis functions at u.
+
+    Notes
+    -----
+    Algorithm A2.2 from 'The NURBS Book' p.70.
+    """
+    N = np.empty((p+1,))  # return array
+    left = np.empty((p+1,))  # workspace
+    right = np.empty((p+1,))  # workspace
+
+    N[0] = 1.0
+    for j in range(1, p+1):
+        left[j]  = u - U[i+1-j]
+        right[j] = U[i+j] - u
+        saved = 0.0
+        for r in range(j):
+            temp = N[r] / (right[r+1] + left[j-r])
+            N[r] = saved + right[r+1] * temp
+            saved = left[j-r] * temp
+        N[j] = saved
+    return N
+
+
+def basis_derivs(U, u, p, i, n):
+    """Compute the nonvanishing B-spline basis functions and derivatives.
+
+    Parameters
+    ----------
+    U: float array (m+1,)
+        The knot sequence: U[0] .. U[m], non-descending.
+    u: float
+        The parametric value U[0] <= u <= U[m] where to compute the functions.
+    p: int
+        Degree of the B-spline basis functions
+    i: int
+        Index of the knot span for value u (from find_span())
+    n: int
+        Number of derivatives to compute (n <= p)
+
+    Returns
+    -------
+    float array (n+1, p+1)
+        The (n+1, p+1) values of the nonzero basis functions and their first n
+        derivatives at u
+
+    Notes
+    -----
+    Algorithm A2.3 from 'The NURBS Book' p.72.
+    """
+    dN = np.empty((n+1, p+1))  # return array
+    # workspaces
+    ndu = np.empty((p+1, p+1))
+    a = np.empty((2*(p+1),))
+    left = np.empty((p+1,))
+    right = np.empty((p+1,))
+
+    ndu[0][0] = 1.0
+    for j in range(1, p+1):
+        left[j] = u - U[i+1-j]
+        right[j] = U[i+j]-u
+        saved = 0.0
+        for r in range(j):
+            # Lower triangle
+            ndu[j][r] = right[r+1] + left[j-r]
+            temp = ndu[r][j-1]/ndu[j][r]
+            # Upper Triangle
+            ndu[r][j] = saved + right[r+1]*temp
+            saved = left[j-r]*temp
+        ndu[j][j] = saved
+    # Load the basis functions
+    dN[0] = ndu[:,p]
+
+    # Compute the derivatives (Eq. 2.9)
+    for r in range(p+1):   # Loop over function index
+        s1, s2 = 0, p+1     # Alternate rows in array a
+        a[0] = 1.0
+        # Loop to compute kth derivative
+        for k in range(1, n+1):
+            der = 0.0
+            rk = r-k;  pk = p-k
+            if r >= k:
+                a[s2] = a[s1] / ndu[pk+1][rk]
+                der = a[s2] * ndu[rk][pk]
+            if rk >= -1:
+                j1 = 1
+            else:
+                j1 = -rk
+            if r-1 <= pk:
+                j2 = k-1
+            else:
+                j2 = p-r
+            for j in range(j1, j2+1):
+                a[s2+j] = (a[s1+j] - a[s1+j-1]) / ndu[pk+1][rk+j]
+                der += a[s2+j] * ndu[rk+j][pk]
+            if r <= pk:
+                a[s2+k] = -a[s1+k-1] / ndu[pk+1][r]
+                der += a[s2+k] * ndu[r][pk]
+            dN[k,r] = der
+            s1, s2 = s2, s1  # Switch rows
+
+    # Multiply by the correct factors
+    r = p
+    for k in range(1, n+1):
+        dN[k] *= r
+        r *= (p-k)
+    return dN
+
+
 def curveDegreeElevate(Pw, U, t):
     """Elevate the degree of the Nurbs curve.
 
@@ -268,17 +436,6 @@ def curveDegreeElevate(Pw, U, t):
     Qw = Qw[:nh+1]
 
     return np.array(Pw), np.array(Uh), nh, mh
-
-
-# def drawCtrlPts(pts, color=black, marksize=5, linewidth=0, scurve=False):
-#     from pyformex.gui.draw import draw
-#     X = Coords4(pts).toCoords()
-#     draw(X, color=color, marksize=marksize)
-#     if linewidth > 0:
-#         draw(PolyLine(X), color=color, linewidth=linewidth)
-#     if scurve:
-#         N = BezierSpline(control=X, degree=len(X)-1)
-#         draw(N, color=color)
 
 
 def BezDegreeReduce(Q, return_errfunc=False):
@@ -527,9 +684,6 @@ def curveUnclamp(P, U):
 
     Based on algorithm A12.1 of The NURBS Book.
     """
-#    print("CURVE UNCLAMP INPUT")
-#    print(P)
-#    print(U)
     n = P.shape[0] - 1
     m = U.shape[0] - 1
     p = m - n - 1
@@ -551,12 +705,180 @@ def curveUnclamp(P, U):
         for j in range(i, -1, -1):
             alfa = (U[n+1]-U[n-j]) / (U[n-j+i+2]-U[n-j])
             P[n-j] = (P[n-j] - (1.0-alfa)*P[n-j-1]) / alfa
-
-#    print("CURVE UNCLAMP OUTPUT")
-#    print(P)
-#    print(U)
     return P, U
 
+
+def curveGlobalInterpolationMatrix(u, p, t0, t1):
+    """Compute the global curve interpolation matrix.
+
+    Parameters
+    ----------
+    u: float array (nc)
+        The parameter values at the nc points Q to be interpolated
+    p: int
+        The degree of the B-spline to construct.
+    t0: 0 | 1
+        1 if the tangent at the start of the curve is specified
+    t1: 0 | 1
+        1 if the tangent at the end of the curve is specified
+
+    Returns
+    -------
+    U: float array (nU)
+        The knot sequence, with nU = nu + p + 1, nu = nc + t0 + t1
+    A: float array (nu, nu)
+        The coefficient matrix for the interpolation. The control points P
+        can be found by solving the system of linear equations: A * P = Q.
+
+    See Also
+    --------
+    :func:`plugins.nurbs.globalInterpolationCurve`: the normal way to use this
+
+    Notes
+    -----
+    Modified algorithm A9.1 from 'The NURBS Book' p.369.
+    """
+    nc = u.shape[0]
+    nu = nc + t0 + t1
+    nU = nu + p + 1
+    m = nu + p;
+    # Compute the knot vector U by averaging (9.8)
+    U = np.zeros(nU)
+    U[m-p:] = 1.0
+    for j in range(1-t0, nc-p+t1):
+        for i in range(j, j+p):
+            U[j+p+t0] += u[i]
+        U[j+p+t0] /= p
+    # Set up coefficient matrix A
+    A = np.zeros((nu,nu))
+    A[0,0] = A[-1,-1] = 1.0
+    if t0:
+        A[1,:2] = -1.0, 1.0
+    if t1:
+        A[-2,-2:] = -1.0, 1.0
+    for i in range(1, nc-1):
+        s = find_span(U, u[i], p, nu-1)
+        A[t0+i, s-p:s+1] = basis_funs(U, u[i], p, s)
+    return U, A
+
+
+# TODO: merge with curveGlobalInterpolationMatrix
+# TODO: implements in nurbs_c
+def curveGlobalInterpolationMatrix2(Q, D, u, p):
+    """Compute the global curve interpolation matrix for all tangents given.
+
+    Parameters
+    ----------
+    Q: float array (nc)
+    D: float array(nc)
+    u: float array (nc)
+        The parameter values at the nc points Q to be interpolated
+    p: 2 | 3
+        The degree of the B-spline to construct.
+
+    Returns
+    -------
+    U: float array (nU)
+        The knot sequence, with nU = 2*nc + p + 1
+    A: float array (2*nc, 2*nc)
+        The coefficient matrix for the interpolation.
+        The control points P can be found by solving the system of linear
+        equations: A * P = Q.
+
+    See Also
+    --------
+    :func:`plugins.nurbs.globalInterpolationCurve`: the normal way to use this
+
+    Notes
+    -----
+    Modified algorithm A9.1 from 'The NURBS Book' p.369.
+    """
+    nc, nd = Q.shape
+    if D.shape != Q.shape or u.shape[0] != nc:
+        raise ValueError("Incompatible shapes of Q, D, u")
+    n = nc - 1
+    nvar = 2*nc
+    nU = nvar + p + 1
+    m = nvar + p;
+    # Knot vector U
+    U = np.zeros(nU)
+    U[m-p:] = 1.0
+    if p == 2:
+        U[2:nU-2:2] = u
+        U[3:nU-2:2] = (u[:-1] + u[1:]) / 2
+    elif p == 3:
+        U[4] = u[1] / 2
+        U[-5] = (1+u[-2]) / 2
+        U[5:nU-5:2] = (2*u[1:-2] + u[2:-2]) / 3
+        U[6:nU-4:2] = (u[1:-2] + 2*u[2:-1]) / 3
+    else:
+        raise ValueError("Degree should be 2 or 3")
+    # Coefficient matrix A
+    A = np.zeros((nvar,nvar))
+    A[0,0] = A[-2,-1] = 1.0
+    A[1,:2] = -1.0, 1.0
+    A[-1,-2:] = -1.0, 1.0
+    for i in range(1, nc-1):
+        s = find_span(U, u[i], p, nvar-1)
+        fd = basis_derivs(U, u[i], p, s, 1)  # function values and 1st derivs
+        A[2*i, s-p:s+1] = fd[0]
+        A[2*i+1, s-p:s+1] = fd[1]
+    # Right hand sides R
+    R = np.empty((nvar, nd))
+    R[::2] = Q
+    R[1::2] = D
+    R[1] *= U[p+1] / 3
+    R[-1] *= (1-U[-(p+2)]) / 3
+    return U, A, R
+
+
+def cubicSplineInterpolation(Q, t0, t1, U):
+    """Compute the control points of a cubic spline interpolate.
+
+    Parameters
+    ----------
+    Q: float array (nc, 3)
+        The nc points where the curve should pass through.
+    t0: float array (3,)
+        The tangent to the curve at the start point Q[0]
+    t1: float array (3,)
+        The tangent to the curve at the end point Q[nc-1]
+    U: float array (nc+6,)
+        The clamped knot vector: 3 zeros, the nc parameter values for
+        the points, 3 ones.
+
+    Returns
+    -------
+    float array (nc+2, 3)
+        The control points of the curve. With the given knots they
+        will create a 3-rd degree NURBS curve that passes through the points Q
+        and has derivatives t0 and t1 at its end.
+
+    Based on algorithm A9.2 of 'The Nurbs Book', p. 373
+    """
+    # Initialize
+    n = Q.shape[0] - 1
+    P = np.full((n+3, 3), np.nan)
+    dd = np.full((n+1,), np.nan)  # workspace
+    P[0] = Q[0]
+    P[1] = P[0] + U[4] / 3 * t0
+    P[n+2] = Q[n]
+    P[n+1] = P[n+2] - (1-U[n+2]) / 3 * t1
+    abc = basis_funs(U, U[4], 3, 4)
+    den = abc[1]
+    P[2] =(Q[1] - abc[0]*P[1]) / den
+    for i in range(3, n):
+        dd[i] = abc[2]/den
+        abc = basis_funs(U, U[i+2], 3, i+2)
+        den = abc[1] - abc[0]*dd[i]
+        P[i] = (Q[i-1] - abc[0]*P[i-1]) / den
+    dd[n] = abc[2]/den
+    abc = basis_funs(U, U[n+2], 3, n+2)
+    den = abc[1] - abc[0]*dd[n]
+    P[n] = (Q[n-1] - abc[2]*P[n+1] - abc[0]*P[n-1]) / den
+    for i in range(n-1, 1, -1):
+        P[i] = P[i] - dd[i+1]*P[i+1]
+    return P
 
 
 
@@ -575,8 +897,6 @@ if __name__ == '__draw__':
         ], degree=4, knots=
         [0., 0., 0., 0., 0., 1/3., 1/3., 2/3., 2/3., 1., 1., 1., 1., 1.])
     clear()
-    #B = BezierSpline(control=Coords('0121'))
-    #B = BezierSpline('012')
     def drawNurbs(N, color=black):
         draw(N, color=color)
         draw(N.knotPoints(), color=color, marksize=5)

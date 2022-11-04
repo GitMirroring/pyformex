@@ -123,7 +123,8 @@ try:
     def contourCurve(c):
         """Convert a fontforge contour to a pyFormex curve"""
         points, control = glyphCurve(c)
-        return curve.BezierSpline(coords=points[:-1], control=control, degree=2, closed=True)
+        Q = at.interleave(points, control)
+        return curve.BezierSpline(control=Q, degree=2, closed=True)
 
 
     def charContours(fontfile, character):
@@ -161,7 +162,6 @@ try:
         i, j, d = geomtools.closestPair(x0, x1)
         x = np.concatenate([roll(x0, -i, axis=0), roll(x1, -j, axis=0)])
         return curve.BezierSpline(control=x, degree=2, closed=True)
-
 
 
     def charCurves(fontfile, character):

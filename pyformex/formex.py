@@ -315,7 +315,7 @@ class Formex(Geometry):
                     nplex = 1
                 else:
                     nplex = 0
-                data = data.reshape(0, nplex, 3)  # An empty Formex
+                coords = data.reshape(0, nplex, 3)  # An empty Formex
             else:
                 # check dimensions of data
                 if not len(data.shape) in [1, 2, 3]:

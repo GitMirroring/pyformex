@@ -399,7 +399,7 @@ def runScript(fn, argv=[]):
     msg = f"Running script ({fn})"
     if pf.GUI:
         pf.GUI.scripthistory.add(str(fn))
-        pf.GUI.board.write(msg, color='red')
+        pf.GUI.board.write(msg+'\n', color='red')
     else:
         print(msg)
     pf.debug(f"  Executing with arguments: {argv}", pf.DEBUG.SCRIPT)
@@ -411,7 +411,7 @@ def runScript(fn, argv=[]):
         res = playScript(fn.read_text(), fn, fn, argv, encoding)
     msg = f"Finished script {fn} in {t.lastread} seconds"
     if pf.GUI:
-        pf.GUI.board.write(msg, color='red')
+        pf.GUI.board.write(msg+'\n', color='red')
     else:
         print(msg)
     pf.debug(f"  Arguments left after execution: {argv}", pf.DEBUG.SCRIPT)
@@ -515,7 +515,7 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
     if pf.GUI:
         pf.GUI.startRun()
         pf.GUI.apphistory.add(appname)
-        pf.GUI.board.write(msg, color='green')
+        pf.GUI.board.write(msg+'\n', color='green')
     else:
         print(msg)
     pf.debug(f"  Passing arguments: {argv}", pf.DEBUG.SCRIPT)
@@ -542,7 +542,7 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
     pf.debug(f"  Arguments left after execution: {argv}", pf.DEBUG.SCRIPT)
     msg = f"Finished {appname} in {t.lastread} seconds"
     if pf.GUI:
-        pf.GUI.board.write(msg, color='green')
+        pf.GUI.board.write(msg+'\n', color='green')
     else:
         print(msg)
     return res

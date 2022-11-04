@@ -1047,13 +1047,14 @@ class GeometryFile():
 
         The coordinate array for ncoords points and control point array
         for (nparts,2) control points are read from the file.
-        A BezierSpline is constructed and returned.
+        A BezierSpline of degree 3 is constructed and returned.
         """
         from pyformex.curve import BezierSpline
         ndim = 3
         coords = at.readArray(self.fil, at.Float, (ncoords, ndim), sep=sep)
         control = at.readArray(self.fil, at.Float, (nparts, 2, ndim), sep=sep)
-        return BezierSpline(coords, control=control, closed=closed)
+        return BezierSpline(control=at.interleave(
+            coords, control[:,0], control[:,1]), closed=closed)
 
 
     def rewrite(self):

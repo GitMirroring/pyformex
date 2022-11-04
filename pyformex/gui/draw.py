@@ -539,7 +539,7 @@ def askFilename(*args, **kargs):
     """
     for key in ['exist', 'multi']:
         if key in kargs:
-            utils.warn('deprecated_filemode')
+            utils.warn('depr_filemode')
             if kargs[key]:
                 kargs['mode'] = key
             del kargs[key]
@@ -629,7 +629,7 @@ def printMessage(s, **kargs):
     Parameters:
 
     - `s`: string to print
-    - `kargs`: more keyword arguments are passed to meth:`MessageBpard.write`.
+    - `kargs`: more keyword arguments are passed to meth:`MessageBoard.write`.
 
     This function forces an update of the GUI, so that the output message is
     guaranteed to be visible.
@@ -637,7 +637,7 @@ def printMessage(s, **kargs):
     """
     if logfile is not None:
         logfile.write(str(s)+'\n')
-    pf.GUI.board.write(str(s), **kargs)
+    pf.GUI.board.write(str(s)+'\n', **kargs)
     pf.GUI.update()
     pf.app.processEvents()
 

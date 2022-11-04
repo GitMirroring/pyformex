@@ -817,44 +817,51 @@ def reverseAxis(a, axis=-1):
     return reorderAxis(a, 'reverse', axis)
 
 
-def interleave(a, b):
-    """Interleave two arrays along their first axis.
+def interleave(*ars):
+    """Interleave two or more arrays along their first axis.
 
     Parameters
     ----------
-    a: :term:`array_like`
-        First array
-    b: :term:`array_like`
-        Second array, with same type and shape as `a`, except that the first
-        dimension may be one less than that of `a`, and if data type of `b`
-        can be one that is convertible to that of `a`.
+    ars: two or more :term:`array_like`
+        The arrays to interleave. All arrays should have the same shape,
+        except that the first array may have a first dimension that is
+        one longer than the other arrays. The rows of the other arrays
+        are interleaved between those of the first array.
 
     Returns
     -------
     array
-        An array with interleaved rows from `a` and `b`. The array has the
-        datatype of `a` and its first axis has the combined length of that
-        of `a` and `b`.
+        An array with interleaved rows from all arrays. The result has the
+        datatype of the first array and its length along the first axis
+        id the combined length of that of all arrays.
 
     Examples
     --------
     >>> interleave(np.arange(4), 10*np.arange(3))
     array([ 0, 0, 1, 10, 2, 20, 3])
     >>> a = np.arange(8).reshape(2,4)
-    >>> print(interleave(a,10*a))
+    >>> print(interleave(a, 10+a, 20+a))
     [[ 0  1  2  3]
-     [ 0 10 20 30]
+     [10 11 12 13]
+     [20 21 22 23]
      [ 4  5  6  7]
-     [40 50 60 70]]
+     [14 15 16 17]
+     [24 25 26 27]]
 
     """
-    a = np.asarray(a)
-    b = np.asarray(b)
-    if a.shape[0]-b.shape[0] not in (0, 1) or a.shape[1:] != b.shape[1:]:
-        raise ValueError("Array sizes not compatible for interleave")
-    c = np.empty((a.shape[0]+b.shape[0],)+a.shape[1:], dtype=a.dtype)
-    c[0::2] = a
-    c[1::2] = b
+    if len(ars) < 2:
+        raise ValueError("Need at least 2 arrays to interleave")
+    ars = [np.asarray(a) for a in ars]
+    a = ars[0]
+    for b in ars:
+        if b.shape[0]-b.shape[0] not in (0, 1) or a.shape[1:] != b.shape[1:]:
+            raise ValueError("Array sizes not compatible for interleave")
+    ntot = sum([b.shape[0] for b in ars])
+    n = len(ars)
+    c = np.empty((ntot,) + a.shape[1:], dtype=a.dtype)
+    c[0::n] = a
+    for i in range(1, n):
+        c[i::n] = ars[i]
     return c
 
 

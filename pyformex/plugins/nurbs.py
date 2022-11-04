@@ -253,7 +253,7 @@ class Coords4(np.ndarray):
 
     def actor(self, **kargs):
         """Graphical representation"""
-        return self.toCoords().actor()
+        return self.toCoords().actor(**kargs)
 
 
 class Geometry4():
@@ -265,7 +265,7 @@ class Geometry4():
         self.attrib = Attributes()
 
     def scale(self, *args, **kargs):
-        self.coords[..., :3] = Coords(self.coords[..., :3]).scale(*args, **kargs)
+        self.coords4[..., :3] = Coords(self.coords4[..., :3]).scale(*args, **kargs)
         return self
 
 
@@ -298,7 +298,7 @@ class KnotVector():
     >>> print(K.mul)
     [3 2 3]
     >>> print(K)
-    KnotVector: 0*3, 0.5*2, 1*3
+    KnotVector(8): 0*3, 0.5*2, 1*3
     >>> print([(v,m) for v,m in zip(K.val,K.mul)])
     [(0.0, 3), (0.5, 2), (1.0, 3)]
     >>> print(K.values())
@@ -332,7 +332,7 @@ class KnotVector():
         else:
             val = at.checkArray(val, (-1,), 'f', 'i')
             mul = at.checkArray(mul, val.shape, 'i')
-        self.val = val.astype(np.float64)
+        self.val = val.astype(np.float32)
         self.mul = mul
         self.csum = self.mul.cumsum() - 1
 
@@ -354,7 +354,7 @@ class KnotVector():
 
     def __str__(self):
         """Format the knot vector as a string."""
-        return "KnotVector: " + ", ".join([
+        return f"KnotVector({self.nknots()}): " + ", ".join([
             KnotVector._knot_format.format(v=v, m=m)
             for v, m in zip(self.val, self.mul)])
 
@@ -430,8 +430,9 @@ class KnotVector():
         return KnotVector(val=val[::-1], mul=self.mul[::-1])
 
 
+
 def genKnotVector(nctrl, degree, blended=True, closed=False):
-    """Compute sensible knot vector for a Nurbs curve.
+    """Compute a sensible knot vector for a Nurbs curve.
 
     A knot vector is a sequence of non-decreasing parametric values. These
     values define the `knots`, i.e. the points where the analytical expression
@@ -444,32 +445,64 @@ def genKnotVector(nctrl, degree, blended=True, closed=False):
     at least ``nctrl = degree+1`` control points, and thus at least
     ``nknots = 2*(degree+1)`` knot values.
 
-    To make an open curve start and end in its end points, it needs knots with
-    multiplicity ``degree+1`` at its ends. Thus, for an open blended curve, the
-    default policy is to set the knot values at the ends to 0.0, resp. 1.0,
-    both with multiplicity ``degree+1``, and to spread the remaining
-    ``nctrl - degree - 1`` values equally over the interval.
+    By default, the returned knot vector will produce a blended, clamped,
+    open curve. A blended curve uses overlapping basis functions spanning
+    multiple intervals of the knot vector. This gives the highest smoothness.
+    An unblended (or decomposed) curve is like a chain of separate curves,
+    each formed on a sequence of ``degree+1`` control points.
 
-    For a closed (blended) curve, the knots are equally spread over the
-    interval, all having a multiplicity 1 for maximum continuity of the curve.
+    A clamped (open) curve starts and ends exactly at the first and last
+    control points. Unclamped curves are deprecated and therefore genKnotVector
+    only produces knot vectors for clamped curves. To achieve this, the
+    knot vector should have multiplicity ``degree+1`` for its end values.
+
+    Thus, for an open blended curve, the policy is to set the knot values
+    at the ends to 0.0, resp. 1.0, both with multiplicity ``degree+1``,
+    and to spread the remaining ``nctrl-degree-1`` values equally over
+    the interval.
 
     For an open unblended curve, all internal knots get multiplicity ``degree``.
     This results in a curve that is only one time continuously derivable at
-    the knots, thus the curve is smooth, but the curvature may be discontinuous.
-    There is an extra requirement in this case: ``nctrl`` should be a multiple
-    of ``degree`` plus 1.
+    the knots, thus the curve is smooth between the knots, but can have crusts
+    at the knots. There is an extra requirement in this case: ``nctrl`` should
+    be a multiple  of ``degree`` plus 1.
 
-    Returns a KnotVector instance.
+    For a closed curve, we currently only produce blended curves. The knots are
+    equally spread over the interval, all having a multiplicity 1 for maximum
+    continuity of the curve.
+
+    Parameters
+    ----------
+    nctrl: int
+        The number of control points. This should be higher than the degree
+        of the curve.
+    degree: int
+        The intended degree of the curve. Should be smaller than nctrl.
+
+    Returns
+    -------
+    :class:`KnotVector`
+        A KnotVector to create a NurbsCurve with the specified degree and
+        number of control points.
 
     Examples
     --------
+    >>> nctrl = 5
+    >>> for i in range(1, nctrl): print(genKnotVector(nctrl, i))
+    KnotVector(7): 0*2, 0.25*1, 0.5*1, 0.75*1, 1*2
+    KnotVector(8): 0*3, 0.333333*1, 0.666667*1, 1*3
+    KnotVector(9): 0*4, 0.5*1, 1*4
+    KnotVector(10): 0*5, 1*5
     >>> print(genKnotVector(7,3))
-    KnotVector: 0*4, 0.25*1, 0.5*1, 0.75*1, 1*4
+    KnotVector(11): 0*4, 0.25*1, 0.5*1, 0.75*1, 1*4
     >>> print(genKnotVector(7,3,blended=False))
-    KnotVector: 0*4, 1*3, 2*4
+    KnotVector(11): 0*4, 1*3, 2*4
     >>> print(genKnotVector(3,2,closed=True))
-    KnotVector: 0*1, 0.2*1, 0.4*1, 0.6*1, 0.8*1, 1*1
+    KnotVector(6): 0*1, 0.2*1, 0.4*1, 0.6*1, 0.8*1, 1*1
     """
+    if degree >= nctrl:
+        raise ValueError(
+            f"Degree ({degree}) should be smaller than nctrl ({nctrl})")
     nknots = nctrl + degree + 1
     if closed or blended:
         nval = nknots
@@ -569,9 +602,9 @@ class NurbsCurve(Geometry4):
     #
 
     def __init__(self, control, degree=None, wts=None, knots=None,
-                 closed=False, blended=True):
+                 blended=True, closed=False, wrap=True, norm_urange=True):
         Geometry4.__init__(self)
-        self.closed = closed
+        #self.closed = closed
         nctrl = len(control)
         if knots is not None:
             if not isinstance(knots, KnotVector):
@@ -584,37 +617,35 @@ class NurbsCurve(Geometry4):
                 if not blended:
                     degree = min(degree, 3)
             else:
-                degree = nknots - nctrl -1
-                if degree <= 0:
-                    raise ValueError(
-                        f"Length of knot vector ({nknots}) must be at least"
-                        f"number of control points ({nctrl}) plus 2")
+                if closed:
+                    degree = nknots - nctrl - 1
+                    if wrap:
+                        if degree % 2 != 0:
+                            raise ValueError("nknots - nctrl should be odd")
+                        degree = degree // 2
+                else:
+                    degree = nknots - nctrl - 1
+                    if degree <= 0:
+                        raise ValueError(
+                            f"Length of knot vector ({nknots}) must be at least"
+                            f"number of control points ({nctrl}) plus 2")
 
         order = degree + 1
         control = Coords4(control)
         if wts is not None:
+            wts = np.asarray(wts).ravel()
             control.deNormalize(wts.reshape(wts.shape[-1], 1))
 
-        if closed:
+        if closed and wrap:
             # We need to wrap nwrap control points
-            if knots is None:
-                nwrap = degree
-            else:
-                nwrap = nknots - nctrl - order
-            # # We split them over the start and end
-            # nextra1 = (nwrap+1) // 2
-            # nextra2 = nwrap-nextra1
-            # print("extra %s = %s + %s" % (nwrap, nextra1, nextra2))
-            # control = Coords4(concatenate([
-            #     control[-nextra1:], control, control[:nextra2]], axis=0))
-            # !! Changed: wrap at the end
+            nwrap = degree
             control = Coords4(np.concatenate([control, control[:nwrap]], axis=0))
 
         nctrl = control.shape[0]
 
         if nctrl < order:
-            raise ValueError(f"Number of control points ({nctrl}) "
-                             f"must not be smaller than order ({order})")
+            raise ValueError(f"For a degree {degree} curve you need "
+                             f"at least {order} points, got only {nctrl}")
 
         if knots is None:
             knots = genKnotVector(nctrl, degree, blended=blended, closed=closed)
@@ -625,10 +656,27 @@ class NurbsCurve(Geometry4):
                 f"Length of knot vector ({nknots}) must be equal to number "
                 f"of control points ({nctrl}) plus order ({order})")
 
-        self.coords = control
+        self.ctrl = control
         self.knotu = knots
         self.degree = degree
         self.closed = closed
+
+        if norm_urange:
+            umin, umax = self.urange()
+            self.knotu.val -= umin
+            self.knotu.val /= (umax-umin)
+
+
+    @property
+    def coords4(self):
+        """The 4-dim coordinates"""
+        return self.ctrl
+
+    @property
+    def coords(self):
+        """The 3-dim coordinates"""
+        return self.ctrl.toCoords()
+
 
     @property
     def knots(self):
@@ -638,7 +686,7 @@ class NurbsCurve(Geometry4):
     @property
     def nctrl(self):
         """The number of control points"""
-        return self.coords.shape[0]
+        return self.ctrl.shape[0]
 
     @property
     def nknots(self):
@@ -662,7 +710,9 @@ class NurbsCurve(Geometry4):
         value for which the curve is defined.
         """
         p = self.degree
+        # This is important for closed curves!
         return [self.knotu[p], self.knotu[-1-p]]
+        #return self.knotu[0], self.knotu[-1]
 
 
     def isClamped(self):
@@ -691,7 +741,7 @@ class NurbsCurve(Geometry4):
 
         Returns True for a rational curve, False for a polynomial curve.
         """
-        w = self.coords[:, 3]
+        w = self.ctrl[:, 3]
         return not np.isclose(w[1:], w[0]).all()
 
 
@@ -716,18 +766,18 @@ class NurbsCurve(Geometry4):
         """Return the bounding box of the NURBS curve.
 
         """
-        return self.coords.toCoords().bbox()
+        return self.ctrl.toCoords().bbox()
 
 
     def __str__(self):
         return (f"NURBS Curve, degree = {self.degree}, "
-                f"nctrl = {len(self.coords)}, "
+                f"nctrl = {len(self.ctrl)}, "
                 f"nknots = {self.nknots}\n  "
                 f"closed: {self.closed}; "
                 f"clamped: {self.isClamped()}; "
                 f"uniform: {self.isUniform()}; "
                 f"rational: {self.isRational()}\n  "
-                f"Control points:\n{self.coords}\n  "
+                f"Control points:\n{self.ctrl}\n  "
                 f"{self.knotu}\n  "
                 f"urange: {self.urange()}")
 
@@ -737,7 +787,7 @@ class NurbsCurve(Geometry4):
 
         Changing the copy will not change the original.
         """
-        return NurbsCurve(control=self.coords.copy(), degree=self.degree,
+        return NurbsCurve(control=self.ctrl.copy(), degree=self.degree,
                           knots=self.knotu.copy(), closed=self.closed)
 
 
@@ -765,16 +815,16 @@ class NurbsCurve(Geometry4):
                 [1. , 0.5, 0. ],
                 [2. , 1. , 0. ]])
         """
-        ctrl = self.coords.astype(np.double)
+        ctrl = self.ctrl.astype(np.double)
         knots = self.knots.astype(np.double)
         u = np.atleast_1d(u).astype(np.double)
 
-        try:
-            pts = lib.nurbs.curvePoints(ctrl, knots, u)
-            if np.isnan(pts).any():
-                print("We got a NaN")
-                raise RuntimeError
-        except Exception:
+        pts = lib.nurbs.curvePoints(ctrl, knots, u)
+        if np.isnan(pts).any():
+            print("We got a NaN")
+            print('ctrl',ctrl)
+            print('knots',knots)
+            print('u',u)
             raise RuntimeError("Some error occurred during the evaluation "
                                "of the Nurbs curve")
 
@@ -829,7 +879,7 @@ class NurbsCurve(Geometry4):
             u = at.checkArray(u, (-1,), 'f', 'i')
 
         # sanitize arguments for library call
-        ctrl = self.coords.astype(np.double)
+        ctrl = self.ctrl.astype(np.double)
         knots = self.knots.astype(np.double)
         u = np.atleast_1d(u).astype(np.double)
         d = int(d)
@@ -910,18 +960,22 @@ class NurbsCurve(Geometry4):
         Examples
         --------
         >>> N = NurbsCurve(Coords('012141'), degree=3)
-        >>> N.knots
-        array([0.  , 0.  , 0.  , 0.  , 0.33, 0.67, 1.  , 1.  , 1.  , 1.  ])
+        >>> print(N.knotu)
+        KnotVector(10): 0*4, 0.333333*1, 0.666667*1, 1*4
         >>> N.knotPoints()
         Coords([[0.  , 0.  , 0.  ],
                 [1.17, 0.75, 0.  ],
                 [1.83, 0.75, 0.  ],
                 [3.  , 0.  , 0.  ]])
         """
-        if multiple:
-            val = self.knots
+        if self.closed:
+            p = self.degree
+            val = np.unique(self.knots[p:-1-p])
         else:
-            val = self.knotu.val
+            if multiple:
+                val = self.knots
+            else:
+                val = self.knotu.val
         return self.pointsAt(val)
 
 
@@ -946,9 +1000,13 @@ class NurbsCurve(Geometry4):
             raise ValueError("insertKnots currently does not work on "
                              "closed curves")
         # sanitize arguments for library call
-        ctrl = self.coords.astype(np.double)
+        ctrl = self.ctrl.astype(np.double)
         knots = self.knots.astype(np.double)
         u = np.asarray(u).astype(np.double)
+        umin, umax = self.urange()
+        if (u < umin).any() or (u > umax).any():
+            raise ValueError(
+                f"All u values should be in the range {self.urange()}")
         newP, newU = lib.nurbs.curveKnotRefine(ctrl, knots, u)
         return NurbsCurve(newP, degree=self.degree, knots=newU,
                           closed=self.closed)
@@ -1023,7 +1081,7 @@ class NurbsCurve(Geometry4):
         if m < 0:
             m = self.knotu.mul[i]
 
-        P = self.coords.astype(np.double)
+        P = self.ctrl.astype(np.double)
         Uv = self.knotu.val.astype(np.double)
         Um = self.knotu.mul.astype(at.Int)
         t, newP, newU = lib.nurbs.curveKnotRemove(P, Uv, Um, i, m, tol)
@@ -1095,7 +1153,7 @@ class NurbsCurve(Geometry4):
         :meth:`decompose` and :meth:`unblend` are aliases.
         """
         # sanitize arguments for library call
-        ctrl = self.coords
+        ctrl = self.ctrl
         knots = self.knots.astype(np.double)
         X = lib.nurbs.curveDecompose(ctrl, knots)
         return NurbsCurve(X, degree=self.degree, blended=False)
@@ -1176,7 +1234,7 @@ class NurbsCurve(Geometry4):
         """
         if self.isClamped():
             from pyformex.lib.nurbs_e import curveUnclamp
-            P, U = curveUnclamp(self.coords, self.knots)
+            P, U = curveUnclamp(self.ctrl, self.knots)
             return NurbsCurve(control=P, degree=self.degree, knots=U,
                               closed=self.closed)
         else:
@@ -1207,7 +1265,7 @@ class NurbsCurve(Geometry4):
         if self.isRational():
             raise ValueError("Can not convert a rational NURBS to BezierSpline")
 
-        ctrl = self.coords
+        ctrl = self.ctrl
         knots = self.knots
         X = lib.nurbs.curveDecompose(ctrl, knots)
         X = Coords4(X).toCoords()
@@ -1243,7 +1301,7 @@ class NurbsCurve(Geometry4):
         if self.closed:
             raise ValueError("elevateDegree currently does not work on "
                              "closed curves")
-        P = self.coords.astype(np.double)
+        P = self.ctrl.astype(np.double)
         U = self.knotus.astype(np.double)
         newP, newU = lib.nurbs.curveDegreeElevate(P, U, t)
         return NurbsCurve(newP, degree=self.degree+t, knots=newU,
@@ -1398,7 +1456,7 @@ class NurbsCurve(Geometry4):
         The reversed curve is geometrically identical, but start and en point
         are interchanged and parameter values increase in the opposite direction.
         """
-        return NurbsCurve(control=self.coords[::-1], knots=self.knotu.reverse(),
+        return NurbsCurve(control=self.ctrl[::-1], knots=self.knotu.reverse(),
                           degree=self.degree, closed=self.closed)
 
 
@@ -1418,7 +1476,7 @@ class NurbsCurve(Geometry4):
 
     def pzf_dict(self):
         return {
-            'control': self.coords,
+            'control': self.ctrl,
             'knots': self.knotu.values(),
             f'degree:i__{self.degree}': None,
             f'closed:b__{self.closed}': None,
@@ -1510,14 +1568,14 @@ class NurbsSurface(Geometry4):
             else:
                 self.knotv = kn
 
-        self.coords = control
+        self.ctrl = control
         self.degree = degree
         self.closed = closed
 
 
     def order(self):
-        return (self.knotu.shape[0]-self.coords.shape[1],
-                self.knotv.shape[0]-self.coords.shape[0])
+        return (self.knotu.shape[0]-self.ctrl.shape[1],
+                self.knotv.shape[0]-self.ctrl.shape[0])
 
 
     def urange(self):
@@ -1544,7 +1602,7 @@ class NurbsSurface(Geometry4):
         """Return the bounding box of the NURBS surface.
 
         """
-        return self.coords.toCoords().bbox()
+        return self.ctrl.toCoords().bbox()
 
 
     def pointsAt(self, u):
@@ -1559,7 +1617,7 @@ class NurbsSurface(Geometry4):
         parametric values.
 
         """
-        ctrl = self.coords.astype(np.double)
+        ctrl = self.ctrl.astype(np.double)
         U = self.knotv.astype(np.double)
         V = self.knotu.astype(np.double)
         u = np.asarray(u).astype(np.double)
@@ -1599,7 +1657,7 @@ class NurbsSurface(Geometry4):
 
         """
         # sanitize arguments for library call
-        ctrl = self.coords.astype(np.double)
+        ctrl = self.ctrl.astype(np.double)
         U = self.knotv.astype(np.double)
         V = self.knotu.astype(np.double)
         u = np.asarray(u).astype(np.double)
@@ -1659,7 +1717,7 @@ class NurbsSurface(Geometry4):
 
     def pzf_dict(self):
         return {
-            'control': self.coords,
+            'control': self.ctrl,
             'knotu': self.knotu.values(),
             'knotv': self.knotv.values(),
             'dict:r': {
@@ -1671,37 +1729,44 @@ class NurbsSurface(Geometry4):
 
 ################################################################
 
+def globalInterpolationParameters(Q, exp):
+    """Compute parameters for a global interpolation curve
 
-def globalInterpolationCurve(Q, degree=3, strategy=0.5):
-    """Create a global interpolation NurbsCurve.
+    The global interpolation algorithm computes the control points that
+    produce a NurbsCurve with given points occurring at predefined
+    parameter values. The curve shape depends on the choosen values.
+    This function provides a way to set values that work well under
+    mosr conditions/
 
-    Given an ordered set of points Q, the globalInterpolationCurve
-    is a NURBS curve of the given degree, passing through all the
-    points.
+    Parameters
+    ----------
+    Q: :term:`coords_like` (npts, 3)
+        An ordered set of points through which the curve should pass.
+        Two consecutive points should not coincide.
+    exp: float
+        The exponent to be used in the interpolation algorithm. See Notes.
 
-    Returns:
+    Returns
+    -------
+    u: float array (npts, )
+        Only returned if return_param=True: the parametric values where
+        the input points are found on the NurbsCurve. Thus, N.pointsAt(u)
+        produces Q.
 
-    A NurbsCurve through the given point set. The number of
-    control points is the same as the number of input points.
-
-    .. warning:: Currently there is the limitation that two consecutive
-      points should not coincide. If they do, a warning is shown and
-      the double points will be removed.
-
-    The procedure works by computing the control points that will
-    produce a NurbsCurve with the given points occurring at predefined
-    parameter values. The strategy to set this values uses a parameter
-    as exponent. Different values produce (slighly) different curves.
+    Notes
+    -----
+    The algorithm to set these values uses a variable exponent.
+    Different values produce (slighly) different curves.
+    The smaller the value, the more the two spans get curved. Values
+    above 1 will almost straighten the end spans, but intermediate spans
+    become more curved.
     Typical values are:
 
     0.0: equally spaced (not recommended)
-    0.5: centripetal (default, recommended)
-    1.0: chord length (often used)
+    0.5: centripetal (recommended when data set take sharp turns)
+    0.7: our prefered default
+    1.0: chord length (widely used)
     """
-    # set the knot values at the points
-    # nc = Q.shape[0]
-    # n = nc-1
-
     # chord length
     d = curve.PolyLine(Q).lengths()
     if (d==0.0).any():
@@ -1711,14 +1776,189 @@ def globalInterpolationCurve(Q, degree=3, strategy=0.5):
         d = curve.PolyLine(Q).lengths()
         if (d==0.0).any():
             raise ValueError("Double points in the data set are not allowed")
-    # apply strategy
-    d = d ** strategy
+    # apply exponent
+    d = d ** exp
     d = d.cumsum()
     d /= d[-1]
-    u = np.concatenate([[0.], d])
-    U, A = lib.nurbs.curveGlobalInterpolationMatrix(Q, u, degree)
+    return np.concatenate([[0.], d])
+
+
+def globalInterpolationEndConditions(Q, t0, t1, alfa):
+    if t0 is not None:
+        t0 = at.checkArray(t0, (3,), 'f', 'i')
+    if t1 is not None:
+        t1 = at.checkArray(t1, (3,), 'f', 'i')
+    if alfa is None:
+        alfa = curve.PolyLine(Q).length()
+        t0 = at.normalize(t0)
+        t1 = at.normalize(t1)
+    if t0 is not None:
+        t0 = alfa*t0
+    if t1 is not None:
+        t1 = alfa*t1
+    return t0, t1
+
+
+def globalInterpolationCurve(Q, degree=3, *, t0=None, t1=None, alfa=None,
+                             u=None, exp=0.7, return_param=False):
+    """Create a global interpolation NurbsCurve.
+
+    An interpolation curve is a curve passing through all the given points.
+
+    Parameters
+    ----------
+    Q: :term:`coords_like` (npts, 3)
+        An ordered set of points through which the curve should pass.
+        Two consecutive points should not coincide.
+    degree: int
+        The degree of the resulting curve. Usually 2 or 3 is used.
+        For degree 1, the result is a PolyLine through the points Q.
+        For degrees higher than 4, it is better to create a degree 3
+        curve and then increase the degree.,
+    u: float :term:`array_like` (npts,), optional
+        The parameter values where the points Q should be obtained on the
+        curve. If not provided, a default set of parameter values is computed
+        from ``globalInterpolationParameters(Q, exp=exp)``.
+    exp: float, optional
+        The exponent to be used in computing the parameter values if no `u`
+        was provided. The default value 0.7 works well in most cases.
+        See :func:`globalInterpolationParameters`.
+    return_param: bool
+        If True, also returns also parameter values where the given points
+        occur.
+
+    Returns
+    -------
+    N: NurbsCurve
+        A NurbsCurve of the specified degree that passes through the
+        given point set. The number of control points is equal to
+        the number of input points plus one for every end tangent set.
+    u: float array (npts, )
+        Only returned if return_param=True: the parametric values where
+        the input points are found on the NurbsCurve. Thus, N.pointsAt(u)
+        produces Q.
+
+    See Also
+    --------
+    cubicSplineInterpolate: returns the classical C2 spline interpolate
+    """
+    p = degree
+    # set the parameter values
+    if u is None:
+        u = globalInterpolationParameters(Q, exp=exp)
+    else:
+        u = at.checkArray(u, (npts,), 'f', 'i')
+    # set the end conditions
+    it0 = 0 if t0 is None else 1
+    it1 = 0 if t1 is None else 1
+    if it0+it1 > 0:
+        t0, t1 = globalInterpolationEndConditions(Q, t0, t1, alfa)
+    # compute the system matrix and solve
+    U, A = lib.nurbs.curveGlobalInterpolationMatrix(u, degree, it0, it1)
+    # set right hand side (move this inside ...?
+    if it0 == 1:
+        t0 = Coords(t0).reshape(-1,3) * U[p+1] / p * 4
+        Q = Coords.concatenate([Q[0:1], t0, Q[1:]])
+    if it1 == 1:
+        t1 = Coords(t1).reshape(-1,3) * (1-U[-(p+2)]) / p * 4
+        Q = Coords.concatenate([Q[:-1], t1, Q[-1:]])
     P = np.linalg.solve(A, Q)
-    return NurbsCurve(P, knots=U, degree=degree)
+    N = NurbsCurve(P, knots=U, degree=degree)
+    if return_param:
+        return N, u
+    else:
+        return N
+
+
+def globalInterpolationCurve2(Q, D, degree=3, *, u=None, exp=0.7, alfa=None,
+                              return_param=False):
+    """Create a global interpolation NurbsCurve with given derivatives.
+
+    """
+    p = degree
+    # set derivatives
+    Q = Coords(Q)
+    D = Coords(D)
+    if Q.shape != D.shape:
+        print(Q.shape)
+        print(D.shape)
+        raise ValueError("Q and D should have same shape")
+    if alfa is None:
+        alfa = curve.PolyLine(Q).length()
+        D = at.normalize(D)
+    D = alfa*D
+    # set the parameter values
+    nc = Q.shape[0]
+    if u is None:
+        u = globalInterpolationParameters(Q, exp=exp)
+    else:
+        u = at.checkArray(u, (nc,), 'f', 'i')
+    # compute the system matrix
+    from pyformex.lib import nurbs_e
+    U, A, R = nurbs_e.curveGlobalInterpolationMatrix2(Q, D, u, p)
+    P = np.linalg.solve(A, R)
+    N = NurbsCurve(P, knots=U, degree=degree)
+    if return_param:
+        return N, u
+    else:
+        return N
+
+
+def cubicSpline(Q, t0, t1, *, u=None, exp=0.7, alfa=None):
+    """Cubic spline interpolation.
+
+    Computes a traditional C2 cubic spline through the points Q with
+    given end tangents.
+
+    Parameters
+    ----------
+    Q: float array (nc, 3)
+        The nc points where the curve should pass through.
+    t0: float array (3,)
+        The tangent to the curve at the start point Q[0]
+    t1: float array (3,)
+        The tangent to the curve at the end point Q[nc-1]
+    u: float array (nc,), optional
+        The parameter values where the points Q should be obtained on the
+        curve. If not provided, a default set of parameter values is computed
+        from :func:`globalInterpolationParameters` (Q, exp=exp)``.
+    exp: float, optional
+        The exponent to be used in computing the parameter values if no `u`
+        was provided. The default value 0.7 will work well in most cases.
+        See :func:`globalInterpolationParameters`.
+    alfa: float, optional
+        Multiplication factor for the tangent vectors. If not provided,
+        the tangent vectors are normalized and the multiplication factor
+        is set to the mean segment length of the PolyLine through the
+        given points Q.
+        Note that the length of these vectors influences the resulting curve.
+
+    Returns
+    -------
+    N: NurbsCurve
+        A NurbsCurve of the third degree that passes through the
+        given point set Q and has tangents t0 and t1 at its ends.
+        The number of control points of the curve is nc+2.
+        The parametric values of the input points Q can be got from
+        ``N.knots[3:-3]``.
+
+    See Also
+    --------
+    globalInterpolationCurve: global interpolation curve of any degree
+
+    """
+    # set the parameter values
+    if u is None:
+        u = globalInterpolationParameters(Q, exp=exp)
+    else:
+        u = at.checkArray(u, (npts,), 'f', 'i')
+    # set the end conditions
+    t0, t1 = globalInterpolationEndConditions(Q, t0, t1, alfa)
+    # Knots
+    U = np.concatenate([[0]*3, u, [1]*3])
+    # Control points
+    P = lib.nurbs.cubicSplineInterpolation(Q, t0, t1, U)
+    return NurbsCurve(P, knots=U, degree=3)
 
 
 def NurbsCircle(C=[0., 0., 0.], r=1.0, X=[1., 0., 0.], Y=[0., 1., 0.],

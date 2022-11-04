@@ -17,14 +17,14 @@
 ##  (at your option) any later version.
 ##
 ##  This program is distributed in the hope that it will be useful,
-##  but WITHOUT ANY WARRANTY; without even the implied warranty of
+##  but WITHOUT ANY WARRANTY; without even the implied warrantyof
 ##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 ##  GNU General Public License for more details.
 ##
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""Handling curves in pyFormex.
+"""Handling curves in pyFormex
 
 This module defines classes and functions specialized for handling curves
 (one-dimensional geometrical objects) in pyFormex. They can be straight lines,
@@ -86,7 +86,7 @@ class Curve(Geometry):
         Whether the curve is closed or not. A closed curve has coinciding
         begin and end points, making it a closed loop. An open curve with
         coinciding end points may look like a closed curve, but technically
-        it is still open, and its behvior may be different from that of a
+        it is still open, and its behavior may be different from that of a
         closed curve.
     """
     _exclude_members_ = ['nelems', '_select']
@@ -133,7 +133,7 @@ class Curve(Geometry):
         >>> C = PolyLine(Coords('012'))
         >>> print(C.ctype)
         PolyLine: nparts=2, ncoords=3, open
-        >>> C = BezierSpline(Coords('012'))
+        >>> C = BezierSpline('012')
         >>> print(C.ctype)
         BezierSpline: degree=3, nparts=2, ncoords=7, open
         >>> C = Arc(center=[0.,0.,0.], radius=1., angles=(-90., 90.))
@@ -519,9 +519,6 @@ class Curve(Geometry):
 
         """
         atl = self.atApprox(nseg, ndiv, chordal, equidistant, npre, atl)
-        # TODO move this to atApprox
-        if self.closed and atl[-1] == float(self.nparts):
-            atl = atl[:-1]
         return self.approxAt(atl)
 
 
@@ -614,9 +611,13 @@ class Curve(Geometry):
         [0.  0.5 1. ]
         """
         if nseg or ndiv:
-            return self._at_approx(nseg, ndiv, equidistant, npre)
+            atl = self._at_approx(nseg, ndiv, equidistant, npre)
         else:
-            return self._at_chordal(chordal, atl)
+            atl = self._at_chordal(chordal, atl)
+        if self.closed and atl[0] == 0. and atl[-1] == float(self.nparts):
+            # Avoid having the endpoint twice
+            atl = atl[:-1]
+        return atl
 
 
     def approxAt(self, u):
@@ -685,13 +686,13 @@ class Curve(Geometry):
 
         Examples
         --------
-        >>> C = BezierSpline(Coords('1234'), degree=2)
+        >>> C = BezierSpline('1234', degree=2)
         >>> C.length()
-        3.13...
+        3.23...
         >>> C.length(u1=1.5)
-        1.56...
+        1.61...
         >>> C.length(0.5, 2.5)
-        1.85...
+        1.95...
         """
         if u0 is None and u1 is None:
             return self.lengths().sum()
@@ -944,7 +945,6 @@ class Curve(Geometry):
         if scale is not None:
             scale = at.checkArray(scale, shape=(self.ncoords(), 3),
                                   kind='f', allow='i')
-
         # translate input coords to origin
         base = coords.translate(-Coords(origin))
         # create the scaled copies
@@ -1060,108 +1060,111 @@ class BezierSpline(Curve):
     with the first, so that the curve looks closed, but technically it remains
     an open curve.
 
-    The constructor provides many ways to initialize the full set of
+    The BezierSpline class provides ways to create a full set of
     control points. Often the off-curve control points can be
     generated automatically. The default degree (3) generates them from
     the requirement that the curve should be smooth, i.e. have a
-    continuous derivative when moving from one part to the next.
+    continuous tangent vector when moving from one part to the next.
 
-    The most important initialization methods are:
-
-    - `coords`: specify a set of points through which the curve should pass
-    - `coords, deriv`: specify points on the curve plus the derivative
-      (the direction) of the curve at those points
-    - `coords, control`: specify the on-curve points and the off-curve
-      control points
-    - `control`: specify the full set of control points. Curves of degree > 3
-      can currently only be created by this method.
+    Therefore there are basically two ways to create a BezierSpline:
+    by specifying all control points, or by specifying only the points
+    through which the curve should pass (and possibly the tangents at
+    those points). The difference is made clear by using either the
+    ``control`` or the ``coords`` parameter. Because in most quick
+    application cases the use of the ``coords`` option is the likely
+    choice, that parameter is made the (only) positional one.
+    The ``coords`` and ``control`` parameters are mutually exclusive, but
+    at least one of them must be used.
+    Historically, there was an option to use both ``coords`` and ``control``
+    parameters, with the latter then only specifying the off-curve points,
+    but this use case is now prohibited. See Notes for how to work around it.
 
     Parameters
     ----------
-    coords: :term:`array_like` (npoints,3), optional
-        A set of points that are on the curve. As a convenience, the data
-        can be in any form accepted by the :class:`Coords` initialization
-        (e.g. a pattern string).
-        A Bezier curve is constructed between each pair of subsequent points.
-        If a closed curve is constructed and the first and last point are
-        (nearly) coincident, the last point is removed.
-        If not provided, the on-curve points should be included in the
-        `control` argument.
-    deriv: :term:`array_like`, optional
-        Can only be used for a BezierSpline of degree 3.
-        Specifies the derivative (direction) of the curve at all the points
-        or at both or one of the endpoints. It should be a float array_like
-        with shape (npoints,3) or (2,3), or a list of 2 values, one of which
-        can be None and the other is a shape(3,) array_like. The last option
-        allows to specify the direction at only one of the endpoints.
-        For points where the direction is left unspecified or where the
-        specified direction contains a `NaN` value, the direction
-        is calculated as the average direction of the two line segments
-        ending in the point.
-        In the two endpoints of an open curve however, this average
-        direction can not be calculated: the two control points in these
-        parts are set coincident.
-        This argument is ignored if `control` is provided.
-    curl: float, optional
-        The curl parameter can be set to influence the curliness of the curve
-        between two subsequent curve endpoints. A value curl=0.0 results in
-        straight segments. The higher the value, the more the curve becomes
-        curled.
-        This argument is ignored if *control* is provided.
-    control: :term:`array_like`
-        If `coords` was provided and `d > 1`, this specifies the `d-1`
-        intermediary control points for each part, and should be a float
-        array of shape ``(nparts, d-1, 3)``.
-        If `coords` was not provided, this should be the full array of
-        `ncontrol` control points for the whole BezierSpline. For an open
-        curve with nparts parts, there should be nparts*d+1 control points
-        For a closed curve, there should only be nparts*d.
-        If this argument is not provided, the control points are generated
-        automatically from the `coords`, `deriv` and `curl` arguments.
-        If it is provided, `deriv` and `curl` are not used.
+    coords: :term:`coords_like` (npoints, 3), optional
+        A set of points through which the curve should pass. The number
+        of points should at least be 2. An interpolation BezierSpline
+        of the requested degree is then constructed. The result can be
+        tuned by other parameters (``tangents``, ``curl``).
+        This is the only parameter that is allowed as a positional parameter
+        It can not be combined with the ``control`` parameter. It can also
+        not be used for degrees > 3 (which are seldomly used).
+    control: :term:`coords_like` (ntrl, 3)
+        The complete set of control points that define the BezierSpline.
+        The number of points (nctrl) should be a multiple of degree, plus 1.
+        This parameter can not be used if ``coords`` was provided.
     degree: int
-        Specifies the polynomial degree of the curve.
-        The default (and recommended) value is 3. For curves of degree 1,
-        the specialized :class:`PolyLine` subclass may be more appropriate.
-        For curves of degree 4 or higher you need to specify the full set of
-        control points and the use of a :class:`~plugins.nurbs.NurbsCurve`
-        may be prefered.
+        The polynomial degree of the curve. The default value is 3.
+        For curves of degree 1, the specialized :class:`PolyLine` subclass
+        may be more appropriate. For curves of degree 4 or higher the use of a
+        :class:`~plugins.nurbs.NurbsCurve` may be prefered.
     closed: bool
-        If True, a closed curve will be created. This is achieved in one
-        of two ways, depending on the distance between the first and last
-        of the specified on-curve points:
-
-        - if the distance is smaller than the tolerance `tol`, the last
-          point is considered coinciding with the first, and it is removed.
-          The number of parts and the control points of the curve
-          remain the same. When the tolerance is sufficiently small, this
-          guarantees an identical curve geometry as for the open curve.
-        - if the distance is not smaller than the tolerance, a new part is
-          added connecting the last point with the first, resulting in a
-          curve with one more segment than the open curve would have.
-    endzerocurv: bool
-        One or two bool values specifying the end conditions for an open curve.
-        If True, the end curvature will be forced to zero. The default is
-        to use maximal continuity of the curvature.
-        The value may be set to a tuple of two values to specify different
-        conditions for both ends.
-        This argument is ignored for a closed curve.
+        If True, a closed curve is created. If the distance from
+        the last point to the first is less than ``tol``, the last point
+        is removed and the last segment is created between the penultimate
+        point and the first point. Else, a segment is created between the
+        last point and the first.
     tol: float, optional
         Tolerance used in testing for end point coincidence when creating
         a closed curve. Only used if `closed=True`. If the distance
         between the end points is less than `tol`, they are considered
-        coincident and the last point is removed. Else, a new segment
-        is added between them. A value `0.` will force the creation
-        of a new segment. A value `np.inf` will never create a new
+        coincident. Else, an extra curve segment is created between the
+        last and the first point. A value `0.0` will force the creation
+        of a extra segment. A value `np.inf` will never create an extra
         segment. If not provided, a default value
-        ``1.e-5 * self.charLength()`` is used. This value ensures expected
+        ``1.e-5 * coords.dsize()`` is used. This value ensures expected
         behavior in most use cases.
+    tangents: :term:`coords_like` (npts, 3) or (2, 3), optional
+        The imposed tangent vectors to the curve at the specified points
+        ``coords``. Can only be used with degree 2 or 3.
+        The number of tangents should be equal to the number of points
+        (after possibly removing one point for a closed curve).
+        As a convenience, the tangents array may contain just two vectors
+        if only the end tangents need to be specified.
+        The provided vectors will get normalized, so their length is irrelevant.
+        If not provided, ``tangents`` is set equal to
+        ``PolyLine(coords).avgDirections()``.
+        The tangents array can contain np.nan values for points were the
+        user does not want to prescribe a tangent direction. These will also
+        be filled in with values from ``PolyLine(coords).avgDirections()``
+    curl: float, optional
+        The curl parameter can be set to influence the curliness of the curve
+        between two subsequent curve endpoints. A value curl=0.0 results in
+        straight segments. The higher the value, the more the curve becomes
+        curled. Can only be used with degree 3.
+    kargs: deprecated keyword arguments
+        For compatibility of legacy code, the 'tangents' parameter may
+        also be called 'deriv'.
+
+    Returns
+    -------
+    BezierSpline
+        A BezierSpline of the requested degree, passing through all points
+        ``coords``. If the degree is 3, or the degree is 2 and all points
+        are lying in the same plane, the curve will have the provided (or
+        computed) tangents at the given points. If the degree is 2 and the
+        points are not coplanar, the curve may have discontinuities in the
+        tangent at the points.
 
     See Also
     --------
     :class:`PolyLine`: a BezierSpline of degree 1 with more specialized methods
-    :class:`~plugins.nurbs.NurbsCurve`: Industry standard curves with a fine \
-    control of smoothness.
+    :class:`~plugins.nurbs.NurbsCurve`: Industry standard curves with a finer
+        control of smoothness.
+
+    Notes
+    -----
+    The combined use of coords and control is no longer permitted.
+    For such cases one can use the arraytools.interleave function to combine
+    them into a single full set of control points. Thus, instead of::
+
+        BezierSpline(coords=Q, control=R, degree=2)
+        BezierSpline(coords=Q, control=R, degree=3)
+
+    use::
+
+        BezierSpline(control=at.interleave(Q, R[:,0]), degree=2)
+        BezierSpline(control=at.interleave(Q, R[:,0], R[:,1]), degree=3)
 
     Examples
     --------
@@ -1170,14 +1173,14 @@ class BezierSpline(Curve):
     BezierSpline: degree=3, nparts=3, ncoords=10, open
       Control points:
     [[ 0.    0.    0.  ]
-     [ 0.5  -0.17  0.  ]
-     [ 0.83 -0.17  0.  ]
+     [ 0.32 -0.11  0.  ]
+     [ 0.76 -0.24  0.  ]
      [ 1.    0.    0.  ]
-     [ 1.17  0.17  0.  ]
-     [ 1.17  0.83  0.  ]
+     [ 1.24  0.24  0.  ]
+     [ 1.24  0.76  0.  ]
      [ 1.    1.    0.  ]
-     [ 0.83  1.17  0.  ]
-     [ 0.5   1.17  0.  ]
+     [ 0.76  1.24  0.  ]
+     [ 0.32  1.11  0.  ]
      [ 0.    1.    0.  ]]
     >>> print(B.pointsOn())
     [[0. 0. 0.]
@@ -1185,18 +1188,18 @@ class BezierSpline(Curve):
      [1. 1. 0.]
      [0. 1. 0.]]
     >>> print(B.pointsOff())
-    [[[ 0.5  -0.17  0.  ]
-      [ 0.83 -0.17  0.  ]]
+    [[[ 0.32 -0.11  0.  ]
+      [ 0.76 -0.24  0.  ]]
     <BLANKLINE>
-     [[ 1.17  0.17  0.  ]
-      [ 1.17  0.83  0.  ]]
+     [[ 1.24  0.24  0.  ]
+      [ 1.24  0.76  0.  ]]
     <BLANKLINE>
-     [[ 0.83  1.17  0.  ]
-      [ 0.5   1.17  0.  ]]]
+     [[ 0.76  1.24  0.  ]
+      [ 0.32  1.11  0.  ]]]
     >>> print(B.points(1))
     [[1.   0.   0.  ]
-     [1.17 0.17 0.  ]
-     [1.17 0.83 0.  ]
+     [1.24 0.24 0.  ]
+     [1.24 0.76 0.  ]
      [1.   1.   0.  ]]
     >>> B = BezierSpline('0123', degree=1)
     >>> print(B)
@@ -1210,157 +1213,57 @@ class BezierSpline(Curve):
     >>> print(B.ctype)
     BezierSpline: degree=1, nparts=4, ncoords=4, closed
     """
-    def __init__(self, coords=None, deriv=None, curl=1./3., control=None,
-                 degree=3, closed=False, endzerocurv=False, tol=None):
+    def __init__(self, coords=None, *, control=None, degree=3, closed=False,
+                 tol=None, tangents=None, curl=1/3, **kargs):
         """Create a BezierSpline curve."""
         super().__init__()
 
         if degree <= 0:
             raise ValueError("Degree of BezierSpline should be > 0!")
 
-        if endzerocurv in (False, True):
-            endzerocurv = (endzerocurv, endzerocurv)
-
         if coords is None:
-            # All control points are given, in a single array
+            # control points are specified
             control = Coords(control)
             if control.ndim != 2:
-                raise ValueError(
-                    "If no coords argument given, the control parameter should "
-                    f"have shape (ncontrol, 3), but got {control.shape}")
-
-            ncontrol = control.shape[0]
-            nextra = (ncontrol- (1 if not closed else 0)) % degree
-            if nextra != 0:
-                # TODO print a warning (verbose info) here
-                nextra = degree - nextra
-                control = Coords.concatenate([control, ]+[control[:1]]*nextra)
-                ncontrol = control.shape[0]
-
+                raise ValueError("The control parameter should be a 2-dim array")
+            # TODO: check number of control points
+            # TODO: if the interpolate functions work with the extra point,
+            #       we could move this below.
+            if closed:
+                if tol is None:
+                    tol = 1.e-5 * control.dsize()
+                if at.length(control[0] - control[-1]) < tol:
+                    control = control[:-1]
         else:
-            # Oncurve points are specified separately
-            if degree > 3:
-                raise ValueError(
-                    "BezierSpline of degree > 3 can only be specified by "
-                    "a full set of control points")
-
+            # interpolate: control points are to be computed
             coords = Coords(coords)
+            if coords.ndim != 2:
+                raise ValueError("Coords(npts,3) required.")
+            ncoords = coords.shape[0]
+            if ncoords < 2:
+                raise ValueError("Need at least two points to create a curve")
             if closed:
                 if tol is None:
                     tol = 1.e-5 * coords.dsize()
                 if at.length(coords[0] - coords[-1]) < tol:
-                    # remove last point considered the closing point
                     coords = coords[:-1]
-            ncoords = coords.shape[0]
-            if ncoords < 2:
-                raise ValueError("Need at least two points to define a curve")
-            nparts = ncoords if closed else ncoords - 1
-
-            if control is None:
-
-                if degree != 3 and deriv is not None:
-                    raise ValueError("Can not specify deriv with degree != 3")
-
-                if degree == 1:
-                    control = coords[:nparts]
-
-                elif degree == 2:
-                    if ncoords == 2:
-                        control = 0.5*(coords[:1] + coords[-1:])
-                        if closed:
-                            control = Coords.concatenate([control, control])
-                    else:
-                        if closed:
-                            P0 = 0.5 * (np.roll(coords, 1, axis=0)
-                                        + np.roll(coords, -1, axis=0))
-                            P1 = 2*coords - P0
-                            Q0 = 0.5*(np.roll(coords, 1, axis=0) + P1)
-                            Q1 = 0.5*(np.roll(coords, -1, axis=0) + P1)
-                            Q = 0.5*(np.roll(Q0, -1, axis=0)+Q1)
-                            control = Q
-                        else:
-                            P0 = 0.5 * (coords[:-2] + coords[2:])
-                            P1 = 2*coords[1:-1] - P0
-                            Q0 = 0.5*(coords[:-2] + P1)
-                            Q1 = 0.5*(coords[2:] + P1)
-                            Q = 0.5*(Q0[1:]+Q1[:-1])
-                            control = Coords.concatenate(
-                                [Q0[:1], Q, Q1[-1:]], axis=0)
-
-                elif degree == 3:
-                    # Use tol=0. because the last point is already removed!
-                    P = PolyLine(coords, closed=closed, tol=0.)
-                    coords = P.coords
-                    ncoords = P.coords.shape[0]
-                    ampl = P.lengths().reshape(-1, 1)
-                    if deriv is None:
-                        deriv = np.array([[np.nan, np.nan, np.nan]]*ncoords)
-                    else:
-                        for id, d in enumerate(deriv):
-                            if d is None:
-                                deriv[id] = [np.nan, ]*3
-                        deriv = Coords(deriv)
-                        nderiv = deriv.shape[0]
-                        if nderiv < ncoords:
-                            if nderiv !=2:
-                                raise ValueError(
-                                    f"Expected either all or the start and"
-                                    f" end directions (got {nderiv}")
-                            deriv = np.concatenate([
-                                deriv[:1],
-                                [[np.nan] * 3] * (ncoords-2),
-                                deriv[-1:]])
-
-                    undefined = np.isnan(deriv).any(axis=-1)
-                    if undefined.any():
-                        deriv[undefined] = P.avgDirections()[undefined]
-                    if closed:
-                        p1 = coords + deriv*curl*ampl
-                        p2 = coords - deriv*curl*np.roll(ampl, 1, axis=0)
-                        p2 = np.roll(p2, -1, axis=0)
-                    else:
-                        # Fix the first and last derivs if they were autoset
-                        if undefined[0]:
-                            if endzerocurv[0]:
-                                # option curvature 0:
-                                deriv[0] = [np.nan, ]*3
-                            else:
-                                # option max. continuity
-                                deriv[0] = 2.*deriv[0] - deriv[1]
-                        if undefined[-1]:
-                            if endzerocurv[1]:
-                                # option curvature 0:
-                                deriv[-1] = [np.nan, ]*3
-                            else:
-                                # option max. continuity
-                                deriv[-1] = 2.*deriv[-1] - deriv[-2]
-
-                        p1 = coords[:-1] + deriv[:-1]*curl*ampl
-                        p2 = coords[1:] - deriv[1:]*curl*ampl
-                        if np.isnan(p1[0]).any():
-                            p1[0] = p2[0]
-                        if np.isnan(p2[-1]).any():
-                            p2[-1] = p1[-1]
-                    control = np.concatenate([p1, p2], axis=1)
-            if control is not None and degree > 1:
-                try:
-                    control = np.asarray(control).reshape(nparts, degree-1, 3)
-                    control = Coords(control)
-                except Exception:
-                    print(f"coords array has shape {coords.shape}")
-                    print(f"control array has shape {control.shape}")
-                    raise ValueError("Invalid control points for BezierSpline "
-                                     f"of degree {degree}")
-
-                # Join the coords and controls in a single array
-                control = Coords.concatenate([
-                    coords[:nparts, np.newaxis, :], control], axis=1).reshape(-1, 3)
-
-            if control is not None:
-                # We now have a multiple of degree coordinates, add the last:
-                if not closed:
-                    control = Coords.concatenate([control, coords[-1]])
-
+            if 'deriv' in kargs:
+                # Deprecated deriv but still accepting
+                utils.warn('depr_bezierspline_deriv')
+                tangents = kargs.pop('deriv')
+            if kargs:
+                raise ValueError(f"Unknown parameter(s): {list(kargs.keys())}")
+            if degree == 1:
+                control = coords
+            elif degree == 2:
+                control = _quadratic_bezier_interpolate(
+                    coords, tangents, closed=closed)
+            elif degree == 3:
+                control = _cubic_bezier_interpolate(
+                    coords, tangents, closed=closed, curl=curl)
+            else:
+                raise ValueError(
+                    "The coords parameter can only be used with degree <=3")
         self.degree = degree
         self.coeffs = bezierPowerMatrix(degree)
         self.coords = control
@@ -1375,6 +1278,7 @@ class BezierSpline(Curve):
             return n // self.degree
         else:
             return n - 1
+
 
     @property
     def npoints(self):
@@ -1447,12 +1351,12 @@ class BezierSpline(Curve):
 
         Examples
         --------
-        >>> C = BezierSpline(Coords('1234'), degree=2)
+        >>> C = BezierSpline('1234', degree=2)
         >>> print(C.coords)
         [[ 1.    0.    0.  ]
          [ 1.25  0.75  0.  ]
          [ 1.    1.    0.  ]
-         [ 0.5   1.25  0.  ]
+         [ 0.5   1.5   0.  ]
          [ 0.    1.    0.  ]
          [-0.25  0.75  0.  ]
          [ 0.    0.    0.  ]]
@@ -1462,7 +1366,7 @@ class BezierSpline(Curve):
          [1.   1.   0.  ]]
         >>> print(C.points(1,3))
         [[ 1.    1.    0.  ]
-         [ 0.5   1.25  0.  ]
+         [ 0.5   1.5   0.  ]
          [ 0.    1.    0.  ]
          [-0.25  0.75  0.  ]
          [ 0.    0.    0.  ]]
@@ -1471,7 +1375,7 @@ class BezierSpline(Curve):
 
         >>> print(C.part_points([1,2]))
         [[[ 1.    1.    0.  ]
-          [ 0.5   1.25  0.  ]
+          [ 0.5   1.5   0.  ]
           [ 0.    1.    0.  ]]
         <BLANKLINE>
          [[ 0.    1.    0.  ]
@@ -1480,26 +1384,26 @@ class BezierSpline(Curve):
 
         Closed curve example:
 
-        >>> C = BezierSpline(Coords('1234'), degree=2, closed=True)
+        >>> C = BezierSpline('1234', degree=2, closed=True)
         >>> print(C.coords)
-        [[ 1.    0.    0.  ]
-         [ 1.25  0.5   0.  ]
-         [ 1.    1.    0.  ]
-         [ 0.5   1.25  0.  ]
-         [ 0.    1.    0.  ]
-         [-0.25  0.5   0.  ]
-         [ 0.    0.    0.  ]
-         [ 0.5  -0.25  0.  ]]
+        [[ 1.   0.   0. ]
+         [ 1.5  0.5  0. ]
+         [ 1.   1.   0. ]
+         [ 0.5  1.5  0. ]
+         [ 0.   1.   0. ]
+         [-0.5  0.5  0. ]
+         [ 0.   0.   0. ]
+         [ 0.5 -0.5  0. ]]
         >>> print(C.points(0))
-        [[1.   0.   0.  ]
-         [1.25 0.5  0.  ]
-         [1.   1.   0.  ]]
+        [[1.  0.  0. ]
+         [1.5 0.5 0. ]
+         [1.  1.  0. ]]
         >>> print(C.points(3,1))
-        [[ 0.    0.    0.  ]
-         [ 0.5  -0.25  0.  ]
-         [ 1.    0.    0.  ]
-         [ 1.25  0.5   0.  ]
-         [ 1.    1.    0.  ]]
+        [[ 0.   0.   0. ]
+         [ 0.5 -0.5  0. ]
+         [ 1.   0.   0. ]
+         [ 1.5  0.5  0. ]
+         [ 1.   1.   0. ]]
         """
         if j is None:
             return self.coords
@@ -1670,12 +1574,12 @@ class BezierSpline(Curve):
 
         Examples
         --------
-        >>> C = BezierSpline(Coords('1234'), degree=2)
+        >>> C = BezierSpline('1234', degree=2)
         >>> print(C.coords)
         [[ 1.    0.    0.  ]
          [ 1.25  0.75  0.  ]
          [ 1.    1.    0.  ]
-         [ 0.5   1.25  0.  ]
+         [ 0.5   1.5   0.  ]
          [ 0.    1.    0.  ]
          [-0.25  0.75  0.  ]
          [ 0.    0.    0.  ]]
@@ -1722,28 +1626,27 @@ class BezierSpline(Curve):
 
         Examples
         --------
-        >>> C = BezierSpline(Coords('1234'), degree=2)
+        >>> C = BezierSpline('1234', degree=2)
         >>> C.sub_points([0.0, 0.2, 0.5])
         Coords([[[ 1.  ,  0.  ,  0.  ],
                  [ 1.08,  0.28,  0.  ],
                  [ 1.12,  0.62,  0.  ]],
         <BLANKLINE>
                 [[ 1.  ,  1.  ,  0.  ],
-                 [ 0.8 ,  1.08,  0.  ],
-                 [ 0.5 ,  1.12,  0.  ]],
+                 [ 0.8 ,  1.16,  0.  ],
+                 [ 0.5 ,  1.25,  0.  ]],
         <BLANKLINE>
                 [[ 0.  ,  1.  ,  0.  ],
                  [-0.08,  0.88,  0.  ],
                  [-0.12,  0.62,  0.  ]]])
         >>> C.sub_points([0.0, 0.2, 0.5], 1)
         Coords([[1.  , 1.  , 0.  ],
-                [0.8 , 1.08, 0.  ],
-                [0.5 , 1.12, 0.  ]])
-
+                [0.8 , 1.16, 0.  ],
+                [0.5 , 1.25, 0.  ]])
         >>> C.sub_points([0.0, 0.2, 0.5], [1, 0])
         Coords([[[1.  , 1.  , 0.  ],
-                 [0.8 , 1.08, 0.  ],
-                 [0.5 , 1.12, 0.  ]],
+                 [0.8 , 1.16, 0.  ],
+                 [0.5 , 1.25, 0.  ]],
         <BLANKLINE>
                 [[1.  , 0.  , 0.  ],
                  [1.08, 0.28, 0.  ],
@@ -1783,19 +1686,19 @@ class BezierSpline(Curve):
 
         Examples
         --------
-        >>> C = BezierSpline(Coords('1234'), degree=2)
+        >>> C = BezierSpline('1234', degree=2)
         >>> C.sub_directions([0.0, 0.5, 1.0], 1)
-        array([[-0.89,  0.45,  0.  ],
+        array([[-0.71,  0.71,  0.  ],
                [-1.  ,  0.  ,  0.  ],
-               [-0.89, -0.45,  0.  ]])
+               [-0.71, -0.71,  0.  ]])
         >>> C.sub_directions([0.0, 0.5, 1.0])
         array([[[ 0.32,  0.95,  0.  ],
                 [ 0.  ,  1.  ,  0.  ],
                 [-0.71,  0.71,  0.  ]],
         <BLANKLINE>
-               [[-0.89,  0.45,  0.  ],
+               [[-0.71,  0.71,  0.  ],
                 [-1.  ,  0.  ,  0.  ],
-                [-0.89, -0.45,  0.  ]],
+                [-0.71, -0.71,  0.  ]],
         <BLANKLINE>
                [[-0.71, -0.71,  0.  ],
                 [ 0.  , -1.  ,  0.  ],
@@ -1839,14 +1742,14 @@ class BezierSpline(Curve):
 
         Examples
         --------
-        >>> C = BezierSpline(Coords('1234'), degree=2)
+        >>> C = BezierSpline('1234', degree=2)
         >>> C.sub_curvature([0.0, 0.5, 1.0], 0)
         array([0.25, 1.  , 2.83])
         >>> C.sub_curvature([0.0, 0.5, 1.0], 1)
-        array([0.72, 1.  , 0.72])
+        array([0.71, 2.  , 0.71])
         >>> C.sub_curvature([0.0, 0.5, 1.0])
         array([[0.25, 1.  , 2.83],
-               [0.72, 1.  , 0.72],
+               [0.71, 2.  , 0.71],
                [2.83, 1.  , 0.25]])
             """
         t = np.asarray(t).reshape(-1)
@@ -1901,11 +1804,11 @@ class BezierSpline(Curve):
 
         Examples
         --------
-        >>> C = BezierSpline(Coords('1234'), degree=2)
+        >>> C = BezierSpline('1234', degree=2)
         >>> C.lengths()
-        array([1.05, 1.04, 1.05])
+        array([1.05, 1.15, 1.05])
         >>> C.lengths((0.0, 0.5), [0,1])
-        array([0.64, 0.52])
+        array([0.64, 0.57])
         """
         try:
             from scipy import integrate
@@ -1950,9 +1853,9 @@ Most likely because 'python-scipy' is not installed on your system.""")
 
         Examples
         --------
-        >>> C = BezierSpline(Coords('1234'), degree=2)
+        >>> C = BezierSpline('1234', degree=2)
         >>> C.atLength([0.0, 1/3, 0.5, 0.75, 1.0])
-        array([0.  , 1.  , 1.5 , 2.35, 3.  ])
+        array([0.  , 1.02, 1.5 , 2.31, 3.  ])
 
         """
         if at.isInt(approx) and approx > 0:
@@ -1989,7 +1892,7 @@ Most likely because 'python-scipy' is not installed on your system.""")
 
         Examples
         --------
-        >>> C = BezierSpline(Coords('012'), degree=2)
+        >>> C = BezierSpline('012', degree=2)
         >>> print(C)
         BezierSpline: degree=2, nparts=2, ncoords=5, open
           Control points:
@@ -2096,7 +1999,7 @@ Most likely because 'python-scipy' is not installed on your system.""")
 
         Examples
         --------
-        >>> C = BezierSpline(Coords('012'), degree=2)
+        >>> C = BezierSpline('012', degree=2)
         >>> CL = C.splitAt([0.5, 1.5])
         >>> for Ci in CL: print(Ci)
         BezierSpline: degree=2, nparts=1, ncoords=3, open
@@ -2180,7 +2083,7 @@ Most likely because 'python-scipy' is not installed on your system.""")
                 [ 1. ,  0. ,  0. ],
                 [ 1. ,  1. ,  0. ],
                 [ 1. ,  1.5,  0. ]])
-        >>> C = BezierSpline(Coords('012'), degree=1)
+        >>> C = BezierSpline('012', degree=1)
         >>> C.extend(0.4, 0.5).coords
         Coords([[-0.4,  0. ,  0. ],
                 [ 0. ,  0. ,  0. ],
@@ -2196,31 +2099,20 @@ Most likely because 'python-scipy' is not installed on your system.""")
         return self.insertPointsAt(t)
 
 
-    def close(self, smooth=True):
+    def close(self, tangents=False, tol=None):
         """Close a Curve
 
-        Creates a closed curve from the coordinates in the current.
+        Creates a closed curve throught the oncurve points of the current,
+        and possibly with the same tangents.
 
         Parameters
         ----------
-        smooth: bool
-            Only useful for higher order curves.
-            If True, the closed curve is created from the on-curve points only.
-            This allows a smooth continuation over the end point but the
-            curve's geometry may differ from the input curve, which can be
-            non-smooth there. If False, the curve is created from the full
-            set of control points in the input curve and will have the
-            same geometry as the input (if the end points were coincident),
-            at the cost of keeping the discontinuity at the end point.
-            See also Notes.
-
-        Notes
-        -----
-        If the first and last points of the input curve are not (nearly)
-        coincident, the closed curve will have an extra segment and may
-        differ considerably from the input curve. For a first degree
-        curve this is no problem: it just gets the extra straight segment
-        for closing the curve and is probably what the user expects.
+        tangents: bool
+            If True, the returned curve will have the same tangents
+            at all internal points.
+        tol: float
+            Tolerance for testing end point coincidence when creating
+            closed curves. This parameter is passed to :meth:`ipol`.
 
         Returns
         -------
@@ -2230,12 +2122,16 @@ Most likely because 'python-scipy' is not installed on your system.""")
         """
         if self.closed:
             return self
-        coords = self.pointsOn() if smooth else self.coords
         kargs = {
-            'coords' if smooth else 'control': coords,
+            'coords': self.pointsOn(),
             'degree': self.degree,
             'closed': True,
+            'tol': tol,
         }
+        if self.  degree > 1 and tangents:
+            T = self.directions()
+            T[0] = T[-1] = at.normalize(0.5 * (T[0] + T[-1]))
+            kargs['tangents'] = T
         return self.__class__(**kargs)
 
 
@@ -2269,22 +2165,22 @@ Most likely because 'python-scipy' is not installed on your system.""")
 
         Examples
         --------
-        >>> C = BezierSpline(coords='012', degree=2, closed=True)
+        >>> C = BezierSpline('012', degree=2, closed=True)
         >>> np.set_printoptions(precision=3)
         >>> print(C.coords)
         [[ 0.     0.     0.   ]
-         [ 0.375 -0.25   0.   ]
+         [ 0.293 -0.707  0.   ]
          [ 1.     0.     0.   ]
-         [ 1.25   0.625  0.   ]
+         [ 1.707  0.707  0.   ]
          [ 1.     1.     0.   ]
-         [ 0.375  0.625  0.   ]]
+         [-0.707  1.707  0.   ]]
         >>> print(C.roll(1).coords)
         [[ 1.     1.     0.   ]
-         [ 0.375  0.625  0.   ]
+         [-0.707  1.707  0.   ]
          [ 0.     0.     0.   ]
-         [ 0.375 -0.25   0.   ]
+         [ 0.293 -0.707  0.   ]
          [ 1.     0.     0.   ]
-         [ 1.25   0.625  0.   ]]
+         [ 1.707  0.707  0.   ]]
         >>> np.set_printoptions(precision=2)
         """
         if not self.closed:
@@ -2325,13 +2221,13 @@ Most likely because 'python-scipy' is not installed on your system.""")
         >>> M = BezierSpline('0123',degree=2,closed=True).toMesh()
         >>> print(M.coords)
         [[ 0.    0.    0.  ]
-         [ 0.5  -0.12  0.  ]
+         [ 0.5  -0.25  0.  ]
          [ 1.    0.    0.  ]
-         [ 1.12  0.5   0.  ]
+         [ 1.25  0.5   0.  ]
          [ 1.    1.    0.  ]
-         [ 0.5   1.12  0.  ]
+         [ 0.5   1.25  0.  ]
          [ 0.    1.    0.  ]
-         [-0.12  0.5   0.  ]]
+         [-0.25  0.5   0.  ]]
         >>> print(M.elems)
         [[0 1 2]
          [2 3 4]
@@ -2377,6 +2273,136 @@ Most likely because 'python-scipy' is not installed on your system.""")
         kargs[f'degree:i__{self.degree}'] = None
         kargs[f'closed:b__{self.closed}'] = None
         return kargs
+
+
+###########################################################################
+# Functions constructing BezierSpline interpolates
+#
+
+def _cubic_bezier_interpolate(Q, T=None, closed=False, curl=1/3):
+    """Create a cubic BezierSpline passing through given points.
+
+    coords: Coords(npts, 3)
+    tangents: Coords(npts, 3) or (2,3)
+    closed: bool
+    curl:
+    """
+    P = PolyLine(control=Q, closed=closed)
+    ncoords = P.coords.shape[0]
+    ampl = P.lengths().reshape(-1, 1)
+    if T is None:
+        T = P.avgDirections()
+    else:
+        deriv = at.checkArray(T, (-1,3), 'f', 'i')
+        nderiv = deriv.shape[0]
+        if not (nderiv == ncoords or nderiv == 2):
+            raise ValueError(
+                f"Expected either all or the start and end tangents, "
+                f"but got {nderiv}")
+            if nderiv == ncoords:
+                T = deriv
+            else:
+                T = np.full(Q.shape, np.nan, dtype=at.Float)
+                T[0], T[-1] = deriv
+
+    undefined = np.isnan(T).any(axis=-1)
+    if undefined.any():
+        T[undefined] = P.avgDirections()[undefined]
+    if closed:
+        R1 = Q + T*curl*ampl
+        R2 = Q - T*curl*np.roll(ampl, 1, axis=0)
+        R2 = np.roll(R2, -1, axis=0)
+        segments = np.stack([Q, R1, R2], axis=1).reshape(-1,3)
+    else:
+        R1 = Q[:-1] + T[:-1]*curl*ampl
+        R2 = Q[1:] - T[1:]*curl*ampl
+        segments = np.stack([Q[:-1], R1, R2], axis=1)
+        segments = Coords(segments.reshape(-1,3))
+        segments = Coords.concatenate([segments, Q[-1]])
+    return segments
+    # return BezierSpline(control=segments, degree=3, closed=closed)
+
+
+def _quadratic_bezier_interpolate(Q, T=None, *, closed=False):
+    """Create a quadratic BezierSpline interpolating given points.
+
+    Parameters
+    ----------
+    Q: :term:`coords_like` (npts, 3)
+        The points through which the quadratic BezierSpline should pass.
+    T: :term:`coords_like` (npts, 3), optional
+        The tangents to the curve at the points Q. The length of the
+        vectors is irrelevant. If not provided, it is set equal to
+        ``PolyLine(Q).avgDirections()``.
+
+    Returns
+    -------
+    BezierSpline
+        A BezierSpline of the second degree, passing through all points Q,
+        and with tangents (approximately) equal to the tangents T.
+
+    Notes
+    -----
+        If the points Q are coplanar, a planar curve results, the tangents
+        are exactly T and the curve is geometrically smooth.
+        A nonplanar curve however may contain discontinuities in the tangent
+        directions. A :func:`cubicBezierInterpolate` on the other hand
+        guarantees smoothness even for nonplanar curves.
+    """
+
+    def handle_special(Q0, Q1, T0, T1, t0, t1):
+        QQ = at.normalize(Q1 - Q0)
+        if np.allclose(T0, QQ) and np.allclose(T1, QQ):
+            # straight segment
+            return [0.5 * (Q0 + Q1)]
+        elif np.allclose(T0, T1):
+            # parallel tangents: inflection point in the middle
+            Qm = 0.5 * (Q0 + Q1)
+            Tm = 2*(Q1-Q0) - T1
+            P0, P1 = gt.intersectLineWithLine(Q0, T0, Qm, Tm, mode='pair')
+            R0 = 0.5 * (P0+P1)
+            P0, P1 = gt.intersectLineWithLine(Q1, T1, Qm, Tm, mode='pair')
+            R1 = 0.5 * (P0+P1)
+            return [R0, Qm, R1]
+        else:
+            gamma = 0.25 * at.length(Q1-Q0)
+            R0 = Q0 + gamma * T0
+            R1 = Q1 - gamma * T1
+            Qm = 0.5 * (R0 + R1)
+            return [R0, Qm, R1]
+
+    Q = at.checkArray(Q, (-1,3), 'f', 'i')
+    ncoords = Q.shape[0]
+    if ncoords < 2:
+        raise ValueError("Need at least two points to create a curve")
+    if T is None:
+        T = PolyLine(Q, closed=closed).avgDirections()
+    else:
+        T = at.checkArray(T, Q.shape, 'f', 'i')
+    if closed:
+        Q0, T0 = Q, T
+        Q1, T1 = np.roll(Q, -1, axis=0), np.roll(T, -1, axis=0)
+    else:
+        Q0, T0 = Q[:-1], T[:-1]
+        Q1, T1 = Q[1:], T[1:]
+    t0, t1 = gt.intersectLineWithLine(Q0, T0, Q1, T1, mode='pair', times=True)
+    R = 0.5 * (Q0 + t0[:,np.newaxis]*T0 + Q1 + t1[:,np.newaxis]*T1)
+    ok = (t0 > 0.0) * (t1 < 0.0)
+    segments = []
+    n = Q.shape[0]
+    for i in range(n if closed else n-1):
+        segments.append(Q[i])
+        if ok[i]:
+            segments.append(R[i])
+        else:
+            j = i+1 if i+1 < n else 0
+            extra = handle_special(Q[i], Q[j], T[i], T[j], t0[i], t1[i])
+            segments.extend(extra)
+    if not closed:
+        segments.append(Q[-1])
+    segments = Coords.concatenate(segments)
+    return segments
+    # return BezierSpline(control=segments, degree=2, closed=closed)
 
 
 ##############################################################################
@@ -2429,10 +2455,10 @@ class PolyLine(BezierSpline):
     >>> print(P)
     4
     """
-    def __init__(self, coords=None, closed=False, tol=None, **kargs):
+    def __init__(self, control=None, *, closed=False, tol=None, **kargs):
         """Initialize a PolyLine"""
-        coords = kargs.get('control', coords)
-        super().__init__(coords=coords, closed=closed, tol=tol, degree=1)
+        control = Coords(kargs.get('coords', control))
+        super().__init__(control=control, closed=closed, tol=tol, degree=1)
 
 
     def vectors(self):
@@ -2532,8 +2558,9 @@ class PolyLine(BezierSpline):
             The average direction at all points. The returned direction is
             the average of the direction from the preceding point to the
             current, and the direction from the current to the next point.
-            If the curve is open, the first and last directions are equal
-            to the direction of the first, resp. last segment.
+            If the curve is open, the end directions are set to mimic
+            a natural free end: the angle with the chord is half the angle
+            at the other end of the segment, and in opposite direction.
             Where two subsequent points coincide, the average directions
             are set equal to those of the segment ending in the first point
             and the segment starting from the last point.
@@ -2548,10 +2575,10 @@ class PolyLine(BezierSpline):
         Examples
         --------
         >>> PolyLine('0123').avgDirections()
-        array([[ 1. ,  0. ,  0. ],
-               [ 0.5,  0.5,  0. ],
-               [-0.5,  0.5,  0. ],
-               [-1. ,  0. ,  0. ]])
+        array([[ 0.95, -0.32,  0.  ],
+               [ 0.71,  0.71,  0.  ],
+               [-0.71,  0.71,  0.  ],
+               [-0.95, -0.32,  0.  ]])
         >>> P = PolyLine('012.3')
         >>> print(P)
         PolyLine: nparts=4, ncoords=5, open
@@ -2562,18 +2589,23 @@ class PolyLine(BezierSpline):
          [1. 1. 0.]
          [0. 1. 0.]]
         >>> P.avgDirections(return_indices=True)
-        (array([[ 1. ,  0. ,  0. ],
-               [ 0.5,  0.5,  0. ],
-               [ 0. ,  1. ,  0. ],
-               [-1. ,  0. ,  0. ],
-               [-1. ,  0. ,  0. ]]), array([1]))
+        (array([[ 0.95, -0.32,  0.  ],
+               [ 0.71,  0.71,  0.  ],
+               [ 0.  ,  1.  ,  0.  ],
+               [-1.  ,  0.  ,  0.  ],
+               [-1.  ,  0.  ,  0.  ]]), array([1]))
         """
         d, w = self.directions(True)
         w = np.concatenate([w, w+1])
         if not self.closed:
             w = np.concatenate([[0, self.nparts], w])
-        w = np.setdiff1d(np.arange(self.ncoords()), w)
+        w = np.setdiff1d(np.arange(self.nparts), w)
         d[w] = 0.5 * (d[w] + np.roll(d, 1, axis=0)[w])
+        if not self.closed:
+            # set free end condition
+            d[0] = 2 * d[0] - d[1]
+            d[-1] = 2 * d[-1] - d[-2]
+        d = at.normalize(d)  # need to renormalize!
         if return_indices:
             return d, w
         else:
@@ -3098,7 +3130,6 @@ class PolyLine(BezierSpline):
             raise RuntimeError("Closed PolyLines cannot be concatenated.")
         if smart:
             d = PL.coords[[0, -1]].distanceFromPoint(self.coords[-1])
-            print(f"Dist: {d}")
             if d[1] < d[0]:
                 PL = PL.reverse()
         X = PL.coords
@@ -3472,17 +3503,22 @@ class Contour(Curve):
 # DEPRECATED 2022-08-24
 
 class CardinalSpline(BezierSpline):
-    def __init__(self, coords, tension=0.0, closed=False, endzerocurv=False):
+    def __init__(self, coords, tension=0.0, closed=False, **kargs):
         utils.warn('depr_cardinalspline')
-        super().__init__(coords, curl=(1.-tension)/3.,
-                         closed=closed, endzerocurv=endzerocurv)
+        super().__init__(coords, curl=(1.-tension)/3., closed=closed)
 
 ##############################################################################
 
-# TODO: can we define this using BezierSpline?
+# DEPRECATED 2022-11-08
 
 class NaturalSpline(Curve):
-    """A class representing a natural spline."""
+    """A class representing a natural spline.
+
+    The use of this class is deprecated. For a closed curve or an open curve
+    with endzerocurv=True, BezierSpline gives a good approximation.
+    For an open curve with endzerocurv=False, a NurbsCurve obtained with
+    nurbs.globalInterpolationCurve will do fine.
+    """
 
     def __init__(self, coords, closed=False, endzerocurv=False):
         """Create a natural spline through the given points.
@@ -3499,6 +3535,7 @@ class NaturalSpline(Curve):
         values to specify different end conditions for both ends.
         This argument is ignored for a closed curve.
         """
+        utils.warn('depr_naturlspline')
         super().__init__()
         coords = Coords(coords)
         if closed:
@@ -3808,7 +3845,7 @@ Arc
             phi = 2. * np.arccos(1.-chordal)
             rng = abs(self.angles[1] - self.angles[0]) * at.DEG
             ndiv = int(np.ceil(rng/phi))
-            print(ndiv)
+            # print(ndiv)
         return Curve.approx(self, ndiv=ndiv)
 
 

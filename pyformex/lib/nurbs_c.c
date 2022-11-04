@@ -412,75 +412,75 @@ Algorithm A2.3 from 'The NURBS Book' p.72.
 */
 static void basis_derivs(double *U, double u, int p, int i, int n, double *dN)
 {
-  int j,k,r,s1,s2,rk,pk,j1,j2;
-  double temp, saved, der;
-  double **ndu, *a, *left, *right;
+    int j,k,r,s1,s2,rk,pk,j1,j2;
+    double temp, saved, der;
+    double **ndu, *a, *left, *right;
 
-  ndu = newmatrix(p+1, p+1);
-  a = (double *) malloc(2*(p+1)*sizeof(double));
-  left = (double *) malloc((p+1)*sizeof(double));
-  right = (double *) malloc((p+1)*sizeof(double));
+    ndu = newmatrix(p+1, p+1);
+    a = (double *) malloc(2*(p+1)*sizeof(double));
+    left = (double *) malloc((p+1)*sizeof(double));
+    right = (double *) malloc((p+1)*sizeof(double));
 
-  ndu[0][0] = 1.0;
-  for (j=1; j<=p; j++) {
-    left[j] = u - U[i+1-j];
-    right[j] = U[i+j]-u;
-    saved = 0.0;
-    for (r=0; r<j; r++) {
-      /* Lower triangle */
-      ndu[j][r] = right[r+1] + left[j-r];
-      temp = ndu[r][j-1]/ndu[j][r];
-      /* Upper Triangle */
-      ndu[r][j] = saved + right[r+1]*temp;
-      saved = left[j-r]*temp;
+    ndu[0][0] = 1.0;
+    for (j=1; j<=p; j++) {
+	left[j] = u - U[i+1-j];
+	right[j] = U[i+j]-u;
+	saved = 0.0;
+	for (r=0; r<j; r++) {
+	    /* Lower triangle */
+	    ndu[j][r] = right[r+1] + left[j-r];
+	    temp = ndu[r][j-1]/ndu[j][r];
+	    /* Upper Triangle */
+	    ndu[r][j] = saved + right[r+1]*temp;
+	    saved = left[j-r]*temp;
+	}
+	ndu[j][j] = saved;
     }
-    ndu[j][j] = saved;
-  }
-  /* Load the basis functions */
-  for (j=0; j<=p; j++) dN[j] = ndu[j][p];
+    /* Load the basis functions */
+    for (j=0; j<=p; j++) dN[j] = ndu[j][p];
 
-  /* Compute the derivatives (Eq. 2.9) */
-  for (r=0; r<=p; r++) {   /* Loop over function index */
-    s1 = 0; s2 = p+1;      /* Alternate rows in array a */
-    a[0] = 1.0;
+    /* Compute the derivatives (Eq. 2.9) */
+    for (r=0; r<=p; r++) {   /* Loop over function index */
+	s1 = 0; s2 = p+1;      /* Alternate rows in array a */
+	a[0] = 1.0;
 
-    /* Loop to compute kth derivative */
+	/* Loop to compute kth derivative */
+	for (k=1; k<=n; k++) {
+	    der = 0.0;
+	    rk = r-k;  pk = p-k;
+	    if (r >= k) {
+		a[s2] = a[s1] / ndu[pk+1][rk];
+		der = a[s2] * ndu[rk][pk];
+	    }
+	    if (rk >= -1) j1 = 1;
+	    else j1 = -rk;
+	    if (r-1 <= pk) j2 = k-1;
+	    else j2 = p-r;
+	    for (j=j1; j<=j2; j++) {
+		a[s2+j] = (a[s1+j] - a[s1+j-1]) / ndu[pk+1][rk+j];
+		der += a[s2+j] * ndu[rk+j][pk];
+	    }
+	    if (r <= pk) {
+		a[s2+k] = -a[s1+k-1] / ndu[pk+1][r];
+		der += a[s2+k] * ndu[r][pk];
+	    }
+	    dN[k*(p+1)+r] = der;
+	    /* Switch rows */
+	    j = s1; s1 = s2; s2 = j;
+	}
+    }
+
+    /* Multiply by the correct factors */
+    r = p;
     for (k=1; k<=n; k++) {
-      der = 0.0;
-      rk = r-k;  pk = p-k;
-      if (r >= k) {
-        a[s2] = a[s1] / ndu[pk+1][rk];
-        der = a[s2] * ndu[rk][pk];
-      }
-      if (rk >= -1) j1 = 1;
-      else j1 = -rk;
-      if (r-1 <= pk) j2 = k-1;
-      else j2 = p-r;
-      for (j=j1; j<=j2; j++) {
-        a[s2+j] = (a[s1+j] - a[s1+j-1]) / ndu[pk+1][rk+j];
-        der += a[s2+j] * ndu[rk+j][pk];
-      }
-      if (r <= pk) {
-        a[s2+k] = -a[s1+k-1] / ndu[pk+1][r];
-        der += a[s2+k] * ndu[r][pk];
-      }
-      dN[k*(p+1)+r] = der;
-      /* Switch rows */
-      j = s1; s1 = s2; s2 = j;
+	for (j=0; j<=p; j++) dN[k*(p+1)+j] *= r;
+	r *= (p-k);
     }
-  }
 
-  /* Multiply by the correct factors */
-  r = p;
-  for (k=1; k<=n; k++) {
-    for (j=0; j<=p; j++) dN[k*(p+1)+j] *= r;
-    r *= (p-k);
-  }
-
-  freematrix(ndu);
-  free(a);
-  free(left);
-  free(right);
+    freematrix(ndu);
+    free(a);
+    free(left);
+    free(right);
 }
 
 
@@ -1383,8 +1383,6 @@ static void curve_degree_reduce(double *P, int nc, int nd, double *U, int nk, do
 }
 
 
-
-
 /* curve_global_interp_mat */
 /*
 Compute the global curve interpolation matrix.
@@ -1392,7 +1390,7 @@ Compute the global curve interpolation matrix.
 Input:
 
 - p: degree of the B-spline
-- Q: points through which the curve should pass (nc,nd)
+- nc: number of points through which the curve should pass (nc,nd)
 - nc: number of points = number of control points = n+1
 - nd: dimension of the points (3 or 4)
 - u: parameter values at the points (nc)
@@ -1404,33 +1402,95 @@ strategies:
 Output:
 - P: control points P(nc,nd)
 - U: knot sequence: U[0] .. U[m]   m = n+p+1 = nc+p
-- A: coefficient matrix (nc,nc)
+- A: coefficient matrix (nu,nu)    nu = nc + t0 + t1
 
 Modified algorithm A9.1 from 'The NURBS Book' p.369.
 */
-
-static void curve_global_interp_mat(int p, double *Q, int nc, int nd, double *u, double *U, double *A)
+static void curve_global_interp_mat(int p, int nc, int nu, int t0, int t1,
+				    double *u, double *U, double *A)
 {
-  int n,m,i,j,s;
+    int m,i,j,s;
 
-  n = nc - 1;
-  m = nc + p;
-
-  /* Compute the knot vector U by averaging (9.8) */
-  for (i=0; i<m-p; ++i) U[i] = 0.0;
-  for (i=m-p; i<=m; ++i) U[i] = 1.0;
-  for (j=1; j<=n-p; ++j) {
-    for (i=j; i<j+p; ++i) U[j+p] += u[i];
-    U[j+p] /= p;
-  }
-  /* Set up coefficient matrix A */
-  for (i=0; i<nc*nc; ++i) A[i] = 0.0;
-  for (i=0; i<nc; ++i) {
-    s = find_span(U,u[i],p,nc-1);
-    basis_funs(U,u[i],p,s,A+i*nc+s-p); /* i-th row */
-  }
+    m = nu + p;
+    /* Compute the knot vector U by averaging (9.8) */
+    for (i=0; i<m-p; ++i) U[i] = 0.0;
+    for (i=m-p; i<=m; ++i) U[i] = 1.0;
+    for (j=1-t0; j<=nc-1-p+t1; ++j) {
+	for (i=j; i<j+p; ++i) U[j+p+t0] += u[i];
+	U[j+p+t0] /= p;
+    }
+    /* Set up coefficient matrix A */
+    for (i=0; i<nu*nu; ++i) A[i] = 0.0;
+    A[0] = A[nu*nu-1] = 1.0;
+    if (t0 > 0) {
+	A[nu] = -1.0;
+	A[nu+1] = 1.0;
+    }
+    if (t1 > 0) {
+	A[(nu-1)*nu-2] = -1.0;
+	A[(nu-1)*nu-1] = 1.0;
+    }
+    for (i=1; i<nc-1; ++i) {
+	s = find_span(U,u[i],p,nu-1);
+	basis_funs(U,u[i],p,s,A+(i+t0)*nu+s-p); /* i-th row */
+    }
 }
 
+/* cubic_spline_interpolate(Q, t0, t1, U, nc, nd, P) */
+/*
+Compute the control points of a cubic spline interpolate.
+
+Input:
+- Q(nc,nd): Points to interpolate
+- t0(nd):   Start tangent
+- t1(nd):   End tangent
+- U(nc+6):  Knots
+- nc:       Number of points
+- nd:       Dimension of points
+
+Output:
+- P(nc+2, nd): Computed control points
+
+Based on algorithm A9.2 of 'The Nurbs Book', p. 373
+*/
+static void cubic_spline_interpolation(double *Q, double *t0, double *t1,
+				       double *U, int nc, int nd, double *P)
+{
+    int n, i, j;
+    double den, abc[4];
+    /* Initialize */
+    n = nc - 1;
+    /* Create local storage */
+    double *dd = (double *) malloc(nc*sizeof(double));
+
+    for (j=0; j<nd; ++j) {
+	P[j] = Q[j];
+        P[nd+j] = P[j] + U[4] / 3 * t0[j];
+        P[(n+2)*nd+j] = Q[n*nd+j];
+	P[(n+1)*nd+j] = P[(n+2)*nd+j] - (1-U[n+2]) / 3 * t1[j];
+    }
+    basis_funs(U, U[4], 3, 4, abc);
+    den = abc[1];
+    for (j=0; j<nd; ++j) {
+	P[2*nd+j] = (Q[nd+j] - abc[0]*P[nd+j]) / den;
+    }
+    for (i=3; i<n; ++i) {
+        dd[i] = abc[2]/den;
+        basis_funs(U, U[i+2], 3, i+2, abc);
+        den = abc[1] - abc[0]*dd[i];
+	for (j=0; j<nd; ++j) {
+	    P[i*nd+j] = (Q[(i-1)*nd+j] - abc[0]*P[(i-1)*nd+j]) / den;
+	}
+    }
+    dd[n] = abc[2]/den;
+    basis_funs(U, U[n+2], 3, n+2, abc);
+    den = abc[1] - abc[0]*dd[n];
+    for (j=0; j<nd; ++j)
+	P[n*nd+j] = (Q[(n-1)*nd+j] - abc[2]*P[(n+1)*nd+j] - abc[0]*P[(n-1)*nd+j]) / den;
+    for (i=n-1; i>1; --i)
+	for (j=0; j<nd; ++j)
+	    P[i*nd+j] = P[i*nd+j] - dd[i+1]*P[(i+1)*nd+j];
+}
 
 /********************************************************/
 /*********************** SURFACE ************************/
@@ -1877,6 +1937,59 @@ static PyObject * allBernstein(PyObject *self, PyObject *args)
 
   /* Return */
   return ret;
+}
+
+
+static char basisDerivs_doc[] = "\
+basisDerivs(U, u, p, i, n)\n\
+\n\n\
+Compute the nonvanishing B-spline basis functions and derivatives.\n\
+\n\
+Parameters\n\
+----------\n\
+U: float array (m+1,)\n\
+    The knot sequence: U[0] .. U[m], non-descending.\n\
+u: float\n\
+    The parametric value U[0] <= u <= U[m] where to compute the functions.\n\
+p: int\n\
+    Degree of the B-spline basis functions\n\
+i: int\n\
+    Index of the knot span for value u (from find_span())\n\
+n: int\n\
+    Number of derivatives to compute (n <= p)\n\
+\n\
+Returns\n\
+-------\n\
+float array (n+1, p+1)\n\
+    The (n+1, p+1) values of the nonzero basis functions and their first n\n\
+    derivatives at u\n\
+";
+
+static PyObject * basisDerivs(PyObject *self, PyObject *args)
+{
+    int p, i, n;
+    npy_intp dim[3];
+    double *U, u, *fd;
+    PyObject *a1;
+    PyObject *arr1=NULL, *ret=NULL;
+
+    if(!PyArg_ParseTuple(args, "Odiii", &a1, &u, &p, &i, &n))
+	return NULL;
+    arr1 = PyArray_FROM_OTF(a1, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
+    if(arr1 == NULL)
+	return NULL;
+    U = (double *)PYARRAY_DATA(arr1);
+    /* Create the return array */
+    dim[0] = n+1;
+    dim[1] = p+1;
+    ret = PyArray_SimpleNew(2,dim, NPY_DOUBLE);
+    fd = (double *)PYARRAY_DATA(ret);
+
+    /* Compute */
+    basis_derivs(U, u, p, i, n, fd);
+    /* Clean up and return */
+    Py_DECREF(arr1);
+    return ret;
 }
 
 
@@ -2592,56 +2705,134 @@ Modified algorithm A9.1 from 'The NURBS Book' p.369.\n\
 
 static PyObject * curveGlobalInterpolationMatrix(PyObject *self, PyObject *args)
 {
-  int p,nc,nd,nu;
-  npy_intp *Q_dim, *u_dim, dim[2];
-  double *Q, *u, *U, *A;
-  PyObject *a1, *a2;
-  PyObject *arr1=NULL, *arr2=NULL, *ret1=NULL, *ret2=NULL;
+    int p,t0,t1,nc,nu,nU;
+    npy_intp *u_dim, dim[2];
+    double *u, *U, *A;
+    PyObject *a1;
+    PyObject *arr1=NULL, *ret1=NULL, *ret2=NULL;
 
-  if (!PyArg_ParseTuple(args, "OOi", &a1, &a2, &p))
-    return NULL;
-  arr1 = PyArray_FROM_OTF(a1, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
-  if(arr1 == NULL)
-    return NULL;
-  arr2 = PyArray_FROM_OTF(a2, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
-  if(arr2 == NULL)
-    goto fail;
+    if (!PyArg_ParseTuple(args, "Oiii", &a1, &p, &t0, &t1))
+	return NULL;
+    arr1 = PyArray_FROM_OTF(a1, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
+    if(arr1 == NULL)
+	return NULL;
+    u = (double *)PYARRAY_DATA(arr1);
+    u_dim = PYARRAY_DIMS(arr1);
+    nc = u_dim[0];
+    /* sanitize */
+    if (t0 > 0) t0 = 1; else t0 = 0;
+    if (t1 > 0) t1 = 1; else t1 = 0;
+    nu = nc + t0 + t1;
+    nU = nu + p + 1;
 
-  Q_dim = PYARRAY_DIMS(arr1);
-  u_dim = PYARRAY_DIMS(arr2);
-  nc = Q_dim[0];
-  nd = Q_dim[1];
-  nu = u_dim[0];
-  if (nu != nc) goto fail;
+    /* Create the return arrays */
+    dim[0] = nU;
+    ret1 = PyArray_SimpleNew(1,dim, NPY_DOUBLE);
+    U = (double *)PYARRAY_DATA(ret1);
+    dim[0] = nu;
+    dim[1] = nu;
+    ret2 = PyArray_SimpleNew(2,dim, NPY_DOUBLE);
+    A = (double *)PYARRAY_DATA(ret2);
 
-  Q = (double *)PYARRAY_DATA(arr1);
-  u = (double *)PYARRAY_DATA(arr2);
+    /* Compute */
+    curve_global_interp_mat(p, nc, nu, t0, t1, u, U, A);
 
-  /* Create the return arrays */
-  dim[0] = nc+p+1;
-  ret1 = PyArray_SimpleNew(1,dim, NPY_DOUBLE);
-  U = (double *)PYARRAY_DATA(ret1);
-  dim[0] = nc;
-  dim[1] = nc;
-  ret2 = PyArray_SimpleNew(2,dim, NPY_DOUBLE);
-  A = (double *)PYARRAY_DATA(ret2);
-
-  /* Compute */
-  curve_global_interp_mat(p, Q, nc, nd, u, U, A);
-
-  /* Clean up and return */
-  Py_DECREF(arr1);
-  Py_DECREF(arr2);
-  //return ret1;
-  return Py_BuildValue("(OO)", ret1, ret2);
-
- fail:
-  //printf("error cleanup and return\n");
-  Py_XDECREF(arr1);
-  Py_XDECREF(arr2);
-  return NULL;
+    /* Clean up and return */
+    Py_DECREF(arr1);
+    //return ret1;
+    return Py_BuildValue("(OO)", ret1, ret2);
 }
 
+
+
+static char cubicSplineInterpolation_doc[] = "\
+cubicSplineInterpolation(Q, t0, t1, U)\n\
+\n\n\
+Compute the control points of a cubic spline interpolate.\n\
+\n\
+Parameters\n\
+----------\n\
+Q: float array (nc, 3)\n\
+    The nc points where the curve should pass through.\n\
+t0: float array (3,)\n\
+    The tangent to the curve at the start point Q[0]\n\
+t1: float array (3,)\n\
+    The tangent to the curve at the end point Q[nc-1]\n\
+U: float array (nc+6,)\n\
+    The clamped knot vector: 3 zeros, the nc parameter values for\n\
+    the points, 3 ones.\n\
+\n\
+Returns\n\
+-------\n\
+float array (nc+2, 3)\n\
+    The control points of the curve. With the given knots they\n\
+    will create a 3-rd degree NURBS curve that passes through the points Q\n\
+    and has derivatives t0 and t1 at its end.\n\
+\n\
+Notes\n\
+-----\n\
+Based on algorithm A9.2 of 'The Nurbs Book', p. 373\n\
+";
+
+static PyObject * cubicSplineInterpolation(PyObject *self, PyObject *args)
+{
+    int nd, nc, nU;
+    npy_intp *Q_dim, *U_dim, dim[2];
+    double *Q, *t0, *t1, *U, *P;
+    PyObject *a1, *a2, *a3, *a4;
+    PyObject *arr1=NULL, *arr2=NULL, *arr3=NULL, *arr4=NULL, *ret1 = NULL;
+
+    if(!PyArg_ParseTuple(args, "OOOO", &a1, &a2, &a3, &a4))
+	return NULL;
+    arr1 = PyArray_FROM_OTF(a1, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
+    if(arr1 == NULL)
+	return NULL;
+    arr2 = PyArray_FROM_OTF(a2, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
+    if(arr2 == NULL)
+	goto fail;
+    arr3 = PyArray_FROM_OTF(a3, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
+    if(arr3 == NULL)
+	goto fail;
+    arr4 = PyArray_FROM_OTF(a4, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
+    if(arr4 == NULL)
+	goto fail;
+
+    Q_dim = PYARRAY_DIMS(arr1);
+    U_dim = PYARRAY_DIMS(arr4);
+    nc = Q_dim[0];
+    nd = Q_dim[1];
+    nU = U_dim[0];
+    if (nU != nc+6)
+	goto fail;
+    Q = (double *)PYARRAY_DATA(arr1);
+    t0 = (double *)PYARRAY_DATA(arr2);
+    t1 = (double *)PYARRAY_DATA(arr3);
+    U = (double *)PYARRAY_DATA(arr4);
+
+    /* Create the return array */
+    dim[0] = nc + 2;
+    dim[1] = nd;
+    ret1 = PyArray_SimpleNew(2,dim, NPY_DOUBLE);
+    P = (double *)PYARRAY_DATA(ret1);
+
+    /* Compute */
+    cubic_spline_interpolation(Q,t0,t1,U,nc,nd,P);
+
+    /* Clean up and return */
+    Py_DECREF(arr1);
+    Py_DECREF(arr2);
+    Py_DECREF(arr3);
+    Py_DECREF(arr4);
+    return ret1;
+
+fail:
+    //printf("error cleanup and return\n");
+    Py_XDECREF(arr1);
+    Py_XDECREF(arr2);
+    Py_XDECREF(arr3);
+    Py_XDECREF(arr4);
+    return NULL;
+}
 
 static char surfacePoints_doc[] = "\
 surfacePoints(P, U, V, u)\n\
@@ -2863,6 +3054,7 @@ static PyMethodDef extension_methods[] =
   {"horner", horner, METH_VARARGS, horner_doc},
   {"bernstein", bernstein, METH_VARARGS, bernstein_doc},
   {"allBernstein", allBernstein, METH_VARARGS, allBernstein_doc},
+  {"basisDerivs", basisDerivs, METH_VARARGS, basisDerivs_doc},
   {"curvePoints", curvePoints, METH_VARARGS, curvePoints_doc},
   {"curveDerivs", curveDerivs, METH_VARARGS, curveDerivs_doc},
   {"curveDecompose", curveDecompose, METH_VARARGS, curveDecompose_doc},
@@ -2871,6 +3063,7 @@ static PyMethodDef extension_methods[] =
   {"curveDegreeElevate", curveDegreeElevate, METH_VARARGS, curveDegreeElevate_doc},
   {"curveDegreeReduce", curveDegreeReduce, METH_VARARGS, curveDegreeReduce_doc},
   {"curveGlobalInterpolationMatrix", curveGlobalInterpolationMatrix, METH_VARARGS, curveGlobalInterpolationMatrix_doc},
+  {"cubicSplineInterpolation", cubicSplineInterpolation, METH_VARARGS, cubicSplineInterpolation_doc},
   {"surfacePoints", surfacePoints, METH_VARARGS, surfacePoints_doc},
   {"surfaceDerivs", surfaceDerivs, METH_VARARGS, surfaceDerivs_doc},
   {NULL, NULL, 0, NULL}        /* Sentinel */

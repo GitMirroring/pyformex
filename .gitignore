@@ -23,6 +23,7 @@ pyformex/extra/gts/gts[^.]*
 pyformex/sphinx/ref/*.rst
 pyformex/sphinx/_build/
 pyformex/sphinx/*.help
+pyformex/doc/html
 
 # compiled packages
 ###################

@@ -95,7 +95,7 @@ def debug(s):
         ship('.. DEBUG:' + str(s))
 
 
-def ship_module(name, docstring):
+def ship_module(name, docstring, members):
     shortdoc, longdoc = split_doc(docstring)
     auto = 'auto' #'' if name.endswith('_c') else 'auto'
     ship(f"""\
@@ -113,8 +113,10 @@ def ship_module(name, docstring):
 {'=' * (12 + len(name) + len(shortdoc))}
 
 .. {auto}module:: {name}
-   :synopsis: {shortdoc}"""
-         )
+   :synopsis: {shortdoc}""")
+    if members:
+        ship(f"   :members: {','.join(members)}")
+    ship('')
 
 
 def ship_end():
@@ -127,11 +129,6 @@ def ship_end():
     )
 
 
-def ship_funcnames(members=[]):
-    if members:
-        ship(f"   :members: {','.join(members)}")
-
-
 def ship_functions(members=[]):
     if members:
         for f in members:
@@ -140,7 +137,8 @@ def ship_functions(members=[]):
 
 def ship_class(name, members=[], special=[], exclude=[]):
     ship(f"   .. autoclass:: {name}")
-    ship(f"      :members: {','.join(members)}")
+    if members:
+        ship(f"      :members: {','.join(members)}")
     if special:
         ship(f"      :special-members: {','.join(special)}")
     if exclude:
@@ -357,9 +355,7 @@ def do_module(modname, outfile=None):
     # Shipout
 
     ship_start()
-    ship_module(modname, module.__doc__)
-    if funcnames: # and not modname.endswith('_c'):
-        ship_funcnames(funcnames)
+    ship_module(modname, module.__doc__, funcnames)
     if attrnames:
         ship_section_init('Variables', modname)
         for n in attrnames:

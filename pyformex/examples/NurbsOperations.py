@@ -141,13 +141,13 @@ def elevateDegree():
 
 def decompose():
     """Decompose Nurbs curve N"""
-    global N, C, dialog
+    global N, C
 
     N1 = N.decompose()
     print(N1)
     drawNurbs(N1, color=black, knotsize=10, knot_values=False)
     zoomAll()
-    C = BezierSpline(control=N1.coords.toCoords(), degree=N1.degree)
+    C = BezierSpline(control=N1.coords, degree=N1.degree)
     #draw(C, color=blue)
 
     for i, Ci in enumerate(C.split()):
@@ -158,7 +158,7 @@ def decompose():
 
 def unclamp():
     """(Un)Clamp the curve N"""
-    global N, C, dialog
+    global N
 
     if N.isClamped():
         N = N.unclamp()
