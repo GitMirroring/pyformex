@@ -1,43 +1,66 @@
 ..   -*- rst -*-
-
+  
 ..
   SPDX-FileCopyrightText: © 2007-2022 Benedict Verhegghe <bverheg@gmail.com>
   SPDX-License-Identifier: GPL-3.0-or-later
-
-  This file is part of pyFormex 3.1  (Sat May 21 14:49:50 CEST 2022)
+  
+  This file is part of pyFormex 3.2  (Wed Nov  9 17:44:14 CET 2022)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
   Home page: https://pyformex.org
   Project page: https://savannah.nongnu.org/projects/pyformex/
   Development: https://gitlab.com/bverheg/pyformex
   Distributed under the GNU General Public License version 3 or later.
-
+  
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-
+  
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-
+  
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-
-
-.. note:: The pyFormex version was bumped to 3.0 to highlight the new
-	  installation procedure (allowing user and multiple version
-	  installs), the upgrade of the minimal Python version to 3.7,
-	  and the upgrade of the primary OS target to Debian 11.
+  
+  
+.. note:: As of pyFormex 3.0, the minimal Python version is 3.7.
 
 
 pyFormex 3.2 Releasenotes
 =========================
-- TextArray, drawMarks, drawNumbers allow drawing texts with multiple colors
+- curve.py: major cleanup and improvements, moved to core pyformex directory;
+  improved printing of all Curve classes;
+  PolyLine: is now subclassed from BezierSpline; new method extend;
+  improved avgDirections;
+  BezierSpline: much improved interpolation; 2nd degree planar curves are
+  now smooth; new methods points and part_points; improved sub_points,
+  sub_directions and sub_curvature;
+  CardinalSpline, CardinalSpline2, Arc3 removed; improved Arc;
+  new functions deCasteljau and splitBezier;
+- Mesh: improved methods lengths, areas, length, area;
+  report now includes length and area when possible
+- quad4 Mesh: add functionality to fix improperly defined elements
+- coords.py: Coords: now has a rosette method (like Formex);
+  new function fpattern creates points like Formex 'l:...' string
+- TextArray, drawMarks, drawNumbers allow drawing texts with multiple colors;
+  gravity can be specified in lower or upper case
 - tools menu: new/improved functions createPoints, labelPoints, mergedSurface,
   drawPointLabels
-- path: new method iterdir, dirs() and files() return now Path strings.
+- path: new methods iterdir, readlines, writelines;
+  dirs() and files() return now Path strings;
+  improved methods scandir, list, dirnames, filenames, walk, listTree;
+  removed method allFiles
+- Geometry menu: allows reading multiple files at once
+- vtk_itf: add output of vtu type
+- nurbs.py: some improved and new functionality, though this is work in
+  progress: expect more in next release
+- arraytools.interleave: allow to interleave multiple arrays
+- GUI: MessageBoard.write is improved
+- library modules and their emulation are now also documented
+- many other improvements and and a whole bunch of bug fixes
 
 
 pyFormex 3.1 Releasenotes

@@ -1,8 +1,8 @@
-** Abaqus input file created by pyFormex 2.6 (http://pyformex.org)
-** pyFormex 2.6
+** Abaqus input file created by pyFormex 3.2 (http://pyformex.org)
+** pyFormex 3.2 (release-3.1-44-gbab5f524a) DEVELOPMENT VERSION
 **
 *HEADING
-FEModel: feplast     Date: 2021-08-13 13:31:32.585259      Created by pyFormex
+FEModel: feplast     Date: 2022-11-09 17:51:17.836526      Created by pyFormex
 Script: examples.FePlast
 
 **

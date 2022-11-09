@@ -3,7 +3,7 @@
 ##  SPDX-FileCopyrightText: © 2007-2022 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
 ##
-##  This file is part of pyFormex 3.1  (Sat May 21 14:49:50 CEST 2022)
+##  This file is part of pyFormex 3.2  (Wed Nov  9 17:44:14 CET 2022)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: https://pyformex.org
@@ -41,7 +41,7 @@ import logging.config
 from getpass import getuser
 
 __prog__ = "pyformex"
-__version__ = "3.2.dev1"
+__version__ = "3.2"
 __revision__ = __version__
 __branch__ = "master"
 Copyright = 'Copyright (C) 2004-2022 Benedict Verhegghe'
