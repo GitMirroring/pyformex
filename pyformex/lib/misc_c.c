@@ -38,7 +38,7 @@
 
 /****************** LIBRARY VERSION AND DOCSTRING *******************/
 
-static char *__version__ = "3.2";
+static char *__version__ = "3.3.dev0";
 static char *__doc__ = "\
 Miscellaneous accelerated low level functions.\n\
 \n\

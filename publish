@@ -31,7 +31,7 @@ for f in $(cat ../update.del); do
     fi
 done
 
-cvs -qn update
+#cvs -qn update
 
-cd ..
-rm -f update.log update.out update.del update.delall update.add
+#cd ..
+#rm -f update.log update.out update.del update.delall update.add

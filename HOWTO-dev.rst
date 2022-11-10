@@ -286,14 +286,13 @@ Start by making an official release number::
 - Go back to your own (non-master) branch and merge the master::
 
     git co <my-branch>
-    git merge master   # normally not needed with out fast-forward setup
 
 - Bump the RELEASE and VERSION variables in the file RELEASE, then ::
 
    make bumpversion    # increase version and add a new tail to the RELEASE
-   make lib3
+   make lib
    git commit -a -m 'Bump release after making official release'
-   git push
+   git push       # push can wait until some other commit is added
 
 
 Create html documentation
@@ -1176,6 +1175,18 @@ for the full procedure to make and publish an official release tarball.
   tasks. ::
 
    make bumpversion
+
+
+Update the website at Savannah
+------------------------------
+- Checkout the website repo::
+
+    mkdir www
+    cd www
+    cvs -z3 -d:ext:bverheg@cvs.sv.gnu.org:/web/pyformex co pyformex
+
+  This gives a directory www/pyformex.
+
 
 Publish the documentation
 -------------------------

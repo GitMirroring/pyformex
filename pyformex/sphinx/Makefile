@@ -109,6 +109,6 @@ fixfix:
 # Copy the html docs to PUBDIR
 pub:
 	mkdir -p ${PUBDIR}
-	${RSYNC} --exclude '.buildinfo' ${BUILDDIR}/html/ ${PUBDIR} -av
+	${RSYNC} --delete --exclude CVS --exclude '.buildinfo' ${BUILDDIR}/html/ ${PUBDIR} -av
 
 # End
