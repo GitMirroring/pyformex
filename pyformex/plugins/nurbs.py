@@ -33,9 +33,9 @@ functions for the end user are:
 
 - the :class:`NurbsCurve` class
 - the :class:`NurbsSurface` class
-- :func:`globalInterpolationCurve`: construct a NurbsCurve through given points
+- :func:`cubicInterpolate`: construct a cubic NurbsCurve through given points
+- :func:`quadraticInterpolate`: construct a quadratic NurbsCurve through given points
 
-The other classes and functions are mostly intended for internal use.
 """
 
 import numpy as np
@@ -303,7 +303,7 @@ class KnotVector():
     [(0.0, 3), (0.5, 2), (1.0, 3)]
     >>> print(K.values())
     [0.  0.  0.  0.5 0.5 1.  1.  1. ]
-    >>> print(K.nknots())
+    >>> print(K.nknots)
     8
     >>> K.index(0.5)
     1
@@ -337,6 +337,7 @@ class KnotVector():
         self.csum = self.mul.cumsum() - 1
 
 
+    @property
     def nknots(self):
         """Return the total number of knots"""
         return self.mul.sum()
@@ -354,7 +355,7 @@ class KnotVector():
 
     def __str__(self):
         """Format the knot vector as a string."""
-        return f"KnotVector({self.nknots()}): " + ", ".join([
+        return f"KnotVector({self.nknots}): " + ", ".join([
             KnotVector._knot_format.format(v=v, m=m)
             for v, m in zip(self.val, self.mul)])
 
@@ -369,6 +370,19 @@ class KnotVector():
             raise ValueError(
                 f"The value {u} does not appear in the KnotVector")
         return w[0]
+
+
+    def vindex(self, j):
+        """Find the index of knot value with index j.
+
+        j should be in the range(0,self.nknots), else a ValueError is raised.
+        This is equivalent to (but more efficient than)::
+
+            self.index(self[j])
+        """
+        if j not in range(0, self.nknots):
+            raise ValueError("j outside range(0, self.nknots)")
+        return self.csum.searchsorted(j)
 
 
     def mult(self, u):
@@ -404,7 +418,7 @@ class KnotVector():
         """
         if isinstance(i, slice):
             i = np.arange(i.start, i.stop, i.step)
-        i %= self.nknots()
+        i %= self.nknots
         ind = self.csum.searchsorted(i)
         return self.val[ind]
 
@@ -609,7 +623,7 @@ class NurbsCurve(Geometry4):
         if knots is not None:
             if not isinstance(knots, KnotVector):
                 knots = KnotVector(knots)
-            nknots = knots.nknots()
+            nknots = knots.nknots
 
         if degree is None:
             if knots is None:
@@ -649,7 +663,7 @@ class NurbsCurve(Geometry4):
 
         if knots is None:
             knots = genKnotVector(nctrl, degree, blended=blended, closed=closed)
-            nknots = knots.nknots()
+            nknots = knots.nknots
 
         if nknots != nctrl + order:
             raise ValueError(
@@ -691,7 +705,7 @@ class NurbsCurve(Geometry4):
     @property
     def nknots(self):
         """The number of knots"""
-        return self.knotu.nknots()
+        return self.knotu.nknots
 
     @property
     def order(self):
@@ -814,11 +828,12 @@ class NurbsCurve(Geometry4):
         Coords([[0. , 0. , 0. ],
                 [1. , 0.5, 0. ],
                 [2. , 1. , 0. ]])
+        >>> N.pointsAt(0.5)
+        Coords([[1. , 0.5, 0. ]])
         """
         ctrl = self.ctrl.astype(np.double)
         knots = self.knots.astype(np.double)
         u = np.atleast_1d(u).astype(np.double)
-
         pts = lib.nurbs.curvePoints(ctrl, knots, u)
         if np.isnan(pts).any():
             print("We got a NaN")
@@ -827,13 +842,33 @@ class NurbsCurve(Geometry4):
             print('u',u)
             raise RuntimeError("Some error occurred during the evaluation "
                                "of the Nurbs curve")
-
         if pts.shape[-1] == 4:
             pts = Coords4(pts).toCoords()
         else:
             pts = Coords(pts)
         return pts
 
+
+    def __call__(self, u):
+        """Return the points on the Nurbs curve at given parametric values.
+
+        This is like :meth:`pointsAt` but providing a scalar value returns
+        a (3,) Coords array.
+
+        Examples
+        --------
+        >>> N = NurbsCurve(control=Coords('0121'), degree=3)
+        >>> N([0.0, 0.5, 1.0])
+        Coords([[0. , 0. , 0. ],
+                [1. , 0.5, 0. ],
+                [2. , 1. , 0. ]])
+        >>> N(0.5)
+        Coords([1. , 0.5, 0. ])
+        """
+        P = self.pointsAt(u)
+        if np.array(u).ndim == 0:
+            P = P[0]
+        return P
 
     def derivs(self, u, d=1):
         """Returns the points and derivatives up to d at parameter values u
@@ -1187,7 +1222,7 @@ class NurbsCurve(Geometry4):
         j2 = N.knotu.index(u2)
         knots = KnotVector(val=N.knotu.val[j1:j2+1], mul=N.knotu.mul[j1:j2+1])
         k1 = N.knotu.span(u1)
-        nctrl = knots.nknots() - p - 1
+        nctrl = knots.nknots - p - 1
         ctrl = N.coords[k1:k1+nctrl]
         return NurbsCurve(control=ctrl, degree=p, knots=knots,
                           closed=self.closed)
@@ -1343,7 +1378,8 @@ class NurbsCurve(Geometry4):
 
 
     # TODO: This should be implemented in C for efficiency
-    def projectPoint(self, P, eps1=1.e-5, eps2=1.e-5, maxit=20, nseed=20):
+    def projectPoint(self, P, *, u0=None, nseed=20,
+                     eps1=1.e-5, eps2=1.e-5, maxit=50):
         """Project a given point on the Nurbs curve.
 
         This can also be used to determine the parameter value of a point
@@ -1353,31 +1389,50 @@ class NurbsCurve(Geometry4):
         ----------
         P: :term:`coords_like` (3,)
             A set of npts points in space.
+        u0: float, optional
+            Start value for the parameter of the projected point. Providing
+            a value close to the correct foot point will speed up the operation.
+            If not provided, a number of values is tried and the one giving
+            the closest point to P is chosen. See ``nseed``.
+        nseed: int
+            Number of intervals to divide the parameter range into for guessing
+            a suitable initial value ``u0``. Only used if ``u0`` is not
+            provided.
 
         Returns
         -------
         u: float
             Parameter value of the base point X of the projection
             of P on the NurbsCurve.
-        X: Coords (3,)
+        P: Coords (3,)
             The coordinates of the base point of the projection of P
             on the NurbsCurve.
+        d: float
+            The distance of the point P from the NurbsCurve
+
+        Notes
+        -----
+        Based on section 6.1 of The NurbsBook.
         """
         P = at.checkArray(P, (3,), 'f', 'i')
-
-        # Determine start value from best match of nseed+1 points
         umin, umax = self.knotu.val[[0, -1]]
-        u = at.uniformParamValues(nseed+1, umin, umax)
-        pts = self.pointsAt(u)
-        d = pts.distanceFromPoint(P)
-        i = d.argmin()
-        u0, P0 = u[i], pts[i]
-        if d[i] == 0.:
-            # The point is on the curve
-            return u0, P0
+        if u0 is None:
+            # Determine start value from best match of nseed+1 points
+            u = at.uniformParamValues(nseed+1, umin, umax)
+            pts = self.pointsAt(u)
+            d = pts.distanceFromPoint(P)
+            i = d.argmin()
+            u0, P0, d0 = u[i], pts[i], d[i]
+            del pts
+            del d
+        else:
+            P0 = self(u0)
+            d0 = at.length(P-P0)
 
-        del pts
-        del d
+        if d0 == 0.:
+            # Trivial case: the point is on the curve
+            return u0, P0, d0
+
         # Apply Newton's method to minimize distance
         i = 0
         ui = u0
@@ -1425,7 +1480,20 @@ class NurbsCurve(Geometry4):
         if i == maxit:
             print(f"Convergence not reached after {maxit} iterations")
 
-        return u0, P0
+        return u0, P0, at.length(P-P0)
+
+
+    def projectPoints(self, P, **kargs):
+        """Project multiple points"""
+        return Coords.concatenate([self.projectPoint(Pi, **kargs)[1]
+                                   for Pi in P])
+
+
+    def distancePoints(self, P, **kargs):
+        """Compute the distance of points P to the NurbsCurve"""
+        return Coords.concatenate([self.projectPoint(Pi, **kargs)[2]
+                                   for Pi in P])
+        # return at.length(self.projectPoints(self, P, **kargs) - P)
 
 
     def approx(self, ndiv=None, nseg=None, **kargs):
@@ -1460,16 +1528,10 @@ class NurbsCurve(Geometry4):
                           degree=self.degree, closed=self.closed)
 
 
-    def distance(self, N, ndiv=100):
-        """Evaluate the distance between two Nurbs Curves"""
-        u0, u1 = N.urange()
-        u = u0 + np.arange(ndiv+1) * (u1-u0) / ndiv
-        pts = N.pointsAt(u)
-
     def actor(self, **kargs):
         """Graphical representation"""
         from pyformex.opengl.actors import Actor
-        G = self.approx(ndiv=100).toFormex()
+        G = self.approx(ndiv=100).toMesh()
         G.attrib(**self.attrib)
         return Actor(G, **kargs)
 
@@ -1729,7 +1791,333 @@ class NurbsSurface(Geometry4):
 
 ################################################################
 
-def globalInterpolationParameters(Q, exp):
+
+def besselTangents(Q, u):
+    q = Q[1:] - Q[:-1]
+    du = u[1:] - u[:-1]
+    d = q / du[:,np.newaxis]
+    alfa = du[:-1] / (du[:-1] + du[1:])
+    alfa = alfa[:, np.newaxis]
+    D = np.empty(Q.shape)
+    D[1:-1] = (1-alfa) * d[:-1] + alfa * d[1:]
+    D[0] = 2*d[0] - D[1]
+    D[-1] = 2*d[-1] - D[-2]
+    return D
+
+
+def akimTangents(Q, corner=0.5, normalize=True):
+    """Estimate tangents to a curve passing through given points.
+
+    Parameters
+    ----------
+    Q: :term:`coords_like` (npts, 3)
+        The points through which the curve should pass.
+    corner: float
+        A value in the range 0.0..1.0. A value 1.0 will set the tangent
+        at a corner to that after the corner. A value sets it to that before.
+        A value 0.5 gives an intermediate value.
+    normalize: bool
+        If True (default), normalized vectors are returned. If False,
+        the vectors are not normalized and are good approximations for
+        the derivative vectors of a curve interpolating/approximating
+        the points.
+
+    Returns
+    -------
+    array (npts, 3)
+        The normalized tangent vectors at the points Q to a curve
+        that interpolates those points.
+
+    Notes
+    -----
+    Based on The NURBS Book (9.29) and (9.31).
+    """
+    n = len(Q)-1
+    q = np.zeros((n+1, 3))  # k = -1..n+2  where Q is 0..n
+    q[1:] = Q[1:] - Q[:-1]
+    q[0] = 2*q[1] - q[2]
+    qm1 = 2*q[0] - q[1]
+    qn1 = 2*q[n] - q[n-1]
+    qn2 = 2*qn1 - q[n]
+    qq = np.zeros((n+4, 3))
+    qq[1:-2] = q
+    qq[0] = qm1
+    qq[n+2] = qn1
+    qq[n+3] = qn2
+    cq = np.cross(qq[:-1], qq[1:])
+    lcq = at.length(cq)
+    denom = lcq[:-2] + lcq[2:]
+    w = at.where_1d(denom!=0)
+    alfa = np.full(lcq[:-2].shape, corner)
+    alfa[w] = lcq[:-2][w] / denom[w]
+    alfa = alfa[:, np.newaxis]
+    V = (1-alfa) * qq[1:-2] + alfa * qq[2:-1]
+    return at.normalize(V) if normalize else V
+
+
+def _compute_alpha(P30, T03):
+    """Nurbsbook (9.50)"""
+    a = 16 - T03 @ T03
+    b = 12 * P30 @ T03
+    c = -36 * P30 @ P30
+    r1, r2, k = at.quadraticEquation(a,b,c)
+    assert (k!=2)
+    return r2
+
+
+def cubicInterpolate(Q, T=None, return_param=False):
+    """Create a C1 cubic interpolation curve
+
+    Parameters
+    ----------
+    Q: :term:`coords_like` (npts, 3)
+        The points through which the curve should pass.
+    T: :term:`coords_like` (npts, 3), optional
+        The normalized tangent vectors at the points Q to a curve that
+        interpolates those points. If not provided, they are computed
+        with :func:`akimTangents`.
+    return_param: bool
+        If True, also returns also parameter values where the given points
+        occur.
+
+    Returns
+    -------
+    NurbsCurve:
+        A cubic NurbsCurve interpolating the points Q and having
+        tangents T at those points. The curve is
+        guaranteed to have C1 continuity (including in the speed of the
+        curve) and has a fairly uniform parametrization.
+    u: float array (npts, )
+        Only returned if return_param=True: the parametric values where
+        the input points are found on the NurbsCurve. Thus, N.pointsAt(u)
+        produces Q.
+
+    Notes
+    -----
+    Based on The NURBS Book 9.3.4.
+    """
+    Q = at.checkArray(Q, (-1,3), 'f')
+    d = curve.PolyLine(Q).lengths()
+    if (d==0.0).any():
+        raise ValueError("Double points in the data set are not allowed")
+    if T is None:
+        T = akimTangents(Q)
+    else:
+        T = at.checkArray(T, Q.shape, 'f')
+        T = at.normalize(T)
+    nQ = Q.shape[0]
+    P = np.zeros((2*nQ, 3), dtype=Q.dtype)
+    u = np.empty((nQ,), dtype=Q.dtype)
+    u[0] = 0
+    P[0] = Q[0]
+    P[-1] = Q[-1]
+    for i in range(1, nQ):
+        alpha = _compute_alpha(Q[i]-Q[i-1], T[i-1]+T[i])
+        P1 = Q[i-1] + alpha/3 * T[i-1]
+        P2 = Q[i] - alpha/3 * T[i]
+        P[2*i-1:2*i+1] = P1, P2
+        u[i] = u[i-1] + 3*at.length(P1 - Q[i-1])
+    u /= u[-1]
+    U = np.empty((2*nQ+4,), dtype=Q.dtype)
+    U[:4] = 0
+    U[-4:] = 1
+    U[4:-4:2] = u[1:-1]
+    U[5:-4:2] = u[1:-1]
+    N = NurbsCurve(P, knots=U, degree=3)
+    if return_param:
+        return N, u
+    else:
+        return N
+
+
+# TODO: we could add a T0/T1 option
+def cubicInterpolate(Q, T=None, return_param=False):
+    """Create a C1 cubic interpolation curve
+
+    Parameters
+    ----------
+    Q: :term:`coords_like` (npts, 3)
+        The points through which the curve should pass.
+    T: :term:`coords_like` (npts, 3), optional
+        The normalized tangent vectors at the points Q to a curve that
+        interpolates those points. If not provided, they are computed
+        with :func:`akimTangents`.
+    return_param: bool
+        If True, also returns also parameter values where the given points
+        occur.
+
+    Returns
+    -------
+    NurbsCurve:
+        A cubic NurbsCurve interpolating the points Q and having
+        tangents T at those points. The curve is
+        guaranteed to have C1 continuity (including in the speed of the
+        curve) and has a fairly uniform parametrization.
+    u: float array (npts, )
+        Only returned if return_param=True: the parametric values where
+        the input points are found on the NurbsCurve. Thus, N.pointsAt(u)
+        produces Q.
+
+    Notes
+    -----
+    Based on The NURBS Book 9.3.4.
+    """
+    Q = at.checkArray(Q, (-1,3), 'f')
+    d = curve.PolyLine(Q).lengths()
+    if (d==0.0).any():
+        raise ValueError("Double points in the data set are not allowed")
+    if T is None:
+        T = akimTangents(Q)
+    else:
+        T = at.checkArray(T, Q.shape, 'f')
+        T = at.normalize(T)
+    nQ = Q.shape[0]
+    P = np.zeros((2*nQ, 3), dtype=Q.dtype)
+    u = np.empty((nQ,), dtype=Q.dtype)
+    u[0] = 0
+    P[0] = Q[0]
+    P[-1] = Q[-1]
+    for i in range(1, nQ):
+        alpha = _compute_alpha(Q[i]-Q[i-1], T[i-1]+T[i])
+        P1 = Q[i-1] + alpha/3 * T[i-1]
+        P2 = Q[i] - alpha/3 * T[i]
+        P[2*i-1:2*i+1] = P1, P2
+        u[i] = u[i-1] + 3*at.length(P1 - Q[i-1])
+    u /= u[-1]
+    U = np.empty((2*nQ+4,), dtype=Q.dtype)
+    U[:4] = 0
+    U[-4:] = 1
+    U[4:-4:2] = u[1:-1]
+    U[5:-4:2] = u[1:-1]
+    N = NurbsCurve(P, knots=U, degree=3)
+    if return_param:
+        return N, u
+    else:
+        return N
+
+
+def quadraticInterpolate(Q, T=None, corners=False, reduce=True,
+                         return_param=False):
+    """Create a G1/C1 quadratic interpolation curve
+
+    Parameters
+    ----------
+    Q: :term:`coords_like` (npts, 3)
+        The points through which the curve should pass.
+    T: :term:`coords_like` (npts, 3), optional
+        The normalized tangent vectors at the points Q to a curve that
+        interpolates those points. If not provided, they are computed
+        with :func:`akimTangents`, with a corner value of 1.0 if corners
+        is True, and 0.5 if not.
+    corners: bool, optional
+        If True, obvious corners will be retained in the result.
+        The default (False) will round corners.
+    reduce: bool, optional
+        If True (default), the curve is reduced by removing the internal
+        oncurve control points. If set False, the oncurve points are
+        retained. Note that there may be more oncurve points than the
+        originally specified set.
+    return_param: bool
+        If True, also returns also parameter values where the given points
+        occur.
+
+    Returns
+    -------
+    NurbsCurve:
+        A quadratic NurbsCurve interpolating the given points and having
+        tangents equal to the provided or computed ones. If not reduced,
+        and corners is False, the curve has G1 (geometric) continuity and
+        a fairly uniform parametrization. If reduced, it has C1 continuity
+        (thus including the curve speed) and a smaller footprint, at the
+        price of a less uniform parametrization. If corners is True, it
+        has C0 continuity.
+
+    Notes
+    -----
+    Based on The NURBS Book 9.3.2
+    """
+    Q = at.checkArray(Q, (-1,3), 'f', 'i')
+    d = curve.PolyLine(Q).lengths()
+    if (d==0.0).any():
+        raise ValueError("Double points in the data set are not allowed")
+    if T is None:
+        akim = 1.0 if corners else 0.5
+        T = akimTangents(Q, akim)
+    else:
+        T = at.checkArray(T, Q.shape, 'f')
+    Q0, T0 = Q[:-1], T[:-1]
+    Q1, T1 = Q[1:], T[1:]
+    t0, t1 = gt.intersectLineWithLine(
+        Q0, T0, Q1, T1, mode='pair', times=True)
+    R = 0.5 * (Q0 + t0[:,np.newaxis]*T0 + Q1 + t1[:,np.newaxis]*T1)
+    nc = len(Q)
+    newQ = []
+    newR = []
+    for i in range(nc-1):
+        newQ.append(Q[i])
+        if ((t0[i] > 0.0 and t1[i] < 0.0)  # Normal segment
+            or corners and (t0[i] == 0.0 or t1[i] == 0.0)):  # Corner
+            newR.append(R[i])
+        else:
+            QQ = at.normalize(Q[i+1] - Q[i])  # chord length
+            if np.allclose(T[i], T[i+1]) and np.allclose(T[i], QQ):
+                R[i] = 0.5 * (Q[i] + Q[i+1])    # colinear 9.40
+                newR.append(R[i])
+            else:
+                QQ = Q[i+1] - Q[i]
+                if np.allclose(T[i], T[i+1]) or np.allclose(T[i], -T[i+1]):
+                    # parallel or 180 turn
+                    gamma = (0.5 * at.length(QQ), ) * 2   # 9.43
+                else:
+                    cos0 = at.projection(T[i], QQ)
+                    cos1 = at.projection(T[i+1], QQ)
+                    lQQ = at.length(QQ)
+                    alfa = 2/3
+                    c0 = (1-alfa) * cos0 + alfa * cos1
+                    c1 = alfa * cos0 + (1-alfa) * cos1
+                    gamma = (0.20 * lQQ / c0,
+                             0.20 * lQQ / c1)  # 9.44
+                    if np.isnan(gamma[0]) or np.isnan(gamma[1]):
+                        gamma = (0.5 * at.length((Q[i+1] - Q[i])), ) * 2   # 9.43
+                Rk = Q[i] + gamma[0] * T[i]       # 9.41
+                Rk1 = Q[i+1] - gamma[1] * T[i+1]
+                Qk = (gamma[0] * Rk1 + gamma[1] * Rk) / (gamma[0]+gamma[1])  # 9.42
+                newR.append(Rk)
+                newQ.append(Qk)
+                newR.append(Rk1)
+
+    newQ.append(Q[-1])
+    nc = len(newQ)
+    # parametric values of Q
+    if reduce:
+        # remove the internal oncurve control points
+        Q = Coords.concatenate(newQ)
+        R = Coords.concatenate(newR)
+        u = np.empty(nc)
+        u[:2] = 0, 1
+        l1 = at.length(R - Q[:-1])
+        l2 = at.length(Q[1:] - R)
+        for k in range(2, nc):
+            u[k] = u[k-1] + (u[k-1] - u[k-2]) * l1[k-1] / l2[k-2]
+        u /= u[-1]
+        U = np.concatenate([[0,0],u,[1,1]])
+        Q = Coords.concatenate([Q[:1], R, Q[-1:]])
+    else:
+        # keep oncurve and intermediate points
+        Q = at.interleave(Q, R)
+        u = np.arange(nc) / (nc-1)
+        U = np.empty(2*nc+2)
+        U[0], U[-1] = 0, 1
+        U[1:-1:2] = u
+        U[2:-1:2] = u
+    N = NurbsCurve(Q, knots=U, degree=2)
+    if return_param:
+        return N, u
+    else:
+        return N
+
+
+def globalInterpolationParameters(Q, exp=1.0):
     """Compute parameters for a global interpolation curve
 
     The global interpolation algorithm computes the control points that
@@ -1777,29 +2165,96 @@ def globalInterpolationParameters(Q, exp):
         if (d==0.0).any():
             raise ValueError("Double points in the data set are not allowed")
     # apply exponent
-    d = d ** exp
+    if exp != 1.:
+        d = d ** exp
     d = d.cumsum()
     d /= d[-1]
     return np.concatenate([[0.], d])
 
 
-def globalInterpolationEndConditions(Q, t0, t1, alfa):
-    if t0 is not None:
-        t0 = at.checkArray(t0, (3,), 'f', 'i')
-    if t1 is not None:
-        t1 = at.checkArray(t1, (3,), 'f', 'i')
-    if alfa is None:
-        alfa = curve.PolyLine(Q).length()
-        t0 = at.normalize(t0)
-        t1 = at.normalize(t1)
-    if t0 is not None:
-        t0 = alfa*t0
-    if t1 is not None:
-        t1 = alfa*t1
-    return t0, t1
+# def globalInterpolationEndConditions(Q, t0, t1, alfa):
+#     if t0 is not None:
+#         t0 = at.checkArray(t0, (3,), 'f', 'i')
+#     if t1 is not None:-1
+#         t1 = at.checkArray(t1, (3,), 'f', 'i')
+#     if alfa is None:
+#         alfa = curve.PolyLine(Q).length()
+#         t0 = at.normalize(t0)
+#         t1 = at.normalize(t1)
+#     if t0 is not None:
+#         t0 = alfa*t0
+#     if t1 is not None:
+#         t1 = alfa*t1
+#     return t0, t1
 
 
-def globalInterpolationCurve(Q, degree=3, *, t0=None, t1=None, alfa=None,
+def cubicSpline(Q, D0, D1, *, u=None, exp=0.7, return_param=False):
+    """Cubic spline interpolation.
+
+    Computes a traditional C2 cubic spline through the points Q with
+    given end tangents.
+
+    Parameters
+    ----------
+    Q: :term:`coords_like` (npts, 3)
+        An ordered set of points through which the curve should pass.
+        Two consecutive points should not coincide.
+    D0: :term:`coords_like` (3,)
+        The derivative of the curve at the start point Q[0].
+        The length of the vector is significant.
+    D1: :term:`coords_like` (3,)
+        The derivative of the curve at the end point Q[-1].
+        The length of the vector is significant.
+    u: float array (npts,), optional
+        The parameter values where the points Q should be obtained on the
+        curve. If not provided, a default set of parameter values is computed
+        from :func:`globalInterpolationParameters` (Q, exp=exp)``.
+    exp: float, optional
+        The exponent to be used in computing the parameter values if no `u`
+        was provided. The default value 0.7 will work well in most cases.
+        See :func:`globalInterpolationParameters`.
+    return_param: bool
+        If True, also returns also parameter values where the given points
+        occur.
+
+    Returns
+    -------
+    N: NurbsCurve
+        A NurbsCurve of the third degree that passes through the
+        given point set Q and has tangents D0 and D1 at its ends.
+        The number of control points of the curve is npts + 2.
+        The parametric values of the input points Q can be got from
+        ``N.knots[3:-3]``.
+    u: float array (npts, )
+        Only returned if return_param=True: the parametric values where
+        the input points are found on the NurbsCurve. Thus, N.pointsAt(u)
+        produces Q.
+
+    See Also
+    --------
+    globalInterpolationCurve: global interpolation curve of any degree
+
+    """
+    # set the parameter values
+    if u is None:
+        u = globalInterpolationParameters(Q, exp=exp)
+    else:
+        u = at.checkArray(u, (npts,), 'f', 'i')
+    # end conditions
+    D0 = at.checkArray(D0, (3,), 'f', 'i')
+    D1 = at.checkArray(D1, (3,), 'f', 'i')
+    # Knots
+    U = np.concatenate([[0]*3, u, [1]*3])
+    # Control points
+    P = lib.nurbs.cubicSplineInterpolation(Q, D0, D1, U)
+    N = NurbsCurve(P, knots=U, degree=3)
+    if return_param:
+        return N, u
+    else:
+        return N
+
+
+def globalInterpolationCurve(Q, degree=3, *, D=None, D0=None, D1=None,
                              u=None, exp=0.7, return_param=False):
     """Create a global interpolation NurbsCurve.
 
@@ -1814,7 +2269,20 @@ def globalInterpolationCurve(Q, degree=3, *, t0=None, t1=None, alfa=None,
         The degree of the resulting curve. Usually 2 or 3 is used.
         For degree 1, the result is a PolyLine through the points Q.
         For degrees higher than 4, it is better to create a degree 3
-        curve and then increase the degree.,
+        curve and then increase the degree.
+    D: :term:`coords_like` (npts, 3)
+        The derivatives of the curve at the points Q. The longer the
+        derivative vectors, the further the curve will follow the tangent.
+        If not provided, the interpolation is done without imposing
+        tangent directions at the intermediate points.
+    D0: :term:`coords_like` (3,)
+        The derivative of the curve at the start point. Can only be used if
+        D is not provided, and derivatives at one or both ends need to
+        be imposed. The length of the vector is significant.
+    D1: :term:`coords_like` (3,)
+        The derivative of the curve at the end point. Can only be used if
+        D is not provided, and derivatives at one or both ends need to
+        be imposed. The length of the vector is significant.
     u: float :term:`array_like` (npts,), optional
         The parameter values where the points Q should be obtained on the
         curve. If not provided, a default set of parameter values is computed
@@ -1840,28 +2308,42 @@ def globalInterpolationCurve(Q, degree=3, *, t0=None, t1=None, alfa=None,
 
     See Also
     --------
-    cubicSplineInterpolate: returns the classical C2 spline interpolate
+    cubicSpline: returns the classical C2 spline interpolate
     """
     p = degree
+    Q = at.checkArray(Q, (-1,3), 'f')
+    nQ = Q.shape[0]
+    if D is not None:
+        D = at.checkArray(D, Q.shape, 'f')
+        D0 = D1 = None
     # set the parameter values
     if u is None:
         u = globalInterpolationParameters(Q, exp=exp)
     else:
         u = at.checkArray(u, (npts,), 'f', 'i')
-    # set the end conditions
-    it0 = 0 if t0 is None else 1
-    it1 = 0 if t1 is None else 1
-    if it0+it1 > 0:
-        t0, t1 = globalInterpolationEndConditions(Q, t0, t1, alfa)
-    # compute the system matrix and solve
-    U, A = lib.nurbs.curveGlobalInterpolationMatrix(u, degree, it0, it1)
-    # set right hand side (move this inside ...?
-    if it0 == 1:
-        t0 = Coords(t0).reshape(-1,3) * U[p+1] / p * 4
-        Q = Coords.concatenate([Q[0:1], t0, Q[1:]])
-    if it1 == 1:
-        t1 = Coords(t1).reshape(-1,3) * (1-U[-(p+2)]) / p * 4
-        Q = Coords.concatenate([Q[:-1], t1, Q[-1:]])
+    # compute system matrix
+    if D is not None:
+        print(f"Global, Q {Q.shape}, D {D.shape}, u {u.shape}, p {p}")
+        from pyformex.lib import nurbs_e
+        U, A, Q = nurbs_e.curveGlobalInterpolationMatrix2(Q, D, u, p)
+        print(f"U {U.shape}, A {A.shape}, Q {Q.shape}")
+    else:
+        print(f"Global, Q {Q.shape}, D0 {D0}, D1 {D1}")
+        # set the end conditions
+        it0 = D0 is not None
+        it1 = D1 is not None
+        if it0:
+            D0 = at.checkArray(D0, (3,), 'f', 'i')
+        if it1:
+            D1 = at.checkArray(D1, (3,), 'f', 'i')
+        U, A = lib.nurbs.curveGlobalInterpolationMatrix(u, degree, it0, it1)
+        # set right hand side (TODO: move this inside ^^^)
+        if it0:
+            D0 = Coords(D0).reshape(-1,3) * U[p+1] / p * 4
+            Q = Coords.concatenate([Q[0:1], D0, Q[1:]])
+        if it1:
+            D1 = Coords(D1).reshape(-1,3) * (1-U[-(p+2)]) / p * 4
+            Q = Coords.concatenate([Q[:-1], D1, Q[-1:]])
     P = np.linalg.solve(A, Q)
     N = NurbsCurve(P, knots=U, degree=degree)
     if return_param:
@@ -1870,111 +2352,293 @@ def globalInterpolationCurve(Q, degree=3, *, t0=None, t1=None, alfa=None,
         return N
 
 
-def globalInterpolationCurve2(Q, D, degree=3, *, u=None, exp=0.7, alfa=None,
-                              return_param=False):
-    """Create a global interpolation NurbsCurve with given derivatives.
+def lsqCurve(Q, p, nctrl, Wq=None, D=None, I=None, Wd=None, return_param=False):
+    """Weighed and constrained least squares curve fit
 
+    Creates a NurbsCurve of a given degree and with given number of
+    control points, approximating a sequence of points. Points can be
+    attributed weights to force the curve closer to specific points.
+    Tangents can be specified at any point, and can be weighed to have
+    better approximation at specific points. Specifying negative weights
+    for specific points or tangents turns them into constraints to be
+    met accurately.
+
+    Parameters
+    ----------
+    Q: :term:`coords_like` (npts, 3)
+        The points through which to fit a NurbsCurve
+    p: int
+        The degree of the target curve. A typical value is 3.
+    nctrl: int
+        The number of control points in the target curve. It should be higher
+        than the degree ``p``, but smaller smaller than the number of points
+        ``npts``. The higher the number, the closer the curve can come to all
+        points, at the cost of higher oscillations though.
+        A value of 2 with ``p=1`` fits a straight line throught the data.
+    Wq: :term:`array_like` float (npts,), optional
+        The weigths of the ``npts`` points, where the value is non-negative.
+        Where negative, a point constraint is added to force the curve
+        through the point. If not specified, all weights are set equal to 1.
+    D :term:`coords_like` (nder, 3), optional
+        The derivatives at ``nder`` points. Note that the length of the vectors
+        is significant. See Notes.
+    I: :term:`array_like` int (nder,), optional
+        The index of the points in Q for which the derivatives D are specified.
+        Required if D is provided.
+    Wd: :term:`array_like` float (nder,), optional
+        The weight of the ``nder`` derivatives, where the value is non-negative.
+        Where negative, a constraint is added to force the curve to have
+        that derivative. If not specified, all weights are set equal to 1.
+    return_param: bool
+        If True, also returns also parameter values where the given points
+        occur.
+
+    Returns
+    -------
+    N: NurbsCurve
+       A NurbsCurve of the specified degree and with the specified number
+       of control points, passing as close as possible to the given
+       (weighed) points and obeying any specified constraints.
+    u: float array (npts, )
+        Only returned if return_param=True: the parametric values where
+        the input points are found on the NurbsCurve. Thus, N.pointsAt(u)
+        produces points in the neighborhood of Q.
+
+    Notes
+    -----
+    If derivatives or constraints are provided, the number of control points
+    is further restricted. Let ``nc`` be the number of constraints points and
+    derivatives and ``nu`` be the number of unconstrained points and derivatives,
+    then ``nctrl`` should satisfy: ``nc-2 < nctrl < nu-nc+2``.
+
+    The length of the derivatives has a significant influence on the resulting
+    curve. The recommended length is the polygonal length of the point set.
+    This can be achieved with::
+
+        import pyformex.arraytools as at
+        from pyformex.core import PolyLine
+        D = at.normalize(D) * PolyLine(Q).length()
+
+    This is algorithm A9.6 p.417 of the NurbsBook.
+
+    This function requires scipy.
     """
-    p = degree
-    # set derivatives
-    Q = Coords(Q)
-    D = Coords(D)
-    if Q.shape != D.shape:
-        print(Q.shape)
-        print(D.shape)
-        raise ValueError("Q and D should have same shape")
-    if alfa is None:
-        alfa = curve.PolyLine(Q).length()
-        D = at.normalize(D)
-    D = alfa*D
-    # set the parameter values
-    nc = Q.shape[0]
-    if u is None:
-        u = globalInterpolationParameters(Q, exp=exp)
+    utils.Module.require('scipy')
+    from pyformex.lib.nurbs_e import find_span, basis_funs, basis_derivs
+    from scipy import linalg
+    if p < 1 or p >= nctrl:
+        raise ValueError(f"Degree p ({p}) should be >0 and <nctrl ({nctrl})")
+    Q = at.checkArray(Q, ndim=2, kind='f')
+    npts = Q.shape[0]
+    if nctrl >= npts:
+        raise ValueError(f"ctrl ({nctrl} should be <npts ({npts})")
+    nd = Q.shape[1]
+    if Wq is None:
+        Wq = np.ones((npts,), dtype=at.Float)
     else:
-        u = at.checkArray(u, (nc,), 'f', 'i')
-    # compute the system matrix
-    from pyformex.lib import nurbs_e
-    U, A, R = nurbs_e.curveGlobalInterpolationMatrix2(Q, D, u, p)
-    P = np.linalg.solve(A, R)
-    N = NurbsCurve(P, knots=U, degree=degree)
+        Wq = at.checkArray(Wq, (npts,), 'f')
+    if D is None:
+        nder = 0
+    else:
+        D = at.checkArray(D, (-1, nd), 'f')
+        nder = D.shape[0]
+    if nder > 0:
+        I = at.checkArray(I, (nder,), 'i')
+        if Wd is None:
+            Wd = np.ones((nder,), dtype=at.Float)
+        else:
+            Wd = at.checkArray(Wd, (nder,), 'f')
+
+    ru = -1 + (Wq >= 0.0).sum()
+    rc = -1 + (Wq < 0.0).sum()
+    if Wd is None:
+        su = sc = -1
+    else:
+        su = -1 + (Wd >= 0.0).sum()
+        sc = -1 + (Wd < 0.0).sum()
+    mu = ru+su+1
+    mc = rc+sc+1
+    if nctrl < mc-1 or nctrl > mu-mc+2:
+        print(f"nu={mu+1}, nc={mc+1}, nc-2={mc-1}, nu-nc+2={mu+1-(mc+1)+2}")
+        raise ValueError(f"Invalid number of control points ({nctrl} for "
+                         f"constraints: need {mc-1} <= nctrl <= {mu-mc+2}")
+
+    # Parameters
+    u = globalInterpolationParameters(Q)
+
+    # Knots
+    nknots = nctrl + p + 1
+    U = np.zeros((nknots,))
+    d = npts / (nctrl-p)  # NurbsBook 9.68
+    for j in range(1, nctrl-p):
+        jd = j * d
+        i = int(jd)
+        alfa = jd - i
+        U[p+j] = (1-alfa)*u[i-1] + alfa*u[i]
+    U[-(p+1):] = 1.0
+
+    # Set up arrays
+    W = np.zeros((mu+1,))
+    S = np.zeros((mu+1, nd))
+    N = np.zeros((mu+1, nctrl))
+    T = np.zeros((mc+1, nd))
+    A = np.zeros((mc+1,))
+    M = np.zeros((mc+1, nctrl))
+    j = 0  # current index into I
+    mu2 = 0; mc2 = 0   # counters up to mu and mc
+    for i in range(npts):
+        span = find_span(U, u[i], p, nctrl-1)
+        dflag = j < nder and i == I[j]
+        if dflag:
+            funs, derivs = basis_derivs(U, u[i], p, span, 1)
+        else:
+            funs = basis_funs(U, u[i], p, span)
+        if Wq[i] >= 0.0:
+            # Unconstrained point
+            W[mu2] = Wq[i]
+            S[mu2] = Wq[i] * Q[i]
+            N[mu2, span-p:span+1] = funs
+            mu2 += 1
+        else:
+            # Constrained point
+            T[mc2] = Q[i]
+            M[mc2, span-p:span+1] = funs
+            mc2 += 1
+        if dflag:
+            # Derivatives at this point
+            if Wd[j] >= 0.0:
+                # Unconstrained derivative
+                W[mu2] = Wd[j]
+                S[mu2] = Wd[j] * D[j]
+                N[mu2, span-p:span+1] = derivs
+                mu2 += 1
+            else:
+                # Constrained derivative
+                T[mc2] = D[j]
+                M[mc2, span-p:span+1] = derivs
+                mc2 += 1
+            j += 1
+
+    # Compute matrices
+    NTW = N.T * W
+    NTWN = NTW @ N
+    NTWS = N.T @ S  # S already contains W !!
+    del NTW
+    lu, piv = linalg.lu_factor(NTWN)
+    if mc < 0:
+        # No constraints: direct solution
+        P = linalg.lu_solve((lu,piv), NTWS)
+    else:
+        # inverse of NTWN
+        NTWNI = linalg.lu_solve((lu,piv), np.identity(NTWN.shape[0]))
+        # Solve for Lagrange multipliers: Nurbsbook  eq 9.75
+        MI = M @ NTWNI
+        MIMT = MI @ M.T
+        MINWST = MI @ NTWS - T
+        A = linalg.solve(MIMT, MINWST)
+        # Solve for control points: Nurbsbook  eq 9.74
+        P = NTWNI @ (NTWS - M.T @ A)
+
+    N = NurbsCurve(P, knots=U, degree=p)
     if return_param:
         return N, u
     else:
         return N
 
 
-def cubicSpline(Q, t0, t1, *, u=None, exp=0.7, alfa=None):
-    """Cubic spline interpolation.
+def optLsqCurve(Q, p, dtol, nmin=None, nmax=None):
+    """Compute an optimal lsqCurve
 
-    Computes a traditional C2 cubic spline through the points Q with
-    given end tangents.
+    Finds the lsqCurve with minimum number of control points that
+    passes not further than dtol from any of the given points.
 
     Parameters
     ----------
-    Q: float array (nc, 3)
-        The nc points where the curve should pass through.
-    t0: float array (3,)
-        The tangent to the curve at the start point Q[0]
-    t1: float array (3,)
-        The tangent to the curve at the end point Q[nc-1]
-    u: float array (nc,), optional
-        The parameter values where the points Q should be obtained on the
-        curve. If not provided, a default set of parameter values is computed
-        from :func:`globalInterpolationParameters` (Q, exp=exp)``.
-    exp: float, optional
-        The exponent to be used in computing the parameter values if no `u`
-        was provided. The default value 0.7 will work well in most cases.
-        See :func:`globalInterpolationParameters`.
-    alfa: float, optional
-        Multiplication factor for the tangent vectors. If not provided,
-        the tangent vectors are normalized and the multiplication factor
-        is set to the mean segment length of the PolyLine through the
-        given points Q.
-        Note that the length of these vectors influences the resulting curve.
+    Q, p: see lsqCurve
+    dtol: float
+        Maximum distance from the curve allowed for any of the points Q.
+        Note that specifying a very small value may lead to high
+        oscillations in the curve.
+    nmin: int
+        Minimum number of control points in the curve. If not specified,
+        it is set to p+1.
+    nmax: int
+        Minimum number of control points in the curve. If not specified,
+        it is set to npts-1.
 
     Returns
     -------
     N: NurbsCurve
-        A NurbsCurve of the third degree that passes through the
-        given point set Q and has tangents t0 and t1 at its ends.
-        The number of control points of the curve is nc+2.
-        The parametric values of the input points Q can be got from
-        ``N.knots[3:-3]``.
-
-    See Also
-    --------
-    globalInterpolationCurve: global interpolation curve of any degree
-
+        The NurbsCurve obtained with lsqCurve with the minimum number of control
+        points guaranteeing that no point is further than dtol from the curve.
+    d: float
+        The maximum distance of any point Q from the curve N.
     """
-    # set the parameter values
-    if u is None:
-        u = globalInterpolationParameters(Q, exp=exp)
-    else:
-        u = at.checkArray(u, (npts,), 'f', 'i')
-    # set the end conditions
-    t0, t1 = globalInterpolationEndConditions(Q, t0, t1, alfa)
-    # Knots
-    U = np.concatenate([[0]*3, u, [1]*3])
-    # Control points
-    P = lib.nurbs.cubicSplineInterpolation(Q, t0, t1, U)
-    return NurbsCurve(P, knots=U, degree=3)
+    def _one_step(Q, p, n):
+        N, u = lsqCurve(Q, p, n, return_param=True)
+        return N, at.length(Q-N(u)).max()
+
+    npts = Q.shape[0]
+    nmax = npts-1 if nmax is None else min(nmax, npts-1)
+    nmin = p+1 if nmin is None else max(nmin, p+1)
+    N, dmin = _one_step(Q,p,nmin)
+    if dmin < dtol:
+        return N, dmin
+    Nmax, dmax = _one_step(Q,p,nmax)
+    if dmax > dtol:
+        raise ValueError(f"No solution with nmax={nmax} and dtol={dtol}; "
+                         f"smallest dtol is {dmax}")
+    col = 4
+    it, maxit = 0, 100  # avoid endless loop
+    while nmin < nmax-1 and it < maxit:
+        nr = (nmin*(dtol-dmax) + nmax*(dmin-dtol)) / (dmin-dmax)
+        n = int(round(nr))
+        N, d = _one_step(Q,p,n)
+        if d < dtol:
+            if n == nmax:
+                break
+            Nmax, nmax, dmax = N, n, d
+        elif d > dtol:
+            if n == nmin:
+                break
+            nmin, dmin = n, d
+        else:
+            break
+        col += 1
+        it += 1
+    return Nmax, dmax
 
 
 def NurbsCircle(C=[0., 0., 0.], r=1.0, X=[1., 0., 0.], Y=[0., 1., 0.],
                 ths=0., the=360.):
     """Create a NurbsCurve representing a perfect circle or arc.
 
-    Parameters:
+    Parameters
+    ----------
+    C: float (3,)
+        The center of the circle
+    r: float
+        The radius of the circle
+    X: float (3,)
+        A unit vector in the plane of the circle
+    Y: float (3,)
+        A unit vector in the plane of the circle and perpendicular to X
+    ths: float
+        Start angle (in degrees) of the arc, measured from the X axis,
+        counterclockwise in X-Y plane
+    the: float
+        End angle (in degrees) of the arc, measured from the X axis,
+        counterclockwise in X-Y plane
 
-    - `C`: float (3,): center of the circle
-    - `r`: float: radius
-    - `X`: unit vector in the plane of the circle
-    - 'Y': unit vector in the plane of the circle and perpendicular to `X`
-    - `ths`: start angle, measured from the X axis, coungerclockwise in X-Y plane
-    - `the`: end angle, measured from the X axis
+    Returns
+    -------
+    NurbsCurve
+        A NurbsCurve that is a perfect circle or arc in the plane of the
+        XY-axes.
 
-    Returns a NurbsCurve that is a perfect circle or arc.
+    Notes
+    -----
+    NurbsBook algorithm A7.1
     """
     if the < ths:
         the += 360.
@@ -2001,7 +2665,6 @@ def NurbsCircle(C=[0., 0., 0.], r=1.0, X=[1., 0., 0.], Y=[0., 1., 0.],
         T2 = -np.sin(angle)*X + np.cos(angle)*Y
         P1, P1b = gt.intersectLineWithLine(P0, T0, P2, T2)
         Pw[index+1] = Coords4(P1) * w1
-        Pw[index+1, 3] = w1
         index += 2
         if i < narcs:
             P0, T0 = P2, T2

@@ -44,7 +44,7 @@ __version__ = pyformex.__version__
 _accelerated = False
 
 # Since binomial is already defined in curve, we can just import it here.
-from pyformex.curve import binomial
+from pyformex.curve import binomial   #  this is math.comb
 
 
 def length(A):
@@ -271,6 +271,14 @@ def basis_derivs(U, u, p, i, n):
         r *= (p-k)
     return dN
 
+
+# TODO: def basisFuns
+# TODO: def basisDerivs ipv basis_derivs
+# TODO: def curvePoints
+# TODO: def curveDerivs
+# TODO: def curveDecompose
+# TODO: def curveKnotRefine
+# TODO: def curveKnotRemove
 
 def curveDegreeElevate(Pw, U, t):
     """Elevate the degree of the Nurbs curve.
@@ -763,7 +771,7 @@ def curveGlobalInterpolationMatrix(u, p, t0, t1):
 
 
 # TODO: merge with curveGlobalInterpolationMatrix
-# TODO: implements in nurbs_c
+# TODO: implement in nurbs_c
 def curveGlobalInterpolationMatrix2(Q, D, u, p):
     """Compute the global curve interpolation matrix for all tangents given.
 
@@ -809,7 +817,7 @@ def curveGlobalInterpolationMatrix2(Q, D, u, p):
     elif p == 3:
         U[4] = u[1] / 2
         U[-5] = (1+u[-2]) / 2
-        U[5:nU-5:2] = (2*u[1:-2] + u[2:-2]) / 3
+        U[5:nU-5:2] = (2*u[1:-2] + u[2:-1]) / 3
         U[6:nU-4:2] = (u[1:-2] + 2*u[2:-1]) / 3
     else:
         raise ValueError("Degree should be 2 or 3")

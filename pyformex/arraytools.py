@@ -2839,6 +2839,61 @@ def solveMany(A, B):
     return X
 
 
+def quadraticEquation(a, b, c):
+    """Return roots of quadratic equation
+
+    Parameters
+    ----------
+    a: float
+        Coefficient of the second degree term.
+    b: float
+        Coefficient of the first degree term.
+    c: float
+        Constant in the third degree polynom.
+
+    Returns
+    -------
+    r1: float
+        First real root or real part of the complex conjugate roots.
+    r2: float
+        Second real root or imaginary part of the complex conjugate roots.
+    kind: int
+        A value specifying the nature and ordering of the roots:
+
+        ======   ============================================================
+         kind      roots
+        ======   ============================================================
+          0       two real roots r1 < r2
+          1       two real roots r1 = r2
+          2       two complex conjugate roots with real part r1 and
+                  imaginary part r2; the complex roots are thus:
+                  r1-i*r2 en r1+i*r2, where i=sqrt(-1).
+        ======   ============================================================
+
+    Examples
+    --------
+    >>> quadraticEquation(1,-3,2)
+    (1.0, 2.0, 0)
+    >>> quadraticEquation(4,-4,1)
+    (0.5, 0.5, 1)
+    >>> quadraticEquation(1, -4, 13)
+    (2.0, 3.0, 2)
+    """
+    b2 = b/2
+    D = b2*b2 - a*c
+    if D > 0:
+        kind = 0
+        D = np.sqrt(D)
+        r1, r2 = -b2-D, -b2+D
+    elif D == 0:
+        kind = 1
+        r1 = r2 = -b2
+    else:
+        kind = 2
+        r1, r2 = -b2, np.sqrt(-D)
+    return r1/a, r2/a, kind
+
+
 def cubicEquation(a, b, c, d):
     """Solve a cubiq equation using a direct method.
 
@@ -2911,9 +2966,6 @@ def cubicEquation(a, b, c, d):
     (array([1., 1., 1.]), 4)
 
     """
-    #
-    # BV: We should return the solution of a second degree equation if a==0
-    #
     if a == 0.0:
         raise ValueError("Coefficient a of cubiq equation should not be 0")
 

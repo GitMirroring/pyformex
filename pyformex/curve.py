@@ -2719,6 +2719,11 @@ class PolyLine(BezierSpline):
         return at.vectorPairCosAngle(np.roll(d, 1, axis=0), d)
 
 
+    # TODO: add a subdivide(ndiv) method, identical to self.approx(ndiv=ndiv)
+    def subdivide(self, ndiv):
+        return self.approx(ndiv=ndiv)
+
+
     def insertPointsAt(self, t, return_indices=False):
         """Insert new points at parameter values t
 

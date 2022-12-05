@@ -182,11 +182,10 @@ def projectPoints():
         draw(X, marksize=5)
 
         for Xi in X:
-            u, P = N.projectPoint(Xi)
+            u, P, d = N.projectPoint(Xi)
             draw(Formex([[P, Xi]]), color=red)
             if show_distance:
-                d = at.length(P-Xi)
-                drawText("%s" %d, 0.5*(P+Xi))
+                drawText(f"{d}", 0.5*(P+Xi))
 
 
 def close():

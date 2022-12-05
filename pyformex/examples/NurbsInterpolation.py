@@ -114,6 +114,7 @@ point_set = {
         (11.7, 7.2),
         (11.0, 3.7),
     ),
+    'pt_9.23': '0115811',
     'pt_9.24': (
         ( 0.0, 0.0),
         ( 0.0, 1.4),
@@ -126,6 +127,42 @@ point_set = {
         ( 8.4, 1.4),
         ( 8.4, 4.4),
     ),
+    'pt_9.30': (
+        (-12.5, 3.4),
+        (-12.1, 4.9),
+        ( -8.8, 5.7),
+        ( -8.8, 3.3),
+        ( -7.3, 3.3),
+        ( -3.6, 5.3),
+        ( -5.1, 7.1),
+    ),
+    'pt_9.37' : (
+        (-11.5, 1.7),
+        (-10.5, 1.9),
+        (-10.0, 2.3),
+        ( -9.7, 3.4),
+        ( -9.4, 4.2),
+        ( -9.2, 4.8),
+        ( -9.0, 5.5),
+        ( -8.6, 5.5),
+        ( -7.9, 5.5),
+        ( -7.3, 5.5),
+        ( -7.3, 4.7),
+        ( -7.3, 3.7),
+        ( -7.3, 2.9),
+        ( -6.9, 2.3),
+        ( -6.1, 1.7),
+        ( -5.0, 1.7),
+        ( -4.2, 1.7),
+    ),
+    'pt_9.38' : PolyLine([
+        (-12.3, 4.5),
+        (-10.9, 8.2),
+        ( -8.7, 8.2),
+        ( -7.2, 3.7),
+        ( -5.0, 3.7),
+        ( -3.5, 7.5),
+    ]).subdivide((4,3,6,3,4)).coords,
 }
 
 point_patterns = [
@@ -150,37 +187,99 @@ point_patterns = [
 
 point_ids = utils.hsorted(point_set.keys()) + point_patterns
 
+def interpolationCurve(Q, p, D, D0, D1, strat):
+    print(f"END TANGENTS: {D0} {D1}")
+    if p not in (2,3):
+        raise ValueError("Degree should be 2 or 3")
+    if strat == 'c':
+        if D0 is None or D1 is None:
+            D = akimTangents(Q) * PolyLine(Q).length()
+            if D0 is None:
+                D0 = D[0]
+            if D1 is None:
+                D1 = D[-1]
+        N = cubicSpline(Q, D0, D1)
+    elif strat == 'g':
+        if D0 is None or D1 is None:
+            _D = akimTangents(Q) * PolyLine(Q).length()
+            if D0 is None:
+                D0 = _D[0]
+            if D1 is None:
+                D1 = _D[-1]
+        N = globalInterpolationCurve(Q, degree=p, D=D, D0=D0, D1=D1)
+    else:
+        if D0 is not None or D1 is not None:
+            if D is None:
+                D = akimTangents(Q)
+            if D0 is not None:
+                D[0] = D0
+            if D1 is not None:
+                D[-1] = D1
+        if p == 3:
+           N = cubicInterpolate(Q, D)
+        elif p == 2:
+            N = quadraticInterpolate(Q, D)
+    return N
 
-def drawNurbs(points, degree, exp, t0=None, t1=None, Clear=False, show_control=False):
+
+def drawPoints(Q):
+    draw(Q, marksize=10, bbox='auto', view='front')
+    drawNumbers(Q, prefix='Q', gravity='ne')
+
+def drawNurbs(N, color, show_control):
+    print(N)
+    draw(N, color=color)
+    if show_control:
+        P = N.coords
+        draw(PolyLine(P))
+        drawNumbers(P, gravity='se')
+    zoomAll()
+
+
+color = 1
+
+def doit(points, degree, tangents, endtangents, t0, t1, strategy, tmult,
+         Clear=False, show_control=False):
+    """Show single curve with single point set"""
+    global color
     if Clear or show_control:
         clear()
+        color = 1
+    else:
+        color += 1
 
     print("Selected point set: %s" % points)
-    if points in point_set:
-        X = Coords(point_set[points])
+    Q = Coords(point_set.get(points, points))
+    degree = int(degree)
+    if len(Q) <= degree:
+        print(f"Skipping point set: {points}: not enough points ({len(Q)}) "
+              f"for degree {degree}")
+        return
+    drawPoints(Q)
+    if strategy != 'local':
+        tmult *= PolyLine(Q).length()
+    if tangents == 'none':
+        D = None
+    if tangents == 'akim':
+        D = akimTangents(Q) * tmult
+    elif tangents == 'avg':
+        D = PolyLine(Q).avgDirections() * tmult
     else:
-        X = pattern(points)
-    draw(X, marksize=10, bbox='auto', view='front')
-    drawNumbers(X, prefix='Q', trl=[0.02, 0.02, 0.])
-    t1 = None
-    N, u = globalInterpolationCurve(X, degree=degree, exp=exp, t0=t0, t1=t1, return_param=True)
-    print(N)
-    print(u)
-    draw(N, color=degree)
-    if show_control and degree > 1:
-        P = N.coords
-        draw(PolyLine(P), color=red)
-        drawNumbers(P, color=red)
+        D = None
+    if endtangents or strategy == 'classic':
+        D0 = at.checkArray(t0, (3,), 'f') * tmult
+        D1 = at.checkArray(t1, (3,), 'f') * tmult
+    else:
+        D0 = D1 = None
+    print(f"Strategy: {strategy}")
+    try:
+        N = interpolationCurve(Q, degree, D, D0, D1, strategy[0])
+        drawNurbs(N, color, show_control)
+    except ValueError as e:
+        print(e)
+
 
 dialog = None
-
-
-def clean_results(res):
-    print(res)
-    set_t0_t1 = res.pop('set_t0_t1', False)
-    if not set_t0_t1:
-        res['t0'] = res['t1'] = None
-    return res
 
 
 def close():
@@ -194,19 +293,33 @@ def close():
 
 def show():
     if dialog.validate():
-        res = clean_results(dialog.results)
-        drawNurbs(**res)
+        res = dialog.results
+        doit(**res)
 
-def showAll():
+def showAllPoints():
     if dialog.validate():
-        res = clean_results(dialog.results)
+        res = dialog.results
+        res['Clear'] = True
         for points in point_ids:
-            if len(points) <= res['degree']:
-                print(f"Skipping point set: {points}: {len(points) + 1}"
-                      f" points required for degree {res['degree']}")
-                continue
             res['points'] = points
-            drawNurbs(**res)
+            doit(**res)
+            sleep(1)
+
+def showAllStrats():
+    global color
+    color = 0
+    clear()
+    if dialog.validate():
+        res = dialog.results
+        res['show_control'] = False
+        for strategy, degree in (
+                ('local', 3), ('local', 2),
+                ('classic', 3),
+                ('global', 3), ('global', 2),
+                ):
+            res['strategy'] = strategy
+            res['degree'] = degree
+            doit(**res)
             sleep(1)
 
 
@@ -229,19 +342,27 @@ def run():
     ## Closing this dialog should release the script lock
     items=[
         _I('points', text='Point set', choices=point_ids),
-        _I('degree', 3),
-        _I('exp', 0.7),
-        _I('set_t0_t1', False, text = 'Set end tangents'),
+        _I('strategy', choices=['local', 'global', 'classic']),
+        _I('degree', itemtype='radio', choices=['3', '2']),
+        _I('tangents', choices=['akim', 'avg', 'none'],),
+        _I('endtangents', False, text='Set end tangents',),
         _I('t0', (1.,0.,0.), itemtype='point', text='Start tangent'),
         _I('t1', (1.,0.,0.), itemtype='point', text='End tangent'),
+        _I('tmult', 1., text='Tangent length multiplier'),
         _I('Clear', True),
         _I('show_control', False, text='Show control points'),
     ]
     dialog = Dialog(
         items=items, caption=_name, store=_name+'_ data',
-        enablers=(('set_t0_t1', True, 't0', 't1'),),
+        enablers=(('strategy', 'local', 'degree'),
+                  ('strategy', 'global', 'degree'),
+                  ('strategy', 'classic', 't0', 't1'),
+                  ('endtangents', True, 't0', 't1'),
+                  ),
         actions=[('Close', close), ('Clear', clear),
-                 ('Show All', showAll), ('Show', show)],
+                 ('Show All Point Sets', showAllPoints),
+                 ('Show All Strategies', showAllStrats),
+                 ('Show', show)],
         default='Show',
     )
     dialog.show(timeoutfunc=timeOut)
