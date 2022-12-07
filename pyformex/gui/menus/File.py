@@ -397,7 +397,7 @@ def uncompressProjectFile():
 
 ##################### handle script files ##########################
 
-def openScript(fn=None, exist=True, create=False):
+def openScript(fn=None, exist=False, create=False):
     """Open a pyFormex script and set it as the current script.
 
     If no filename is specified, a file selection dialog is started to select
@@ -405,12 +405,9 @@ def openScript(fn=None, exist=True, create=False):
 
     If the file exists and is a pyFormex script, it is set ready to execute.
 
-    If create is True, a default pyFormex script template will be written
-    to the file, overwriting the contents if the file existed. Then, the
-    script is loaded into the editor.
-
-    We encourage the use of createScript() to create new scripts and leave
-    openScript() to open existing scripts.
+    If the file is empty or create is True, a default pyFormex script
+    template will be written to the file, overwriting the contents if the
+    file existed. Then, the script is loaded into the editor.
     """
     if fn is not None:
         fn = Path(fn)
@@ -418,9 +415,12 @@ def openScript(fn=None, exist=True, create=False):
         mode='exist' if exist else 'file'
         fn = draw.askFilename(pf.cfg['curfile'], 'pyformex', mode=mode)
     if fn:
-        if create:
-            if not exist and fn.exists() and not draw.ack("The file %s already exists.\n Are you sure you want to overwrite it?" % fn):
+        if create and fn.exists() and fn.size > 0:
+            if not draw.ack(f"The file {fn} exists and is not empty.\n "
+                            f"Are you sure you want to overwrite it?"):
                 return None
+        create = create or not fn.exists() or fn.size == 0
+        if create:
             template = pf.cfg['scripttemplate']
             if template.exists():
                 template.copy(fn)
@@ -431,10 +431,6 @@ def openScript(fn=None, exist=True, create=False):
         if create:
             draw.editFile(fn)
     return fn
-
-
-def createScript(fn=None):
-    return openScript(fn, exist=False, create=True)
 
 
 def editApp(appname=None):
@@ -663,8 +659,7 @@ MenuData = (_('&File'), [
     (_('&Uncompress Project File'), uncompressProjectFile),
     ('---', None),
     (_('&Change workdir'), draw.askDirname),
-    (_('&Create new script'), createScript),
-    (_('&Open existing script'), openScript),
+    (_('&Open pyFormex script'), openScript),
     (_('&Edit current script/app'), editApp),
     (_('&Run current script/app'), draw.play),
     (_('&Reload and run current app'), draw.replay),
