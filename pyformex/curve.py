@@ -962,7 +962,9 @@ class Curve(Geometry):
     #       (until we have better line3/line4 drawing
     def actor(self, **kargs):
         """Create an actor to draw the Curve."""
-        return self.approx().toMesh().actor(**kargs)
+        G = self.approx().toMesh()
+        G.attrib(**self.attrib)
+        return G.actor(**kargs)
 
 
     def toNurbs(self):
