@@ -34,6 +34,7 @@ _status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve', 'mesh']
 _techniques = ['sweep', 'spiral']
+_name = 'SpiralSweep'
 
 import re
 import random
@@ -81,7 +82,7 @@ dialog_items = [
     _I('spiral3d', 0.0, text='Out of plane factor'),
     _I('spread', False, text='Spread points evenly along spiral'),
     _I('nwires', 1, text='Number of spirals'),
-    _G('sweep', text='Sweep Data', check=True, items= [
+    _G('sweep', text='Sweep Data', check=False, items= [
         _I('cross_section', choices=cross_choices,
             text='Shape of cross section'),
         _I('cross_rotate', 0.,
@@ -94,18 +95,7 @@ dialog_items = [
    ]
 
 
-def spiral(X, dir=[0, 1, 2], rfunc=lambda x: 1, zfunc=lambda x: 0):
-    """Perform a spiral transformation on a coordinate array"""
-    theta = X[..., dir[0]]
-    r = rfunc(theta) + X[..., dir[1]]
-    x = r * cos(theta)
-    y = r * sin(theta)
-    z = zfunc(theta) + X[..., dir[2]]
-    X = np.hstack([x, y, z]).reshape(X.shape)
-    return Coords(X)
-
-
-def drawSpiralCurves(PL, nwires, color1, color2=None):
+def drawSpiralCurve(PL, nwires, color1, color2=None):
     if color2 is None:
         color2 = color1
     # Convert to Formex, because that has a rosette() method
@@ -113,7 +103,7 @@ def drawSpiralCurves(PL, nwires, color1, color2=None):
     if nwires > 1:
         PL = PL.rosette(nwires, 360./nwires)
     draw(PL, color=color1)
-    draw(PL.points(), color=color2)
+    draw(PL.coords, color=color2, marksize=5, ontop=True)
 
 
 def createCrossSection():
@@ -127,29 +117,24 @@ def createCrossSection():
     return CS.toMesh()
 
 
-def createSpiralCurve(turns, nmod):
-    F = Formex(origin()).replic(nmod, 1., 0).scale(turns*2*pi/nmod)
+def createSpiralCurve(turns, nseg):
     a, b, c = coeffs
     rfunc_defs = {
         'constant':                   lambda x: a,
         'linear (Archimedes)':        lambda x: a + b*x,
         'quadratic':                  lambda x: a + b*x + c*x*x,
-        'exponential (equi-angular)': lambda x: a + b * exp(c*x),
+        'exponential (equi-angular)': lambda x: a + b * np.exp(c*x),
 #        'custom' :                    lambda x: a + b * sqrt(c*x),
     }
-
     rf = rfunc_defs[rfunc]
     if spiral3d:
         zf = lambda x: spiral3d * rf(x)
     else:
         zf = lambda x: 0.0
 
-    S = spiral(F.coords, [0, 1, 2], rf, zf)
-
-    PL = PolyLine(S[:, 0, :])
-
-    return PL
-
+    X = simple.grid1(nseg+1).scale(turns*2*pi/nseg)
+    Y = X.spiral((1,0,2), rfunc=rf, zfunc=zf, angle_spec=at.RAD)
+    return PolyLine(Y)
 
 
 def show():
@@ -160,22 +145,22 @@ def show():
     globals().update(dialog.results)
 
     PL = createSpiralCurve(turns, nmod)
-    drawSpiralCurves(PL, nwires, red, blue)
+    drawSpiralCurve(PL, nwires, red, blue)
 
     if spread:
         at = PL.atLength(PL.nparts)
         X = PL.pointsAt(at)
         PL = PolyLine(X)
         clear()
-        drawSpiralCurves(PL, nwires, blue, red)
+        drawSpiralCurve(PL, nwires, green, blue)
 
 
     if sweep:
 
         CS = createCrossSection()
         clear()
-        draw(CS)
-        return
+        #draw(CS)
+        #return
 
         draw(CS)
         wait()
@@ -219,8 +204,7 @@ def createDialog():
     global dialog
 
     # Create the dialog
-    dialog = Dialog(
-        caption = 'Sweep parameters',
+    dialog = Dialog(caption=_name, store=_name+'_ data',
         items = dialog_items,
         actions = [('Close', close), ('Show', show)],
         default = 'Show'

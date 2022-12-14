@@ -163,6 +163,24 @@ def regularGrid(x0, x1, nx, swapaxes=None):
     return ((x0 * jnd + x1 * ind) / nx).reshape(shape)
 
 
+def grid1(npts):
+    """Return a 1-D grid of points along the x-axis
+
+    Parameters
+    ----------
+    npts: int
+        Number of points
+
+    Returns
+    -------
+    Coords
+        A Coords with shape (npts, 3) containing npts points along
+        the x-axis at equal distance 1. The first point is at the
+        origin, the last point is at x=npts-1.
+    """
+    return Coords(np.arange(npts).reshape(-1,1))
+
+
 def point(x=0., y=0., z=0.):
     """Return a Formex which is a point, by default at the origin.
 

@@ -38,48 +38,33 @@ _techniques = ['transform', 'spiral']
 
 from pyformex.gui.draw import *
 
-def spiral(X, dir=[0, 1, 2], rfunc=lambda x: 1, zfunc=lambda x: 0):
-    """Perform a spiral transformation on a coordinate array"""
-    theta = X[..., dir[0]]
-    #print(theta)
-    r = rfunc(theta) + X[..., dir[1]]
-    x = r * cos(theta)
-    y = r * sin(theta)
-    z = zfunc(theta) + X[..., dir[2]]
-    X = np.hstack([x, y, z]).reshape(X.shape)
-    return Coords(X)
-
 def createLine(nseg, turns):
-    """Create a line along x-as with nseg segments and length nturns*2*pi"""
-    F = Formex(origin())     # a point at the origin
-    F = F.replicate(nseg+1)  # replicate nseg+1 times
-    s = turns*2*pi/nseg      # scale to get length = nturns * 2 * pi
-    F = F.scale(s)
-    return F
+    """Create a line along x-as with nseg segments and length nturns*360"""
+    return PolyLine(simple.grid1(nseg+1).scale(turns*2*pi/nseg))
 
 def createSpiral(nseg=100, turns=1., phi=30., alpha=70., c=0.):
-    F = createLine(nseg, turns)
+    X = simple.grid1(nseg+1).scale(turns*2*pi/nseg)
     a = at.tand(phi)
     b = at.tand(phi) / at.tand(alpha)
     zf = lambda x: c * np.exp(b*x)
     rf = lambda x: a * np.exp(b*x)
-    S = spiral(F.coords, [0, 1, 2], rf, zf)
-    PL = PolyLine(S[:, 0, :])
-    return PL
+    Y = X.spiral((1,0,2), rfunc=rf, zfunc=zf, angle_spec=at.RAD)
+    return PolyLine(Y)
 
 def run():
     linewidth(2)
     clear()
     flat()
     view('front')
-    F = createLine(10, 1.)
-    PL = createSpiral(10, 1.)
-    draw(origin())
-    draw(F, color=blue)
-    drawNumbers(F, color=blue)
-    draw(PL, color=red)
-    draw(PL.coords, color=red)
-    drawNumbers(PL.coords, color=red)
+    turns = 1.   # Number of turns of the spiral
+    nseg = 36    # number of segments over one turn
+    L = createLine(nseg, turns)
+    S = createSpiral(nseg, turns)
+    draw(L.coords, color=blue)
+    drawNumbers(L.coords, color=blue, gravity='se')
+    draw(S, color=red)
+    draw(S.coords, color=red)
+    drawNumbers(S.coords, color=red, gravity='ne')
     zoomAll()
 
 if __name__ == '__draw__':

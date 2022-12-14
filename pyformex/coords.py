@@ -2183,10 +2183,10 @@ class Coords(np.ndarray):
 
         """
         f = np.zeros_like(self)
-        theta = (scale[1]*angle_spec) * self[..., dir[1]]
+        theta = (scale[1] * angle_spec) * self[..., dir[1]]
         r = scale[0] * self[..., dir[0]]
-        f[..., 0] = r*np.cos(theta)
-        f[..., 1] = r*np.sin(theta)
+        f[..., 0] = r * np.cos(theta)
+        f[..., 1] = r * np.sin(theta)
         f[..., 2] = scale[2] * self[..., dir[2]]
         return f
 
@@ -2201,7 +2201,7 @@ class Coords(np.ndarray):
 
         Parameters
         ----------
-        (dir, scale, angle_spec): see :meth:`cylindrical`
+        dir, scale, angle_spec: see :meth:`cylindrical`
         rfunc: callable, optional
             Function r(theta) taking one, float parameter and returning a float.
             Like scale[0] it is multiplied with the provided r values before
@@ -2217,16 +2217,70 @@ class Coords(np.ndarray):
 
         """
         f = np.zeros_like(self)
-        theta = (scale[1]*angle_spec) * self[..., dir[1]]
-        r = scale[0] * rfunc(theta) * self[..., dir[0]]
+        theta = (scale[1] * angle_spec) * self[..., dir[1]]
+        r = scale[0] * self[..., dir[0]]
         if rfunc is not None:
             r *= rfunc(theta)
         f[..., 0] = r * np.cos(theta)
         f[..., 1] = r * np.sin(theta)
         f[..., 2] = scale[2] * self[..., dir[2]]
         if zfunc is not None:
-            f[..., 2] = zfunc(theta)
+            f[..., 2] *= zfunc(theta)
         return f
+
+
+    def spiral(self, dir=(0, 1, 2), scale=(1., 1., 1.),
+               rfunc=lambda t: 1+t/360, zfunc=lambda t: 0, angle_spec=at.DEG):
+        """Perform a spiral transformation
+
+        This is similar to :meth:`cylindrical` but allows the specification
+        of two functions defining extra transformation functions for the
+        r and z directions to produce spiral and helical geometries.
+
+        Parameters
+        ----------
+        dir, scale, angle_spec: see :meth:`cylindrical`
+        rfunc: callable, optional
+            Function r(theta) taking one float parameter and returning a float.
+            The values ``rfunc(theta)`` are added to the provided r. The theta
+            values are according to angle_spec.
+        zfunc: callable, optional
+            Function z(theta) taking one float parameter and returning a float.
+            The values ``rfunc(theta)`` are added to the provided z. The theta
+            values are according to angle_spec.
+
+        Notes
+        -----
+        The default rfunc converts points along the y-axis into an Archimedes
+        spiral.
+
+        Examples
+        --------
+        Create an Archimedes spiral with two turns and a point every 10 degrees
+
+        >>> from pyformex import simple
+        >>> nturns = 3   # how many full turns around the origin
+        >>> div = 10     # degrees between subsequent points
+        >>> nseg = nturns * 360 / div   # total number of divisions
+        >>> # create points along X axis
+        >>> X = simple.grid1(nseg+1).scale(nturns*360/nseg)
+        >>> Y = X.spiral(dir=(1,0,2))
+        >>> print(X[::360//div]) # print one point every turn
+        [[   0.    0.    0.]
+         [ 360.    0.    0.]
+         [ 720.    0.    0.]
+         [1080.    0.    0.]]
+        """
+        rtz = self[..., dir].scale(scale)
+        r, t, z = rtz.x, rtz.y, rtz.z
+        r = r + rfunc(t)
+        z = z + zfunc(t)
+        if angle_spec != 1.:
+            t *= angle_spec
+        x = r * np.cos(t)
+        y = r * np.sin(t)
+        self = np.stack([x, y, z], axis=-1)
+        return Coords(self)
 
 
     def toCylindrical(self, dir=(0, 1, 2), angle_spec=at.DEG):
