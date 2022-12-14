@@ -139,6 +139,8 @@ def ship_class(name, members=[], special=[], exclude=[]):
     ship(f"   .. autoclass:: {name}")
     if members:
         ship(f"      :members: {','.join(members)}")
+    else:
+        ship(f"      :members:")
     if special:
         ship(f"      :special-members: {','.join(special)}")
     if exclude:
