@@ -38,7 +38,7 @@ from pyformex import utils
 utils.External.require('tetgen')
 
 from pyformex import Path
-from pyformex.lazy import *
+from pyformex.core import *
 from pyformex.connectivity import Connectivity
 from pyformex.mesh import Mesh
 from pyformex.filewrite import *

@@ -42,7 +42,7 @@ from pyformex.geomtools import rotationAngle
 
 # TODO: these should be removed !!
 # Only thing to keep is maybe from pyformex.core import *
-from pyformex.lazy import *
+from pyformex.core import *
 from pyformex.gui.draw import *
 from pyformex.plugins.tools import *
 
@@ -420,7 +420,7 @@ def mergedSurface(*objects):
     return TriSurface()
 
 
-def drawPointLabels(points, labels=None, colors='range', color=black,
+def drawPointLabels(points, labels=None, colors='range', color=0,
                     prefix='', ontop=True, **kargs):
     """Draw a list of labels at specified points."""
     A = draw(points, bbox='last', view=None, color=color, opak=True,

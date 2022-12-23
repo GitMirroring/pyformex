@@ -32,7 +32,7 @@ import pyformex as pf
 from pyformex import utils
 from pyformex.gui import menu
 
-from pyformex.lazy import *
+from pyformex.core import *
 from pyformex.gui.draw import *
 
 

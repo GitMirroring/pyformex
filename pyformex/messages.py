@@ -80,11 +80,8 @@ warn_inertia_changed = "The Coords.inertia method has changed: it now returns an
 warn_inputcombo_onselect = "InputCombo: the use of onselect is deprecated. Use 'func' instead. It receives the InputItem as parameter."
 warn_Interaction_changed = "Class fe_abq.Interaction has been changed, only allowed parameters are name, friction, surfacebehavior, surfaceinteraction, extra (see doc)."
 lazy_deprecated = """\
-The script mode now defaults to 'strict' and 'lazy' mode is deprecated.
-This means that there is no longer an import of * from numpy and
-pyformex.arraytools. The modules are available with aliases 'np' and 'at'.
-While you can (still) change the mode in the Settings menu, you are encouraged
-to rather change your code and explicitely add the module name where needed.
+The deprecated lazy script mode has been removed. While you can still import the lazy module (and everything from it), it is better to fix your imports from numpy and pyformex.arraytools now and add a np. or at. prefix.
+The lazy module will be removed in future.
 """
 
 warn_mesh_extrude = "Mesh.extrude parameters have changed. The signature is now  extrude(div,dir,length) where length is the total extrusion length."

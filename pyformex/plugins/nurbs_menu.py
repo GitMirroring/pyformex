@@ -28,7 +28,6 @@
 """Nurbs menu
 
 """
-#from pyformex.lazy import *
 from pyformex.gui import menu
 
 from pyformex.plugins.draw2d import *

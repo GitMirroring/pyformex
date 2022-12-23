@@ -350,6 +350,11 @@ def import_direct(file):
     spec.loader.exec_module(module)
     return module
 
+def lazy_load(name):
+    if pf.options.lazy:
+        return import_lazy(name)
+    else:
+        return importlib.import_module(name)
 
 ################ pyFormex global variables and functions ###############
 

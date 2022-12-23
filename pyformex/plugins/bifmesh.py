@@ -31,7 +31,7 @@
 
 #from numpy import *
 from pyformex.trisurface import *
-from pyformex.lazy import *
+from pyformex.core import *
 from pyformex.simple import *
 from pyformex.connectivity import *
 from pyformex.curve import *

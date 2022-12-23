@@ -55,7 +55,8 @@ from pyformex.opengl import actors, decors, camera
 
 # Extra things that we want in the scripting language
 from pyformex.script import *
-from pyformex.lazy import *
+from pyformex.core import *
+from pyformex.colors import *
 from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
 from pyformex.gui.toolbar import timeout
 from pyformex.gui import image
@@ -2253,7 +2254,7 @@ def drawText(text, pos, **kargs):
 # This function should be completed
 def drawViewportAxes3D(pos, color=None):
     """Draw two viewport axes at a 3D position."""
-    A = actors.Mark((0, 200, 0), image, size=40, color=colors.red)
+    A = actors.Mark((0, 200, 0), image, size=40, color='red')
     drawActor(A)
     return A
 
@@ -2357,7 +2358,7 @@ def drawFreeEdges(M, color='black'):
     return draw(B, color=color, nolight=True)
 
 
-def drawImage(image, w=0, h=0, x=-1, y=-1, color=colors.white, ontop=False):
+def drawImage(image, w=0, h=0, x=-1, y=-1, color='white', ontop=False):
     """Draws an image as a viewport decoration.
 
     Parameters:

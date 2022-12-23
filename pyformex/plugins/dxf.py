@@ -31,7 +31,7 @@ in DXF format.
 """
 
 
-from pyformex.lazy import *
+from pyformex.core import *
 from pyformex import curve
 from pyformex import utils
 

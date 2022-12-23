@@ -48,7 +48,7 @@ class Objects():
 
     Examples
     --------
-    >>> from pyformex.lazy import Mesh, TriSurface
+    >>> from pyformex.core import Mesh, TriSurface
     >>> pf.PF.clear()
     >>> M = Mesh()
     >>> M1 = Mesh(eltype='tri3')

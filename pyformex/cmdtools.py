@@ -458,6 +458,7 @@ def _sanitize_config(cfg):
 
     # Delete settings
     for key in [
+        'scriptmode'
         'input/timeout',
         'filterwarnings',
         'render/ambient',

@@ -176,10 +176,10 @@ def settings():
         _I('autorun', text='Startup script', tooltip='This script will automatically be run at pyFormex startup'),
         _I('scriptdirs', text='Script Paths', tooltip='pyFormex will look for scripts in these directories', buttons=[('Edit', changeScriptDirs)]),
         _I('appdirs', text='Applicationt Paths', tooltip='pyFormex will look for applications in these directories', buttons=[('Edit', changeAppDirs)]),
-        _I('scriptmode', text='Script Mode', choices=['strict', 'lazy'],
-           itemtype='radio', spacer='r',
-           tooltip="'strict' imports numpy as np, arraytools as at "
-           "(recommended); 'lazy' imports everything (deprecated)"),
+        # _I('scriptmode', text='Script Mode', choices=['strict', 'lazy'],
+        #    itemtype='radio', spacer='r',
+        #    tooltip="'strict' imports numpy as np, arraytools as at "
+        #    "(recommended); 'lazy' imports everything (deprecated)"),
         _I('autoglobals', text='Auto Globals', tooltip='If checked, global Application variables of any Geometry type will automatically be copied to the pyFormex global variable dictionary (PF), and thus become available in the GUI'),
         _I('showapploaderrors', text='Show Application Load Error Traceback', tooltip='Show a traceback of exceptions occurring at Application Load time instead of just ignoring failing apps.'),
         _I('openlastproj', text="Reload last project on startup"),

@@ -270,6 +270,12 @@ def createParser():
         "bindings are available and use one of these.",
     )
     MO(
+        "--lazy",
+        action="store_true",
+        default=False,
+        help="Allow lazy loading of modules. This may improve startup time. It is a very experimental feature though.",
+    )
+    MO(
         "--testcamera",
         action="store_true",
         default=False,

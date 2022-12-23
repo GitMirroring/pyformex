@@ -3537,7 +3537,7 @@ def remesh_instant(S, *, infile=None, outfile=None, nplex=None, **kargs):
     with the original TriSurface and remeshed surface remain available.
     """
     utils.External.require('instant-meshes')
-    from pyformex.lazy import readGeometry
+    from pyformex.core import readGeometry
     if infile:
         infile = Path(infile)
     else:

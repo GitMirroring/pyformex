@@ -34,7 +34,7 @@ import pyformex as pf
 from pyformex import timer
 from pyformex.gui import menu
 from pyformex.gui import draw as gs
-from pyformex.lazy import Mesh
+from pyformex.mesh import Mesh
 from pyformex.gui.draw import *
 
 _name_ = 'mesh_menu_'

@@ -73,8 +73,8 @@ def Globals():
     # because pf.PF may contain keys that are not valid Python names
     g = {}
     g.update(globals())
-    from pyformex import lazy
-    g.update(lazy.__dict__)
+    from pyformex import core
+    g.update(core.__dict__)
     if pf.GUI:
         from pyformex.gui import draw
         g.update(draw.__dict__)
@@ -146,7 +146,7 @@ def listAll(clas=None, like=None, filtr=None, dic=None, sort=False):
 
     Examples
     --------
-    >>> from pyformex.lazy import Mesh, TriSurface
+    >>> from pyformex.core import Mesh, TriSurface
     >>> pf.PF.clear()
     >>> M = Mesh()
     >>> M1 = Mesh(eltype='tri3')

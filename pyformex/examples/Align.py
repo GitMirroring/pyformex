@@ -27,9 +27,7 @@
 """Align
 
 Create some objects and align them.
-
 """
-
 
 _status = 'checked'
 _level = 'beginner'
