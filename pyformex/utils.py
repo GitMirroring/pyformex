@@ -314,9 +314,11 @@ def resetWarningFilters():
 
 
 def warn(message, level=UserWarning, stacklevel=2, uplevel=0, data=None):
-    from pyformex import messages
-    messages._message_data = data
-    warnings.warn(message, level, stacklevel+uplevel)
+    import sys
+    if 'pytest' not in sys.modules:
+        from pyformex import messages
+        messages._message_data = data
+        warnings.warn(message, level, stacklevel+uplevel)
 
 
 def deprec(message, stacklevel=4, data=None):
