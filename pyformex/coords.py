@@ -800,7 +800,7 @@ class Coords(np.ndarray):
 
         """
         X0, X1 = self.bbox()
-        return X1-X0
+        return np.asarray(X1-X0)
 
 
     def maxsize(self):
@@ -930,7 +930,6 @@ class Coords(np.ndarray):
         """
         return at.minmax(self, axis=1)
 
-
     # Inertia
 
 
@@ -1038,6 +1037,40 @@ class Coords(np.ndarray):
         return self.toCS(self.principalCS()).sizes()
 
 
+    def dimensions(self, tol=1.e-5):
+        """Return the dimensionality of the Coords cloud.
+
+        The dimensionality is the number of principal sizes of the
+        point collection that are larger than some tolerance value.
+        This allows to easily test if points are collinear or
+        coplanar.
+
+        Parameters
+        ----------
+        tol: float
+            The treshold value to consider a dimension small.
+
+        Returns
+        -------
+        int (0..3)
+            The number of principal direction in which the dimension
+            is smaller than tol. This identifies the overall shape of
+            the Coords object: 0=point, 1=linear, 2=planar, 3=3D.
+
+        Examples
+        --------
+        >>> Coords('0...').dimensions()
+        0
+        >>> Coords('0557').dimensions()
+        1
+        >>> Coords('012').dimensions()
+        2
+        >>> Coords('012a').dimensions()
+        3
+        """
+        return (self.principalSizes() > tol).sum()
+
+
     def centralCS(self, mass=None):
         """Returns the central coordinate system of the Coords.
 
@@ -1065,7 +1098,6 @@ class Coords(np.ndarray):
         CoordSys: trl=[0.25  0.25  0.25]; rot=[[1.  0.  0.]
                                                [0.  1.  0.]
                                                [0.  0.  1.]]
-
         """
         from pyformex.coordsys import CoordSys
         C = self.reshape(-1, 3).average(wts=mass, axis=0)
