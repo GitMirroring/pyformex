@@ -45,7 +45,6 @@ import pyformex as pf
 ## parsing command line options
 ###############################
 
-
 def createParser():
     """Create a parser for the pyFormex command line.
 
@@ -54,11 +53,18 @@ def createParser():
     :class:`argparse.ArgumentParser`
         A parser for the pyFormex command line.
     """
+    about_pyformex = "More info on http://pyformex.org"
+    about_options = """
+All pyFormex options are available as long options.
+pyFormex options and arguments may be preceded with (short) options for the
+Python interpreter. --, -h or -c force the start of pyFormex options.
+Example: pyformex -v -- -v0 will pass -v to Python and -v0 to pyFormex.
+"""
     parser = argparse.ArgumentParser(
         prog=pf.__prog__,
         # usage = "%(prog)s [<options>] [ [ scriptname [scriptargs] ] ...]",
-        description=pf.Description,
-        epilog="More info on http://pyformex.org",
+        description=pf.Description + about_pyformex,
+        epilog=about_options,
         # formatter_class=argparse.ArgumentDefaultsHelpFormatter,
         add_help=False,  # Because we do not want to exit here on help!
     )
@@ -73,8 +79,7 @@ def createParser():
         parser.add_argument(*args, **kargs)
 
     MO(
-        '-v',
-        "--verbose",
+        "--verbose", '-v',
         action='store',
         type=int,
         default=2,
@@ -97,8 +102,7 @@ def createParser():
         show_default=False,
     )
     MO(
-        '-c',
-        "--script",
+        "--script", '-c',
         action="store",
         default=None,
         metavar='SCRIPT',
@@ -270,12 +274,6 @@ def createParser():
         "bindings are available and use one of these.",
     )
     MO(
-        "--lazy",
-        action="store_true",
-        default=False,
-        help="Allow lazy loading of modules. This may improve startup time. It is a very experimental feature though.",
-    )
-    MO(
         "--testcamera",
         action="store_true",
         default=False,
@@ -424,8 +422,7 @@ def createParser():
         show_default=False,
     )
     MO(
-        "--help",
-        '-h',
+        "--help", '-h',
         action="store_true",
         default=False,
         help="Show this help message and exit",

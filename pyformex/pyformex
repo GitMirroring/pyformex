@@ -45,33 +45,31 @@ EOF
 # Process command line arguments
 #
 
-OPTIND=1
-ECHO=":"    # do nothing command
-OPTIONS=    # no extra options
+ECHO=":"   # do nothing command (implements -D option)
 PYTHON=${PYTHON:-python3}     # Python interpreter to use
-
-while true; do
+PYOPTS=    # Python interpreter options
+while [ "${1::1}" = "-" ]; do
     case $1 in
+	-- ) shift; break ;;
+	--* | -h | -c | -m ) break ;;
 	-D ) ECHO="echo" ;;
-	-W ) OPTIONS="-Wd" ;;
-	* ) break ;;
+	* ) PYOPTS="$PYOPTS $1" ;;
     esac
     shift
 done
 
 script=$(readlink -f $0)
 scriptdir=$(dirname $script)
+PYVER=$($PYTHON -V | sed 's/.* //')
 
-$ECHO "Shell: $0"
+$ECHO "Script: $0"
 $ECHO "Pid: $$"
 $ECHO "Cmd: $(cat /proc/$$/cmdline | tr '\000' ' ')"
 $ECHO "pyFormex start script: $script"
-$ECHO "Arguments: $@"
-
-
-PYVER=$($PYTHON -V | sed 's/.* //')
 $ECHO "Python interpreter: $PYTHON"
 $ECHO "Python version: $PYVER"
+$ECHO "Python options: $PYOPTS"
+$ECHO "pyFormex args: $@"
 
 # Lowest Python version accepting syntax
 REQVER='3.7.0'
@@ -88,14 +86,14 @@ fi
 
 if [ -f "$scriptdir/__main__.py" ]; then
     $ECHO "Running from source tree (development mode)"
-    set exec $PYTHON $OPTIONS $scriptdir/__main__.py "$script" "$@"
+    set exec $PYTHON $PYOPTS $scriptdir/__main__.py "$script" "$@"
 elif [ -f "pyformex/__init__.py" ]; then
     $ECHO "Invalid installation type. Try to run the command from"
     $ECHO "another directory."
     exit 1
 else
     $ECHO "Running from an installation"
-    set exec $PYTHON $OPTIONS -s -m pyformex "$script" "$@"
+    set exec $PYTHON $PYOPTS -s -m pyformex "$script" "$@"
 fi
 if [ "$ECHO" = "echo" ]; then
     printf 'Executing command:\n'
