@@ -35,6 +35,7 @@ startup script.
 """
 import sys
 import os
+import warnings
 from inspect import cleandoc as dedent
 
 import pyformex as pf
@@ -140,7 +141,6 @@ def loadUserConfig():  # noqa: C901
     pf.cfg = Config(default=pf.prefcfg)
 
     # Fix incompatible changes in configuration
-    from pyformex.cmdtools import _sanitize_config
     _sanitize_config(pf.prefcfg)
 
     # Make sure we have a writeable tmpdir
@@ -156,6 +156,179 @@ def loadUserConfig():  # noqa: C901
 I could not find a writable path for temporary files.
 You can specify one with the --tmpdir option of the pyformex command.
 """)
+
+
+def _sanitize_warnings_filters(c):
+    """Sanitize the 'warnings/filters' setting.
+
+    The setting should be a set (to avoid doubles) and not contain
+    DeprecationWarnings.
+    Returns the corrected setting, possibly None.
+    """
+    if isinstance(c, set):
+        # Accept as is
+        pass
+    elif isinstance(c, list):
+        # Remove the obsolete filters
+        c = set(f for f in c if isinstance(f, tuple) and
+                not (len(f) > 2 and f[2] == 'D'))
+    else:
+        # Remove the setting
+        c = None
+    return c
+
+
+def _sanitize_config(cfg):
+    """Apply incompatible changes in the configuration
+
+    cfg is the user configuration that is to be saved.
+    """
+    from pyformex import Path
+    # Safety checks
+    # Warning filters
+    if 'warnings' in cfg and 'filters' in cfg['warnings']:
+        # We need to check if the cfg really owns the setting
+        pf.debug('Sanitizing settings', pf.DEBUG.CONFIG)
+        c = _sanitize_warnings_filters(cfg['warnings/filters'])
+        cfg['warnings/filters'] = c
+
+    # Path required
+    for p in ('workdir', ):
+        if p in cfg and not isinstance(cfg[p], Path):
+            cfg[p] = Path(p)
+
+    # Adhoc changes
+    if cfg['gui/plugins'] is not None:
+        cfg['gui/pluginmenus'] = [
+            p.split('_')[0].capitalize() for p in cfg['gui/plugins']]
+        del cfg['gui/plugins']
+
+    if isinstance(cfg['gui/dynazoom'], str):
+        cfg['gui/dynazoom'] = [cfg['gui/dynazoom'], '']
+
+    for i in range(8):
+        t = f"render/light{i}"
+        try:
+            cfg[t] = dict(cfg[t])
+        except Exception:
+            pass
+
+    for d in ['scriptdirs', 'appdirs']:
+        if d in cfg:
+            scriptdirs = []
+            for i in cfg[d]:
+                if i[1] == '' or Path(i[1]).is_dir():
+                    scriptdirs.append(tuple(i))
+                elif i[0] == '' or Path(i[0]).is_dir():
+                    scriptdirs.append((i[1], i[0]))
+            cfg[d] = scriptdirs
+
+    # Rename settings
+    for old, new in [
+        ('history', 'gui/scripthistory'),
+        ('gui/history', 'gui/scripthistory'),
+        ('raiseapploadexc', 'showapploaderrors'),
+        ('webgl/xtkscript', 'webgl/script'),
+    ]:
+        if old in cfg:
+            if new not in cfg:
+                cfg[new] = cfg[old]
+            del cfg[old]
+
+    # Delete settings
+    for key in [
+        'scriptmode'
+        'input/timeout',
+        'filterwarnings',
+        'render/ambient',
+        'render/diffuse',
+        'render/specular',
+        'render/emission',
+        'render/material',
+        'canvas/propcolors',
+        'Save changes',
+        'canvas/bgmode',
+        'canvas/bgcolor2',
+        '_save_',
+    ]:
+        if key in cfg:
+            print(f"DELETING CONFIG VARIABLE {key}")
+            del cfg[key]
+
+
+def savePreferences():
+    """Save the preferences.
+
+    The name of the preferences file is determined at startup from
+    the configuration files, and saved in ``pyformex.preffile``.
+    If a local preferences file was read, it will be saved there.
+    Otherwise, it will be saved as the user preferences, possibly
+    creating that file.
+    If ``pyformex.preffile`` is None, preferences are not saved.
+    """
+    pf.debug(f"savePreferences to: {pf.preffile}", pf.DEBUG.CONFIG)
+    if pf.preffile is None:
+        return
+
+    # Create the user conf dir
+    pf.preffile.parent.mkdir(parents=True, exist_ok=True)
+
+    # Do not store the refcfg warning filters: we add them on startup
+    a = set(pf.prefcfg['warnings/filters'])
+    b = set(pf.refcfg['warnings/filters'])
+    pf.prefcfg['warnings/filters'] = a-b
+
+    # Currently erroroneously processed, therefore not saved
+    del pf.prefcfg['render/light0']
+    del pf.prefcfg['render/light1']
+    del pf.prefcfg['render/light2']
+    del pf.prefcfg['render/light3']
+
+    pf.debug("=" * 60, pf.DEBUG.CONFIG)
+    pf.debug(f"!!!Saving config:\n{pf.prefcfg}", pf.DEBUG.CONFIG)
+
+    try:
+        pf.debug(f"Saving preferences to file {pf.preffile}", pf.DEBUG.CONFIG)
+        pf.prefcfg.write(pf.preffile)
+        res = "Saved"
+    except Exception:
+        res = "Could not save"
+        raise
+    pf.debug(f"{res} preferences to file {pf.preffile}", pf.DEBUG.CONFIG)
+    return res == "Saved"
+
+
+def activateWarningFilters():
+    """Activate the warning filters
+
+    First time activation of the warning filters and customized
+    warning formatting.
+    """
+    from pyformex import utils
+    utils.resetWarningFilters()
+
+    def _format_warning(message, category, filename, lineno, line=None):
+        """Replace the default warnings.formatwarning
+
+        This allows the warnings being called using a simple mnemonic
+        string. The full message is then found from the message module.
+        """
+        from pyformex import messages
+        message = messages.getMessage(message)
+        message = f"""..
+
+pyFormex Warning
+================
+{message}
+
+{category.__name__} called from: {filename} line: {lineno}
+"""
+        if line:
+            message += f"{line}\n"
+        return message
+
+    if pf.cfg['warnings/nice']:
+        warnings.formatwarning = _format_warning
 
 
 ###########################  main  ################################
@@ -321,7 +494,6 @@ def run(args=[]):  # noqa: C901
     ## Process options that override the config ##
 
     from pyformex import software, utils
-    from pyformex.cmdtools import savePreferences
 
     # Config settings that are overridden by the matching option
     config_option = {
@@ -353,7 +525,6 @@ def run(args=[]):  # noqa: C901
     from pyformex import lib  # noqa: F401
 
     ## Activate the warning filters
-    from pyformex.cmdtools import activateWarningFilters
     activateWarningFilters()
 
     # Make sure pf.PF is a Project

@@ -27,7 +27,6 @@
 """Functions for the Pref menu.
 
 """
-
 from gettext import gettext as _
 
 import pyformex as pf
@@ -35,7 +34,7 @@ from pyformex import utils
 from pyformex import gui
 from pyformex import plugins
 from pyformex.gui import widgets, toolbar, draw
-from pyformex.cmdtools import savePreferences
+from pyformex.main import savePreferences
 from pyformex.gui.draw import _I, _G, _C, _T
 
 
