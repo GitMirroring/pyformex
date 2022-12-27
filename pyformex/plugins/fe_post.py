@@ -29,7 +29,7 @@
 
 """
 import re
-
+import datetime
 import numpy as np
 
 import pyformex as pf
@@ -87,7 +87,7 @@ class FeResult():
         self.name = name
         self.datasize = datasize.copy()
         self.about = {'creator': pf.Version(),
-                      'created': pf.StartTime,
+                      'created': datetime.datetime.now(),
                       }
         self.modeldone = False
         self.labels = {}

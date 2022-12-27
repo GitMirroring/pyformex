@@ -31,11 +31,13 @@ This module initializes the pyFormex global variables and
 defines a few essential functions.
 It is the very first thing that is loaded when starting pyFormex.
 """
+import datetime
+start_time = datetime.datetime.now()
+
 import sys
 import importlib
 import importlib.machinery
 import importlib.util
-import datetime
 import logging
 import logging.config
 from getpass import getuser
@@ -64,8 +66,6 @@ def fullVersion():
         return f"{Version()} ({__revision__}) DEVELOPMENT VERSION"
 
 
-# set start date/time
-StartTime = datetime.datetime.now()
 startup_warnings = []
 started = False
 

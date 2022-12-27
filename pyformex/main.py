@@ -612,6 +612,7 @@ def run(args=[]):  # noqa: C901
         res = guimain.runGUI()
 
         # Save the preferences that have changed
+        pf.debug("Saving preferences", pf.DEBUG.INFO)
         if not savePreferences():
             print("!!! Preferences could not be saved !!!")
 
@@ -624,9 +625,11 @@ def run(args=[]):  # noqa: C901
         shell.interact()
 
     # Exit
+    pf.debug("Running exit functions", pf.DEBUG.INFO)
     for func in pf.on_exit:
         func()
     pf.logger.info(f"{pf.fullVersion()} exit with status {res}")
+    pf.debug(f"Exiting main with code {res}", pf.DEBUG.INFO)
 
     return res
 

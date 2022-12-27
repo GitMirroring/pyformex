@@ -33,6 +33,7 @@ and starting the pyFormex GUI.
 import sys
 import os
 import importlib
+import datetime
 import types
 import warnings
 
@@ -1708,6 +1709,8 @@ def runGUI():
             pass
 
     pf.debug("Start main loop", pf.DEBUG.INFO)
+    now = datetime.datetime.now()
+    pf.verbose(2, f"GUI startup time = {now - pf.start_time}")
     res = pf.app.exec_()
     pf.debug("Exit main loop with value %s" % res, pf.DEBUG.INFO)
     return res

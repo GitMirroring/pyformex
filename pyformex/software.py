@@ -394,7 +394,7 @@ class Module(Software):
 
     register = dict()
 
-    def __init__(self, name, modname=None, attr=None):
+    def __init__(self, name, modname=None, attr=None, lazy=False):
         """Create a registered Python module detection rule"""
         super().__init__(name)
         if modname is None:
@@ -403,6 +403,7 @@ class Module(Software):
             attr = '__version__'   # many packages use this
         self.name = modname
         self.attr = attr
+        self.lazy = lazy
 
 
     def detect(self, fatal=False, quiet=False):
@@ -429,6 +430,11 @@ class Module(Software):
         As a side effect, the detected version string is stored for later
         reuse. Thus subsequent tests will not try to re-detect.
         """
+        import pyformex._lazy_loader as lazy
+        if self.lazy:
+            version = self.lazy
+            super().detect(version, fatal)
+            return version
         try:
             pf.debug(self.name, pf.DEBUG.DETECT)
             m = importlib.import_module(self.name)

@@ -36,7 +36,6 @@ import numpy as np
 import pyformex as pf
 from pyformex import Path
 from pyformex import utils
-from pyformex import freetype as ft
 from pyformex import arraytools as at
 from pyformex.coords import Coords
 from pyformex.formex import Formex
@@ -105,7 +104,7 @@ class FontTexture(Texture):
 
     def generateFromFont(self, filename, size, save=False):
         """Initialize a FontTexture"""
-
+        from pyformex import freetype as ft   # lazy loading
         pf.debug("Creating FontTexture(%s) in size %s" % (filename, size), pf.DEBUG.FONT)
         # Load font  and check it is monospace
         face = ft.Face(str(filename))

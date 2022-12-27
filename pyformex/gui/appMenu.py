@@ -387,7 +387,7 @@ class AppMenu(menu.Menu):
 
         self.files = files
 
-        pf.debug("Found %ss in %s\n%s" % (self.mode.capitalize(), self.dir, self.files), pf.DEBUG.INFO)
+        pf.debug("Found %ss in %s\n%s" % (self.mode.capitalize(), self.dir, self.files), pf.DEBUG.APPS)
 
         self.my_actions = [self.insert_action(str(f)) for f in self.files]
         self.triggered.connect(self.run)
