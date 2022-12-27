@@ -29,6 +29,7 @@
 
 """
 from pyformex.gui import menu
+from pyformex.gui.draw import _I
 
 from pyformex.plugins.draw2d import *
 from pyformex.plugins.objects import *
