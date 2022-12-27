@@ -224,33 +224,34 @@ def _sanitize_config(cfg):
             cfg[d] = scriptdirs
 
     # Rename settings
-    for old, new in [
-        ('history', 'gui/scripthistory'),
-        ('gui/history', 'gui/scripthistory'),
-        ('raiseapploadexc', 'showapploaderrors'),
-        ('webgl/xtkscript', 'webgl/script'),
-    ]:
+    for old, new in (
+            ('history', 'gui/scripthistory'),
+            ('gui/history', 'gui/scripthistory'),
+            ('raiseapploadexc', 'showapploaderrors'),
+            ('webgl/xtkscript', 'webgl/script'),
+    ):
         if old in cfg:
             if new not in cfg:
                 cfg[new] = cfg[old]
             del cfg[old]
 
     # Delete settings
-    for key in [
-        'scriptmode'
-        'input/timeout',
-        'filterwarnings',
-        'render/ambient',
-        'render/diffuse',
-        'render/specular',
-        'render/emission',
-        'render/material',
-        'canvas/propcolors',
-        'Save changes',
-        'canvas/bgmode',
-        'canvas/bgcolor2',
-        '_save_',
-    ]:
+    for key in (
+            'scriptmode',
+            'gui/console',
+            'input/timeout',
+            'filterwarnings',
+            'render/ambient',
+            'render/diffuse',
+            'render/specular',
+            'render/emission',
+            'render/material',
+            'canvas/propcolors',
+            'Save changes',
+            'canvas/bgmode',
+            'canvas/bgcolor2',
+            '_save_',
+    ):
         if key in cfg:
             print(f"DELETING CONFIG VARIABLE {key}")
             del cfg[key]
@@ -547,6 +548,12 @@ def run(args=[]):  # noqa: C901
         #   first remaining argument is a pyFormex script.
         pf.options.gui = not (pf.options.script or (
             len(args) > 0 and utils.is_pyFormex(args[0])))
+
+    # Create the interpreter
+    import code
+    from pyformex import script
+    pf.interpreter = code.InteractiveInterpreter(script.Globals())
+
     # Start the GUI if needed (should be done after the config is set)
     if pf.options.gui:
         if pf.options.mesa:

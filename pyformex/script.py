@@ -356,8 +356,8 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
                          pf.DEBUG.SCRIPT)
 
         if pf.cfg['autoglobals']:
-            if pf.console:
-                g = pf.console.interpreter.locals
+            if pf.GUI and pf.GUI.console:
+                g = pf.GUI.console.interpreter.locals
             autoExport(g)
         scriptRelease('__auto/script__')  # release the lock
         if pf.GUI:
@@ -399,7 +399,7 @@ def runScript(fn, argv=[]):
     msg = f"Running script ({fn})"
     if pf.GUI:
         pf.GUI.scripthistory.add(str(fn))
-        pf.GUI.board.write(msg+'\n', color='red')
+        pf.GUI.console.write(msg+'\n', color='red')
     else:
         print(msg)
     pf.debug(f"  Executing with arguments: {argv}", pf.DEBUG.SCRIPT)
@@ -411,7 +411,7 @@ def runScript(fn, argv=[]):
         res = playScript(fn.read_text(), fn, fn, argv, encoding)
     msg = f"Finished script {fn} in {t.lastread} seconds"
     if pf.GUI:
-        pf.GUI.board.write(msg+'\n', color='red')
+        pf.GUI.console.write(msg+'\n', color='red')
     else:
         print(msg)
     pf.debug(f"  Arguments left after execution: {argv}", pf.DEBUG.SCRIPT)
@@ -515,7 +515,7 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
     if pf.GUI:
         pf.GUI.startRun()
         pf.GUI.apphistory.add(appname)
-        pf.GUI.board.write(msg+'\n', color='green')
+        pf.GUI.console.write(msg+'\n', color='green')
     else:
         print(msg)
     pf.debug(f"  Passing arguments: {argv}", pf.DEBUG.SCRIPT)
@@ -542,7 +542,7 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
     pf.debug(f"  Arguments left after execution: {argv}", pf.DEBUG.SCRIPT)
     msg = f"Finished {appname} in {t.lastread} seconds"
     if pf.GUI:
-        pf.GUI.board.write(msg+'\n', color='green')
+        pf.GUI.console.write(msg+'\n', color='green')
     else:
         print(msg)
     return res
@@ -905,20 +905,16 @@ def runtime():
 
 
 def startGui(args=[]):
-    """Start the gui"""
+    """Start the gui
+
+    This can be used to start the gui when pyFormex was loaded from
+    a Python shell.
+    """
     if pf.GUI is None:
         pf.debug("Starting the pyFormex GUI", pf.DEBUG.GUI)
         from pyformex.gui import guimain
         if guimain.startGUI(args) == 0:
             guimain.runGUI()
 
-
-def create_interpreter():
-    import code
-    pf.interpreter = code.InteractiveInterpreter(Globals())
-
-
-# Always create an interpreter
-create_interpreter()
 
 #### End

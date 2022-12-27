@@ -164,7 +164,7 @@ dooze = 0.0
 rst2html = True      # rst text is converted to html for nice display
 
 interpreter = ''     # set to 'Python' or 'IPython' to add interactive console
-console = 'b'        # 'b' is board, 'c' is console, 'bc' is both
+console = 'n'        # 'n' is now the only option
 
 menu = ['File', 'Settings', 'Viewport', 'Camera', 'Actions', 'Globals', 'Help']
 

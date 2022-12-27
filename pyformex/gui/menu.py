@@ -336,8 +336,6 @@ class Menu(BaseMenu, QtWidgets.QMenu):
         else:
             if tearoff:
                 print("TEAR OFF menus are experimental")
-                #print("TEAR OFF menus currently not implemented")
-                #tearoff = False
             self.setTearOffEnabled(tearoff)
         self.done = False
 

@@ -638,7 +638,7 @@ def printMessage(s, **kargs):
     """
     if logfile is not None:
         logfile.write(str(s)+'\n')
-    pf.GUI.board.write(str(s)+'\n', **kargs)
+    pf.GUI.console.write(str(s)+'\n', **kargs)
     pf.GUI.update()
     pf.app.processEvents()
 

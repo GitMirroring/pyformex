@@ -73,11 +73,11 @@ def openLogFile():
 def saveBoard():
     fn = draw.askFilename(filter=['*.txt', '*'])
     if fn:
-        pf.GUI.board.save(fn)
+        pf.GUI.console.save(fn)
 
 
 def clearBoard():
-    pf.GUI.board.clear()
+    pf.GUI.console.clear()
 
 
 def unloadCurrentApp():

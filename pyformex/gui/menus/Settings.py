@@ -121,7 +121,7 @@ def settings():
     dia = None
     _actionbuttons = ['play', 'rerun', 'step', 'continue', 'stop', 'edit', 'info']
 
-    gui_console_options = {'b': 'Message board only', 'c': 'Console only', 'bc': 'Message board and Console'}
+    # gui_console_options = {'n': 'New PyConsole (default)', 'b': 'Message board only', 'c': 'Console only', 'bc': 'Message board and Console'}
 
     def close():
         dia.close()
@@ -134,7 +134,7 @@ def settings():
         dia.close()
         res['_save_'] = save
         ok_plugins = utils.subDict(res, '_plugins/')
-        res['gui/console'] = utils.inverseDict(gui_console_options)[res['gui/console']]
+        # res['gui/console'] = utils.inverseDict(gui_console_options)[res['gui/console']]
         res['gui/pluginmenus'] = [p for p in ok_plugins if ok_plugins[p]]
         res['gui/actionbuttons'] = [t for t in _actionbuttons if res['_gui/%sbutton'%t]]
         if res['webgl/script'] == 'custom':
@@ -216,7 +216,7 @@ def settings():
         _I('_gui/%sbutton'%t, t in pf.cfg['gui/actionbuttons'], text="%s Button" % t.capitalize()) for t in _actionbuttons
         ]
     gui_options1 = [
-        _I('gui/console', gui_console_options[pf.cfg['gui/console']], choices=list(gui_console_options.values()), text="Board"),
+        # _I('gui/console', gui_console_options[pf.cfg['gui/console']], choices=list(gui_console_options.values()), text="Console"),
         _I('gui/redirect', pf.cfg['gui/redirect']),
         _I('gui/coordsbox'),
         _I('gui/shrinkbutton', pf.cfg['gui/shrinkbutton']),
@@ -611,21 +611,6 @@ def setDebug():
         pf.options.debuglevel = debug
 
 
-# def setOptions():
-#     print(pf
-#     options = ['redirect', 'debuglevel', 'rst2html']
-#     options = [o for o in options if hasattr(pf.options, o)]
-#     items = [_I(o, getattr(pf.options, o)) for o in options]
-#     res = draw.askItems(items)
-#     if res:
-#         print(res)
-#         for o in options:
-#             setattr(pf.options, o, res[o])
-#             print("Options: %s" % pf.options)
-#             if o == 'redirect':
-#                 pf.GUI.board.redirect(pf.options.redirect)
-
-
 def resetWarnings():
     """Reset the warning filters to the default."""
     if draw.showWarning('This will remove all your warning filters and return them to factory defaults. This may only become effective in your next session.', actions=['Cancel', 'OK']) == 'OK':
@@ -648,8 +633,8 @@ def resetFactory():
 
 # Functions defined to delay binding
 
-def updateConsole():
-    pf.GUI.createConsole(pf.cfg['gui/console'])
+# def updateConsole():
+#     pf.GUI.createConsole(pf.cfg['gui/console'])
 
 def updateDefViews():
     pf.GUI.setViewButtons(pf.cfg['gui/frontview'])
@@ -695,8 +680,8 @@ def updateQtBindings():
 # This sets the functions that should be called when a setting has changed
 _activate_settings = {
     'gui/bindings': updateQtBindings,
-#    'gui/interpreter':updateInterpreter,
-    'gui/console': updateConsole,
+    # 'gui/interpreter':updateInterpreter,
+    # 'gui/console': updateConsole,
     'gui/coordsbox': coordsbox,
     'gui/frontview': updateDefViews,
     'gui/timeoutbutton': timeoutbutton,
