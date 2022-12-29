@@ -151,17 +151,18 @@ Example: pyformex -v -- -v0 will pass -v to Python and -v0 to pyFormex.
     )
     MO(
         "--redirect",
-        action="store_true",
-        default=None,
-        help="Redirect standard output to the message board "
-        "(ignored with --nogui)",
+        action="store",
+        default='oe',
+        help="Override the 'gui/redirect' configuration setting."
+        " Value should be one of 'oe', 'o', 'e' or ''.",
         show_default=False,
     )
     MO(
         "--noredirect",
-        action="store_false",
+        action="store_const", const='',
         dest="redirect",
-        help="Do not redirect standard output to the message board.",
+        help="Do not redirect standard and error output to the embedded Python"
+        " console.",
         show_default=False,
     )
     MO(

@@ -355,7 +355,7 @@ def import_direct(file):
 # The GUI parts
 app_started = False
 interactive = False
-app = None  # the Qapplication
+app = None  # the QApplication
 GUI = None  # the GUI QMainWindow
 canvas = None  # the OpenGL Drawing widget controlled by the running script
 console = None  # alternate Python console
@@ -383,8 +383,14 @@ scriptlock = set()
 scriptMode = None
 
 # define default of warning and error
-warning = print
-error = print
+
+def print_err(*args, **kargs):
+    """Print to stderr"""
+    file = kargs.pop('file', sys.stderr)
+    print(*args, **kargs, file=file)
+
+warning = print_err
+error = print_err
 
 
 def _busy(state=True):

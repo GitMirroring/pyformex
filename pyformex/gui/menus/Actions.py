@@ -70,16 +70,6 @@ def openLogFile():
         draw.logfile = open(fn, 'w')
 
 
-def saveBoard():
-    fn = draw.askFilename(filter=['*.txt', '*'])
-    if fn:
-        pf.GUI.console.save(fn)
-
-
-def clearBoard():
-    pf.GUI.console.clear()
-
-
 def unloadCurrentApp():
     appname = pf.cfg['curfile']
     from pyformex import apps
@@ -103,6 +93,33 @@ def printLastCommand():
     print('=' * 50)
 
 
+def saveBoard():
+    extra = [draw._I('contents', choices=['all', 'commands', 'output'])]
+    res = draw.askFile(filter=['*.txt', '*'], extra=extra)
+    if res:
+        pf.GUI.console.save(res['filename'], res['contents'])
+
+
+def clearBoard():
+    pf.GUI.console.clear()
+
+
+def toggleConsole(onoff=None):
+    if pf.GUI.console:
+        if onoff is None:
+            onoff = not pf.GUI.console.isVisible()
+        pf.GUI.console.setVisible(onoff)
+        pf.GUI.update()
+
+
+def toggleConsoleInput(onoff=None):
+    if pf.GUI.console:
+        if onoff is None:
+            onoff = not pf.GUI.console.inpedit.isVisible()
+        pf.GUI.console.promptdisp.setVisible(onoff)
+        pf.GUI.console.inpedit.setVisible(onoff)
+
+
 MenuData = (_('&Actions'), [
     (_('&Play'), draw.play),
     (_('&Rerun'), draw.replay),
@@ -110,15 +127,19 @@ MenuData = (_('&Actions'), [
     (_('&Continue'), draw.fforward),
     (_('&Stop'), draw.raiseExit),
     ("---", None),
-    (_('&App Info'), draw.showDoc),
+    (_('&App/Script'), [
+        (_('&Show App Info'), draw.showDoc),
+        (_('&Unload Current App'), unloadCurrentApp),
+        (_('&Force Finish Script'), script.force_finish),
+        ]),
+    (_('&Console'), [
+        (_('&Save Message Board'), saveBoard),
+        (_('&Clear Message Board'), clearBoard),
+        (_('&Toggle Console'), toggleConsole),
+        (_('&Toggle Input Area'), toggleConsoleInput),
+        ]),
     ("---", None),
-    ## (_('&Reset Picking Mode'),resetPick),
-    (_('&Reset GUI'), draw.resetGUI),
-    (_('&Force Finish Script'), script.force_finish),
-    (_('&Unload Current App'), unloadCurrentApp),
     ## (_('&Execute single statement'),command),
-    (_('&Save Message Board'), saveBoard),
-    (_('&Clear Message Board'), clearBoard),
     (_('&Open Log File'), openLogFile),
     (_('&Close Log File'), closeLogFile),
     (_('&Print Config'), script.printConfig),
@@ -130,10 +151,12 @@ MenuData = (_('&Actions'), [
     (_('&Print Bbox'), draw.printbbox),
     (_('&Print Viewport Settings'), draw.printviewportsettings),
     (_('&Print Window Geometry'), printwindow),
+    ## (_('&Reset Picking Mode'),resetPick),
     (_('&Save Geometry'), saveGeometry),
     (_('&Restore Geometry'), restoreGeometry),
     (_('&Toggle Input Timeout'), toolbar.timeout),
-    ])
+    (_('&Reset GUI'), draw.resetGUI),
+   ])
 
 
 # End

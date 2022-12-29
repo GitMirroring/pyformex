@@ -398,14 +398,6 @@ class Gui(QtWidgets.QMainWindow):
         pf.debug('Set Curdir', pf.DEBUG.GUI)
         self.setcurdir()
 
-        # redirect standard/error output if option set
-        # we should redirect HERE if we could, but we do it later.
-        #
-        # TODO: we should redirect it to a buffer and
-        # wait until GUI shown, then show in board
-        # else show on stdout/err
-        # self.board.redirect(pf.cfg['gui/redirect'])
-
         if pf.DEBUG.GUI in pf.options.debuglevel:
             s = sizeReport(self, 'DEBUG: Main:') + \
                 sizeReport(self.central, 'DEBUG: Canvas:') + \
@@ -507,11 +499,9 @@ class Gui(QtWidgets.QMainWindow):
         if self.console is None:
             from pyformex.gui import pyconsole
             self.console = pyconsole.PyConsole(
-                interpreter=pf.interpreter, parent=self)
+                context=pf.interpreter, parent=self)
             self.splitter.addWidget(self.console)
             self.console.setFocus()
-            if pf.cfg['gui/redirect']:
-                self.console.redirect(True)
 
 
     def close_doc_dialog(self):
@@ -911,7 +901,7 @@ class Gui(QtWidgets.QMainWindow):
         # by default, we run the script in the current GUI viewport
         if pf.options.canvas:
             pf.canvas = pf.GUI.viewports.current
-        pf.GUI.console.boardmode = True
+        # pf.GUI.console.boardmode = True
         pf.app.processEvents()
 
 
@@ -974,12 +964,6 @@ class Gui(QtWidgets.QMainWindow):
         if pf.options.gui:
             script.force_finish()
         if exitDialog():
-            # force reset redirect
-            sys.stderr.flush()
-            sys.stdout.flush()
-            sys.stderr = sys.__stderr__
-            sys.stdout = sys.__stdout__
-            #print("EXIT GUI")
             self.drawlock.free()
             pf.debug("Executing registered exit functions", pf.DEBUG.GUI)
             for f in self.on_exit:
@@ -1413,13 +1397,13 @@ You should seriously consider to bail out now!!!
 
     # setup the console
     pf.GUI.console.clear()
-    pf.GUI.console.write("""%s   (C) Benedict Verhegghe
+    pf.GUI.console.writecolor("""%s   (C) Benedict Verhegghe
 
 pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are welcome to redistribute it under the conditions of the GNU General Public License, version 3 or later. See Help->License or the file COPYING for details.
 """ % pf.fullVersion())
 
     if pf.GUI.console:
-        pf.GUI.console.write("** New console: hit ENTER for prompt **\n", color='red')
+        pf.GUI.console.writecolor("** New console: hit ENTER for prompt **\n", color='red')
     #     pf.GUI.console.marker()
 
     # Set interaction functions
@@ -1513,14 +1497,6 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
     if splash is not None:
         # remove the splash window
         splash.finish(pf.GUI)
-
-    # redirect standard output to board
-    # TODO: this should disappear when we have buffered stdout
-    # and moved this up into GUI init
-    pf.debug("Redirection", pf.DEBUG.GUI)
-    if pf.cfg['gui/redirect']:
-        pf.GUI.console.redirect(True)
-
 
     pf.debug("Update", pf.DEBUG.GUI)
     pf.GUI.update()

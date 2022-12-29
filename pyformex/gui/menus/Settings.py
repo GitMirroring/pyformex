@@ -217,7 +217,7 @@ def settings():
         ]
     gui_options1 = [
         # _I('gui/console', gui_console_options[pf.cfg['gui/console']], choices=list(gui_console_options.values()), text="Console"),
-        _I('gui/redirect', pf.cfg['gui/redirect']),
+        _I('gui/redirect', pf.cfg['gui/redirect'], choices=['oe','o','e','']),
         _I('gui/coordsbox'),
         _I('gui/shrinkbutton', pf.cfg['gui/shrinkbutton']),
         _I('gui/timeoutbutton', pf.cfg['gui/timeoutbutton']),

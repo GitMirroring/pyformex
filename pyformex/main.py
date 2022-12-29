@@ -37,6 +37,7 @@ import sys
 import os
 import warnings
 from inspect import cleandoc as dedent
+from contextlib import redirect_stdout, redirect_stderr
 
 import pyformex as pf
 
@@ -554,6 +555,8 @@ def run(args=[]):  # noqa: C901
     from pyformex import script
     pf.interpreter = code.InteractiveInterpreter(script.Globals())
 
+    stdout = sys.stdout
+    stderr = sys.stderr
     # Start the GUI if needed (should be done after the config is set)
     if pf.options.gui:
         if pf.options.mesa:
@@ -565,71 +568,80 @@ def run(args=[]):  # noqa: C901
             print(f"Could not start the pyFormex GUI: {res}")
             return res  # EXIT
 
-    # Display the startup warnings
-    for msg in pf.startup_warnings:
-        utils.warn(msg)
+        if pf.GUI.console:
+            # we can redirect output to the console
+            if 'o' in pf.cfg['gui/redirect']:
+                stdout = pf.GUI.console
+            if 'e' in pf.cfg['gui/redirect']:
+                stderr = pf.GUI.console.errorproxy
 
-    if pf.DEBUG.INFO in pf.options.debuglevel:
-        # NOTE: inside an if to avoid computing the report when not printed
-        pf.debug(software.reportSoftware(), pf.DEBUG.INFO)
+    with redirect_stdout(stdout), redirect_stderr(stderr):
 
-    #
-    # Qt may have changed the locale.
-    # Since a LC_NUMERIC setting other than C may cause lots of troubles
-    # with reading and writing files (formats become incompatible!)
-    # we put it back to a sane setting
-    #
-    utils.setSaneLocale()
+        # Display the startup warnings
+        for msg in pf.startup_warnings:
+            utils.warn(msg)
 
-    # Startup done
-    pf.started = True
-    print(f"pyFormex started from {pf.executable}")
+        if pf.DEBUG.INFO in pf.options.debuglevel:
+            # NOTE: inside an if to avoid computing the report when not printed
+            pf.debug(software.reportSoftware(), pf.DEBUG.INFO)
 
-    # Prepend the inline script
-    if pf.options.script:
-        args[0:0] = ['-c', pf.options.script]
+        #
+        # Qt may have changed the locale.
+        # Since a LC_NUMERIC setting other than C may cause lots of troubles
+        # with reading and writing files (formats become incompatible!)
+        # we put it back to a sane setting
+        #
+        utils.setSaneLocale()
 
-    # Prepend the autorun script
-    ar = pf.cfg['autorun']
-    if ar and ar.exists():
-        args[0:0] = [ar]
+        # Startup done
+        pf.started = True
+        print(f"pyFormex started from {pf.executable}")
 
-    # remaining args are interpreted as scripts/apps and their parameters
-    res = 0
-    if args:
-        pf.debug(f"Remaining args: {args}", pf.DEBUG.INFO)
-        from pyformex.script import processArgs
-        res = processArgs(args)
+        # Prepend the inline script
+        if pf.options.script:
+            args[0:0] = ['-c', pf.options.script]
 
-        if res:
-            if pf.options.gui:
-                print("There was an error while executing a script")
-            else:
-                return res  # EXIT
+        # Prepend the autorun script
+        ar = pf.cfg['autorun']
+        if ar and ar.exists():
+            args[0:0] = [ar]
 
-    else:
-        pf.debug(f"stdin is a tty: {sys.stdin.isatty()}", pf.DEBUG.INFO)
-        # Play script from stdin
-        # Can we check for interactive session: stdin connected to terminal?
-        # from script import playScript
-        # playScript(sys.stdin)
+        # remaining args are interpreted as scripts/apps and their parameters
+        res = 0
+        if args:
+            pf.debug(f"Remaining args: {args}", pf.DEBUG.INFO)
+            from pyformex.script import processArgs
+            res = processArgs(args)
 
-    # after processing all args, and we have a gui, go into interactive mode
-    if pf.options.gui and pf.app:
-        res = guimain.runGUI()
+            if res:
+                if pf.options.gui:
+                    print("There was an error while executing a script")
+                else:
+                    return res  # EXIT
 
-        # Save the preferences that have changed
-        pf.debug("Saving preferences", pf.DEBUG.INFO)
-        if not savePreferences():
-            print("!!! Preferences could not be saved !!!")
+        else:
+            pf.debug(f"stdin is a tty: {sys.stdin.isatty()}", pf.DEBUG.INFO)
+            # Play script from stdin
+            # Can we check for interactive session: stdin connected to terminal?
+            # from script import playScript
+            # playScript(sys.stdin)
 
-    elif pf.options.interactive:
-        import readline  # noqa: F401 (allows Up/Down/History in the console)
-        import code
-        variables = globals().copy()
-        variables.update(locals())
-        shell = code.InteractiveConsole(variables)
-        shell.interact()
+        # after processing all args, and we have a gui, go into interactive mode
+        if pf.options.gui and pf.app:
+            res = guimain.runGUI()
+
+            # Save the preferences that have changed
+            pf.debug("Saving preferences", pf.DEBUG.INFO)
+            if not savePreferences():
+                print("!!! Preferences could not be saved !!!")
+
+        elif pf.options.interactive:
+            import readline  # noqa: F401 (allows Up/Down/History in the console)
+            import code
+            variables = globals().copy()
+            variables.update(locals())
+            shell = code.InteractiveConsole(variables)
+            shell.interact()
 
     # Exit
     pf.debug("Running exit functions", pf.DEBUG.INFO)

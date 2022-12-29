@@ -54,6 +54,7 @@ from pyformex.gui import drawlock
 from pyformex.opengl import actors, decors, camera
 
 # Extra things that we want in the scripting language
+from pyformex import print_err
 from pyformex.script import *
 from pyformex.core import *
 from pyformex.colors import *
@@ -624,21 +625,26 @@ def checkWorkdir():
 logfile = None     # the log file
 
 
-def printMessage(s, **kargs):
+def printMessage(s, *, color=None):
     """Print a message on the message board.
 
-    Parameters:
-
-    - `s`: string to print
-    - `kargs`: more keyword arguments are passed to meth:`MessageBoard.write`.
+    Parameters
+    ----------
+    s: str
+        The string to print. Anything other than a string can be passed, and
+        will be converted to a string using :func:`str`.
+    color:
+        The color to display the string. It can be anything that is accepted
+        by QColor.
 
     This function forces an update of the GUI, so that the output message is
     guaranteed to be visible.
     If a logfile was opened, the message is also written to the log file.
     """
+    s = str(s)
     if logfile is not None:
-        logfile.write(str(s)+'\n')
-    pf.GUI.console.write(str(s)+'\n', **kargs)
+        logfile.write(s+'\n')
+    pf.GUI.console.writecolor(s, color=color)
     pf.GUI.update()
     pf.app.processEvents()
 

@@ -135,7 +135,7 @@ bindings = 'any'   # allows any binding
 # 'pyside2', 'pyqt5'
 
 fortune = False  # show a fortune cookie on startup
-redirect = False
+redirect = 'oe'  # redirect both stdOut and stdErr
 history = []
 scripthistory = []
 apphistory = []
