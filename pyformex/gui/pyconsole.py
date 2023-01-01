@@ -24,16 +24,30 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""Interactive Python console for pyFormex.
+"""Interactive Python console in a Qt widget.
 
-Provides a Python interpreter in an embedded Qt widget.
+This module provides the PyConsole class: an interactive Python interpreter
+embedded in a Qt widget.
+PyConsole was created for the pyFormex GUI, but can be used independently
+in any Python Qt application. It can even be run as a standalone application.
+PyConsole works with either PyQt5 or PySide2.
+
+To run the console as a standalone program, use the following command::
+
+    python3 pyconsole.py
+
+You can specify the window geometry in X11 style::
+
+    python pyconsole.py --qwindowgeometry 800x600-0+0
+
+This command will create a window of 800 by 600 pixels in the upper right corner
+of the screen.
 """
 import sys
 import code
-import re
 
 if 'pyformex' in sys.modules:
-    from pyformex.gui import QtCore, QtGui, QtWidgets, Signal, Slot
+    from pyformex.gui import QtCore, QtGui, QtWidgets, Signal#, Slot
 else:
     try:
         from PySide2 import QtCore, QtGui, QtWidgets
@@ -42,175 +56,182 @@ else:
         try:
             from PyQt5 import QtCore, QtGui, QtWidgets
             from PyQt5.QtCore import pyqtSignal as Signal
-            from PyQt5.QtCore import pyqtSlot as Slot
+            # from PyQt5.QtCore import pyqtSlot as Slot
         except ModuleNotFoundError:
             print("You need PySide2 or PyQt5 to run this")
 
 
-# text colors
-COLOR_DEFAULT = None
-COLOR_INPUT = 'blue'     # command input
-COLOR_OUTPUT = 'black'   # result output
-COLOR_ERROR = 'red'      # error messages
-# text prompts
-PROMPT_1 = '>>> '    # single line prompt
-PROMPT_2 = '... '    # continuation line prompt
-PROMPT_RE = re.compile('^[>\.]+ ')
-
-MOD_NO = QtCore.Qt.NoModifier
-MOD_SHIFT = QtCore.Qt.ShiftModifier
-MOD_CTRL = QtCore.Qt.ControlModifier
-
-KEY_RETURN = QtCore.Qt.Key_Return
-KEY_TAB = QtCore.Qt.Key_Tab
-KEY_UP = QtCore.Qt.Key_Up
-KEY_DOWN = QtCore.Qt.Key_Down
-KEY_HOME = QtCore.Qt.Key_Home
-KEY_END = QtCore.Qt.Key_End
-
 class LineEdit(QtWidgets.QLineEdit):
-    """Input area with a history buffer for recalling previous lines.
+    """Input line with a history buffer for recalling previous lines.
 
-    Special Keys
-    ------------
-    LEFT: go left
-    RIGHT: go right
-    CTRL-LEFT: go to beginning of line
-    CTRL-END: go to end of line
-    UP: go up in history
-    DOWN: go down in history
-    CTRL-UP: go to first line in history
-    CTRl-DOWN: go to last line in history
-    TAB: insert 4 spaces
-    RETURN: move input to output and execute is statement complete
-    CTRL-?: prints the history
+    Parameters
+    ----------
+    historysize: int
+        Maximum number of lines kept in the history. If <= 0, the history
+        size is unlimited.
     """
     newline = Signal(str)  # Signal when return key pressed
 
-    def __init__(self, history=100):
+    def __init__(self, historysize=0):
         super().__init__()
-        self.historymax = history
+        self.historymax = historysize
         self.clearhistory()
+        self.pending = ''        # pending text not in the history yet
 
     def clearhistory(self):
         """Clear history buffer"""
-        self.historyindex = None
-        self.historylist = []
+        self.history = []
+        self.historyindex = 0   # index of next line to append
 
+    # We need to override event() because we want to catch TAB
+    # otherwise, we coude just use keyPressEvent
     def event(self, ev):
         """Event handler: handles special keys."""
+        Qt = QtCore.Qt
         if ev.type() == QtCore.QEvent.KeyPress:
-            if ev.key() == KEY_TAB:
-                self.insert('    ')
-                return True
-
-            elif ev.key() == KEY_UP:
-                if ev.modifiers() == MOD_NO:
-                    if self.historyindex is None:
-                        index = len(self.historylist) - 1
-                    else:
-                        index = self.historyindex - 1
-                    if index >= 0:
-                        self.recall(index)
-                elif ev.modifiers() == MOD_CTRL:
+            # First handle history navigation keys
+            # and keys that do not end it
+            if ev.key() == Qt.Key_Up:
+                if self.historyindex == len(self.history):
+                    self.pending = self.text()
+                if ev.modifiers() == Qt.NoModifier:
+                    self.recall(self.historyindex - 1)
+                elif ev.modifiers() == Qt.ControlModifier:
                     self.recall(0)
                 return True
 
-            elif ev.key() == KEY_DOWN:
-                if ev.modifiers() == MOD_NO:
-                    if self.historyindex is not None:
+            elif ev.key() == Qt.Key_Down:
+                if ev.modifiers() == Qt.NoModifier:
+                    if self.historyindex != len(self.history):
                         self.recall(self.historyindex + 1)
-                elif ev.modifiers() == MOD_CTRL:
-                    self.recall(len(self.historylist) - 1)
+                elif ev.modifiers() == Qt.ControlModifier:
+                    self.recall(len(self.history) - 1)
                 return True
 
-            elif ev.key() == KEY_RETURN:
-                self.returnkey()
-                return True
-
-            elif ev.key() == ord('?') and ev.modifiers() & MOD_CTRL:
+            elif ev.key() == ord('?') and ev.modifiers() & Qt.ControlModifier:
                 self.printhistory()
                 return True
 
+            # Any other key turns off history navigation
+            if ev.key() == Qt.Key_Return:
+                self.returnkey()
+                return True
+
+            elif ev.key() == Qt.Key_Tab:
+                self.insert('    ')
+                return True
+
         return super().event(ev)  # pass on
+
+
+    # def wheelEvent(ev):
+    #     if ev.angleDelta().y() > 0:
+    #         go_up()
+    #     else:
+    #         go_down()
+
 
     def returnkey(self):
         """Handle return key. Record line and emit newline signal"""
         text = self.text().rstrip()
         self.record(text)
         self.newline.emit(text)
+        self.pending = ''
         self.setText('')
 
     def recall(self, index):
         """Select a line from the history list"""
         if index < 0:
+            # print("== Top of history ==")
             pass
-        elif index < len(self.historylist):
-            self.setText(self.historylist[index])
+        elif index < len(self.history):
+            self.setText(self.history[index])
             self.historyindex = index
         else:
-            self.setText('')
-            self.historyindex = None
+            self.setText(self.pending)
+            self.historyindex = len(self.history)
 
     def record(self, line):
         """Add line to history buffer"""
-        if self.historymax > 100:
-            while len(self.historylist) >= self.historymax:
-                self.historylist.pop(0)
-        self.historylist.append(line)
-        self.historyindex = None
+        if self.historymax > 0:
+            while len(self.history) >= self.historymax:
+                self.history.pop(0)
+        self.history.append(line)
+        self.historyindex = len(self.history)
 
     def printhistory(self):
         """Print the history to stdout"""
         print("History:")
-        for i, line in enumerate(self.historylist):
+        for i, line in enumerate(self.history):
             c = '*' if i == self.historyindex else ' '
             print(f"{i:4}:{c} {line}")
+        print(f"Pending text: {self.pending}")
 
     def savehistory(self, filename):
         """Save the history to file"""
         with open(filename, 'w') as fil:
-            for line in self.historylist:
+            for line in self.history:
                 fil.write(line+'\n')
 
-# TODO: when using UP to get line back from history, and line was not saved yet,
-#       first save it, maybe in a special buffer.
+    def loadhistory(self, filename):
+        """Load a history file"""
+        with open(filename, 'r') as fil:
+            self.history.extend(fil.readlines())
+            if self.historymax > 0:
+                self.history = self.history[-self.historymax:]
+            self.recall(len(self.history))
+
 # TODO: add a method setcolor
 
 
-
 def help(obj=None):
-    print(obj.__doc__)
+    if obj is None:
+        print(__doc__)
+        print("help(object) will print the __doc__ of any object)")
+    else:
+        print(obj.__doc__)
 
 
 class PyConsole(QtWidgets.QWidget):
     """An interactive Python console in a Qt widget.
 
-    PyConsole is an Qt5 widget exposing an interactive Python console.
-    It was created for the pyFormex GUI, but can be run standalone too
-    and works with either PyQt5 or PySide2.
+    PyConsole is a Qt5 widget exposing an interactive Python console.
+    It combines a read-only output area and a one line input area. When
+    pressing ENTER, it copies the input line to the output area and executes
+    the statement if it is complete.
 
-    It combines a read-only output area and a one line input line that
-    copies its commands to the output area and executes them.
     Features:
 
     - accepts multiline statements
-    - accepts continuation lines (\)
-    - keeps a command history with recall recall and save
+    - accepts continuation lines (ending in backslash)
+    - keeps a command history with recall and save
     - colored output
     - built-in help function
     - can be executed as a standalone program (see Notes)
     - easy to add more functionality
 
+    Special Keys:
+
+    - LEFT: go left
+    - RIGHT: go right
+    - CTRL-LEFT: go to beginning of line
+    - CTRL-END: go to end of line
+    - UP: go up in history
+    - DOWN: go down in history
+    - CTRL-UP: go to first line in history
+    - CTRl-DOWN: go to last line in history
+    - TAB: insert 4 spaces
+    - RETURN: move input to output and execute is statement complete
+
     Parameters
     ----------
     parent: QWidget
         If provided, the PyConsole will be made a child of that widget.
-    context: :class:`InteractiveInterpreter | dict
+    context: :class:`InteractiveInterpreter` | dict
         The context where the source will be executed. If an interpreter,
         it is used as is. If a dict, a new interpreter will be created with
         the specified dict as its locals.
-    history: int
+    historysize: int
         Maximum number of lines in the history buffer. If 0, the history
         buffer is unlimited.
     blockcount: int
@@ -220,21 +241,18 @@ class PyConsole(QtWidgets.QWidget):
         Name of the font to be used. It better be a monospace font!
     fontsize: int
         The font size
-
-    Notes
-    -----
-    To run the console as a standalone program, use the following command::
-
-        python3 console.py
-
-    You can specify the window geometry in X11 style::
-
-        python console.py --qwindowgeometry 800x600-0+0
-
-    This will create a window of 800 by 600 pixels in the upper right corner.
     """
+    # text colors
+    COLOR_DEFAULT = None
+    COLOR_INPUT = 'blue'     # command input
+    COLOR_OUTPUT = 'black'   # result output
+    COLOR_ERROR = 'red'      # error messages
+    # input line prompts
+    PROMPT_1 = '>>> '    # single line prompt
+    PROMPT_2 = '... '    # continuation line prompt
+
     def __init__(self, parent=None, context=dict(),
-                 history=0, blockcount=0,
+                 historysize=0, blockcount=0,
                  font="DejaVu Sans Mono", fontsize=10):
         super().__init__(parent=parent)
         self.setcontext(context)
@@ -259,12 +277,16 @@ class PyConsole(QtWidgets.QWidget):
         self.content.addWidget(self.promptdisp, 1, 0)
 
         # Enter commands here
-        self.lineedit = LineEdit(history=history)
-        self.lineedit.newline.connect(self.push)
-        self.lineedit.setFrame(False)
-        self.content.addWidget(self.lineedit, 1, 1)
+        self.editline = LineEdit(historysize=historysize)
+        self.editline.newline.connect(self.push)
+        self.editline.setFrame(False)
+        self.content.addWidget(self.editline, 1, 1)
         self.setfont(QtGui.QFont(font, fontsize))
-        self.setprompt(PROMPT_1)
+        self.setprompt(PyConsole.PROMPT_1)
+
+    def setFocus(self):
+        print("SET FOCUS")
+        self.editline.setFocus()
 
     def setcontext(self, context):
         """Set context for interpreter"""
@@ -286,69 +308,78 @@ class PyConsole(QtWidgets.QWidget):
         self.outdisplay.clear()
 
     def clearall(self):
-        self.lineedit.clearhistory()
+        self.editline.clearhistory()
         self.outdisplay.clear()
 
-    def save(self, filename, contents='a'):
-        """Save the contents of the board to a file
+    def history(self):
+        self.editline.printhistory()
 
+    def savehistory(self, filename):
+        """Save history to a file"""
+        self.editline.savehistory(filename)
+
+
+    def saveoutput(self, filename, contents='all'):
+        """Save the console output to a file
+
+        Parameters
+        ----------
+        filename: str
+            File name fir the saved output. Existing file will be overwritten.
         contents: str
-            One of'all', 'commands', 'output'. First character suffices.
+            One of 'all', 'commands' or 'output'. The first character suffices.
+            Determines what to write: all output, only commands, or only the
+            output resulting from the commands.
+
+        See also
+        --------
+        savehistory: save the command history to a file.
         """
         txt = self.outdisplay.toPlainText()
         contents = contents[:1]
         if contents == 'c':
-            self.lineedit.savehistory(filename)
+            self.editline.savehistory(filename)
             return
         if contents == 'o':
-            txt = '\n'.join([line for line in txt.split('\n') if not
-                   (line.startswith(PROMPT_1) or line.startswith(PROMPT_2))])
+            txt = '\n'.join([
+                line for line in txt.split('\n') if not (
+                    line.startswith(PyConsole.PROMPT_1) or
+                    line.startswith(PyConsole.PROMPT_2))
+            ])
         with open(filename, 'w') as fil:
             fil.write(txt)
             fil.write('\n')
 
     def push(self, line: str):
         """Execute entered command.  Command may span multiple lines"""
-        # if line == 'help()':     # DISABLE DANGEROUS COMMAND: HANGS
-        #     self.errorwrite("help() without argument is not accepted")
-        # elif line.startswith('!'):
-        #     try:
-        #         index = int(line[1:])
-        #         self.lineedit.recall(index)
-        #     except:
-        #         self.lineedit.printhistory()
-        # else:
         lines = line.split('\n')
         for line in lines:
-            m = PROMPT_RE.match(line)
-            if m:
-                line = line[m.end():]
-            self.writecolor(self.prompt + line, COLOR_INPUT)
-            self.setprompt(PROMPT_2)
+            self.writecolor(self.prompt + line, PyConsole.COLOR_INPUT)
+            self.setprompt(PyConsole.PROMPT_2)
             self.buffer.append(line)
         # Built a command string from lines in the buffer
         source = "\n".join(self.buffer)
         more = self.interpreter.runsource(source, '<PyConsole>')
         if not more:
-            self.setprompt(PROMPT_1)
+            self.setprompt(PyConsole.PROMPT_1)
             self.resetbuffer()
 
     def setfont(self, font: QtGui.QFont):
         """Set font for input and display widgets.  Should be monospaced"""
         self.outdisplay.setFont(font)
         self.promptdisp.setFont(font)
-        self.lineedit.setFont(font)
+        self.editline.setFont(font)
 
     def write(self, line, color=None):
         """Capture stdout and display in outdisplay"""
         if len(line) != 1 or ord(line[0]) != 10:
             if color is None:
-                color = COLOR_OUTPUT
+                color = PyConsole.COLOR_OUTPUT
             self.writecolor(line.rstrip(), color)
 
     def errorwrite(self, line: str):
         """Capture stderr and display in outdisplay"""
-        self.writecolor(line, COLOR_ERROR)
+        self.writecolor(line, PyConsole.COLOR_ERROR)
 
     def writecolor(self, line, color=None):
         """Color can be anything accepted by QColor"""
@@ -360,7 +391,7 @@ class PyConsole(QtWidgets.QWidget):
         self.movetoend()
 
     def movetoend(self):
-        """Move the output cirsor to the end."""
+        """Move the output cursor to the end."""
         cursor = self.outdisplay.textCursor()
         cursor.movePosition(QtGui.QTextCursor.End)
         self.outdisplay.setTextCursor(cursor)
@@ -375,25 +406,26 @@ class ConsoleErrorProxy:
 
 
 if __name__ == '__main__':
-    from contextlib import redirect_stdout, redirect_stderr
+    import contextlib
     app = QtWidgets.QApplication(sys.argv)
     window = QtWidgets.QMainWindow()
-    window.parent = app
     if '--qwindowgeometry' not in sys.argv[1:]:
         window.move(600,0)
         window.resize(800, 600)
     window.setWindowTitle('Python Console')
-    centralWidget = QtWidgets.QWidget(window)
-    layout = QtWidgets.QGridLayout(centralWidget)
-    console = PyConsole(context=locals())  # locals makes this fun!
-    layout.addWidget(console, 0, 0, 1, 1)
-    window.setCentralWidget(centralWidget)
-
-    # Redirect stdout and stderr to console
+    _central = QtWidgets.QWidget(window)
+    _layout = QtWidgets.QGridLayout(_central)
+    console = PyConsole(context=locals())
+    _layout.addWidget(console, 0, 0, 1, 1)
+    window.setCentralWidget(_central)
     window.show()
-    console.lineedit.setFocus()
-    console.writecolor("** Welcome to the Python Console **", 'red')
-    with redirect_stdout(console), redirect_stderr(console.errorproxy):
+    del _layout
+    del _central
+    console.setFocus()
+    console.writecolor("** Welcome to the Python Console **\n"
+                       "** (c) 2022 Benedict Verhegghe ** GPLv3 **", 'red')
+    with (contextlib.redirect_stdout(console),
+          contextlib.redirect_stderr(console.errorproxy)):
         sys.exit(app.exec_())
 
 # End

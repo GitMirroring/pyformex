@@ -240,6 +240,7 @@ def _sanitize_config(cfg):
     for key in (
             'scriptmode',
             'gui/console',
+            'gui/redirect',
             'input/timeout',
             'filterwarnings',
             'render/ambient',
@@ -507,7 +508,8 @@ def run(args=[]):  # noqa: C901
         option = config_option[setting]
         value = getattr(pf.options, option)
         if value is not None and value != pf.cfg[setting]:
-            print(f"Override config value '{setting}' with value '{value}'")
+            print(f"Override config value '{setting}={pf.cfg[setting]}"
+                  f" with value '{value}'")
             pf.cfg[setting] = value
         delattr(pf.options, option)  # avoid abuse
 

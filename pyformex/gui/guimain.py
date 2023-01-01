@@ -29,7 +29,6 @@
 This module contains the main functions responsible for constructing
 and starting the pyFormex GUI.
 """
-
 import sys
 import os
 import importlib
@@ -522,7 +521,6 @@ class Gui(QtWidgets.QMainWindow):
             viewbtns.removeAll()
             self.viewbtns = None
             self.update()
-
 
     def setViewButtons(self, defviews):
         """Set view buttons in views toolbar and views menu.
@@ -1402,12 +1400,7 @@ You should seriously consider to bail out now!!!
 pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are welcome to redistribute it under the conditions of the GNU General Public License, version 3 or later. See Help->License or the file COPYING for details.
 """ % pf.fullVersion())
 
-    if pf.GUI.console:
-        pf.GUI.console.writecolor("** New console: hit ENTER for prompt **\n", color='red')
-    #     pf.GUI.console.marker()
-
     # Set interaction functions
-
 
     def show_warning(message, category, filename, lineno, file=None, line=None):
         """Replace the default warnings.showwarning

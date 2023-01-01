@@ -79,7 +79,6 @@ def runAll(startfrom='A', stopat='[', count=-1, recursive=True,
                 reset()
                 pf.PF.clear()
                 print("Running app '%s'" % f)
-                #examples.runApp(f)
                 script.runAny(f, wait=True)
                 script.breakpt(msg="Breakpoint from runall")
                 if script.exitrequested:
