@@ -32,6 +32,47 @@ PyConsole was created for the pyFormex GUI, but can be used independently
 in any Python Qt application. It can even be run as a standalone application.
 PyConsole works with either PyQt5 or PySide2.
 
+Features:
+
+- accepts multiline statements
+- accepts continuation lines (ending in backslash)
+- keeps a command history with recall and save
+- colored output
+- indentation adjustement on multiple of 4 columns
+- built-in help function
+- built-in completer functionality
+- can be executed as a standalone program (see below)
+- easy to add more functionality
+
+Special Keys:
+
+- RETURN: move input to output and execute if statement complete
+- LEFT: go left
+- RIGHT: go right
+- CTRL-LEFT: go to beginning of line
+- CTRL-END: go to end of line
+- UP: go up in history
+- DOWN: go down in history
+- CTRL-UP: go to first line in history
+- CTRl-DOWN: go to last line in history
+- TAB: if cursor is at start or after a space: increase indent to next
+  multiple of 4; else: start completion of the text before the cursor
+- BACKTAB (SHIFT-TAB): if cursor is after a space: reduce indent to previous
+  multiple of 4
+
+Completion:
+
+If TAB is pressed when the cursor is after a non-space, the built-in completer
+is started. It first looks up the possible completions for the text before
+the cursor. If None is found, it does nothing. If just one is found, it is
+immediately filled in. Another TAB press will remove it again. If multiple
+completions were found, it prints the list of possible completions on the
+output. Hitting TAB again will fill in the first completion, and repeatedly
+pressing TAB cycles through the whole list of completions until the last
+possiblility is removed again. Pressing any other key but TAB during the
+completion process will accept the currently filled in completion. Note that
+any text following the cursor also keeps in place following the completion.
+
 To run the console as a standalone program, use the following command::
 
     python3 pyconsole.py
@@ -45,6 +86,7 @@ of the screen.
 """
 import sys
 import code
+import rlcompleter
 
 if 'pyformex' in sys.modules:
     from pyformex.gui import QtCore, QtGui, QtWidgets, Signal#, Slot
@@ -59,6 +101,7 @@ else:
             # from PyQt5.QtCore import pyqtSlot as Slot
         except ModuleNotFoundError:
             print("You need PySide2 or PyQt5 to run this")
+
 
 
 class LineEdit(QtWidgets.QLineEdit):
@@ -77,6 +120,11 @@ class LineEdit(QtWidgets.QLineEdit):
         self.historymax = historysize
         self.clearhistory()
         self.pending = ''        # pending text not in the history yet
+        self.completer = None
+        self.completions = []
+        self.completertext = ''
+        self.completerstate = 0
+
 
     def clearhistory(self):
         """Clear history buffer"""
@@ -84,11 +132,46 @@ class LineEdit(QtWidgets.QLineEdit):
         self.historyindex = 0   # index of next line to append
 
     # We need to override event() because we want to catch TAB
-    # otherwise, we coude just use keyPressEvent
+    # otherwise, we could just use keyPressEvent
     def event(self, ev):
         """Event handler: handles special keys."""
         Qt = QtCore.Qt
         if ev.type() == QtCore.QEvent.KeyPress:
+            # First handle TAB
+            if ev.key() == Qt.Key_Tab:
+                pos = self.cursorPosition()
+                text = self.text()[:pos]
+                if text and (text[-1:] != ' ' or self.completions):
+                    # Try completion
+                    if not self.completions:
+                        completions = self.getcompletions(text)
+                        if not completions:
+                            return True
+                        self.completions = completions
+                        self.completerstate = 0
+                        self.completerpos = pos
+                        if len(completions) > 1:
+                            print(f"Completions: {completions}")
+                            return True
+                    if self.hasSelectedText():
+                        self.backspace()
+                    if self.completerstate < len(self.completions):
+                        compl = self.completions[self.completerstate]
+                        compl = compl[len(self.completertext):]
+                        self.setCursorPosition(self.completerpos)
+                        self.insert(compl)
+                        self.setSelection(self.completerpos, len(compl))
+                        self.completerstate += 1
+                    else:
+                        self.setCursorPosition(self.completerpos)
+                        self.deselect()
+                        self.completerstate = 0
+                    return True
+                else:
+                    pass  # to use tab as indent
+
+            self.completions = []
+            self.deselect()
             # First handle history navigation keys
             # and keys that do not end it
             if ev.key() == Qt.Key_Up:
@@ -108,6 +191,14 @@ class LineEdit(QtWidgets.QLineEdit):
                     self.recall(len(self.history) - 1)
                 return True
 
+            elif ev.key() == Qt.Key_Tab:
+                self.tabindent(True)
+                return True
+
+            elif ev.key() == Qt.Key_Backtab:
+                 self.tabindent(False)
+                 return True
+
             elif ev.key() == ord('?') and ev.modifiers() & Qt.ControlModifier:
                 self.printhistory()
                 return True
@@ -117,19 +208,35 @@ class LineEdit(QtWidgets.QLineEdit):
                 self.returnkey()
                 return True
 
-            elif ev.key() == Qt.Key_Tab:
-                self.insert('    ')
-                return True
-
         return super().event(ev)  # pass on
 
+    def tabindent(self, forward=True):
+        """Add/remove blanks to next/previous multiple of 4 position"""
+        text = self.text()
+        pos = len(text) - len(text.lstrip())
+        self.setCursorPosition(pos)
+        if forward:
+            add = 4 - (pos % 4)
+            self.insert(' ' * add)
+        else:
+            if pos > 0:
+                delete = (pos+3) % 4 + 1
+                self.setSelection(pos-delete, delete)
+                self.backspace()
 
-    # def wheelEvent(ev):
-    #     if ev.angleDelta().y() > 0:
-    #         go_up()
-    #     else:
-    #         go_down()
-
+    def getcompletions(self, text):
+        """Return possible completions of text in context"""
+        i = text.rfind(' ')
+        self.completertext = text[i+1:]
+        completions = []
+        state = 0
+        while True:
+            comp = self.completer.complete(self.completertext, state)
+            if comp is None:
+                break
+            state += 1
+            completions.append(comp)
+        return completions
 
     def returnkey(self):
         """Handle return key. Record line and emit newline signal"""
@@ -185,6 +292,7 @@ class LineEdit(QtWidgets.QLineEdit):
 
 
 def help(obj=None):
+    """Print help anbout any object"""
     if obj is None:
         print(__doc__)
         print("help(object) will print the __doc__ of any object)")
@@ -199,29 +307,6 @@ class PyConsole(QtWidgets.QWidget):
     It combines a read-only output area and a one line input area. When
     pressing ENTER, it copies the input line to the output area and executes
     the statement if it is complete.
-
-    Features:
-
-    - accepts multiline statements
-    - accepts continuation lines (ending in backslash)
-    - keeps a command history with recall and save
-    - colored output
-    - built-in help function
-    - can be executed as a standalone program (see Notes)
-    - easy to add more functionality
-
-    Special Keys:
-
-    - LEFT: go left
-    - RIGHT: go right
-    - CTRL-LEFT: go to beginning of line
-    - CTRL-END: go to end of line
-    - UP: go up in history
-    - DOWN: go down in history
-    - CTRL-UP: go to first line in history
-    - CTRl-DOWN: go to last line in history
-    - TAB: insert 4 spaces
-    - RETURN: move input to output and execute is statement complete
 
     Parameters
     ----------
@@ -255,7 +340,6 @@ class PyConsole(QtWidgets.QWidget):
                  historysize=0, blockcount=0,
                  font="DejaVu Sans Mono", fontsize=10):
         super().__init__(parent=parent)
-        self.setcontext(context)
         self.buffer = []
         self.errorproxy = ConsoleErrorProxy(self)
 
@@ -284,8 +368,10 @@ class PyConsole(QtWidgets.QWidget):
         self.setfont(QtGui.QFont(font, fontsize))
         self.setprompt(PyConsole.PROMPT_1)
 
+        # Set context
+        self.setcontext(context)
+
     def setFocus(self):
-        print("SET FOCUS")
         self.editline.setFocus()
 
     def setcontext(self, context):
@@ -295,6 +381,7 @@ class PyConsole(QtWidgets.QWidget):
         else:
             self.interpreter = code.InteractiveInterpreter(context)
         self.interpreter.locals['help'] = help
+        self.editline.completer = rlcompleter.Completer(self.interpreter.locals)
 
     def resetbuffer(self):
         """Reset the input buffer."""
@@ -317,7 +404,6 @@ class PyConsole(QtWidgets.QWidget):
     def savehistory(self, filename):
         """Save history to a file"""
         self.editline.savehistory(filename)
-
 
     def saveoutput(self, filename, contents='all'):
         """Save the console output to a file
@@ -397,6 +483,10 @@ class PyConsole(QtWidgets.QWidget):
         self.outdisplay.setTextCursor(cursor)
         self.outdisplay.ensureCursorVisible()
 
+
+    def keyPressEvent(self, ev):
+        if ev.key() == 17 and ev.modifiers() & Qt.ControlModifier: # CTRL-Q
+            sys.exit()
 
 class ConsoleErrorProxy:
     def __init__(self, console):
