@@ -204,6 +204,9 @@ def _sanitize_config(cfg):
             p.split('_')[0].capitalize() for p in cfg['gui/plugins']]
         del cfg['gui/plugins']
 
+    if not isinstance(cfg.get('gui/redirect', ''), str):
+        del cfg['gui/redirect']
+
     if isinstance(cfg['gui/dynazoom'], str):
         cfg['gui/dynazoom'] = [cfg['gui/dynazoom'], '']
 
@@ -240,7 +243,7 @@ def _sanitize_config(cfg):
     for key in (
             'scriptmode',
             'gui/console',
-            'gui/redirect',
+            'gui/interpreter',
             'input/timeout',
             'filterwarnings',
             'render/ambient',

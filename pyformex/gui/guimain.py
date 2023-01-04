@@ -435,8 +435,18 @@ class Gui(QtWidgets.QMainWindow):
             from pyformex.gui import pyconsole
             self.console = pyconsole.PyConsole(
                 context=pf.interpreter, parent=self)
+            histfile = pf.cfg['gui/consolehistfile']
+            if histfile.exists():
+                self.console.editline.loadhistory(histfile)
             self.splitter.addWidget(self.console)
             self.console.setFocus()
+
+
+    def saveConsoleHistory(self):
+        """Save the console history"""
+        pf.debug("Save console history")
+        self.console.editline.savehistory(
+            pf.cfg['gui/consolehistfile'], pf.cfg['gui/consolehistmax'])
 
 
     def close_doc_dialog(self):
@@ -760,13 +770,12 @@ class Gui(QtWidgets.QMainWindow):
     def writeSettings(self):
         """Store the GUI settings
 
-
+        This includes the GUI size and position
         """
         pf.debug('Store current settings', pf.DEBUG.CONFIG)
         # store the history and main window size/pos
         pf.prefcfg['gui/scripthistory'] = pf.GUI.scripthistory.files
         pf.prefcfg['gui/apphistory'] = pf.GUI.apphistory.files
-
         pf.prefcfg.update({'size': Size(pf.GUI),
                            'pos': Pos(pf.GUI),
                            'bdsize': Size(pf.GUI.console),
@@ -891,7 +900,7 @@ class Gui(QtWidgets.QMainWindow):
         # DEV: things going wrong during the event handler are hard to debug!
         # You can add those things to a function and add the function to a
         # menu for testing. At the end of the file helpMenu.py there is an
-        # example (commented out).
+        # example (commented out). Or set a gui/dooze value in the config.
         #
         from pyformex import script
         pf.GUI.cleanup()
@@ -904,6 +913,7 @@ class Gui(QtWidgets.QMainWindow):
                 pf.debug(f, pf.DEBUG.GUI)
                 f()
             self.writeSettings()
+            self.saveConsoleHistory()
             # allow user to see result before shutting down
             dooze = pf.cfg['gui/dooze']
             if dooze > 0:

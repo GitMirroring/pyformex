@@ -139,7 +139,12 @@ redirect = 'oe'  # redirect both stdOut and stdErr
 history = []
 scripthistory = []
 apphistory = []
-history_max = 20
+history_max = 20       # max apps/scripts in history
+
+#interpreter = ''     # unused
+#console = 'n'        # unused
+consolehistfile = userconfdir / 'pyconsole.hist'
+consolehistmax = 1000  # max console lines in history
 
 # icondirs: list of paths to search for icons, first match wins
 icondirs = [icondir/'64x64', icondir]
@@ -162,9 +167,6 @@ boxmargins = (0, 0, 0, 0)
 exitconfirm = 'smart'  # other options: 'never', 'always'
 dooze = 0.0
 rst2html = True      # rst text is converted to html for nice display
-
-interpreter = ''     # set to 'Python' or 'IPython' to add interactive console
-console = 'n'        # 'n' is now the only option
 
 menu = ['File', 'Settings', 'Viewport', 'Camera', 'Actions', 'Globals', 'Help']
 

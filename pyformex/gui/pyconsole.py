@@ -263,7 +263,8 @@ class LineEdit(QtWidgets.QLineEdit):
         if self.historymax > 0:
             while len(self.history) >= self.historymax:
                 self.history.pop(0)
-        self.history.append(line)
+        if len(self.history) == 0 or line != self.history[-1]:
+            self.history.append(line)
         self.historyindex = len(self.history)
 
     def printhistory(self):
@@ -272,18 +273,20 @@ class LineEdit(QtWidgets.QLineEdit):
         for i, line in enumerate(self.history):
             c = '*' if i == self.historyindex else ' '
             print(f"{i:4}:{c} {line}")
-        print(f"Pending text: {self.pending}")
+        print(f"Pending: {self.pending}")
 
-    def savehistory(self, filename):
+    def savehistory(self, filename, maxlines=0):
         """Save the history to file"""
         with open(filename, 'w') as fil:
-            for line in self.history:
+            for line in self.history[-maxlines:]:
                 fil.write(line+'\n')
 
     def loadhistory(self, filename):
         """Load a history file"""
         with open(filename, 'r') as fil:
-            self.history.extend(fil.readlines())
+            hist = [s.strip('\n').strip() for s in fil.readlines()]
+            hist = [s for s in hist if s]
+            self.history = hist
             if self.historymax > 0:
                 self.history = self.history[-self.historymax:]
             self.recall(len(self.history))
@@ -398,7 +401,7 @@ class PyConsole(QtWidgets.QWidget):
         self.editline.clearhistory()
         self.outdisplay.clear()
 
-    def history(self):
+    def printhistory(self):
         self.editline.printhistory()
 
     def savehistory(self, filename):
