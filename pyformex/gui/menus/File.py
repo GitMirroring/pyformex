@@ -27,8 +27,6 @@
 """Functions from the File menu.
 
 """
-from gettext import gettext as _
-
 import pyformex as pf
 from pyformex import Path
 from pyformex import utils
@@ -639,47 +637,44 @@ def recordSession():
         image.recordSession(**res)
 
 
-MenuData = (_('&File'), [
-    ## (_('&Open project'),openProject),
-    (_('&Start new project'), createProject),
-    (_('&Open new/existing project'), openExistingProject),
-    (_('&Import a project'), importProject),
-    (_('&Set current script as AutoScript'), setAutoScript),
-    (_('&Remove the AutoScript'), removeAutoScript),
-    (_('&Set current script as AutoFile'), setAutoFile),
-    (_('&Remove the AutoFile'), removeAutoFile),
-    (_('&List project contents'), listAll),
-    (_('&Save project'), saveProject),
-    (_('&Save project As'), saveAsProject),
-    ## (_('&Close project without saving'),closeProjectWithoutSaving),
-    (_('&Clear project'), clearProject),
-    (_('&Close project'), closeProject),
+MenuData = ('File', [
+    ('Start new project', createProject),
+    ('Open new/existing project', openExistingProject),
+    ('Import a project', importProject),
+    ('Set current script as AutoScript', setAutoScript),
+    ('Remove the AutoScript', removeAutoScript),
+    ('Set current script as AutoFile', setAutoFile),
+    ('Remove the AutoFile', removeAutoFile),
+    ('List project contents', listAll),
+    ('Save project', saveProject),
+    ('Save project As', saveAsProject),
+    ('Clear project', clearProject),
+    ('Close project', closeProject),
     ('---', None),
-    (_('&Convert Project File'), convertProjectFile),
-    (_('&Uncompress Project File'), uncompressProjectFile),
+    ('Convert Project File', convertProjectFile),
+    ('Uncompress Project File', uncompressProjectFile),
     ('---', None),
-    (_('&Change workdir'), draw.askDirname),
-    (_('&Open pyFormex script'), openScript),
-    (_('&Edit current script/app'), editApp),
-    (_('&Run current script/app'), draw.play),
-    (_('&Reload and run current app'), draw.replay),
-    ## (_('&Unload all but current app'),),
-    (_('---1'), None),
-    (_('&Save Image'), saveImage),
-    (_('Start &MultiSave'), startMultiSave),
-    (_('Save &Next Image'), image.saveNext),
-    (_('Create &Movie'), createMovieInteractive),
-    (_('&Stop MultiSave'), stopMultiSave),
-    (_('&Save as Icon'), saveIcon),
-    (_('&Show Image'), showImage),
-    ## (_('&Export as PGF'), exportPGF),
-    (_('&Export as WebGL'), exportWebGL),
-    (_('&Export as multiscene WebGL'), multiWebGL),
-    (_('&Show exported WebGL'), showWebGL),
-    (_('&Show HTML'), draw.showHtml),
-    (_('&Record Session'), recordSession),
-    (_('---2'), None),
-    (_('E&xit'), draw.closeGui),
+    ('Change workdir', draw.askDirname),
+    ('Open pyFormex script', openScript),
+    ('Edit current script/app', editApp),
+    ('Run current script/app', draw.play),
+    ('Reload and run current app', draw.replay),
+    ('---1', None),
+    ('Save Image', saveImage),
+    ('Start MultiSave', startMultiSave),
+    ('Save Next Image', image.saveNext),
+    ('Create Movie', createMovieInteractive),
+    ('Stop MultiSave', stopMultiSave),
+    ('Save as Icon', saveIcon),
+    ('Show Image', showImage),
+    ## ('Export as PGF', exportPGF),
+    ('Export as WebGL', exportWebGL),
+    ('Export as multiscene WebGL', multiWebGL),
+    ('Show exported WebGL', showWebGL),
+    ('Show HTML', draw.showHtml),
+    ('Record Session', recordSession),
+    ('---2', None),
+    ('Exit', draw.closeGui),
     ])
 
 # End

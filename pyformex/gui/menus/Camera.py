@@ -27,9 +27,6 @@
 """Camera handling menu.
 
 """
-
-from gettext import gettext as _
-
 from pyformex.gui import draw, toolbar
 from pyformex.gui.guifunc import viewport_function
 from pyformex.plugins.cameratools import showCameraTool
@@ -111,42 +108,42 @@ def loadCamera(*args, **kargs):
         pass
 
 
-MenuData = (_('&Camera'), [
-    (_('&LocalAxes'), draw.setLocalAxes),
-    (_('&GlobalAxes'), draw.setGlobalAxes),
-    (_('&Projection'), toolbar.setProjection),
-    (_('&Perspective'), toolbar.setPerspective),
-    (_('&Zoom Rectangle'), zoomRectangle),
-    (_('&Zoom All'), zoomAll),
-    (_('&Zoom In'), zoomIn),
-    (_('&Zoom Out'), zoomOut),
-    (_('&Dolly In'), dollyIn),
-    (_('&Dolly Out'), dollyOut),
-    (_('&Pan Left'), panLeft),
-    (_('&Pan Right'), panRight),
-    (_('&Pan Down'), panDown),
-    (_('&Pan Up'), panUp),
-    (_('&Translate'), [
-        (_('Translate &Left'), transLeft),
-        (_('Translate &Right'), transRight),
-        (_('Translate &Down'), transDown),
-        (_('Translate &Up'), transUp),
+MenuData = ('Camera', [
+    ('LocalAxes', draw.setLocalAxes),
+    ('GlobalAxes', draw.setGlobalAxes),
+    ('Projection', toolbar.setProjection),
+    ('Perspective', toolbar.setPerspective),
+    ('Zoom Rectangle', zoomRectangle),
+    ('Zoom All', zoomAll),
+    ('Zoom In', zoomIn),
+    ('Zoom Out', zoomOut),
+    ('Dolly In', dollyIn),
+    ('Dolly Out', dollyOut),
+    ('Pan Left', panLeft),
+    ('Pan Right', panRight),
+    ('Pan Down', panDown),
+    ('Pan Up', panUp),
+    ('Translate', [
+        ('Translate Left', transLeft),
+        ('Translate Right', transRight),
+        ('Translate Down', transDown),
+        ('Translate Up', transUp),
         ]),
-    (_('&Rotate'), [
-        (_('Rotate &Left'), rotLeft),
-        (_('Rotate &Right'), rotRight),
-        (_('Rotate &Down'), rotDown),
-        (_('Rotate &Up'), rotUp),
-        (_('Rotate &ClockWise'), twistRight),
-        (_('Rotate &CCW'), twistLeft),
+    ('Rotate', [
+        ('Rotate Left', rotLeft),
+        ('Rotate Right', rotRight),
+        ('Rotate Down', rotDown),
+        ('Rotate Up', rotUp),
+        ('Rotate ClockWise', twistRight),
+        ('Rotate CCW', twistLeft),
         ]),
-    (_('&Lock'), lockCamera),
-    (_('&Unlock'), unlockCamera),
+    ('Lock', lockCamera),
+    ('Unlock', unlockCamera),
     ('---', None),
-    (_('&Report'), reportCamera),
-    (_('&Settings'), showCameraTool),
-    (_('&Save'), saveCamera),
-    (_('&Load'), loadCamera),
+    ('Report', reportCamera),
+    ('Settings', showCameraTool),
+    ('Save', saveCamera),
+    ('Load', loadCamera),
     ])
 
 

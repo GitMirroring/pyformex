@@ -27,7 +27,6 @@
 """Display help
 
 """
-
 import sys
 
 import pyformex as pf
@@ -286,17 +285,17 @@ def _U(text, url):
 docdir = pf.cfg['docdir']
 
 localdoc = [
-    _L('&Local documentation', 'index.html'),
-    _L('&Reference Manual', 'refman.html'),
-    _L('&Tutorial', 'tutorial.html'),
-    _L('&Running pyFormex', 'running.html'),
-    _L('&Module Index', 'py-modindex.html'),
-    _L('&Index', 'genindex.html'),
+    _L('Local documentation', 'index.html'),
+    _L('Reference Manual', 'refman.html'),
+    _L('Tutorial', 'tutorial.html'),
+    _L('Running pyFormex', 'running.html'),
+    _L('Module Index', 'py-modindex.html'),
+    _L('Index', 'genindex.html'),
 ]
 distdoc = [
-    _F('&Readme', docdir / 'README.rst'),
-    _F('&ReleaseNotes', docdir / 'ReleaseNotes'),
-    _F('&License', docdir / 'LICENSE'),
+    _F('Readme', docdir / 'README.rst'),
+    _F('ReleaseNotes', docdir / 'ReleaseNotes'),
+    _F('License', docdir / 'LICENSE'),
 ]
 
 savannah = 'http://savannah.nongnu.org/'
@@ -326,12 +325,12 @@ def menu_enabler(menu):
             pf.cfg['htmldir'] = htmldir
             ok = True
             break
-    m = menu['&Help']
-    items = [ i[0] for i in localdoc ] + [ '&Search in index' ]
+    m = menu['Help']
+    items = [ i[0] for i in localdoc ] + [ 'Search in index' ]
     for item in items:
         m[item].setEnabled(ok)
     #ok = pf.cfg['sphinxdir'].is_writable_dir() and len(utils.External.has('sphinx-build')) > 0
-    #m['&Build local documentation'].setEnabled(ok)
+    #m['Build local documentation'].setEnabled(ok)
 
 extra_help = []
 
@@ -366,7 +365,7 @@ def install_instant_meshes():
 
 extra_help = [
     ('---', None),
-    ('&Install Externals', [
+    ('Install Externals', [
         ('Instant Meshes', install_instant_meshes),
     ]),
 ]
@@ -398,34 +397,34 @@ if pf.installtype in 'UG':
             ]
         return developer
 
-    extra_help.append(('&Build local documentation', buildHtmlDocs))
-    extra_help.append(('&Developer Guides', DevLinksMenuData()))
+    extra_help.append(('Build local documentation', buildHtmlDocs))
+    extra_help.append(('Developer Guides', DevLinksMenuData()))
 
 ########## The help menu ##########
 
 
-MenuData = ('&Help', [
-    _U('&Online documentation', pf.cfg['help/webdoc']),
+MenuData = ('Help', [
+    _U('Online documentation', pf.cfg['help/webdoc']),
     ('---', None),
 ] + localdoc + [
-    ('&Search in index', searchIndex),
-    ('&Search in source', searchText),
-    ('&Current Application', draw.showDoc),
+    ('Search in index', searchIndex),
+    ('Search in source', searchText),
+    ('Current Application', draw.showDoc),
     ('---', None),
 ] + distdoc + [
-    ('&Detected Software', detected),
-    ('&OpenGL Format', opengl),
-    ('&Settings', [
+    ('Detected Software', detected),
+    ('OpenGL Format', opengl),
+    ('Settings', [
         ('Session settings', draw.showText, {'data': str(pf.cfg)}),
         ('User settings', draw.showText, {'data': str(pf.prefcfg)}),
         ('Factory settings', draw.showText, {'data': str(pf.refcfg)}),
     ]),
     ('---', None),
-    ('&Important Links', links),
-    ('&Fortune Cookie', cookie),
-    ('&People', developers),
+    ('Important Links', links),
+    ('Fortune Cookie', cookie),
+    ('People', developers),
     ('---', None),
-    ('&About', about),
+    ('About', about),
 ] + extra_help
 )
 

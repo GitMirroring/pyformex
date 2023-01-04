@@ -306,7 +306,7 @@ class Gui(QtWidgets.QMainWindow):
             else:
                 parent = self.menu.item('camera')
                 before = parent.item('---')
-            self.viewsMenu = menu.Menu('&Views', parent=parent, before=before)
+            self.viewsMenu = menu.Menu('Views', parent=parent, before=before)
         else:
             self.viewsMenu = None
 

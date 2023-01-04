@@ -29,9 +29,6 @@
 This modules implements specialized classes and functions for building
 the pyFormex GUI menu system.
 """
-
-from gettext import gettext as _
-
 import pyformex as pf
 from pyformex import utils
 from pyformex import script
@@ -120,42 +117,40 @@ def toggleConsoleInput(onoff=None):
         pf.GUI.console.inpedit.setVisible(onoff)
 
 
-MenuData = (_('&Actions'), [
-    (_('&Play'), draw.play),
-    (_('&Rerun'), draw.replay),
-    ## (_('&Step'),draw.step),
-    (_('&Continue'), draw.fforward),
-    (_('&Stop'), draw.raiseExit),
+MenuData = ('Actions', [
+    ('Play', draw.play),
+    ('Rerun', draw.replay),
+    ## ('Step',draw.step),
+    ('Continue', draw.fforward),
+    ('Stop', draw.raiseExit),
     ("---", None),
-    (_('&App/Script'), [
-        (_('&Show App Info'), draw.showDoc),
-        (_('&Unload Current App'), unloadCurrentApp),
-        (_('&Force Finish Script'), script.force_finish),
+    ('App/Script', [
+        ('Show App Info', draw.showDoc),
+        ('Unload Current App', unloadCurrentApp),
+        ('Force Finish Script', script.force_finish),
         ]),
-    (_('&Console'), [
-        (_('&Save Message Board'), saveBoard),
-        (_('&Clear Message Board'), clearBoard),
-        (_('&Toggle Console'), toggleConsole),
-        (_('&Toggle Input Area'), toggleConsoleInput),
+    ('Console', [
+        ('Save Message Board', saveBoard),
+        ('Clear Message Board', clearBoard),
+        ('Toggle Console', toggleConsole),
+        ('Toggle Input Area', toggleConsoleInput),
         ]),
     ("---", None),
-    ## (_('&Execute single statement'),command),
-    (_('&Open Log File'), openLogFile),
-    (_('&Close Log File'), closeLogFile),
-    (_('&Print Config'), script.printConfig),
-    (_('&Print Last Command'), printLastCommand),
-    (_('&Print Loaded Apps'), script.printLoadedApps),
-    (_('&Print sys.path'), printSysPath),
-    (_('&Print loaded modules'), printModules),
-    #(_('&Print Used Memory'), script.printVMem),
-    (_('&Print Bbox'), draw.printbbox),
-    (_('&Print Viewport Settings'), draw.printviewportsettings),
-    (_('&Print Window Geometry'), printwindow),
-    ## (_('&Reset Picking Mode'),resetPick),
-    (_('&Save Geometry'), saveGeometry),
-    (_('&Restore Geometry'), restoreGeometry),
-    (_('&Toggle Input Timeout'), toolbar.timeout),
-    (_('&Reset GUI'), draw.resetGUI),
+    ('Open Log File', openLogFile),
+    ('Close Log File', closeLogFile),
+    ('Print Config', script.printConfig),
+    ('Print Last Command', printLastCommand),
+    ('Print Loaded Apps', script.printLoadedApps),
+    ('Print sys.path', printSysPath),
+    ('Print loaded modules', printModules),
+    ('Print Bbox', draw.printbbox),
+    ('Print Viewport Settings', draw.printviewportsettings),
+    ('Print Window Geometry', printwindow),
+    ## ('Reset Picking Mode',resetPick),
+    ('Save Geometry', saveGeometry),
+    ('Restore Geometry', restoreGeometry),
+    ('Toggle Input Timeout', toolbar.timeout),
+    ('Reset GUI', draw.resetGUI),
    ])
 
 

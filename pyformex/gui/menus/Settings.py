@@ -27,8 +27,6 @@
 """Functions for the Pref menu.
 
 """
-from gettext import gettext as _
-
 import pyformex as pf
 from pyformex import utils
 from pyformex import gui
@@ -755,19 +753,19 @@ def reloadAndUnwatchPreferences():
         reloadPreferences()
 
 
-MenuData = (_('&Settings'), [
-    (_('&Settings Dialog'), settings),
-    (_('&Debug'), setDebug),
-    # (_('&Options'), setOptions),
-    (_('&Draw Wait'), setDrawWait),
-    (_('&Rendering Params'), setRendering),
-    (_('&Reset Warning Filters'), resetWarnings),
-    (_('&Reset to My Defaults'), resetDefaults),
-    (_('&Reset to Factory Defaults'), resetFactory),
+MenuData = ('Settings', [
+    ('Settings Dialog', settings),
+    ('Debug', setDebug),
+    # ('Options', setOptions),
+    ('Draw Wait', setDrawWait),
+    ('Rendering Params', setRendering),
+    ('Reset Warning Filters', resetWarnings),
+    ('Reset to My Defaults', resetDefaults),
+    ('Reset to Factory Defaults', resetFactory),
     ('---', None),
-    (_('&Edit Preferences File'), editPreferences),
-    (_('&Save Preferences'), saveAndUnwatchPreferences),
-    (_('&Reload Preferences'), reloadAndUnwatchPreferences),
+    ('Edit Preferences File', editPreferences),
+    ('Save Preferences', saveAndUnwatchPreferences),
+    ('Reload Preferences', reloadAndUnwatchPreferences),
     ])
 
 # End

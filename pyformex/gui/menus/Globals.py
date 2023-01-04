@@ -29,9 +29,6 @@
 
 Graphic Tools plugin menu for pyFormex.
 """
-
-from gettext import gettext as _
-
 import pyformex as pf
 from pyformex import utils
 from pyformex.script import listAll, export, forgetAll
@@ -167,18 +164,18 @@ def delete_all():
         forgetAll()
 
 
-MenuData = (_('&Globals'), [
-    ('  &List All', printall),
-    ('  &Select', select),
-    ('  &Print Value', printval),
-    ('  &Print BBox', printbbox),
-    ('  &Draw', draw),
-    ('  &Create', create),
-    ('  &Change Value', edit),
-    ('  &Rename', rename_),
-    ('  &Keep', keep_),
-    ('  &Delete', forget_),
-    ('  &Delete All', delete_all),
+MenuData = ('Globals', [
+    ('  List All', printall),
+    ('  Select', select),
+    ('  Print Value', printval),
+    ('  Print BBox', printbbox),
+    ('  Draw', draw),
+    ('  Create', create),
+    ('  Change Value', edit),
+    ('  Rename', rename_),
+    ('  Keep', keep_),
+    ('  Delete', forget_),
+    ('  Delete All', delete_all),
     ])
 
 

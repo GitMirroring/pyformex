@@ -28,9 +28,6 @@
 
 This module defines the functions of the Viewport menu.
 """
-
-from gettext import gettext as _
-
 import pyformex as pf
 from pyformex import Path
 from pyformex import utils
@@ -411,30 +408,29 @@ def showObjectDialog(show=True):
 
 
 
-MenuData = (_('&Viewport'), [
-    (_('&Clear'), draw.clear),
-    (_('&Clear All Viewports'), clearAll),
-    (_('&Axes Triade'), setTriade),
-    (_('&Canvas Grid'), setGrid),
-    #        (_('&Transparency'),setOpacity),
-    (_('&Background Color'), setBgColor),
-    (_('&Foreground Color'), setFgColor),
-    (_('&Highlight Color'), setSlColor),
-    (_('Line&Width'), setLineWidth),
-    (_('&Canvas Size'), setCanvasSize),
-    (_('&Canvas Settings'), canvasSettings),
-    (_('&Draw Options'), drawOptions),
-    (_('&Camera Settings'), cameraSettings),
-    (_('&OpenGL Settings'), openglSettings),
-    (_('&Redraw'), draw.redraw),
-    (_('&Object Dialog'), showObjectDialog),
-    (_('&Reset viewport'), draw.reset),
-    (_('&Reset layout'), singleViewport),
-    (_('&Change viewport layout'), viewportLayout),
-    (_('&Add new viewport'), draw.addViewport),
-    (_('&Remove last viewport'), draw.removeViewport),
-    (_('&Save'), draw.saveCanvas),
-    (_('&Load'), draw.loadCanvas),
+MenuData = ('Viewport', [
+    ('Clear', draw.clear),
+    ('Clear All Viewports', clearAll),
+    ('Axes Triade', setTriade),
+    ('Canvas Grid', setGrid),
+    ('Background Color', setBgColor),
+    ('Foreground Color', setFgColor),
+    ('Highlight Color', setSlColor),
+    ('LineWidth', setLineWidth),
+    ('Canvas Size', setCanvasSize),
+    ('Canvas Settings', canvasSettings),
+    ('Draw Options', drawOptions),
+    ('Camera Settings', cameraSettings),
+    ('OpenGL Settings', openglSettings),
+    ('Redraw', draw.redraw),
+    ('Object Dialog', showObjectDialog),
+    ('Reset viewport', draw.reset),
+    ('Reset layout', singleViewport),
+    ('Change viewport layout', viewportLayout),
+    ('Add new viewport', draw.addViewport),
+    ('Remove last viewport', draw.removeViewport),
+    ('Save', draw.saveCanvas),
+    ('Load', draw.loadCanvas),
     ])
 
 
