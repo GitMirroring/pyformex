@@ -651,14 +651,12 @@ def updateCanvas():
     pf.canvas.update()
 
 def updateStyle():
-    gui.guimain.setAppearance()
-    # This causes segmentation errors on PySide2
+    pf.app.setAppearance()
 
 def updateToolbars():
     pf.GUI.updateToolBars()
 
 def updatePlugins():
-    #print("UPDATEPLUGINS")
     plugins.loadConfiguredPlugins()
 
 def updateBackground():

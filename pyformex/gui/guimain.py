@@ -155,70 +155,6 @@ class FileWatcher(QtCore.QFileSystemWatcher):
 #############
 
 
-# TODO: THESE FUNCTION SHOULD BECOME app METHODS after we create an app class
-
-def setAppStyle(style):
-    """Set the main application style."""
-    style = QtWidgets.QStyleFactory().create(style)
-    print(style)
-    # Causes segmentation fault
-    #pf.app.setStyle(style)
-
-
-def setAppFont(font):
-    """Set the main application font.
-
-    font is either a QFont or a string resulting from the
-    QFont.toString() method
-    """
-    if not isinstance(font, QtGui.QFont):
-        f = QtGui.QFont()
-        f.fromString(font)
-        font = f
-    pf.app.setFont(font)
-
-
-def setAppFontFamily(family):
-    """Set the main application font family to the given family."""
-    font = pf.app.font()
-    font.setFamily(family)
-    setAppFont(font)
-
-
-def setAppFontSize(size):
-    """Set the main application font size to the given point size."""
-    font = pf.app.font()
-    font.setPointSize(int(size))
-    setAppFont(font)
-
-
-def setAppearance():
-    """Set all the GUI appearance elements.
-
-    Sets the GUI appearance from the current configuration values
-    'gui/style', 'gui/font', 'gui/fontfamily', 'gui/fontsize'.
-    """
-    style = pf.cfg['gui/style']
-    font = pf.cfg['gui/font']
-    family = pf.cfg['gui/fontfamily']
-    size = pf.cfg['gui/fontsize']
-    # Setting style causes segmentation errors with pyside2
-    # if style:
-    #     print("DEBUG: set style to %s" % style)
-    #     setAppStyle(style)
-    if font or family or size:
-        if not font:
-            font = pf.app.font()
-            #print("CURRENT FONT %s" % font)
-            if family:
-                #print("DEBUG: set family to %s" % family)
-                font.setFamily(family)
-            if size:
-                #print("DEBUG: set size to %s" % size)
-                font.setPointSize(size)
-        setAppFont(font)
-
-
 class Gui(QtWidgets.QMainWindow):
     """Implements a GUI for pyformex."""
 
@@ -1218,24 +1154,95 @@ does not seem to work, use the KILL(9) signal.
 class Application(QtWidgets.QApplication):
     """The interactive Qt application
 
-    It sets the default locale to 'C' and rejects thousands separators.
+    Sets the default locale to 'C' and rejects thousands separators.
     This is the only sensible thing to do for processing numbers in
-    a scientific international community.
+    an international scientific community.
+
+    Overrides some QApplication methods for convenience (usually to
+    allow simple strings as input).
     """
+    forbidden_styles = ['gtk2']   # causes segmentation fault
 
     def __init__(self, args):
-        QtWidgets.QApplication.__init__(self, args)
+        if args:
+            print(args)
+            # NOTE: if a -style arg would be allowed, it should be
+            # set before initializing super()
         locale = QtCore.QLocale.c()
         locale.setNumberOptions(QtCore.QLocale.RejectGroupSeparator)
         QtCore.QLocale.setDefault(locale)
-
+        super().__init__(args)
 
     def currentStyle(self):
+        """Return the application style in use"""
         return self.style().metaObject().className()[1:-5]
 
-
     def getStyles(self):
-        return [str(k) for k in QtWidgets.QStyleFactory().keys()]
+        """Return the available styles, removing the faulty ones."""
+        return [s.lower() for s in QtWidgets.QStyleFactory().keys()
+                if s not in Application.forbidden_styles]
+
+    def setStyle(self, style):
+        """Set the application style.
+
+        style is a string, one of those returned by :meth:`getStyles`
+        """
+        if style.lower() not in self.getStyles():
+            print(f"Can not set style: {style}")
+            return
+        super().setStyle(style)
+
+    def setFont(self, font):
+        """Set the main application font.
+
+        font is either a QFont or a string resulting from the
+        QFont.toString() method
+        """
+        if isinstance(font, str):
+            f = QtGui.QFont()
+            f.fromString(font)
+            font = f
+        super().setFont(font)
+
+
+    def setFontFamily(self, family):
+        """Set the main application font family to the given family."""
+        font = self.font()
+        font.setFamily(family)
+        self.setFont(font)
+
+
+    def setFontSize(self, size):
+        """Set the main application font size to the given point size."""
+        font = self.font()
+        font.setPointSize(int(size))
+        self.setFont(font)
+
+
+    def setAppearance(self):
+        """Set all the GUI appearance elements.
+
+        Sets the GUI appearance from the current configuration values
+        'gui/style', 'gui/font', 'gui/fontfamily', 'gui/fontsize'.
+        """
+        style = pf.cfg['gui/style']
+        font = pf.cfg['gui/font']
+        family = pf.cfg['gui/fontfamily']
+        size = pf.cfg['gui/fontsize']
+        # Setting style causes segmentation errors with pyside2
+        if style:
+            self.setStyle(style)
+        if font or family or size:
+            if not font:
+                font = self.font()
+                #print("CURRENT FONT %s" % font)
+                if family:
+                    #print("DEBUG: set family to %s" % family)
+                    font.setFamily(family)
+                if size:
+                    #print("DEBUG: set size to %s" % size)
+                    font.setPointSize(size)
+            self.setFont(font)
 
 
 def showSplash():
@@ -1254,7 +1261,7 @@ def showSplash():
     return splash
 
 
-def startGUI(args):
+def createGUI(args):
     """Create the Qt application and GUI.
 
     A (possibly empty) list of command line options should be provided.
@@ -1287,7 +1294,7 @@ def startGUI(args):
 
     # set the appearance
     pf.debug("Setting Appearance", pf.DEBUG.GUI)
-    setAppearance()
+    pf.app.setAppearance()
 
     # Quit application if last window closed
     pf.app.lastWindowClosed.connect(pf.app.quit)
@@ -1385,10 +1392,6 @@ You should seriously consider to bail out now!!!
                  pf.cfg['gui/pos'],
                  pf.cfg['gui/bdsize'],
                  )
-
-    # # set the appearance
-    # pf.debug("Setting Appearance", pf.DEBUG.GUI)
-    # pf.GUI.setAppearance()
 
     # update interpreter locals
     pf.interpreter.locals.update(draw.Globals())
@@ -1554,11 +1557,6 @@ def createDatabases():
         'curve': objects.DrawableObjects(clas=BezierSpline),
         }
     pf.GS = pf.GUI.selection['geometry']
-
-
-    #print(f"EXCEPTHOOK builtin {id(sys.__excepthook__)}")
-    #print(f"EXCEPTHOOK active  {id(sys.excepthook)}")
-
 
 
 easter_egg=''

@@ -565,7 +565,7 @@ def run(args=[]):  # noqa: C901
             os.environ['LIBGL_ALWAYS_SOFTWARE'] = '1'
         from pyformex.gui import guimain
         pf.debug("GUI version", pf.DEBUG.INFO)
-        res = guimain.startGUI(args)
+        res = guimain.createGUI(args)
         if res != 0:
             print(f"Could not start the pyFormex GUI: {res}")
             return res  # EXIT

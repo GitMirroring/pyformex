@@ -913,7 +913,7 @@ def startGui(args=[]):
     if pf.GUI is None:
         pf.debug("Starting the pyFormex GUI", pf.DEBUG.GUI)
         from pyformex.gui import guimain
-        if guimain.startGUI(args) == 0:
+        if guimain.createGUI(args) == 0:
             guimain.runGUI()
 
 
