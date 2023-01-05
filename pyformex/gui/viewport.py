@@ -269,7 +269,7 @@ class MultiCanvas(QtWidgets.QGridLayout):
          pf.debug("UPDATING ALL VIEWPORTS", pf.DEBUG.GUI)
          for v in self.all:
              v.update()
-         pf.GUI.processEvents()
+         pf.app.processEvents()
 
     def printSettings(self):
         for i, v in enumerate(self.all):
@@ -307,7 +307,7 @@ Viewport %s;  Current:%s;  Settings:
         newvp.setCamera()
         newvp.redrawAll()
         #newvp.updateGL()
-        pf.GUI.processEvents()
+        pf.app.processEvents()
 
 
     def settings(self):

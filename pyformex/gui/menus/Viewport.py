@@ -390,7 +390,7 @@ def clearAll():
         vp.removeAll()
         vp.clearCanvas()
         vp.update()
-    pf.GUI.processEvents()
+    pf.app.processEvents()
 
 
 def showObjectDialog(show=True):

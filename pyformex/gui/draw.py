@@ -74,7 +74,7 @@ def busyCursor():
         yield pf.app.overrideCursor()
     finally:
         pf.app.restoreOverrideCursor()
-        pf.GUI.processEvents()
+        pf.app.processEvents()
 
 
 def exitGui(res=0):
@@ -2823,7 +2823,7 @@ def renderMode(mode, light=None):
     toolbar.updateNormalsButton()
     toolbar.updateTransparencyButton()
     toolbar.updateLightButton()
-    pf.GUI.processEvents()
+    pf.app.processEvents()
 
 
 def wireMode(mode):
@@ -2843,7 +2843,7 @@ def wireMode(mode):
         return
     pf.canvas.setWireMode(state, mode)
     pf.canvas.update()
-    pf.GUI.processEvents()
+    pf.app.processEvents()
 
 
 def wireframe():
@@ -2873,7 +2873,7 @@ def lights(state=True):
     pf.canvas.setLighting(state)
     pf.canvas.update()
     toolbar.updateLightButton()
-    pf.GUI.processEvents()
+    pf.app.processEvents()
 
 
 def transparent(state=True):
@@ -2881,14 +2881,14 @@ def transparent(state=True):
     pf.canvas.setToggle('alphablend', state)
     pf.canvas.update()
     toolbar.updateTransparencyButton()
-    pf.GUI.processEvents()
+    pf.app.processEvents()
 
 
 def perspective(state=True):
     pf.canvas.camera.setPerspective(state)
     pf.canvas.update()
     toolbar.updatePerspectiveButton()
-    pf.GUI.processEvents()
+    pf.app.processEvents()
 
 
 def set_material_value(typ, val):

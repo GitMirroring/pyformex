@@ -179,7 +179,7 @@ class ViewportToggleButton():
         vp = pf.GUI.viewports.current
         if vp == pf.canvas:
             self.setChecked(vp.settings[self.attr])
-        pf.GUI.processEvents()
+        pf.app.processEvents()
 
     def toggle(self, attr, state=None):
         """Update the corresponding viewport attribute.
@@ -189,7 +189,7 @@ class ViewportToggleButton():
         vp = pf.GUI.viewports.current
         vp.setToggle(attr, state)
         vp.update()
-        pf.GUI.processEvents()
+        pf.app.processEvents()
 
 
 def toggleButton(attr, state=None):
@@ -200,14 +200,14 @@ def toggleButton(attr, state=None):
     vp = pf.GUI.viewports.current
     vp.setToggle(attr, state)
     vp.update()
-    pf.GUI.processEvents()
+    pf.app.processEvents()
 
 def updateButton(button, attr):
     """Update the button to correct state."""
     if button:
         vp = pf.GUI.viewports.current
         button.setChecked(vp.settings[attr])
-        pf.GUI.processEvents()
+        pf.app.processEvents()
 
 
 def updateViewportButtons(vp):
@@ -247,7 +247,7 @@ def toggleWire(state=None):
     state = not state
     vp.setWireMode(state)
     vp.update()
-    pf.GUI.processEvents()
+    pf.app.processEvents()
 
 
 def updateWireButton():
@@ -255,7 +255,7 @@ def updateWireButton():
     if wire_button:
         vp = pf.GUI.viewports.current
         wire_button.setChecked(vp.settings['wiremode'] > 0)
-        pf.GUI.processEvents()
+        pf.app.processEvents()
 
 
 ################# Transparency Button ###############
@@ -323,7 +323,7 @@ def togglePerspective(mode=None):  # Called by the button, not by user
     vp.camera.setPerspective(mode)
     vp.display()
     vp.update()
-    pf.GUI.processEvents()
+    pf.app.processEvents()
 
 def addPerspectiveButton(toolbar):
     global perspective_button
@@ -337,7 +337,7 @@ def updatePerspectiveButton():
     vp = pf.GUI.viewports.current
     if vp == pf.canvas:
         perspective_button.setChecked(vp.camera.perspective)
-    pf.GUI.processEvents()
+    pf.app.processEvents()
 
 def setPerspective():
     togglePerspective(True)

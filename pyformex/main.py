@@ -337,6 +337,31 @@ pyFormex Warning
         warnings.formatwarning = _format_warning
 
 
+def override_config(option, setting, delete=True):
+    """Override a config setting with a command line option
+
+    Parameters
+    ----------
+    option: str
+        Name of the option that should override a setting.
+    setting: str
+        Key of the setting to be overridden.
+    delete: bool
+        If True (Default), delete the option after use
+
+    Notes
+    -----
+    If the option was given, its value is written into the corresponding
+    setting and the option is deleted.
+    """
+    value = getattr(pf.options, option)
+    if value is not None and value != pf.cfg[setting]:
+        pf.debug(f"Override config value '{setting}={pf.cfg[setting]}"
+                 f" with value '{value}'", pf.DEBUG.CONFIG)
+        pf.cfg[setting] = value
+    if delete:
+        delattr(pf.options, option)  # avoid abuse
+
 ###########################  main  ################################
 
 
@@ -428,6 +453,8 @@ def run(args=[]):  # noqa: C901
     if pf.options.detect:
         from pyformex import software
         print(whereami())
+        override_config('bindings', 'gui/bindings')
+        from pyformex import gui  # needed to get the correct bindings
         print("Detecting installed helper software")
         print(software.reportSoftware())
         ret = True
@@ -502,19 +529,20 @@ def run(args=[]):  # noqa: C901
     from pyformex import software, utils
 
     # Config settings that are overridden by the matching option
-    config_option = {
-        'gui/bindings': 'bindings',
-        'gui/redirect': 'redirect',
-        'opengl/version': 'opengl',
-    }
-    for setting in config_option:
-        option = config_option[setting]
-        value = getattr(pf.options, option)
-        if value is not None and value != pf.cfg[setting]:
-            print(f"Override config value '{setting}={pf.cfg[setting]}"
-                  f" with value '{value}'")
-            pf.cfg[setting] = value
-        delattr(pf.options, option)  # avoid abuse
+    for option, setting in (
+            ('bindings', 'gui/bindings'),
+            ('redirect', 'gui/redirect'),
+            ('opengl', 'opengl/version'),
+    ):
+        override_config(option, setting)
+    # for setting in config_option:
+    #     option = config_option[setting]
+    #     value = getattr(pf.options, option)
+    #     if value is not None and value != pf.cfg[setting]:
+    #         print(f"Override config value '{setting}={pf.cfg[setting]}"
+    #               f" with value '{value}'")
+    #         pf.cfg[setting] = value
+    #     delattr(pf.options, option)  # avoid abuse
 
     utils.setSaneLocale()
 
@@ -567,7 +595,6 @@ def run(args=[]):  # noqa: C901
         if pf.options.mesa:
             os.environ['LIBGL_ALWAYS_SOFTWARE'] = '1'
         from pyformex.gui import guimain
-        pf.debug("GUI version", pf.DEBUG.INFO)
         res = guimain.createGUI(args)
         if res != 0:
             print(f"Could not start the pyFormex GUI: {res}")
@@ -586,9 +613,9 @@ def run(args=[]):  # noqa: C901
         for msg in pf.startup_warnings:
             utils.warn(msg)
 
-        if pf.DEBUG.INFO in pf.options.debuglevel:
+        if pf.DEBUG.DETECT in pf.options.debuglevel:
             # NOTE: inside an if to avoid computing the report when not printed
-            pf.debug(software.reportSoftware(), pf.DEBUG.INFO)
+            pf.debug(software.reportSoftware(), pf.DEBUG.DETECT)
 
         #
         # Qt may have changed the locale.
@@ -600,7 +627,7 @@ def run(args=[]):  # noqa: C901
 
         # Startup done
         pf.started = True
-        print(f"pyFormex started from {pf.executable}")
+        pf.verbose(2, f"pyFormex started from {pf.executable}")
 
         # Prepend the inline script
         if pf.options.script:
@@ -624,37 +651,33 @@ def run(args=[]):  # noqa: C901
                 else:
                     return res  # EXIT
 
-        else:
-            pf.debug(f"stdin is a tty: {sys.stdin.isatty()}", pf.DEBUG.INFO)
-            # Play script from stdin
-            # Can we check for interactive session: stdin connected to terminal?
-            # from script import playScript
-            # playScript(sys.stdin)
-
-        # after processing all args, and we have a gui, go into interactive mode
-        if pf.options.gui and pf.app:
-            res = guimain.runGUI()
-
+        # if we have a gui, go into gui interactive mode
+        if pf.GUI:
+            res = pf.GUI.run()
+            del pf.GUI
+            del pf.app
+            pf.GUI = pf.app = None
+            # TODO: this should be moved to onExit functions
             # Save the preferences that have changed
             pf.debug("Saving preferences", pf.DEBUG.INFO)
             if not savePreferences():
-                print("!!! Preferences could not be saved !!!")
+               print("!!! Preferences could not be saved !!!")
 
-        elif pf.options.interactive:
-            import readline  # noqa: F401 (allows Up/Down/History in the console)
-            import code
-            variables = globals().copy()
-            variables.update(locals())
-            shell = code.InteractiveConsole(variables)
-            shell.interact()
+    if pf.options.interactive:
+        # Go into console interactive mode
+        import readline  # noqa: F401 (allows Up/Down/History in the console)
+        import code
+        variables = globals().copy()
+        variables.update(locals())
+        shell = code.InteractiveConsole(variables)
+        shell.interact()
 
     # Exit
-    pf.debug("Running exit functions", pf.DEBUG.INFO)
+    pf.debug("Running (nongui) exit functions", pf.DEBUG.INFO)
     for func in pf.on_exit:
         func()
-    pf.logger.info(f"{pf.fullVersion()} exit with status {res}")
+    #pf.logger.info(f"{pf.fullVersion()} exit with status {res}")
     pf.debug(f"Exiting main with code {res}", pf.DEBUG.INFO)
-
     return res
 
 # End

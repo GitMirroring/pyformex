@@ -75,9 +75,9 @@ def drawBeam(x, u, d=None, color=black):
 
     x: [2,3] coordinates of endpoints
     u: [2,3] displacements at endpoints
-    d: [2,3] derivatives at endpoints
+    d: [2,3] tangents at endpoints
     """
-    C = BezierSpline(x+u, deriv=d, degree=3)
+    C = BezierSpline(x+u, tangents=d, degree=3)
     draw(C.approx(ndiv=10), color=color, linewidth=2)
     draw(C.pointsOn(), color=color)
 

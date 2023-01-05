@@ -137,6 +137,9 @@ class Software():
         self._version = None
         self.__class__.register[name] = self
 
+    def __str__(self):
+        return f"{self.__class__.__name__} {self.name} {self._version}"
+
 
     @property
     def version(self):
@@ -350,6 +353,10 @@ class Module(Software):
         If the final attribute is a callable, it will be called to get the
         version. The result is always converted to str before being stored
         as the version.
+    incompatible: tuple of str, optional
+        A list of incompatible modules. If any of these modules is loaded,
+        the Module will not be tried. Beware: this should be the actual module
+        names, not the pyFormex component name, which is all lower case.
 
     Examples
     --------
@@ -394,7 +401,7 @@ class Module(Software):
 
     register = dict()
 
-    def __init__(self, name, modname=None, attr=None):
+    def __init__(self, name, modname=None, attr=None, incompatible=None):
         """Create a registered Python module detection rule"""
         super().__init__(name)
         if modname is None:
@@ -403,6 +410,7 @@ class Module(Software):
             attr = '__version__'   # many packages use this
         self.name = modname
         self.attr = attr
+        self.incompatible = incompatible
 
 
     def detect(self, fatal=False, quiet=False):
@@ -431,6 +439,11 @@ class Module(Software):
         """
         try:
             pf.debug(self.name, pf.DEBUG.DETECT)
+            if self.incompatible:
+                if any([m in sys.modules for m in self.incompatible]):
+                    raise ImportError(
+                        f"Module {self.name} is incompatible with"
+                        f" {self.incompatible}")
             m = importlib.import_module(self.name)
             pf.debug(m, pf.DEBUG.DETECT)
             if isinstance(self.attr, str):
@@ -445,10 +458,10 @@ class Module(Software):
             for a in ver:
                 m = getattr(m, a)
                 pf.debug(m, pf.DEBUG.DETECT)
-        except Exception:
+        except Exception as e:
             # failure: unexisting or unregistered modules
             if fatal:
-                raise
+                raise e
             m = ''
             # If the attribute is a callable, call it
         if callable(m):
@@ -476,9 +489,13 @@ Module('numpy')
 Module('pil', modname='PIL')
 Module('pydicom')
 Module('pyopengl', modname='OpenGL')
-Module('pyqt5', modname='PyQt5.QtCore', attr='PYQT_VERSION_STR')
-Module('pyqt5gl', modname='PyQt5.QtOpenGL', attr=('PyQt5.QtCore', 'PYQT_VERSION_STR'))
-Module('pyside2', modname='PySide2')
+Module('pyqt5', modname='PyQt5.QtCore',
+       attr='PYQT_VERSION_STR',
+       incompatible=('PySide2',))
+Module('pyqt5gl', modname='PyQt5.QtOpenGL',
+       attr=('PyQt5.QtCore', 'PYQT_VERSION_STR'),
+       incompatible=('PySide2',))
+Module('pyside2', modname='PySide2', incompatible=('PyQt5',))
 Module('scipy')
 Module('sphinx')
 Module('vtk', attr='VTK_VERSION')
@@ -627,47 +644,55 @@ def listShaders():
     return sorted(shaders)
 
 
-def detectedSoftware(all=True):
-    """Return a dict with all detected helper software
+def detectedSoftware(comp='SME'):
+    """Return a dict with detected software.
 
-    pyFormex makes use of a lot of external helper software. This
-    gives an overview of the detected useful software and their version
-    (where possible).
+    Parameters
+    ----------
+    comp: str
+        The components to be detected. The string is composed of the
+        characters 'S', M' and 'E', each identifying one of the components:
 
-    Returns
+        - S: detects system software including Python and pyFormex,
+        - M: detects Python modules used by pyFormex,
+        - E: detects software used by pyFormex as external commands.
+
+     Returns
     -------
     dict
-        A dict with the keys 'System', 'Modules' and 'Externals', each
-        having a dict as value:
+        A dict with one or more of the keys 'System', 'Modules' and 'Externals',
+        each having a dict as value:
 
-        - 'System': contains information about system, pyFormex, Python
-        - 'Modules': the detected Python modules
-        - 'Externals': the detected external programs
+        - System: contains information about system, pyFormex, Python
+        - Modules: the detected Python modules
+        - Externals: the detected external programs
     """
-    system, host, release, version, arch = os.uname()
-    System = {
-        'pyFormex_version': pf.__version__.split()[0],
-        'pyFormex_installtype': pf.installtype,
-        'pyFormex_fullversion': pf.fullVersion(),
-        'pyFormex_libraries': ', '.join(listLibraries()),
-        'pyFormex_shaders': ', '.join(listShaders()),
-        'Python_version': sys.version.split()[0],
-        'Python_fullversion': sys.version.replace('\n', ' '),
-        'System': system,
-        'Host': host,
-        'Release': release,
-        'Version': version,
-        'Arch': arch,
-    }
-    if pf.GUI:
-        System['Qt bindings'] = pf.gui.bindings
-    Module.detect_all()
-    External.detect_all()
-    soft = {
-        'System': System,
-        'Modules': Module.detected(all),
-        'Externals': External.detected(all),
-    }
+    soft = {}
+    if 'S' in comp:
+        system, host, release, version, arch = os.uname()
+        System = {
+            'pyFormex_version': pf.__version__.split()[0],
+            'pyFormex_installtype': pf.installtype,
+            'pyFormex_fullversion': pf.fullVersion(),
+            'pyFormex_libraries': ', '.join(listLibraries()),
+            'pyFormex_shaders': ', '.join(listShaders()),
+            'Python_version': sys.version.split()[0],
+            'Python_fullversion': sys.version.replace('\n', ' '),
+            'System': system,
+            'Host': host,
+            'Release': release,
+            'Version': version,
+            'Arch': arch,
+        }
+        if pf.GUI:
+            System['Qt bindings'] = pf.gui.bindings
+        soft['System'] = System
+    if 'M' in comp:
+        Module.detect_all()
+        soft['Modules'] = Module.detected(all=True)
+    if 'E' in comp:
+        External.detect_all()
+        soft['Externals'] = External.detected(all=True)
     return soft
 
 

@@ -38,6 +38,7 @@ This module also detects the underlying windowing system.
 Currently, the pyFormex GUI is only guaranteed on X11.
 For other systems, a warning will be printed that some things may not work.
 """
+import sys
 
 import pyformex as pf
 from pyformex import Path
@@ -48,7 +49,6 @@ bindings = pf.cfg['gui/bindings'].lower()
 
 if bindings in BINDINGS:
     utils.Module.require(bindings)
-
 else:
     # Try using any existing bindings
     bindings = ''
