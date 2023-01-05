@@ -67,12 +67,6 @@ def openLogFile():
         draw.logfile = open(fn, 'w')
 
 
-def unloadCurrentApp():
-    appname = pf.cfg['curfile']
-    from pyformex import apps
-    apps.unload(appname)
-
-
 def printSysPath():
     import sys
     print(sys.path)
@@ -124,14 +118,9 @@ MenuData = ('Actions', [
     ('Continue', draw.fforward),
     ('Stop', draw.raiseExit),
     ("---", None),
-    ('App/Script', [
-        ('Show App Info', draw.showDoc),
-        ('Unload Current App', unloadCurrentApp),
-        ('Force Finish Script', script.force_finish),
-        ]),
     ('Console', [
-        ('Save Message Board', saveBoard),
-        ('Clear Message Board', clearBoard),
+        ('Save Output', saveBoard),
+        ('Clear Output', clearBoard),
         ('Toggle Console', toggleConsole),
         ('Toggle Input Area', toggleConsoleInput),
         ]),

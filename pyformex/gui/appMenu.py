@@ -27,9 +27,7 @@
 """Menu with pyFormex apps.
 
 """
-
 import random
-from gettext import gettext as _
 
 import pyformex as pf
 from pyformex import Path
@@ -38,7 +36,8 @@ from pyformex import utils
 from pyformex import olist
 from pyformex import script
 from pyformex.gui import menu
-from pyformex.gui.menus import Settings, Actions
+from pyformex.gui import draw
+from pyformex.gui.menus import Settings
 
 
 catname = 'apps.cat'
@@ -639,6 +638,11 @@ col = %r
 
 ############### The pyFormex App menu ############################
 
+def unloadCurrentApp():
+    appname = pf.cfg['curfile']
+    from pyformex import apps
+    apps.unload(appname)
+
 
 def createAppMenu(mode='app', parent=None, before=None):
     """Create the menu(s) with pyFormex apps
@@ -669,24 +673,28 @@ def createAppMenu(mode='app', parent=None, before=None):
     # Fill in missing default locations : this enables the user
     # to keep the pyFormex installed examples in his config
     appdirs = [(d[0], apps.guessDir(*d)) for d in appdirs]
-    #appdirs = [ d for d in appdirs if d[1] is not None and len(d[1]) > 0 ] # may be removed?
     appdirs = [d for d in appdirs if d[1].exists() and d[1].is_dir()]
     for name, path in appdirs:
         pf.debug("Loading menu %s from %s" % (name, path), pf.DEBUG.MENU)
         m = AppMenu(name, path, mode=mode, autoplay=True, parent=appmenu)
 
-    setattr(pf.GUI, '%shistory'%mode, history)
+    setattr(pf.GUI, f"{mode}history", history)
 
     appmenu.insertItems([
         ('---', None),
-        (_('&Configure %s Paths'%Mode), Settings.setDirs, {'data': '%sdirs'%mode}),
-        (_('&Reload %s Menu'%Mode), reloadMenu, {'data': mode}),
+        (f'Show {Mode} Info', draw.showDoc),
+        (f'Configure {Mode} Paths', Settings.setDirs, {'data': f'{mode}dirs'}),
+        (f'Reload {Mode} Menu', reloadMenu, {'data': mode}),
         ])
     if mode == 'app':
         appmenu.insertItems([
-            (_('&List loaded Apps'), script.printLoadedApps),
-            (_('&Unload Current App'), Actions.unloadCurrentApp),
+            ('List loaded Apps', script.printLoadedApps),
+            ('Unload Current App', unloadCurrentApp),
             ])
+    if mode == 'script':
+        appmenu.insertItems([
+            ('Force Finish Script', script.force_finish),
+        ])
 
     return appmenu
 

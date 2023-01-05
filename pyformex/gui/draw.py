@@ -81,7 +81,7 @@ def exitGui(res=0):
     """Terminate the GUI with a given status.
 
     """
-    print("Terminating the GUI with a value %s" % res)
+    print(f"Terminating the GUI with a value {res}")
     pf.app.closeAllWindows()
     pf.app.exit(res)
 
