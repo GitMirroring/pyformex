@@ -26,9 +26,9 @@
 ##
 """Colored
 
+This example tests all combinations of rendermode and color modes,
+on a triangle and a quad.
 """
-
-
 _status = 'checked'
 _level = 'beginner'
 _topics = ['surface']

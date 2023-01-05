@@ -132,7 +132,6 @@ def settings():
         dia.close()
         res['_save_'] = save
         ok_plugins = utils.subDict(res, '_plugins/')
-        # res['gui/console'] = utils.inverseDict(gui_console_options)[res['gui/console']]
         res['gui/pluginmenus'] = [p for p in ok_plugins if ok_plugins[p]]
         res['gui/actionbuttons'] = [t for t in _actionbuttons if res['_gui/%sbutton'%t]]
         if res['webgl/script'] == 'custom':
@@ -194,7 +193,6 @@ def settings():
     startup_settings = [
         _I('_info_01_', 'The settings on this page will only become active after restarting pyFormex', itemtype='info'),
         _I('gui/bindings', bindings_current, choices=bindings_choices, tooltip="The Python bindings for the Qt libraries"),
-        #_I('gui/interpreter',interpreter_current,choices=interpreter_choices,tooltip="The Python interpreter to use for the message board"),
         _I('gui/splash', text='Splash image', itemtype='filename', filter='img', mode='exist', preview=splashviewer),
         splashviewer,
     ]
@@ -214,7 +212,6 @@ def settings():
         _I('_gui/%sbutton'%t, t in pf.cfg['gui/actionbuttons'], text="%s Button" % t.capitalize()) for t in _actionbuttons
         ]
     gui_options1 = [
-        # _I('gui/console', gui_console_options[pf.cfg['gui/console']], choices=list(gui_console_options.values()), text="Console"),
         _I('gui/redirect', pf.cfg['gui/redirect'], choices=['oe','o','e','']),
         _I('gui/coordsbox'),
         _I('gui/shrinkbutton', pf.cfg['gui/shrinkbutton']),
@@ -631,9 +628,6 @@ def resetFactory():
 
 # Functions defined to delay binding
 
-# def updateConsole():
-#     pf.GUI.createConsole(pf.cfg['gui/console'])
-
 def updateDefViews():
     pf.GUI.setViewButtons(pf.cfg['gui/frontview'])
 
@@ -669,15 +663,10 @@ def updateDrawWait():
 def updateQtBindings():
     pf.warning("You changed the Python Qt bindings setting to '%s'.\nThis setting will only become active after you restart pyFormex." % pf.cfg['gui/bindings'])
 
-## def updateInterpreter():
-##     pf.warning("You changed the interactive interpreter setting to '%s'.\nThis setting will only become active after you restart pyFormex." % pf.cfg['gui/interpreter'])
-
 
 # This sets the functions that should be called when a setting has changed
 _activate_settings = {
     'gui/bindings': updateQtBindings,
-    # 'gui/interpreter':updateInterpreter,
-    # 'gui/console': updateConsole,
     'gui/coordsbox': coordsbox,
     'gui/frontview': updateDefViews,
     'gui/timeoutbutton': timeoutbutton,

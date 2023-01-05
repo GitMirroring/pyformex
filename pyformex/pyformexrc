@@ -131,8 +131,15 @@ ignore = ['NotoColorEmoji.ttf']
 ################# GUI settings ##############
 [gui]
 bindings = 'any'   # allows any binding
-# Available bindings (in order of preference)
-# 'pyside2', 'pyqt5'
+# available (in order of preference): 'pyside2', 'pyqt5'
+
+#geometry = '800x600+0+0'  # main window geometry in X11 style
+size=(800, 600)
+pos=(0, 0)
+splitsize = (450, 150)  # relative heights for central and console
+maximized = False
+fullscreen = False
+boxmargins = (0, 0, 0, 0)    # margins around the central box
 
 fortune = False  # show a fortune cookie on startup
 redirect = 'oe'  # redirect both stdOut and stdErr
@@ -141,8 +148,6 @@ scripthistory = []
 apphistory = []
 history_max = 20       # max apps/scripts in history
 
-#interpreter = ''     # unused
-#console = 'n'        # unused
 consolehistfile = userconfdir / 'pyconsole.hist'
 consolehistmax = 1000  # max console lines in history
 
@@ -158,12 +163,6 @@ style = "Plastique"
 fontfamily = "Sans"
 fontsize = 9
 spacing = 2         # defines spacing between items in input dialogs
-size=(800, 600)
-bdsize=size
-pos=(0, 0)
-maximized = False
-fullscreen = False
-boxmargins = (0, 0, 0, 0)
 exitconfirm = 'smart'  # other options: 'never', 'always'
 dooze = 0.0
 rst2html = True      # rst text is converted to html for nice display

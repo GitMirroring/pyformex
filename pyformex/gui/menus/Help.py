@@ -381,16 +381,12 @@ if pf.installtype in 'UG':
         """Define extra help items for developer version"""
         pyformexdir = pf.cfg['pyformexdir']
         devdir = pyformexdir / ".."
-        devtodo = devdir / "TODO"
         devhowto = devdir / "HOWTO-dev.rst"
         devstyle = devdir / "HOWTO-style.rst"
-        devapp = devdir / "scripts-apps.rst"
         devextra = devdir / "install-extra.rst"
         developer = [
             _F('Developer HOWTO', devhowto),
-            _F('Scripts versus Apps', devapp),
             _F('pyFormex coding style guide', devstyle),
-            _F('pyFormex TODO list', devtodo),
             _F('Installation of extra software', devextra),
             _U('Numpy documentation guidelines', 'https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard'),
             _U('re-structured text (reST)', 'http://docutils.sourceforge.io/rst.html')

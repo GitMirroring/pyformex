@@ -244,6 +244,7 @@ def _sanitize_config(cfg):
             'scriptmode',
             'gui/console',
             'gui/interpreter',
+            'gui/bdsize',
             'input/timeout',
             'filterwarnings',
             'render/ambient',
@@ -535,14 +536,6 @@ def run(args=[]):  # noqa: C901
             ('opengl', 'opengl/version'),
     ):
         override_config(option, setting)
-    # for setting in config_option:
-    #     option = config_option[setting]
-    #     value = getattr(pf.options, option)
-    #     if value is not None and value != pf.cfg[setting]:
-    #         print(f"Override config value '{setting}={pf.cfg[setting]}"
-    #               f" with value '{value}'")
-    #         pf.cfg[setting] = value
-    #     delattr(pf.options, option)  # avoid abuse
 
     utils.setSaneLocale()
 
@@ -595,7 +588,7 @@ def run(args=[]):  # noqa: C901
         if pf.options.mesa:
             os.environ['LIBGL_ALWAYS_SOFTWARE'] = '1'
         from pyformex.gui import guimain
-        res = guimain.createGUI(args)
+        res = guimain.createGUI()
         if res != 0:
             print(f"Could not start the pyFormex GUI: {res}")
             return res  # EXIT
@@ -607,6 +600,8 @@ def run(args=[]):  # noqa: C901
             if 'e' in pf.cfg['gui/redirect']:
                 stderr = pf.GUI.console.errorproxy
 
+    sys.stdout.flush()
+    sys.stderr.flush()
     with redirect_stdout(stdout), redirect_stderr(stderr):
 
         # Display the startup warnings

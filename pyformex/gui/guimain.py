@@ -73,36 +73,59 @@ from pyformex import plugins
 ################# GUI ###############
 #####################################
 
-def toggleAppScript():
-    pf.debug("Toggle between app and script", pf.DEBUG.APPS)
-    from pyformex import apps
-    appname = pf.cfg['curfile']
-    if utils.is_script(appname):
-        path = Path(appname).parent
-        appdir = apps.findAppDir(path)
-        if appdir:
-            appname = appname.stem
-            pkgname = appdir.pkg
-            appname = f"{pkgname}.{appname}"
-            pf.GUI.setcurfile(appname)
-        else:
-            if pf.warning(
-                    "This script is not in an application directory.\n\n"
-                    f"You should add the directory path '{path}' to the"
-                    " application paths before you can run this file as"
-                    " an application.",
-                    actions=['Not this time', 'Add this directory now']
-            ).startswith('Add'):
-                Settings.addAppdir(path, dircfg='appdirs')
-                draw.showInfo(f"Added the path {path}")
+easter_egg=''
 
+def splitXgeometry(geometry):
+    """Split an X11 window geometry string in its components.
+
+    Parameters
+    ----------
+    geometry: str
+        A string in X11 window geometry format: WxH+X+Y, where W, H are the
+        width and height of the window, and X,Y are the position of the top
+        left corner. The +Y or +X+Y parts may be missing and will thendefault
+        to 0.
+
+    Returns
+    -------
+    (W, H, X, Y)
+        A tuple of four ints.
+
+    Examples
+    --------
+    >>> splitXgeometry('1000x800+20')
+    (1000, 800, 20, 0)
+    """
+    wh, *xy = geometry.split('+')
+    w, h = wh.split('x')
+    if len(xy) == 0:
+        x, y = 0, 0
+    elif len(xy) == 1:
+        x, y = xy[0], 0
     else:
-        fn = apps.findAppSource(appname)
-        if fn.exists():
-            pf.GUI.setcurfile(fn)
-        else:
-            pf.warning("I can not find the source file for this application.")
+        x, y = xy[:2]
+    return int(w), int(h), int(x), int(y)
 
+
+def Xgeometry(w, h, x=0, y=0):
+    """Return an X11 window geometry string.
+
+    Parameters
+    ----------
+    (w, h, x, y): tuple of int
+        The width, height, xpos and ypos to pack into an X11 geometry string.
+
+    Returns
+    -------
+    str:
+        A string of the format WxH+X+Y.
+
+    Examples
+    --------
+    >>> Xgeometry(1000, 800, 20, 0)
+    '1000x800+20+0'
+    """
+    return f"{w}x{h}+{x}+{y}"
 
 
 #########################################################################
@@ -181,13 +204,16 @@ class Gui(QtWidgets.QMainWindow):
                     }
 
 
-    def __init__(self, windowname, size=(800, 600), pos=(0, 0), bdsize=(0, 0)):
+    def __init__(self, windowname, size=(800, 600), pos=(0, 0),
+                 splitsize=(450, 150)):
         """Constructs the GUI."""
-        pf.debug('Creating Main Window', pf.DEBUG.GUI)
+        pf.debug(f'Creating Main Window with size {size} at {pos}', pf.DEBUG.GUI)
         super().__init__()
         self.setWindowTitle(windowname)
         self.on_exit = set()    # exit functions
         self.fullscreen = False
+        self.maxsize = qtutils.Size(pf.app.desktop().availableGeometry())
+        size = qtutils.MinSize(size, self.maxsize)
 
         # The status bar
         pf.debug('Creating Status Bar', pf.DEBUG.GUI)
@@ -195,7 +221,7 @@ class Gui(QtWidgets.QMainWindow):
         self.curproj = self.addStatusbarButtons(
             'Project:', actions=[('None', File.openExistingProject)])
         self.curfile = self.addStatusbarButtons(
-            '', actions=[('Script:', toggleAppScript),
+            '', actions=[('Script:', self.toggleAppScript),
                          ('None', File.openScript)])
         self.curdir = self.addStatusbarButtons(
             'Cwd:', actions=[('None', draw.askDirname)])
@@ -224,13 +250,14 @@ class Gui(QtWidgets.QMainWindow):
         self.boxlayout.addWidget(self.splitter)
         self.splitter.setOrientation(QtCore.Qt.Vertical)
 
+        # The central widget is where the rendering viewports will be
         # For now, use an empty widget
         pf.debug('Creating Central Widget', pf.DEBUG.GUI)
         self.central = QtWidgets.QWidget()
         self.central.autoFillBackground()
         self.central.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding,
                                    QtWidgets.QSizePolicy.MinimumExpanding)
-        self.central.resize(*pf.cfg['gui/size'])
+        #self.central.resize(*size)
         if pf.options.canvas:
             self.viewports = viewport.MultiCanvas(parent=self.central)
             self.central.setLayout(self.viewports)
@@ -243,6 +270,8 @@ class Gui(QtWidgets.QMainWindow):
             self.console.editline.loadhistory(histfile)
         self.splitter.addWidget(self.console)
         self.console.setFocus()
+
+        self.splitter.setSizes(splitsize)
 
         ################# MENU ###########################
         pf.debug(f"Creating Menus: {pf.cfg['gui/menu']}", pf.DEBUG.GUI)
@@ -266,7 +295,8 @@ class Gui(QtWidgets.QMainWindow):
         ###############  CAMERA menu and toolbar #############
         if self.camerabar:
             toolbar.addCameraButtons(self.camerabar)
-            toolbar.addButton(self.camerabar, "Pick to focus", 'focus', draw.pickFocus)
+            toolbar.addButton(self.camerabar, "Pick to focus", 'focus',
+                              draw.pickFocus)
             toolbar.addPerspectiveButton(self.camerabar)
 
         ###############  RENDERMODE menu and toolbar #############
@@ -296,7 +326,10 @@ class Gui(QtWidgets.QMainWindow):
         # We can not add the shrinkButton here, because
         # we can not yet import the geometry menu
         if self.modebar:
-            toolbar.addButton(self.modebar, "Popup dialog to interactively change object rendering", 'objects', Viewport.showObjectDialog)
+            toolbar.addButton(
+                self.modebar,
+                "Popup dialog to interactively change object rendering",
+                'objects', Viewport.showObjectDialog)
 
         ###############  VIEWS menu ################
         if pf.cfg['gui/viewmenu']:
@@ -322,20 +355,13 @@ class Gui(QtWidgets.QMainWindow):
             name = next(self.saved_views_name)
             self.menu.item('camera').addAction('Save View', self.saveView)
 
-        # Restore previous pos/size
-        pf.debug('Restore size/pos', pf.DEBUG.GUI)
+        # Set specified geometry
+        pf.debug(f'Restore size {size}, pos {pos}', pf.DEBUG.GUI)
         self.resize(*size)
         self.move(*pos)
-        self.console.resize(*bdsize)
 
         pf.debug('Set Curdir', pf.DEBUG.GUI)
         self.setcurdir()
-
-        if pf.DEBUG.GUI in pf.options.debuglevel:
-            s = qtutils.sizeReport(self, 'DEBUG: Main:') + \
-                qtutils.sizeReport(self.central, 'DEBUG: Canvas:') + \
-                qtutils.sizeReport(self.console, 'DEBUG: Console')
-            pf.debug(s, pf.DEBUG.GUI)
 
         # Drawing lock
         self.drawwait = pf.cfg['draw/wait']
@@ -576,15 +602,35 @@ class Gui(QtWidgets.QMainWindow):
         return toolbar
 
 
-    def addInputBox(self):
-        self.input = widgets.InputString('Input:', '')
-        self.statusbar.addWidget(self.input)
+    def toggleAppScript(self):
+        pf.debug("Toggle between app and script", pf.DEBUG.APPS)
+        from pyformex import apps
+        appname = pf.cfg['curfile']
+        if utils.is_script(appname):
+            path = Path(appname).parent
+            appdir = apps.findAppDir(path)
+            if appdir:
+                appname = appname.stem
+                pkgname = appdir.pkg
+                appname = f"{pkgname}.{appname}"
+                self.setcurfile(appname)
+            else:
+                if pf.warning(
+                        "This script is not in an application directory.\n\n"
+                        f"You should add the directory path '{path}' to the"
+                        " application paths before you can run this file as"
+                        " an application.",
+                        actions=['Not this time', 'Add this directory now']
+                ).startswith('Add'):
+                    Settings.addAppdir(path, dircfg='appdirs')
+                    draw.showInfo(f"Added the path {path}")
 
-
-    def toggleInputBox(self, onoff=None):
-        if onoff is None:
-            onoff = self.input.isHidden()
-        self.input.setVisible(onoff)
+        else:
+            fn = apps.findAppSource(appname)
+            if fn.exists():
+                self.setcurfile(fn)
+            else:
+                pf.warning("I can not find the source file for this application.")
 
 
     def addCoordsTracker(self):
@@ -704,7 +750,7 @@ class Gui(QtWidgets.QMainWindow):
         Finally, the event is removed.
         """
         key = e.key()
-        pf.debug(f'Key {ley} pressed', pf.DEBUG.GUI)
+        pf.debug(f'Key {key} pressed', pf.DEBUG.GUI)
         self.signals.WAKEUP.emit()
         signal = self.hotkey.get(key, None)
         if signal is not None:
@@ -741,12 +787,15 @@ class Gui(QtWidgets.QMainWindow):
         """
         pf.debug('Store current settings', pf.DEBUG.CONFIG)
         # store the history and main window size/pos
-        pf.prefcfg['gui/scripthistory'] = pf.GUI.scripthistory.files
-        pf.prefcfg['gui/apphistory'] = pf.GUI.apphistory.files
-        pf.prefcfg.update({'size': qtutils.Size(pf.GUI),
-                           'pos': qtutils.Pos(pf.GUI),
-                           'bdsize': qtutils.Size(pf.GUI.console),
-                           }, name='gui')
+        pf.prefcfg['gui/scripthistory'] = self.scripthistory.files
+        pf.prefcfg['gui/apphistory'] = self.apphistory.files
+        if not pf.options.geometry:
+            # if geometry is specified, we do not store it
+            pf.prefcfg.update({
+                'size': (self.width(), self.height()),
+                'pos': (self.x(), self.y()),
+                'splitsize': (self.central.height(), self.console.height()),
+            }, name='gui')
 
 
     def findDialog(self, name):
@@ -803,7 +852,7 @@ class Gui(QtWidgets.QMainWindow):
         self.enableButtons(self.actions, ['Play', 'Step', 'Continue', 'Stop'], True)
         # by default, we run the script in the current GUI viewport
         if pf.options.canvas:
-            pf.canvas = pf.GUI.viewports.current
+            pf.canvas = self.viewports.current
         pf.app.processEvents()
 
 
@@ -819,8 +868,7 @@ class Gui(QtWidgets.QMainWindow):
         self.enableButtons(self.actions, ['Play', 'ReRun'], True)
         self.enableButtons(self.actions, ['Step', 'Continue', 'Stop'], False)
         # acknowledge viewport switching
-        pf.canvas = pf.GUI.viewports.current
-        pf.GUI.console.boardmode = False
+        pf.canvas = self.viewports.current
         pf.app.processEvents()
 
 
@@ -862,7 +910,7 @@ class Gui(QtWidgets.QMainWindow):
         # example (commented out). Or set a gui/dooze value in the config.
         #
         from pyformex import script
-        pf.GUI.cleanup()
+        self.cleanup()
         if pf.options.gui:
             script.force_finish()
         if exitDialog():
@@ -1159,12 +1207,10 @@ class Application(QtWidgets.QApplication):
     """
     forbidden_styles = ['gtk2']   # causes segmentation fault
 
-    def __init__(self, args):
-        if args:
+    def __init__(self, args=sys.argv[:1]):
+        if len(args) != 1:
             pf.debug(f"Arguments passed to the QApplication: {args}",
                      pf.DEBUG.INFO)
-            # NOTE: if a -style arg would be allowed, it should be
-            # set before initializing super()
         # Make sure numbers are always treated correctly on in/out
         # The idiots that think otherwise, perhaps never use files
         # as interface between programs.
@@ -1172,32 +1218,17 @@ class Application(QtWidgets.QApplication):
         locale.setNumberOptions(QtCore.QLocale.RejectGroupSeparator)
         QtCore.QLocale.setDefault(locale)
         # Initialize the QApplication
-        super().__init__(sys.argv)
-        pf.debug(f"Arguments left after starting QApplication: {sys.argv}",
+        super().__init__(args)
+        pf.debug(f"Arguments left after starting QApplication: {args}",
                  pf.DEBUG.INFO)
-
-        # TODO:  THis removes all args. How to find those recognized by QApp???
-        # for arg in self.arguments():
-        #     try:
-        #         args.remove(arg)
-        #     except ValueError:
-        #         pass
-        pf.debug(f"Arguments left after constructing the QApplication: {args}",
-                 pf.DEBUG.INFO)
-        # TODO: decide how to use the args or remove this
-        # As far as I have been testing this, the args passed to the Qt application
-        # are NOT acknowledged and neither are they removed!!
-
         # Set application attributes"
         self.setOrganizationName("pyformex.org")
         self.setOrganizationDomain("pyformex.org")
         self.setApplicationName("pyFormex")
         self.setApplicationVersion(pf.__version__)
-
         # Set appearance
         pf.debug("Setting Appearance", pf.DEBUG.GUI)
         self.setAppearance()
-
         # Quit application on aboutToQuit or lastWindowClosed signals
         self.aboutToQuit.connect(self.quit)
         self.lastWindowClosed.connect(self.quit)
@@ -1279,26 +1310,22 @@ def showSplash():
         pf.debug(f"Loading splash {splash_path}", pf.DEBUG.GUI)
         splashimage = QPixmap(splash_path)
         splash = QtWidgets.QSplashScreen(splashimage)
-        #splash.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint|QtCore.Qt.SplashScreen)
         splash.setFont(QtGui.QFont("Helvetica", 20))
-        splash.showMessage(pf.Version(), QtCore.Qt.AlignHCenter|QtCore.Qt.AlignTop, QtCore.Qt.red)
+        splash.showMessage(pf.Version(),
+                           QtCore.Qt.AlignHCenter|QtCore.Qt.AlignTop,
+                           QtCore.Qt.red)
         splash.show()
     return splash
 
 
-
-# TODO: move most of this in Application and Gui classes
-# TODO: make sure everything is reset correctly when exiting GUI
-# TODO: if we produce debug output after closing the gui, a (harmless) segfault
-#       is produced on exit
-
-def createGUI(args):
+# TODO: some things could be moved in Application or Gui class
+def createGUI():
     """Create the Qt application and GUI.
 
     A (possibly empty) list of command line options should be provided.
     Qt wil remove the recognized Qt and X11 options.
     """
-    pf.app = Application(args)
+    pf.app = Application()
 
     # Set OpenGL format and check if we have DRI
     qtgl.setOpenGLFormat()
@@ -1379,26 +1406,26 @@ You should seriously consider to bail out now!!!
     pf.debug("Creating the GUI", pf.DEBUG.GUI)
     if splash is not None:
         splash.showMessage("Creating the GUI");
-    desktop = pf.app.desktop()
-    pf.maxsize = qtutils.Size(desktop.availableGeometry())
-    size = pf.cfg['gui/size']
-    pos = pf.cfg['gui/pos']
-    bdsize = pf.cfg['gui/bdsize']
-    size = qtutils.MinSize(size, pf.maxsize)
+    if pf.options.geometry:
+        w, h, x, y = splitXgeometry(pf.options.geometry)
+        size = (w, h)
+        pos = (x, y)
+        splitsize = (3*h//4, h//4)
+    else:
+        size = pf.cfg['gui/size']
+        pos = pf.cfg['gui/pos']
+        splitsize = pf.cfg['gui/splitsize']
 
     # Create the GUI
-    pf.GUI = Gui(windowname,
-                 pf.cfg['gui/size'],
-                 pf.cfg['gui/pos'],
-                 pf.cfg['gui/bdsize'],
-                 )
+    pf.GUI = Gui(windowname, size, pos, splitsize)
 
     # update interpreter locals
     pf.interpreter.locals.update(draw.Globals())
 
     # setup the console
     pf.GUI.console.clear()
-    pf.GUI.console.writecolor(f"""{pf.fullVersion()}   (C) Benedict Verhegghe
+    pf.GUI.console.writecolor(f"""\
+{pf.fullVersion()}   (C) Benedict Verhegghe
 
 pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are welcome to redistribute it under the conditions of the GNU General Public License, version 3 or later. See Help->License or the file COPYING for details.
 """)
@@ -1417,7 +1444,9 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
         # with the expanded message text from messages.py
         full_message = warnings.formatwarning(message, category, filename, lineno, line)
         print(full_message)
-        res, check = draw.showMessage(full_message, level='warning', check="Do not show this warning anymore in this and future sessions")
+        res, check = draw.showMessage(
+            full_message, level='warning',
+            check="Do not show this warning anymore in this and future sessions")
         utils.filterWarning(message, category=category, save=check[0])
 
     if pf.cfg['warnings/popup']:
@@ -1446,8 +1475,6 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
 
     # setup the status bar
     pf.debug("Setup status bar", pf.DEBUG.GUI)
-    pf.GUI.addInputBox()
-    pf.GUI.toggleInputBox(False)
     if pf.options.canvas:
         pf.GUI.addCoordsTracker()
         pf.GUI.toggleCoordsTracker(pf.cfg['gui/coordsbox'])
@@ -1490,6 +1517,15 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
 
     pf.GUI.show()
 
+    if pf.DEBUG.GUI in pf.options.debuglevel:
+        pf.debug(', '.join(
+            (qtutils.sizeReport(pf.GUI, 'main:'),
+             qtutils.sizeReport(pf.GUI.box, 'box:'),
+             qtutils.sizeReport(pf.GUI.central, 'central:'),
+             qtutils.sizeReport(pf.GUI.console, 'console'),
+             )
+        ), pf.DEBUG.GUI)
+
     if splash is not None:
         # remove the splash window
         splash.finish(pf.GUI)
@@ -1523,7 +1559,6 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
        pf.app.quit()
 
     # load last project
-    #
     #  TODO
     if pf.cfg['openlastproj'] and pf.cfg['curproj']:
         fn = Path(pf.cfg['curproj'])
@@ -1558,8 +1593,6 @@ def createDatabases():
         }
     pf.GS = pf.GUI.selection['geometry']
 
-
-easter_egg=''
 
 
 #### End

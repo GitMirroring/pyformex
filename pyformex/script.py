@@ -904,7 +904,7 @@ def runtime():
     return time.perf_counter() - starttime
 
 
-def startGui(args=[]):
+def startGui():
     """Start the gui
 
     This can be used to start the gui when pyFormex was loaded from
@@ -913,7 +913,7 @@ def startGui(args=[]):
     if pf.GUI is None:
         pf.debug("Starting the pyFormex GUI", pf.DEBUG.GUI)
         from pyformex.gui import guimain
-        guimain.createGUI(args)
+        guimain.createGUI()
     if pf.GUI:
         pf.GUI.run()
     del pf.GUI

@@ -53,8 +53,8 @@ def createParser():
     :class:`argparse.ArgumentParser`
         A parser for the pyFormex command line.
     """
-    about_pyformex = "More info on http://pyformex.org"
-    about_options = """
+    description = pf.Description + " More info on http://pyformex.org"
+    epilog = """
 All pyFormex options are available as long options.
 pyFormex options and arguments may be preceded with (short) options for the
 Python interpreter. --, -h or -c force the start of pyFormex options.
@@ -63,8 +63,8 @@ Example: pyformex -v -- -v0 will pass -v to Python and -v0 to pyFormex.
     parser = argparse.ArgumentParser(
         prog=pf.__prog__,
         # usage = "%(prog)s [<options>] [ [ scriptname [scriptargs] ] ...]",
-        description=pf.Description + about_pyformex,
-        epilog=about_options,
+        description=description,
+        epilog=epilog,
         # formatter_class=argparse.ArgumentDefaultsHelpFormatter,
         add_help=False,  # Because we do not want to exit here on help!
     )
@@ -148,6 +148,13 @@ Example: pyformex -v -- -v0 will pass -v to Python and -v0 to pyFormex.
         default=False,
         help="Skip the default site and user config files. This option can "
         "only be used in conjunction with the --config option.",
+    )
+    MO(
+        "--geometry",
+        action="store",
+        default=None,
+        help="Set the main window geometry, overriding the user settings. "
+        "The value should be in X11 window geometry style: WxH+X+Y.",
     )
     MO(
         "--redirect",
@@ -273,12 +280,6 @@ Example: pyformex -v -- -v0 will pass -v to Python and -v0 to pyFormex.
         "Available bindings are 'pyside2' or 'pyqt5'."
         "A value 'any' may be given to let pyFormex find out which "
         "bindings are available and use one of these.",
-    )
-    MO(
-        "--testcamera",
-        action="store_true",
-        default=False,
-        help="Print camera settings whenever they change.",
     )
     MO(
         "--memtrack",

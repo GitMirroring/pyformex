@@ -86,10 +86,11 @@ def MinSize(*args):
     """Return the maximum of a list of sizes"""
     return min([i[0] for i in args]), min([i[1] for i in args])
 
-def printpos(w, t=None):
-    print("%s %s x %s" % (t, w.x(), w.y()))
-def sizeReport(w, t=None):
-    return "%s %s x %s" % (t, w.width(), w.height())
+def printpos(w, t=''):
+    print(f"{t} {w.x()} x {w.y()}")
+
+def sizeReport(w, t=''):
+    return f"{t} {w.width()} x {w.height()}"
 
 
 #### End

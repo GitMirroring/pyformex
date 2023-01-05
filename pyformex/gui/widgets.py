@@ -2252,9 +2252,9 @@ class Dialog(QtWidgets.QDialog):
         if size:
             w, h = size
             if isinstance(w, float):
-                w = int(w*pf.maxsize[0])
+                w = int(w*pf.GUI.maxsize[0])
             if isinstance(h, float):
-                h = int(h*pf.maxsize[1])
+                h = int(h*pf.GUI.maxsize[1])
             self.resize(w, h)
 
         self.inputarea = QtWidgets.QWidget()
