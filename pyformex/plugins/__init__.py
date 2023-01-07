@@ -29,7 +29,6 @@
 This module contains the functions to detect and load the pyFormex
 plugin menus.
 """
-
 import sys
 from types import ModuleType
 import importlib
@@ -109,11 +108,11 @@ class PluginMenu():
 
     def show(self, before='help'):
         """Show the menu."""
-        if self.module and not pf.GUI.menu.item(self.name):
+        if self.module and not pf.GUI.menu[self.name]:
             self.menu = self.module.create_menu(before=before)
             self.menu.insertItems([
-                ("&Reload Menu", self.reload),
-                ("&Close Menu", self.close),
+                ("Reload Menu", self.reload),
+                ("Close Menu", self.close),
                 ])
 
     def close(self):
@@ -122,8 +121,8 @@ class PluginMenu():
 
     def reload(self):
         """Reload the menu."""
-        before = pf.GUI.menu.nextitem(self.name)
-        #print(f"Menu {self.name} was before {before}")
+        action = pf.GUI.menu.action(self.name)
+        before = pf.GUI.menu.nextItem(action)
         self.close()
         self.refresh()
         try:
@@ -131,7 +130,6 @@ class PluginMenu():
         except:
             pass
         self.show(before=before)
-        #print(pf.GUI.menu.actionList())
 
     @classmethod
     def list(clas):

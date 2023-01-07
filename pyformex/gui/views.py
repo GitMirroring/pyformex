@@ -56,7 +56,6 @@ class ViewAngles(dict):
     coordinate axes, one isometric view.
     """
 
-
     built_in_abs_views = {
         'xy': (0.,   0., 0.),
         'x-y': (0., 180., 0.),

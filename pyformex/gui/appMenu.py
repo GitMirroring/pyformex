@@ -410,12 +410,12 @@ class AppMenu(menu.Menu):
 
             if self.toplevel:
                 self.insert_sep()
-                self.create_insert_action('Classify apps', self._classify)
-                self.create_insert_action('Remove catalog', self._unclassify)
+                self.addAction('Classify apps', self._classify)
+                self.addAction('Remove catalog', self._unclassify)
 
                 # Confined to 'app', crashes when applied on script
                 if self.mode == 'app':
-                    self.create_insert_action('Reload apps', self.reload)
+                    self.addAction('Reload apps', self.reload)
 
 
     def fileName(self, script):
@@ -701,16 +701,18 @@ def createAppMenu(mode='app', parent=None, before=None):
 
 def reloadMenu(mode='app'):
     """Reload the named menu."""
+    print(f"Reloading {mode}s")
     name = mode  # +'s'
-    menu = pf.GUI.menu.item(name)
-    if menu is not None:
-        before = pf.GUI.menu.nextitem(name)
-        pf.GUI.menu.removeItem(name)
+    item = pf.GUI.menu.action(name)
+    if item is not None:
+        before = pf.GUI.menu.nextItem(item)
+        print("ITEM BEFORE ",before)
+        pf.GUI.menu.removeItem(item)
         if mode == 'app':
             # reset pf.appdirs, we may have configuration changes
             from pyformex import apps
             apps.setAppDirs()
-        newmenu = createAppMenu(mode, pf.GUI.menu, before)
+        createAppMenu(mode, pf.GUI.menu, before)
 
 
 

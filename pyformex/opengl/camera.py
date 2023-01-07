@@ -597,8 +597,10 @@ class Camera():
         vector. This has the effect of moving the scene in opposite direction.
         """
         if not self.locked:
-            x, y, z = self.ctr
+            #x, y, z = self.ctr
+            print(f"MOVING CAMERA OVER {dx}, {dy}, {dz}")
             self.focus += [dx, dy, dz]
+            self.viewChanged = True
 
 ##    def truck(self,dx,dy,dz):
 ##        """Move the camera translation vector in local coordinates.
@@ -622,8 +624,9 @@ class Camera():
     # TODO
     def translate(self, vx, vy, vz, local=True):
         if not self.locked:
+            print(f"TRANSLATE CAMERA OVER {vx}, {vy}, {vz}")
             if local:
-                vx, vy, vz = self.toWorld([vx, vy, vz, 1])
+                vx, vy, vz = self.toWorld([vx, vy, vz])
             self.move(-vx, -vy, -vz)
 
 

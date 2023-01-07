@@ -433,10 +433,10 @@ class DEBUG(Flag):
     activates all debug items.
     """
     NONE = 0
-    (INFO, WARNING, CONFIG, DETECT, MEM, SCRIPT, GUI, MENU, DRAW,
+    (INFO, WARNING, CONFIG, DETECT, HELP, MEM, SCRIPT, GUI, MENU, DRAW,
      CANVAS, OPENGL, LIB, MOUSE, APPS, IMAGE, MISC, ABQ, WIDGET, PROJECT,
      WEBGL, MULTI, LEGACY, PLUGIN, UNICODE, FONT, PGF, VTK, DOCTEST,
-     ) = [2**i for i in range(28)]
+     ) = [2**i for i in range(29)]
     ALL = -1
 
     @classmethod

@@ -38,12 +38,13 @@ from pyformex.gui import qtgl
 from .Settings import updateSettings
 
 
-# Doc build/install schemes
+# TODO: this info may be not up to date
+# The location of the local docs depends on the type of installation
 #
 #  'G': build/install under git tree
 #         build_dir = pyformexdir / 'doc'
 #
-#  'RD': as user post-install:
+#  'URD': as user post-install:
 #         build_dir = .local/share/pyformex/doc/html
 #
 #  'R': pyformex installation from .tar.gz, during install:
@@ -53,6 +54,22 @@ from .Settings import updateSettings
 #         build in pyformexdir / 'doc'
 #         create pyformex-doc package /usr/share/doc/pyformex/html
 #
+
+def checkHtmlDir():
+    """Check that we have the html docs available"""
+    for htmldir in (
+            # paths where the html docs might be
+            pf.cfg['htmldir'],
+            pf.cfg['docdir'] / 'html',
+            Path.home() / '.local' / 'share' / 'pyformex' / 'doc' / 'html',
+            Path.home() / '.local' / 'lib' / 'pyformex' / 'doc' / 'html',
+    ):
+        if (htmldir / 'index.html').exists():
+            if pf.cfg['htmldir'] != htmldir:
+                pf.cfg['htmldir'] = htmldir  # correct if needed
+            return True
+    return False
+
 
 def checkHtmlReqs():
     """Check the requirements for building the html docs"""
@@ -89,12 +106,14 @@ def buildHtmlDocs(builddir=None):
         raise ValueError("I could not find some required software")
     # the source should always be here
     sourcedir = pf.cfg['pyformexdir'] / 'sphinx'
+    print(f"BUILDDIR {builddir} ({type(builddir)})")
     if builddir is None:
         # set default build dir
         if pf.installtype in 'GU':
             builddir = pf.cfg['docdir']
         else:
             builddir = Path.home() / '.local' / 'share' / 'pyformex' / 'doc'
+    print(f"BUILDDIR {builddir} ({type(builddir)})")
     builddir.mkdir(parents=True, exist_ok=True)
     if not builddir.is_writable_dir():
         draw.showError("TODO: !!!!!!")
@@ -115,18 +134,6 @@ and notify you when it's ready.
         print(f"Return with value {P.returncode}")
         updateSettings({'htmldir': builddir}, save=True)
         menu_enabler(pf.GUI.menu)
-
-
-def showLocalURL(filename):
-    """Show a html document in the local html dir.
-
-    Parameters
-    ----------
-    filename: str
-        Path of the file relative to pf.cfg['htmldir']
-    """
-    path = pf.cfg['htmldir'] / filename
-    draw.showURL(f"file:{path}")
 
 
 def searchIndex():
@@ -153,7 +160,9 @@ def searchText():
     from pyformex.gui.draw import _I
     res = draw.askItems([
         _I('pattern', '', text='String to grep'),
-        _I('options', '', text='Options', tooltip="Some cool options: -a (extended search), -i (ignore case), -f (literal string), -e (extended regexp)"),
+        _I('options', '', text='Options', tooltip=
+           "Some cool options: -a (extended search), -i (ignore case), "
+           "-f (literal string), -e (extended regexp)"),
         ])
 
     if res:
@@ -192,50 +201,43 @@ def detected():
 def about():
     """Display short information about pyFormex."""
     version = pf.Version()
-    draw.showInfo("""..
+    draw.showInfo(f"""..
 
-%s
-%s
+{version}
+{'='*len(version)}
 
 A tool for generating, manipulating and transforming 3D geometrical models by sequences of mathematical operations.
 
-%s
+{pf.Copyright}
 
 Distributed under the GNU GPL version 3 or later
-""" % (version, '='*len(version), pf.Copyright))
-
-# List of developers/contributors (current and past)
-_developers = [
-    'Matthieu De Beule',
-    'Nic Debusschere',
-    'Gianluca De Santis',
-    'Bart Desloovere',
-    'Wouter Devriendt',
-    'Francesco Iannaccone',
-    'Peter Mortier',
-    'Tim Neels',
-    'Tomas Praet',
-    'Tran Phuong Toan',
-    'Sofie Van Cauter',
-    'Benedict Verhegghe',
-    'Zhou Wenxuan',
-    ]
-utils.shuffle(_developers)
+""")
 
 def developers():
     """Display the list of developers."""
-    utils.shuffle(_developers)
-    draw.showInfo("""
-The following people have
-contributed to pyFormex.
-They are listed in random order.
-
-%s
-
-If you feel that your name was left
-out in error, please write to
-bverheg@gmail.com
-""" % '\n'.join(_developers))
+    devs = [
+        'Matthieu De Beule',
+        'Nic Debusschere',
+        'Gianluca De Santis',
+        'Bart Desloovere',
+        'Wouter Devriendt',
+        'Francesco Iannaccone',
+        'Peter Mortier',
+        'Tim Neels',
+        'Tomas Praet',
+        'Tran Phuong Toan',
+        'Sofie Van Cauter',
+        'Benedict Verhegghe',
+        'Zhou Wenxuan',
+    ]
+    utils.shuffle(devs)
+    draw.showInfo("The following people have\n"
+                  "contributed to pyFormex.\n"
+                  "They are listed in random order.\n\n" +
+                  '\n'.join(devs) +
+                  "\n\nIf you feel that your name was left\n"
+                  "out in error, please write to\n"
+                  "bverheg@gmail.com\n")
 
 
 _cookies = [
@@ -270,73 +272,28 @@ def cookie():
     roll(_cookies)
 
 
-def _L(text, url):
-    """Define a menu_item that is a local html file"""
-    return (text, showLocalURL, {'data': str(url)})
+# Help showing functions
 
-def _F(text, url):
-    """Define a menu_item that is an text file"""
-    return (text, draw.showFile, {'data': str(url)})
+def showLocalURL(filename):
+    """Show a html document in the local html dir.
 
-def _U(text, url):
-    """Define a menu_item that is an URL link"""
-    return (text, draw.showURL, {'data': str(url)})
-
-docdir = pf.cfg['docdir']
-
-localdoc = [
-    _L('Local documentation', 'index.html'),
-    _L('Reference Manual', 'refman.html'),
-    _L('Tutorial', 'tutorial.html'),
-    _L('Running pyFormex', 'running.html'),
-    _L('Module Index', 'py-modindex.html'),
-    _L('Index', 'genindex.html'),
-]
-distdoc = [
-    _F('Readme', docdir / 'README.rst'),
-    _F('ReleaseNotes', docdir / 'ReleaseNotes'),
-    _F('License', docdir / 'LICENSE'),
-]
-
-savannah = 'http://savannah.nongnu.org/'
-links = [
-    _U('pyFormex', 'http://pyformex.org'),
-    _U('pyFormex development', 'https://gitlab.com/bverheg/pyformex'),
-    _U('pyFormex issues', 'https://gitlab.com/bverheg/pyformex/-/issues'),
-    ('pyFormex @Savannah', [
-        _U('project page', savannah + 'projects/pyformex/'),
-        _U('support', savannah + 'support/?func=additem&group=pyformex'),
-        _U('bugs', savannah + 'bugs/?func=additem&group=pyformex'),
-    ]),
-    _U('Python', 'https://python.org'),
-]
+    Parameters
+    ----------
+    filename: str
+        Path of the file relative to pf.cfg['htmldir']
+    """
+    path = pf.cfg['htmldir'] / filename
+    draw.showURL(f"file:{path}")
 
 
-def menu_enabler(menu):
-    ok = False
-    for htmldir in (
-        # paths where the html docs might be
-            pf.cfg['htmldir'],
-            pf.cfg['docdir'] / 'html',
-            Path.home() / '.local' / 'share' / 'pyformex' / 'doc' / 'html',
-            Path.home() / '.local' / 'lib' / 'pyformex' / 'doc' / 'html',
-            ):
-        if (htmldir / 'index.html').exists():
-            pf.cfg['htmldir'] = htmldir
-            ok = True
-            break
-    m = menu['Help']
-    items = [ i[0] for i in localdoc ] + [ 'Search in index' ]
-    for item in items:
-        m[item].setEnabled(ok)
-    #ok = pf.cfg['sphinxdir'].is_writable_dir() and len(utils.External.has('sphinx-build')) > 0
-    #m['Build local documentation'].setEnabled(ok)
+def showConfig(which):
+    """Show one of the configs: S(ession), U(ser), F(actory)"""
+    cfg = {'S': pf.cfg, 'U': pf.prefcfg, 'F': pf.refcfg}[which]
+    draw.showText(str(cfg))
 
-extra_help = []
-
-################### extra software installers ##################
 
 def install_external(pkgdir, prgname):
+    """Install external software from the pyformex/extra dir"""
     extdir = pf.cfg['pyformexdir'] / 'extra' / pkgdir
     cmd = f"cd {extdir} && make && make install"
     P = utils.command(cmd, shell=True)
@@ -344,85 +301,117 @@ def install_external(pkgdir, prgname):
         draw.showText(P.stdout + P.stderr)
     else:
         if utils.External.has(prgname, check=True):
-            info = "Succesfully installed %s" % prgname
+            info = f"Succesfully installed {prgname}"
         else:
             info ="You should now restart pyFormex!"
         draw.showInfo(info)
     return P.returncode
 
-def install_dxfparser():
-    install_external('dxfparser', 'pyformex-dxfparser')
 
-def install_postabq():
-    install_external('postabq', 'pyformex-postabq')
+# Short aliases for use in items
+_L = showLocalURL
+_C = showConfig
+_F = draw.showFile
+_U = draw.showURL
+_E = install_external
 
-def install_gts():
-    install_external('gts', 'gtsinside')
+# constant strings used in items
+docdir = pf.cfg['docdir']
+savannah = 'http://savannah.nongnu.org/'
 
-def install_instant_meshes():
-    install_external('instant', 'instant-meshes')
+def showHelp(action):
+    """Function triggered by the help menu items.
 
+    If the action's data is a tuple with a callable as first item,
+    call it with the remainder of the tuple as arguments.
+    """
+    pf.debug(f"SHOWHELP {action.text()}", pf.DEBUG.HELP)
+    data = action.data()
+    if data and isinstance(data, tuple) and callable(data[0]):
+        data[0](*data[1:])
 
-extra_help = [
-    ('---', None),
-    ('Install Externals', [
-        ('Instant Meshes', install_instant_meshes),
-    ]),
-]
+##### extra help items when running from source directory ########
 
 if pf.installtype in 'UG':
-
-    extra_help[1][1].extend([
-        ('postabq', install_postabq),
-        ('gts', install_gts),
-        ])
-
-    def DevLinksMenuData():
-        """Define extra help items for developer version"""
-        pyformexdir = pf.cfg['pyformexdir']
-        devdir = pyformexdir / ".."
-        devhowto = devdir / "HOWTO-dev.rst"
-        devstyle = devdir / "HOWTO-style.rst"
-        devextra = devdir / "install-extra.rst"
-        developer = [
-            _F('Developer HOWTO', devhowto),
-            _F('pyFormex coding style guide', devstyle),
-            _F('Installation of extra software', devextra),
-            _U('Numpy documentation guidelines', 'https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard'),
-            _U('re-structured text (reST)', 'http://docutils.sourceforge.io/rst.html')
-            ]
-        return developer
-
-    extra_help.append(('Build local documentation', buildHtmlDocs))
-    extra_help.append(('Developer Guides', DevLinksMenuData()))
+    # extra help items for developer version
+    devdir = pf.cfg['pyformexdir'] / '..'
+    dev_installs = [
+        # ('dxfparser', (_E, 'dxfparser', 'pyformex-dxfparser')),  # fails
+        ('postabq', (_E, 'postabq', 'pyformex-postabq')),
+        ('gtsinside', (_E, 'gts', 'gtsinside')),
+        ]
+    dev_docs = [
+        ('Developer HOWTO', (_F, devdir / "HOWTO-dev.rst")),
+        ('pyFormex coding style guide', (_F, devdir / "HOWTO-style.rst")),
+        ('Installation of extra software', (_F, devdir / "install-extra.rst")),
+        ('Numpy documentation guidelines', (_U, 'https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard')),
+        ('re-structured text (reST)', (_U, 'http://docutils.sourceforge.io/rst.html')),
+        ]
+    dev_docs = [
+        ('Developer Guides', dev_docs),
+        # TODO: for some reason we need to specify the data=None argument
+        # otherwise Qt passes False to the function. Is this new?
+        # there may be other places where this fails. Set data=None by default?
+        ('Build local documentation', buildHtmlDocs),
+        ]
 
 ########## The help menu ##########
 
+def menu_enabler(menu):
+    """Disable items that are not available"""
+    if not checkHtmlDir():
+        m = menu['Help']
+        first = m.index('Local documentation')
+        last = m.index('Search in index')
+        for a in m.actions()[first:last+1]:
+            a.setEnabled(False)
 
-MenuData = ('Help', [
-    _U('Online documentation', pf.cfg['help/webdoc']),
+MenuData = ('Help',[
+    ('Online documentation', (_U, pf.cfg['help/webdoc'])),
     ('---', None),
-] + localdoc + [
+    ('Local documentation', (_L, 'index.html')),
+    ('Reference Manual', (_L, 'refman.html')),
+    ('Tutorial', (_L, 'tutorial.html')),
+    ('Running pyFormex', (_L, 'running.html')),
+    ('Module Index', (_L, 'py-modindex.html')),
+    ('Index', (_L, 'genindex.html')),
     ('Search in index', searchIndex),
     ('Search in source', searchText),
     ('Current Application', draw.showDoc),
     ('---', None),
-] + distdoc + [
+    ('Readme', (_F, docdir / 'README.rst')),
+    ('ReleaseNotes', (_F, docdir / 'ReleaseNotes')),
+    ('License', (_F, docdir / 'LICENSE')),
     ('Detected Software', detected),
     ('OpenGL Format', opengl),
     ('Settings', [
-        ('Session settings', draw.showText, {'data': str(pf.cfg)}),
-        ('User settings', draw.showText, {'data': str(pf.prefcfg)}),
-        ('Factory settings', draw.showText, {'data': str(pf.refcfg)}),
+        ('Session settings', (_C, 'S')),
+        ('User settings', (_C, 'U')),
+        ('Factory settings', (_C, 'F')),
     ]),
     ('---', None),
-    ('Important Links', links),
+    ('Important Links', [
+        ('pyFormex', (_U, 'http://pyformex.org')),
+        ('pyFormex development', (_U, 'https://gitlab.com/bverheg/pyformex')),
+        ('pyFormex issues', (_U, 'https://gitlab.com/bverheg/pyformex/-/issues')),
+        ('pyFormex @Savannah', [
+            ('project page', (_U, savannah + 'projects/pyformex/')),
+            ('support', (_U, savannah + 'support/?func=additem&group=pyformex')),
+            ('bugs', (_U, savannah + 'bugs/?func=additem&group=pyformex')),
+        ]),
+        ('Python', (_U, 'https://python.org')),
+        ('NumPy', (_U, 'https://numpy.org/doc/stable/')),
+    ]),
     ('Fortune Cookie', cookie),
     ('People', developers),
     ('---', None),
     ('About', about),
-] + extra_help
+    ('---', None),
+    ('Install Externals', [
+        ('Instant Meshes', (_E, 'instant', 'instant-meshes')),
+    ] + dev_installs),
+] + dev_docs,
+            { 'func': showHelp }
 )
-
 
 # End

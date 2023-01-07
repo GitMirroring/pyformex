@@ -29,254 +29,169 @@
 This modules implements specialized classes and functions for building
 the pyFormex GUI menu system.
 """
-
 import os
-from gettext import gettext as _
 
 import pyformex as pf
 from pyformex import utils
 from pyformex import script
-
-from pyformex.gui import QtGui, QtCore, QtWidgets, Signal, QPixmap
-
-# TODO: this should be removed!
-from pyformex.gui import *
-
+from pyformex.path import Path
+from pyformex.gui import QtGui, QtCore, QtWidgets, QPixmap
 
 ############################# Menu ##############################
 
-
 class BaseMenu():
-    """A general menu class.
+    """A generic hierarchical menu class.
 
-    A hierarchical menu that keeps a list of its item names and actions.
-    The item names are normalized by removing all '&' characters and
-    converting the result to lower case.
-    It thus becomes easy to search for an existing item in a menu.
+    The BaseMenu is a mixin class for Qt menu widgets. It has the
+    following advantages over using plain Qt:
 
-    This class is not intended for direct use, but through subclasses.
+    - all the menu data can be collected in an easy readable form and
+      then inserted at once in a menu,
+    - an action item can have data stored that is passed to the
+      action's function,
+    - an item can also be a list of items, and a submenu is created
+      automatically,
+    - an item can even be any type of data and it will be stored in the item.
+    - the menu can have a global function triggered by all the items in
+      the menu or its submenu, and then operate on the triggering action
+      according to the data stored in the item.
+    - items can be easily looked up in the menu through a normalized
+      item text. This facilitates dynamical changes to the menu.
+
+    This class is not intended for direct use, but through the subclasses
+    :class:`Menu` and :class`MenuBar`, which pack the QtWidgets.QMenu and
+    QtWidgets.QMenuBar. See Notes if you want to create a subclass yourself.
+
+    Parameters
+    ----------
+    parent: QWidget
+        The parent widget, which can be a BaseMenu itself. If provided,
+        the menu will be added to that widget.
+    before: str
+        The name of an item in the parent menu. If parent was provided
+        and is a BaseMenu having an item with that name, the menu will
+        be inserted before that item instead of at the end.
+    items: list
+        A list of items to insert in the menu. See :meth:`insertItems`.
+    func: callable
+        A function that will be called whenever an item in the menu is
+        clicked. The function is passed the triggering action as an
+        argument.
+
+    Notes
+    -----
     Subclasses should implement at least the following methods:
 
     - addSeparator()
-    - insertSeperator(before)
+    - insertSeparator(before)
     - addAction(text,action)
     - insertAction(before,text,action)
     - addMenu(text,menu)
     - insertMenu(before,text,menu)
+    - title(): returning the menu title
 
-    QtWidgets.Menu and QtWidgets.MenuBar provide these methods.
     """
-
-    def __init__(self, title='AMenu', parent=None, before=None, items=None):
+    def __init__(self, parent=None, *, before=None, items=None, func=None):
         """Create a menu."""
-        self._title = title
-        pf.debug("Creating menu %s" % title, pf.DEBUG.MENU)
+        pf.debug(f"Creating menu {self.title()}", pf.DEBUG.MENU)
         self.parent = parent
-        self.separators = {}
-        self._actions_ = []
-        self._submenus_ = []
         if items:
             self.insertItems(items)
         if parent and isinstance(parent, BaseMenu):
             before = parent.action(before)
             parent.insert_menu(self, before)
+        if callable(func):
+            self.func = func
+            self.triggered.connect(self.func)
 
-
-    def actionList(self):
-        """Return a list with the current actions."""
-        return [utils.strNorm(str(a.text())) for a in self.actions()]
-
-
-    def actionsLike(self, clas):
-        """Return a list with the current actions of given class."""
-        return [a for a in self.actions() if isinstance(a, clas)]
-
-    def subMenus(self):
-        """Return a list with the submenus"""
-        return self.actionsLike(BaseMenu)
-
-    def index(self, text):
-        """Return the index of the specified item in the actionlist.
-
-        If the requested item is not in the actionlist, -1 is returned.
-        """
-        try:
-            return self.actionList().index(utils.strNorm(text))
-        except ValueError:
-            return -1
-
-
-    def action(self, text):
-        """Return the action with specified text.
-
-        First, a normal action is tried. If none is found,
-        a separator is tried.
-
-        See also :meth:`item`.
-        """
-        if text is None:
-            return None
-        if text in self.actions():
-            return text
-        i = self.index(text)
-        if i >= 0:
-            return self.actions()[i]
-        else:
-            return self.separators.get(utils.strNorm(text), None)
-
-
-    def __getitem__(self, text):
-        """Return the item with specified text.
-
-        For a normal action or a separator, an action is returned.
-        For a menu action, a menu is returned.
-        """
-        i = self.index(text)
-        if i >= 0:
-            a = self.actions()[i]
-            m = a.menu()
-            if m:
-                return m
-            else:
-                return a
-        else:
-            return self.separators.get(utils.strNorm(text), None)
-
-    # Alias retained for compatibility
-    item = __getitem__
-
-
-
-    def nextitem(self, text):
-        """Returns the name of the next item.
-
-        This can be used to replace the current item with another menu.
-        If the item is the last, None is returned.
-        """
-        itemlist = self.actionList()
-        i = itemlist.index(utils.strNorm(text))
-        if i >= 0 and i < len(itemlist)-1:
-            return itemlist[i+1]
-        else:
-            return None
-
-
-    def removeItem(self, item):
-        """Remove an item from this menu."""
-        action = self.action(item)
-        if action:
-            self.removeAction(action)
-            if isinstance(action, QtWidgets.QMenu):
-                action.close()
-                del action
-
-    # The need for the following functions demonstrates how much more
-    # powerful a dynamically typed language as Python is as compared to
-    # the C++ language used by Qt
-    def insert_sep(self, before=None):
-        """Create and insert a separator"""
-        if before:
-            return self.insertSeparator(before)
-        else:
-            return self.addSeparator()
-
-    def insert_menu(self, menu, before=None):
-        """Insert an existing menu."""
-        self._submenus_.append(menu)
-        if before:
-            return self.insertMenu(before, menu)
-        else:
-            return self.addMenu(menu)
-
-    def insert_action(self, action, before=None):
-        """Insert an action."""
-        if before:
-            return self.insertAction(before, action)
-        else:
-            return self.addAction(action)
-
-    def create_insert_action(self, name, val, before=None):
-        """Create and insert an action."""
-        if before:
-            raise RuntimeError("THIS CAN NOT WORK")
-            return self.insertAction(before, name, val)
-        else:
-            #print("DEBUG: %s(%s) %s(%s)" % (name,type(name),val,type(val)))
-            return self.addAction(name, val)
-
-
-    def insertItems(self, items, before=None):
+    def insertItems(self, items, *, before=None):
         """Insert a list of items in the menu.
 
-        Parameters:
+        Parameters
+        ----------
+        items: list
+            A list of menuitem tuples. Each item is a tuple of two
+            or three elements: (text, action, options):
 
-        - `items`: a list of menuitem tuples. Each item is a tuple of two
-          or three elements: (text, action, options):
+            - text: the string that will be displayed in the menu.
+              It can contain a '&' before the character that will be
+              used as a hot key for navigating the menu with the keyboard.
+              In lookup operations the string is normalized by removing
+              any '&' characters and converting the text to lower case.
 
-          - `text`: the text that will be displayed in the menu item.
-            It is stored in a normalized way: all lower case and with
-            '&' removed.
+            - action: what to do when the menu item is selected.
+              It can be any of the following:
 
-          - `action`: can be any of the following:
+              - None: a separator is inserted the items and it can not be
+                selected itself.
+              - list: the list should again be a list of menu items.
+                A :class:`Menu` is created from it and treated as below.
+              - :class:`Menu`: the menu will popup when the item is selected.
+              - a Python function or instance method: the function is
+                executed when the item is clicked. If `options` has a key
+                `data`, its value will be passed as the single argument.
+                Else, no argument is passed.
+              - anything else will be stored as data in the action. This is
+                useful in combination with a menuwide function `func`.
 
-            - a Python function or instance method : it will be called when the
-              item is selected,
-            - a string with the name of a function/method,
-            - a list of Menu Items: a popup Menu will be created that will
-              appear when the item is selected,
-            - an existing Menu,
-            - None : this will create a separator item with no action.
+            - options: optional dictionary with following recognized keys:
 
-          - `options`: optional dictionary with following honoured fields:
+              - 'icon': the name of an icon to be displayed with the item text.
+                It should be one of the icons in the pyFormex
+                configured icon dirs.
+              - 'shortcut': an optional key combination to select the item.
+              - 'tooltip': a help text to popup when the mouse is over the item.
+              - 'checkable': if True, a item will present a check box.
+              - 'checked': if True and checkable, the item's checkbox will
+                initially be checked.
+              - 'disabled': if True, the item will initially be disabled.
+        before: str | QAction, optional
+            If provided, the items will be inserted before the specified item.
+            It should be the text *or* the action of one of the items already
+            in self before this insert operation is started.
 
-            - `icon`: the name of an icon to be displayed with the item text.
-              This name should be that of one of the icons in the pyFormex
-              configured icon dirs.
-            - `shortcut`: is an optional key combination to select the item.
-            - `tooltip`: a text that is displayed as popup help.
-
-        - `before`: if specified, should be the text *or* the action of one
-          of the items in the Menu (not the items list!): the new list of
-          items will be inserted before the specified item.
         """
-        pf.debug("Inserting %s items in menu %s" % (len(items), self.title()),
+        pf.debug(f"Inserting {len(items)} items in menu {self.title()}",
                  pf.DEBUG.MENU)
         before = self.action(before)
         for item in items:
             txt, val = item[:2]
-            pf.debug("INSERTING %s: %s" % (txt, val), pf.DEBUG.MENU)
+            pf.debug(f"Inserting {txt}: {val}", pf.DEBUG.MENU)
             if len(item) > 2:
                 options = item[2]
             else:
                 options = {}
             if  val is None:
+                # separator
                 a = self.insert_sep(before)
-                self.separators[txt] = a
+                a.setData(txt)  # Separators should have no text
             elif isinstance(val, list):
-                a = Menu(txt, parent=self, before=before)
+                # submenu
+                func = options.get('func', None)
+                a = Menu(txt, parent=self, before=before, func=func)
                 a.insertItems(val)
             elif isinstance(val, BaseMenu):
-                #print("INSERTING MENU %s"%txt)
+                # also submenu
                 self.insert_menu(val, before=before)
             else:
-                if isinstance(val, str):
-                    val = eval(val)
-                if 'data' in options:
-                    # DActions should be saved to keep them alive !!!
-                    pf.debug("INSERTING DAction %s" % txt, pf.DEBUG.MENU)
-                    pf.debug("VAL %s" % val, pf.DEBUG.MENU)
-                    pf.debug("DATA %s" % options['data'], pf.DEBUG.MENU)
-                    a = DAction(txt, data = options['data'])
-                    a.signal.connect(val)
-                    self.insert_action(a, before)
-                    # We need to store the DActions, or else they are
-                    # destroyed. QActions are stored by Qt
-                    self._actions_.append(a)
+                # action
+                if callable(val):
+                    a = Action(txt, parent=self, func=val,
+                               data=options.pop('data', None))
+                    # function is executed when triggering the item
+                    # if 'data' in options:
+                    #     a = DAction(txt, parent=self, data = options.pop('data'))
+                    #     a.signal.connect(val)
+                    #     # elif 'args' in options:
+                    # else:
+                    # else:
+                    #     a = QtWidgets.QAction(txt, parent=self)
+                    #     a.triggered.connect(val)
                 else:
-                    pf.debug("INSERTING QAction %s" % txt, pf.DEBUG.MENU)
-                    if before is not None:
-                        raise RuntimeError("I can not insert a QAction menu item before an existing one.")
-                    a = self.create_insert_action(txt, val, before)
+                    # don't know what to do: just store it
+                    a = QtWidgets.QAction(txt, parent=self)
+                    a.setData(val)
+                self.insert_action(a, before)
                 for k, v in options.items():
                     if k == 'icon':
                         a.setIcon(QtGui.QIcon(QPixmap(utils.findIcon(v))))
@@ -292,44 +207,192 @@ class BaseMenu():
                     elif k == 'disabled':
                         a.setDisabled(True)
 
+    # The need for the following functions demonstrates how much more
+    # powerful a dynamically typed language as Python is as compared to
+    # the C++ language used by Qt
+    def insert_sep(self, before=None):
+        """Create and insert a separator"""
+        if before:
+            return self.insertSeparator(before)
+        else:
+            return self.addSeparator()
 
-    def print_report(self, recursive=False):
-        print("=========== MENU: %s =============" % self.title())
-        print("ALL ACTIONS: %s" % self.actionList())
-        print("ITEMS: %s" % [self.item(a) for a in self.actionList()])
-        print("SUBMENUS: %s" % [a.title() for a in self._submenus_])
-        print("SUBMENUS: %s" % [str(a.title()) for a in self.subMenus()])
+    def insert_menu(self, menu, before=None):
+        """Insert an existing menu."""
+        #self._submenus_.append(menu)
+        if before:
+            return self.insertMenu(before, menu)
+        else:
+            return self.addMenu(menu)
+
+    def insert_action(self, action, before=None):
+        """Insert an action."""
+        if before:
+            return self.insertAction(before, action)
+        else:
+            return self.addAction(action)
+
+    def itemNames(self):
+        """Return the list of normalized names of all items"""
+        return [utils.strNorm(a.text()) for a in self.actions()]
+
+    def menuNames(self):
+        """Return the list of normalized names of the submenus"""
+        return [utils.strNorm(a.text()) for a in self.actions() if a.menu()]
+
+    def separators(self):
+        """Return the list of separators"""
+        return [a for a in self.actions() if a.isSeparator()]
+
+    def index(self, text):
+        """Return the index of the named item.
+
+        Parameters
+        ----------
+        text: str
+            The text of one of the items in the menu. Case is ignored and
+            &'s are removed.
+
+        Returns
+        -------
+        int:
+            The index of the item in the menu, or -1 if there is no item with
+            that name.
+        """
+        try:
+            return self.itemNames().index(utils.strNorm(text))
+        except ValueError:
+            return -1
+
+    def action(self, text):
+        """Return the action with the specified text.
+
+        Parameters
+        ----------
+        text: str
+            The text of one of the items in the menu. Case is ignored and
+            &'s are removed. A string like '---i' returns the i-th separator.
+
+        Returns
+        -------
+        QAction | QSeparator
+            The QAction or QSeparator with the specified text, or None.
+            Note that Daction and submenu items are also QAction instances.
+
+        See also
+        --------
+        item: like action, but returns a Menu for submenu items.
+        """
+        if isinstance(text, str):
+            if text.startswith('---'):
+                try:
+                    i = int(text[3:])
+                    return self.separators()[i]
+                except (ValueError, IndexError):
+                    return None
+            i = self.index(text)
+            if i >= 0:
+                return self.actions()[i]
+        elif isinstance(text, QtWidgets.QAction):
+            return text
+        return None
+
+    def getItem(self, text):
+        """Return the item with specified text.
+
+        This is like :meth:`action`, but returns the Menu for submenu items.
+        The same is also obtained by simply indexing the menu: menu[text].
+        """
+        a = self.action(text)
+        if a:
+            m = a.menu()
+            if m:
+                return m
+            else:
+                return a
+        return None
+
+    __getitem__ = getItem  # allow indexing to get an item
+
+    def nextItem(self, item):
+        """Returns the next item in the menu.
+
+        This can be used to replace the current item with another menu
+        or to reload a menu.
+
+        Parameters
+        ----------
+        item: QAction | text
+            One of the items in the menu. To get an item from its text,
+            use :meth:`action`, not :meth:`getItem`.
+
+        Returns
+        -------
+        QAction
+            The next item in the Menu, or None if item was not in self.actions().
+        """
+        if isinstance(item, str):
+            item = self.action(item)
+        i = self.actions().index(item)
+        if i >= 0 and i < len(self.actions())-1:
+            return self.actions()[i+1]
+        else:
+            return None
+
+    def removeItem(self, item):
+        """Remove an item from this menu."""
+        action = self.action(item)
+        if action:
+            self.removeAction(action)
+            if isinstance(action, QtWidgets.QMenu):
+                action.close()
+                del action
+
+    def report(self, recursive=False, prefix=''):
+        """Return a report of the menu with the items and submenus.
+
+        If recursive, also add report of the submenus.
+        Beware: this may get huge
+        """
+        fullname = f"{prefix}{self.title()}"
+        s = f"""\
+=== MENU: {fullname} ===
+ACTIONS: {self.itemNames()}
+SUBMENUS: {self.menuNames()}
+"""
         if recursive:
-            for a in self._submenus_:
-                if isinstance(a, BaseMenu):
-                    a.print_report()
+            for a in self.actions():
+                m = a.menu()
+                if isinstance(m, BaseMenu):
+                    s += m.report(recursive=recursive, prefix=fullname+'/')
+        return s
 
 
 ################################ Menu ##################################
 
-class Menu(BaseMenu, QtWidgets.QMenu):
-    """A popup/pulldown menu."""
+class Menu(QtWidgets.QMenu, BaseMenu):
+    """A popup/pulldown menu.
 
-    def __init__(self, title='UserMenu', parent=None, before=None, tearoff=False, items=None):
-        """Create a popup/pulldown menu.
+    Parameters
+    ----------
+    title: str
+        The name of the menu.
+    parent: QWidget, optional
+        If parent is a QMenu, the Menu will automatically
+        be inserted in the parent. If parent is pf.GUI, the menu is
+        inserted in the main window's menu bar. If not provided,
+        the menu is a standalone popup menu.
+    before, items, func: see :class:`BaseMenu`
+    tearoff: bool
+        If True, the Menu can be teared of from its parent and used as
+        a standalone popup menu.
+    """
 
-        If parent is None, the menu is a standalone popup menu.
-        If parent is given, the menu will be inserted in the parent menu.
-        If parent==pf.GUI, the menu is inserted in the main menu bar.
-        If a parent is given, and tearoff==True, the menu can be teared-off.
-
-        If insert == True, the menu will be inserted in the main menubar
-        before the item specified by before.
-        If before is None or not the normalized text of an item of the
-        main menu, the new menu will be inserted at the end.
-        Calling the close() function of an inserted menu will remove it
-        from the main menu.
-
-        If insert == False, the created menu will be an independent dialog
-        and the user will have to process it explicitely.
-        """
-        QtWidgets.QMenu.__init__(self, title, parent)
-        BaseMenu.__init__(self, title, parent, before, items)
+    def __init__(self, title='Menu', parent=None, before=None,
+                 items=None, func=None, tearoff=False):
+        """Initialize the Menu."""
+        super().__init__(title, parent)
+        BaseMenu.__init__(self, parent, before=before, items=items, func=func)
         if parent is None:
             self.setWindowFlags(QtCore.Qt.Dialog)
             self.setWindowTitle(title)
@@ -339,29 +402,39 @@ class Menu(BaseMenu, QtWidgets.QMenu):
             self.setTearOffEnabled(tearoff)
         self.done = False
 
-
-    def process(self):
-        if not self.done:
-            if not self.insert:
-                self.show()
-            pf.app.processEvents()
-
-
     def remove(self):
+        """Close a Menu and remove it from its parent"""
         self.close()
-        self.parent.removeItem(self.title())
+        if self.parent:
+            self.parent.removeItem(self.title())
+
+
+    def toolbar(self, name):
+        """Create a new toolbar corresponding to the menu."""
+        # TODO: Fix this error!
+        tb = QtWidgets.QToolBar(name)
+        print(f"NEW TOOLBAR {nb}")
+        for n in self.actions:
+            print(f"ADDED ACTION {n}")
+            self.toolbar.addAction(self.actions[a])
+        return tb
 
 
 ################################ MenuBar ##################################
 
-class MenuBar(BaseMenu, QtWidgets.QMenuBar):
-    """A menu bar allowing easy menu creation."""
+class MenuBar(QtWidgets.QMenuBar, BaseMenu):
+    """A menu bar allowing easy menu creation.
 
-    def __init__(self, title='TopMenuBar'):
+    This can be set as the main window menubar using
+    :meth:`QMainWindow.setMenuBar`.
+    """
+
+    def __init__(self, title='MenuBar', parent=None, before=None,
+                 items=None, func=None):
         """Create the menubar."""
-        QtWidgets.QMenuBar.__init__(self)
-        BaseMenu.__init__(self, title)
-
+        super().__init__()
+        self._title = title  # QMEnuBar does not have title
+        BaseMenu.__init__(self, parent, before=before, items=items, func=func)
 
     def title(self):
         return self._title
@@ -369,45 +442,84 @@ class MenuBar(BaseMenu, QtWidgets.QMenuBar):
 
 ###################### Action List #########################################
 
-class Communicate(QtCore.QObject):
-    CLICKED = Signal(str)
 
+class Action(QtWidgets.QAction):
+    """An Action is an executable menu item.
 
-class DAction(QtWidgets.QAction):
-    """A DAction is a QAction that emits a signal with a string parameter.
+    The Action class provides some extra functionality over the default QAction.
+    It can store an executable function and directly call it instead of using a
+    signal. It can store any data and pass these data to the executed function.
+    If the Action is inserted in a Menu that has its own executable function,
+    that function can detect if the item has its own function and ignore it,
+    or it can detect the stored data and act according to these data.
+    An Action can be inserted in a Menu or in a Toolbar.
 
-    When triggered, this action sends a signal (default 'CLICKED') with a
-    custom string as parameter. The connected slot can then act depending
-    on this parameter.
+    Parameters
+    ----------
+    name: str
+        The name of the item. In a Menu, this is the text displayed on the item.
+        In a Toolbar the name may or may not be displayed. The name can be used
+        to get the item from the Menu or Toolbar.
+    parent: Menu
+        The menu in which to insert the action. Inserting an item in a Menu
+        makes sure the item is kept alive and selecting it will trigger the
+        menu's function if it has one. The Action can be accessed as menu[name].
+    icon: QICon | :term:`path_like`
+        An icon for display in a Toolbar. It can be a QICon instance, or
+        (more approperiately) the path to a file storing an image.
+    func: callable
+        If provided, the function is recorded in the Action and will be executed
+        when the Action is triggered. The stored `data` will be passed as
+        arguments. If an Action with a func is inserted in a Menu that has
+        it's own executable function, it is often unwanted that both functions
+        are executed. The menu function is passed the action as an argument
+        and can detect that the action itself has a triggered executable from
+        looking at ``action.func``.
+    data:
+        Anything passed as data will be stored in the Action. These data are
+        passed as arguments to `func` when executed. Without a `func`, data
+        are also often used together with a Menu function. The Menu function
+        gets the action as an argument and has access to the action's data as
+        ``action.data()``.
+
+    Notes
+    -----
+    The user can identify an Action by its name or its icon. It is customary
+    to display the name in menus, and show the icon in toolbars. This is the
+    default in pyFormex. It is however possible to also add the icons in a menu
+    or show the names in a toolbar, but it has to be explicitely set or
+    configured.
     """
-
-    def __init__(self, name, icon=None, data=None, signal=None):
-        """Create a new DAction with name, icon and string data.
-
-        If the DAction is used in a menu, a name is sufficient. For use
-        in a toolbar, you will probably want to specify an icon.
-        When the action is triggered, the data is sent as a parameter to
-        the SLOT function connected with the CLICKED signal.
-        If no data is specified, the name is used as data.
-
-        See the views.py module for an example.
-        """
-        QtWidgets.QAction.__init__(self, name, None)
+    def __init__(self, name, parent=None, icon=None, func=None, data=None):
+        """Initialize the Action"""
+        super().__init__(name, parent=parent)
         if icon:
+            if not isinstance(icon, QtGui.QIcon):
+                icon = Path(icon)
+                if not icon.exists():
+                    raise ValueError(f"Icon {icon} not found")
+                icon = QtGui.QIcon(QPixmap(icon))
             self.setIcon(icon)
-        if signal is None:
-            self.signals = Communicate()
-            signal = self.signals.CLICKED
-        self.signal = signal
-        if data is None:
-            data = name
-        self.setData(data)
-        # triggering an action will send the CLICKED(name) signal
-        self.triggered[bool].connect(self.activated)
+        if callable(func):
+            self.func = func
+            self.triggered.connect(self.execute)
+        else:
+            self.func = None
+        if data:
+            self.setData(data)
 
-    def activated(self, ok):
-        #print(f"EMIT SIGNAL WITH DATA {self.data()}")
-        self.signal.emit(self.data())
+    def execute(self):
+        """Execute the connected function"""
+        args = self.data()
+        if args is None:
+            #print("EXECUTE FUNC WITHOUT ARGS")
+            self.func()
+        elif isinstance(args, tuple):
+            #print(f"EXECUTE FUNC WITH ARGS {args}")
+            self.func(*args)
+        else:
+            #print(f"EXECUTE FUNC WITH SINGLE ARG {args}")
+            self.func(args)
 
 
 class ActionList():
@@ -456,16 +568,9 @@ class ActionList():
         The icon is either a filename or a QIcon object.
         If text is specified, it is displayed instead of the action's name.
         """
-        if icon:
-            icon = Path(icon)
-            if not icon.exists():
-                raise ValueError('Icon %s not found' % icon)
-            icon = QtGui.QIcon(QPixmap(icon))
         if text is None:
             text = name
-        a = DAction(text, icon, name)
-        if self.function:
-            a.signal.connect(self.function)
+        a = Action(text, parent=self.menu, icon=icon, func=self.function, data=name)
         self.actions[name] = a
         if self.menu:
             self.menu.addAction(a)
@@ -499,9 +604,11 @@ class ActionList():
         """Create a new toolbar corresponding to the menu."""
         # TODO: Fix this error!
         tb = QtWidgets.QToolBar(name)
+        print(f"NEW TOOLBAR {nb}")
         for n in self.actions:
+            print(f"ADDED ACTION {n}")
             self.toolbar.addAction(self.actions[a])
-
+        return tb
 
 
 # End

@@ -120,21 +120,22 @@ def addCameraButtons(toolbar):
     # optional:
     #  3 : REPEAT  (default True)
     from pyformex.gui.menus import Camera
-    buttons = [["Rotate left", "rotleft", Camera.rotLeft],
-                ["Rotate right", "rotright", Camera.rotRight],
-                ["Rotate up", "rotup", Camera.rotUp],
-                ["Rotate down", "rotdown", Camera.rotDown],
-                ["Twist left", "twistleft", Camera.twistLeft],
-                ["Twist right", "twistright", Camera.twistRight],
-                ["Translate left", "left", Camera.panLeft],
-                ["Translate right", "right", Camera.panRight],
-                ["Translate down", "down", Camera.panDown],
-                ["Translate up", "up", Camera.panUp],
-                ["Zoom Out", "zoomout", Camera.dollyOut],
-                ["Zoom In", "zoomin", Camera.dollyIn],
-                ["Zoom All", "zoomall", Camera.zoomAll, False],
-                ["Zoom Rectangle", "zoomrect", Camera.zoomRectangle, False],
-                ]
+    buttons = [
+        ("Rotate left", "rotleft", Camera.getfunc('rotLeft')),
+        ("Rotate right", "rotright", Camera.getfunc('rotRight')),
+        ("Rotate down", "rotdown", Camera.getfunc('rotDown')),
+        ("Rotate up", "rotup", Camera.getfunc('rotUp')),
+        ("Twist right", "twistright", Camera.getfunc('twistRight')),
+        ("Twist left", "twistleft", Camera.getfunc('twistLeft')),
+        ("Translate left", "left", Camera.getfunc('panLeft')),
+        ("Translate right", "right", Camera.getfunc('panRight')),
+        ("Translate down", "down", Camera.getfunc('panDown')),
+        ("Translate up", "up", Camera.getfunc('panUp')),
+        ("Zoom In", "zoomin", Camera.getfunc('dollyIn')),
+        ("Zoom Out", "zoomout", Camera.getfunc('dollyOut')),
+        ("Zoom All", "zoomall", Camera.getfunc('zoomAll'), False),
+        ("Zoom Rectangle", "zoomrect", Camera.getfunc('zoomRectangle'), False),
+    ]
     for but in buttons:
         icon = widgets.pyformexIcon(but[1])
         a = toolbar.addAction(icon, but[0], but[2])

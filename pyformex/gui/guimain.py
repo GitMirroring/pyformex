@@ -229,16 +229,14 @@ class Gui(QtWidgets.QMainWindow):
         self.canPlay = False
         self.canEdit = False
 
-        # The menu bar
+        ################# MENUBAR ###########################
         pf.debug('Creating Menu Bar', pf.DEBUG.GUI)
         self.menu = menu.MenuBar('TopMenu')
+        for key in pf.cfg['gui/menu']:
+            self.insertModuleMenu(key)
         self.setMenuBar(self.menu)
-        self.menu_enablers = []
 
-        # The toolbar
-        pf.debug('Creating ToolBar', pf.DEBUG.GUI)
-        self.toolbar = self.addToolBar('Top ToolBar')
-
+        ################# CENTRAL ###########################
         # Create a box for the central widget
         self.box = QtWidgets.QWidget()
         self.setCentralWidget(self.box)
@@ -273,12 +271,9 @@ class Gui(QtWidgets.QMainWindow):
 
         self.splitter.setSizes(splitsize)
 
-        ################# MENU ###########################
-        pf.debug(f"Creating Menus: {pf.cfg['gui/menu']}", pf.DEBUG.GUI)
-        menudata = [self.getMenuData(key) for key in pf.cfg['gui/menu']]
-        self.menu.insertItems(menudata)
-        for f in self.menu_enablers:
-            f(self.menu)
+        ################# TOOLBAR ###########################
+        pf.debug('Creating ToolBar', pf.DEBUG.GUI)
+        self.toolbar = self.addToolBar('Top ToolBar')
 
         # Define Toolbar contents
         self.actions = toolbar.addActionButtons(self.toolbar)
@@ -300,19 +295,19 @@ class Gui(QtWidgets.QMainWindow):
             toolbar.addPerspectiveButton(self.camerabar)
 
         ###############  RENDERMODE menu and toolbar #############
-        pmenu = self.menu.item('viewport')
+        pmenu = self.menu['viewport']
 
         mmenu = QtWidgets.QMenu('Render Mode')
         modes = ['wireframe', 'smooth', 'smoothwire', 'flat', 'flatwire']
         self.modebtns = menu.ActionList(
             modes, guifunc.renderMode, menu=mmenu, toolbar=self.modebar)
-        pmenu.insertMenu(pmenu.item('background color'), mmenu)
+        pmenu.insertMenu(pmenu['background color'], mmenu)
 
         mmenu = QtWidgets.QMenu('Wire Mode')
         modes = ['none', 'all', 'border', 'feature']
         self.wmodebtns = menu.ActionList(
             modes, guifunc.wireMode, menu=mmenu, toolbar=None)
-        pmenu.insertMenu(pmenu.item('background color'), mmenu)
+        pmenu.insertMenu(pmenu['background color'], mmenu)
 
         # Add the toggle type buttons
         if self.modebar and pf.cfg['gui/wirebutton']:
@@ -337,8 +332,8 @@ class Gui(QtWidgets.QMainWindow):
                 parent = self.menu
                 before = 'help'
             else:
-                parent = self.menu.item('camera')
-                before = parent.item('---')
+                parent = self.menu['camera']
+                before = parent.action('---0')
             self.viewsMenu = menu.Menu('Views', parent=parent, before=before)
         else:
             self.viewsMenu = None
@@ -353,7 +348,7 @@ class Gui(QtWidgets.QMainWindow):
 
         if self.viewsMenu:
             name = next(self.saved_views_name)
-            self.menu.item('camera').addAction('Save View', self.saveView)
+            self.menu['Camera'].addAction('Save View', self.saveView)
 
         # Set specified geometry
         pf.debug(f'Restore size {size}, pos {pos}', pf.DEBUG.GUI)
@@ -394,19 +389,6 @@ class Gui(QtWidgets.QMainWindow):
         self.dialogs = []
 
 
-    def getMenuData(self, name):
-        """Get the menu data for one of the main menus
-
-        Also, register menu item enabler functions, if they exist.
-        """
-        modname = 'pyformex.gui.menus.'+name
-        module = importlib.import_module(modname)
-        enabler = getattr(module, 'menu_enabler', None)
-        if callable(enabler):
-            self.menu_enablers.append(enabler)
-        return module.MenuData
-
-
     def dialog(self, caption):
         """Return the dialog with the named caption
 
@@ -434,6 +416,23 @@ class Gui(QtWidgets.QMainWindow):
         for d in delete:
             self.dialogs.remove(d)
         return found
+
+
+    def insertModuleMenu(self, name):
+        """Insert the menu from module name in the top menu
+
+        If the module defines an attribute MenuData, it is
+        inserted in the MenuBar. If it defines a function
+        menu_enabler, it is called afterwards.
+
+        """
+        pf.debug(f"Creating Top Menu item {name}", pf.DEBUG.GUI)
+        modname = 'pyformex.gui.menus.'+name
+        module = importlib.import_module(modname)
+        self.menu.insertItems([module.MenuData])
+        enabler = getattr(module, 'menu_enabler', None)
+        if callable(enabler):
+            enabler(self.menu)
 
 
     def addStatusbarButtons(self, name, actions, **kargs):

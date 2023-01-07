@@ -27,124 +27,66 @@
 """Camera handling menu.
 
 """
-from pyformex.gui import draw, toolbar
-from pyformex.gui.guifunc import viewport_function
+from pyformex.gui.draw import setLocalAxes, setGlobalAxes
+from pyformex.gui.toolbar import setProjection, setPerspective
+from pyformex.gui.guifunc import viewport_func
 from pyformex.plugins.cameratools import showCameraTool
 
-@viewport_function
-def zoomIn(*args, **kargs):
-        pass
-@viewport_function
-def zoomOut(*args, **kargs):
-        pass
-@viewport_function
-def dollyIn(*args, **kargs):
-        pass
-@viewport_function
-def dollyOut(*args, **kargs):
-        pass
-@viewport_function
-def panLeft(*args, **kargs):
-        pass
-@viewport_function
-def panRight(*args, **kargs):
-        pass
-@viewport_function
-def panDown(*args, **kargs):
-        pass
-@viewport_function
-def panUp(*args, **kargs):
-        pass
-@viewport_function
-def transLeft(*args, **kargs):
-        pass
-@viewport_function
-def transRight(*args, **kargs):
-        pass
-@viewport_function
-def transDown(*args, **kargs):
-        pass
-@viewport_function
-def transUp(*args, **kargs):
-        pass
-@viewport_function
-def rotLeft(*args, **kargs):
-        pass
-@viewport_function
-def rotRight(*args, **kargs):
-        pass
-@viewport_function
-def rotDown(*args, **kargs):
-        pass
-@viewport_function
-def rotUp(*args, **kargs):
-        pass
-@viewport_function
-def twistRight(*args, **kargs):
-        pass
-@viewport_function
-def twistLeft(*args, **kargs):
-        pass
-@viewport_function
-def lockCamera(*args, **kargs):
-        pass
-@viewport_function
-def unlockCamera(*args, **kargs):
-        pass
-@viewport_function
-def reportCamera(*args, **kargs):
-        pass
-@viewport_function
-def zoomAll(*args, **kargs):
-        pass
-@viewport_function
-def zoomRectangle(*args, **kargs):
-        pass
-@viewport_function
-def saveCamera(*args, **kargs):
-        pass
-@viewport_function
-def loadCamera(*args, **kargs):
-        pass
+
+def getfunc(name):
+    if not name in globals():
+        globals()[name] = viewport_func(name)
+    return globals()[name]
+
+
+def cameraAction(action):
+    if action.parent().title() in ['Camera', 'Rotate', 'Translate']:
+        # only react on actions defined here!
+        func = action.data()
+        if isinstance(func, str):
+            func = getfunc(func)
+        if callable(func):
+            func()
 
 
 MenuData = ('Camera', [
-    ('LocalAxes', draw.setLocalAxes),
-    ('GlobalAxes', draw.setGlobalAxes),
-    ('Projection', toolbar.setProjection),
-    ('Perspective', toolbar.setPerspective),
-    ('Zoom Rectangle', zoomRectangle),
-    ('Zoom All', zoomAll),
-    ('Zoom In', zoomIn),
-    ('Zoom Out', zoomOut),
-    ('Dolly In', dollyIn),
-    ('Dolly Out', dollyOut),
-    ('Pan Left', panLeft),
-    ('Pan Right', panRight),
-    ('Pan Down', panDown),
-    ('Pan Up', panUp),
-    ('Translate', [
-        ('Translate Left', transLeft),
-        ('Translate Right', transRight),
-        ('Translate Down', transDown),
-        ('Translate Up', transUp),
-        ]),
+    ('LocalAxes', 'setLocalAxes'),
+    ('GlobalAxes', 'setGlobalAxes'),
+    ('Projection', 'setProjection'),
+    ('Perspective', 'setPerspective'),
+    ('Zoom Rectangle', 'zoomRectangle'),
+    ('Zoom All', 'zoomAll'),
+    ('Zoom In', 'zoomIn'),
+    ('Zoom Out', 'zoomOut'),
+    ('Dolly In', 'dollyIn'),
+    ('Dolly Out', 'dollyOut'),
+    ('Pan Left', 'panLeft'),
+    ('Pan Right', 'panRight'),
+    ('Pan Down', 'panDown'),
+    ('Pan Up', 'panUp'),
     ('Rotate', [
-        ('Rotate Left', rotLeft),
-        ('Rotate Right', rotRight),
-        ('Rotate Down', rotDown),
-        ('Rotate Up', rotUp),
-        ('Rotate ClockWise', twistRight),
-        ('Rotate CCW', twistLeft),
+        ('Rotate Left', 'rotLeft'),
+        ('Rotate Right', 'rotRight'),
+        ('Rotate Down', 'rotDown'),
+        ('Rotate Up', 'rotUp'),
+        ('Rotate ClockWise', 'twistRight'),
+        ('Rotate CCW', 'twistLeft'),
         ]),
-    ('Lock', lockCamera),
-    ('Unlock', unlockCamera),
+    # TODO: Translate is currently incorrect. Do we need it?
+    # ('Translate', [
+    #     ('Translate Left', 'transLeft'),
+    #     ('Translate Right', 'transRight'),
+    #     ('Translate Down', 'transDown'),
+    #     ('Translate Up', 'transUp'),
+    #     ]),
+    ('Lock', 'lockCamera'),
+    ('Unlock', 'unlockCamera'),
     ('---', None),
-    ('Report', reportCamera),
-    ('Settings', showCameraTool),
-    ('Save', saveCamera),
-    ('Load', loadCamera),
-    ])
+    ('Report', 'reportCamera'),
+    ('Settings', 'showCameraTool'),
+    ('Save', 'saveCamera'),
+    ('Load', 'loadCamera'),
+    ], {'func':cameraAction})
 
 
 # End

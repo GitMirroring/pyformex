@@ -1016,7 +1016,7 @@ def sourceFiles(relative=False, symlinks=True, extended=False):
     return files
 
 
-def grepSource(pattern, options='', relative=True):
+def grepSource(pattern, options='', relative=True, verbose=False):
     """Finds pattern in the pyFormex source files.
 
     Uses the `grep` program to find all occurrences of some specified
@@ -1035,7 +1035,7 @@ def grepSource(pattern, options='', relative=True):
         extended = False
     files = sourceFiles(relative=relative, extended=extended, symlinks=False)
     cmd = f"grep {options} '{pattern}' {' '.join(files)}"
-    P = system(cmd, verbose=True)
+    P = system(cmd, verbose=verbose)
     if not P.returncode:
         return P.stdout
 
