@@ -498,6 +498,7 @@ class BaseActor(Attributes):
             self.setColor(self.color, self.colormap)
             self.setTexture(self.texture)
 
+    __repr__ = object.__repr__
 
     def __eq__(self, x):
         """Compare BaseActor class instances
