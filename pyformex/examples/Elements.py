@@ -42,7 +42,6 @@ from pyformex.gui.draw import *
 from pyformex.elements import ElementType
 from pyformex.mesh import Mesh
 from pyformex import utils
-from pyformex import olist
 
 eltypes = ElementType.list()
 notype = '-----'

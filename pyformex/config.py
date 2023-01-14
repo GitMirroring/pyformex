@@ -88,12 +88,25 @@ def formatDict(d):
     return s
 
 
+# TODO: Sections should have a read-only feature to avoid updating
+#       a default. Suppose a Config C1 has a section 'S',
+#       and an Config C2 has C1 as default, then
+#       C1['S/K'] = V       will update section S in C1
+#       C2['S']['K'] = V    will also update section S in C1  !! UNWANTED
+#       C2['S/K'] = V       will update section S in C2
+
 class Section(Dict):
     """A class for storing a section in a :class:`Config`.
 
     This is an empty class definition. It only exists to give the
     sections another name.
     """
+    # TODO: this is work in progress
+    # def __setitem__(self, key, val):
+    #     """Allows items to be set as self[section/key] = val.
+
+    #     """
+    #     raise ValueError("Can not change Section")
     pass
 
 

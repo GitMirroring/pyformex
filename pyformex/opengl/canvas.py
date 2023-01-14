@@ -694,32 +694,17 @@ class Canvas():
         This should e.g. be used when actors are added to the scene,
         or after changing  camera position/orientation or lens.
         """
-        #pf.debugt("UPDATING CURRENT OPENGL CANVAS",pf.DEBUG.DRAW)
+        pf.debug("opengl shader rendering", pf.DEBUG.DRAW)
         self.makeCurrent()
-
-        self.clearCanvas()
+        self.clearCanvas()  # display background
         gl.gl_smooth()
         gl.gl_fill()
-
         # # Set correct focus rectangle status
         # if self.focus:
         #     if not self._focus in self.scene.backgrounds:
         #         self.addAny(self._focus)
-
-
-        # draw the highlighted actors
-        pf.debug("draw highlights", pf.DEBUG.DRAW)
-        if self.highlights:
-            for actor in self.highlights:
-                self.setDefaults()
-                actor.draw(canvas=self)
-
-        # Draw the opengl actors
-        pf.debug("opengl shader rendering", pf.DEBUG.DRAW)
-        self.renderer.render(self.scene)
-
-        # make sure canvas is updated
-        self.glFinish()
+        self.renderer.render(self.scene)  # draw the opengl actors
+        self.glFinish()  # make sure canvas is updated
 
 
     def zoom_2D(self, zoom=None):
@@ -1171,8 +1156,6 @@ class Canvas():
         """Highlight a selection of actors on the canvas.
 
         K is Collection of actors as returned by the pick() method.
-        colormap is a list of two colors, for the actors not in, resp. in
-        the Collection K.
         """
         #print("HIGHLIGHT_ACTORS", K)
         self.scene.removeHighlight()

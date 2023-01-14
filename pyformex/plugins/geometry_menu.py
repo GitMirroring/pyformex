@@ -1351,6 +1351,7 @@ def create_menu(before='help'):
         ("---", None),
         ]
     m = menu.Menu('Geometry', items=MenuData, parent=pf.GUI.menu, before=before)
+
     ## if not utils.External.has('dxfparser'):
     ##     I = m.item("Import").item("AutoCAD .dxf")
     ##     I.setEnabled(False)

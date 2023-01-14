@@ -158,29 +158,74 @@ def setBackground(mode, color1, color2, color3, color4, showimage, image, _save_
             '_save_': _save_})
 
 
-def setFgColor():
-    """Change the default drawing color."""
-    color = pf.canvas.settings.fgcolor
-    color = widgets.getColor(color)
-    if color:
-        pf.canvas.setFgColor(color)
+def setColors():
+    """Set the canvas colors"""
 
+    save_settings = pf.prefcfg['canvas']
 
-def setSlColor():
-    """Change the highlighting color."""
-    color = pf.canvas.settings.slcolor
-    color = widgets.getColor(color)
-    if color:
-        pf.canvas.setSlColor(color)
+    def close():
+        nonlocal dia
+        dia.close()
 
+    def reset():
+        pass
+
+    def setFgColor(fgcolor, save):
+        if save:
+            del pf.cfg['canvas/fgcolor']
+            pf.prefcfg['canvas/fgcolor'] = fgcolor
+        else:
+            pf.cfg['canvas/fgcolor'] = fgcolor
+        pf.canvas.setFgColor(fgcolor)
+
+    def setSlColor(slcolor, save):
+        if save:
+            del pf.cfg['canvas/slcolor']
+            pf.prefcfg['canvas/slcolor'] = slcolor
+        else:
+            pf.cfg['canvas/slcolor'] = slcolor
+        pf.canvas.setSlColor(slcolor)
+
+    def accept(save=False):
+        nonlocal dia
+        res = dia.results
+        dia.close()
+        setFgColor(res['fgcolor'], save)
+        setSlColor(res['slcolor'], save)
+        pf.canvas.update()
+
+    def acceptAndSave():
+        accept(save=True)
+
+    def on_color_change(field=None):
+        nonlocal dia
+        if not dia.validate():
+            return
+        res = dia.results
+        accept()
+
+    dia = widgets.Dialog([
+        _I('fgcolor', pf.canvas.settings.fgcolor, itemtype='color',
+           text='Foreground color', func=on_color_change,
+           tooltip='The default color used in drawing operations'),
+        _I('slcolor', pf.canvas.settings.slcolor, itemtype='color',
+           text='Highlight color', func=on_color_change,
+           tooltip='The color used for selected items in picking operations'),
+        ], actions=[
+            ('Cancel', close),
+            ('Accept for this session', accept),
+            ('Accept and Save', acceptAndSave),
+        ])
+    dia.show()
 
 
 def setLineWidth():
     """Change the default line width."""
-    res = draw.askItems(
-        [_I('Line Width', pf.canvas.settings.linewidth)],
-        'Choose default line width'
-        )
+    print(f"LINEWIDTH {pf.canvas.settings.linewidth}")
+    res = draw.askItems([
+        _I('Line Width', pf.canvas.settings.linewidth)
+    ], caption='Choose default line width')
+    print(res)
     if res:
         pf.canvas.setLineWidth(res['Line Width'])
 
@@ -190,8 +235,7 @@ def setCanvasSize():
     res = draw.askItems([
         _I('w', pf.canvas.width()),
         _I('h', pf.canvas.height())
-        ], caption='Canvas size'
-        )
+        ], caption='Canvas size')
     if res:
         draw.canvasSize(res['w'], res['h'])
 
@@ -202,12 +246,10 @@ def canvasSettings():
     Creates a dialog to change the canvasSettings of the current or any other
     viewport
     """
-
     dia = None
 
     def close():
         dia.close()
-
 
     def getVp(vp):
         """Return the vp corresponding with a vp choice string"""
@@ -219,6 +261,17 @@ def canvasSettings():
             vp = pf.GUI.viewports.all[int(vp)]
         return vp
 
+    def on_change(field):
+        if not dia.validate():
+            return
+        res = {field.key: dia.results[field.key]}
+        apply_data(res)
+
+    def apply_data(res):
+        print(f"Changing Canvas settings: {res}")
+        pf.canvas.settings.update(res, strict=False)
+        pf.canvas.redrawAll()
+        pf.canvas.update()
 
     def accept(save=False):
         if not dia.validate():
@@ -261,11 +314,11 @@ def canvasSettings():
         store=canv.settings, save=False,
         items=[
             _I('viewport', choices=vp_choices, func=changeViewport),
-            _I('pointsize',),
-            _I('linewidth',),
+            _I('fgcolor', itemtype='color', func=on_change),
+            _I('slcolor', itemtype='color', func=on_change),
+            _I('pointsize', func=on_change),
+            _I('linewidth', func=on_change),
             _I('linestipple',),
-            _I('fgcolor', itemtype='color'),
-            _I('slcolor', itemtype='color'),
             _I('smooth'),
             _I('fill'),
             _I('lighting'),
@@ -283,7 +336,6 @@ def canvasSettings():
             ('Apply', accept),
             ],
         )
-    #dia.resize(800,400)
     dia.show()
 
 
@@ -414,8 +466,7 @@ MenuData = ('Viewport', [
     ('Axes Triade', setTriade),
     ('Canvas Grid', setGrid),
     ('Background Color', setBgColor),
-    ('Foreground Color', setFgColor),
-    ('Highlight Color', setSlColor),
+    ('Viewport Colors', setColors),
     ('LineWidth', setLineWidth),
     ('Canvas Size', setCanvasSize),
     ('Canvas Settings', canvasSettings),
@@ -432,6 +483,20 @@ MenuData = ('Viewport', [
     ('Save', draw.saveCanvas),
     ('Load', draw.loadCanvas),
     ])
+
+
+# TODO: Fix problems
+
+# Viewport->Linewidth
+# Viewport->Foreground Color
+# Viewport->Highlight Color
+# Viewport->Canvas Settings: change focus
+# Viewport->Camera Settings: multiple failures
+# Viewport->OpenGL Settings: multiple failures
+
+
+def create_menu():
+    """Create the plugin menu."""
 
 
 # End

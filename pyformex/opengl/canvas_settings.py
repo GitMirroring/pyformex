@@ -174,13 +174,13 @@ class CanvasSettings(Dict):
     - bgcolor: the viewport background color: a single color or a list of
       colors (max. 4 are used).
     - bgimage: background image filename
-    - slcolor: the highlight color
     - alphablend: boolean (transparency on/off)
 
     The list of default settings includes:
 
     - fgcolor: the default drawing color
     - bkcolor: the default backface color
+    - slcolor: the highlight color
     - colormap: the default color map to be used if color is an index
     - bklormap: the default color map to be used if bkcolor is an index
     - textcolor: the default color for text drawing

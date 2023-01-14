@@ -33,7 +33,6 @@ based on the Qt toolkit. Using this module however makes creating user
 dialogs very simple, even without any knowledge of Qt.
 """
 import pyformex as pf
-from pyformex import olist
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex import colors
@@ -857,7 +856,7 @@ class InputSelect(InputItem):
         else:
             f = self.setSelected
         f(val, True)
-        f(olist.difference(self._choices_, val), False)
+        f([i for i in self._choices_ if i != val], False)
 
     def setAll(self):
         """Mark all items as selected/checked."""

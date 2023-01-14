@@ -1070,7 +1070,7 @@ class Actor(BaseActor):
             self, name=self.name+"_highlight",
             vbo=vbo, indices=sel.reshape(-1, 1), glmode=GL.GL_POINTS,
             lighting=False, highlight=True, opak=True,
-            pointsize=10, offset=1.0)
+            pointsize=10, offset=0.05*self.object.points().dsize())
         # Put at the front to make visible
         self.drawable.insert(0, self._highlight)
 

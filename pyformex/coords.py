@@ -3399,7 +3399,6 @@ class Coords(np.ndarray):
          [ 1.    1.   -1.2 ]
          [ 0.    1.   -1.53]]
         """
-        from pyformex import olist
         from pyformex.geomtools import anyPerpendicularVector
         if missing not in ('e', 'o', 'r'):
             raise ValueError("Invalid value for 'missing'")
@@ -3416,18 +3415,16 @@ class Coords(np.ndarray):
         # Create set of cuts with set of planes
         cuts = [S.intersectionWithPlane(xi, v1) for xi in x]
         nseg = [c.nelems() for c in cuts]
-        # remove the empty intersections
         cutid = [i for i, n in enumerate(nseg) if n > 0]
-        cuts = olist.select(cuts, cutid)
+        # remove the empty intersections
+        cuts = [cuts[i] for i in cutid]
 
         # cut the cuts with second set of planes
         cuts = [c.toFormex().intersectionWithPlane(xi, v2).coords
                 for c, xi in zip(cuts, x[cutid])]
         npts = [p.shape[0] for p in cuts]
-        okid = [i for i, n in enumerate(npts) if n > 0]
         # remove the empty intersections
-        cutid = olist.select(cutid, okid)
-        cuts = olist.select(cuts, okid)
+        cuts = [c for c, n in zip(cuts, npts) if n > 0]
 
         # find the points closest to self
         cuts = [p.points()[p.closestToPoint(xi)]

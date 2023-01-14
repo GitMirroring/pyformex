@@ -24,23 +24,16 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Some convenient shortcuts for common list operations.
 
 While most of these functions look (and work) like set operations, their
 result differs from using Python builtin Sets in that they preserve the
 order of the items in the lists.
 """
-
+import functools
 
 def lrange(*args):
-    """Return a range as a list.
-
-    This is a convenience function for compatibility between Python2
-    and Python3. In Python2 the range() function returns a list, in
-    Python3 it doesn't. Use lrange instead of range whenever you need
-    the whole list of numbers (thus not in a for loop).
-    """
+    """Return a range as a list."""
     return list(range(*args))
 
 
@@ -81,7 +74,7 @@ def symdifference(a, b):
 
 
 def intersection(a, b):
-    """Return a list with all items in a and  in b, in the order of a.
+    """Return a list with all items in a and in b, in the order of a.
 
     >>> intersection(lrange(3),lrange(1,4))
     [1, 2]
@@ -95,7 +88,6 @@ def concatenate(a):
     >>> concatenate([lrange(3),lrange(1,4)])
     [0, 1, 2, 1, 2, 3]
     """
-    import functools
     return functools.reduce(list.__add__, a)
 
 
@@ -109,7 +101,6 @@ def flatten(a, recurse=False):
     [[3.0, 2], 6.5, 5, 6, 'hi']
     >>> flatten([[[3.,2,],6.5,],[5],6,'hi'],True)
     [3.0, 2, 6.5, 5, 6, 'hi']
-
     """
     r = []
     for i in a:
@@ -176,6 +167,9 @@ def toFront(l, i):
     >>> toFront(L,3)
     >>> L
     [3, 0, 1, 2, 4]
+    >>> toFront(L,7)
+    >>> L
+    [7, 3, 0, 1, 2, 4]
     """
     if i in l:
         l.remove(i)
@@ -183,12 +177,11 @@ def toFront(l, i):
 
 
 class List(list):
-
     """A versatile list class.
 
     This class extends the builtin list type with automatic calling
     of a method for all items in the list.
-    Any method other than the ones defined here will return a new List
+    Any method other than the ones defined for List will return a new List
     with the method applied to each of the items, using the same arguments.
 
     As an example, List([a,b]).len() will return List([a.len(),b.len()])
@@ -198,7 +191,6 @@ class List(list):
     ['FIRST', 'SECOND']
     >>> L.startswith('f')
     [True, False]
-
     """
 
     def __init__(self, *args):

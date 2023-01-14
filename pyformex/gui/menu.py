@@ -156,7 +156,7 @@ class BaseMenu():
         before = self.action(before)
         for item in items:
             txt, val = item[:2]
-            pf.debug(f"Inserting {txt}: {val}", pf.DEBUG.MENU)
+            #pf.debug(f"Inserting {txt}: {val}", pf.DEBUG.MENU)
             if len(item) > 2:
                 options = item[2]
             else:
