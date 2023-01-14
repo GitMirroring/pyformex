@@ -1054,25 +1054,10 @@ class Actor(BaseActor):
     def addHighlightElements(self, sel=None):
         """Add a highlight for the selected elements. Default is all."""
         self.removeHighlight()
-        ##print(f"SEL {sel}")
         faces = self.selectedFaces(sel)
-        # if isinstance(self.eltype, ElementType):
-        #     print(f"SEL {sel}")
-        #     if self.ndim >= 2:
-        #         elems = self.subElems(nsel=self.eltype.getDrawFaces(), esel=sel)
-        #     elif self.ndim == 1:
-        #         elems = self.subElems(nsel=self.eltype.getDrawEdges(), esel=sel)
-        #     elif self.ndim == 0:
-        #         # a point mesh
-        #         elems = self.subElems(nsel=[[0]], esel=sel)
-        # elif self.eltype == 'polygon':
-        #     pf.warning("picking of polygons is not yet supported")
-        #     return
-        # print(f"HIGHLIGHT {elems}")
         self._highlight = Drawable(
             self, name=self.name+"_highlight", **faces,
-            linewidth=10, lighting=False, color=np.array(colors.yellow),
-            opak=True)
+            linewidth=10, lighting=False, highlight=True, opak=True)
         # Put at the front to make visible
         self.drawable.insert(0, self._highlight)
 
@@ -1084,8 +1069,8 @@ class Actor(BaseActor):
         self._highlight = Drawable(
             self, name=self.name+"_highlight",
             vbo=vbo, indices=sel.reshape(-1, 1), glmode=GL.GL_POINTS,
-            linewidth=10, lighting=False, color=np.array(colors.yellow),
-            opak=True, pointsize=10, offset=1.0)
+            lighting=False, highlight=True, opak=True,
+            pointsize=10, offset=1.0)
         # Put at the front to make visible
         self.drawable.insert(0, self._highlight)
 
