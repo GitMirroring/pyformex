@@ -1551,7 +1551,7 @@ class InputButton(InputItem):
 class InputColor(InputItem):
     """A color input item.
 
-    An InpuItem specialized in selecting a color.
+    An InputItem specialized in selecting a color.
     The input field is a button displaying the current color.
     Clicking on the button opens a color dialog, and the returned color
     value is set in the button.
@@ -1574,11 +1574,15 @@ class InputColor(InputItem):
         self.input.clicked.connect(self.setColor)
 
     def setColor(self):
-        initial = QtGui.QColor(self.input.text())
-        dia = QtWidgets.QColorDialog(initial, self)
+        self.initial = QtGui.QColor(self.input.text())
+        dia = QtWidgets.QColorDialog(self.initial, self)
         dia.setOption(QtWidgets.QColorDialog.DontUseNativeDialog, True)
         dia.currentColorChanged.connect(self.set_value)
+        dia.rejected.connect(self.reset_value)
         dia.open()
+
+    def reset_value(self):
+        self.set_value(self.initial)
 
     def set_value(self, val):
         color = colors.colorName(val)
