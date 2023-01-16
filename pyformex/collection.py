@@ -77,7 +77,6 @@ class Collection:
     True
 
     """
-
     def __init__(self, obj_type=None):
         self.d = {}
         self.obj_type = obj_type

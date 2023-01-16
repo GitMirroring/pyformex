@@ -1030,30 +1030,6 @@ class Canvas():
         self.addAny(self.cursor)
 
 
-    def pick_actors(self):
-        """Set the list of actors inside the pick_window."""
-        stackdepth = 1
-        npickable = len(self.actors)
-        selbuf = GL.glSelectBuffer(npickable*(3+stackdepth))
-        GL.glRenderMode(GL.GL_SELECT)
-        GL.glInitNames()
-        self.renderer.render(self.scene, pick=self.pick_window)
-        # Store pick window for debugging
-        pf.PF['pick_window'] = self.pick_window
-        GL.glRenderMode(GL.GL_RENDER)
-        # Read the selection buffer
-        store_closest = self.selection_filter == 'single' or \
-                        self.selection_filter == 'closest'
-        self.picked = []
-        if selbuf[0] > 0:
-            buf = np.asarray(selbuf).reshape(-1, 3+selbuf[0])
-            buf = buf[buf[:, 0] > 0]
-            self.picked = buf[:, 3]
-            if store_closest:
-                w = buf[:, 1].argmin()
-                self.closest_pick = (self.picked[w], buf[w, 1])
-
-
     def pick_parts(self, obj_type, store_closest=False):
         """Set the list of actor parts inside the pick_window.
 
@@ -1085,29 +1061,29 @@ class Canvas():
         # Make sure we always return Actor index from self.actors
         for i, a in enumerate(self.actors):
             if a in pickable:
-                picked = a.inside(self.camera, rect=self.pick_window[:4], mode=self.pick_mode, sel=self.pick_mode_subsel, return_depth=store_closest)
-                #print("PICK_PARTS %s" % self.pick_mode)
-                #print(picked)
+                picked = a.inside(
+                    self.camera, rect=self.pick_window[:4], mode=self.pick_mode,
+                    sel=self.pick_mode_subsel, return_depth=store_closest)
                 if store_closest:
                     picked, zdepth = picked
-                self.picked.add(picked, key=i)
+                if self.pick_mode == 'actor':
+                    if picked:
+                        self.picked.add([i], key=-1)
+                else:
+                    self.picked.add(picked, key=i)
 
                 if store_closest and len(picked) > 0:
                     w = zdepth.argmin()
-                    #print("PICK_PARTS CLOSEST: %s" % w)
                     if self.closest_pick is None or zdepth[w] < self.closest_pick[1]:
                         self.closest_pick = ([i, picked[w]], zdepth[w])
-                    #print("CLOSEST_PICK: " + str(self.closest_pick))
 
 
-    # TODO: pick actors based on pick_parts
-    # this would however make pick actors only work if points are picked
-    ## def pick_actors(self):
-    ##     """Set the list of actors inside the pick_window."""
-    ##     self.pick_parts('actor', store_closest=\
-    ##                     self.selection_filter == 'single' or\
-    ##                     self.selection_filter == 'closest',
-    ##                     )
+    def pick_actors(self):
+        """Set the list of actors inside the pick_window."""
+        self.pick_parts('actor', store_closest=\
+                        self.selection_filter == 'single' or\
+                        self.selection_filter == 'closest',
+                        )
 
 
     def pick_elements(self):
@@ -1167,16 +1143,18 @@ class Canvas():
         #print("HIGHLIGHT_ELEMENTS", K)
         self.scene.removeHighlight()
         for i in K.keys():
-            pf.debug("Actor %s: Selection %s" % (i, K[i]), pf.DEBUG.DRAW)
-            self.actors[i].addHighlightElements(K[i])
+            if i >= 0:
+                pf.debug("Actor %s: Selection %s" % (i, K[i]), pf.DEBUG.DRAW)
+                self.actors[i].addHighlightElements(K[i])
 
 
     def highlightPoints(self, K):
         #print("HIGHLIGHT_POINTS", K)
         self.scene.removeHighlight()
         for i in K.keys():
-            pf.debug("Actor %s: Selection %s" % (i, K[i]), pf.DEBUG.DRAW)
-            self.actors[i].addHighlightPoints(K[i])
+            if i >= 0:
+                pf.debug("Actor %s: Selection %s" % (i, K[i]), pf.DEBUG.DRAW)
+                self.actors[i].addHighlightPoints(K[i])
 
 
     def highlightEdges(self, K):

@@ -182,7 +182,7 @@ class Shader():
 
         self.attribute = self.locations(GL.glGetAttribLocation, attributes)
         self.uniform = self.locations(GL.glGetUniformLocation, uniforms)
-        self.picking = 0  # Default render mode
+        #self.picking = 0  # Default render mode
 
 
     def locations(self, func, keys):

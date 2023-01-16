@@ -123,14 +123,6 @@ class Renderer():
                 self.loadMatrices()
 
 
-    def pickObjects(self, objects):
-        """Draw a list of objects in picking mode"""
-        for i, obj in enumerate(objects):
-            GL.glPushName(i)
-            obj.render(self)
-            GL.glPopName()
-
-
     def loadMatrices(self, rot=None, trl=None, trl0=None):
         """Load the rendering matrices.
 
@@ -184,11 +176,13 @@ class Renderer():
 
         if pick:
             # PICK MODE
-            from .import camera
+            from . import camera
             pickmat = camera.pick_matrix(*pick)
+            #print("pickmat", pickmat)
             self.shader.uniformMat4('pickmat', pickmat.gl())
-
+            #print("set pickmat, now doing pick")
             self.pickObjects(actors)
+            #print("done picking")
 
         elif not self.canvas.settings.alphablend:
             # NO ALPHABLEND
@@ -322,6 +316,13 @@ class Renderer():
     def render(self, scene, pick=None):
         """Render the geometry for the scene."""
         self.shader.bind(picking=bool(pick))
+        if pick:
+            print("render3d")
+            self.render3D(scene.actors, pick)
+            print("rendered3d")
+            self.shader.unbind()
+            return
+
         try:
 
             # The back backgrounds

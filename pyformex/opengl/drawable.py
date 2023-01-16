@@ -404,14 +404,14 @@ class Drawable(Attributes):
             GL.glPolygonOffset(0.0, 0.0)
 
 
-
     def pick(self, renderer):
         """Pick the geometry of this object"""
         renderer.shader.loadUniforms(self)
 
         self.vbo.bind()
         GL.glEnableVertexAttribArray(renderer.shader.attribute['vertexCoords'])
-        GL.glVertexAttribPointer(renderer.shader.attribute['vertexCoords'], 3, GL.GL_FLOAT, False, 0, self.vbo)
+        GL.glVertexAttribPointer(renderer.shader.attribute['vertexCoords'],
+                                 3, GL.GL_FLOAT, False, 0, self.vbo)
 
         if self.ibo:
             self.ibo.bind()
@@ -450,7 +450,6 @@ class Drawable(Attributes):
         d = utils.selectDict(self, keys)
         _show_buffers(d)
         return utils.formatDict(d)
-
 
 
 ########################################################################
@@ -1197,7 +1196,8 @@ class Actor(BaseActor):
         ##     self.modified = False
 
         if not self.invisible:
-            pf.debug("Render %s drawables for %s" % (len(self.drawable), self.name), pf.DEBUG.DRAW)
+            pf.debug(f"Render {len(self.drawable)} drawables for {self.name}",
+                     pf.DEBUG.DRAW)
             for obj in self.drawable:
                 pf.debug("Render %s" % obj.name, pf.DEBUG.DRAW)
                 renderer.setDefaults()
@@ -1257,7 +1257,9 @@ class Actor(BaseActor):
                 elif isinstance(self.object, Formex):
                     elems = self.fullElems()
                 else:
-                    raise ValueError("Element picking on objects of type %s is not implemented" % type(self.object))
+                    raise ValueError(
+                        f"Element picking on objects of type {type(self.object)}"
+                        f"is not implemented")
 
                 #print("PICK: elems\n",elems)
             elif mode == 'edge':
