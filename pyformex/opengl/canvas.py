@@ -981,10 +981,8 @@ class Canvas():
 
 
     def zoomAll(self):
-        """Rectangle zoom to make full scene visible.
-
-        """
-        self.camera.resetArea()
+        """Zoom to make full scene visible."""
+        self.setCamera(bbox=self.sceneBbox())
 
 
     def saveBuffer(self):
@@ -1122,7 +1120,7 @@ class Canvas():
     def pick_numbers(self):
         """Return the numbers inside the pick_window."""
         self.camera.loadProjection(pick=self.pick_window)
-        self.camera.loadModelView()
+        self.camera.loadModelview()
         self.picked = [0, 1, 2, 3]
         if self.numbers:
             self.picked = self.numbers.drawpick()

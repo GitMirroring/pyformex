@@ -445,8 +445,8 @@ class AppMenu(menu.Menu):
         """
         files = [ self.fullAppName(f) for f in self.files]
         if recursive:
-            for m in self._submenus_:
-                files.extend(m.listApps(recursive=True))
+            for name in self.menuNames():
+                files.extend(self[name].listApps(recursive=True))
         return files
 
 
@@ -542,8 +542,8 @@ class AppMenu(menu.Menu):
 
         # if room for more, recurse into submenus
         if recursive and (count < 0 or tcount < count):
-            for m in self._submenus_:
-                n = m.runAll(startfrom, stopat, count=count-tcount,
+            for name in self.menuNames:
+                n = self[name].runAll(startfrom, stopat, count=count-tcount,
                              recursive=recursive, random=random)
                 tcount += n
                 if count > 0 and tcount >= count:
@@ -566,7 +566,6 @@ class AppMenu(menu.Menu):
         pf.debug("Reloading this menu", pf.DEBUG.APPS)
         if self.dir:
             self.clear()
-            self._submenus_ = []
             self.files = None
             self.load()
 

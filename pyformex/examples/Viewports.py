@@ -29,7 +29,6 @@
 Demonstrate multiple viewports.
 """
 
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['surface']

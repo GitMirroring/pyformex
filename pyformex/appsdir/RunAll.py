@@ -97,7 +97,7 @@ def run():
     res = askItems(caption=__name__, store=__name__+'_data', items=[
         _I('startfrom', 'A', text='Start from'),
         _I('stopat', '[', text='Stop at'),
-        _I('count', 10, text='Count', tooltip='Give -1 for all'),
+        _I('count', -1, text='Count', tooltip='Give -1 for all'),
         _I('shuffle', True, text='Play in random order'),
         _I('timeout', 0.5, text='Timeout dialogs after (secs)'),
         _I('pause', 1.0, text='Time to pause after each app'),

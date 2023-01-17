@@ -219,7 +219,6 @@ class BaseMenu():
 
     def insert_menu(self, menu, before=None):
         """Insert an existing menu."""
-        #self._submenus_.append(menu)
         if before:
             return self.insertMenu(before, menu)
         else:

@@ -80,6 +80,7 @@ MenuData = ('Camera', [
     #     ('Translate Up', 'transUp'),
     #     ]),
     ('Lock', 'lockCamera'),
+    ('Lock View', 'lockView'),
     ('Unlock', 'unlockCamera'),
     ('---', None),
     ('Report', 'reportCamera'),

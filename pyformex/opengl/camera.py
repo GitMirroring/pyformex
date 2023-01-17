@@ -27,13 +27,7 @@
 
 """OpenGL camera handling
 
-Python OpenGL framework for pyFormex
-
-This OpenGL framework is intended to replace (in due time)
-the current OpenGL framework in pyFormex.
-
-(C) 2013 Benedict Verhegghe and the pyFormex project.
-
+Part of the Python OpenGL framework for pyFormex
 """
 
 import numpy as np
@@ -51,18 +45,35 @@ from . import gl
 #
 
 def normalize(x, w):
-    """Normalized coordinates inside a window.
+    """Normalize coordinates inside a window.
 
-    Parameters:
+    Parameters
+    ----------
+    x: :term:`array_like`
+        An (np,nc) array with coordinates.
+    w: :term:`array_like`
+        A (2,nc) array with minimal coordinates and width of the window
+        that will be mapped on the range -1..1.
 
-    - `x`: an (np,nc) array with coordinates.
-    - `w`: a (2,nc) array with minimal and width of the window that will
-      be mapped to the range -1..1.
+    Returns
+    -------
+    array:
+        The (np, nc) normalized coordinates. The input values are linearly
+        remapped thus that w[0] maps onto [-1]*nc and w[0]+w[1] maps onto
+        [+1]*nc.
 
-    Returns an array with the x values linearly remapped thus that values w[0]
-    become -1 and values w[0]+w[1] become +1.
+    See Also
+    --------
+    denormalize: the inverse transformation
+
+    Examples
+    --------
+    >>> normalize([(2,4), (4,7), (6,10)], [(2,4), (4,6)])
+    array([[-1., -1.],
+           [ 0.,  0.],
+           [ 1.,  1.]])
     """
-    x = at.checkArray(x, (-1, -1), 'f')
+    x = at.checkArray(x, (-1, -1), 'f', 'i')
     np, nc = x.shape
     w = at.checkArray(w, (2, nc), 'f', 'i')
     return (x-w[0]) * 2 / w[1] - 1
@@ -70,17 +81,33 @@ def normalize(x, w):
 
 def denormalize(x, w):
     """Map normalized coordinates to fit a window
+    Parameters
+    ----------
+    x: :term:`array_like`
+        An (np,nc) array with normalized coordinates.
+    w: :term:`array_like`
+        A (2,nc) array with minimal coordinates and width of the window
+        that will be mapped on the range -1..1.
 
-    Parameters:
+    Returns
+    -------
+    array:
+        The (np, nc) normalized coordinates. The input values are linearly
+        remapped thus that values -1 become w[0] and values +1 become
+        w[0]+w[1].
 
-    - `x`: an (np,nc) array with normalized coordinates.
-    - `w`: a (2,nc) array with minimal and width values of the window.
+    See Also
+    --------
+    normalize: the inverse transformation
 
-    Returns an array with the x values linearly remapped thus that values -1
-    coincide with the minimum window values and +1 with the minimum+width
-    values.
+    Examples
+    --------
+    >>> denormalize([(-1,-1), (0,0), (1,1)], [(2,4), (4,6)])
+    array([[ 2.,  4.],
+           [ 4.,  7.],
+           [ 6., 10.]])
     """
-    x = at.checkArray(x, (-1, -1), 'f')
+    x = at.checkArray(x, (-1, -1), 'f', 'i')
     np, nc = x.shape
     w = at.checkArray(w, (2, nc), 'f', 'i')
     return w[0] + (1+x) * w[1] / 2
@@ -255,7 +282,8 @@ class Camera():
     def __init__(self, focus=(0., 0., 0.), angles=(0., 0., 0.), dist=1.,
                  fovy=45., aspect=4./3., clip=(0.01, 100.), perspective=True,
                  area=(0., 0., 1., 1.),
-                 locked=False, keep_aspect=True, tracking=False,
+                 lockedview=False, lockedlens=False, locked=False,
+                 keep_aspect=True, tracking=False,
     ):
         """Create a new camera.
 
@@ -263,7 +291,8 @@ class Camera():
         axis in the direction of the point (0.,0.,0.) and with the upvector
         in the direction of the y-axis.
         """
-        self.locked = locked     # this needs to be before focus setter!
+        self.lockedlens = lockedlens or locked
+        self.lockedview = lockedview or locked
         self.focus = focus
         self.dist = dist
         self.keep_aspect = True
@@ -299,22 +328,11 @@ class Camera():
             'clip': (self.near, self.far),
             'area': self.area.ravel().tolist(),
             'perspective': self.perspective,
-            'locked': self.locked,
+            'lockedview': self.lockedview,
+            'lockedlens': self.lockedlens,
             'tracking': self.tracking,
             'keep_aspect': self.keep_aspect,
             }
-
-    ###################
-    ## PZF interface ##
-
-    def pzf_dict(self):
-        return { 'kargs:p': self.settings() }
-
-    # @classmethod
-    # def pzf_load(clas, settings=None, **kargs):
-    #     if settings is None:
-    #         settings = kargs
-    #     return clas(**settings)
 
 
     @property
@@ -377,13 +395,13 @@ class Camera():
     def focus(self, vector):
         """Set the camera reference point (the focus point).
 
-        The focus is the point the camer is looking at. It is a point on
+        The focus is the point the camera is looking at. It is a point on
         the camera's optical axis.
 
         - `vector`: (3,) float array: the global coordinates of the focus.
 
         """
-        if not self.locked:
+        if not self.lockedview:
             self._focus = at.checkArray(vector, (3,), 'f')
             self.viewChanged = True
 
@@ -405,7 +423,7 @@ class Camera():
         - `dist`: a strictly positive float value. Invalid values are
         silently ignored.
         """
-        if not self.locked:
+        if not self.lockedview:
             if dist > 0.0 and dist != np.inf:
                 self._dist = dist
                 self.viewChanged = True
@@ -429,7 +447,7 @@ class Camera():
 
         If changed, this forces the recalculation of the projection matrix.
         """
-        if not self.locked:
+        if not self.lockedlens:
             if flag != self._perspective:
                 self._perspective = bool(flag)
                 self.lensChanged = True
@@ -481,7 +499,7 @@ class Camera():
 
         axes: if specified, any number of rotations can be applied.
         """
-        if not self.locked:
+        if not self.lockedview:
             if angles is None:
                 return
             if isinstance(angles, str):
@@ -504,7 +522,7 @@ class Camera():
         return self.lookAt(eye=eye)
 
 
-    def lock(self, onoff=True):
+    def lock(self, view=True, lens=True):
         """Lock/unlock a camera.
 
         When a camera is locked, its position and lens parameters can not be
@@ -512,11 +530,16 @@ class Camera():
         This can e.g. be used in multiple viewports layouts to create fixed
         views from different angles.
         """
-        self.locked = bool(onoff)
-
+        if view is not None:
+            self.lockedview = bool(view)
+        if lens is not None:
+            self.lockedlens = bool(lens)
 
     def unlock(self):
-        self.lock(False)
+        self.lock(False, False)
+
+    def lockview(self, onoff=True):
+        self.lock(view=True, lens=None)
 
 
     def report(self):
@@ -547,7 +570,7 @@ class Camera():
         The front and back clipping planes may need adjustment after
         a dolly operation.
         """
-        if not self.locked:
+        if not self.lockedview:
             self.dist *= val
             self.viewChanged = True
 
@@ -563,7 +586,7 @@ class Camera():
         alias tilt is created.
         For axis = 2 the operation is equivalent to the rotate operation.
         """
-        if not self.locked:
+        if not self.lockedview:
             if axis==0 or axis ==1:
                 pos = self.eye
                 self.eye[axis] = (self.eye[axis] + val) % 360
@@ -585,7 +608,7 @@ class Camera():
         A positive value tilts the camera up, shifting the scene down.
         The value is specified in degrees.
         """
-        if not self.locked:
+        if not self.lockedview:
             self.pan(val, 1)
             self.viewChanged = True
 
@@ -596,7 +619,7 @@ class Camera():
         The focus of the camera is moved over the specified translation
         vector. This has the effect of moving the scene in opposite direction.
         """
-        if not self.locked:
+        if not self.lockedview:
             #x, y, z = self.ctr
             print(f"MOVING CAMERA OVER {dx}, {dy}, {dz}")
             self.focus += [dx, dy, dz]
@@ -623,7 +646,7 @@ class Camera():
 
     # TODO
     def translate(self, vx, vy, vz, local=True):
-        if not self.locked:
+        if not self.lockedview:
             print(f"TRANSLATE CAMERA OVER {vx}, {vy}, {vz}")
             if local:
                 vx, vy, vz = self.toWorld([vx, vy, vz])
@@ -790,7 +813,7 @@ class Camera():
 
         This function does nothing if the camera is locked.
         """
-        if self.locked:
+        if self.lockedlens:
             return
 
         fv = at.tand(self.fovy*0.5)
@@ -887,34 +910,36 @@ class Camera():
         If any of the arguments is left unspecified, the current value
         will be used.
         """
-        if not self.locked:
-            if focus is None:
-                focus = self.focus
-            else:
-                focus = at.checkArray(focus, (3,), 'f')
-            if eye is None:
-                eye = self.eye
-            else:
-                eye = at.checkArray(eye, (3,), 'f')
-            if up is None:
-                up = self.upvector
-            else:
-                up = at.normalize(at.checkArray(up, (3,), 'f'))
-            vector = eye-focus
-            self.focus = focus
-            self.dist = at.length(vector)
-            axis2 = at.normalize(vector)
-            axis0 = at.normalize(np.cross(up, axis2))
-            axis1 = at.normalize(np.cross(axis2, axis0))
-            m = Matrix4()
-            m.rotate(np.column_stack([axis0, axis1, axis2]))
-            m.translate(-eye)
-            self.setModelview(m)
+        if self.lockedview or self.lockedlens:
+            return
+
+        if focus is None:
+            focus = self.focus
+        else:
+            focus = at.checkArray(focus, (3,), 'f')
+        if eye is None:
+            eye = self.eye
+        else:
+            eye = at.checkArray(eye, (3,), 'f')
+        if up is None:
+            up = self.upvector
+        else:
+            up = at.normalize(at.checkArray(up, (3,), 'f'))
+        vector = eye-focus
+        self.focus = focus
+        self.dist = at.length(vector)
+        axis2 = at.normalize(vector)
+        axis0 = at.normalize(np.cross(up, axis2))
+        axis1 = at.normalize(np.cross(axis2, axis0))
+        m = Matrix4()
+        m.rotate(np.column_stack([axis0, axis1, axis2]))
+        m.translate(-eye)
+        self.setModelview(m)
 
 
     def rotate(self, val, vx, vy, vz):
         """Rotate the camera around current camera axes."""
-        if not self.locked:
+        if not self.lockedview:
             rot = self._modelview.rot
             m = Matrix4()
             m.translate([0, 0, -self.dist])
@@ -952,7 +977,7 @@ class Camera():
         In all cases, if a modelview callback was set, it is called,
         and the viewChanged flag is cleared.
         """
-        if self.locked:
+        if self.lockedview:
             return
 
         if m is None and angles is not None:
@@ -1117,37 +1142,34 @@ class Camera():
 
 
     def inside(self, x, rect=None, return_depth=False):
-        """Test if points are visible inside camera.
+        """Test if points are visible in the camera.
 
-        Parameters:
+        Parameters
+        ----------
+        x: :term:`array_like`
+            Array (npts, 3) with coordinates of 3D points.
+        rect: tuple, optional
+            A tuple of 4 values (x,y,w,h) specifying a rectangular subregion
+            of the camera's viewport. Default is the full camera viewport.
+        return_depth: bool
+            If True, also returns the the z-depth of the points.
 
-        - `rect`: optional, a tuple of 4 values (x,y,w,h) specifying
-          a rectangular subregion of the camera's viewport. The default
-          is the full camera viewport.
-        - `return_depth`: if True, also returns the the z-depth of the
-          points.
-
-        Returns a boolean array with value 1 (True) for the points that
-        are projected inside the rectangular are of the camera.
-        If `return_depth` is True, a second array with the z-depth value
-        of all the points is returned.
+        Returns
+        -------
+        inside: bool array
+            An array with value 1 (True) for the points that
+            are projected inside the rectangular area of the camera.
+        depth: float array (npts,)
+            The z-depth value of the points. Only returned if
+            `return_depth` is True.
         """
         ndc = self.toNDC(x, rect)
-        # TODO: WHY THE abs ?????
         xy = ndc[:, :2]
         inside = (xy >= -1).all(axis=-1) * (xy <= 1).all(axis=-1)
         if return_depth:
             return inside, ndc[:, 2]
         else:
             return inside
-
-
-    def save(self, filename):
-        """Save the camera settings to file"""
-        from pyformex.pzffile import dict2str
-        with open(filename, 'w') as fil:
-             fil.write("#Camera settings saved from pyFormex\n" +
-                       dict2str(self.settings(), 'c') + "\n#End\n")
 
 
     def loadConfig(self, config):
@@ -1159,27 +1181,32 @@ class Camera():
         toolbar.updatePerspectiveButton()
 
 
+    ###################
+    ## PZF interface ##
+
+    def pzf_dict(self):
+        return { 'kargs:p': self.settings() }
+
+
+    ## DEPRECATED ##
+
+    # Deprecated old camera saving format   2023-01
+    # TODO: remove after 2023-08
+    @utils.deprecated('camera_save')
+    def save(self, filename):
+        """Save the camera settings to file"""
+        from pyformex.pzffile import dict2str
+        with open(filename, 'w') as fil:
+             fil.write("#Camera settings saved from pyFormex\n" +
+                       dict2str(self.settings(), 'c') + "\n#End\n")
+
+
+    @utils.deprecated('camera_save')
     def load(self, filename):
         """Load the camera settings from file"""
         from pyformex.pzffile import str2dict
         with open(filename, 'r') as fil:
              config = fil.read()
         self.loadConfig(str2dict(config, 'c'))
-
-
-#################################
-    # Compatibility: TODO: should be removed after complete conversion
-
-
-    loadModelView = loadModelview
-    def saveModelView(self):
-        pass
-    def set3DMatrices(self):
-        self.loadProjection()
-        self.loadModelView()
-
-
-    def setPerspective(self, on=True):
-        self.perspective = on
 
 # End

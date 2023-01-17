@@ -956,43 +956,45 @@ def dollyOut(factor=None):
     pf.canvas.update()
 
 def lockCamera():
+    """Fully lock the current camera."""
     pf.canvas.camera.lock()
+def lockView():
+    """Lock the camera's viewing direction, but not zooming."""
+    pf.canvas.camera.lock(view=True, lens=False)
 def unlockCamera():
+    """Fully unlock the camera."""
     pf.canvas.camera.lock(False)
 
 def saveCamera(fn=None):
     if fn is None:
-        fn = askNewFilename(pf.cfg['workdir'], 'all')
+        fn = askNewFilename(pf.cfg['workdir'], 'pzf')
     if fn:
-        pf.canvas.camera.save(fn)
+        PzfFile(fn).save(_camera=True),
         print("Saved Camera Settings to '%s'" % fn)
 
 def loadCamera(fn=None):
     if fn is None:
-        fn = askFilename(pf.cfg['workdir'], 'all')
+        fn = askFilename(pf.cfg['workdir'], ['pzf','all'])
     if fn:
         print("Loading Camera Settings from '%s'" % fn)
-        pf.canvas.camera.load(fn)
-
+        if fn.endswith('.pzf'):
+            res = PzfFile(fn).load()
+            camera = res.get('_camera', None)
+            if camera:
+                pf.canvas.initCamera(camera)
+                pf.canvas.update()
+        else:
+            pf.canvas.camera.load(fn)
 
 def zoomRectangle():
     """Zoom a rectangle selected by the user."""
     pf.canvas.zoom_rectangle()
     pf.canvas.update()
 
-
-def getRectangle():
-    """Zoom a rectangle selected by the user."""
-    r = pf.canvas.get_rectangle()
-    print(r)
-    pf.canvas.update()
-
-
 def zoomBbox(bb):
     """Zoom thus that the specified bbox becomes visible."""
     pf.canvas.setCamera(bbox=bb)
     pf.canvas.update()
-
 
 def zoomObj(object):
     """Zoom thus that the specified object becomes visible.
@@ -1000,7 +1002,6 @@ def zoomObj(object):
     object can be anything having a bbox() method or a list thereof.
     """
     zoomBbox(coords.bbox(object))
-
 
 def zoomAll():
     """Zoom thus that all actors become visible."""
@@ -1110,9 +1111,14 @@ def nViewports():
     """Return the number of viewports."""
     return len(pf.GUI.viewports.all)
 
-def layout(nvps=None, ncols=None, nrows=None, pos=None, rstretch=None, cstretch=None):
-    """Set the viewports layout."""
-    pf.GUI.viewports.changeLayout(nvps, ncols, nrows, pos, rstretch, cstretch)
+def layout(nvps=None, ncols=None, nrows=None, pos=None,
+           rstretch=None, cstretch=None, reset=False):
+    """Set the viewports layout.
+
+    See :meth:`MultiCanvas.changeLayout`.
+    """
+    pf.GUI.viewports.changeLayout(nvps, ncols, nrows, pos,
+                                  rstretch, cstretch, reset)
     viewport()
 
 def addViewport():
@@ -1290,15 +1296,19 @@ def pick(mode='actor', filter=None, oneshot=False, func=None, pickable=None,
 
 
 # These are undocumented, and deprecated: use pick() instead
+@utils.deprecated_by('pickActors', 'pick')
 def pickActors(filter=None, oneshot=False, func=None):
     return pick('actor', filter, oneshot, func)
 
+@utils.deprecated_by('pickElements', 'pick')
 def pickElements(filter=None, oneshot=False, func=None):
     return pick('element', filter, oneshot, func)
 
+@utils.deprecated_by('pickPoints', 'pick')
 def pickPoints(filter=None, oneshot=False, func=None):
     return pick('point', filter, oneshot, func)
 
+@utils.deprecated_by('pickEdges', 'pick')
 def pickEdges(filter=None, oneshot=False, func=None):
     return pick('edge', filter, oneshot, func)
 
@@ -1951,6 +1961,7 @@ def showDrawOptions():
 
 def reset():
     """reset the canvas"""
+    frontview(pf.cfg['gui/frontview'])
     pf.canvas.resetDefaults()
     pf.canvas.resetOptions()
     pf.GUI.drawwait = pf.cfg['draw/wait']
@@ -1961,12 +1972,21 @@ def reset():
     except Exception:
         print("Warning: Resetting canvas before initialization?")
     clear(sticky=True)
+    pf.canvas.camera.unlock()
     view('front')
 
 
 def resetAll():
     reset()
-    wireframe()
+    renderMode(pf.cfg['draw/rendermode'])
+
+
+def frontview(front):
+    """Set the frontview configuration"""
+    if front in ['xy', 'xz']:
+        pf.GUI.setViewButtons(front)
+    else:
+        raise ValueError("front should be one of 'xy' or 'xz'")
 
 
 def setShrink(shrink=None):
@@ -2885,9 +2905,9 @@ def transparent(state=True):
 
 
 def perspective(state=True):
-    pf.canvas.camera.setPerspective(state)
+    pf.canvas.camera.perspective = bool(state)
     pf.canvas.update()
-    toolbar.updatePerspectiveButton()
+    toolbar.updatePerspectiveButton(pf.canvas)
     pf.app.processEvents()
 
 
@@ -2974,16 +2994,22 @@ def saveCanvas(fn=None):
     if fn is None:
         fn = askNewFilename(pf.cfg['workdir'], 'all')
     if fn:
-        pf.GUI.viewports.save(fn)
+        PzfFile(fn).save(_canvas=True)
         print("Saved Canvas Settings to '%s'" % fn)
 
 
 def loadCanvas(fn=None):
     if fn is None:
-        fn = askFilename(pf.cfg['workdir'], 'all')
+        fn = askFilename(pf.cfg['workdir'], ['pzf', 'all'])
     if fn:
         print("Loading Canvas Settings from '%s'" % fn)
-        pf.GUI.viewports.load(fn)
+        if fn.endswith('.pzf'):
+            res = PzfFile(fn).load()
+            canvas = res.get('_canvas', None)
+            if canvas:
+                pf.GUI.viewports.loadConfig(canvas)
+        else:
+            pf.GUI.viewports.load(fn)
 
 
 def select(*args):

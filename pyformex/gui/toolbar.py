@@ -321,10 +321,11 @@ def togglePerspective(mode=None):  # Called by the button, not by user
     vp = pf.GUI.viewports.current
     if mode is None:
         mode = not vp.camera.perspective
-    vp.camera.setPerspective(mode)
+    vp.camera.perspective = bool(mode)
     vp.display()
     vp.update()
     pf.app.processEvents()
+    updatePerspectiveButton()
 
 def addPerspectiveButton(toolbar):
     global perspective_button
@@ -332,21 +333,19 @@ def addPerspectiveButton(toolbar):
                                    'perspect', togglePerspective,
                                    toggle=True, icon0='project', checked=True)
 
-def updatePerspectiveButton():
+def updatePerspectiveButton(vp=None):
     """Update the normals button to correct state."""
-    #updateButton(perspective_button,'avgnormals')
-    vp = pf.GUI.viewports.current
-    if vp == pf.canvas:
+    if vp is None:
+        vp = pf.GUI.viewports.current
+    if vp == pf.GUI.viewports.current:
         perspective_button.setChecked(vp.camera.perspective)
     pf.app.processEvents()
 
 def setPerspective():
     togglePerspective(True)
-    updatePerspectiveButton()
 
 def setProjection():
     togglePerspective(False)
-    updatePerspectiveButton()
 
 ################# Timeout Button ###############
 

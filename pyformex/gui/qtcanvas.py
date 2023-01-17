@@ -1113,8 +1113,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     # their values.
     # On a mouse button RELEASE, self.button is cleared, to avoid further
     # move actions.
-    # Functions that change the camera settings should call saveModelView()
-    # when they are done.
     # ATTENTION! The y argument is positive upwards, as in normal OpenGL
     # operations!
 
@@ -1162,7 +1160,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         elif action == RELEASE:
             self.update()
-            self.camera.saveModelView()
 
 
     def dynapan(self, x, y, action):
@@ -1183,7 +1180,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         elif action == RELEASE:
             self.update()
-            self.camera.saveModelView()
 
 
     def dynazoom(self, x, y, action):
@@ -1211,7 +1207,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         elif action == RELEASE:
             self.update()
-            self.camera.saveModelView()
 
     def wheel_zoom(self, delta):
         """Zoom by rotating a wheel over an angle delta"""

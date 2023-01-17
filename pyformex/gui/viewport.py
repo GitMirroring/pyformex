@@ -66,7 +66,11 @@ class MultiCanvas(QtWidgets.QGridLayout):
         self.parent = parent
 
 
-    def changeLayout(self, nvps=None, ncols=None, nrows=None, pos=None, rstretch=None, cstretch=None):
+    def __getitem__(self, i):
+        return self.all[i]
+
+
+    def changeLayout(self, nvps=None, ncols=None, nrows=None, pos=None, rstretch=None, cstretch=None, reset=False):
         """Change the lay-out of the viewports on the OpenGL widget.
 
         nvps: number of viewports
@@ -91,7 +95,7 @@ class MultiCanvas(QtWidgets.QGridLayout):
         """
         # add or remove viewports to match the requested number
         if at.isInt(nvps):
-            while len(self.all) > nvps:
+            while len(self.all) > (0 if reset else nvps):
                 self.removeView()
             while len(self.all) < nvps:
                 self.addView()
@@ -280,6 +284,17 @@ Viewport %s;  Current:%s;  Settings:
 """ % (i, v == self.current, v.settings))
 
 
+    def linkScene(self, vp, to):
+        vp0 = self.all[to]
+        vp1 = self.all[vp]
+        vp1.scene = vp0.scene
+        vp0.zoomAll()
+        vp1.zoomAll()
+        vp0.updateGL()
+        vp1.updateGL()
+        pf.app.processEvents()
+
+
     # TODO: We should probably limit linking to the changelayout case
     def link(self, vp, to):
         """Link viewport vp to to"""
@@ -327,12 +342,6 @@ Viewport %s;  Current:%s;  Settings:
         return d
 
 
-    def save(self, filename):
-        """Save the canvas settings to file"""
-        d = self.settings()
-        open(filename, 'w').write(f"{d!r}\n")
-
-
     def loadConfig(self, config):
         """Reset the viewports size, layout and cameras from a dict"""
         size = config['gui_size']
@@ -359,14 +368,6 @@ Viewport %s;  Current:%s;  Settings:
             self.setCurrent(current)
         self.update()
 
-
-    def load(self, filename):
-        """Load the canvas settings from file"""
-        f = open(filename, 'r')
-        t = f.read()
-        d = eval(t)
-        self.loadConfig(d)
-
     ###################
     ## PZF interface ##
 
@@ -377,5 +378,26 @@ Viewport %s;  Current:%s;  Settings:
     def pzf_load(clas, **kargs):
         return kargs
 
+
+    ## DEPRECATED ##
+
+    # Deprecated old canvas/camera saving format   2023-01
+    # TODO: remove after 2023-08
+
+
+    @utils.deprecated('camera_save')
+    def save(self, filename):
+        """Save the canvas settings to file"""
+        d = self.settings()
+        open(filename, 'w').write(f"{d!r}\n")
+
+
+    @utils.deprecated('camera_save')
+    def load(self, filename):
+        """Load the canvas settings from file"""
+        f = open(filename, 'r')
+        t = f.read()
+        d = eval(t)
+        self.loadConfig(d)
 
 # End

@@ -433,8 +433,10 @@ def lineSmoothOn():
 def lineSmoothOff():
     canvas.glLineSmooth(False)
 
-def singleViewport():
+def singleViewport(reset=True):
     draw.layout(1)
+    if reset:
+        draw.resetAll()
 
 
 def clearAll():

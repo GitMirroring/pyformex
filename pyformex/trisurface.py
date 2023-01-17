@@ -391,7 +391,14 @@ class TriSurface(Mesh):
         else:
             ftype, compr = Path('a.'+ftype).ftype_compr()
 
-        if ftype == 'gts':
+        if ftype == 'pgf':
+            res = fileread.readPGF(fn, 1)
+            res = next(iter(res.values()))
+            if isinstance(res, TriSurface):
+                return res
+            else:
+                raise ValueError(f"File {fn} is not a TriSurface")
+        elif ftype == 'gts':
             data = fileread.readGTS(fn)
         elif ftype == 'stl':
             coords, normals, color = fileread.readSTL(fn)
