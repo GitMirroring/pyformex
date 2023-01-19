@@ -240,7 +240,7 @@ class LineEdit(QtWidgets.QLineEdit):
 
     def returnkey(self):
         """Handle return key. Record line and emit newline signal"""
-        text = self.text().rstrip()
+        text = self.text()#.rstrip()
         self.record(text)
         self.newline.emit(text)
         self.pending = ''
@@ -302,6 +302,8 @@ def help(obj=None):
     else:
         print(obj.__doc__)
 
+
+###########################################################################
 
 class PyConsole(QtWidgets.QWidget):
     """An interactive Python console in a Qt widget.
@@ -368,6 +370,9 @@ class PyConsole(QtWidgets.QWidget):
         self.editline.newline.connect(self.push)
         self.editline.setFrame(False)
         self.content.addWidget(self.editline, 1, 1)
+
+        self.lastline = ''   # buffer for last line
+
         self.setfont(QtGui.QFont(font, fontsize))
         self.setprompt(PyConsole.PROMPT_1)
 
@@ -442,12 +447,14 @@ class PyConsole(QtWidgets.QWidget):
     def push(self, line: str):
         """Execute entered command.  Command may span multiple lines"""
         lines = line.split('\n')
+        if self.lastline:
+            self.writecolor('\n', PyConsole.COLOR_INPUT)
         for line in lines:
-            self.writecolor(self.prompt + line, PyConsole.COLOR_INPUT)
+            self.writecolor(self.prompt + line + '\n', PyConsole.COLOR_INPUT)
             self.setprompt(PyConsole.PROMPT_2)
             self.buffer.append(line)
         # Built a command string from lines in the buffer
-        source = "\n".join(self.buffer)
+        source = '\n'.join(self.buffer)
         more = self.interpreter.runsource(source, '<PyConsole>')
         if not more:
             self.setprompt(PyConsole.PROMPT_1)
@@ -461,22 +468,24 @@ class PyConsole(QtWidgets.QWidget):
 
     def write(self, line, color=None):
         """Capture stdout and display in outdisplay"""
-        if len(line) != 1 or ord(line[0]) != 10:
-            if color is None:
-                color = PyConsole.COLOR_OUTPUT
-            self.writecolor(line.rstrip(), color)
+        if color is None:
+            color = PyConsole.COLOR_OUTPUT
+        self.writecolor(line, color)
 
-    def errorwrite(self, line: str):
+    def writeerror(self, line: str):
         """Capture stderr and display in outdisplay"""
         self.writecolor(line, PyConsole.COLOR_ERROR)
 
-    def writecolor(self, line, color=None):
+    # This should be the only method to write to the outdisplay
+    def writecolor(self, text, color=None):
         """Color can be anything accepted by QColor"""
         if color:
             fmt = self.outdisplay.currentCharFormat()
             fmt.setForeground(QtGui.QBrush(QtGui.QColor(color)))
             self.outdisplay.setCurrentCharFormat(fmt)
-        self.outdisplay.appendPlainText(line.rstrip())
+        lastnewline = text.rfind('\n')
+        self.lastline = text[lastnewline+1:]
+        self.outdisplay.insertPlainText(text)
         self.movetoend()
 
     def movetoend(self):
@@ -486,7 +495,6 @@ class PyConsole(QtWidgets.QWidget):
         self.outdisplay.setTextCursor(cursor)
         self.outdisplay.ensureCursorVisible()
 
-
     def keyPressEvent(self, ev):
         if ev.key() == 17 and ev.modifiers() & Qt.ControlModifier: # CTRL-Q
             sys.exit()
@@ -495,7 +503,7 @@ class ConsoleErrorProxy:
     def __init__(self, console):
         self.console = console
     def write(self, s):
-        self.console.errorwrite(s)
+        self.console.writeerror(s)
 
 
 if __name__ == '__main__':
