@@ -638,6 +638,8 @@ def recordSession():
 
 
 MenuData = ('File', [
+    ('Exit', draw.closeGui),
+    ('---', None),
     ('Start new project', createProject),
     ('Open new/existing project', openExistingProject),
     ('Import a project', importProject),
@@ -650,7 +652,7 @@ MenuData = ('File', [
     ('Save project As', saveAsProject),
     ('Clear project', clearProject),
     ('Close project', closeProject),
-    ('---', None),
+    # ('---', None),
     ('Convert Project File', convertProjectFile),
     ('Uncompress Project File', uncompressProjectFile),
     ('---', None),
@@ -659,7 +661,7 @@ MenuData = ('File', [
     ('Edit current script/app', editApp),
     ('Run current script/app', draw.play),
     ('Reload and run current app', draw.replay),
-    ('---1', None),
+    ('---', None),
     ('Save Image', saveImage),
     ('Start MultiSave', startMultiSave),
     ('Save Next Image', image.saveNext),
@@ -673,8 +675,6 @@ MenuData = ('File', [
     ('Show exported WebGL', showWebGL),
     ('Show HTML', draw.showHtml),
     ('Record Session', recordSession),
-    ('---2', None),
-    ('Exit', draw.closeGui),
     ])
 
 # End
