@@ -294,18 +294,18 @@ class SaveImageDialog(FileDialog):
         kargs = {}
         kargs['caption'] = "pyFormex Save Image Dialog"
         kargs['exist'] = False
-
         extra=[
             _C('',[
-                _I('extent', choices=image.extent_choices,
-                   func=self.change_extent,
+                _I('extent', choices=image.image_extents(),
                    text="Extent:",
+                   func=self.change_extent,
                    tooltip="The part(s) of the pyFormex window to be saved"),
-                _I('tool', choices=image.tool_choices,
+                _I('tool', choices=image.image_tools(),
                    text="Tool:",
+                   # func=self.change_tool,  # can not do both !!
                    tooltip="The tool to be used for saving the image."
                    " The possible extents and formats depend on it."),
-                _I('set_size', choices=['No', 'Width', 'Height', 'Both'],
+               _I('set_size', choices=['No', 'Width', 'Height', 'Both'],
                    text='Set Size:',
                    tooltip="Adjust one or both image dimensions. Beware, "
                    " this may give incorrect results if transparency is used."),
@@ -352,17 +352,17 @@ class SaveImageDialog(FileDialog):
         super().__init__(path, filter, extra=extra, enablers=enablers, **kargs)
         self.change_extent(self['extent'])
 
-
+    # !! only one of change_tool or change_extent can be activated
     def change_tool(self, item):
         tool = item.value()
-        self['extent'].setChoices(tool_extent_choices[tool])
+        self['extent'].setChoices(image.extent_options(tool))
         formats = ['From Extension'] + image.imageFormats(tool, 'w')
         self['format'].setChoices(formats)
 
 
     def change_extent(self, item):
         extent = item.value()
-        tools = image.extent_tool_choices(extent)
+        tools = image.tool_options(extent)
         self['tool'].setChoices(tools)
         self['tool'].setValue(tools[0])
         formats = ['From Extension'] + image.imageFormats(tools[0], 'w')

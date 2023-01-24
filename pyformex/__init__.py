@@ -434,9 +434,9 @@ class DEBUG(Flag):
     """
     NONE = 0
     (INFO, WARNING, CONFIG, DETECT, HELP, MEM, SCRIPT, GUI, MENU, DRAW,
-     CANVAS, OPENGL, LIB, MOUSE, APPS, IMAGE, MISC, ABQ, WIDGET, PROJECT,
+     CANVAS, OPENGL, LIB, MOUSE, APPS, IMAGE, PICK, MISC, ABQ, WIDGET, PROJECT,
      WEBGL, MULTI, LEGACY, PLUGIN, UNICODE, FONT, PGF, VTK, DOCTEST,
-     ) = [2**i for i in range(29)]
+     ) = [2**i for i in range(30)]
     ALL = -1
 
     @classmethod
@@ -467,6 +467,11 @@ class DEBUG(Flag):
         from operator import or_
         from functools import reduce
         return reduce(or_, [cls.item(name) for name in names])
+
+
+def debugon(topic):
+    """Return True if the specified debug topic is on"""
+    return topic in options.debuglevel
 
 
 def debug(s, level=DEBUG.ALL):

@@ -296,7 +296,8 @@ def qimage2numpy(image, resize=(0, 0), order='RGBA', flip=True, indexed=None):
         return ar, ct
 
 
-def numpy2qimage(array):
+# TODO: make flip=True the default ?
+def numpy2qimage(array, flip=False):
     """
     Convert a 2D or 3D integer numpy array into a QImage
 
@@ -306,6 +307,11 @@ def numpy2qimage(array):
         If the input array is 2D, the array is converted into a gray image.
         If the input array is 3D, the last axis should have length 3 or 4
         and represents the color channels in order RGB or RGBA.
+    flip: bool
+        If True, the image scanlines are flipped upside down.
+        This is practical because image files are usually stored in top down
+        order, while OpenGL uses an upwards positive direction, requiring a
+        flip to show the image upright.
 
     Notes
     -----
@@ -313,6 +319,8 @@ def numpy2qimage(array):
     and :func:`rgb2qimage` for a 3D array.
 
     """
+    if flip:
+        array = np.flipud(array)
     if np.ndim(array) == 2:
         return gray2qimage(array)
     elif np.ndim(array) == 3:

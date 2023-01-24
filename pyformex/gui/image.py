@@ -36,22 +36,6 @@ The most important functions in this module are
 
 - :func:`saveImage`: save (parts of) the GUI to an image file
 - :func:`recordSession`: record (parts of) the GUI to a video file
-
-Attributes
-----------
-extent_choices: list of str.
-    A list of the available window extents that can be saved. Currently it
-    contains the following options:
-
-    - 'canvas': the current OpenGL viewport (pf.canvas),
-    - 'all': all the OpenGL viewports,
-    - 'central': the central widget of the GUI, including all the OpenGL
-      viewports at once,
-    - 'window': the pyFormex GUI main window,
-    - 'border': the pyFormex GUI main window including the border decorations,
-    - 'screen': the full X11 (primary) screen.
-tool_choices: list of str
-    A list of the available tools for saving images.
 """
 
 from PIL import Image
@@ -318,7 +302,8 @@ def convertEPS(epsfile, tofile, fmt):
 
 ######## LOW LEVEL FUNCTIONS ###############
 
-def save_qt(filename, format, quality=-1, canvas=None, size=None, alpha=False):
+def save_qt(filename, format, quality=-1, canvas=None, size=None,
+            crop=None, alpha=False):
     """Save an OpenGL canvas rendering as an image file.
 
     Saves a :class:`~gui.viewport.QtCanvas` rendering using the Qt library
@@ -338,9 +323,17 @@ def save_qt(filename, format, quality=-1, canvas=None, size=None, alpha=False):
     canvas: :class:`~gui.viewport.QtCanvas`, optional
         The canvas to be saved. If not specified, the current active canvas
         is used.
-    size: tuple of int, optional
+    size: int tuple, optional
         A tuple (width, height) specifying the size of the output image.
-        The default is to use the canvas size
+        The default is to use the canvas size.
+    crop: int 4-tuple, optional
+        A tuple (x, y, w, h) defining a rectangular area to crop from the
+        image. (x,y) is the top left corner and (w,h) are the width and
+        height in pixels. The stored image will thus have size (w,h).
+        Note that combining this parmeter with a canvas resizing using the
+        `size` parameter will make it difficult to predict what exactly will
+        end up in the cropped image. Therefore this parameter is commonly only
+        used with the original canvas size.
 
     See Also
     --------
@@ -382,12 +375,15 @@ def save_qt(filename, format, quality=-1, canvas=None, size=None, alpha=False):
                 w, h = wc, hc
             pf.debug(f"Saving image from virtual buffer with size {w}x{h}",
                      pf.DEBUG.IMAGE)
-            qim = canvas.image(w, h, remove_alpha=not alpha)
+            qim = canvas.image(resize=(w, h), remove_alpha=not alpha)
 
         pf.debug(f"Image has alpha channel: {qim.hasAlphaChannel()}",
                  pf.DEBUG.IMAGE)
+        if crop:
+            qim = qim.copy(*crop)
         pf.debug(f"Saving canvas to {filename} in format {format}"
-                 f" with quality {quality}", pf.DEBUG.IMAGE)
+                 f" with size ({crop[2:4]}) and quality {quality}",
+                 pf.DEBUG.IMAGE)
         if qim.save(filename, format, quality):
             sta = 0
 
@@ -509,7 +505,7 @@ def save_window(filename, format, quality=-1, windowname=None, crop=None):
         the command xwininfo and click on the window. If not specified, the
         pyFormex main window is used. A value 'root' will save the full
         desktop window.
-    crop: tuple|str|None, optional
+    crop: tuple|str, optional
         Define a subregion of the window to be saved. A subregion can
         be specified as a tuple (x,y,w,h) defining the rectangle to be saved:
         (x,y) is the position of the upper left corner with respect to the
@@ -608,36 +604,57 @@ def save_window_rect(filename, format, quality=-1, window='root', crop=None):
 
 ######## saveImage ######################
 
-tool_choices = []
-extent_choices = []
+# For each saving tool, record the possible extents
+_image_tools = {
+    'qt': ['canvas', 'rectangle', 'allvps']  # always available
+}
+_image_tools_detected = False
 
-extent_choices = ['canvas', 'central', 'window', 'border', 'screen']
-
-tool_extent_choices = {}
-
-def add_tool_choices(tool, extents):
-    if tool not in tool_choices:
-        tool_choices.append(tool)
-        tool_extent_choices[tool] = extents
-        for c in extents:
-            if c not in extent_choices:
-                extent_choices.append(c)
-
-
-def extent_tool_choices(extent):
-    return [t for t in tool_choices if extent in tool_extent_choices[t]]
+def add_tool_options(tool, extents):
+    """Add extra tool if detected"""
+    if tool not in _image_tools:
+        _image_tools[tool] = []
+    for extent in extents:
+        if extent not in _image_tools[tool]:
+            _image_tools[tool].append(extent)
 
 
-def initialize():
-    add_tool_choices('qt', ['canvas', 'allvps'])
+def extent_options(tool):
+    """Return possible extents for a tool"""
+    return _image_tools[tool]
+
+
+def tool_options(extent):
+    """Return possible tools for an extent"""
+    return [t for t in _image_tools if extent in _image_tools[t]]
+
+
+def detect_tools():
+    """Detect optional image saving tools"""
+    global _image_tools_detected
     if utils.External.has('imagemagick'):
-        add_tool_choices(
+        add_tool_options(
             'magick', ['canvas', 'central', 'window', 'border', 'screen'])
     if utils.Module.has('gl2ps'):
-        add_tool_choices('gl2ps', ['canvas'])
+        add_tool_options('gl2ps', ['canvas'])
+    _image_tools_detected = True
 
 
-initialize()
+def image_tools():
+    """Return a list with all image tools"""
+    if not _image_tools_detected:
+        detect_tools()
+    return list(_image_tools)
+
+
+def image_extents():
+    """Return a list with all image extents"""
+    if not _image_tools_detected:
+        detect_tools()
+    extents = []
+    for t in _image_tools:
+        extents.extend([e for e in _image_tools[t] if e not in extents])
+    return extents
 
 
 def saveImage(filename=None,
@@ -663,26 +680,31 @@ def saveImage(filename=None,
         is turned off if it was on (see also ``multi``).
     extent: str
         Identifies which part of the GUI is to be saved. It should be
-        one of the strings in :attr:`extent_choices`:
+        one of the following
 
-        - 'canvas': saves the current OpenGL viewport
-        - 'allvps': saves all OpenGL viewports in their own file.
+        - 'canvas': the current OpenGL viewport
+        - 'rectangle': let the user pick a rectangle from the canvas
+        - 'allvps': all the OpenGL viewports, each in their own file.
           If there is more than one viewport, actual file names are derived
           from the specified filename by adding '_vp#' (where # is the
           viewport number) before the file extension
-        - 'central': saves all viewports in a single image
-        - 'window': saves the whole pyFormex window, without the border
-        - 'border': saves the pyFormex window including border decorations
+        - 'central': the central widget of the GUI, including all the OpenGL
+          viewports, in a single image
+        - 'window': the pyFormex GUI main window, without the border
+        - 'border': the pyFormex GUI main window including border decorations
         - 'screen': saves the full primary X11 screen
 
+        Depending on the installed tools on your system, some options may
+        not be available. The actually available options are given by
+        :func:`image_extents`.
     tool: 'qt' | 'magick' | 'gl2ps'
         The tool to be used to save the image. 'qt' is always available.
         The others depend on your installation. The actually available
-        tools are in :attr:`tool_choices`. The tool defines the possible
+        tools are given by :func:`image_tools`. The tool defines the possible
         values of ``extent``:
 
-        - qt: 'canvas', 'all'
-        - magick: 'canvas', 'central', 'window', 'border'
+        - qt: 'canvas', 'rectangle, 'allvps'
+        - magick: 'canvas', 'central', 'window', 'border', 'screen'
         - gl2ps: 'canvas'
 
     format: str
@@ -750,7 +772,7 @@ def saveImage(filename=None,
         fileseq = None
     filename = Path(filename)
     # Check tool/extent
-    if tool not in tool_choices or extent not in tool_extent_choices[tool]:
+    if tool not in image_tools() or extent not in extent_options(tool):
         pf.warning("Invalid combination of tool/extent parameters")
         return
 
@@ -761,6 +783,12 @@ def saveImage(filename=None,
     if not format:
         pf.warning(f"Can not save image in format {format}")
         return
+
+    crop = None
+    if extent == 'rectangle':
+        # Set crop from rectangle picked by user
+        x0, y0, x1, y1 = pf.canvas.getRectangle(yup=False)
+        crop = (x0 + 1, y0 + 1, x1 - x0 - 1, y1 - y0 - 1)
 
     if multi:  # Start multisave mode
         fileseq = utils.NameSequence(filename)
@@ -775,7 +803,8 @@ def saveImage(filename=None,
                      f" the image will be saved to the next numbered file.")
         multisave = {'filename': fileseq, 'tool': tool, 'extent': extent,
                      'format': format, 'quality': quality, 'size': size,
-                     'alpha': alpha, 'hotkey': hotkey, 'autosave': autosave}
+                     'crop': crop, 'alpha': alpha,
+                     'hotkey': hotkey, 'autosave': autosave}
         # verbosity 2
         if pf.verbosity(2):
             print(f"Multisave params: {multisave}")
@@ -803,9 +832,9 @@ def saveImage(filename=None,
             sta = save_window(filename, format, quality, windowname=windowname,
                               crop=crop)
         elif tool == 'qt':
-            if extent == 'canvas':
+            if extent in ['canvas', 'rectangle']:
                 sta = save_qt(filename, format, quality, canvas=pf.canvas,
-                              size=size, alpha=alpha)
+                              size=size, crop=crop, alpha=alpha)
             elif extent == 'allvps':
                 suffix = filename.lsuffix
                 fileseq = utils.NameSequence(
@@ -830,52 +859,53 @@ def saveImage(filename=None,
             pf.debug("Error while saving image {filename}", pf.DEBUG.IMAGE)
 
 
-@utils.deprecated_by('image.save', 'image.saveImage')
-def save(filename=None,
-         grab=False, window=False, border=False,
-         format=None, quality=-1, size=None, alpha=True,
-         multi=False, hotkey=True, autosave=False,
-         verbose=False):
-    """Save the pyFormex rendering to an image file.
+# REMOVED 2023-01
+# @utils.deprecated_by('image.save', 'image.saveImage')
+# def save(filename=None,
+#          grab=False, window=False, border=False,
+#          format=None, quality=-1, size=None, alpha=True,
+#          multi=False, hotkey=True, autosave=False,
+#          verbose=False):
+#     """Save the pyFormex rendering to an image file.
 
-    This is a wrapper around :func:`saveImage`, using a slightly
-    different (but deprecated) interface with reduced functionality.
-    We describe here only the parameters that are different.
-    The ``extent`` and ``tool`` parameters are missing and are
-    replaced with ``window``, ``border`` and ``grab``.
+#     This is a wrapper around :func:`saveImage`, using a slightly
+#     different (but deprecated) interface with reduced functionality.
+#     We describe here only the parameters that are different.
+#     The ``extent`` and ``tool`` parameters are missing and are
+#     replaced with ``window``, ``border`` and ``grab``.
 
-    Parameters
-    ----------
-    window: bool
-        If True, the full pyFormex window is saved. The default (False)
-        only saves the central widget with the OpenGL rendering. If there
-        are multiple viewports, only the current viewport is saved.
-    border: bool
-        If True, and also ``window`` is True, the image will also contain
-        the window border decorations.
-    grab: bool
-        If True, the external 'import' program is used to grab the
-        window from the screen buffers. This mode is also forced by
-        the ``window=True`` option. The default (False) saves the
-        image directly using the Qt GUI libraries.
+#     Parameters
+#     ----------
+#     window: bool
+#         If True, the full pyFormex window is saved. The default (False)
+#         only saves the central widget with the OpenGL rendering. If there
+#         are multiple viewports, only the current viewport is saved.
+#     border: bool
+#         If True, and also ``window`` is True, the image will also contain
+#         the window border decorations.
+#     grab: bool
+#         If True, the external 'import' program is used to grab the
+#         window from the screen buffers. This mode is also forced by
+#         the ``window=True`` option. The default (False) saves the
+#         image directly using the Qt GUI libraries.
 
-    """
-    if grab:
-        tool = 'magick'
-        if window:
-            if border:
-                extent = 'bordered'
-            else:
-                extent = 'window'
-        else:
-            extent = 'current viewport'
-    else:
-        tool = 'qt'
-        extent = 'current viewport'
-    saveImage(filename=filename, extent=extent, tool=tool,
-              format=format, quality=quality, size=size, alpha=alpha,
-              multi=multi, hotkey=hotkey, autosave=autosave,
-              verbose=verbose)
+#     """
+#     if grab:
+#         tool = 'magick'
+#         if window:
+#             if border:
+#                 extent = 'bordered'
+#             else:
+#                 extent = 'window'
+#         else:
+#             extent = 'current viewport'
+#     else:
+#         tool = 'qt'
+#         extent = 'current viewport'
+#     saveImage(filename=filename, extent=extent, tool=tool,
+#               format=format, quality=quality, size=size, alpha=alpha,
+#               multi=multi, hotkey=hotkey, autosave=autosave,
+#               verbose=verbose)
 
 
 def saveNext():
@@ -1127,10 +1157,6 @@ def record_rect(filename, size, pos, framerate=25):
     # splitting the command line.
     # TODO: utils should probably be changed to strip quotes after splitting
     P = utils.command(cmd, shell=True)
-    if P.returncode:   # He, isn't this standard with utils.command?
-        print(P.returncode)
-        print(P.stderr)
-        print(P.stdout)
     return P.returncode
 
 ### End

@@ -40,13 +40,13 @@ in vec3 vertexNormal;
 in vec4 vertexColor;
 in vec3 vertexOffset;       // offset for rendertype -1
 in vec2 vertexTexturePos;
+in vec4 pickColor;
 
 uniform bool pyformex;              // Is the shader being used in pyFormex
 uniform mat4 modelview;
 uniform mat4 projection;
 uniform mat4 modelviewprojection;
 uniform mat3 normalstransform;
-uniform mat4 pickmat;
 uniform float pointsize;
 uniform bool highlight;
 uniform bool picking;
@@ -76,6 +76,7 @@ uniform vec3 diffcolor[MAX_LIGHTS];    // Colors of diffuse light
 uniform vec3 speccolor[MAX_LIGHTS];    // Colors of reflected light
 uniform vec3 lightdir[MAX_LIGHTS];     // Light directions
 
+flat out vec4 pfragColor;       // Final fragment color when picking
 out vec4 fragColor;     // Final fragment color, including opacity
 out vec3 nNormal;       // normalized transformed normal
 out vec2 texCoord;      // Pass texture coordinate
@@ -86,10 +87,8 @@ void main()
   float fragmentAlpha;
   // Set color
   if (picking) {
-    fragmentColor = vec3(0.,0.,0.);
-
+      pfragColor = vec4(pickColor);
   } else {
-
     if (highlight) {
       // Highlight color, currently hardwired yellow
       fragmentColor = highlightColor;
@@ -165,16 +164,13 @@ void main()
     // setup vertex Point Size
     gl_PointSize = pointsize;
 
+
   }
 
   // Transforming the vertex coordinates
   vec4 position = vec4(vertexCoords,1.0);
 
-  if (picking) {
-    gl_Position = pickmat * projection * modelview * position;
-  } else {
-    gl_Position = projection * modelview * position;
-  }
+  gl_Position = projection * modelview * position;
   if (rendertype == 1) {
     gl_Position.x += offset3.x;
     gl_Position.y += offset3.y;

@@ -105,7 +105,18 @@ def drawGrid(x1, y1, x2, y2, nx, ny):
 
 def drawRect(x1, y1, x2, y2):
     """Draw the circumference of a rectangle."""
-    drawGrid(x1, y1, x2, y2, 1, 1)
+    GL.glBegin(GL.GL_LINES)
+#    GL.glBegin(GL.GL_LINE_LOOP)
+    GL.glVertex2f(x1, y1)
+    GL.glVertex2f(x1, y2)
+    GL.glVertex2f(x1, y2)
+    GL.glVertex2f(x2, y2)
+    GL.glVertex2f(x2, y2)
+    GL.glVertex2f(x2, y1)
+    GL.glVertex2f(x2, y1)
+    GL.glVertex2f(x1, y1)
+    GL.glEnd()
+    GL.glFlush()
 
 
 #############################################################################
@@ -166,6 +177,7 @@ class Canvas():
         self.settings = CanvasSettings(**settings)
         self.mode2D = False
         self.setRenderMode(pf.cfg['draw/rendermode'])
+        self.picking = False
         self.resetLighting()
         self.cursor = None
         self._focus = None
@@ -694,17 +706,37 @@ class Canvas():
         This should e.g. be used when actors are added to the scene,
         or after changing  camera position/orientation or lens.
         """
-        pf.debug("opengl shader rendering", pf.DEBUG.DRAW)
         self.makeCurrent()
-        self.clearCanvas()  # display background
-        gl.gl_smooth()
+        if self.picking:
+            #self.settings.lighting = False
+            GL.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT)
+            GL.glClearColor(0.0,0.0,0.0,0.0)
+            gl.gl_flat()
+            GL.glDisable(GL.GL_BLEND)
+        else:
+            self.clearCanvas()
+            gl.gl_smooth()
         gl.gl_fill()
-        # # Set correct focus rectangle status
-        # if self.focus:
-        #     if not self._focus in self.scene.backgrounds:
-        #         self.addAny(self._focus)
-        self.renderer.render(self.scene)  # draw the opengl actors
-        self.glFinish()  # make sure canvas is updated
+        self.renderer.render(self.scene, self.picking)
+        self.glFinish()
+
+
+    def create_pickitems(self):
+        start = 1  # 0 is used to identify background pixels
+        self.pick_nelems = [start]
+        for a in self.actors:
+            print(f"Actor {a.name}, pickable: {a.pickable}")
+            if a.pickable:
+                start = a._addPick(start) #, mode='element')
+            self.pick_nelems.append(start)
+
+
+    def renderpick(self):
+        """Show rendering for picking"""
+        # Create pickitems
+        self.create_pickitems()
+        self.picking = True
+        self.display()
 
 
     def zoom_2D(self, zoom=None):
@@ -1028,21 +1060,14 @@ class Canvas():
         self.addAny(self.cursor)
 
 
-    def pick_parts(self, obj_type, store_closest=False):
+    def pick_parts(self, store_closest):
         """Set the list of actor parts inside the pick_window.
 
-        obj_type can be 'element', 'face', 'edge' or 'point'.
-        'face' and 'edge' are only available for Mesh type geometry.
-
         The picked object numbers are stored in self.picked.
-        If store_closest==True, the closest picked object is stored in as a
-        tuple ( [actor,object] ,distance) in self.picked_closest
-
-        A list of actors from which can be picked may be given.
-        If so, the resulting keys are indices in this list.
-        By default, the full actor list is used.
+        If store_closest==True, the closest picked object is stored in
+        self.closest_pick as a tuple ([actor, object], distance)
         """
-        pf.debug('PICK_PARTS %s %s' % (obj_type, store_closest), pf.DEBUG.DRAW)
+        pf.debug(f"PICK_PARTS {self.pick_mode} {store_closest}", pf.DEBUG.DRAW)
 
         # This allows us to set a list of pickable actors different
         # from the default (the pickable actors)
@@ -1074,48 +1099,6 @@ class Canvas():
                     w = zdepth.argmin()
                     if self.closest_pick is None or zdepth[w] < self.closest_pick[1]:
                         self.closest_pick = ([i, picked[w]], zdepth[w])
-
-
-    def pick_actors(self):
-        """Set the list of actors inside the pick_window."""
-        self.pick_parts('actor', store_closest=\
-                        self.selection_filter == 'single' or\
-                        self.selection_filter == 'closest',
-                        )
-
-
-    def pick_elements(self):
-        """Set the list of actor elements inside the pick_window."""
-        self.pick_parts('element', store_closest=\
-                        self.selection_filter == 'single' or\
-                        self.selection_filter == 'closest' or\
-                        self.selection_filter == 'connected'
-                        )
-
-
-    def pick_points(self):
-        """Set the list of actor points inside the pick_window."""
-        self.pick_parts('point', store_closest=\
-                        self.selection_filter == 'single' or\
-                        self.selection_filter == 'closest',
-                        )
-
-
-    def pick_edges(self):
-        """Set the list of actor edges inside the pick_window."""
-        self.pick_parts('edge', store_closest=\
-                        self.selection_filter == 'single' or\
-                        self.selection_filter == 'closest',
-                        )
-
-
-    def pick_faces(self):
-        """Set the list of actor faces inside the pick_window."""
-        self.pick_parts('face', store_closest=\
-                        self.selection_filter == 'single' or\
-                        self.selection_filter == 'closest',
-                        )
-
 
     def pick_numbers(self):
         """Return the numbers inside the pick_window."""

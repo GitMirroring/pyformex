@@ -41,10 +41,13 @@ from pyformex import utils
 from pyformex.opengl import canvas
 from pyformex.opengl.gl import GL
 
+from pyformex import arraytools as at
 from pyformex.gui import QtCore, QtGui, QtOpenGL, QtWidgets
 from pyformex.gui import qtutils
 from pyformex.gui import qtgl
 from pyformex.gui import image
+from pyformex.plugins import imagearray
+
 
 from pyformex.collection import Collection
 from pyformex.config import Config
@@ -253,12 +256,13 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.pick_mode_subsel = 'any'
         self.selection = Collection()
         self.trackfunc = None
+        # TODO: remove if the the numbers mode is removed
         self.pick_func = {
-            'actor': self.pick_actors,
-            'element': self.pick_elements,
-            'face': self.pick_faces,
-            'edge': self.pick_edges,
-            'point': self.pick_points,
+            'actor': self.pick_parts,
+            'element': self.pick_parts,
+            'face': self.pick_parts,
+            'edge': self.pick_parts,
+            'point': self.pick_parts,
             'number': self.pick_numbers,
             }
         self.picked = None
@@ -334,7 +338,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.resize(width, height)
 
 
-    def image(self, w=-1, h=-1, remove_alpha=True):
+    def image(self, *, resize=None, picking=False, remove_alpha=True):
         """Return the current OpenGL rendering in an image format.
 
         Parameters
@@ -364,28 +368,41 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         --------
         rgb: returns the canvas rendering as a numpy ndarray
         """
-        if remove_alpha:
-            from pyformex.plugins.imagearray import removeAlpha
-            return removeAlpha(self.image(w, h, False))
-
         self.makeCurrent()
-        wc, hc = pf.canvas.getSize()
-        w, h = self.saneSize(w, h)
-        #vcanvas = QtOpenGL.QGLFramebufferObject(w, h)
-        vcanvas = QtGui.QOpenGLFramebufferObject(w, h)
+        w, h = pf.canvas.getSize()
+        if resize:
+            wc, hc = w, h
+            w, h = self.saneSize(*resize)
+        vcanvas = QtOpenGL.QGLFramebufferObject(w, h, QtOpenGL.QGLFramebufferObject.Depth)
+        #vcanvas = QtGui.QOpenGLFramebufferObject(w, h, QtGui.QOpenGLFramebufferObject.Depth)
+        #print("IMAGE", vcanvas.attachment())
         vcanvas.bind()
-        self.resize(w, h)
-        self.display()
+        if resize:
+            self.resize(w, h)
+        if picking:
+            self.renderpick()
+        else:
+            self.display()
         self.glFinish()
         qim = vcanvas.toImage()
         vcanvas.release()
-        self.resize(wc, hc)
-        self.glFinish()
+        if resize:
+            self.resize(wc, hc)
+            self.glFinish()
         del vcanvas
+        if picking:
+            # restore non-picking mode
+            self.picking = False
+            self.display()
+            self.update()
+            imagearray.removeAlpha(qim).save('pick_original.png')
+
+        if remove_alpha:
+            qim = imagearray.removeAlpha(qim)
         return qim
 
 
-    def rgb(self, w=-1, h=-1, remove_alpha=True):
+    def rgb(self, resize=None, remove_alpha=True, picking=False):
         """Return the current OpenGL rendering in an array format.
 
         Parameters
@@ -412,12 +429,42 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         --------
         image: return the current rendering as an image
         """
-        from pyformex.plugins.imagearray import qimage2numpy
-        qim = self.image(w, h, False)
-        ar, cm = qimage2numpy(qim)
+        qim = self.image(resize=resize, remove_alpha=False, picking=picking)
+        ar, cm = imagearray.qimage2numpy(qim)
         if remove_alpha:
             ar = ar[..., :3]
         return ar
+
+
+    def split_pickids(self, ids, obj_type='element'):
+        """Convert picked pixel ids to element Collection"""
+        K = Collection(obj_type=obj_type)
+        key = 0
+        for start, end in zip(self.pick_nelems[:-1], self.pick_nelems[1:]):
+            mine = (ids >= start) * (ids < end)
+            K.add(ids[mine] - start, key)
+            key += 1
+        return K
+
+
+    def insideRect(self, rect=None):
+        """Find collection of elements inside a rectangle"""
+        if rect is None:
+            rect = self.getRectangle()
+        x0, y0, x1, y1 = rect
+        h = self.height()
+        qim = self.image(picking=True)
+        if pf.debugon(pf.DEBUG.PICK):
+            qim = qim.copy(x0+1,h-y1+1,x1-x0-1,y1-y0-1)  # qt has y downwards
+            savefile = pf.preffile.parent / 'pick_debug.png'
+            imagearray.removeAlpha(qim).save(savefile)
+        crop = imagearray.qimage2numpy(qim, indexed=False)
+        crop = crop[y0+1:y1, x0+1:x1]
+        crop = crop.reshape(-1,4)
+        uniq = at.uniqueRows(crop)
+        crop = crop[uniq]
+        ids = crop.view(np.uint32).reshape(-1)
+        return self.split_pickids(ids)
 
 
     def outline(self, size=(0, 0), profile='luminance', level=0.5, bgcolor=None, nproc=None):
@@ -537,17 +584,39 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         return self.mousefnc.get(int(self.mod), {}).get(self.button, None)
 
 
+    def clip_coords(self, x, y):
+        w, h = self.width(), self.height()
+        x = 0 if x < 0 else w if x > w else x
+        y = 0 if y < 0 else h if y > h else y
+        return x, y
+
+    def draw_state_rect(self, x, y):
+        """Store the pos and draw a rectangle to it."""
+        self.state = self.clip_coords(x, y)
+        canvas.drawRect(self.statex, self.statey, *self.state)
+
+
     def zoom_rectangle(self):
         self.start_rectangle(func=self.zoomRectangle)
 
 
-    def get_rectangle(self,):
+    def getRectangle(self, yup=True):
+        """Let the user pick a rectangle.
+
+        Returns: x0, y0, x1, y1 where x0<x1, y0<y1
+        If yup is False, y values are downwards
+        """
         self.start_rectangle(func=None)
-        self.selection_timer = QtCore.QThread
+        timer = QtCore.QThread
         while not self.rectangle:
-            self.selection_timer.msleep(20)
+            timer.msleep(20)
             pf.app.processEvents()
-        return self.rectangle
+        if yup:
+            return self.rectangle
+        else:
+            h = self.height()
+            x0, y0, x1, y1 = self.rectangle
+            return x0, h-y1, x1, h-y0
 
 
     def start_rectangle(self, func=None):
@@ -563,7 +632,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         except Exception:
             pass
         self.update()
-        self.selection_timer = None
 
 
     def mouse_rectangle(self, x, y, action):
@@ -571,40 +639,33 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         On PRESS, record the mouse position.
         On MOVE, create a rectangular zoom window.
-        On RELEASE, zoom to the picked rectangle.
+        On RELEASE, store the picked rectangle and possibly execute a function
         """
         if action == PRESS:
             self.makeCurrent()
             self.update()
             if self.trackfunc:
-                #print "PRESS",self.trackfunc,pf.canvas.camera.focus
                 pf.canvas.camera.setTracking(True)
                 x, y, z = pf.canvas.camera.focus
                 self.zplane = pf.canvas.project(x, y, z, True)[2]
-                #print 'ZPLANE',self.zplane
                 self.trackfunc(x, y, self.zplane)
             self.begin_2D_drawing()
             GL.glEnable(GL.GL_COLOR_LOGIC_OP)
-            # An alternative is GL_XOR #
-            GL.glLogicOp(GL.GL_INVERT)
-            # Draw rectangle
-            self.draw_state_rect(x, y)
+            GL.glLogicOp(GL.GL_INVERT)   # An alternative is GL_XOR #
+            self.draw_state_rect(x, y)   # Draw rectangle
             self.swapBuffers()
 
         elif action == MOVE:
             if self.trackfunc:
-                #print "MOVE",self.trackfunc
-                #print 'ZPLANE',self.zplane
-                self.trackfunc(x, y, self.zplane)
-            # Remove old rectangle
-            self.swapBuffers()
-            self.draw_state_rect(*self.state)
-            # Draw new rectangle
-            self.draw_state_rect(x, y)
+               self.trackfunc(x, y, self.zplane)
+            self.draw_state_rect(*self.state)  # Remove old rectangle
+            self.draw_state_rect(x, y)     # Draw new rectangle
             self.swapBuffers()
 
         elif action == RELEASE:
+            self.draw_state_rect(*self.state)  # Remove old rectangle
             GL.glDisable(GL.GL_COLOR_LOGIC_OP)
+            self.swapBuffers()
             self.end_2D_drawing()
             x0 = min(self.statex, x)
             y0 = min(self.statey, y)
@@ -646,20 +707,15 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         pf.debug("START SELECTION DONE", pf.DEBUG.GUI)
 
 
-    def wait_selection(self):
+    def wait_interaction(self):
         """Wait for the user to interactively make a selection."""
-        pf.debug("WAIT SELECTION", pf.DEBUG.GUI)
-        #pf.logger.debug("wait_selection: %s" % self.events)
-        self.selection_timer = QtCore.QThread
-        self.selection_busy = True
-        #pf.logger.debug("now entering wait")
-        while self.selection_busy:
+        timer = QtCore.QThread
+        self.interaction_busy = True
+        while self.interaction_busy:
             if self.events:
                 self.emit_events(self.events.pop(0))
-            self.selection_timer.msleep(20)
+            timer.msleep(20)
             pf.app.processEvents()
-        #pf.logger.debug("Done waiting")
-        pf.debug("WAIT SELECTION DONE", pf.DEBUG.GUI)
 
 
     def finish_selection(self):
@@ -687,7 +743,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.selection.clear()
             self.selection_accepted = False
         self.selection_canceled = True
-        self.selection_busy = False
+        self.interaction_busy = False
 
 
     def cancel_selection(self):
@@ -753,11 +809,20 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.events = []
         if _rect:
             self.events.extend(self.mouse_rect_pick_events(_rect))
+        # filters that use self.closest_pick
+        # TODO: remove the numbers mode, or make it work
+        if self.pick_mode == 'element':
+            use_closest_pick =  ('single', 'closest', 'connected')
+        elif self.pick_mode != 'numbers':
+            use_closest_pick =  ('single', 'closest')
+        else:
+            use_closest_pick = ()
         while not self.selection_canceled:
-            self.wait_selection()
+            self.wait_interaction()
             if not self.selection_canceled:
                 # selection by mouse_picking
-                self.pick_func[self.pick_mode]()
+                store_closest = self.selection_filter in use_closest_pick
+                self.pick_parts(store_closest)
                 if len(self.picked) > 0:
                     if self.selection_filter is None:
                         if self.mod == _PICK_SET:
@@ -902,7 +967,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                 self.previewfunc = None
 
             while not self.draw_canceled:
-                self.wait_selection()
+                self.wait_interaction()
                 if not self.draw_canceled:
                     self.drawn = Coords(self.drawn).reshape(-1, 3)
                     self.drawing = Coords.concatenate([self.drawing, self.drawn])
@@ -947,7 +1012,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.drawing = Coords()
             self.draw_accepted = False
         self.draw_canceled = True
-        self.selection_busy = False
+        self.interaction_busy = False
 
     def cancel_draw(self):
         """Cancel an interactive drawing mode and clear the drawing."""
@@ -984,7 +1049,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         elif action == RELEASE:
             self.drawn = self.unproject(x, y, self.zplane)
             self.drawn = Coords(self.drawn).reshape(-1, 3)
-            self.selection_busy = False
+            self.interaction_busy = False
 
 
 ##########################################################################
@@ -1234,12 +1299,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.signals.CANCEL.emit()
 
 
-    def draw_state_rect(self, x, y):
-        """Store the pos and draw a rectangle to it."""
-        self.state = x, y
-        canvas.drawRect(self.statex, self.statey, x, y)
-
-
     def mouse_pick(self, x, y, action):
         """Process mouse events during interactive picking.
 
@@ -1250,27 +1309,21 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         if action == PRESS:
             self.makeCurrent()
             self.update()
-            pf.app.processEvents()
             self.begin_2D_drawing()
-            #self.swapBuffers()
             GL.glEnable(GL.GL_COLOR_LOGIC_OP)
-            # An alternative is GL_XOR #
             GL.glLogicOp(GL.GL_INVERT)
-            # Draw rectangle
             self.draw_state_rect(x, y)
             self.swapBuffers()
 
         elif action == MOVE:
-            # Remove old rectangle
-            self.swapBuffers()
             self.draw_state_rect(*self.state)
-            # Draw new rectangle
             self.draw_state_rect(x, y)
             self.swapBuffers()
 
         elif action == RELEASE:
-            GL.glDisable(GL.GL_COLOR_LOGIC_OP)
+            self.draw_state_rect(*self.state)  # Remove old rectangle
             self.swapBuffers()
+            GL.glDisable(GL.GL_COLOR_LOGIC_OP)
             self.end_2D_drawing()
 
             x, y = (x+self.statex)/2., (y+self.statey)/2.
@@ -1279,7 +1332,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                w, h = pf.cfg['draw/picksize']
             vp = GL.glGetIntegerv(GL.GL_VIEWPORT)
             self.pick_window = (x, y, w, h, vp)
-            self.selection_busy = False
+            self.interaction_busy = False
 
 
     def draw_state_line(self, x, y):

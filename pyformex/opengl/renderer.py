@@ -123,6 +123,17 @@ class Renderer():
                 self.loadMatrices()
 
 
+    def pickObjects(self, objects):
+        """Render a list of objects for picking"""
+        for obj in objects:
+            GL.glDepthFunc(GL.GL_LESS)
+            #self.setDefaults()
+            if obj.trl or obj.rot or obj.trl0:
+                self.loadMatrices(rot=self.rot, trl=self.trl, trl0=self.trl0)
+            obj.renderpick(self)
+            if obj.trl or obj.rot or obj.trl0:
+                self.loadMatrices()
+
     def loadMatrices(self, rot=None, trl=None, trl0=None):
         """Load the rendering matrices.
 
@@ -146,7 +157,7 @@ class Renderer():
         self.shader.uniformMat3('normalstransform', transinv.flatten().astype(np.float32))
 
 
-    def render3D(self, actors, pick=None):
+    def render3D(self, actors, picking=False):
         """Render the 3D actors in the scene.
 
         """
@@ -174,23 +185,19 @@ class Renderer():
         GL.glEnable(GL.GL_DEPTH_TEST)
         GL.glDepthMask(GL.GL_TRUE)
 
-        if pick:
-            # PICK MODE
-            from . import camera
-            pickmat = camera.pick_matrix(*pick)
-            #print("pickmat", pickmat)
-            self.shader.uniformMat4('pickmat', pickmat.gl())
-            #print("set pickmat, now doing pick")
+        if picking:
+            # render with pickColor
+            #print("PICKING IS ON")
+            actors = [a for a in actors if a.pickable]
+            #print("PICKABLE ACTORS", actors)
             self.pickObjects(actors)
-            #print("done picking")
 
         elif not self.canvas.settings.alphablend:
-            # NO ALPHABLEND
+            # opaque: all actors in order of creation
             self.renderObjects(actors)
 
         else:
-            # ALPHABLEND
-            # 2D actors are by default transparent!
+            # alphablend: optimize drawing order
             opaque = [a for a in actors if a.opak]
             transp = [a for a in actors if not a.opak]
 
@@ -219,16 +226,6 @@ class Renderer():
             self.renderObjects(transp)
             GL.glDisable(GL.GL_BLEND)
 
-        ## if actors1:
-        ##     modelview = Matrix4()
-        ##     modelview[:3,:3] = self.camera.modelview.rot
-        ##     projection = perspective_matrix(-1, 0.5, -1, 0.5, 0.1, 10.)
-
-        ##     #self.shader.uniformMat4('modelview', modelview.gl())
-        ##     self.shader.uniformMat4('projection', projection.gl())
-        ##     self.renderObjects(actors1)
-
-
         GL.glDepthMask(GL.GL_TRUE)
 
 
@@ -238,9 +235,6 @@ class Renderer():
         """
         if not actors:
             return
-
-        #print("Render %s decorations" % len(actors))
-
         # Set modelview/projection
         modelview = Matrix4()
         self.shader.uniformMat4('modelview', modelview.gl())
@@ -273,7 +267,8 @@ class Renderer():
         # Disable writing to the depth buffer
         # as everything behind the transparent object
         # also needs to be drawn
-
+        # TODO: put this in a function enableDepth(depthmode)
+        #   as it is also used in render3D
         GL.glEnable(GL.GL_BLEND)
         GL.glBlendEquation(GL.GL_FUNC_ADD)
         if pf.cfg['render/textblend'] == 'mult':
@@ -313,13 +308,13 @@ class Renderer():
         self.renderObjects(actors)
 
 
-    def render(self, scene, pick=None):
+    def render(self, scene, picking=False):
         """Render the geometry for the scene."""
-        self.shader.bind(picking=bool(pick))
-        if pick:
-            print("render3d")
-            self.render3D(scene.actors, pick)
-            print("rendered3d")
+        self.shader.bind(picking=picking)
+        if picking:
+            # NO try here because development
+            #print("RENDERER.RENDER: ",scene.backgrounds)
+            self.render3D(scene.actors, picking)
             self.shader.unbind()
             return
 
@@ -332,7 +327,7 @@ class Renderer():
             self.render2D(back(scene.decorations)+back(scene.annotations))
 
             # The 3D actors
-            self.render3D(scene.actors, pick)
+            self.render3D(scene.actors, picking)
 
             # The 2D front decorations
             self.render2D(front(scene.annotations)+front(scene.decorations))

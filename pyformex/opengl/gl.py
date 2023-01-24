@@ -74,12 +74,6 @@ def gl_version(mode='all'):
         # 'glsl_version': str(GL.glGetString(GL.GL_SHADING_LANGUAGE_VERSION)),
         }
 
-
-def gl_pickbuffer():
-    "Return a list of the 2nd numbers in the openGL pick buffer."
-    buf = GL.glRenderMode(GL.GL_RENDER)
-    return np.asarray([r[2] for r in buf])
-
 # Used in CanvasSettings.glOverride !
 gl_linewidth = GL.glLineWidth
 gl_pointsize = GL.glPointSize

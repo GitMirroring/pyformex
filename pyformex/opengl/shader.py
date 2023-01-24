@@ -104,6 +104,7 @@ class Shader():
 
     # Default attributes and uniforms
     attributes = [
+    'pickColor',
     'vertexCoords',
     'vertexNormal',
     'vertexColor',
@@ -152,7 +153,6 @@ class Shader():
         'projection',
         'modelviewprojection',
         'normalstransform',
-        'pickmat',
         'picking',
     ]
 

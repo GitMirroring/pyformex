@@ -79,36 +79,28 @@ def setOpenGLFormat():
     return fmt
 
 
-# def getOpenGLContext():
-#     ctxt = QtOpenGL.QGLContext.currentContext()
-#     if ctxt is not None:
-#         printOpenGLContext(ctxt)
-#     return ctxt
-
-
 def OpenGLFormat(fmt=None):
     """Report information about the OpenGL format."""
     if fmt is None:
         fmt = _opengl_format
     flags = fmt.openGLVersionFlags()
-    s = ["OpenGL Format",
-          "OpenGL: %s" % fmt.hasOpenGL(),
-          "OpenGl Version: %s.%s (%x)" % (fmt.majorVersion(), fmt.minorVersion(), int(flags)),
-          "OpenGLOverlays: %s" % fmt.hasOpenGLOverlays(),
-          "Double Buffer: %s" % fmt.doubleBuffer(),
-          "Depth Buffer: %s" % fmt.depth(),
-          "RGBA: %s" % fmt.rgba(),
-          "Alpha Channel: %s" %  fmt.alpha(),
-          "Accumulation Buffer: %s" % fmt.accum(),
-          "Stencil Buffer: %s" % fmt.stencil(),
-          "Stereo: %s" % fmt.stereo(),
-          "Direct Rendering: %s" % fmt.directRendering(),
-          "Overlay: %s" % fmt.hasOverlay(),
-          "Plane: %s" % fmt.plane(),
-          "Multisample Buffers: %s" % fmt.sampleBuffers(),
-    ]
-    return '\n'.join(s)
-
+    return f"""\
+OpenGL Format
+OpenGL: {fmt.hasOpenGL()}
+OpenGl Version: {fmt.majorVersion()}.{fmt.minorVersion()} ({int(flags)})
+OpenGLOverlays: {fmt.hasOpenGLOverlays()}
+Double Buffer: {fmt.doubleBuffer()}
+Depth Buffer: {fmt.depth()}
+RGBA: {fmt.rgba()}
+Alpha Channel: {fmt.alpha()}
+Accumulation Buffer: {fmt.accum()}
+Stencil Buffer: {fmt.stencil()}
+Stereo: {fmt.stereo()}
+Direct Rendering: {fmt.directRendering()}
+Overlay: {fmt.hasOverlay()}
+Plane: {fmt.plane()}
+Multisample Buffers: {fmt.sampleBuffers()} ({fmt.samples()})
+"""
 
 def OpenGLSupportedVersions(flags):
     """Return the supported OpenGL version.

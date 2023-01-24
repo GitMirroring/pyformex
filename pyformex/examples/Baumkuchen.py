@@ -68,7 +68,6 @@ def run():
     # Replicate the structure in x-direction
     a4 = a3.replicate(k, dir=0, step=m)
     draw(a4, view='bottom', color='blue')
-    return
 
 if __name__ == '__draw__':
     run()

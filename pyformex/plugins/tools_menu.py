@@ -183,6 +183,12 @@ def set_selection(obj_type, **kargs):
     selection = pick(obj_type, **kargs)
     print(selection)
 
+def pick_enhanced():
+    global selection
+    selection = pf.canvas.insideRect()
+    pf.canvas.highlightElements(selection)
+    print(selection)
+
 
 def query(mode):
     set_selection(mode)
@@ -1324,12 +1330,12 @@ def showImage3D():
 def create_menu(before='help'):
     """Create the Tools menu."""
     MenuData = [
-        ('&Execute pyFormex command', command),
-        ("&DOS to Unix", dos2unix, dict(tooltip="Convert a text file from DOS to Unix line terminators")),
-        ("&Unix to DOS", unix2dos),
-        ("Send &Mail", sendMail),
+        ('Execute pyFormex command', command),
+        ("DOS to Unix", dos2unix, dict(tooltip="Convert a text file from DOS to Unix line terminators")),
+        ("Unix to DOS", unix2dos),
+        ("Send Mail", sendMail),
         ("---", None),
-        ("&Create Plane", [
+        ("Create Plane", [
             ("Coordinates",
                 [("Point and normal", createPlaneCoordsPointNormal),
                 ("Three points", createPlaneCoords3Points),
@@ -1338,45 +1344,46 @@ def create_menu(before='help'):
                 [("Three points", createPlaneVisual3Points),
                 ]),
             ]),
-        ("&Select Plane", planes.ask),
-        ("&Draw Selection", planes.draw),
-        ("&Forget Selection", planes.forget),
+        ("Select Plane", planes.ask),
+        ("Draw Selection", planes.draw),
+        ("Forget Selection", planes.forget),
         ("---", None),
-        ("Show an &Image file on the canvas", showImage),
-        ("Show an &Image file as Formex", showImage3D),
+        ("Show an Image file on the canvas", showImage),
+        ("Show an Image file as Formex", showImage3D),
         ("---", None),
-        ('&Pick', [
-            ("&Actors", pick_actors),
-            ("&Elements", pick_elements),
-            ("&Points", pick_points),
-            ("&Edges", pick_edges),
-            ("&Props", pick_props),
+        ('Pick', [
+            ("Actors", pick_actors),
+            ("Elements", pick_elements),
+            ("Points", pick_points),
+            ("Edges", pick_edges),
+            ("Props", pick_props),
             ]),
-        ('&With picked', [
-            ('&Create Report', report_selection),
-            ('&Set Property', setprop_selection),
-            ('&Grow', grow_selection),
-            ('&Partition', partition_selection),
-            ('&Get Partition', get_partition),
-            ('&Export', export_selection),
-            ('&Focus', focus_selection),
-            ('&Actor dialog', actor_dialog),
+        ('New experimental pick', pick_enhanced),
+        ('With picked', [
+            ('Create Report', report_selection),
+            ('Set Property', setprop_selection),
+            ('Grow', grow_selection),
+            ('Partition', partition_selection),
+            ('Get Partition', get_partition),
+            ('Export', export_selection),
+            ('Focus', focus_selection),
+            ('Actor dialog', actor_dialog),
             ]),
-#        ('&Edit Points', edit_points),
-        ('&Create Points', createPoints),
-        ('&Label Points', label_points),
-        ("&Remove Highlights", removeHighlight),
+#        ('Edit Points', edit_points),
+        ('Create Points', createPoints),
+        ('Label Points', label_points),
+        ("Remove Highlights", removeHighlight),
         ("---", None),
-        ('&Query', [
-            ('&Actors', query_actors),
-            ('&Elements', query_elements),
-            ('&Points', query_points),
-            ('&Edges', query_edges),
-            ('&Distances', query_distances),
-            ('&Angle', query_angle),
-            ('&Point 2D', query_point2D),
-            ('&Distances 2D', query_distances2D),
-            ('&Angles 2D', query_angles2D),
+        ('Query', [
+            ('Actors', query_actors),
+            ('Elements', query_elements),
+            ('Points', query_points),
+            ('Edges', query_edges),
+            ('Distances', query_distances),
+            ('Angle', query_angle),
+            ('Point 2D', query_point2D),
+            ('Distances 2D', query_distances2D),
+            ('Angles 2D', query_angles2D),
             ]),
         ("---", None),
         ]

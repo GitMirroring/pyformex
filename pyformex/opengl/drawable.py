@@ -180,9 +180,9 @@ class Drawable(Attributes):
     def prepareColor(self):
         """Prepare the colors for the shader."""
         #
-        # This should probably be moved to Actor
+        # TODO: This should probably be moved to Actor
         #
-        ##print("COLOR",self.color)
+        #print(f"DRAWABLE {self.name}: COLOR IN", self.color)
         if self.highlight:
             # we set single highlight color in shader
             # Currently do everything in Formex model
@@ -197,13 +197,6 @@ class Drawable(Attributes):
                 # different colors should have been handled before
                 self.useObjectColor = 1
                 self.objectColor = self.color
-            # elif self.color.ndim == 2:
-            #     # TODO: this can probably be removed, as we now convert
-            #     # element color to vertex color in the sanitize module
-            #     # ? DO WE ?
-            #     raise pf.ImplementationError("This shouldn't happen")
-            #     self.useObjectColor = 0
-            #     self.vertexColor = at.multiplex(self.color, self.object.nplex(), axis=-2, warn=False)
             elif self.color.ndim == 3:
                 self.useObjectColor = 0
                 self.vertexColor = self.color
@@ -235,10 +228,6 @@ class Drawable(Attributes):
         if pf.options.fixcbo:
             if self.cbo is None:
                 self.cbo = VBO(np.array(colors.red))
-
-        #if self.rendertype == 3:
-        #    print("CBO DATA %s\n" % self.name,self.cbo.data)
-        ##print(self)
 
 
     def changeVertexColor(self, color):
@@ -303,8 +292,9 @@ class Drawable(Attributes):
             elif offset.ndim > 1:
                 self.obo = VBO(offset.astype(float32))
                 self.obo.bind()
-                GL.glEnableVertexAttribArray(renderer.shader.attribute['vertexOffset'])
-                GL.glVertexAttribPointer(renderer.shader.attribute['vertexOffset'], 3, GL.GL_FLOAT, False, 0, self.obo)
+                i = renderer.shader.attribute['vertexOffset']
+                GL.glEnableVertexAttribArray(i)
+                GL.glVertexAttribPointer(i, 3, GL.GL_FLOAT, False, 0, self.obo)
 
 
         if self.rendertype == -2:
@@ -322,26 +312,31 @@ class Drawable(Attributes):
             self.vbo = VBO(x)
 
         self.vbo.bind()
-        GL.glEnableVertexAttribArray(renderer.shader.attribute['vertexCoords'])
-        GL.glVertexAttribPointer(renderer.shader.attribute['vertexCoords'], 3, GL.GL_FLOAT, False, 0, self.vbo)
+        i = renderer.shader.attribute['vertexCoords']
+        GL.glEnableVertexAttribArray(i)
+        GL.glVertexAttribPointer(i, 3, GL.GL_FLOAT, False, 0, self.vbo)
 
         if self.ibo:
             self.ibo.bind()
 
         if self.nbo:
             self.nbo.bind()
-            GL.glEnableVertexAttribArray(renderer.shader.attribute['vertexNormal'])
-            GL.glVertexAttribPointer(renderer.shader.attribute['vertexNormal'], 3, GL.GL_FLOAT, False, 0, self.nbo)
+            i = renderer.shader.attribute['vertexNormal']
+            GL.glEnableVertexAttribArray(i)
+            GL.glVertexAttribPointer(i, 3, GL.GL_FLOAT, False, 0, self.nbo)
 
         if self.cbo:
             self.cbo.bind()
-            GL.glEnableVertexAttribArray(renderer.shader.attribute['vertexColor'])
-            GL.glVertexAttribPointer(renderer.shader.attribute['vertexColor'], self.cbo.shape[-1], GL.GL_FLOAT, False, 0, self.cbo)
+            i = renderer.shader.attribute['vertexColor']
+            GL.glEnableVertexAttribArray(i)
+            GL.glVertexAttribPointer(
+                i, self.cbo.shape[-1], GL.GL_FLOAT, False, 0, self.cbo)
 
         if self.tbo:
             self.tbo.bind()
-            GL.glEnableVertexAttribArray(renderer.shader.attribute['vertexTexturePos'])
-            GL.glVertexAttribPointer(renderer.shader.attribute['vertexTexturePos'], 2, GL.GL_FLOAT, False, 0, self.tbo)
+            i = renderer.shader.attribute['vertexTexturePos']
+            GL.glEnableVertexAttribArray(i)
+            GL.glVertexAttribPointer(i, 2, GL.GL_FLOAT, False, 0, self.tbo)
 
         if self.cullface == 'front':
             # Draw back faces
@@ -383,11 +378,9 @@ class Drawable(Attributes):
         # Cleanup
         if self.ibo:
             self.ibo.unbind()
-
         if self.obo:
             self.obo.unbind()
             GL.glDisableVertexAttribArray(renderer.shader.attribute['vertexOffset'])
-
         if self.cbo:
             self.cbo.unbind()
             GL.glDisableVertexAttribArray(renderer.shader.attribute['vertexColor'])
@@ -400,21 +393,34 @@ class Drawable(Attributes):
         self.vbo.unbind()
         GL.glDisableVertexAttribArray(renderer.shader.attribute['vertexCoords'])
         if self.offset:
-            pf.debug("POLYGON OFFSET RESET", pf.DEBUG.DRAW)
             GL.glPolygonOffset(0.0, 0.0)
 
 
-    def pick(self, renderer):
-        """Pick the geometry of this object"""
+    def renderpick(self, renderer):
+        """Render for picking"""
         renderer.shader.loadUniforms(self)
 
         self.vbo.bind()
-        GL.glEnableVertexAttribArray(renderer.shader.attribute['vertexCoords'])
-        GL.glVertexAttribPointer(renderer.shader.attribute['vertexCoords'],
-                                 3, GL.GL_FLOAT, False, 0, self.vbo)
+        i = renderer.shader.attribute['vertexCoords']
+        GL.glEnableVertexAttribArray(i)
+        GL.glVertexAttribPointer(i, 3, GL.GL_FLOAT, False, 0, self.vbo)
 
         if self.ibo:
             self.ibo.bind()
+
+        if self.pbo:
+            self.pbo.bind()
+            i = renderer.shader.attribute['pickColor']
+            i = GL.glGetAttribLocation(renderer.shader.shader, 'pickColor')
+            GL.glEnableVertexAttribArray(i)
+            if self.pbo.data.dtype == np.float32:
+                GL.glVertexAttribPointer(
+                    i, 4, GL.GL_FLOAT, False, 0, self.pbo)
+            else:
+                GL.glVertexAttribPointer(
+                    i, 4, GL.GL_UNSIGNED_BYTE, False, 0, self.pbo)
+#            GL.glVertexAttribPointer(
+#                i, 4, GL.GL_UNSIGNED_BYTE, False, 0, self.pbo)
 
         if self.cullface == 'front':
             # Draw back faces
@@ -432,15 +438,25 @@ class Drawable(Attributes):
             GL.glDepthFunc(GL.GL_ALWAYS)
 
         # Simulate rendering
-        # TODO: should be changed like in render()
-        if self.ibo:
-            GL.glDrawElementsui(self.glmode, self.ibo)
+        if self.ibo is None:
+            GL.glDrawArrays(
+                self.glmode, 0, np.asarray(self.vbo.shape[:-1]).prod())
         else:
-            GL.glDrawArrays(self.glmode, 0, np.asarray(self.vbo.shape[:-1]).prod())
+            if self.counts is not None and self.indexptr is not None:
+                GL.glMultiDrawElements(
+                    self.glmode, self.counts, GL.GL_UNSIGNED_INT,
+                    self.indexptr, self.counts.shape[0])
+            else:
+                GL.glDrawElements(
+                    self.glmode, self.ibo.data.size,  # not self.ibo.size !
+                    # We do not pass the ibo because we already bind it.
+                    GL.GL_UNSIGNED_INT, None) #self.ibo)
 
         # Cleanup
         if self.ibo:
             self.ibo.unbind()
+        self.pbo.unbind()
+        GL.glDisableVertexAttribArray(renderer.shader.attribute['pickColor'])
         self.vbo.unbind()
         GL.glDisableVertexAttribArray(renderer.shader.attribute['vertexCoords'])
 
@@ -616,6 +632,7 @@ class Actor(BaseActor):
             self._memory['elems'] = elems
 
         self.drawable = []
+        self.pickitems = None
         self.children = []
 
         # By default, Actors are pickable
@@ -720,10 +737,11 @@ class Actor(BaseActor):
         this method is called on each mode change.
         """
         #print(f"PREPARE {self.name}")
-        ##print(f"Actor color in: {self.color}, {self.colormap}")
+        #print(f"ACTOR COLOR IN: {self.color}, {self.colormap}")
         if self.color is not None:
             self.color = self.okColor(self.color, self.colormap)
-        ##print(f"ok color: {self.color}, {self.colormap}")
+            #print(f"OK COLOR SHAPE: {self.color.shape}")
+        #print(f"OK COLOR: {self.color.shape}, {self.colormap}")
         if self.bkcolor is not None:
             self.bkcolor = self.okColor(self.bkcolor, self.bkcolormap)
         ##print("ok bkcolor", self.bkcolor)
@@ -837,9 +855,8 @@ class Actor(BaseActor):
     def faces(self):
         """Return the faces of the object as they will be drawn
 
-        This returns a 2D index in the fcoords array.
+        Returns a dict with parameters for the Drawable
         """
-        #print(f"COMPUTE FACES FOR {id(self)}")
         if isinstance(self.eltype, ElementType):
             elems = self.subElems(nsel=self.eltype.getDrawFaces())
             if elems is None:
@@ -874,7 +891,7 @@ class Actor(BaseActor):
                 }
         else:
             raise pf.ImplementationError("This shouldn't happen")
-        #print(f"FACES COMPUTED RESULT {res}")
+        #print(f"FACES MULTIPLEX {self.multiplex}")
         return res
 
 
@@ -947,6 +964,28 @@ class Actor(BaseActor):
             'indices': elems.astype(np.int32),
             'glmode': GL.GL_LINES if elems.shape[-1] == 2 else GL.GL_POINTS,
             }
+
+
+    def _addPick(self, start):
+        """Actor for fine element picking"""
+        faces = self.faces
+        nelems = self.fcoords.shape[0]
+        next_start = start + nelems
+        color = np.arange(start, next_start, dtype=np.uint32)
+        if self.eltype == 'polygon':
+            shape = (self.object.nelems(), 1)
+        else:
+            shape = self.fcoords.shape[:2]
+        color8 = color.view(np.uint8).reshape(-1, 4)
+        if pf.debugon(pf.DEBUG.PICK):
+            print("PICKCOLORS\n", color8)
+        color8 = at.multiplex(color8, shape[1], 1).reshape(-1, 4)
+        color8f = (color8 / 255).astype(np.float32)
+        self.pickitems = Drawable(
+            self, name=self.name+"_pick", picking=True, lighting=False,
+            pbo = VBO(color8f), color=None,
+            cullface='', drawface=0, **faces)
+        return next_start
 
 
     def _addFaces(self):
@@ -1103,9 +1142,10 @@ class Actor(BaseActor):
             #print(color, shape)
         else:
             shape = self.fcoords.shape[:2]
-        ##print(f"BEFORE SANITIZING {color}, {colormap}, {shape}")
+        #print(f"FCOORDS SHAPE {self.fcoords.shape}")
+        #print(f"BEFORE SANITIZING {np.asarray(color).shape}, {shape}")
         color, colormap = saneColorSet(color, colormap, shape=shape)
-        ##print(f"AFTER SANITIZING: {color}, {colormap}")
+        #print(f"AFTER SANITIZING: {color.shape}")
         if color is not None:
             if self.eltype == 'polygon':
                 #print(f"color is {color}")
@@ -1195,18 +1235,25 @@ class Actor(BaseActor):
         ##     renderer.shader.loadUniforms(self)
         ##     self.modified = False
 
-        if not self.invisible:
-            pf.debug(f"Render {len(self.drawable)} drawables for {self.name}",
-                     pf.DEBUG.DRAW)
-            for obj in self.drawable:
-                pf.debug("Render %s" % obj.name, pf.DEBUG.DRAW)
-                renderer.setDefaults()
-                renderer.shader.loadUniforms(self)
-                obj.render(renderer)
-
+        if self.invisible:
+            return
+        for obj in self.drawable:
+            renderer.setDefaults()
+            renderer.shader.loadUniforms(self)
+            obj.render(renderer)
         for obj in self.children:
             renderer.setDefaults()
             obj.render(renderer)
+
+
+    def renderpick(self, renderer):
+        """Render the geometry of this object"""
+        if self.invisible:
+            return
+        if self.pickitems:
+            self.pickitems.renderpick(renderer)
+        for obj in self.children:
+            obj.renderpick(renderer)
 
 
     def inside(self, camera, rect=None, mode='actor', sel='any', return_depth=False):

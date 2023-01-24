@@ -467,8 +467,8 @@ def editApp(appname=None):
 def saveImage(multi=False):
     """Save an image to file.
 
-    This will show the Save Image dialog, with the multisave mode checked if
-    multi = True. Then, depending on the user's selection, it will either:
+    Show the Save Image dialog, with the multisave mode checked if
+    multi = True. Then, depending on the user's selection, either:
 
      - save the current Canvas/Window to file
      - start the multisave/autosave mode
@@ -478,6 +478,7 @@ def saveImage(multi=False):
     res = dia.getResults()
 
     if res:
+        pf.verbose(3, res)
         del res['set_size']
         pf.debug(res, pf.DEBUG.IMAGE)
         # updateSettings({'workdir': Path(opt.fn).parent}, save=True)
