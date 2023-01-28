@@ -112,15 +112,14 @@ def reportElements(K):
     s = "Element report\n"
     for k in K.keys():
         v = K[k]
-        A = pf.canvas.actors[k]
-        t = A.getType()
-        s += "Actor %s (type %s); Elements %s\n" % (k, t, v)
-        if t == Formex:
-            e = A.coords
-        elif t == TriSurface or t == Mesh:
-            e = A.elems
+        obj = pf.canvas.actors[k].object
+        s += f"Actor {k} ({obj.__class__.__name__}); Elements {v}\n"
+        if isinstance(obj, Formex):
+            e = obj.coords
+        elif isinstance(obj, Mesh):
+            e = obj.elems
         for p in v:
-            s += "  Element %s: %s\n" % (p, e[p])
+            s += f"  Element {p}: {e[p]}\n"
     return s
 
 

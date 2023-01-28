@@ -99,12 +99,13 @@ def addActionButtons(toolbar):
         ("Stop", "stop", draw.raiseExit, False),
         ("Edit", "pencil", File.editApp, False),
         ("Info", "info", draw.showDoc, False),
+        ("Pick", "pick", draw.pick, True),
         ]
     # Filter configured buttons
     show_buttons = pf.cfg['gui/actionbuttons']
     show_buttons = [b for b in avail_buttons if b[0].lower() in show_buttons]
     for name, icon, func, enabled in show_buttons:
-        action[name] = addButton(toolbar, '', icon, func, enabled=enabled)
+        action[name] = addButton(toolbar, name, icon, func, enabled=enabled)
     return action
 
 

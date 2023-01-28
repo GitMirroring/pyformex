@@ -397,7 +397,7 @@ def rgb2qimage(rgb):
     return result
 
 
-def qimage2glcolor(image, resize=(0, 0)):
+def qimage2glcolor(image, resize=(0, 0), order='RGB'):
     """
     Convert a bitmap image to corresponding OpenGL colors.
 
@@ -420,8 +420,8 @@ def qimage2glcolor(image, resize=(0, 0)):
         By default the image is flipped upside-down because the vertical
         OpenGL axis points upwards, while bitmap images are stored downwards.
     """
-    c = qimage2numpy(image, resize=resize, order='RGB', flip=True, indexed=False)
-    c = c.reshape(-1, 3)
+    c = qimage2numpy(image, resize=resize, order=order, flip=True, indexed=False)
+    c = c.reshape(-1, len(order))
     c = c / 255.
     return c, None
 

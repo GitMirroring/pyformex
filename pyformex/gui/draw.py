@@ -1154,7 +1154,7 @@ def updateGUI():
 
 def highlightActor(actor):
     """Highlight an actor in the scene."""
-    pf.canvas.highlightActor(actor)
+    actor.setHighlight()
     pf.canvas.update()
 
 
@@ -1164,8 +1164,8 @@ def removeHighlight():
     pf.canvas.update()
 
 
-def pick(mode='actor', filter=None, oneshot=False, func=None, pickable=None,
-         prompt=None, _rect=None, minobj=0):
+def pick(mode='element', *, tool='pix', filter=None, oneshot=False, func=None,
+         pickable=None, prompt=None, _rect=None, minobj=0, repeat=None):
     """Enter interactive picking mode and return selection.
 
     See :func:`canvas.Canvas.pick` for more details.
@@ -1183,11 +1183,18 @@ def pick(mode='actor', filter=None, oneshot=False, func=None, pickable=None,
         (only available for Mesh objects). 'point' picks points of Formices
         or nodes of Meshes. 'prop' is like 'element', but returns the property
         numbers of the picked elements instead of the element numbers.
+    tool: str
+        Defines what picking tool to use. One of 'pix', 'any' or 'all'.
+        With 'pix' items are picked if they have any visible pixels in the
+        pick rectangle. With 'any', items are picked if any of their points
+        are inside the pick rectangle. With 'all', items are picked if all
+        their points are inside the rectangle.
     filter: str
         The picking filter that is activated on entering the pick mode.
         It should be one of the Canvas.selection_filters: 'none', 'single',
-        'closest', 'connected', 'closest-connected'
+        'closest', 'connected'.
         The active filter can be changed from a combobox in the statusbar.
+        The available filters depend on the picking tool.
     oneshot: bool.
         If True, the function returns as soon as the user ends
         a picking operation. The default is to let the user
@@ -1221,7 +1228,20 @@ def pick(mode='actor', filter=None, oneshot=False, func=None, pickable=None,
     if mode == 'prop':
         return pickProps(filter, oneshot, func, pickable, prompt)
 
-    subsel_values = {'any': 'any vertex', 'all': 'all vertices'}
+    # pix tool currently only picks actors or elements
+    if tool == 'pix' and mode not in ['actor', 'element']:
+        tool = 'any'
+
+    def _tool_filter_choices(tool):
+        """Return the possible selection filters for the tool"""
+        if tool == 'pix':
+            filters = [pf.canvas.selection_filters[i] for i in [0]]
+        else:
+            if mode == 'element':
+                filters = pf.canvas.selection_filters
+            else:
+                filters = pf.canvas.selection_filters[:3]
+        return filters
 
     def _set_selection_filter(item):
         """Set the selection filter mode
@@ -1232,85 +1252,102 @@ def pick(mode='actor', filter=None, oneshot=False, func=None, pickable=None,
         """
         s = item.value()
         if pf.canvas.pick_mode is not None and s in pf.canvas.selection_filters:
-            pf.canvas.start_selection(None, s)
+            # filter changed during picking: restart
+            pf.canvas.start_selection(None, pf.canvas.pick_tool, s)
 
-
-    def _set_subsel_mode(item):
-        """Toggle the value of the subsel mode"""
-        pf.canvas.pick_mode_subsel = item.value()[:3]
-
+    def _set_pick_tool(item):
+        """Set the value of the pick tool (first 3 chars)"""
+        nonlocal filters, filter_combo, tool
+        pf.canvas.pick_tool = item.value()[:3].lower()
+        filters = _tool_filter_choices(tool)
+        print("CHANGE FILTERS",tool,filters)
+        filter_combo.setChoices(filters)
+        filter_combo.setValue(filters[0])
 
     if pf.canvas.pick_mode is not None:
         warning("You need to finish the previous picking operation first!")
         return
 
-    if mode not in pf.canvas.getPickModes():
-        warning("Invalid picking mode: %s. Expected one of %s." % (
-            mode, pf.canvas.getPickModes()))
+    if mode not in pf.canvas.pick_modes:
+        warning(f"Invalid picking {mode=}. "
+                f"Expected one of {pf.canvas.pick_modes=}")
         return
 
     pick_buttons = widgets.ButtonBox('Selection:', [
         ('Cancel', pf.canvas.cancel_selection),
         ('OK', pf.canvas.accept_selection)])
 
-    if mode == 'element':
-        filters = pf.canvas.selection_filters
-    else:
-        filters = pf.canvas.selection_filters[:3]
+    filters = _tool_filter_choices(tool)
     filter_combo = widgets.InputCombo(
         'Filter:', None, choices=filters, func=_set_selection_filter)
-    if filter is not None and filter in pf.canvas.selection_filters:
+    if filter is not None and filter in filters:
         filter_combo.setValue(filter)
 
-    if mode in ['actor', 'element', 'face', 'edge']:
-        txt = subsel_values[pf.canvas.pick_mode_subsel]
-        subsel_button = widgets.InputCombo(
-            'Pick by ', txt, choices=list(subsel_values.values()),
-            func=_set_subsel_mode)
+    if mode == 'point':
+        tool_button = None
     else:
-        subsel_button = None
+        # allow tool switching
+        pick_tools = {'pix': 'Pixels', 'any': 'Any Point', 'all': 'All Points'}
+        txt = pick_tools[tool]
+        tool_button = widgets.InputCombo(
+            'Pick by ', txt, choices=list(pick_tools.values()),
+            func=_set_pick_tool)
 
-    if func is None:
-        func = pf.canvas.highlight_funcs.get(mode, None)
+    #if func is None:
+    #    func = pf.canvas.modify_and_highlight
 
     if prompt is None:
-        prompt = "Pick: Mode %s; Filter %s" % (mode, filter)
+        prompt = f"Pick: Mode {mode}; Tool {tool}; Filter {filter}"
     if prompt:
         print(prompt)
 
     pf.GUI.statusbar.addWidget(pick_buttons)
     pf.GUI.statusbar.addWidget(filter_combo)
-    if subsel_button:
-        pf.GUI.statusbar.addWidget(subsel_button)
+    if tool_button:
+        pf.GUI.statusbar.addWidget(tool_button)
     try:
-        sel = pf.canvas.pick(mode, oneshot, func, filter, pickable, _rect, minobj)
+        if pf.debugon(pf.DEBUG.PICK):
+            print(f"PICK {mode=}, {tool=}, {func=}, {filter=}, "
+                  f"{pickable=}, {_rect=}, {minobj=}")
+        if callable(repeat):
+            count = 10
+        else:
+            count = 1
+        while count > 0:
+            count -= 1
+            sel = pf.canvas.pick(mode, tool, oneshot, func,
+                                 filter, pickable, _rect, minobj)
+            if not sel:
+                break
+            if callable(repeat):
+                repeat(sel)
     finally:
         # cleanup
         if pf.canvas.pick_mode is not None:
             pf.canvas.finish_selection()
         pf.GUI.statusbar.removeWidget(pick_buttons)
         pf.GUI.statusbar.removeWidget(filter_combo)
-        if subsel_button:
-            pf.GUI.statusbar.removeWidget(subsel_button)
+        if tool_button:
+            pf.GUI.statusbar.removeWidget(tool_button)
     return sel
 
 
 # These are undocumented, and deprecated: use pick() instead
-@utils.deprecated_by('pickActors', 'pick')
-def pickActors(filter=None, oneshot=False, func=None):
-    return pick('actor', filter, oneshot, func)
+# @utils.deprecated_by('pickActors', 'pick')
+# def pickActors(filter=None, oneshot=False, func=None):
+#     return pick('actor', filter, oneshot, func)
 
-@utils.deprecated_by('pickElements', 'pick')
-def pickElements(filter=None, oneshot=False, func=None):
-    return pick('element', filter, oneshot, func)
+# @utils.deprecated_by('pickElements', 'pick')
+# def pickElements(filter=None, oneshot=False, func=None):
+#     return pick('element', filter, oneshot, func)
 
-@utils.deprecated_by('pickPoints', 'pick')
-def pickPoints(filter=None, oneshot=False, func=None):
-    return pick('point', filter, oneshot, func)
+# @utils.deprecated_by('pickPoints', 'pick')
+# def pickPoints(filter=None, oneshot=False, func=None):
+#     return pick('point', filter, oneshot, func)
 
-@utils.deprecated_by('pickEdges', 'pick')
-def pickEdges(filter=None, oneshot=False, func=None):
-    return pick('edge', filter, oneshot, func)
+# @utils.deprecated_by('pickEdges', 'pick')
+# def pickEdges(filter=None, oneshot=False, func=None):
+#     return pick('edge', filter, oneshot, func)
 
 
 # This could probably be moved into the canvas picking functions
@@ -2360,7 +2397,7 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
         else:
             image = resizeImage(image, nx, ny)
             nx, ny = image.width(), image.height()
-            color, colortable = qimage2glcolor(image)
+            color, colortable = qimage2glcolor(image, order='RGBA')
 
         # Create a 2D grid of nx*ny elements
         # !! THIS CAN PROBABLY BE DONE FASTER
@@ -2371,10 +2408,10 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
         else:
             F = Formex('1:0')
         F = F.replicm((nx, ny)).centered()
-        F._imageshape_ = (nx, ny)
-
+        F.attrib(color=color, colormap=colortable, nolight=True,
+                 imageshape=(nx,ny))
         # Draw the grid using the image colors
-        FA = draw(F, color=color, colormap=colortable, nolight=True)
+        FA = draw(F)
     return FA
 
 

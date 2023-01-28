@@ -725,7 +725,8 @@ class Canvas():
         start = 1  # 0 is used to identify background pixels
         self.pick_nelems = [start]
         for a in self.actors:
-            print(f"Actor {a.name}, pickable: {a.pickable}")
+            if pf.debugon(pf.DEBUG.PICK):
+                print(f"Actor {a.name}, pickable: {a.pickable}")
             if a.pickable:
                 start = a._addPick(start) #, mode='element')
             self.pick_nelems.append(start)
@@ -1060,86 +1061,23 @@ class Canvas():
         self.addAny(self.cursor)
 
 
-    def pick_parts(self, store_closest):
-        """Set the list of actor parts inside the pick_window.
+    def highlightSelection(self, K):
+        """Highlight a selection of items on the canvas.
 
-        The picked object numbers are stored in self.picked.
-        If store_closest==True, the closest picked object is stored in
-        self.closest_pick as a tuple ([actor, object], distance)
+        K is Collection of actors/items as returned by the pick() method.
         """
-        pf.debug(f"PICK_PARTS {self.pick_mode} {store_closest}", pf.DEBUG.DRAW)
-
-        # This allows us to set a list of pickable actors different
-        # from the default (the pickable actors)
-        # This is e.g. used in the draw2d plugin
-        # It should however not be set by the user
-        if self.pickable is None:
-            pickable = [a for a in self.actors if a.pickable]
+        print(f"HIGHLIGHT SELECTION {K}")
+        self.scene.removeHighlight()
+        if K.obj_type == 'actor':
+            for i in K.get(-1, []):
+                self.scene.actors[i].setHighlight()
         else:
-            pickable = self.pickable
-
-        self.picked = Collection(self.pick_mode)
-        self.closest_pick = None
-
-        # Make sure we always return Actor index from self.actors
-        for i, a in enumerate(self.actors):
-            if a in pickable:
-                picked = a.inside(
-                    self.camera, rect=self.pick_window[:4], mode=self.pick_mode,
-                    sel=self.pick_mode_subsel, return_depth=store_closest)
-                if store_closest:
-                    picked, zdepth = picked
-                if self.pick_mode == 'actor':
-                    if picked:
-                        self.picked.add([i], key=-1)
-                else:
-                    self.picked.add(picked, key=i)
-
-                if store_closest and len(picked) > 0:
-                    w = zdepth.argmin()
-                    if self.closest_pick is None or zdepth[w] < self.closest_pick[1]:
-                        self.closest_pick = ([i, picked[w]], zdepth[w])
-
-    def pick_numbers(self):
-        """Return the numbers inside the pick_window."""
-        self.camera.loadProjection(pick=self.pick_window)
-        self.camera.loadModelview()
-        self.picked = [0, 1, 2, 3]
-        if self.numbers:
-            self.picked = self.numbers.drawpick()
-
-
-    def highlightActors(self, K):
-        """Highlight a selection of actors on the canvas.
-
-        K is Collection of actors as returned by the pick() method.
-        """
-        #print("HIGHLIGHT_ACTORS", K)
-        self.scene.removeHighlight()
-        for i in K.get(-1, []):
-            self.scene.actors[i].setHighlight()
-
-
-    def highlightElements(self, K):
-        #print("HIGHLIGHT_ELEMENTS", K)
-        self.scene.removeHighlight()
-        for i in K.keys():
-            if i >= 0:
-                pf.debug("Actor %s: Selection %s" % (i, K[i]), pf.DEBUG.DRAW)
-                self.actors[i].addHighlightElements(K[i])
-
-
-    def highlightPoints(self, K):
-        #print("HIGHLIGHT_POINTS", K)
-        self.scene.removeHighlight()
-        for i in K.keys():
-            if i >= 0:
-                pf.debug("Actor %s: Selection %s" % (i, K[i]), pf.DEBUG.DRAW)
-                self.actors[i].addHighlightPoints(K[i])
-
-
-    def highlightEdges(self, K):
-        pass
+            for i in K.keys():
+                if i >= 0:
+                    if K.obj_type == 'element':
+                        self.actors[i].addHighlightElements(K[i])
+                    elif K.obj_type == 'point':
+                        self.actors[i].addHighlightPoints(K[i])
 
 
     def removeHighlight(self):
@@ -1150,14 +1088,6 @@ class Canvas():
         self.scene.removeHighlight()
         for actor in self.scene.actors:
             actor.removeHighlight()
-
-
-    highlight_funcs = {
-        'actor': highlightActors,
-        'element': highlightElements,
-        'point': highlightPoints,
-        'edge': highlightEdges,
-    }
 
 
 ### End

@@ -117,7 +117,10 @@ def settings():
     from pyformex.elements import ElementType
 
     dia = None
-    _actionbuttons = ['play', 'rerun', 'step', 'continue', 'stop', 'edit', 'info']
+    _actionbuttons = pf.cfg['gui/all_actionbuttons']
+    #print(f"{_actionbuttons=}")
+    #_actionbuttons = ['play', 'rerun', 'step', 'continue', 'stop', 'edit', 'info']
+    #print(f"{_actionbuttons=}")
 
     # gui_console_options = {'n': 'New PyConsole (default)', 'b': 'Message board only', 'c': 'Console only', 'bc': 'Message board and Console'}
 

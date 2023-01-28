@@ -1256,7 +1256,8 @@ class Actor(BaseActor):
             obj.renderpick(renderer)
 
 
-    def inside(self, camera, rect=None, mode='actor', sel='any', return_depth=False):
+    def inside(self, camera, rect=None, mode='actor', sel='any',
+               return_depth=False):
         """Test whether the actor is rendered inside rect of camera.
 
         Parameters:

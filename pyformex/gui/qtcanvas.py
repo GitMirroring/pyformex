@@ -143,7 +143,7 @@ class CursorShapeHandler():
 
     def setCursorShapeFromFunc(self, func):
         """Set the cursor shape to shape"""
-        if func in [self.mouse_rectangle, self.mouse_pick]:
+        if func in [self.mouse_rectangle]:
             shape = 'pick'
         else:
             shape = 'default'
@@ -208,10 +208,11 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                      'busy': QtCore.Qt.BusyCursor,
                      }
 
-    selection_filters = ['none', 'single', 'closest', 'connected', 'closest-connected']
+    selection_filters = ['none', 'single', 'closest', 'connected']
 
     # private signal class
     class Communicate(QtCore.QObject):
+        RECTANGLE = Signal()
         CANCEL = Signal()
         DONE   = Signal()
 
@@ -226,7 +227,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         # Define our private signals
         self.signals = self.Communicate()
-        #
         self.setMinimumSize(32, 32)
         self.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.MinimumExpanding)
         self.setFocusPolicy(QtCore.Qt.StrongFocus)
@@ -252,19 +252,12 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.setMouse(LEFT, self.dynarot, mod)
             self.setMouse(MIDDLE, self.dynapan, mod)
             self.setMouse(RIGHT, self.dynazoom, mod)
+        self.pick_modes = ['actor', 'element', 'face', 'edge', 'point']
+        self.pick_tools = ['pix', 'any', 'all']
         self.pick_mode = None
-        self.pick_mode_subsel = 'any'
+        self.pick_tool = pf.cfg['draw/picktool']
         self.selection = Collection()
         self.trackfunc = None
-        # TODO: remove if the the numbers mode is removed
-        self.pick_func = {
-            'actor': self.pick_parts,
-            'element': self.pick_parts,
-            'face': self.pick_parts,
-            'edge': self.pick_parts,
-            'point': self.pick_parts,
-            'number': self.pick_numbers,
-            }
         self.picked = None
         self.closest_pick = None
         self.pickable = None
@@ -442,12 +435,15 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         key = 0
         for start, end in zip(self.pick_nelems[:-1], self.pick_nelems[1:]):
             mine = (ids >= start) * (ids < end)
-            K.add(ids[mine] - start, key)
+            if obj_type == 'element':
+                K.add(ids[mine] - start, key)
+            elif obj_type == 'actor' and ids[mine].any():
+                K.add([key], -1)
             key += 1
         return K
 
 
-    def insideRect(self, rect=None):
+    def insideRect(self, rect=None, obj_type='element'):
         """Find collection of elements inside a rectangle"""
         if rect is None:
             rect = self.getRectangle()
@@ -455,16 +451,22 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         h = self.height()
         qim = self.image(picking=True)
         if pf.debugon(pf.DEBUG.PICK):
-            qim = qim.copy(x0+1,h-y1+1,x1-x0-1,y1-y0-1)  # qt has y downwards
+            qimmy = qim.copy(x0+1,h-y1+1,x1-x0-1,y1-y0-1)  # qt has y downwards
             savefile = pf.preffile.parent / 'pick_debug.png'
-            imagearray.removeAlpha(qim).save(savefile)
+            imagearray.removeAlpha(qimmy).save(savefile)
         crop = imagearray.qimage2numpy(qim, indexed=False)
-        crop = crop[y0+1:y1, x0+1:x1]
+        if (x0,y0) == (x1,y1):
+            # No movement: pick pixel under mouse
+            crop = crop[y0, x0]
+        else:
+            x1, y1 = max(x1, x0+2), max(y1, y0+2)
+            crop = crop[y0+1:y1, x0+1:x1]
         crop = crop.reshape(-1,4)
+        print
         uniq = at.uniqueRows(crop)
         crop = crop[uniq]
         ids = crop.view(np.uint32).reshape(-1)
-        return self.split_pickids(ids)
+        return self.split_pickids(ids, obj_type=obj_type)
 
 
     def outline(self, size=(0, 0), profile='luminance', level=0.5, bgcolor=None, nproc=None):
@@ -535,10 +537,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         return F
 
 
-    def getPickModes(self):
-        return [mode for mode in self.pick_func]
-
-
     def setCursorShape(self, shape):
         """Set the cursor shape to shape"""
         if shape not in QtCanvas.cursor_shape:
@@ -549,7 +547,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
     def setCursorShapeFromFunc(self, func):
         """Set the cursor shape to shape"""
-        if func in [self.mouse_rectangle, self.mouse_pick]:
+        if func in [self.mouse_rectangle]:
             shape = 'pick'
         elif func == self.mouse_draw:
             shape = 'draw'
@@ -584,6 +582,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         return self.mousefnc.get(int(self.mod), {}).get(self.button, None)
 
 
+####################### MOUSE RECTANGLE ############################
+
     def clip_coords(self, x, y):
         w, h = self.width(), self.height()
         x = 0 if x < 0 else w if x > w else x
@@ -595,44 +595,28 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.state = self.clip_coords(x, y)
         canvas.drawRect(self.statex, self.statey, *self.state)
 
-
-    def zoom_rectangle(self):
-        self.start_rectangle(func=self.zoomRectangle)
-
-
-    def getRectangle(self, yup=True):
-        """Let the user pick a rectangle.
-
-        Returns: x0, y0, x1, y1 where x0<x1, y0<y1
-        If yup is False, y values are downwards
-        """
-        self.start_rectangle(func=None)
+    def wait_interaction(self):
+        """Wait for the user to finish some interaction."""
         timer = QtCore.QThread
-        while not self.rectangle:
+        self.interaction_busy = True
+        while self.interaction_busy:
+            # This allows us to push mouse rectangle picking events
+            if self.events:
+               self.emit_events(self.events.pop(0))
             timer.msleep(20)
             pf.app.processEvents()
-        if yup:
-            return self.rectangle
-        else:
-            h = self.height()
-            x0, y0, x1, y1 = self.rectangle
-            return x0, h-y1, x1, h-y0
-
 
     def start_rectangle(self, func=None):
         self.rectangle = None
         self.rectangle_func = func
         self.setMouse(LEFT, self.mouse_rectangle)
-
+        if func is None:
+            func = self.finish_rectangle
+        self.signals.RECTANGLE.connect(func)
 
     def finish_rectangle(self):
         self.resetMouse(LEFT)
-        try:
-            self.rectangle_func(*self.rectangle)
-        except Exception:
-            pass
         self.update()
-
 
     def mouse_rectangle(self, x, y, action):
         """Process mouse events during interactive rectangle zooming.
@@ -672,23 +656,43 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             x1 = max(self.statex, x)
             y1 = max(self.statey, y)
             self.rectangle = x0, y0, x1, y1
-            self.finish_rectangle()
+            self.interaction_busy = False
+
+    def getRectangle(self, yup=True):
+        """Let the user pick a rectangle.
+
+        Returns: x0, y0, x1, y1 where x0<x1, y0<y1
+        If yup is False, y values are downwards
+        """
+        self.start_rectangle()
+        self.wait_interaction()
+        self.finish_rectangle()
+        if yup:
+            return self.rectangle
+        else:
+            h = self.height()
+            x0, y0, x1, y1 = self.rectangle
+            return x0, h-y1, x1, h-y0
+
+    def zoom_rectangle(self):
+        self.zoomRectangle(*self.getRectangle())
+
 
 ####################### INTERACTIVE PICKING ############################
 
 
-    def start_selection(self, mode, filter, pickable=None):
+    def start_selection(self, mode, tool, filter, pickable=None):
         """Start an interactive picking mode.
 
         If selection mode was already started, mode is disregarded and
-        this can be used to change the filter method.
+        this can be used to change the tool or filter.
         """
-        pf.debug("START SELECTION", pf.DEBUG.GUI)
-        pf.debug("Mode is %s" % self.pick_mode, pf.DEBUG.GUI)
+        if pf.debugon(pf.DEBUG.PICK):
+            print(f"PICK: Start selection {mode=}, {tool=}, {filter=}")
         if self.pick_mode is None:
-            self.setMouse(LEFT, self.mouse_pick)
-            self.setMouse(LEFT, self.mouse_pick, SHIFT)
-            self.setMouse(LEFT, self.mouse_pick, CTRL)
+            self.setMouse(LEFT, self.mouse_rectangle)
+            self.setMouse(LEFT, self.mouse_rectangle, SHIFT)
+            self.setMouse(LEFT, self.mouse_rectangle, CTRL)
             self.setMouse(RIGHT, self.emit_done)
             self.setMouse(RIGHT, self.emit_cancel, SHIFT)
             self.signals.DONE.connect(self.accept_selection)
@@ -696,7 +700,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.pick_mode = mode
             self.pickable = pickable
             self.selection_front = None
-
+        self.pick_tool = tool
         if filter == 'none':
             filter = None
         self.selection_filter = filter
@@ -704,23 +708,15 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.selection_front = None
         self.selection.clear()
         self.selection.setType(self.pick_mode)
-        pf.debug("START SELECTION DONE", pf.DEBUG.GUI)
-
-
-    def wait_interaction(self):
-        """Wait for the user to interactively make a selection."""
-        timer = QtCore.QThread
-        self.interaction_busy = True
-        while self.interaction_busy:
-            if self.events:
-                self.emit_events(self.events.pop(0))
-            timer.msleep(20)
-            pf.app.processEvents()
+        if pf.debugon(pf.DEBUG.PICK):
+            print(f"PICK started: {self.pick_mode=}, {self.selection}")
+        self.removeHighlight()
 
 
     def finish_selection(self):
         """End an interactive picking mode."""
-        pf.debug("FINISH SELECTION", pf.DEBUG.GUI)
+        if pf.debugon(pf.DEBUG.PICK):
+            print("Finish selection")
         self.resetMouse(LEFT)
         self.resetMouse(LEFT, SHIFT)
         self.resetMouse(LEFT, CTRL)
@@ -730,7 +726,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.signals.CANCEL.disconnect(self.cancel_selection)
         self.pick_mode = None
         self.pickable = None
-        pf.debug("FINISH SELECTION DONE", pf.DEBUG.GUI)
 
 
     def accept_selection(self, clear=False):
@@ -738,6 +733,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         If clear == True, the current selection is cleared.
         """
+        if pf.debugon(pf.DEBUG.PICK):
+            print("Accept selection")
         self.selection_accepted = True
         if clear:
             self.selection.clear()
@@ -752,13 +749,137 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
 
     def emit_events(self, events):
-        pf.logger.debug("sending events %s" % events)
+        #pf.logger.debug("sending events %s" % events)
         for event in events:
             pf.app.sendEvent(self, event)
 
 
-    def pick(self, mode='actor', oneshot=False, func=None, filter=None,
-             pickable=None, _rect=None, minobj=0):
+    def pick_pixels(self):
+        """Set the list of actor parts inside the pick_window.
+
+        This implements the 'pix' picking tool.
+        The picked object numbers are stored in self.picked.
+        """
+        if pf.debugon(pf.DEBUG.PICK):
+            print(f"PICK_PIXELS {self.pick_mode}")
+        # Allow a different pickable list than the pickable actors.
+        # This is used in the draw2d plugin.
+        if self.pickable is None:
+            pickable = [a for a in self.actors if a.pickable]
+        else:
+            pickable = self.pickable
+        self.closest_pick = None
+        self.picked = self.insideRect(self.rectangle, self.pick_mode)
+        if pf.debugon(pf.DEBUG.PICK):
+            print(f"self.picked={self.picked}")
+
+
+    def pick_parts(self, store_closest):
+        """Set the list of actor parts inside the pick_window.
+
+        This implements the 'any' and 'all' picking tool.
+        The picked object numbers are stored in self.picked.
+        If store_closest==True, the closest picked object is stored in
+        self.closest_pick as a tuple ([actor, object], distance)
+        """
+        if pf.debugon(pf.DEBUG.PICK):
+            print(f"PICK_PARTS {self.pick_mode=} "
+                  f"{self.pick_tool=} {store_closest=}")
+        # Allow a different pickable list than the pickable actors.
+        # This is used in the draw2d plugin.
+        if self.pickable is None:
+            pickable = [a for a in self.actors if a.pickable]
+        else:
+            pickable = self.pickable
+        self.picked = Collection(self.pick_mode)
+        self.closest_pick = None
+
+        x0, y0, x1, y1 = self.rectangle
+        x, y = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
+        w, h = x1 - x0, y1 - y0
+        if w <= 0 or h <= 0:
+            w, h = pf.cfg['draw/picksize']
+        vp = GL.glGetIntegerv(GL.GL_VIEWPORT)
+        self.pick_window = (x, y, w, h, vp)
+        if pf.debugon(pf.DEBUG.PICK):
+            print(f"{self.pick_window=}")
+        # Make sure we always return Actor index from self.actors
+        for i, a in enumerate(self.actors):
+            if a in pickable:
+                picked = a.inside(
+                    self.camera, rect=self.pick_window[:4], mode=self.pick_mode,
+                    sel=self.pick_tool, return_depth=store_closest)
+                if store_closest:
+                    picked, zdepth = picked
+                if self.pick_mode == 'actor':
+                    if picked:
+                        self.picked.add([i], key=-1)
+                else:
+                    self.picked.add(picked, key=i)
+
+                if store_closest and len(picked) > 0:
+                    w = zdepth.argmin()
+                    if self.closest_pick is None or zdepth[w] < self.closest_pick[1]:
+                        self.closest_pick = ([i, picked[w]], zdepth[w])
+
+
+    def modify_selection(self):
+        """Modify the current selection"""
+        if len(self.picked) == 0:  # nothing picked
+            if self.mod == _PICK_SET:
+                self.selection.set([])
+            return
+        if self.selection_filter is None:
+            if self.mod == _PICK_SET:
+                self.selection.set(self.picked)
+            elif self.mod == _PICK_ADD:
+                self.selection.add(self.picked)
+            elif self.mod == _PICK_REMOVE:
+                self.selection.remove(self.picked)
+        elif self.selection_filter == 'single':
+            if self.mod == _PICK_SET:
+                self.selection.set([self.closest_pick[0]])
+            elif self.mod == _PICK_ADD:
+                self.selection.add([self.closest_pick[0]])
+            elif self.mod == _PICK_REMOVE:
+                self.selection.remove([self.closest_pick[0]])
+        elif self.selection_filter == 'closest':
+            if self.selection_front is None or \
+                   self.mod == _PICK_SET or \
+                   (self.mod == _PICK_ADD and
+                    self.closest_pick[1] < self.selection_front[1]):
+                self.selection_front = self.closest_pick
+                self.selection.set([self.closest_pick[0]])
+        elif self.selection_filter == 'connected':
+            if self.selection_front is None or \
+                   self.mod == _PICK_SET or \
+                   len(self.selection) == 0:
+                self.selection_front = self.closest_pick
+                closest_actor, closest_elem = [
+                    int(i) for i in self.selection_front[0]]
+            elif self.mod == _PICK_ADD:
+                closest_elem = self.selection.get(closest_actor)[0]
+            if self.mod == _PICK_SET:
+                self.selection.set(self.picked)
+            elif self.mod == _PICK_ADD:
+                self.selection.add(self.picked)
+            elif self.mod == _PICK_REMOVE:
+                self.selection.remove(self.picked)
+            if self.mod == _PICK_SET or \
+                   self.mod == _PICK_ADD:
+                conn_elems = self.actors[closest_actor].object.connectedElements(
+                    closest_elem, self.selection.get(closest_actor))
+                self.selection.set(conn_elems, closest_actor)
+
+
+    @staticmethod
+    def modify_and_highlight(self):
+         self.modify_selection()
+         self.highlightSelection(self.selection)
+
+
+    def pick(self, mode='actor', tool='pix', oneshot=False, func=None,
+             filter=None, pickable=None, _rect=None, minobj=0):
         """Interactively pick objects from the viewport.
 
         Parameters
@@ -788,6 +909,9 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
               to the user, or to the already selected items.
               This filter only works when picking mode is 'element' and
               for Actors having a partitionByConnection method.
+        _rect: tuple
+            A tuple (x0, y0, x1, y1) speciying the rectangular part on the
+            canvas that will be picked. Allows simulated picking.
 
         Returns
         -------
@@ -805,73 +929,36 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         """
         self.setFocus()
         self.selection_canceled = False
-        self.start_selection(mode, filter, pickable)
+        self.start_selection(mode, tool, filter, pickable)
         self.events = []
         if _rect:
             self.events.extend(self.mouse_rect_pick_events(_rect))
         # filters that use self.closest_pick
-        # TODO: remove the numbers mode, or make it work
+        use_closest_pick =  ['single', 'closest']
         if self.pick_mode == 'element':
-            use_closest_pick =  ('single', 'closest', 'connected')
-        elif self.pick_mode != 'numbers':
-            use_closest_pick =  ('single', 'closest')
-        else:
-            use_closest_pick = ()
+            use_closest_pick.append('connected')
+        print(f"{func=}")
+        if not callable(func):
+            func = self.modify_and_highlight
+        print(f"{func=}")
         while not self.selection_canceled:
-            self.wait_interaction()
+            self.wait_interaction()  # wait for user to pick a rectangle
             if not self.selection_canceled:
-                # selection by mouse_picking
-                store_closest = self.selection_filter in use_closest_pick
-                self.pick_parts(store_closest)
-                if len(self.picked) > 0:
-                    if self.selection_filter is None:
-                        if self.mod == _PICK_SET:
-                            self.selection.set(self.picked)
-                        elif self.mod == _PICK_ADD:
-                            self.selection.add(self.picked)
-                        elif self.mod == _PICK_REMOVE:
-                            self.selection.remove(self.picked)
-                    elif self.selection_filter == 'single':
-                        if self.mod == _PICK_SET:
-                            self.selection.set([self.closest_pick[0]])
-                        elif self.mod == _PICK_ADD:
-                            self.selection.add([self.closest_pick[0]])
-                        elif self.mod == _PICK_REMOVE:
-                            self.selection.remove([self.closest_pick[0]])
-                    elif self.selection_filter == 'closest':
-                        if self.selection_front is None or \
-                               self.mod == _PICK_SET or \
-                               (self.mod == _PICK_ADD and self.closest_pick[1] < self.selection_front[1]):
-                            self.selection_front = self.closest_pick
-                            self.selection.set([self.closest_pick[0]])
-                    elif self.selection_filter == 'connected':
-                        if self.selection_front is None or \
-                               self.mod == _PICK_SET or \
-                               len(self.selection) == 0:
-                            self.selection_front = self.closest_pick
-                            closest_actor, closest_elem = [int(i) for i in self.selection_front[0]]
-                        elif self.mod == _PICK_ADD:
-                            closest_elem = self.selection.get(closest_actor)[0]
-                        if self.mod == _PICK_SET:
-                            self.selection.set(self.picked)
-                        elif self.mod == _PICK_ADD:
-                            self.selection.add(self.picked)
-                        elif self.mod == _PICK_REMOVE:
-                            self.selection.remove(self.picked)
-                        if self.mod == _PICK_SET or \
-                               self.mod == _PICK_ADD:
-                            conn_elems = self.actors[closest_actor].object.connectedElements(closest_elem, self.selection.get(closest_actor))
-                            self.selection.set(conn_elems, closest_actor)
-                elif self.mod == _PICK_SET:
-                    # Nothing picked and set mode:
-                    self.selection.set([])
-                if func:
-                    func(self, self.selection)
+                if pf.debugon(pf.DEBUG.PICK):
+                    print(f"{self.pick_tool=}, {self.rectangle=}")
+                if self.pick_tool == 'pix':
+                    self.pick_pixels()   # pick by pixels
+                else:
+                    store_closest = self.selection_filter in use_closest_pick
+                    self.pick_parts(store_closest)  # pick by points
+                func(self)
                 self.update()
+                # print(f"END: {self.selection_canceled=}")
+                # print(f"{oneshot=}, {minobj=}, {self.selection=}")
                 if oneshot or minobj > 0 and self.selection.total() >= minobj:
                     self.accept_selection()
-        if func and not self.selection_accepted:
-            func(self, self.selection)
+        # if func and not self.selection_accepted:
+        #     func(self, self.selection)
         self.finish_selection()
         return self.selection
 
@@ -1297,43 +1384,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         This is equivalent to pressing the ESC button."""
         if action == RELEASE:
             self.signals.CANCEL.emit()
-
-
-    def mouse_pick(self, x, y, action):
-        """Process mouse events during interactive picking.
-
-        On PRESS, record the mouse position.
-        On MOVE, create a rectangular picking window.
-        On RELEASE, pick the objects inside the rectangle.
-        """
-        if action == PRESS:
-            self.makeCurrent()
-            self.update()
-            self.begin_2D_drawing()
-            GL.glEnable(GL.GL_COLOR_LOGIC_OP)
-            GL.glLogicOp(GL.GL_INVERT)
-            self.draw_state_rect(x, y)
-            self.swapBuffers()
-
-        elif action == MOVE:
-            self.draw_state_rect(*self.state)
-            self.draw_state_rect(x, y)
-            self.swapBuffers()
-
-        elif action == RELEASE:
-            self.draw_state_rect(*self.state)  # Remove old rectangle
-            self.swapBuffers()
-            GL.glDisable(GL.GL_COLOR_LOGIC_OP)
-            self.end_2D_drawing()
-
-            x, y = (x+self.statex)/2., (y+self.statey)/2.
-            w, h = abs(x-self.statex)*2., abs(y-self.statey)*2.
-            if w <= 0 or h <= 0:
-               w, h = pf.cfg['draw/picksize']
-            vp = GL.glGetIntegerv(GL.GL_VIEWPORT)
-            self.pick_window = (x, y, w, h, vp)
-            self.interaction_busy = False
-
 
     def draw_state_line(self, x, y):
         """Store the pos and draw a line to it."""

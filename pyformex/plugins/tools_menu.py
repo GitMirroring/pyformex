@@ -36,6 +36,7 @@ from pyformex import utils
 from pyformex import colors
 from pyformex.gui import menu
 from pyformex.plugins import objects
+from pyformex.plugins import tools
 
 from pyformex.trisurface import TriSurface
 from pyformex.geomtools import rotationAngle
@@ -179,45 +180,19 @@ selection = None
 
 def set_selection(obj_type, **kargs):
     global selection
-    selection = None
     selection = pick(obj_type, **kargs)
-    print(selection)
+    print("selection:", selection)
 
-def pick_enhanced():
-    global selection
-    selection = pf.canvas.insideRect()
-    pf.canvas.highlightElements(selection)
-    print(selection)
+def print_report(sel):
+    print(tools.report(sel))
 
+def report_func(self):
+    self.removeHighlight()
+    self.highlightSelection(self.picked)
+    print_report(self.picked)
 
-def query(mode):
-    set_selection(mode)
-    print(report(selection))
-
-def pick_actors():
-    set_selection('actor')
-def pick_elements():
-    print(_drawables.names)
-    set_selection('element')
-def pick_points(**kargs):
-    set_selection('point',  **kargs)
-def pick_edges():
-    set_selection('edge')
-def pick_props():
-    set_selection('prop')
-
-# GDS: the query_actors should be more interactive, like query_distances
-def query_actors():
-    query('actor')
-# GDS: the query_elements should be more interactive, like query_distances
-def query_elements():
-    query('element')
-# GDS: the query_points should be more interactive, like query_distances
-def query_points():
-    query('point')
-# GDS: what is query_edges suppose to return? The 2 points of an edge and the element?
-def query_edges():
-    query('edge')
+def query(obj_type, **kargs):
+    pick(obj_type, func=report_func, **kargs)
 
 
 ##################### operations on picked objects #####################
@@ -226,7 +201,15 @@ def report_selection():
     if selection is None:
         warning("You need to pick something first.")
         return
-    print(report(selection))
+    print_report(selection)
+
+
+def remove_selection(K=None):
+    if K is None:
+        K = selection
+    if K.obj_type == 'actor':
+        remove = [pf.canvas.scene.actors[i] for i in K[-1]]
+        pf.canvas.removeAny(remove)
 
 
 def edit_points(K):
@@ -336,7 +319,7 @@ def grow_selection():
     if res:
         growCollection(selection, **res)
     print(selection)
-    pf.canvas.highlightElements(selection)
+    pf.canvas.highlightSelection(selection)
 
 
 def partition_selection():
@@ -352,7 +335,7 @@ def partition_selection():
             warning("Currently I can only partition TriSurfaces.")
             return
     partitionCollection(selection)
-    pf.canvas.highlightPartitions(selection)
+    pf.canvas.highlightSelection(selection)
 
 
 def get_partition():
@@ -368,7 +351,7 @@ def get_partition():
     if res:
         prop = res['property']
         getPartition(selection, prop)
-        pf.canvas.highlightPartitions(selection)
+        pf.canvas.highlightSelection(selection)
 
 
 def export_selection():
@@ -1352,16 +1335,16 @@ def create_menu(before='help'):
         ("Show an Image file as Formex", showImage3D),
         ("---", None),
         ('Pick', [
-            ("Actors", pick_actors),
-            ("Elements", pick_elements),
-            ("Points", pick_points),
-            ("Edges", pick_edges),
-            ("Props", pick_props),
+            ("Actors", set_selection, {'data': 'actor'}),
+            ("Elements", set_selection, {'data': 'element'}),
+            ("Points", set_selection, {'data': 'point'}),
+            # ("Edges", pick_edges),
+            # ("Props", pick_props),
             ]),
-        ('New experimental pick', pick_enhanced),
         ('With picked', [
             ('Create Report', report_selection),
             ('Set Property', setprop_selection),
+            ('Remove', remove_selection),
             ('Grow', grow_selection),
             ('Partition', partition_selection),
             ('Get Partition', get_partition),
@@ -1375,10 +1358,10 @@ def create_menu(before='help'):
         ("Remove Highlights", removeHighlight),
         ("---", None),
         ('Query', [
-            ('Actors', query_actors),
-            ('Elements', query_elements),
-            ('Points', query_points),
-            ('Edges', query_edges),
+            ('Actors', query, {'data': 'actor'}),
+            ('Elements', query, {'data': 'element'}),
+            ('Points', query, {'data': 'point'}),
+#            ('Edges', query_edges),
             ('Distances', query_distances),
             ('Angle', query_angle),
             ('Point 2D', query_point2D),

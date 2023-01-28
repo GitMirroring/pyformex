@@ -1599,10 +1599,9 @@ class Path(str):
 
 
 if __name__ == "__main__":
-
     import doctest
     failures, tests = doctest.testmod(
         optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
-    print(f"Testing path.py: Tests: {tests}; Failures: {failures}")
+    print(f"{__file__}: Tests: {tests}; Failures: {failures}")
 
 # End
