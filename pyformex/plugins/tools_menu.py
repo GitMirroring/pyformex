@@ -35,6 +35,7 @@ from pyformex import arraytools as at
 from pyformex import utils
 from pyformex import colors
 from pyformex.gui import menu
+from pyformex.gui import toolbar
 from pyformex.plugins import objects
 from pyformex.plugins import tools
 
@@ -183,17 +184,6 @@ def set_selection(obj_type, **kargs):
     selection = pick(obj_type, **kargs)
     print("selection:", selection)
 
-def print_report(sel):
-    print(tools.report(sel))
-
-def report_func(self):
-    self.removeHighlight()
-    self.highlightSelection(self.picked)
-    print_report(self.picked)
-
-def query(obj_type, **kargs):
-    pick(obj_type, func=report_func, **kargs)
-
 
 ##################### operations on picked objects #####################
 
@@ -201,7 +191,7 @@ def report_selection():
     if selection is None:
         warning("You need to pick something first.")
         return
-    print_report(selection)
+    print(tools.report(selection))
 
 
 def remove_selection(K=None):
@@ -1358,9 +1348,9 @@ def create_menu(before='help'):
         ("Remove Highlights", removeHighlight),
         ("---", None),
         ('Query', [
-            ('Actors', query, {'data': 'actor'}),
-            ('Elements', query, {'data': 'element'}),
-            ('Points', query, {'data': 'point'}),
+            ('Actors', toolbar.query, {'data': 'actor'}),
+            ('Elements', toolbar.query, {'data': 'element'}),
+            ('Points', toolbar.query, {'data': 'point'}),
 #            ('Edges', query_edges),
             ('Distances', query_distances),
             ('Angle', query_angle),

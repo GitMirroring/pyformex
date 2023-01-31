@@ -377,7 +377,7 @@ MenuData = ('Help',[
     ('Index', (_L, 'genindex.html')),
     ('Search in index', searchIndex),
     ('Search in source', searchText),
-    ('Current Application', draw.showDoc),
+    ('About Current Application', draw.showDoc),
     ('---', None),
     ('Readme', (_F, docdir / 'README.rst')),
     ('ReleaseNotes', (_F, docdir / 'ReleaseNotes')),

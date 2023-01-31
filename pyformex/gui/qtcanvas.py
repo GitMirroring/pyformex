@@ -121,64 +121,78 @@ _PICK_REMOVE = modifierFlag(pf.cfg['gui/mouse_mod_remove'])
 
 ################# Canvas Mouse Event Handler #########################
 
-class CursorShapeHandler():
-    """A class for handling the mouse cursor shape on the Canvas.
 
-    """
-    cursor_shape = {'default': QtCore.Qt.ArrowCursor,
-                     'pick': QtCore.Qt.CrossCursor,
-                     'busy': QtCore.Qt.BusyCursor,
-                     }
-
-    def __init__(self, widget):
-        """Create a CursorHandler for the specified widget."""
-        self.widget = widget
-
-    def setCursorShape(self, shape):
-        """Set the cursor shape to shape"""
-        if shape not in QtCanvas.cursor_shape:
-            shape = 'default'
-        self.setCursor(QtCanvas.cursor_shape[shape])
+def custom_cursor(base):
+    cbfile = pf.cfg['icondir'] / base + '-cb.xpm'
+    cmfile = pf.cfg['icondir'] / base + '-cm.xpm'
+    cb = QtGui.QPixmap(cbfile)
+    cm = QtGui.QPixmap(cmfile)
+    return QtGui.QCursor(cb, cm)
 
 
-    def setCursorShapeFromFunc(self, func):
-        """Set the cursor shape to shape"""
-        if func in [self.mouse_rectangle]:
-            shape = 'pick'
-        else:
-            shape = 'default'
-        self.setCursorShape(shape)
+# class CursorShapeHandler():
+#     """A class for handling the mouse cursor shape on the Canvas.
+
+#     """
+#     cursor_shape = {'default': QtCore.Qt.ArrowCursor,
+#                     'pick': QtCore.Qt.CrossCursor,
+#                     'busy': QtCore.Qt.BusyCursor,
+#                     }
+#     custom_cursors = ['mouse-pick']
+
+#     def __init__(self, widget):
+#         """Create a CursorHandler for the specified widget."""
+#         self.widget = widget
+
+#     def setCursorShape(self, shape):
+#         """Set the cursor shape to shape"""
+#         if shape in custom_cursors:
+#             cursor = custom_cursor(shape),
+#         else:
+#             if shape not in QtCanvas.cursor_shape:
+#                 shape = 'default'
+#             cursor = QtCanvas.cursor_shape[shape]
+#         self.setCursor(cursor)
 
 
-class CanvasMouseHandler():
-    """A class for handling the mouse events on the Canvas.
-
-    """
-    def setMouse(self, button, func, mod=NONE):
-        pf.debug(button, mod, pf.DEBUG.MOUSE)
-        self.mousefncsaved[mod][button].append(self.mousefnc[mod][button])
-        self.mousefnc[mod][button] = func
-        self.setCursorShapeFromFunc(func)
-        pf.debug("MOUSE %s" % func, pf.DEBUG.MOUSE)
-        pf.debug("MOUSE SAVED %s" % self.mousefncsaved[mod][button], pf.DEBUG.MOUSE)
+#     def setCursorShapeFromFunc(self, func):
+#         """Set the cursor shape to shape"""
+#         if func in [self.mouse_rectangle]:
+#             shape = 'mouse-pick'
+#         else:
+#             shape = 'default'
+#         self.setCursorShape(shape)
 
 
-    def resetMouse(self, button, mod=NONE):
-        pf.debug("MOUSE SAVED %s" % self.mousefncsaved[mod][button], pf.DEBUG.MOUSE)
-        try:
-            func = self.mousefncsaved[mod][button].pop()
-        except Exception:
-            pf.debug("AAAAAHHH, COULD NOT POP", pf.DEBUG.MOUSE)
-            func = None
-        self.mousefnc[mod][button] = func
-        self.setCursorShapeFromFunc(func)
-        pf.debug("RESETMOUSE %s" % func, pf.DEBUG.MOUSE)
-        pf.debug("MOUSE SAVED %s" % self.mousefncsaved[mod][button], pf.DEBUG.MOUSE)
+# class CanvasMouseHandler():
+#     """A class for handling the mouse events on the Canvas.
+
+#     """
+#     def setMouse(self, button, func, mod=NONE):
+#         pf.debug(button, mod, pf.DEBUG.MOUSE)
+#         self.mousefncsaved[mod][button].append(self.mousefnc[mod][button])
+#         self.mousefnc[mod][button] = func
+#         self.setCursorShapeFromFunc(func)
+#         pf.debug("MOUSE %s" % func, pf.DEBUG.MOUSE)
+#         pf.debug("MOUSE SAVED %s" % self.mousefncsaved[mod][button], pf.DEBUG.MOUSE)
 
 
-    def getMouseFunc(self):
-        """Return the mouse function bound to self.button and self.mod"""
-        return self.mousefnc.get(int(self.mod), {}).get(self.button, None)
+#     def resetMouse(self, button, mod=NONE):
+#         pf.debug("MOUSE SAVED %s" % self.mousefncsaved[mod][button], pf.DEBUG.MOUSE)
+#         try:
+#             func = self.mousefncsaved[mod][button].pop()
+#         except Exception:
+#             pf.debug("AAAAAHHH, COULD NOT POP", pf.DEBUG.MOUSE)
+#             func = None
+#         self.mousefnc[mod][button] = func
+#         self.setCursorShapeFromFunc(func)
+#         pf.debug("RESETMOUSE %s" % func, pf.DEBUG.MOUSE)
+#         pf.debug("MOUSE SAVED %s" % self.mousefncsaved[mod][button], pf.DEBUG.MOUSE)
+
+
+#     def getMouseFunc(self):
+#         """Return the mouse function bound to self.button and self.mod"""
+#         return self.mousefnc.get(int(self.mod), {}).get(self.button, None)
 
 
 
@@ -203,10 +217,11 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     _exclude_members_ = ['Communicate']
 
     cursor_shape = {'default': QtCore.Qt.ArrowCursor,
-                     'pick': QtCore.Qt.CrossCursor,
-                     'draw': QtCore.Qt.CrossCursor,
-                     'busy': QtCore.Qt.BusyCursor,
-                     }
+                    'cross': QtCore.Qt.CrossCursor,
+                    'draw': QtCore.Qt.CrossCursor,
+                    'busy': QtCore.Qt.BusyCursor,
+                    }
+    custom_cursor_shape = {'pick': 'mouse-pick'}
 
     selection_filters = ['none', 'single', 'closest', 'connected']
 
@@ -228,7 +243,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         # Define our private signals
         self.signals = self.Communicate()
         self.setMinimumSize(32, 32)
-        self.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.MinimumExpanding)
+        self.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding,
+                           QtWidgets.QSizePolicy.MinimumExpanding)
         self.setFocusPolicy(QtCore.Qt.StrongFocus)
         canvas.Canvas.__init__(self, **kargs)
         self.setCursorShape('default')
@@ -366,8 +382,11 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         if resize:
             wc, hc = w, h
             w, h = self.saneSize(*resize)
-        vcanvas = QtOpenGL.QGLFramebufferObject(w, h, QtOpenGL.QGLFramebufferObject.Depth)
-        #vcanvas = QtGui.QOpenGLFramebufferObject(w, h, QtGui.QOpenGLFramebufferObject.Depth)
+        vcanvas = QtOpenGL.QGLFramebufferObject(
+            w, h, QtOpenGL.QGLFramebufferObject.Depth)
+        # With new FrameBufferObject
+        # vcanvas = QtGui.QOpenGLFramebufferObject(
+        #     w, h, QtGui.QOpenGLFramebufferObject.Depth)
         #print("IMAGE", vcanvas.attachment())
         vcanvas.bind()
         if resize:
@@ -539,16 +558,19 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
     def setCursorShape(self, shape):
         """Set the cursor shape to shape"""
-        if shape not in QtCanvas.cursor_shape:
-            shape = 'default'
-        #self.setCursor(QtGui.QCursor(QtCanvas.cursor_shape[shape]))
-        self.setCursor(QtCanvas.cursor_shape[shape])
+        if shape in QtCanvas.custom_cursor_shape:
+            cursor = custom_cursor(QtCanvas.custom_cursor_shape[shape])
+        else:
+            if shape not in QtCanvas.cursor_shape:
+                shape = 'default'
+            cursor = QtCanvas.cursor_shape[shape]
+        self.setCursor(cursor)
 
 
     def setCursorShapeFromFunc(self, func):
         """Set the cursor shape to shape"""
         if func in [self.mouse_rectangle]:
-            shape = 'pick'
+            shape = 'pick' if self.pick_mode == 'point' else 'cross'
         elif func == self.mouse_draw:
             shape = 'draw'
         else:
@@ -589,6 +611,11 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         x = 0 if x < 0 else w if x > w else x
         y = 0 if y < 0 else h if y > h else y
         return x, y
+
+    def draw_state_line(self, x, y):
+        """Store the pos and draw a rectangle to it."""
+        self.state = self.clip_coords(x, y)
+        canvas.drawLine(self.statex, self.statey, *self.state)
 
     def draw_state_rect(self, x, y):
         """Store the pos and draw a rectangle to it."""
@@ -690,6 +717,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         if pf.debugon(pf.DEBUG.PICK):
             print(f"PICK: Start selection {mode=}, {tool=}, {filter=}")
         if self.pick_mode is None:
+            self.pick_mode = mode
             self.setMouse(LEFT, self.mouse_rectangle)
             self.setMouse(LEFT, self.mouse_rectangle, SHIFT)
             self.setMouse(LEFT, self.mouse_rectangle, CTRL)
@@ -697,7 +725,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.setMouse(RIGHT, self.emit_cancel, SHIFT)
             self.signals.DONE.connect(self.accept_selection)
             self.signals.CANCEL.connect(self.cancel_selection)
-            self.pick_mode = mode
             self.pickable = pickable
             self.selection_front = None
         self.pick_tool = tool
@@ -793,13 +820,14 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             pickable = self.pickable
         self.picked = Collection(self.pick_mode)
         self.closest_pick = None
-
         x0, y0, x1, y1 = self.rectangle
+        print(f"{self.rectangle=}")
         x, y = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
         w, h = x1 - x0, y1 - y0
-        if w <= 0 or h <= 0:
+        if w <= 1 or h <= 1:
             w, h = pf.cfg['draw/picksize']
         vp = GL.glGetIntegerv(GL.GL_VIEWPORT)
+        print("pick window ",x,y,w,h)
         self.pick_window = (x, y, w, h, vp)
         if pf.debugon(pf.DEBUG.PICK):
             print(f"{self.pick_window=}")
@@ -937,10 +965,10 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         use_closest_pick =  ['single', 'closest']
         if self.pick_mode == 'element':
             use_closest_pick.append('connected')
-        print(f"{func=}")
+        #print(f"{func=}")
         if not callable(func):
             func = self.modify_and_highlight
-        print(f"{func=}")
+        #print(f"{func=}")
         while not self.selection_canceled:
             self.wait_interaction()  # wait for user to pick a rectangle
             if not self.selection_canceled:

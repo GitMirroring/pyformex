@@ -69,6 +69,16 @@ def drawLine(x1, y1, x2, y2):
     GL.glEnd()
 
 
+def drawRect(x1, y1, x2, y2):
+    """Draw the circumference of a rectangle."""
+    GL.glBegin(GL.GL_LINE_LOOP)
+    GL.glVertex2f(x1, y1)
+    GL.glVertex2f(x1, y2)
+    GL.glVertex2f(x2, y2)
+    GL.glVertex2f(x2, y1)
+    GL.glEnd()
+
+
 def drawGrid(x1, y1, x2, y2, nx, ny):
     """Draw a rectangular grid of lines
 
@@ -101,22 +111,6 @@ def drawGrid(x1, y1, x2, y2, nx, ny):
         GL.glVertex2f(x1, y)
         GL.glVertex2f(x2, y)
     GL.glEnd()
-
-
-def drawRect(x1, y1, x2, y2):
-    """Draw the circumference of a rectangle."""
-    GL.glBegin(GL.GL_LINES)
-#    GL.glBegin(GL.GL_LINE_LOOP)
-    GL.glVertex2f(x1, y1)
-    GL.glVertex2f(x1, y2)
-    GL.glVertex2f(x1, y2)
-    GL.glVertex2f(x2, y2)
-    GL.glVertex2f(x2, y2)
-    GL.glVertex2f(x2, y1)
-    GL.glVertex2f(x2, y1)
-    GL.glVertex2f(x1, y1)
-    GL.glEnd()
-    GL.glFlush()
 
 
 #############################################################################
@@ -179,7 +173,6 @@ class Canvas():
         self.setRenderMode(pf.cfg['draw/rendermode'])
         self.picking = False
         self.resetLighting()
-        self.cursor = None
         self._focus = None
         self.focus = False
         self.state = (0,0)
@@ -1041,24 +1034,6 @@ class Canvas():
         if self._focus:
             self.removeAny(self._focus)
             self._focus = None
-
-
-    def draw_cursor(self, x, y):
-        """draw the cursor"""
-        if self.cursor:
-            self.removeAny(self.cursor)
-        w, h = pf.cfg['draw/picksize']
-        col = pf.cfg['pick/color']
-        self.cursor = Grid2D(x-w/2, y-h/2, x+w/2, y+h/2, color=col, linewidth=1)
-        self.addAny(self.cursor)
-
-
-    def draw_rectangle(self, x, y):
-        if self.cursor:
-            self.removeAny(self.cursor)
-        col = pf.cfg['pick/color']
-        self.cursor = Grid2D(self.statex, self.statey, x, y, color=col, linewidth=1)
-        self.addAny(self.cursor)
 
 
     def highlightSelection(self, K):

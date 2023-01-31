@@ -122,7 +122,7 @@ def saneColor(color=None):
         return None
 
     color = np.asarray(color)
-    if color.dtype.kind == 'i':
+    if color.dtype.kind in 'iu':
         raise ValueError("integer input is no longer accepted")
         # We have a color index: convert to int32
         return color.astype(np.int32)
@@ -239,7 +239,9 @@ def saneColorSet(color=None, colormap=None, *, shape=(1,)):
         if colormap is None:
             # we need a color map: use the default
             colormap = pf.canvas.settings.colormap
+        #print(f"{colormap.shape=}")
         colormap = saneColor(colormap)
+        #print(f"{colormap.shape=}")
         ncolors = color.max() + 1
         colormap = at.resizeArray(colormap, (ncolors, colormap.shape[1]))
         if color.ndim == 0:

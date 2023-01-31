@@ -3726,6 +3726,19 @@ class TextBox(QtWidgets.QDialog):
     def updateText(self, text, format=''):
         self._t.setText(utils.convertText(text, format))
 
+###################### Dropdown Tool Button ########################
+
+class DropDownToolButton(QtWidgets.QToolButton):
+    def __init__(self, parent=None):
+        super().__init__(parent=parent)
+        self.setPopupMode(QtWidgets.QToolButton.MenuButtonPopup)
+        self.triggered.connect(self.setDefaultAction)
+        # TODO: setting the default in the toolbutton only happens
+        #       after executing the function connected to the selected
+        #       item. It would be better to set it before by creating
+        #       a wrapper function that sets it and then executes the item.
+        #       The item's function should then be disconnected.
+
 
 ############################# Coords box ###########################
 

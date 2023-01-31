@@ -33,11 +33,184 @@ import pyformex as pf
 from pyformex import utils
 from pyformex.gui import QtGui, QPixmap
 from pyformex.gui import widgets
+from pyformex.gui import draw
+
+
+############################## functions for the pick button ############
+
+
+def pick(mode='element', *, tool='pix', filter=None, oneshot=False, func=None,
+         pickable=None, prompt=None, _rect=None, minobj=0, repeat=None):
+    """Enter interactive picking mode and return selection.
+
+    See :func:`canvas.Canvas.pick` for more details.
+    This function differs in that it provides default highlighting
+    during the picking operation and OK/Cancel buttons to stop
+    the picking operation.
+
+    Parameters
+    ----------
+    mode: str
+        Defines what to pick : one of 'actor', 'element', 'face',
+        'edge', 'point' or 'prop'.
+        'actor' picks complete actors. 'element' picks elements from one or
+        more actor(s). 'face' and 'edge' pick faces, resp. edges of elements
+        (only available for Mesh objects). 'point' picks points of Formices
+        or nodes of Meshes. 'prop' is like 'element', but returns the property
+        numbers of the picked elements instead of the element numbers.
+    tool: str
+        Defines what picking tool to use. One of 'pix', 'any' or 'all'.
+        With 'pix' items are picked if they have any visible pixels in the
+        pick rectangle. With 'any', items are picked if any of their points
+        are inside the pick rectangle. With 'all', items are picked if all
+        their points are inside the rectangle.
+    filter: str
+        The picking filter that is activated on entering the pick mode.
+        It should be one of the Canvas.selection_filters: 'none', 'single',
+        'closest', 'connected'.
+        The active filter can be changed from a combobox in the statusbar.
+        The available filters depend on the picking tool.
+    oneshot: bool.
+        If True, the function returns as soon as the user ends
+        a picking operation. The default is to let the user
+        modify his selection and to return only after an explicit
+        cancel (ESC or right mouse button).
+    func: callable, optional
+        If specified, this function will be called after each
+        atomic pick operation. The Collection with the currently selected
+        objects is passed as an argument. This can e.g. be used to highlight
+        the selected objects during picking.
+    pickable: list of Actors, optional
+        List of Actors from which can be picked. The default is to use
+        a list with all Actors having the pickable=True attribute (which is
+        the default for newly constructed Actors).
+    prompt: str
+        The text printed to prompt the user to start picking. If None,
+        a default prompt is printed. Specify an empty string to avoid printing
+        a prompt.
+    minobj: int
+
+    Returns
+    -------
+    Collection
+        A (possibly empty) Collection with the picked items.
+        After return, the value of the pf.canvas.selection_accepted variable
+        can be tested to find how the picking operation was exited:
+        True means accepted (right mouse click, ENTER key, or OK button),
+        False means canceled (ESC key, or Cancel button). In the latter case,
+        the returned Collection is always empty.
+    """
+    # if mode == 'prop':
+    #     return pickProps(filter, oneshot, func, pickable, prompt)
+
+    # pix tool currently only picks actors or elements
+    if tool == 'pix' and mode not in ['actor', 'element']:
+        tool = 'any'
+
+    def _tool_filter_choices(tool):
+        """Return the possible selection filters for the tool"""
+        if tool == 'pix':
+            filters = [pf.canvas.selection_filters[i] for i in [0]]
+        else:
+            if mode == 'element':
+                filters = pf.canvas.selection_filters
+            else:
+                filters = pf.canvas.selection_filters[:3]
+        return filters
+
+    def _set_selection_filter(item):
+        """Set the selection filter mode
+
+        This function is used to change the selection filter from the
+        selection InputCombo widget.
+        s is one of the strings in selection_filters.
+        """
+        s = item.value()
+        if pf.canvas.pick_mode is not None and s in pf.canvas.selection_filters:
+            # filter changed during picking: restart
+            pf.canvas.start_selection(None, pf.canvas.pick_tool, s)
+
+    def _set_pick_tool(item):
+        """Set the value of the pick tool (first 3 chars)"""
+        nonlocal filters, filter_combo, tool
+        pf.canvas.pick_tool = item.value()[:3].lower()
+        filters = _tool_filter_choices(tool)
+        print("CHANGE FILTERS",tool,filters)
+        filter_combo.setChoices(filters)
+        filter_combo.setValue(filters[0])
+
+    if pf.canvas.pick_mode is not None:
+        draw.warning("You need to finish the previous picking operation first!")
+        return
+
+    if mode not in pf.canvas.pick_modes:
+        draw.warning(f"Invalid picking {mode=}. "
+                     f"Expected one of {pf.canvas.pick_modes=}")
+        return
+
+    pick_buttons = widgets.ButtonBox('Selection:', [
+        ('Cancel', pf.canvas.cancel_selection),
+        ('OK', pf.canvas.accept_selection)])
+
+    filters = _tool_filter_choices(tool)
+    filter_combo = widgets.InputCombo(
+        'Filter:', None, choices=filters, func=_set_selection_filter)
+    if filter is not None and filter in filters:
+        filter_combo.setValue(filter)
+
+    if mode == 'point':
+        tool_button = None
+    else:
+        # allow tool switching
+        pick_tools = {'pix': 'Pixels', 'any': 'Any Point', 'all': 'All Points'}
+        txt = pick_tools[tool]
+        tool_button = widgets.InputCombo(
+            'Pick by ', txt, choices=list(pick_tools.values()),
+            func=_set_pick_tool)
+
+    #if func is None:
+    #    func = pf.canvas.modify_and_highlight
+
+    if prompt is None:
+        prompt = f"Pick: Mode {mode}; Tool {tool}; Filter {filter}"
+    if prompt:
+        print(prompt)
+
+    pf.GUI.statusbar.addWidget(pick_buttons)
+    pf.GUI.statusbar.addWidget(filter_combo)
+    if tool_button:
+        pf.GUI.statusbar.addWidget(tool_button)
+    try:
+        if pf.debugon(pf.DEBUG.PICK):
+            print(f"PICK {mode=}, {tool=}, {func=}, {filter=}, "
+                  f"{pickable=}, {_rect=}, {minobj=}")
+        if callable(repeat):
+            count = 10
+        else:
+            count = 1
+        while count > 0:
+            count -= 1
+            sel = pf.canvas.pick(mode, tool, oneshot, func,
+                                 filter, pickable, _rect, minobj)
+            if not sel:
+                break
+            if callable(repeat):
+                repeat(sel)
+    finally:
+        # cleanup
+        if pf.canvas.pick_mode is not None:
+            pf.canvas.finish_selection()
+        pf.GUI.statusbar.removeWidget(pick_buttons)
+        pf.GUI.statusbar.removeWidget(filter_combo)
+        if tool_button:
+            pf.GUI.statusbar.removeWidget(tool_button)
+    return sel
 
 
 ################### General Button Functions ###########
 
-def addButton(toolbar, tooltip, icon, func, repeat=False, toggle=False, checked=False, icon0=None, enabled=True):
+def addButton(toolbar, tooltip, icon, func, repeat=False, toggle=False,
+              checked=False, icon0=None, enabled=True):
     """Add a button to a toolbar.
 
     - `toolbar`: the toolbar where the button will be added
@@ -74,8 +247,17 @@ def addButton(toolbar, tooltip, icon, func, repeat=False, toggle=False, checked=
         b.setChecked(checked)
 
     b.setToolTip(tooltip)
-
     return b
+
+
+def addDropDown(toolbar, title, items, default):
+    """Add a drop-down button to the toolbar"""
+    from pyformex.gui import menu
+    but = widgets.DropDownToolButton(parent=toolbar)
+    menu = menu.Menu(title, parent=toolbar, items=items)
+    but.setMenu(menu)
+    but.setDefaultAction(menu.action(default))
+    toolbar.addWidget(but)
 
 
 def removeButton(toolbar, button):
@@ -84,6 +266,35 @@ def removeButton(toolbar, button):
 
 
 ################### Script action toolbar ###########
+
+pickmenudata = {
+    'title': 'Pick tools',
+    'items' : [
+        ('Pick point', pick, {'data':'point', 'icon':'pick-point'}),
+        ('Pick element', pick, {'data':'element', 'icon':'pick-element'}),
+        ('Pick actor', pick, {'data':'actor', 'icon':'pick-actor'}),
+    ],
+    'default': 'Pick element',
+}
+
+def report_func(self):
+    from pyformex.plugins import tools
+    self.removeHighlight()
+    self.highlightSelection(self.picked)
+    print(tools.report(self.picked))
+
+def query(obj_type, **kargs):
+    pick(obj_type, func=report_func, **kargs)
+
+querymenudata = {
+    'title': 'Query tools',
+    'items' : [
+        ('Query point', query, {'data':'point', 'icon':'query-point'}),
+        ('Query element', query, {'data':'element', 'icon':'query-element'}),
+        ('Query actor', query, {'data':'actor', 'icon':'query-actor'}),
+    ],
+    'default': 'Query element',
+}
 
 
 def addActionButtons(toolbar):
@@ -98,14 +309,19 @@ def addActionButtons(toolbar):
         ("Continue", "ff", draw.fforward, False),
         ("Stop", "stop", draw.raiseExit, False),
         ("Edit", "pencil", File.editApp, False),
-        ("Info", "info", draw.showDoc, False),
-        ("Pick", "pick", draw.pick, True),
+#        ("Info", "info", draw.showDoc, False),
+        ("Query", "query", querymenudata, True),
+        ("Pick", "pick", pickmenudata, True),
         ]
     # Filter configured buttons
     show_buttons = pf.cfg['gui/actionbuttons']
     show_buttons = [b for b in avail_buttons if b[0].lower() in show_buttons]
     for name, icon, func, enabled in show_buttons:
-        action[name] = addButton(toolbar, name, icon, func, enabled=enabled)
+        if callable(func):
+            b = addButton(toolbar, name, icon, func, enabled=enabled)
+        elif isinstance(func, dict):
+            b = addDropDown(toolbar, **func)
+        action[name] = b
     return action
 
 

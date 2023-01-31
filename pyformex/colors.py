@@ -159,6 +159,7 @@ def GLcolor(color):
     col = np.atleast_1d(col)
     if col.dtype.kind in 'ui':
         col = col / 255
+        # print(f"{col=}\n{col.dtype=}")
     if col.dtype.kind == 'f' and col.size == 3:
         return tuple(col)
     else:

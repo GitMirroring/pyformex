@@ -180,8 +180,8 @@ modebar = 'top'       # add rendemode toolbar to top toolbar space
 viewbar = 'left'      # add views toolbar to left toolbar space
 
 # Default action buttons for current app
-all_actionbuttons = ['play', 'rerun', 'step', 'continue', 'stop', 'edit', 'info', 'pick']
-actionbuttons = ['play', 'rerun', 'continue', 'edit', 'info', 'pick']
+all_actionbuttons = ['play', 'rerun', 'continue', 'stop', 'edit', 'query', 'pick']
+actionbuttons = ['play', 'rerun', 'continue', 'edit', 'query', 'pick']
 
 wirebutton = True    # add wire button to toolbar
 transbutton = True   # add transparency button to toolbar
@@ -295,7 +295,7 @@ localaxes = True     # by default, buttons rotate/pan in local axes
 quadline = ['line3']
 quadsurf = []  # [ 'quad8', 'quad9', 'hex20' ]
 avgnormalsize = '_auto_'
-picksize=(1, 1)  # minimum size of the pick window
+picksize = (8, 8)  # minimum size of the point pick window
 picktool='pix'     # options are 'pix', 'any', 'all'
 disable_depth_test = False
 
