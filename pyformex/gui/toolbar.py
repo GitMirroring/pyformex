@@ -265,17 +265,16 @@ def removeButton(toolbar, button):
     toolbar.removeAction(button)
 
 
-################### Script action toolbar ###########
+################### Main toolbar ###########
 
-pickmenudata = {
-    'title': 'Pick tools',
-    'items' : [
-        ('Pick point', pick, {'data':'point', 'icon':'pick-point'}),
-        ('Pick element', pick, {'data':'element', 'icon':'pick-element'}),
-        ('Pick actor', pick, {'data':'actor', 'icon':'pick-actor'}),
-    ],
-    'default': 'Pick element',
-}
+def picksel(obj_type, **kargs):
+    """Pick and set selection for tools menu"""
+    # TODO: this could instead use a func that pops up a
+    # selection of possible things to do with the selection
+    from pyformex.plugins import tools_menu
+    sel = pick(obj_type, **kargs)
+    tools_menu.selection = sel
+
 
 def report_func(self):
     from pyformex.plugins import tools
@@ -283,8 +282,20 @@ def report_func(self):
     self.highlightSelection(self.picked)
     print(tools.report(self.picked))
 
+
 def query(obj_type, **kargs):
-    pick(obj_type, func=report_func, **kargs)
+    return pick(obj_type, func=report_func, **kargs)
+
+
+pickmenudata = {
+    'title': 'Pick tools',
+    'items' : [
+        ('Pick point', picksel, {'data':'point', 'icon':'pick-point'}),
+        ('Pick element', picksel, {'data':'element', 'icon':'pick-element'}),
+        ('Pick actor', picksel, {'data':'actor', 'icon':'pick-actor'}),
+    ],
+    'default': 'Pick element',
+}
 
 querymenudata = {
     'title': 'Query tools',

@@ -1332,7 +1332,7 @@ def create_menu(before='help'):
             # ("Props", pick_props),
             ]),
         ('With picked', [
-            ('Create Report', report_selection),
+            ('Show Report', report_selection),
             ('Set Property', setprop_selection),
             ('Remove', remove_selection),
             ('Grow', grow_selection),
