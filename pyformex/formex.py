@@ -238,6 +238,7 @@ class Formex(Geometry):
 
     Examples
     --------
+    >>> Formex.__str__ = Formex.asFormex
     >>> print(Formex([[0,1],[2,3]]))
     {[0.0,1.0,0.0], [2.0,3.0,0.0]}
     >>> print(Formex('1:0123'))
@@ -842,6 +843,38 @@ class Formex(Geometry):
                 f"center   = {self.center()}\n"
                 f"maxprop  = {self.maxProp()}")
 
+
+    def report(self, full=False, **kargs):
+        """Create a report on the Formex shape and size.
+
+        Parameters
+        ----------
+        full: bool
+            If False (default), the report only contains the number of points,
+            the number of elements, the plexitude, the dimensionality, and the
+            element type (None in most cases).
+            If True, it also contains the coordinates array.
+        **kargs:
+            Numpy print options to be used in the formatting of the coords
+            array.
+
+        Returns
+        -------
+        str
+            A multiline string with the report.
+        """
+        bb = self.bbox()
+        s = (f"{self.__class__.__name__}: "
+             f"npoints: {self.npoints()}, nelems: {self.nelems()}, "
+             f"nplex: {self.nplex()}, level: {self.level()}, "
+             f"eltype: {self.eltype}"
+             f"\n  BBox: {bb[0]}, {bb[1]}"
+             f"\n  Size: {bb[1]-bb[0]}")
+        if full:
+            with np.printoptions(**kargs):
+                s += '\n' + at.stringar("  Coords: ", self.coords)
+        return s
+
     @classmethod
     def point2str(clas, point):
         """Return a string representation of a point
@@ -971,19 +1004,7 @@ class Formex(Geometry):
 
     # default string representations
     __repr__ = asCoords
-    __str__ = asFormex
-
-    @classmethod
-    def setPrintFunction(clas, func):
-        """Choose the default formatting for printing formices.
-
-        This sets how formices will be formatted by a print statement.
-        Currently there are two available methods: asFormex, asarray.
-        The user may create his own formatting method.
-        This is a class method. It should be used asfollows:
-        Formex.setPrintFunction(Formex.asarray).
-        """
-        clas.__str__ = func
+    __str__ = report
 
     def fprint(self, *args, **kargs):
         self.coords.fprint(*args, **kargs)
@@ -1438,7 +1459,7 @@ class Formex(Geometry):
         Examples
         --------
         >>> F = Formex('l:1122')
-        >>> print(F)
+        >>> print(F.asFormex())
         {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 2.0,0.0,0.0], \
         [2.0,0.0,0.0; 2.0,1.0,0.0], [2.0,1.0,0.0; 2.0,2.0,0.0]}
         >>> F.test(min=0.0,max=1.0)

@@ -543,6 +543,10 @@ def run(args=[]):  # noqa: C901
     software.Module.has('numpy', fatal=True)
     # minimal supported numpy version
     software.Module.require('numpy', '>=1.16')  # recommended is 1.19
+    import numpy
+    numpy.set_printoptions(**pf.cfg['numpy/printoptions'])
+
+    # with gui:
     # Minimal pyside2/pyqt5 is 5.11; recommended is 5.15
 
     # Initialize the libraries

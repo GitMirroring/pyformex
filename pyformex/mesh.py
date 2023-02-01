@@ -204,7 +204,7 @@ class Mesh(Geometry):
     >>> coords = Coords('0123')
     >>> elems = [[0,1,2], [0,2,3]]
     >>> M = Mesh(coords,elems,eltype='tri3')
-    >>> print(M.report())
+    >>> print(M.report(full=True))
     Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
       BBox: [0.  0.  0.], [1.  1.  0.]
       Size: [1.  1.  0.]
@@ -221,7 +221,7 @@ class Mesh(Geometry):
     And here is a line Mesh converted from a Formex:
 
     >>> M1 = Formex('l:112').toMesh()
-    >>> print(M1.report())
+    >>> print(M1.report(full=True))
     Mesh: nnodes: 4, nelems: 3, nplex: 2, level: 1, eltype: line2
       BBox: [0. 0. 0.], [2. 1. 0.]
       Size: [2. 1. 0.]
@@ -595,21 +595,23 @@ class Mesh(Geometry):
         return "coords" + str(self.coords.shape) + "; elems" + str(self.elems.shape)
 
 
-    def report(self, full=True):
-        # TODO: We need an option here to let numpy print the full tables.
-        """
-        Create a report on the Mesh shape and size.
+    def report(self, full=False, **kargs):
+        """Create a report on the Mesh shape and size.
 
-        The report always contains the number of nodes, number of elements,
-        plexitude, dimensionality, element type, bbox and size.
-        If full==True(default), it also contains the nodal coordinate
-        list and element connectivity table. Because the latter can be rather
-        bulky, they can be switched off.
+        Parameters
+        ----------
+        full: bool
+            If False (default), the report only contains the number of points,
+            the number of elements, the plexitude, the dimensionality, and the
+            element type (None in most cases).
+            If True, it also contains the coordinates array.
+        **kargs:
+            Numpy print options to be used in the formatting of the coords
+            array.
 
-        Note
-        ----
-        NumPy normally limits the printed output. You will have to change
-        numpy settings to actually print the full arrays.
+        Returns
+        -------
+        str
         """
         bb = self.bbox()
         s = (f"{self.__class__.__name__}: "
@@ -620,13 +622,13 @@ class Mesh(Geometry):
              f"\n  Size: {bb[1]-bb[0]}")
         metrics = ''
         if self.level() in (1, 2):
-            metrics += f"  Length: {self.length()}"
+            metrics += f"  Length: {self.length():.4}"
         if self.level() in (2, 3):
-            metrics += f"  Area: {self.area()}"
+            metrics += f"  Area: {self.area():.4}"
         if self.level() == 3 or (
                 self.__class__.__name__ == 'TriSurface' and
                 self.isClosedManifold()):
-            metrics += f"  Volume: {self.volume()}"
+            metrics += f"  Volume: {self.volume():.4}"
         if metrics:
             s += f"\n{metrics}"
 
@@ -636,14 +638,8 @@ class Mesh(Geometry):
         return s
 
 
-    def __str__(self):
-        """
-        Format a Mesh in a string.
-
-        This creates a detailed string representation of a Mesh,
-        containing the report() and the lists of nodes and elements.
-        """
-        return self.report(False)
+    # default str formatting
+    __str__ = report
 
 
     def shallowCopy(self, prop=None):
@@ -1169,7 +1165,7 @@ class Mesh(Geometry):
         Examples
         --------
         >>> M = Formex('3:.12.34').toMesh()
-        >>> print(M.report())
+        >>> print(M.report(full=True))
         Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
           BBox: [0.  0.  0.], [1.  1.  0.]
           Size: [1.  1.  0.]

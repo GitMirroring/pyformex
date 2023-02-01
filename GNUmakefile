@@ -51,6 +51,8 @@ SOURCE= ${PYFORMEXDIR}/pyformex \
 	$(wildcard ${PYFORMEXDIR}/gui/menus/*.py) \
 	$(wildcard ${PYFORMEXDIR}/opengl/*.py) \
 	$(wildcard ${PYFORMEXDIR}/plugins/*.py) \
+	$(wildcard ${PYFORMEXDIR}/appsdir/*.py) \
+	$(wildcard ${PYFORMEXDIR}/scripts/*.py) \
 	$(wildcard ${PYFORMEXDIR}/test/*.py) \
 	$(wildcard ${LIBDIR}/*.py) \
 

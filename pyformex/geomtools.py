@@ -220,7 +220,7 @@ class Lines():
         Examples
         --------
         >>> L = Lines([[[2.,0.,0.],[2.,3.,0.]], [[0.,1.,0.],[1.,1.,0.]]])
-        >>> print(L.toFormex())
+        >>> print(L.toFormex().asFormex())
         {[2.0,0.0,0.0; 2.0,3.0,0.0], [0.0,1.0,0.0; 1.0,1.0,0.0]}
 
         """
@@ -1982,7 +1982,7 @@ def triangleInCircle(x):
     --------
     >>> from pyformex.formex import Formex
     >>> X = Formex(Coords([1.,0.,0.])).rosette(3,120.)
-    >>> print(X)
+    >>> print(X.asFormex())
     {[1.0,0.0,0.0], [-0.5,0.8660254,0.0], [-0.5,-0.8660254,0.0]}
     >>> radius, center, normal = triangleInCircle(X.coords.reshape(-1,3,3))
     >>> print(radius)

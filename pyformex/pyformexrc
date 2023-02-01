@@ -124,6 +124,10 @@ filters = { \
     (".*return_index", 'numpy'), \
 }
 
+################# numpy #################
+[numpy]
+printoptions = {'precision': 4}
+
 ################# fonts settings ##############
 [fonts]
 ignore = ['NotoColorEmoji.ttf']

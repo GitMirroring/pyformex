@@ -1,3 +1,5 @@
+"""Convert wedge6 mesh to tet4"""
+
 from pyformex.gui.draw import *
 
 delay(1)

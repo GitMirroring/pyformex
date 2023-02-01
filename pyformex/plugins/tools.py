@@ -97,14 +97,22 @@ def report(K):
     return ''
 
 
+def indent_str(s, n):
+    """Indent a multiline string"""
+    return '\n'.join([' '*n + line for line in s.split('\n')])
+
+
 def reportActors(K):
+    def _format(actor):
+        if hasattr(actor.object, 'report'):
+            return indent_str(actor.object.report(), 2)
+        else:
+            return f"  {actor.getType()}"
+
     s = "Actor report\n"
     v = K.get(-1, [])
-    s += "Actors %s\n" % v
-    for k in v:
-        A = pf.canvas.actors[k]
-        t = A.getType()
-        s += "  Actor %s (type %s)\n" % (k, t)
+    s += f"Actors {v}\n"
+    s += '\n'.join([f"  Actor {k}:" + _format(pf.canvas.actors[k]) for k in v])
     return s
 
 
