@@ -2657,7 +2657,7 @@ class Mesh(Geometry):
         Mesh: nnodes: 12, nelems: 2, nplex: 8, level: 3, eltype: hex8
           BBox: [0. 0. 0.], [1. 1. 1.]
           Size: [1. 1. 1.]
-          Area: 6.0  Volume: 0.9999...
+          Area: 6.0  Volume: 1.0
         >>> print(M.coords)
         [[0.  0.  0. ]
          [0.5 0.  0. ]
