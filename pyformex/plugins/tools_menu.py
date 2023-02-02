@@ -221,35 +221,25 @@ def setpropCollection(K, prop):
     If a selected object does not have a setProp method, it is ignored.
     """
     if K.obj_type == 'actor':
-        obj = [pf.canvas.actors[i] for i in K.get(-1, [])]
-        for o in obj:
+        for k in K.get(-1, []):
+            a = pf.canvas.actors[k]
+            o = a.object
             if hasattr(o, 'setProp'):
                 o.setProp(prop)
-
-    elif K.obj_type in ['element', 'point']:
+                a.changeColor(color = 'prop')
+    elif K.obj_type == 'element':
         for k in K.keys():
             a = pf.canvas.actors[k]
             o = a.object
-            ## print "SETPROP ACTOR %s" % type(o)
-            ## print _drawables
-            ## n = _drawables.names[k]
-            ## print "SETPROP DRAWABLE %s" % n
-            ## O = named(n)
-            ## print 'From actor: %s' % id(o)
-            ## print 'From name: %s' % id(O)
-            ## if id(o) != id(O):
-            ##     raise RuntimeError("The id of the drawn object does not match the selection"
-            if prop is None:
-                o.setProp(prop)
-            elif hasattr(o, 'setProp'):
-                if not hasattr(o, 'prop') or o.prop is None:
-                    o.setProp(0)
-                o.prop[K[k]] = prop
-                o.setProp(o.prop)
-                a.setColor(o.prop)
-                ## a.redraw(mode=pf.canvas.rendermode) # GDS this redraw does not exist
-                pf.canvas.removeActor([a])  # GDS
-                pf.canvas.addActor(a)  # GDS
+            if hasattr(o, 'setProp'):
+                if prop is None:
+                    o.setProp(prop)
+                else:
+                    if not hasattr(o, 'prop') or o.prop is None:
+                        o.setProp(0)
+                    o.prop[K[k]] = prop
+                a.changeColor(color = 'prop')
+    pf.canvas.removeHighlight()
 
 
 def setprop_selection():

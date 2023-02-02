@@ -180,9 +180,18 @@ class Drawable(Attributes):
     def prepareColor(self):
         """Prepare the colors for the shader."""
         #
-        # TODO: This should probably be moved to Actor
-        #
-        #print(f"DRAWABLE {self.name}: COLOR IN", self.color)
+        # TODO: This should be moved to Actor
+        # OR NOT?
+        # - color, colormap, bkcolor, bkcolormap are Actor attributes
+        # - useObjectColor, object*Color, vertexColor are Drawable attributes
+        # - the shader has objectCOlor and objectBkColor; alpha and bkalpha
+        #   but only vertexColor, no vertexBkColor. If we add the latter
+        #   we could always just draw 1 plane, not back and front
+        self.useObjectColor = None
+        self.objectColor = None
+        self.vertexColor = None
+        # print(f"DRAWABLE PREPARECOLOR {self.name} IN:"
+        #       f"{self.color=}, {self.useObjectColor=}")
         if self.highlight:
             # we set single highlight color in shader
             # Currently do everything in Formex model
@@ -196,14 +205,12 @@ class Drawable(Attributes):
                 # here we only accept a single color for front and back
                 # different colors should have been handled before
                 self.useObjectColor = 1
+                self.vertexColor = None
                 self.objectColor = self.color
             elif self.color.ndim == 3:
                 self.useObjectColor = 0
                 self.vertexColor = self.color
             else:
-                ##print("OBJECT",self.object)
-                ##print("FCOORDS",self.fcoords)
-                ##print("COLOR",self.color)
                 raise ValueError(
                     "color should be an array with 1 or 3 dimensions")
 
@@ -217,7 +224,10 @@ class Drawable(Attributes):
                 self.cbo = VBO(self.vertexColor.astype(float32))
                 #size_report("Created cbo VBO", self.cbo)
 
-        self.rgbamode = self.useObjectColor == 0 and self.vertexColor.shape[-1] == 4
+                # print(f"{self.name=}, {self.useObjectColor=}, {self.objectColor=}")
+                # print(f"{self.vertexColor=}")
+
+        self.rgbamode = self.vertexColor is not None and self.vertexColor.shape[-1] == 4
 
         #  !!!!!!!!!!!!   Fix a bug with AMD cards   !!!!!!!!!!!!!!!
         #
@@ -543,7 +553,7 @@ class BaseActor(Attributes):
         self.linestipple = saneLineStipple(linestipple)
 
     def setColor(self, color=None, colormap=None, ncolors=1):
-        """Set the color of the Drawable."""
+        """Set the (single) color of the BaseActor."""
         self.color, self.colormap = saneColorSet(color, colormap, shape=(ncolors,))
 
     def setTexture(self, texture):
@@ -641,10 +651,6 @@ class Actor(BaseActor):
         # Acknowledge all object attributes and passed parameters
         self.update(obj.attrib)
         self.update(kargs)
-        # Implement the default color='prop' if no color is set and
-        # the object has props
-        if self.color is None and hasattr(obj, 'prop'):
-            self.color = 'prop'
         if self.rendertype is None:
             self.rendertype = 0
 
@@ -729,22 +735,40 @@ class Actor(BaseActor):
         return self._avgnormals
 
 
-    def prepare(self, canvas):
-        """Prepare the attributes for the renderer.
+    def changeColor(self, color=None, colormap=None, bkcolor=None, bkcolormap=None):
+        """Change the colors of an actor.
 
-        This sanitizes and completes the attributes for the renderer.
-        Since the attributes may be dependent on the rendering mode,
-        this method is called on each mode change.
+        Changes the specified non-None values and repaints the actor accordingly.
+        Note: you can not set a value to None using this method. Set the
+        attribute directly and then call changeColor. For example, to remove
+        the back color, do::
+
+            actor.bkcolor = None
+            actor.changeColor()
+
+        To repaint an actor with the current objects's prop values, do::
+
+            actor.changeColor(color='prop')
         """
-        #print(f"PREPARE {self.name}")
-        #print(f"ACTOR COLOR IN: {self.color}, {self.colormap}")
+        self.prepareColor()
+        for d in self.drawable:
+             d.prepareColor()
+        pf.canvas.update()
+
+
+    def prepareColor(self):
+        # Implement the default color='prop' if no color is set and
+        # the object has props
+        if self.color is None and hasattr(self.object, 'prop'):
+            self.color = 'prop'
         if self.color is not None:
             self.color = self.okColor(self.color, self.colormap)
-            #print(f"OK COLOR SHAPE: {self.color.shape}")
-        #print(f"OK COLOR: {self.color.shape}, {self.colormap}")
+        #     print(f"OK COLOR SHAPE: {self.color.shape}")
+        # print(f"OK COLOR: {self.color.shape}, {self.colormap}")
         if self.bkcolor is not None:
             self.bkcolor = self.okColor(self.bkcolor, self.bkcolormap)
         ##print("ok bkcolor", self.bkcolor)
+        self.useObjectColor = None
         if self.color is not None:
             if self.color.ndim == 1:
                 self.useObjectColor = 1
@@ -754,8 +778,21 @@ class Actor(BaseActor):
                     self.useObjectColor = 2
                     self.objectBkColor = self.bkcolor
                     self.bkcolor = None
-        ##print("PREPARED COLOR ", self.color, self.bkcolor)
+        # print(f"PREPARED COLOR {self.useObjectColor=}")
+        # if hasattr(self.color, 'shape'):
+        #     print(f"{self.color.shape=}")
+        # else:
+        #     print(f"{self.color=}")
 
+    def prepare(self, canvas):
+        """Prepare the attributes for the renderer.
+
+        This sanitizes and completes the attributes for the renderer.
+        Since the attributes may be dependent on the rendering mode,
+        this method is called on each mode change.
+        """
+        #print(f"PREPARE {self.name}")
+        self.prepareColor()
         self.setAlpha(self.alpha, self.bkalpha)
         self.setTexture(self.texture, self.texcoords, self.texmode)
         self.setLineWidth(self.linewidth)
@@ -1001,13 +1038,13 @@ class Actor(BaseActor):
             self.drawable.append(D)
         else:
             # Draw both back and front sides, with culling
-            # First the back sides (they are more remote from eye)
-            D = Drawable(self, name=self.name+"_back",
-                         cullface='front', drawface=-1, **faces)
+            # First the front sides (they hide anything behind)
+            D = Drawable(self, name=self.name+"_front",
+                         cullface='back', drawface=1, **faces)
             self.drawable.append(D)
             # Then the front sides, using same ibo and indexptr
-            D = Drawable(self, name=self.name+"_front",
-                         cullface='back', drawface=1, **faces,
+            D = Drawable(self, name=self.name+"_back",
+                         cullface='front', drawface=-1, **faces,
                          ibo = D.ibo, # Add in same ibo to avoid copy
                          )
             self.drawable.append(D)

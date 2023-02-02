@@ -1041,7 +1041,6 @@ class Canvas():
 
         K is Collection of actors/items as returned by the pick() method.
         """
-        print(f"HIGHLIGHT SELECTION {K}")
         self.scene.removeHighlight()
         if K.obj_type == 'actor':
             for i in K.get(-1, []):
