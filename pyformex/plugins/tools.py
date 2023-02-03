@@ -31,7 +31,7 @@ Graphic Tools for pyFormex.
 """
 
 import pyformex as pf
-from pyformex.core import np, Coords, Formex, Mesh, TriSurface
+from pyformex.core import np, at, Coords, Formex, Mesh, TriSurface
 from pyformex.collection import Collection
 from pyformex.gui.draw import _T, _I, askItems
 
@@ -122,12 +122,15 @@ def reportElements(K):
         v = K[k]
         obj = pf.canvas.actors[k].object
         s += f"Actor {k} ({obj.__class__.__name__}); Elements {v}\n"
-        if isinstance(obj, Formex):
-            e = obj.coords
-        elif isinstance(obj, Mesh):
-            e = obj.elems
         for p in v:
-            s += f"  Element {p}: {e[p]}\n"
+            if isinstance(obj, Formex):
+                s += at.stringar(f"  Element {p}: ", obj.coords[p])
+            elif isinstance(obj, Mesh):
+                e = obj.elems[p]
+                s += f"  Element {p}: {e}\n"
+                s += at.stringar("    Coords: ", obj.coords[e])
+            if p != v[-1]:
+                s += '\n'
     return s
 
 
