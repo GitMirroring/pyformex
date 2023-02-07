@@ -821,13 +821,11 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.picked = Collection(self.pick_mode)
         self.closest_pick = None
         x0, y0, x1, y1 = self.rectangle
-        print(f"{self.rectangle=}")
         x, y = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
         w, h = x1 - x0, y1 - y0
         if w <= 1 or h <= 1:
             w, h = pf.cfg['draw/picksize']
         vp = GL.glGetIntegerv(GL.GL_VIEWPORT)
-        print("pick window ",x,y,w,h)
         self.pick_window = (x, y, w, h, vp)
         if pf.debugon(pf.DEBUG.PICK):
             print(f"{self.pick_window=}")
@@ -965,10 +963,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         use_closest_pick =  ['single', 'closest']
         if self.pick_mode == 'element':
             use_closest_pick.append('connected')
-        #print(f"{func=}")
         if not callable(func):
             func = self.modify_and_highlight
-        #print(f"{func=}")
         while not self.selection_canceled:
             self.wait_interaction()  # wait for user to pick a rectangle
             if not self.selection_canceled:
@@ -981,12 +977,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                     self.pick_parts(store_closest)  # pick by points
                 func(self)
                 self.update()
-                # print(f"END: {self.selection_canceled=}")
-                # print(f"{oneshot=}, {minobj=}, {self.selection=}")
                 if oneshot or minobj > 0 and self.selection.total() >= minobj:
                     self.accept_selection()
-        # if func and not self.selection_accepted:
-        #     func(self, self.selection)
         self.finish_selection()
         return self.selection
 

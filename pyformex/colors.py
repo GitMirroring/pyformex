@@ -60,6 +60,8 @@ import numpy as np
 import pyformex as pf
 import pyformex.arraytools as at
 
+# TODO: This should become a Color class
+
 
 def GLcolor(color):
     """Convert a color to an OpenGL RGB color.
@@ -184,6 +186,11 @@ def GLcolor4(color, alpha=0.5):
             return tuple(color)
         else:
             raise e
+
+
+def QTcolor(color):
+    from pyformex.gui import QtGui
+    return QtGui.QColor.fromRgbF(*GLcolor(color))
 
 
 # TODO: Should convert result to Int8 ?

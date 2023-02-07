@@ -28,7 +28,6 @@
 
 This module defines the functions for creating the pyFormex window toolbars.
 """
-
 import pyformex as pf
 from pyformex import utils
 from pyformex.gui import QtGui, QPixmap
@@ -98,7 +97,9 @@ def pick(mode='element', *, tool='pix', filter=None, oneshot=False, func=None,
         can be tested to find how the picking operation was exited:
         True means accepted (right mouse click, ENTER key, or OK button),
         False means canceled (ESC key, or Cancel button). In the latter case,
-        the returned Collection is always empty.
+        the returned Collection is always empty. Ther returned Collection
+        also remains available in pf.canvas.selection until a new pick is
+        started.
     """
     # if mode == 'prop':
     #     return pickProps(filter, oneshot, func, pickable, prompt)
@@ -168,14 +169,10 @@ def pick(mode='element', *, tool='pix', filter=None, oneshot=False, func=None,
             'Pick by ', txt, choices=list(pick_tools.values()),
             func=_set_pick_tool)
 
-    #if func is None:
-    #    func = pf.canvas.modify_and_highlight
-
     if prompt is None:
         prompt = f"Pick: Mode {mode}; Tool {tool}; Filter {filter}"
     if prompt:
         print(prompt)
-
     pf.GUI.statusbar.addWidget(pick_buttons)
     pf.GUI.statusbar.addWidget(filter_combo)
     if tool_button:
@@ -205,6 +202,111 @@ def pick(mode='element', *, tool='pix', filter=None, oneshot=False, func=None,
         if tool_button:
             pf.GUI.statusbar.removeWidget(tool_button)
     return sel
+
+
+def picksel(obj_type, **kargs):
+    """Pick and print selection"""
+    sel = pick(obj_type, **kargs)
+    print(sel)
+
+
+def report_func(self):
+    from pyformex.plugins import tools
+    self.removeHighlight()
+    self.highlightSelection(self.picked)
+    print(tools.report(self.picked))
+
+
+def query(obj_type, **kargs):
+    from pyformex.gui.draw import pick
+    return pick(obj_type, func=report_func, **kargs)
+
+
+def query_distance(colorid=1, colorstep=1, show=True, prec=None):
+    import numpy as np
+    from pyformex.formex import Formex
+    from pyformex.gui import draw
+    if prec is None:
+        prec = np.get_printoptions()['precision']
+
+    def every2_showdistance(self):
+        nonlocal points, colorid, drawn
+        if self.closest_pick is None:
+            return
+        k, i = self.closest_pick[0]
+        self.actors[k].addHighlightPoints(np.array([i]))
+        P = self.actors[k].object.points()[i]
+        print(f"Actor {k}, point {i}, coords {P}")
+        points.append([k, i, P])
+        if len(points) % 2 == 0:
+            P0, P1 = (points[i][2] for i in range(-2, 0))
+            d = P1.distanceFromPoint(P0)
+            draw.printc(f"Distance: {d:.{prec}}", color=colorid)
+            if show:
+                lines = draw.draw(
+                    Formex([[P0, P1]]), linewidth=2, color=colorid,
+                    rendertype=4, ontop=True, bbox='last', view=None)
+                marks = draw.drawMarks(
+                    [0.5 * (P0 + P1)], [f"={d:.{prec}}"], size=20, color=colorid)
+                pf.canvas.update()
+                drawn.extend([lines, marks])
+            colorid += colorstep
+
+    points=[]
+    drawn = []
+    print("Pick single points, every 2nd shows distance")
+    pick('point', filter='closest', func=every2_showdistance, prompt='')
+    return {'points': points, 'drawn': drawn}
+
+
+def query_angle(colorid=1, colorstep=1, show=True, prec=None):
+    import numpy as np
+    from pyformex.formex import Formex
+    from pyformex.gui import draw
+    from pyformex import geomtools as gt
+    if prec is None:
+        prec = np.get_printoptions()['precision']
+
+    def angle_report(P0, P1, P2, color):
+        angle, n = gt.rotationAngle(P0-P1, P2-P1)
+        angle, n = angle[0], n[0]
+        draw.printc(f"Angle: {angle:.{prec}} degrees, axis: {n}",
+                        color=color)
+        lines = draw.draw(Formex([[P0, P1],[P1, P2]]), linewidth=3, color=color,
+                          rendertype=4, ontop=True, bbox='last', view=None)
+        marks = draw.drawMarks([(P0+P1+P2)/3], [f"{angle:.{prec}}"], size=20,
+                               color=color, gravity='')
+        pf.canvas.update()
+        return [lines, marks]
+
+    def every3_showangle(self):
+        nonlocal points, colorid, drawn, temp
+        if self.closest_pick is None:
+            return
+        k, i = self.closest_pick[0]
+        self.actors[k].addHighlightPoints(np.array([i]))
+        P = self.actors[k].object.points()[i]
+        print(f"Actor {k}, point {i}, coords {P}")
+        points.append([k, i, P])
+        if len(points) % 3 == 2:
+            P0, P1 = (points[i][2] for i in range(-2, 0))
+            temp = draw.draw(Formex([[P0, P1]]), linewidth=3,
+                             color=colorid, rendertype=4, ontop=True,
+                             bbox='last', view=None)
+        elif len(points) % 3 == 0:
+            P0, P1, P2 = (points[i][2] for i in range(-3, 0))
+            drawn += angle_report(P0, P1, P2, colorid)
+            colorid += colorstep
+            draw.undraw(temp)
+            temp = None
+
+    temp = None
+    points = []
+    drawn = []
+    print("Pick single points, every 3rd shows angle at middle point")
+    pick('point', filter='closest', func=every3_showangle, prompt='')
+    draw.undraw(temp)
+    return {'points': points, 'drawn': drawn}
 
 
 ################### General Button Functions ###########
@@ -267,27 +369,7 @@ def removeButton(toolbar, button):
 
 ################### Main toolbar ###########
 
-def picksel(obj_type, **kargs):
-    """Pick and set selection for tools menu"""
-    # TODO: this could instead use a func that pops up a
-    # selection of possible things to do with the selection
-    from pyformex.plugins import tools_menu
-    sel = pick(obj_type, **kargs)
-    tools_menu.selection = sel
-
-
-def report_func(self):
-    from pyformex.plugins import tools
-    self.removeHighlight()
-    self.highlightSelection(self.picked)
-    print(tools.report(self.picked))
-
-
-def query(obj_type, **kargs):
-    return pick(obj_type, func=report_func, **kargs)
-
-
-pickmenudata = {
+pickmenudata ={
     'title': 'Pick tools',
     'items' : [
         ('Pick point', picksel, {'data':'point', 'icon':'pick-point'}),
@@ -303,7 +385,9 @@ querymenudata = {
         ('Query point', query, {'data':'point', 'icon':'query-point'}),
         ('Query element', query, {'data':'element', 'icon':'query-element'}),
         ('Query actor', query, {'data':'actor', 'icon':'query-actor'}),
-    ],
+        ('Query distance', query_distance, {'icon':'query-dist'}),
+        ('Query angle', query_angle, {'icon':'query-angle'}),
+   ],
     'default': 'Query element',
 }
 

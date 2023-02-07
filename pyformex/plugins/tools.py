@@ -134,6 +134,18 @@ def reportElements(K):
     return s
 
 
+def reportPoints(K):
+    s = "Point report\n"
+    for k in K.keys():
+        v = K[k]
+        A = pf.canvas.actors[k]
+        s += "Actor %s (type %s); Points %s\n" % (k, A.getType(), v)
+        x = A.object.points()
+        for p in v:
+            s += "  Point %s: %s\n" % (p, x[p])
+    return s
+
+
 def reportProps(K):
     s = "Property report\n"
     for k in K.keys():
@@ -144,18 +156,6 @@ def reportProps(K):
         for p in v:
             w = np.where(A.object.prop == p)[0]
             s += "  Elements with prop %s: %s\n" % (p, w)
-    return s
-
-
-def reportPoints(K):
-    s = "Point report\n"
-    for k in K.keys():
-        v = K[k]
-        A = pf.canvas.actors[k]
-        s += "Actor %s (type %s); Points %s\n" % (k, A.getType(), v)
-        x = A.object.points()
-        for p in v:
-            s += "  Point %s: %s\n" % (p, x[p])
     return s
 
 

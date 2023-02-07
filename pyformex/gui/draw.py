@@ -31,6 +31,7 @@ rendering capabilities of pyFormex. The full contents of this module
 is available to scripts running in the pyFormex GUI without the need
 to import it.
 """
+import sys
 import textwrap
 
 import numpy as np
@@ -625,28 +626,34 @@ def checkWorkdir():
 logfile = None     # the log file
 
 
-def printMessage(s, *, color=None):
-    """Print a message on the message board.
+def printc(*args, color=None, sep=' ', end='\n'):
+    """Print in color to the console.
 
     Parameters
     ----------
-    s: str
-        The string to print. Anything other than a string can be passed, and
-        will be converted to a string using :func:`str`.
-    color:
-        The color to display the string. It can be anything that is accepted
-        by QColor.
-
-    This function forces an update of the GUI, so that the output message is
-    guaranteed to be visible.
-    If a logfile was opened, the message is also written to the log file.
+    *args:
+        The things to be printed. Every argument is converted to a string
+        using :func:`str`. The strings are joined using the separator `sep`
+        and the end separator `end` is appended. The resulting string is
+        printed to the console with the specified `color`.
+    color: int | color_like
+        The color to use when displaying the string. It can be anything that
+        is accepted by QColor or an int. If an int, it is used as index in the
+        current palette: `pf.canvas.settings.colormap`.
+    sep: str
+        The separator between printed items in a single call.
+    end: str
+        The separator added at the end of each call.
     """
-    s = str(s)
-    if logfile is not None:
-        logfile.write(s+'\n')
-    pf.GUI.console.writecolor(s, color=color)
+    if isinstance(color, int):
+        colormap = pf.canvas.settings.colormap
+        color = tuple(colormap[color % len(colormap)])
+    pf.GUI.console.writecolor(sep.join(str(a) for a in args) + end, color=color)
     pf.GUI.update()
     pf.app.processEvents()
+
+# compatibility
+printMessage = printc
 
 
 def delay(s=None):
@@ -1161,6 +1168,11 @@ def removeHighlight():
     """Remove the highlights from the current viewport"""
     pf.canvas.removeHighlight()
     pf.canvas.update()
+
+def removeAnnotations():
+    """Remove all annotations"""
+    pf.canvas.scene.removeAny(pf.canvas.scene.annotations)
+
 
 # for comaptibility
 from pyformex.gui.toolbar import pick

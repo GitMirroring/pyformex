@@ -394,7 +394,7 @@ class TextArray(Text):
 
         # multiplex the colors
         if colors is not None:
-            if colors == 'range':
+            if isinstance(colors, str) and colors == 'range':
                 colors = np.arange(len(val))
             mcolors = []
             for n,c in zip(nc, cycle(colors)):

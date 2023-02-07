@@ -613,6 +613,7 @@ class Mesh(Geometry):
         -------
         str
         """
+        prec = np.get_printoptions()['precision']
         bb = self.bbox()
         s = (f"{self.__class__.__name__}: "
              f"nnodes: {self.ncoords()}, nelems: {self.nelems()}, "
@@ -622,13 +623,13 @@ class Mesh(Geometry):
              f"\n  Size: {bb[1]-bb[0]}")
         metrics = ''
         if self.level() in (1, 2):
-            metrics += f"  Length: {self.length():.4}"
+            metrics += f"  Length: {self.length():.{prec}}"
         if self.level() in (2, 3):
-            metrics += f"  Area: {self.area():.4}"
+            metrics += f"  Area: {self.area():.{prec}}"
         if self.level() == 3 or (
                 self.__class__.__name__ == 'TriSurface' and
                 self.isClosedManifold()):
-            metrics += f"  Volume: {self.volume():.4}"
+            metrics += f"  Volume: {self.volume():.{prec}}"
         if metrics:
             s += f"\n{metrics}"
 

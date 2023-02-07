@@ -24,69 +24,28 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+"""Graphical tools for pyFormex.
 
-"""tools_menu.py
-
-Graphic Tools plugin menu for pyFormex.
+This is a collection of graphical tools for the pyFormex GUI.
 """
+import numpy as np
 
 import pyformex as pf
 from pyformex import arraytools as at
+from pyformex import geomtools as gt
 from pyformex import utils
 from pyformex import colors
 from pyformex.gui import menu
+from pyformex.gui import draw
 from pyformex.gui import toolbar
+from pyformex.gui.menus import Globals
 from pyformex.plugins import objects
 from pyformex.plugins import tools
 
-from pyformex.trisurface import TriSurface
-from pyformex.geomtools import rotationAngle
-
-# TODO: these should be removed !!
-# Only thing to keep is maybe from pyformex.core import *
 from pyformex.core import *
-from pyformex.gui.draw import *
-from pyformex.plugins.tools import *
-
-from pyformex.gui.menus import Globals
-
-# We the the Global drawables in e.g picking functions
-_drawables = Globals.drawable
-
-
-def editFormex(F, name):
-    """Edit a Formex"""
-    items = [_I('coords', repr(array(F.coords)), 'text')]
-    if F.prop is not None:
-        items.append(_I('prop', repr(array(F.prop)), 'text'))
-    items.append(_I('eltype', F.eltype))
-    res = askItems(items)
-    if res:
-        x = eval(res['coords'])
-        p = res.get('eltype', None)
-        if isinstance(p, str):
-            p = eval(p)
-        e = res['eltype']
-
-        print(x)
-        print(p)
-        print(e)
-        F.__init__(x, F.prop, e)
-
-Formex.edit = editFormex
-
-
-def command():
-    """Execute an interactive command."""
-    res = askItems([_I('command', '', 'text')])
-    if res:
-        cmd = res['command']
-        print("Command: %s" % cmd)
-        exec(cmd)
-
 
 def dos2unix():
-    fn = askFilename(mode='multi')
+    fn = draw.askFilename(mode='multi')
     if fn:
         for f in fn:
             print("Converting file to UNIX: %s" % f)
@@ -94,7 +53,7 @@ def dos2unix():
 
 
 def unix2dos():
-    fn = askFilename(mode='multi')
+    fn = draw.askFilename(mode='multi')
     if fn:
         for f in fn:
             print("Converting file to DOS: %s" % f)
@@ -103,14 +62,15 @@ def unix2dos():
 
 ##################### planes ##########################
 
+from pyformex.plugins.tools import Plane
 planes = objects.DrawableObjects(clas=Plane)
 pname = utils.autoName(Plane)
 
 def editPlane(plane, name):
-    res = askItems([_I('Point', list(plane.point())),
-                    _I('Normal', list(plane.normal())),
-                    _I('Size', list(plane.size()))],
-                   caption = 'Edit Plane')
+    res = draw.askItems([_I('Point', list(plane.point())),
+                         _I('Normal', list(plane.normal())),
+                         _I('Size', list(plane.size()))],
+                        caption = 'Edit Plane')
     if res:
         plane.P = res['Point']
         plane.n = res['Normal']
@@ -120,16 +80,16 @@ Plane.edit = editPlane
 
 
 def exportDrawPlane(P, name):
-    export({name: P})
-    draw(P, name=name, mode='flatwire')
+    pf.PF[name] = P
+    draw.draw(P, name=name, mode='flatwire')
 
 
 def createPlaneCoordsPointNormal():
-    res = askItems([_I('Name', next(pname)),
-                    _I('Point', (0., 0., 0.)),
-                    _I('Normal', (1., 0., 0.)),
-                    _I('Size', (1., 1.))],
-                   caption = 'Create a new Plane')
+    res = draw.askItems([_I('Name', next(pname)),
+                         _I('Point', (0., 0., 0.)),
+                         _I('Normal', (1., 0., 0.)),
+                         _I('Size', (1., 1.))],
+                        caption = 'Create a new Plane')
     if res:
         name = res['Name']
         p = res['Point']
@@ -140,12 +100,12 @@ def createPlaneCoordsPointNormal():
 
 
 def createPlaneCoords3Points():
-    res = askItems([_I('Name', next(pname)),
-                    _I('Point 1', (0., 0., 0.)),
-                    _I('Point 2', (0., 1., 0.)),
-                    _I('Point 3', (0., 0., 1.)),
-                    _I('Size', (1., 1.))],
-                   caption = 'Create a new Plane')
+    res = draw.askItems([_I('Name', next(pname)),
+                         _I('Point 1', (0., 0., 0.)),
+                         _I('Point 2', (0., 1., 0.)),
+                         _I('Point 3', (0., 0., 1.)),
+                         _I('Size', (1., 1.))],
+                        caption = 'Create a new Plane')
     if res:
         name = res['Name']
         p1 = res['Point 1']
@@ -158,58 +118,38 @@ def createPlaneCoords3Points():
 
 
 def createPlaneVisual3Points():
-    res = askItems([_I('Name', next(pname)),
-                    _I('Size', (1., 1.))],
-                   caption = 'Create a new Plane')
+    res = draw.askItems([_I('Name', next(pname)),
+                         _I('Size', (1., 1.))],
+                        caption = 'Create a new Plane')
     if res:
         name = res['Name']
         s = res['Size']
-        picked = pick('point')
-        pts = getCollection(picked)
+        picked = draw.pick('point')
+        pts = tools.getCollection(picked)
         print(pts)
         pts = Coords.concatenate(pts).reshape(-1, 3)
         if len(pts) == 3:
             P = Plane(pts, size=s)
             exportDrawPlane(P, name)
         else:
-            warning("You have to pick exactly three points.")
+            draw.warning("You have to pick exactly three points.")
 
 
 ################# Pick and Query ###################
 
-selection = None
-
-def set_selection(obj_type, **kargs):
-    global selection
-    selection = pick(obj_type, **kargs)
-    print("selection:", selection)
-
-
-##################### operations on picked objects #####################
-
 def report_selection():
-    if selection is None:
-        warning("You need to pick something first.")
+    if pf.canvas.selection is None:
+        draw.warning("You need to pick something first.")
         return
-    print(tools.report(selection))
+    print(tools.report(pf.canvas.selection))
 
 
 def remove_selection(K=None):
     if K is None:
-        K = selection
+        K = pf.canvas.selection
     if K.obj_type == 'actor':
         remove = [pf.canvas.scene.actors[i] for i in K[-1]]
         pf.canvas.removeAny(remove)
-
-
-def edit_points(K):
-    if K.obj_type == 'point':
-        for k in K.keys():
-            o = pf.canvas.actors[k].object
-            n =  _drawables.names[k]
-            ind = K[k]
-            print("CHANGING points %s of object %s" % (ind, n))
-            print(o[ind])
 
 
 def setpropCollection(K, prop):
@@ -239,7 +179,7 @@ def setpropCollection(K, prop):
                         o.setProp(0)
                     o.prop[K[k]] = prop
                 a.changeColor(color = 'prop')
-    pf.canvas.removeHighlight()
+    draw.removeHighlight()
 
 
 def setprop_selection():
@@ -248,33 +188,36 @@ def setprop_selection():
     A property value is asked from the user and all items in the selection
     that have property have their value set to it.
     """
-    if selection is None:
-        warning("You need to pick something first.")
+    if pf.canvas.selection is None:
+        draw.warning("You need to pick something first.")
         return
-    print(selection)
-    res = askItems([_I('property', 0)],
-                   caption = 'Set Property Number for Selection (negative value to remove)')
+    print(pf.canvas.selection)
+    res = draw.askItems(
+        [_I('property', 0)],
+        caption = 'Set Property Number for Selection (negative value to remove)')
     if res:
         prop = int(res['property'])
         if prop < 0:
             prop = None
-        setpropCollection(selection, prop)
-        removeHighlight()
+        setpropCollection(pf.canvas.selection, prop)
+        draw.removeHighlight()
 
+
+# TODO: can this be removed? zoomRectangle probably works well
 
 def focus_selection(K=None):
     """Focus on the specified or current selection.
 
     """
-    removeHighlight()
+    draw.removeHighlight()
     if K is None:
-        K = selection
+        K = pf.canvas.selection
     if K is None:
-        warning("You need to pick some points first.")
+        draw.warning("You need to pick some points first.")
         return
     print(K)
     if K.obj_type != 'point':
-        warning("You need to pick some points first.")
+        draw.warning("You need to pick some points first.")
         return
     X = []
     for k in K.keys():
@@ -283,95 +226,67 @@ def focus_selection(K=None):
         x = o.coords[K[k]]
         X.append(x.center())
     X = Coords(X).center()
-    focus(X)
+    draw.focus(X)
 
 
 def grow_selection():
-    if selection is None:
-        warning("You need to pick something first.")
+    if pf.canvas.selection is None:
+        draw.warning("You need to pick something first.")
         return
-    print(selection)
-    res = askItems([_I('mode', 'node', 'radio', ['node', 'edge']),
-                    _I('nsteps', 1),
-                    ],
-                   caption = 'Grow method',
-                   )
+    print(pf.canvas.selection)
+    res = draw.askItems([_I('mode', 'node', 'radio', ['node', 'edge']),
+                         _I('nsteps', 1),],
+                        caption='Grow method')
     if res:
-        growCollection(selection, **res)
-    print(selection)
-    pf.canvas.highlightSelection(selection)
+        tools.growCollection(pf.canvas.selection, **res)
+    print(pf.canvas.selection)
+    pf.canvas.highlightSelection(pf.canvas.selection)
 
 
 def partition_selection():
     """Partition the current selection and show the result."""
-    if selection is None:
-        warning("You need to pick something first.")
+    if pf.canvas.selection is None:
+        draw.warning("You need to pick something first.")
         return
-    if not selection.obj_type in ['actor', 'element']:
-        warning("You need to pick actors or elements.")
+    if not pf.canvas.selection.obj_type in ['actor', 'element']:
+        draw.warning("You need to pick actors or elements.")
         return
     for A in pf.canvas.actors:
         if not A.getType() == TriSurface:
-            warning("Currently I can only partition TriSurfaces.")
+            draw.warning("Currently I can only partition TriSurfaces.")
             return
-    partitionCollection(selection)
-    pf.canvas.highlightSelection(selection)
+    tools.partitionCollection(pf,canvas.selection)
+    pf.canvas.highlightSelection(pf.canvas.selection)
 
 
 def get_partition():
     """Select some partitions from the current selection and show the result."""
-    if selection is None:
-        warning("You need to pick something first.")
+    if pf.canvas.selection is None:
+        draw.warning("You need to pick something first.")
         return
-    if not selection.obj_type in ['partition']:
-        warning("You need to partition the selection first.")
+    if not pf.canvas.selection.obj_type in ['partition']:
+        draw.warning("You need to partition the selection first.")
         return
-    res = askItems([_I('property', [1])],
+    res = draw.askItems([_I('property', [1])],
                  caption='Partition property')
     if res:
         prop = res['property']
-        getPartition(selection, prop)
-        pf.canvas.highlightSelection(selection)
-
-
-def export_selection():
-    if selection is None:
-        warning("You need to pick something first.")
-        return
-    sel = getCollection(selection)
-    if len(sel) == 0:
-        warning("Nothing to export!")
-        return
-    options = ['List', 'Single items']
-    default = options[0]
-    if len(sel) == 1:
-        default = options[1]
-    res = askItems([
-        _I('Export with name', ''),
-        _I('Export as', default, itemtype='radio', choices=options),
-        ])
-    if res:
-        name = res['Export with name']
-        opt = res['Export as'][0]
-        if opt == 'L':
-            export({name: sel})
-        elif opt == 'S':
-            export(dict([(name+"-%s"%i, v) for i, v in enumerate(sel)]))
+        getPartition(pf.canvas.selection, prop)
+        pf.canvas.highlightSelection(pf.canvas.selection)
 
 
 def actor_dialog():
     print("actor_dialog")
-    if selection is None or not selection.obj_type == 'actor':
-        warning("You need to pick some actors first.")
+    if pf.canvas.selection is None or not pf.canvas.selection.obj_type == 'actor':
+        draw.warning("You need to pick some actors first.")
         return
 
-    actors = [pf.canvas.actors[i] for i in selection.get(-1, [])]
+    actors = [pf.canvas.actors[i] for i in pf.canvas.selection.get(-1, [])]
     print("Creating actor dialog for %s actors" % len(actors))
-    actorDialog(selection.get(-1, []))
+    tools.actorDialog(pf.canvas.selection.get(-1, []))
 
 
 ##################### Create Points and Labels ###################
-
 
 def mergedSurface(*objects):
     surfaces = []
@@ -392,11 +307,11 @@ def mergedSurface(*objects):
 def drawPointLabels(points, labels=None, colors='range', color=0,
                     prefix='', ontop=True, **kargs):
     """Draw a list of labels at specified points."""
-    A = draw(points, bbox='last', view=None, color=color, opak=True,
+    A = draw.draw(points, bbox='last', view=None, color=color, opak=True,
              ontop=ontop, **kargs)
     if labels is None:
         labels = np.arange(len(points))
-    AN = drawMarks(points, labels, colors=colors, color=color, prefix=prefix,
+    AN = draw.drawMarks(points, labels, colors=colors, color=color, prefix=prefix,
                    **kargs)
     return [A, AN]
 
@@ -408,7 +323,7 @@ def showPoints(X, Q=None):
         # Feedback during operation
         if len(Q) == 1:
             HA = drawPointLabels(X, prefix='point-')
-            undraw(_HA_showPoints)
+            draw.undraw(_HA_showPoints)
             _HA_showPoints = HA
             print(f"Created point {len(X)-1}: {Q}")
     else:
@@ -419,7 +334,7 @@ def showPoints(X, Q=None):
             print(X)
         else:
             print("No points were created!")
-        undraw(_HA_showPoints)
+        draw.undraw(_HA_showPoints)
 
 
 def createPoints(S=None, npoints=-1, func=showPoints, atend=showPoints):
@@ -490,7 +405,7 @@ def createPoints(S=None, npoints=-1, func=showPoints, atend=showPoints):
     # Use a z value guaranteeing the closest point to the viewer
     zmax = S.center()[2] + 0.5*S.dsize()
     _save_perspective = pf.canvas.camera.perspective
-    perspective(False)
+    draw.perspective(False)
     x, y, zplane = pf.canvas.project(0., 0., zmax)
     X = Coords()
     HA = None
@@ -506,8 +421,7 @@ def createPoints(S=None, npoints=-1, func=showPoints, atend=showPoints):
         if callable(func):
             func(X, Q)
 
-    if _save_perspective:
-        perspective(True)
+    draw.perspective(_save_perspective)
     X = X if pf.canvas.draw_accepted else None
     if callable(atend):
         atend(X)
@@ -518,7 +432,7 @@ def edit_labels(points, labels):
     """This changes the points and labels inplace!"""
     global _HA_labels
     for i, point, label in zip(range(len(points)), points, labels):
-        res = askItems([
+        res = draw.askItems([
             _I('point', point, itemtype='point'),
             _I('label', label)
             ])
@@ -526,7 +440,7 @@ def edit_labels(points, labels):
             points[i] = res['point']
             labels[i] = res['label']
             HA = drawPointLabels(points, labels, fuse=True)
-            undraw(_HA_labels)
+            draw.undraw(_HA_labels)
             _HA_labels = HA
 
 
@@ -557,13 +471,13 @@ def add_point_labels(genlabel=None, edit=False, pickargs={}):
         genlabel = utils.autoName('point')
     pickargs.setdefault('prompt',
                         "Pick the points you want to label, ESC to exit")
-    K = pick('point', **pickargs)
+    K = draw.pick('point', **pickargs)
     if not pf.canvas.selection_accepted:
         return None, None
     points, labels = add_labels(K, genlabel)
-    pf.canvas.removeHighlight()
+    draw.removeHighlight()
     HA = drawPointLabels(points, labels, fuse=True)
-    undraw(_HA_labels)
+    draw.undraw(_HA_labels)
     _HA_labels = HA
     if edit:
         edit_labels(points, labels)
@@ -628,7 +542,7 @@ def labelPoints(*, genlabel=None, edit=False, pickargs={},
         print(points)
         print(labels)
         HA = drawPointLabels(points, labels, **drawargs)
-        undraw(_HA_labels)
+        draw.undraw(_HA_labels)
         _HA_labels = HA
         if not one_by_one:
             break
@@ -637,13 +551,13 @@ def labelPoints(*, genlabel=None, edit=False, pickargs={},
 
 def removeLabels():
     global _HA_labels
-    undraw(_HA_LABELS)
+    draw.undraw(_HA_LABELS)
 
 
 def label_points():
     _name = 'labelPoints'
     _data = _name + '_data'
-    res = askItems(caption=_name, store=_data, items=[
+    res = draw.askItems(caption=_name, store=_data, items=[
         _I('autoname', 'point'),
         _I('start', utils.autoName('point').nr),
         _I('edit', True),
@@ -665,81 +579,6 @@ mypalette = ['darkgrey', 'red', 'green', 'blue', 'cyan', 'magenta', 'yellow',  '
 
 def mycolor(i):
     return mypalette[i % len(mypalette)]
-
-## GDS: in tools.py the reportDistances is no longer used
-def query_distances(color=0):
-    """Distances from one point to many points.
-
-    The query distances is repeated until you push on ESC or click on Cancel
-    """
-    D = []
-    while True:
-        col = mycolor(color)
-        drawopt = dict(color=col, bbox='last', view=None)
-        s = "*** Distance report *** \n"
-        out = pickSinglePoint()
-        if out is None:
-            undraw(D)
-            break
-        Anum, Atype, Pnum, p0 = out
-        s += "From actor %s point %s\n" % (Anum, Pnum)
-        print ('pick one or multiple points or ESC')
-        set_selection('point', filter='single')
-        K = selection
-        if K is None:
-            undraw(D)
-            break
-        s += "To points [x, y, z] magnitude: \n"
-        for k in K.keys():
-            v = K[k]
-            A = pf.canvas.actors[k]
-            x = A.object.points()
-            for p in v:
-                d = x[p] - p0
-                ld = at.length(d)
-                s += "actor %s, point %s: [%s, %s, %s] %s \n" % (k, p, d[0], d[1], d[2], ld)
-                D+=[drawMarks([(p0+x[p])*0.5], ['%.2e'%ld], size=20, **drawopt)]
-                D+=[draw(Formex([[p0, x[p]]]), linewidth=3, **drawopt)]
-        printMessage(s, color=col)  # print in color on pyFormex message board
-        color+=1
-
-## GDS: in tools.py the reportAngles is no longer used
-def query_angle(color=0):
-    """Angle defined by 3D points.
-
-    The query angle is repeated until you push on ESC or click on Cancel
-    """
-    D = []
-    while True:
-        col = mycolor(color)
-        drawopt = dict(color=col, bbox='last', view=None)
-        showInfo("Pick 3 points, one at a time or ESC")
-        out =  pickSinglePoint()
-        if out is None:
-            undraw(D)
-            break
-        Anum, Atype, Pnum, p0 = out
-        out =  pickSinglePoint()
-        if out is None:
-            undraw(D)
-            break
-        Anum, Atype, Pnum, p1 = out
-        D += [draw(Formex([[p0, p1]]), linewidth=3, **drawopt)]
-        out =  pickSinglePoint()
-        if out is None:
-            undraw(D)
-            break
-        Anum, Atype, Pnum, p2 = out
-        angle, n = rotationAngle(A=p0-p1, B=p2-p1, m=None, angle_spec=at.DEG)
-        angle, n = angle[0], n[0]
-        s = "*** Angle report ***\n"
-        s += '%s degrees around rotation axis [%s, %s, %s]'%(angle, n[0], n[1], n[2])
-        printMessage(s, color=col)  # print in color on pyFormex message board
-        D += [
-        draw(Formex([[p1, p2]]), linewidth=3, **drawopt),
-        drawMarks([(p0+p2)*0.5], ['%.1f'%angle], size=20, **drawopt)
-        ]
-        color+=1
 
 
 def getCameraCS(origin='global'):
@@ -820,9 +659,9 @@ def pickSinglePoint(pickable=None):
     """
     while True:
         print ('pick one single point')
-        K = pick(mode='point', filter='single', oneshot=False, func=None, pickable=pickable, prompt=None)
+        K = draw.pick(mode='point', filter='single', oneshot=False, func=None, pickable=pickable, prompt=None)
         if pf.canvas.selection_accepted == False:
-            warning('you want to ESCAPE the picking functionality')
+            draw.warning("you want to ESCAPE the picking functionality")
             return None
         elif len(K.keys()) == 1 and len(K[K.keys()[0]]) == 1:
             k = K.keys()[0]
@@ -832,7 +671,7 @@ def pickSinglePoint(pickable=None):
             x = A.object.points()
             return k, A.getType(), p, x[p]
         else:
-            showInfo("Invalid picking: try again")
+            draw.showInfo("Invalid picking: try again")
 
 
 def _create_point():
@@ -850,7 +689,7 @@ def _create_point():
     while True:
         p = pf.canvas.idraw(mode='point', npoints=1, zplane=0., func=None, coords=None, preview=True)
         if pf.canvas.draw_accepted == False:
-            warning('you want to ESCAPE the drawing functionality')
+            draw.warning("you want to ESCAPE the drawing functionality")
             return None
         else:
             if len(p) == 0:  # empty Coords
@@ -859,8 +698,8 @@ def _create_point():
             elif len(p) == 1:
                 p = p[0]
                 if isPerspective():
-                    showInfo("You can not pick 2D points if perspective is on. Please re-pick now.")
-                    perspective(False)
+                    draw.showInfo("You can not pick 2D points if perspective is on. Please re-pick now.")
+                    draw.perspective(False)
                 else:
                     #~ print ('one point created by left click')
                     return p
@@ -946,7 +785,7 @@ def create_points(color=0, obj=None):
         except Exception:
             pass
     if len(S)==0:
-        warning('there are no objects on the screen')
+        draw.warning("there are no objects on the screen")
         return []
     S = TriSurface.concatenate(S)  # the surface of all visible objects
     # now pick points on the surface
@@ -961,15 +800,15 @@ def create_points(color=0, obj=None):
         drawopt = dict(color=col, bbox='last', view=None)
         p = create_point(S)
         if isNoneOrEmpty(p):
-            undraw(D)
+            draw.undraw(D)
             break
         else:
             p = p.squeeze()
         s = '%s'%array2string(p, separator=',')
-        printMessage(s, color=col)  # print in color on pyFormex message board
+        draw.printMessage(s, color=col)  # print in color on pyFormex message board
         D+=[
-        draw(p, **drawopt),
-        drawMarks([p, ], [color, ], size=20, **drawopt)
+        draw.draw(p, **drawopt),
+        draw.drawMarks([p, ], [color, ], size=20, **drawopt)
         ]
         P.append(p)
         color+=1
@@ -1001,17 +840,17 @@ def query_point2D(color=0):
         drawopt = dict(color=col, bbox='last', view=None)
         P = create_point()
         if isNoneOrEmpty(P):
-            undraw(D)
+            draw.undraw(D)
             break
         p, CS = toCameraCS(P)
         p = p[:2]
         b, c, d = p[0]*CS.u, p[0]*CS.u + p[1]*CS.v, p[1]*CS.v
         s = np.array2string(p, separator=',')
-        printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
+        draw.printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
         D+=[
-        draw(P, **drawopt),
-        draw(Formex([[CS.o, b], [b, c], [c, d], [d, CS.o]]), **drawopt),
-        drawMarks([b*0.5, d*0.5], ['%.2e'%p[0], '%.2e'%p[1]], size=20, **drawopt)
+        draw.draw(P, **drawopt),
+        draw.draw(Formex([[CS.o, b], [b, c], [c, d], [d, CS.o]]), **drawopt),
+        draw.drawMarks([b*0.5, d*0.5], ['%.2e'%p[0], '%.2e'%p[1]], size=20, **drawopt)
         ]
         color+=1
         points.append(p)
@@ -1045,30 +884,30 @@ def query_distance2D(p0=None, p1=None, drawopt=None):
         #~ print ('starting point')
         p0 = create_point()
     if isNoneOrEmpty(p0):
-        undraw(D)
+        draw.undraw(D)
         return
     p0c, CS0 = toCameraCS(p0)
     h0, v0 = p0c[:2]
-    D += [draw(p0, **drawopt)]
+    D += [draw.draw(p0, **drawopt)]
     if p1 is None:
         #~ print ('end point')
         p1 = create_point()
     if isNoneOrEmpty(p1):
-        undraw(D)
+        draw.undraw(D)
         return
     p1c, CS1 = toCameraCS(p1)
     h1, v1 = p1c[:2]
-    D += [draw(p1, **drawopt)]
+    D += [draw.draw(p1, **drawopt)]
     if abs(CS1.w - CS0.w).sum(axis=0)>1.e-5:  # zcam is the camera axis
-        warning('You can not perform 2D measurements if you rotate the camera. Repeat.')
-        undraw(D)
+        draw.warning("You can not perform 2D measurements if you rotate the camera. Repeat.")
+        draw.undraw(D)
         return query_distance2D(*args)
     d = at.length(p1-p0)
     s = np.array2string(np.array([h1-h0, v1-v0, d]), separator=',')
-    printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
+    draw.printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
     D+=[
-    drawMarks([(p0+p1)*0.5], ['%.2e'%d], size=20, **drawopt),
-    draw(Formex([[p0, p1]]), linewidth=3, **drawopt)
+    draw.drawMarks([(p0+p1)*0.5], ['%.2e'%d], size=20, **drawopt),
+    draw.draw(Formex([[p0, p1]]), linewidth=3, **drawopt)
     ]
     return D, np.array([h1-h0, v1-v0]), np.asarray(p1-p0)  # draw_object, 2D distance, 3D distance
 
@@ -1091,42 +930,42 @@ def query_angle2D(p0=None, p1=None, p2=None, drawopt=None):
         print("Pick point on first ray")
         p0 = create_point()
     if isNoneOrEmpty(p0):
-        undraw(D)
+        draw.undraw(D)
         return
     w0 = getCameraCS().w
-    D += [draw(p0, **drawopt)]
+    D += [draw.draw(p0, **drawopt)]
     if p1 is None:
         print("Pick the vertex")
         p1 = create_point()
     if isNoneOrEmpty(p1):
-        undraw(D)
+        draw.undraw(D)
         return
     w1 = getCameraCS().w
-    D += [draw(p1, **drawopt)]
+    D += [draw.draw(p1, **drawopt)]
     if abs(w1 - w0).sum(axis=0)>1.e-5:
-        warning('You can not perform 2D measurements if you rotate the camera. Repeat.')
-        undraw(D)
+        draw.warning("You can not perform 2D measurements if you rotate the camera. Repeat.")
+        draw.undraw(D)
         return query_angle2D(*args)
     if p2 is None:
         print("Pick point on second ray")
         p2 = create_point()
     if isNoneOrEmpty(p2):
-        undraw(D)
+        draw.undraw(D)
         return
     w2 = getCameraCS().w
-    D += [draw(p2, **drawopt)]
+    D += [draw.draw(p2, **drawopt)]
     if abs(w2 - w0).sum(axis=0)>1.e-5:
-        warning('You can not perform 2D measurements if you rotate the camera. Repeat.')
-        undraw(D)
+        draw.warning("You can not perform 2D measurements if you rotate the camera. Repeat.")
+        draw.undraw(D)
         return query_angle2D(*args)
-    angle = rotationAngle(A=p0-p1, B=p2-p1, m=w0, angle_spec=at.DEG)
+    angle = gt.rotationAngle(A=p0-p1, B=p2-p1, m=w0, angle_spec=at.DEG)
     angle = angle[0]
     s = "*** Angle 2D report ***\n"
     s += '%s degrees around camera axis'%angle
-    printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
-    D += [draw(Formex([[p0, p1]]), linewidth=3, **drawopt)]
-    D += [draw(Formex([[p1, p2]]), linewidth=3, **drawopt)]
-    D += [drawMarks([(p0+p2)*0.5], ['%.1f'%angle], size=20, **drawopt)]
+    draw.printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
+    D += [draw.draw(Formex([[p0, p1]]), linewidth=3, **drawopt)]
+    D += [draw.draw(Formex([[p1, p2]]), linewidth=3, **drawopt)]
+    D += [draw.drawMarks([(p0+p2)*0.5], ['%.1f'%angle], size=20, **drawopt)]
     return D, angle, w0, p1  # draw_object, angle, axis, around
 
 
@@ -1149,7 +988,7 @@ def query_distances2D(color=0):
         drawopt = dict(color=col, bbox='last', view=None)
         res = query_distance2D(drawopt=drawopt)
         if isNoneOrEmpty(res):
-            undraw(D)
+            draw.undraw(D)
             break
         D+=res[0]
         color+=1
@@ -1174,7 +1013,7 @@ def query_angles2D(color=0):
         drawopt = dict(color=col, bbox='last', view=None)
         res = query_angle2D(drawopt=drawopt)
         if isNoneOrEmpty(res):
-            undraw(D)
+            draw.undraw(D)
             break
         D+=res[0]
         color+=1
@@ -1186,10 +1025,10 @@ def sendMail():
     from pyformex import sendmail
     sender = pf.cfg['mail/sender']
     if not sender:
-        warning("You have to configure your email settings first")
+        draw.warning("You have to configure your email settings first")
         return
 
-    res = askItems([
+    res = draw.askItems([
         _I('sender', sender, text="From:", readonly=True),
         _I('to', '', text="To:"),
         _I('cc', '', text="Cc:"),
@@ -1229,7 +1068,7 @@ def selectImage(extra_items=[]):
 
     def select_image(field):
         """Helper function to load and preview image"""
-        fn = askImageFile(field.value())
+        fn = draw.askImageFile(field.value())
         if fn:
             viewer.showImage(fn)
             load_image(fn)
@@ -1240,7 +1079,7 @@ def selectImage(extra_items=[]):
         global image
         image = resizeImage(fn)
         if image.isNull():
-            warning("Could not load image '%s'" % fn)
+            draw.warning("Could not load image '%s'" % fn)
             return None
 
         w, h = image.width(), image.height()
@@ -1257,7 +1096,7 @@ def selectImage(extra_items=[]):
             h = int(h*scale)
         return w, h
 
-    res = askItems([
+    res = draw.askItems([
         _I('filename', filename, text='Image file', itemtype='button', func=select_image),
         _I('viewer', viewer, itemtype='widget'),  # the image previewing widget
         _I('nx', w, text='width'),
@@ -1293,7 +1132,6 @@ def showImage3D():
 def create_menu(before='help'):
     """Create the Tools menu."""
     MenuData = [
-        ('Execute pyFormex command', command),
         ("DOS to Unix", dos2unix, dict(tooltip="Convert a text file from DOS to Unix line terminators")),
         ("Unix to DOS", unix2dos),
         ("Send Mail", sendMail),
@@ -1314,12 +1152,20 @@ def create_menu(before='help'):
         ("Show an Image file on the canvas", showImage),
         ("Show an Image file as Formex", showImage3D),
         ("---", None),
+        ('Query', [
+            ('Actors', toolbar.query, {'data': 'actor'}),
+            ('Elements', toolbar.query, {'data': 'element'}),
+            ('Points', toolbar.query, {'data': 'point'}),
+            ('Distance', toolbar.query_distance),
+            ('Angle', toolbar.query_angle),
+            ('Point 2D', query_point2D),
+            ('Distances 2D', query_distances2D),
+            ('Angles 2D', query_angles2D),
+            ]),
         ('Pick', [
-            ("Actors", set_selection, {'data': 'actor'}),
-            ("Elements", set_selection, {'data': 'element'}),
-            ("Points", set_selection, {'data': 'point'}),
-            # ("Edges", pick_edges),
-            # ("Props", pick_props),
+            ("Actors", toolbar.picksel, {'data': 'actor'}),
+            ("Elements", toolbar.picksel, {'data': 'element'}),
+            ("Points", toolbar.picksel, {'data': 'point'}),
             ]),
         ('With picked', [
             ('Show Report', report_selection),
@@ -1328,26 +1174,13 @@ def create_menu(before='help'):
             ('Grow', grow_selection),
             ('Partition', partition_selection),
             ('Get Partition', get_partition),
-            ('Export', export_selection),
+            # ('Export', export_selection),
             ('Focus', focus_selection),
             ('Actor dialog', actor_dialog),
             ]),
-#        ('Edit Points', edit_points),
         ('Create Points', createPoints),
         ('Label Points', label_points),
-        ("Remove Highlights", removeHighlight),
-        ("---", None),
-        ('Query', [
-            ('Actors', toolbar.query, {'data': 'actor'}),
-            ('Elements', toolbar.query, {'data': 'element'}),
-            ('Points', toolbar.query, {'data': 'point'}),
-#            ('Edges', query_edges),
-            ('Distances', query_distances),
-            ('Angle', query_angle),
-            ('Point 2D', query_point2D),
-            ('Distances 2D', query_distances2D),
-            ('Angles 2D', query_angles2D),
-            ]),
+        ("Remove Highlights", draw.removeHighlight),
         ("---", None),
         ]
     return menu.Menu('Tools', items=MenuData, parent=pf.GUI.menu, before=before)

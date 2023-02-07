@@ -113,18 +113,55 @@ class ItemList(list):
 class Scene():
     """An OpenGL scene.
 
-    The Scene is a class holding a collection of Actors, Decorations and
-    Annotations. It can also have a background.
+    The Scene is a class holding a collection of actors, annotations and
+    decorations. It can also have a background. Actors are the 3D geometry
+    constituting the actual scene. Annotations are explicatif objects
+    attached to the geometry (actor name and id, element and node numbers,
+    normals, ...); they can be 2D or 3D but live in a 3D world.
+    Decorations are 2D or 3D objects attached to the canvas. Background
+    objects are 2D decorations that are drown when the canvas is cleared.
+
+    ==========  ==========  ====  ========  ============================
+    object      rendertype  view  attached  remarks
+    ==========  ==========  ====  ========  ============================
+    Actor           0        3D      3D
+    3D annot        4        3D      3D     no rendertype yet
+    2D annot        1        2D      3D     single attacment point
+    2D annot       -1        2D      3D     multiple attachment points
+    2D decor        2        2D      2D
+    3D decor       -2        3D      2D     axes display
+    background      3        2D      2D
+    ==========  ==========  ====  ========  ============================
+
+    See Also
+    --------
+    Drawable: base class for scene objects
     """
 
     def __init__(self, canvas=None):
         """Initialize an empty scene with default settings."""
         self.canvas = canvas
         self.actors = ItemList(self)
-        self.annotations = ItemList(self)
+        self.annot3d = ItemList(self)
+        self.annot2d = ItemList(self)
         self.decorations = ItemList(self)
         self.backgrounds = ItemList(self)
+        self.actorlist = {
+            0: self.actors,
+            4: self.annot3d,
+            1: self.annot2d,
+            -1: self.annot2d,
+            2: self.decorations,
+            -2: self.decorations,
+            3: self.backgrounds,
+            }
         self._bbox = None
+
+
+    @property
+    def annotations(self):
+        """Return all annotations"""
+        return self.annot3d + self.annot2d
 
 
     @property
@@ -190,20 +227,14 @@ class Scene():
         an item to the scene, because it makes sure that each item is added
         to the proper list.
         """
-        if isinstance(actor, (tuple, list)):
-            [self.addAny(a) for a in actor]
-        elif isinstance(actor, Actor):
-            if abs(actor.rendertype) == 1:
-                self.annotations.add(actor)
-            elif abs(actor.rendertype) == 2:
-                self.decorations.add(actor)
-            elif actor.rendertype == 3:
-                self.backgrounds.add(actor)
-            else:
-                self.actors.add(actor)
+        if isinstance(actor, Actor):
+            self.actorlist[actor.rendertype].add(actor)
+            if actor.rendertype == 0:
+                self._bbox = None
             actor.prepare(self.canvas)
             actor.changeMode(self.canvas)
-            self._bbox = None  # coords.bbox([actor,self.bbox])
+        elif isinstance(actor, (tuple, list)):
+            [self.addAny(a) for a in actor]
 
 
     def removeAny(self, actor):
@@ -214,19 +245,13 @@ class Scene():
         itemlist can also be a single item instead of a list.
         If None is specified, all items from all lists will be removed.
         """
-        if isinstance(actor, (tuple, list)):
+        if isinstance(actor, Actor):
+            self.actorlist[actor.rendertype].delete(actor)
+            if actor.rendertype == 0:
+                self._bbox = None
+        elif isinstance(actor, (tuple, list)):
             [self.removeAny(a) for a in actor]
-        elif isinstance(actor, Actor):
-            if abs(actor.rendertype) == 1:
-                self.annotations.delete(actor)
-            elif abs(actor.rendertype) == 2:
-                #print(type(actor))
-                self.decorations.delete(actor)
-            elif actor.rendertype == 3:
-                self.backgrounds.delete(actor)
-            else:
-                self.actors.delete(actor)
-            self._bbox = None
+        self._bbox = None
 
 
     def drawn(self, obj):
@@ -247,10 +272,8 @@ class Scene():
 
     def clear(self, sticky=False):
         """Clear the whole scene"""
-        self.actors.clear(sticky)
-        self.annotations.clear(sticky)
-        self.decorations.clear(sticky)
-        self.backgrounds.clear(sticky)
+        for v in self.actorlist.values():
+            v.clear(sticky)
 
 
     def removeHighlight(self, actors=None):

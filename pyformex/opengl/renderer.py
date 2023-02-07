@@ -164,10 +164,6 @@ class Renderer():
         if not actors:
             return
 
-        ## # Split off rendertype 1
-        ## actors1 = [ a for a in actors if a.rendertype == -1 ]
-        ## actors = [ a for a in actors if a.rendertype != -1 ]
-
         # Get the current modelview*projection matrix
         modelview = self.camera.modelview
         projection = self.camera.projection
@@ -187,9 +183,7 @@ class Renderer():
 
         if picking:
             # render with pickColor
-            #print("PICKING IS ON")
             actors = [a for a in actors if a.pickable]
-            #print("PICKABLE ACTORS", actors)
             self.pickObjects(actors)
 
         elif not self.canvas.settings.alphablend:
@@ -311,29 +305,22 @@ class Renderer():
     def render(self, scene, picking=False):
         """Render the geometry for the scene."""
         self.shader.bind(picking=picking)
-        if picking:
-            # NO try here because development
-            #print("RENDERER.RENDER: ",scene.backgrounds)
-            self.render3D(scene.actors, picking)
-            self.shader.unbind()
-            return
 
         try:
-
-            # The back backgrounds
-            self.renderBG(back(scene.backgrounds))
-
-            # The 2D back decorations
-            self.render2D(back(scene.decorations)+back(scene.annotations))
-
-            # The 3D actors
-            self.render3D(scene.actors, picking)
-
-            # The 2D front decorations
-            self.render2D(front(scene.annotations)+front(scene.decorations))
-
-            # The front backgrounds
-            self.renderBG(front(scene.backgrounds))
+            if picking:
+                # can only pick from actors
+                self.render3D(scene.actors, picking)
+            else:
+                # The back backgrounds
+                self.renderBG(back(scene.backgrounds))
+                # The 2D back decorations
+                self.render2D(back(scene.decorations + scene.annot2d))
+                # The 3D stuff
+                self.render3D(scene.actors + scene.annot3d, picking)
+                # The 2D front decorations
+                self.render2D(front(scene.annot2d + scene.decorations))
+                # The front backgrounds
+                self.renderBG(front(scene.backgrounds))
 
         finally:
             self.shader.unbind()

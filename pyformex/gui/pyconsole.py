@@ -479,9 +479,13 @@ class PyConsole(QtWidgets.QWidget):
     # This should be the only method to write to the outdisplay
     def writecolor(self, text, color=None):
         """Color can be anything accepted by QColor"""
-        if color:
+        if color is not None:
             fmt = self.outdisplay.currentCharFormat()
-            fmt.setForeground(QtGui.QBrush(QtGui.QColor(color)))
+            if isinstance(color, (tuple, list)):
+                color = QtGui.QColor.fromRgbF(*color)
+            else:
+                color = QtGui.QColor(color)
+            fmt.setForeground(QtGui.QBrush(color))
             self.outdisplay.setCurrentCharFormat(fmt)
         lastnewline = text.rfind('\n')
         self.lastline = text[lastnewline+1:]

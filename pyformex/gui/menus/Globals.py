@@ -37,13 +37,12 @@ from pyformex.plugins import objects
 
 from pyformex.formex import Formex
 
-
 def editFormex(F, name):
     """Edit a Formex"""
-    items = [('coords', repr(array(F.coords)), 'text')]
+    items = [_I('coords', repr(F.coords), 'text')]
     if F.prop is not None:
-        items.append(('prop', repr(array(F.prop)), 'text'))
-    items.append(('eltype', F.eltype))
+        items.append(_I('prop', repr(F.prop), 'text'))
+    items.append(_I('eltype', F.eltype))
     res = askItems(items)
     if res:
         x = eval(res['coords'])
@@ -51,7 +50,6 @@ def editFormex(F, name):
         if isinstance(p, str):
             p = eval(p)
         e = res['eltype']
-
         print(x)
         print(p)
         print(e)
