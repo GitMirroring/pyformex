@@ -2287,8 +2287,7 @@ class Formex(Geometry):
         Examples
         --------
         >>> Formex('l:127').lengths()
-        array([1.  ,  1.  ,  1.41])
-
+        array([1.    , 1.    , 1.4142])
         """
         if self.nplex() != 2:
             raise ValueError(f"Expected a 2-plex Formex, got {self.nplex()}")
@@ -2314,7 +2313,6 @@ class Formex(Geometry):
         --------
         >>> Formex('3:.12.34').areas()
         array([0.5,  0.5])
-
         """
         if self.nplex() != 3:
             raise ValueError(f"Expected a 3-plex Formex, got {self.nplex()}")
@@ -2339,8 +2337,7 @@ class Formex(Geometry):
         Examples
         --------
         >>> Formex('4:164I').volumes()
-        array([0.17])
-
+        array([0.1667])
         """
         if self.nplex() != 4:
             raise ValueError(f"Expected a 4-plex Formex, got {self.nplex()}")

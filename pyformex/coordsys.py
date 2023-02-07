@@ -114,22 +114,22 @@ class CoordSys():
 
     >>> OAB = OAB.trl([-2.,-1.,5.]).rot(30)
     >>> print(OAB)
-    [[ 0.    0.    5.  ]
-     [ 2.6   1.5   5.  ]
-     [-2.73  0.73  5.  ]]
+    [[ 0.      0.      5.    ]
+     [ 2.5981  1.5     5.    ]
+     [-2.7321  0.7321  5.    ]]
     >>> C = CoordSys(oab=OAB)
     >>> print(C)
-    CoordSys: trl=[0. 0. 5.]; rot=[[ 0.87  0.5   0.  ]
-                                   [-0.5   0.87  0.  ]
-                                   [ 0.   -0.    1.  ]]
+    CoordSys: trl=[0. 0. 5.]; rot=[[ 0.866  0.5    0.   ]
+                                   [-0.5    0.866  0.   ]
+                                   [ 0.    -0.     1.   ]]
 
     Reverse axes x and y. The resulting CoordSys is still righthanded. This is
     equivalent to a rotation over 180 degrees around z-axis.
 
     >>> print(C.reverse(0,1))
-    CoordSys: trl=[0. 0. 5.]; rot=[[-0.87 -0.5  -0.  ]
-                                   [ 0.5  -0.87 -0.  ]
-                                   [ 0.   -0.    1.  ]]
+    CoordSys: trl=[0. 0. 5.]; rot=[[-0.866 -0.5   -0.   ]
+                                   [ 0.5   -0.866 -0.   ]
+                                   [ 0.    -0.     1.   ]]
 
     Now rotate C over 150 degrees around z-axis to become parallel with
     the global axes.
@@ -259,7 +259,7 @@ class CoordSys():
         Examples
         --------
         >>> CoordSys().rotate(30).axis(1)
-        array([-0.5 ,  0.87,  0.  ])
+        array([-0.5  ,  0.866,  0.   ])
         """
         return self.rot[i]
 
@@ -277,10 +277,10 @@ class CoordSys():
         Examples
         --------
         >>> CoordSys().rotate(30).points()
-        Coords([[ 0.87,  0.5 ,  0.  ],
-                [-0.5 ,  0.87,  0.  ],
-                [ 0.  ,  0.  ,  1.  ],
-                [ 0.  ,  0.  ,  0.  ]])
+        Coords([[ 0.866,  0.5  ,  0.   ],
+                [-0.5  ,  0.866,  0.   ],
+                [ 0.   ,  0.   ,  1.   ],
+                [ 0.   ,  0.   ,  0.   ]])
 
         """
         return Coords.concatenate([self.axes+self.trl, self.trl])
@@ -365,10 +365,9 @@ class CoordSys():
         Examples
         --------
         >>> print(CoordSys().rotate(30))
-        CoordSys: trl=[0.  0.  0.]; rot=[[ 0.87  0.5   0.  ]
-                                         [-0.5   0.87  0.  ]
-                                         [ 0.    0.    1.  ]]
-
+        CoordSys: trl=[0. 0. 0.]; rot=[[ 0.866  0.5    0.   ]
+                                       [-0.5    0.866  0.   ]
+                                       [ 0.     0.     1.   ]]
         """
         return CoordSys(points=self.points().rotate(*args, **kargs))
 

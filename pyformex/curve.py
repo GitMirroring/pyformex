@@ -63,6 +63,13 @@ from pyformex.varray import Varray
 import sys
 cache = functools.cache if sys.hexversion >= 0x03090000 else functools.lru_cache
 
+_numpy_printoptions_ = {'precision':3}
+
+###########################################################################
+##
+##   class Curve
+##
+#########################
 
 class Curve(Geometry):
     """Base class for curve type classes.
@@ -602,9 +609,9 @@ class Curve(Geometry):
         --------
         >>> PL = PolyLine([[0,0,0],[1,0,0],[1,1,0]])
         >>> print(PL.atApprox(nseg=6))
-        [0.   0.33 0.67 1.   1.33 1.67 2.  ]
+        [0.    0.333 0.667 1.    1.333 1.667 2.   ]
         >>> print(PL.atApprox(ndiv=3))
-        [0.   0.33 0.67 1.   1.33 1.67 2.  ]
+        [0.    0.333 0.667 1.    1.333 1.667 2.   ]
         >>> print(PL.atApprox(ndiv=(2,4)))
         [0.   0.5  1.   1.25 1.5  1.75 2.  ]
         >>> print(PL.atApprox(ndiv=(2,)))
@@ -1174,35 +1181,35 @@ class BezierSpline(Curve):
     >>> print(B)
     BezierSpline: degree=3, nparts=3, ncoords=10, open
       Control points:
-    [[ 0.    0.    0.  ]
-     [ 0.32 -0.11  0.  ]
-     [ 0.76 -0.24  0.  ]
-     [ 1.    0.    0.  ]
-     [ 1.24  0.24  0.  ]
-     [ 1.24  0.76  0.  ]
-     [ 1.    1.    0.  ]
-     [ 0.76  1.24  0.  ]
-     [ 0.32  1.11  0.  ]
-     [ 0.    1.    0.  ]]
+    [[ 0.     0.     0.   ]
+     [ 0.316 -0.105  0.   ]
+     [ 0.764 -0.236  0.   ]
+     [ 1.     0.     0.   ]
+     [ 1.236  0.236  0.   ]
+     [ 1.236  0.764  0.   ]
+     [ 1.     1.     0.   ]
+     [ 0.764  1.236  0.   ]
+     [ 0.316  1.105  0.   ]
+     [ 0.     1.     0.   ]]
     >>> print(B.pointsOn())
     [[0. 0. 0.]
      [1. 0. 0.]
      [1. 1. 0.]
      [0. 1. 0.]]
     >>> print(B.pointsOff())
-    [[[ 0.32 -0.11  0.  ]
-      [ 0.76 -0.24  0.  ]]
+    [[[ 0.316 -0.105  0.   ]
+      [ 0.764 -0.236  0.   ]]
     <BLANKLINE>
-     [[ 1.24  0.24  0.  ]
-      [ 1.24  0.76  0.  ]]
+     [[ 1.236  0.236  0.   ]
+      [ 1.236  0.764  0.   ]]
     <BLANKLINE>
-     [[ 0.76  1.24  0.  ]
-      [ 0.32  1.11  0.  ]]]
+     [[ 0.764  1.236  0.   ]
+      [ 0.316  1.105  0.   ]]]
     >>> print(B.points(1))
-    [[1.   0.   0.  ]
-     [1.24 0.24 0.  ]
-     [1.24 0.76 0.  ]
-     [1.   1.   0.  ]]
+    [[1.    0.    0.   ]
+     [1.236 0.236 0.   ]
+     [1.236 0.764 0.   ]
+     [1.    1.    0.   ]]
     >>> B = BezierSpline('0123', degree=1)
     >>> print(B)
     BezierSpline: degree=1, nparts=3, ncoords=4, open
@@ -1630,29 +1637,29 @@ class BezierSpline(Curve):
         --------
         >>> C = BezierSpline('1234', degree=2)
         >>> C.sub_points([0.0, 0.2, 0.5])
-        Coords([[[ 1.  ,  0.  ,  0.  ],
-                 [ 1.08,  0.28,  0.  ],
-                 [ 1.12,  0.62,  0.  ]],
+        Coords([[[ 1.   ,  0.   ,  0.   ],
+                 [ 1.08 ,  0.28 ,  0.   ],
+                 [ 1.125,  0.625,  0.   ]],
         <BLANKLINE>
-                [[ 1.  ,  1.  ,  0.  ],
-                 [ 0.8 ,  1.16,  0.  ],
-                 [ 0.5 ,  1.25,  0.  ]],
+                [[ 1.   ,  1.   ,  0.   ],
+                 [ 0.8  ,  1.16 ,  0.   ],
+                 [ 0.5  ,  1.25 ,  0.   ]],
         <BLANKLINE>
-                [[ 0.  ,  1.  ,  0.  ],
-                 [-0.08,  0.88,  0.  ],
-                 [-0.12,  0.62,  0.  ]]])
+                [[ 0.   ,  1.   ,  0.   ],
+                 [-0.08 ,  0.88 ,  0.   ],
+                 [-0.125,  0.625,  0.   ]]])
         >>> C.sub_points([0.0, 0.2, 0.5], 1)
         Coords([[1.  , 1.  , 0.  ],
                 [0.8 , 1.16, 0.  ],
                 [0.5 , 1.25, 0.  ]])
         >>> C.sub_points([0.0, 0.2, 0.5], [1, 0])
-        Coords([[[1.  , 1.  , 0.  ],
-                 [0.8 , 1.16, 0.  ],
-                 [0.5 , 1.25, 0.  ]],
+        Coords([[[1.   , 1.   , 0.   ],
+                 [0.8  , 1.16 , 0.   ],
+                 [0.5  , 1.25 , 0.   ]],
         <BLANKLINE>
-                [[1.  , 0.  , 0.  ],
-                 [1.08, 0.28, 0.  ],
-                 [1.12, 0.62, 0.  ]]])
+                [[1.   , 0.   , 0.   ],
+                 [1.08 , 0.28 , 0.   ],
+                 [1.125, 0.625, 0.   ]]])
         """
         t = np.asarray(t).reshape(-1)
         P = self.part_points(j)
@@ -1690,21 +1697,21 @@ class BezierSpline(Curve):
         --------
         >>> C = BezierSpline('1234', degree=2)
         >>> C.sub_directions([0.0, 0.5, 1.0], 1)
-        array([[-0.71,  0.71,  0.  ],
-               [-1.  ,  0.  ,  0.  ],
-               [-0.71, -0.71,  0.  ]])
+        array([[-0.707,  0.707,  0.   ],
+               [-1.   ,  0.   ,  0.   ],
+               [-0.707, -0.707,  0.   ]])
         >>> C.sub_directions([0.0, 0.5, 1.0])
-        array([[[ 0.32,  0.95,  0.  ],
-                [ 0.  ,  1.  ,  0.  ],
-                [-0.71,  0.71,  0.  ]],
+        array([[[ 0.316,  0.949,  0.   ],
+                [ 0.   ,  1.   ,  0.   ],
+                [-0.707,  0.707,  0.   ]],
         <BLANKLINE>
-               [[-0.71,  0.71,  0.  ],
-                [-1.  ,  0.  ,  0.  ],
-                [-0.71, -0.71,  0.  ]],
+               [[-0.707,  0.707,  0.   ],
+                [-1.   ,  0.   ,  0.   ],
+                [-0.707, -0.707,  0.   ]],
         <BLANKLINE>
-               [[-0.71, -0.71,  0.  ],
-                [ 0.  , -1.  ,  0.  ],
-                [ 0.32, -0.95,  0.  ]]])
+               [[-0.707, -0.707,  0.   ],
+                [ 0.   , -1.   ,  0.   ],
+                [ 0.316, -0.949,  0.   ]]])
         """
         t = np.asarray(t).reshape(-1)
         P = self.part_points(j)
@@ -1746,14 +1753,14 @@ class BezierSpline(Curve):
         --------
         >>> C = BezierSpline('1234', degree=2)
         >>> C.sub_curvature([0.0, 0.5, 1.0], 0)
-        array([0.25, 1.  , 2.83])
+        array([0.253, 1.   , 2.828])
         >>> C.sub_curvature([0.0, 0.5, 1.0], 1)
-        array([0.71, 2.  , 0.71])
+        array([0.707, 2.   , 0.707])
         >>> C.sub_curvature([0.0, 0.5, 1.0])
-        array([[0.25, 1.  , 2.83],
-               [0.71, 2.  , 0.71],
-               [2.83, 1.  , 0.25]])
-            """
+        array([[0.253, 1.   , 2.828],
+               [0.707, 2.   , 0.707],
+               [2.828, 1.   , 0.253]])
+        """
         t = np.asarray(t).reshape(-1)
         P = self.part_points(j)
         C = np.dot(self.coeffs, P)
@@ -1808,9 +1815,9 @@ class BezierSpline(Curve):
         --------
         >>> C = BezierSpline('1234', degree=2)
         >>> C.lengths()
-        array([1.05, 1.15, 1.05])
+        array([1.046, 1.148, 1.046])
         >>> C.lengths((0.0, 0.5), [0,1])
-        array([0.64, 0.57])
+        array([0.64 , 0.574])
         """
         try:
             from scipy import integrate
@@ -1857,8 +1864,7 @@ Most likely because 'python-scipy' is not installed on your system.""")
         --------
         >>> C = BezierSpline('1234', degree=2)
         >>> C.atLength([0.0, 1/3, 0.5, 0.75, 1.0])
-        array([0.  , 1.02, 1.5 , 2.31, 3.  ])
-
+        array([0.   , 1.025, 1.5  , 2.314, 3.   ])
         """
         if at.isInt(approx) and approx > 0:
             P = self.approx(ndiv=approx)
@@ -1904,7 +1910,6 @@ Most likely because 'python-scipy' is not installed on your system.""")
          [ 1.25  0.25  0.  ]
          [ 1.    1.    0.  ]]
         >>> C1 = C.insertPointsAt([0.5, 1.5])
-        >>> np.set_printoptions(precision=3)
         >>> print(C1)
         BezierSpline: degree=2, nparts=4, ncoords=9, open
           Control points:
@@ -1928,7 +1933,6 @@ Most likely because 'python-scipy' is not installed on your system.""")
          [ 1.     0.     0.   ]
          [ 1.25   0.25   0.   ]
          [ 1.     1.     0.   ]]
-        >>> np.set_printoptions(precision=2)
         """
         t = np.asarray(t).ravel()
         t.sort()
@@ -2006,21 +2010,21 @@ Most likely because 'python-scipy' is not installed on your system.""")
         >>> for Ci in CL: print(Ci)
         BezierSpline: degree=2, nparts=1, ncoords=3, open
           Control points:
-        [[ 0.    0.    0.  ]
-         [ 0.38 -0.12  0.  ]
-         [ 0.62 -0.12  0.  ]]
+        [[ 0.     0.     0.   ]
+         [ 0.375 -0.125  0.   ]
+         [ 0.625 -0.125  0.   ]]
         BezierSpline: degree=2, nparts=2, ncoords=5, open
           Control points:
-        [[ 0.62 -0.12  0.  ]
-         [ 0.88 -0.12  0.  ]
-         [ 1.    0.    0.  ]
-         [ 1.12  0.12  0.  ]
-         [ 1.12  0.38  0.  ]]
+        [[ 0.625 -0.125  0.   ]
+         [ 0.875 -0.125  0.   ]
+         [ 1.     0.     0.   ]
+         [ 1.125  0.125  0.   ]
+         [ 1.125  0.375  0.   ]]
         BezierSpline: degree=2, nparts=1, ncoords=3, open
           Control points:
-        [[1.12 0.38 0.  ]
-         [1.12 0.62 0.  ]
-         [1.   1.   0.  ]]
+        [[1.125 0.375 0.   ]
+         [1.125 0.625 0.   ]
+         [1.    1.    0.   ]]
         """
         C, t = self.insertPointsAt(t, return_indices=True)
         return C.split(t)
@@ -2168,7 +2172,6 @@ Most likely because 'python-scipy' is not installed on your system.""")
         Examples
         --------
         >>> C = BezierSpline('012', degree=2, closed=True)
-        >>> np.set_printoptions(precision=3)
         >>> print(C.coords)
         [[ 0.     0.     0.   ]
          [ 0.293 -0.707  0.   ]
@@ -2183,7 +2186,6 @@ Most likely because 'python-scipy' is not installed on your system.""")
          [ 0.293 -0.707  0.   ]
          [ 1.     0.     0.   ]
          [ 1.707  0.707  0.   ]]
-        >>> np.set_printoptions(precision=2)
         """
         if not self.closed:
             raise ValueError("""Can only roll a closed curve""")
@@ -2577,10 +2579,10 @@ class PolyLine(BezierSpline):
         Examples
         --------
         >>> PolyLine('0123').avgDirections()
-        array([[ 0.95, -0.32,  0.  ],
-               [ 0.71,  0.71,  0.  ],
-               [-0.71,  0.71,  0.  ],
-               [-0.95, -0.32,  0.  ]])
+        array([[ 0.949, -0.316,  0.   ],
+               [ 0.707,  0.707,  0.   ],
+               [-0.707,  0.707,  0.   ],
+               [-0.949, -0.316,  0.   ]])
         >>> P = PolyLine('012.3')
         >>> print(P)
         PolyLine: nparts=4, ncoords=5, open
@@ -2591,11 +2593,11 @@ class PolyLine(BezierSpline):
          [1. 1. 0.]
          [0. 1. 0.]]
         >>> P.avgDirections(return_indices=True)
-        (array([[ 0.95, -0.32,  0.  ],
-               [ 0.71,  0.71,  0.  ],
-               [ 0.  ,  1.  ,  0.  ],
-               [-1.  ,  0.  ,  0.  ],
-               [-1.  ,  0.  ,  0.  ]]), array([1]))
+        (array([[ 0.949, -0.316,  0.   ],
+               [ 0.707,  0.707,  0.   ],
+               [ 0.   ,  1.   ,  0.   ],
+               [-1.   ,  0.   ,  0.   ],
+               [-1.   ,  0.   ,  0.   ]]), array([1]))
         """
         d, w = self.directions(True)
         w = np.concatenate([w, w+1])
@@ -2666,7 +2668,7 @@ class PolyLine(BezierSpline):
         --------
         >>> P = PolyLine([[0., 0., 0.], [0.4, 0., 0.], [0.4, 0.9, 0.]])
         >>> P.atLength([0., 0.25, 0.5, 0.75, 1.0])
-        array([0.  , 0.81, 1.28, 1.64, 2.  ])
+        array([0.   , 0.812, 1.278, 1.639, 2.   ])
         """
         rlen = self.relLengths()
         if at.isInt(div):
@@ -2709,11 +2711,11 @@ class PolyLine(BezierSpline):
         >>> C2 = PolyLine('01567',closed=True)
         >>> C3 = PolyLine('015674')
         >>> print(C1.cosAngles())
-        [-0.71  0.71  0.    0.    1.  ]
+        [-0.707  0.707  0.     0.     1.   ]
         >>> print(C2.cosAngles())
-        [0.   0.71 0.   0.   0.71]
+        [0.    0.707 0.    0.    0.707]
         >>> print(C3.cosAngles())
-        [0.   0.71 0.   0.   0.71 1.  ]
+        [0.    0.707 0.    0.    0.707 1.   ]
         """
         d = self.directions()
         return at.vectorPairCosAngle(np.roll(d, 1, axis=0), d)

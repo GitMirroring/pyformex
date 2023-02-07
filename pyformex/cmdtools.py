@@ -276,7 +276,7 @@ def run_doctest(modules):
     This implements the `pyformex --doctest` functionality.
     """
     import numpy
-    numpy.set_printoptions(precision=2, suppress=True)
+    numpy.set_printoptions(precision=4, suppress=True)
     from pyformex import arraytools
     numpy.set_string_function(arraytools.array2str)
     pf.doctest = True
@@ -355,9 +355,6 @@ def doctest_module(module):
         module = 'pyformex.' + module
     mod = importlib.import_module(module)
     printoptions = getattr(mod, '_numpy_printoptions_', {})
-    if printoptions:
-        numpy.set_printoptions(**printoptions)
-
     pf.options.verbose = 0
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -367,8 +364,9 @@ def doctest_module(module):
         warnings.filterwarnings("default", category=PendingDeprecationWarning)
 
         pf.debug(f"Running doctests on {mod}", pf.DEBUG.DOCTEST)
-        return doctest.testmod(
-            mod, optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
+        with numpy.printoptions(**printoptions):
+            return doctest.testmod(
+                mod, optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
 
 
 def migrateUserConfig():

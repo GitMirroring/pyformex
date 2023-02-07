@@ -998,10 +998,10 @@ class NurbsCurve(Geometry4):
         >>> print(N.knotu)
         KnotVector(10): 0*4, 0.333333*1, 0.666667*1, 1*4
         >>> N.knotPoints()
-        Coords([[0.  , 0.  , 0.  ],
-                [1.17, 0.75, 0.  ],
-                [1.83, 0.75, 0.  ],
-                [3.  , 0.  , 0.  ]])
+        Coords([[0.    , 0.    , 0.    ],
+                [1.1667, 0.75  , 0.    ],
+                [1.8333, 0.75  , 0.    ],
+                [3.    , 0.    , 0.    ]])
         """
         if self.closed:
             p = self.degree

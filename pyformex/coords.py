@@ -50,6 +50,8 @@ from pyformex import utils
 __all__ = ['Coords', 'bbox', 'bboxIntersection', 'origin',
            'pattern', 'xpattern', 'fpattern', 'align']
 
+_numpy_printoptions_ = {'precision': 2}
+
 ###########################################################################
 ##
 ##   class Coords

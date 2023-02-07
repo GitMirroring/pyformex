@@ -1795,27 +1795,27 @@ def polygonAvgNormals(coords, elems, weights='angle',
     >>> from pyformex.simple import Cube
     >>> M = Cube().convert('tri3-u')
     >>> print(polygonAvgNormals(M.coords, M.elems))
-    [[-0.58 -0.58 -0.58]
-     [ 0.58 -0.58 -0.58]
-     [ 0.58  0.58 -0.58]
-     [-0.58  0.58 -0.58]
-     [-0.58 -0.58  0.58]
-     [ 0.58 -0.58  0.58]
-     [ 0.58  0.58  0.58]
-     [-0.58  0.58  0.58]]
+    [[-0.5774 -0.5774 -0.5774]
+     [ 0.5774 -0.5774 -0.5774]
+     [ 0.5774  0.5774 -0.5774]
+     [-0.5774  0.5774 -0.5774]
+     [-0.5774 -0.5774  0.5774]
+     [ 0.5774 -0.5774  0.5774]
+     [ 0.5774  0.5774  0.5774]
+     [-0.5774  0.5774  0.5774]]
 
     If we do not use any weights and simply average the normals on all
     facets at the node, the results are not so symmetric:
 
     >>> print(polygonAvgNormals(M.coords, M.elems, weights=None))
-    [[-0.58 -0.58 -0.58]
-     [ 0.82 -0.41 -0.41]
-     [ 0.41  0.41 -0.82]
-     [-0.41  0.82 -0.41]
-     [-0.41 -0.41  0.82]
-     [ 0.41 -0.82  0.41]
-     [ 0.58  0.58  0.58]
-     [-0.82  0.41  0.41]]
+    [[-0.5774 -0.5774 -0.5774]
+     [ 0.8165 -0.4082 -0.4082]
+     [ 0.4082  0.4082 -0.8165]
+     [-0.4082  0.8165 -0.4082]
+     [-0.4082 -0.4082  0.8165]
+     [ 0.4082 -0.8165  0.4082]
+     [ 0.5774  0.5774  0.5774]
+     [-0.8165  0.4082  0.4082]]
     """
     if weights=='angle':
         normals, weights = polygonNormals(coords[elems], return_angles=True)

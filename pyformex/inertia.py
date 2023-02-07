@@ -224,11 +224,11 @@ class Tensor(np.ndarray):
         >>> t = Tensor([-19., 4.6, -8.3, 11.8, 6.45, -4.7 ])
         >>> p,a = t.principal()
         >>> print(p)
-        [ 11.62  -9.   -25.32]
+        [ 11.6178  -9.0015 -25.3163]
         >>> print(a)
-        [[-0.03  0.86  0.5 ]
-         [-0.62  0.38 -0.69]
-         [-0.78 -0.33  0.53]]
+        [[-0.0266  0.8638  0.5031]
+         [-0.6209  0.3802 -0.6855]
+         [-0.7834 -0.3306  0.5262]]
         """
         prin, axes = np.linalg.eig(self.tensor)
         axes = axes.transpose()  # put the eigenvectors rowwise.
@@ -252,10 +252,9 @@ class Tensor(np.ndarray):
         >>> t = Tensor([-19., 4.6, -8.3, 11.8, 6.45, -4.7 ])
         >>> p,a = t.principal()
         >>> print(t.rotate(np.linalg.linalg.inv(a)))
-        [[ 11.62   0.     0.  ]
-         [ -0.    -9.    -0.  ]
-         [  0.    -0.   -25.32]]
-
+        [[ 11.6178   0.       0.    ]
+         [ -0.      -9.0015  -0.    ]
+         [  0.      -0.     -25.3163]]
         """
         rot = at.checkArray(rot, shape=(3, 3), kind='f')
         return Tensor(at.atba(rot, self), self.cs.rotate(rot))
@@ -457,8 +456,7 @@ def surface_volume_inertia(x, center_only=False):
     >>> S = sphere(4).toFormex()
     >>> V,C,I = surface_volume_inertia(S.coords)
     >>> print(V,C,I)
-    4.0470057 [-0. -0. -0.] [ 1.58  1.58  1.58 -0.    0.    0.  ]
-
+    4.0470057 [-0. -0. -0.] [ 1.5821  1.5821  1.5821 -0.      0.      0.    ]
     """
     def K(x, y):
         x1, x2, x3 = x[:, 0], x[:, 1], x[:, 2]
@@ -531,12 +529,12 @@ def tetrahedral_inertia(x, density=None, center_only=False):
     ...     ])
     >>> F = Formex([x])
     >>> print(tetrahedral_center(F.coords))
-    [15.92  0.78  3.73]
+    [15.9249  0.7828  3.7296]
     >>> print(tetrahedral_volume(F.coords))
-    [1873.23]
+    [1873.2333]
     >>> print(*tetrahedral_inertia(F.coords))
-    1873.2333 1873.2333 [15.92  0.78  3.73] \
-    [ 43520.32 194711.28 191168.77   4417.66 -46343.16  11996.2 ]
+    1873.2333 1873.2333 [15.9249  0.7828  3.7296] \
+    [ 43520.324 194711.28  191168.77    4417.661 -46343.164  11996.201]
 
     """
     def K(x, y):

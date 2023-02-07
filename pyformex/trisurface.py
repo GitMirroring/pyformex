@@ -381,9 +381,9 @@ class TriSurface(Mesh):
         >>> S = TriSurface.read(pf.cfg['datadir'] / 'horse.off')
         >>> print(S)
         TriSurface: nnodes: 669, nelems: 1334, nplex: 3, level: 2, eltype: tri3
-          BBox: [-0.09 -0.08 -0.04], [0.09 0.08 0.04]
-          Size: [0.18 0.15 0.09]
-          Length: 0.0  Area: 0.036...  Volume: 0.00026...
+          BBox: [-0.0918 -0.0765 -0.0422], [0.0925 0.0777 0.0428]
+          Size: [0.1843 0.1542 0.085 ]
+          Length: 0.0  Area: 0.03646  Volume: 0.0002634
         """
         fn = Path(fn)
         if ftype is None:
@@ -695,7 +695,7 @@ class TriSurface(Mesh):
         >>> from pyformex.simple import Cube
         >>> S = Cube().convert('tri3-u').toSurface()
         >>> print(S.nodalWeights())
-        [1.   0.67 0.67 0.67 0.67 0.67 1.   0.67]
+        [1.     0.6667 0.6667 0.6667 0.6667 0.6667 1.     0.6667]
         >>> print(S.nodalWeights().sum())
         6.0
         """
@@ -757,9 +757,9 @@ class TriSurface(Mesh):
         >>> print(I.mass)
         12.50...
         >>> print(I.tensor)
-        [[ 8.27  0.   -0.  ]
-         [ 0.    8.27  0.  ]
-         [-0.    0.    8.27]]
+        [[ 8.2735  0.     -0.    ]
+         [ 0.      8.2735  0.    ]
+         [-0.      0.      8.2735]]
 
         The results are smaller than the theoretical, because the nodes
         are on the sphere, but the triangle centroids are slightly inside.
@@ -769,9 +769,9 @@ class TriSurface(Mesh):
         >>> print(I.mass)
         12.50...
         >>> print(I.tensor)
-        [[ 8.34  0.   -0.  ]
-         [ 0.    8.34  0.  ]
-         [-0.    0.    8.34]]
+        [[ 8.3375  0.     -0.    ]
+         [ 0.      8.3375  0.    ]
+         [-0.      0.      8.3375]]
 
         Let's use an area-equivalent spherical approximation instead: this
         has the nodes slightly outside the sphere and the centroids inside.
@@ -782,9 +782,9 @@ class TriSurface(Mesh):
         >>> print(I.mass)
         12.566...
         >>> print(I.tensor)
-        [[ 8.35 -0.   -0.  ]
-         [-0.    8.35 -0.  ]
-         [-0.   -0.    8.35]]
+        [[ 8.3533 -0.     -0.    ]
+         [-0.      8.3533 -0.    ]
+         [-0.     -0.      8.3533]]
 
         Considered as a volume, the mass of a perfect sphere is
         4/3 πR^2 = 4.188... and the inertia is 2/5 MR^2 = 1.675....
@@ -793,9 +793,9 @@ class TriSurface(Mesh):
         >>> print(I.mass)
         4.1526...
         >>> print(I.tensor)
-        [[ 1.65  0.   -0.  ]
-         [ 0.    1.65 -0.  ]
-         [-0.   -0.    1.65]]
+        [[ 1.6515  0.     -0.    ]
+         [ 0.      1.6515 -0.    ]
+         [-0.     -0.      1.6515]]
 
         With a volume-equivalent model, we get:
 
@@ -804,9 +804,9 @@ class TriSurface(Mesh):
         >>> print(I.mass)
         4.188...
         >>> print(I.tensor)
-        [[ 1.68 -0.    0.  ]
-         [-0.    1.68 -0.  ]
-         [ 0.   -0.    1.68]]
+        [[ 1.6755 -0.      0.    ]
+         [-0.      1.6755 -0.    ]
+         [ 0.     -0.      1.6755]]
        """
         if model == 'V':
             x = self.coords[self.elems]
@@ -1524,13 +1524,13 @@ class TriSurface(Mesh):
         ...     for a in [0.5, 1., 1.5, 2.]]
         ...     ).toSurface().scale([1., np.sqrt(3.)/2, 1.])
         >>> print(S.areas())
-        [0.43 0.43 0.43 0.43]
+        [0.433 0.433 0.433 0.433]
         >>> print(S.perimeters())
-        [3.   3.19 3.73 4.5 ]
+        [3.     3.1889 3.7321 4.5023]
         >>> print(S.aspectRatio())
-        [1.15 2.02 3.46 5.48]
+        [1.1547 2.0207 3.4641 5.4848]
         >>> print(S.quality())
-        [1.   0.94 0.8  0.67]
+        [1.     0.9408 0.8038 0.6663]
         """
         self._compute_data()
         return self.qual

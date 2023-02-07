@@ -104,7 +104,7 @@ def saneColor(color=None):
     >>> print(saneColor('red'))
     [1.  0.  0.]
     >>> print(saneColor('grey90'))
-    [0.9  0.9  0.9]
+    [0.898 0.898 0.898]
     >>> saneColor(['red', 'green', 'blue'])
     array([[1.,  0.,  0.],
            [0.,  1.,  0.],

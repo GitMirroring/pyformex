@@ -102,9 +102,9 @@ def GLcolor(color):
     (0.0, 1.0, 0.0)
     >>> GLcolor('red')
     (1.0, 0.0, 0.0)
-    >>> GLcolor('indianred') # doctest: +ELLIPSIS
+    >>> GLcolor('indianred')
     (0.8039..., 0.3607..., 0.3607...)
-    >>> GLcolor('grey90') # doctest: +ELLIPSIS
+    >>> GLcolor('grey90')
     (0.8980...,  0.8980...,  0.8980...)
     >>> print(GLcolor('#ff0000'))
     (1.0, 0.0, 0.0)
@@ -130,7 +130,6 @@ def GLcolor(color):
             [0.,  1.,  0.]],
            [[0.,  1.,  1.],
             [1.,  0.,  1.]]])
-
     """
     from pyformex.gui import QtGui
 
@@ -284,7 +283,7 @@ def luminance(color, gamma=True):
     luminance of the color. The higher the value, the brighter the color
     appears to the human eye.
 
-    This can be for example be used to derive a good contrasting
+    This can for example be used to derive a good contrasting
     foreground color to display text on a colored background.
     Values lower than 0.5 contrast well with white, larger value
     contrast better with black.
@@ -294,7 +293,7 @@ def luminance(color, gamma=True):
     >>> print([f"{luminance(c):0.2f}" for c in ['black','red','green','blue']])
     ['0.00', '0.21', '0.72', '0.07']
     >>> print(luminance(np.array([black,red,green,blue])))
-    [0.    0.21  0.72  0.07]
+    [0.     0.2126 0.7152 0.0722]
     """
     if not isinstance(color, np.ndarray):
         color = np.array(GLcolor(color))
