@@ -1217,13 +1217,6 @@ def pickProps(filter=None, oneshot=False, func=None, pickable=None, prompt=None)
     return C
 
 
-def pickNumbers(marks=None):
-    """Pick drawn numbers"""
-    if marks:
-        pf.canvas.numbers = marks
-    return pf.canvas.pickNumbers()
-
-
 def pickFocus():
     """Enter interactive focus setting.
 
@@ -1397,6 +1390,41 @@ def resetGUI():
 
 
 ############################## drawing functions ########################
+
+class TempPalette:
+    """Context manager to set a temporary colormap for the canvas.
+
+    This can be used as follows::
+
+        M = Mesh(eltype='quad4').subdivide(3,2).setProp('range')
+        with TempPalette([red,blue]):
+            draw(M)   # draws with only red and blue
+            sleep(2)
+        clear()
+        draw(M)       # draws with default colormap
+
+    If no colormap is specified (default), the context manager does
+    nothing. This is convenient to use it as an optional colormap
+    switcher.
+    """
+    def __init__(self, colormap=None):
+        from pyformex.opengl.sanitize import saneColor
+        if colormap is not None:
+            colormap = saneColor(colormap)
+        self.colormap = colormap
+        self.saved_colormap = None
+
+    def __enter__(self):
+        if self.colormap is not None:
+            self.saved_colormap = pf.canvas.settings.colormap
+            pf.canvas.settings.colormap = self.colormap
+        return self
+
+    def __exit__(self, *exc):
+        if self.saved_colormap is not None:
+            pf.canvas.settings.colormap = self.saved_colormap
+        return False  # we did not handle exceptions
+
 
 def flatten(objects, recurse=True):
     """Flatten a list of objects.

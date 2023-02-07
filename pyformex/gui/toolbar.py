@@ -38,25 +38,22 @@ from pyformex.gui import draw
 ############################## functions for the pick button ############
 
 
-def pick(mode='element', *, tool='pix', filter=None, oneshot=False, func=None,
-         pickable=None, prompt=None, _rect=None, minobj=0, repeat=None):
+def pick(mode, *, tool='pix', filter=None, oneshot=False,
+         func=None, pickable=None, prompt=None, _rect=None, minobj=0,
+         **kargs):
     """Enter interactive picking mode and return selection.
 
-    See :func:`canvas.Canvas.pick` for more details.
-    This function differs in that it provides default highlighting
-    during the picking operation and OK/Cancel buttons to stop
-    the picking operation.
+    See :func:`gui.qtcanvas.Canvas.pick` for more details.
+    This function differs in that it provides an extra interactive interface
+    in the statusbar: OK/Cancel buttons to stop the picking operation,
+    and comboboxes to change the picking tool and filters.
 
     Parameters
     ----------
     mode: str
-        Defines what to pick : one of 'actor', 'element', 'face',
-        'edge', 'point' or 'prop'.
+        Defines what to pick : one of 'actor', 'element' or 'point'.
         'actor' picks complete actors. 'element' picks elements from one or
-        more actor(s). 'face' and 'edge' pick faces, resp. edges of elements
-        (only available for Mesh objects). 'point' picks points of Formices
-        or nodes of Meshes. 'prop' is like 'element', but returns the property
-        numbers of the picked elements instead of the element numbers.
+        more actor(s). 'point' picks points of Formices or nodes of Meshes.
     tool: str
         Defines what picking tool to use. One of 'pix', 'any' or 'all'.
         With 'pix' items are picked if they have any visible pixels in the
@@ -101,9 +98,6 @@ def pick(mode='element', *, tool='pix', filter=None, oneshot=False, func=None,
         also remains available in pf.canvas.selection until a new pick is
         started.
     """
-    # if mode == 'prop':
-    #     return pickProps(filter, oneshot, func, pickable, prompt)
-
     # pix tool currently only picks actors or elements
     if tool == 'pix' and mode not in ['actor', 'element']:
         tool = 'any'
@@ -136,7 +130,7 @@ def pick(mode='element', *, tool='pix', filter=None, oneshot=False, func=None,
         nonlocal filters, filter_combo, tool
         pf.canvas.pick_tool = item.value()[:3].lower()
         filters = _tool_filter_choices(tool)
-        print("CHANGE FILTERS",tool,filters)
+        #print("CHANGE FILTERS",tool,filters)
         filter_combo.setChoices(filters)
         filter_combo.setValue(filters[0])
 
@@ -181,18 +175,8 @@ def pick(mode='element', *, tool='pix', filter=None, oneshot=False, func=None,
         if pf.debugon(pf.DEBUG.PICK):
             print(f"PICK {mode=}, {tool=}, {func=}, {filter=}, "
                   f"{pickable=}, {_rect=}, {minobj=}")
-        if callable(repeat):
-            count = 10
-        else:
-            count = 1
-        while count > 0:
-            count -= 1
-            sel = pf.canvas.pick(mode, tool, oneshot, func,
+        sel = pf.canvas.pick(mode, tool, oneshot, func,
                                  filter, pickable, _rect, minobj)
-            if not sel:
-                break
-            if callable(repeat):
-                repeat(sel)
     finally:
         # cleanup
         if pf.canvas.pick_mode is not None:
@@ -218,11 +202,33 @@ def report_func(self):
 
 
 def query(obj_type, **kargs):
+    """Enter interactive query mode.
+
+    Enters a continuous picking mode where the user can pick objects
+    and the picked objects are reported in detail. This is usually called
+    from the toolbar Query buttons. The query mode stays active until
+    the user cancels pick mode (with ESC or right mouse button). distan
+
+    Parameters
+    ----------
+    obj_type: str
+        Defines what to pick : one of 'actor', 'element' or 'point'
+    **kargs:
+        Extra parameters to be passed to :func:`pick`
+    """
     from pyformex.gui.draw import pick
     return pick(obj_type, func=report_func, **kargs)
 
+# TODO: we could have a mode that shows distance on every point selected
+def query_distance(colorid=0, colorstep=1, show=True, prec=None):
+    """Enter interactive distance query mode
 
-def query_distance(colorid=1, colorstep=1, show=True, prec=None):
+    In distance query mode, the user picks subsequent single points.
+    For every second point picked, the distance to the previous point
+    is shown. The distances are shown and printed with subsequent colors
+    from the canvas default colormap or from a custom colormap in
+    pf.cfg['draw/querypalette'].
+    """
     import numpy as np
     from pyformex.formex import Formex
     from pyformex.gui import draw
@@ -255,11 +261,21 @@ def query_distance(colorid=1, colorstep=1, show=True, prec=None):
     points=[]
     drawn = []
     print("Pick single points, every 2nd shows distance")
-    pick('point', filter='closest', func=every2_showdistance, prompt='')
+    with draw.TempPalette(pf.cfg['draw/querypalette']):
+        pick('point', filter='closest', func=every2_showdistance, prompt='')
     return {'points': points, 'drawn': drawn}
 
 
-def query_angle(colorid=1, colorstep=1, show=True, prec=None):
+def query_angle(colorid=0, colorstep=1, show=True, prec=None):
+    """Enter interactive angle query mode
+
+    In angle query mode, the user picks subsequent single points.
+    For every third point picked, the angle between the vectors from
+    first to second and from secont to third is shown.
+    The angles are shown and printed with subsequent colors
+    from the canvas default colormap or from a custom colormap in
+    pf.cfg['draw/querypalette'].
+    """
     import numpy as np
     from pyformex.formex import Formex
     from pyformex.gui import draw
@@ -304,7 +320,8 @@ def query_angle(colorid=1, colorstep=1, show=True, prec=None):
     points = []
     drawn = []
     print("Pick single points, every 3rd shows angle at middle point")
-    pick('point', filter='closest', func=every3_showangle, prompt='')
+    with draw.TempPalette(pf.cfg['draw/querypalette']):
+        pick('point', filter='closest', func=every3_showangle, prompt='')
     draw.undraw(temp)
     return {'points': points, 'drawn': drawn}
 

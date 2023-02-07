@@ -850,7 +850,20 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
 
     def modify_selection(self):
-        """Modify the current selection"""
+        """Modify the current selection.
+
+        This method is intended for use in the `func` of the :meth:`pick`
+        method, to update the selection after each atomic pick.
+        It modifies the selection depending on the used filters and on the
+        modifier key pressed when doing the pick. Default is:
+
+        - None: add to the selection
+        - SHIFT: set as the selection (forgetting previous picks)
+        - CTRL: remove from the selection
+
+        Without filter, all the items in the last pick are involved.
+        With a filter only a subset may be involved.
+        """
         if len(self.picked) == 0:  # nothing picked
             if self.mod == _PICK_SET:
                 self.selection.set([])
@@ -900,19 +913,24 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
     @staticmethod
     def modify_and_highlight(self):
-         self.modify_selection()
-         self.highlightSelection(self.selection)
+        """Modify selection and highlight updated selection.
+
+        This method is the default `func` used in the pick method
+        after each atomic pick. It modifies the selection according to
+        the modifiers and filters, and highlights the resulting selection.
+        """
+        self.modify_selection()
+        self.highlightSelection(self.selection)
 
 
-    def pick(self, mode='actor', tool='pix', oneshot=False, func=None,
+    def pick(self, mode, tool='pix', oneshot=False, func=None,
              filter=None, pickable=None, _rect=None, minobj=0):
-        """Interactively pick objects from the viewport.
+        """Interactively pick objects from the canvas.
 
         Parameters
         ----------
         mode: str
-            Defines what to pick: one of ``actor``, ``element``, ``point``,
-            ``number`` or ``edge``.
+            Defines what to pick: one of ``actor``, ``element``, ``point``.
         oneshot: bool
             If True, the function returns as soon as the user ends
             an atomic picking operation (left mouse press and release).
@@ -920,10 +938,15 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             he explicitely accepts (right mouse button press or ENTER)
             or cancels (ESC) the pick operation.
         func: callable
-            If provided, this function will be called after each
-            atomic pick operation. The Collection with the currently selected
-            objects is passed as an argument. This can e.g. be used to
-            highlight the selected objects during picking.
+            If provided, this function is called after each atomic pick
+            operation (from mouse button press to mouse button release).
+            The canvas self is passed as an argument. The last atomic pick
+            is then available as `self.picked` and the previously collected
+            selection (if collection is done) is in self.selection. This is
+            commonly used to highlight the picked items, collect picked items,
+            report picked items, compute and display features of picked
+            items. If not provided, the default function
+            :meth:`modify_and_highlight` is used. See there for details.
         filter: str
             Defines a filter to retain only some of the picked items in
             the selection. If not provided, all the picked items are retained.
@@ -981,11 +1004,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                     self.accept_selection()
         self.finish_selection()
         return self.selection
-
-
-    def pickNumbers(self, *args, **kargs):
-        """Go into number picking mode and return the selection."""
-        return self.pick('numbers', *args, **kargs)
 
 
     def mouse_rect_pick_events(self, rect=None):

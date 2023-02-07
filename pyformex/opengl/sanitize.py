@@ -123,9 +123,7 @@ def saneColor(color=None):
 
     color = np.asarray(color)
     if color.dtype.kind in 'iu':
-        raise ValueError("integer input is no longer accepted")
-        # We have a color index: convert to int32
-        return color.astype(np.int32)
+        raise ValueError("Integer input is ambiguous and not allowed")
 
     if color.dtype.kind != 'f':
         # Convert to colors
