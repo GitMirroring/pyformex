@@ -8,7 +8,8 @@ MAINTAINER bverheg@gmail.com
 # Argument defaults
 ARG PYFVER=2.0
 
-ENV USER=demo
+ARG USER=demo
+
 ENV HOME=/home/$USER
 
 COPY apt_install_deps entry.sh /

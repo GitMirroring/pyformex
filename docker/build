@@ -32,8 +32,9 @@ EOF
 
 DOCKERFILE=Dockerfile
 FROM=debian:latest
-PYFVER=2.6
+PYFVER=3.2
 TARGET=pyformex:latest
+USER=demo
 OPTIONS=
 ECHO=
 
@@ -41,7 +42,7 @@ ECHO=
 # Process command line arguments
 #
 # Execute getopt
-ARGS=$(getopt -o "d:f:p:t:nh" -l "dockerfile:,from:,pyfver:,target:,dry-run,help,no-cache" -n "$(basename $0)" -- "$@")
+ARGS=$(getopt -o "d:f:p:t:u:nh" -l "dockerfile:,from:,pyfver:,target:,user:,dry-run,help,no-cache" -n "$(basename $0)" -- "$@")
 
 #Bad arguments
 [ $? -eq 0 ] || { usage; exit 1; }
@@ -58,6 +59,8 @@ while [ "$1" != "--" ]; do
 	    PYFVER="$2"; shift ;;
 	-t|--target)
 	    TARGET="$2"; shift ;;
+	-u|--user)
+	    USER="$2"; shift ;;
 	--no-cache )
 	    OPTIONS="$OPTIONS $1" ;;
 	-n|--dry-run)
@@ -76,6 +79,7 @@ DOCKERFILE: $DOCKERFILE
 FROM: $FROM
 PYFVER: $PYFVER
 TARGET: $TARGET
+USER: $USER
 #####################################
 EOF
 

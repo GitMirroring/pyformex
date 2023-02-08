@@ -32,7 +32,6 @@ import pyformex as pf
 from pyformex import utils
 from pyformex.gui import QtGui, QPixmap
 from pyformex.gui import widgets
-from pyformex.gui import draw
 
 
 ############################## functions for the pick button ############
@@ -98,6 +97,7 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
         also remains available in pf.canvas.selection until a new pick is
         started.
     """
+    from pyformex.gui import draw
     # pix tool currently only picks actors or elements
     if tool == 'pix' and mode not in ['actor', 'element']:
         tool = 'any'

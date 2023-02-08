@@ -49,7 +49,6 @@ DOC_FILES = listTree(
     'pyformex/doc/html', ftypes='f',
 )
 
-
 # pyFormex data files (installed in the pyformex tree)
 DATA_FILES = listTree(
     'pyformex/data',
@@ -142,7 +141,7 @@ DIST_FILES = [
              includedir=['gui','menus','plugins','opengl',
                           'fe','appsdir'],   # DO NOT ADD scripts HERE
              includefile=['.*\.py$','pyformex(rc)?$','pyformex.conf$'],
-             excludefile=['core.py','curvetools.py','backports.py'],
+             excludefile=[],
              ) + \
     listTree('pyformex/freetype',
              includedir=['ft_enums'],

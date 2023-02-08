@@ -34,13 +34,13 @@ It is the very first thing that is loaded when starting pyFormex.
 import datetime
 start_time = datetime.datetime.now()
 
-import sys
+import os, sys
 import importlib
 import importlib.machinery
 import importlib.util
 import logging
 import logging.config
-from getpass import getuser
+#from getpass import getuser
 
 __prog__ = "pyformex"
 __version__ = "3.3.dev0"
@@ -170,7 +170,7 @@ pyformexdir = Path(__file__).parent
 if (pyformexdir.parent / '.git').exists():
     installtype = 'G'
 if installtype == 'R':
-    if getuser() != 'root' and (pyformexdir / 'doc').is_writable_dir():
+    if os.getuid() != 0 and (pyformexdir / 'doc').is_writable_dir():
         installtype = 'U'
 
 ########## start the logger ####################

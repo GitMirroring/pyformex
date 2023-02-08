@@ -16,7 +16,7 @@ __EOF__
 USER_ID=$(id -u)
 GROUP_ID=$(id -g)
 USER=demo
-PATH=/usr/local/bin:/usr/bin:/bin
+PATH=/home/$USER/.local/bin:/home/$USER/bin:/usr/local/bin:/usr/bin:/bin
 
 # if [ "$USER_ID" != "0" ]; then
 #     NSS_WRAPPER_PASSWD=/tmp/passwd.nss_wrapper
