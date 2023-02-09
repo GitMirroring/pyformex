@@ -43,6 +43,7 @@ from pyformex.plugins import objects
 from pyformex.plugins import tools
 
 from pyformex.core import *
+from pyformex.gui.draw import _I
 
 def dos2unix():
     fn = draw.askFilename(mode='multi')
@@ -230,17 +231,31 @@ def focus_selection(K=None):
 
 
 def grow_selection():
+    """Show and execute the Grow selection dialog
+
+    If a current selection exists, it can be grown it the object
+    has a growSelection method. This includes Mesh type objects.
+    The dialogs lets the user set the frontal method: using node
+    or edge connections and the number of steps. After growing,
+    the new current selection is highlighted.
+
+    See Also
+    --------
+    tools.growCollection: the function used to grow the selection.
+    """
     if pf.canvas.selection is None:
         draw.warning("You need to pick something first.")
         return
-    print(pf.canvas.selection)
-    res = draw.askItems([_I('mode', 'node', 'radio', ['node', 'edge']),
-                         _I('nsteps', 1),],
-                        caption='Grow method')
+    print("Selection:", pf.canvas.selection)
+    pf.canvas.highlightSelection(pf.canvas.selection)
+    res = draw.askItems(caption='Grow selection', items=[
+        _I('mode', 'node', itemtype='radio', choices=['node', 'edge'],
+           text='Connected by'),
+        _I('nsteps', 1, text='Number of steps'),])
     if res:
         tools.growCollection(pf.canvas.selection, **res)
-    print(pf.canvas.selection)
-    pf.canvas.highlightSelection(pf.canvas.selection)
+        print("Selection:", pf.canvas.selection)
+        pf.canvas.highlightSelection(pf.canvas.selection)
 
 
 def partition_selection():

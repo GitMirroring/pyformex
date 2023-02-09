@@ -55,8 +55,6 @@ from pyformex import filewrite
 from pyformex import colors
 
 from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
-#from pyformex.colors import *
-#from pyformex.connectivity import Connectivity
 from pyformex.coords import *
 from pyformex.coordsys import *
 from pyformex.curve import PolyLine, BezierSpline

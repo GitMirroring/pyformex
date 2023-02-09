@@ -31,7 +31,7 @@ Graphic Tools for pyFormex.
 """
 
 import pyformex as pf
-from pyformex.core import np, at, Coords, Formex, Mesh, TriSurface
+from pyformex.core import np, at, utils, Coords, Formex, Mesh, TriSurface
 from pyformex.collection import Collection
 from pyformex.gui.draw import _T, _I, askItems
 
@@ -220,13 +220,17 @@ def growCollection(K, **kargs):
     """Grow the collection with n frontal rings.
 
     K should be a collection of elements.
-    This should work on any objects that have a growSelection method.
+    This should work on any objects that have a growSelection method, like
+    a Mesh.
     """
     if K.obj_type == 'element':
         for k in K.keys():
-            o = pf.canvas.actors[k]
+            o = pf.canvas.actors[k].object
+            print(o)
             if hasattr(o, 'growSelection'):
                 K[k] = o.growSelection(K[k], **kargs)
+            else:
+                utils.warn(f"Can not grow selection on type {type(o)}")
 
 
 def partitionCollection(K):
