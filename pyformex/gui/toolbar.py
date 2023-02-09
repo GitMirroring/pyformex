@@ -99,8 +99,8 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
     """
     from pyformex.gui import draw
     # pix tool currently only picks actors or elements
-    if tool == 'pix' and mode not in ['actor', 'element']:
-        tool = 'any'
+    # if tool == 'pix' and mode not in ['actor', 'element']:
+    #     tool = 'any'
 
     def _tool_filter_choices(tool):
         """Return the possible selection filters for the tool"""

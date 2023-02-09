@@ -196,7 +196,7 @@ class Drawable(Attributes):
             # we set single highlight color in shader
             # Currently do everything in Formex model
             # And we always need this one
-            self.avbo = VBO(self.fcoords)
+            ###self.avbo = VBO(self.fcoords)
             self.useObjectColor = 1
             self.objectColor = np.array(colors.red)
 
@@ -240,6 +240,7 @@ class Drawable(Attributes):
                 self.cbo = VBO(np.array(colors.red))
 
 
+    # TODO: replace with changeColor?
     def changeVertexColor(self, color):
         """Change the vertex color buffer of the object.
 
@@ -248,15 +249,8 @@ class Drawable(Attributes):
         """
         if self.useObjectColor:
             return
-        #size_report('color', color)
-        #size_report('cbo', self.cbo)
-        #print(self.cbo.size / color.size)
-        #if color.size != self.cbo.size:
-            #print("Can not change vertex color from shape %s to shape %s" % (str(self.cbo.shape), str(color.shape)))
-                #return
         self.vertexColor = self.color
         self.cbo = VBO(color.astype(float32))
-        #print("Replace cbo with")
         size_report('cbo', self.cbo)
 
 
@@ -429,8 +423,6 @@ class Drawable(Attributes):
             else:
                 GL.glVertexAttribPointer(
                     i, 4, GL.GL_UNSIGNED_BYTE, False, 0, self.pbo)
-#            GL.glVertexAttribPointer(
-#                i, 4, GL.GL_UNSIGNED_BYTE, False, 0, self.pbo)
 
         if self.cullface == 'front':
             # Draw back faces
@@ -642,7 +634,7 @@ class Actor(BaseActor):
             self._memory['elems'] = elems
 
         self.drawable = []
-        self.pickitems = None
+        self._pickitems = None
         self.children = []
 
         # By default, Actors are pickable
@@ -1003,25 +995,57 @@ class Actor(BaseActor):
             }
 
 
-    def _addPick(self, start):
+    def _translate_mesh_points_formex(self, ids):
+        """Convert Mesh node numbers back to Formex point numbers
+
+        During pixel point picking, we draw the fused Formex points.
+        Afterwards, this function is called to translate the picked
+        point numbers back to Formex point numbers.
+        """
+        nitems = self.coords.shape[0]
+        trl = np.zeros(nitems, dtype=at.Int)
+        trl[ids] = 1
+        out = trl[self.elems]
+        w = at.where_nd(out)
+        nplex = self.elems.shape[1]
+        ids = w[0] * nplex + w[1]
+        return ids
+
+
+    def _add_pick(self, start, obj_type):
         """Actor for fine element picking"""
-        faces = self.faces
-        nelems = self.fcoords.shape[0]
-        next_start = start + nelems
-        color = np.arange(start, next_start, dtype=np.uint32)
-        if self.eltype == 'polygon':
-            shape = (self.object.nelems(), 1)
+        if obj_type == 'point':
+            points = self.coords
+            nitems = points.shape[0]
+            next_start = start + nitems
+            color = np.arange(start, next_start, dtype=np.uint32)
+            color8 = color.view(np.uint8).reshape(-1, 4)
+            if pf.debugon(pf.DEBUG.PICK):
+                print("PICKCOLORS\n", color8)
+            color8f = (color8 / 255).astype(np.float32)
+            self._pickitems = Drawable(
+                self, vbo=VBO(self.coords), name=self.name+"_pick", picking=True,
+                indices=np.arange(nitems).reshape(-1, 1), glmode=GL.GL_POINTS,
+                lighting=False, opak=True, pointsize=10, pbo=VBO(color8f),
+                color=None)
         else:
-            shape = self.fcoords.shape[:2]
-        color8 = color.view(np.uint8).reshape(-1, 4)
-        if pf.debugon(pf.DEBUG.PICK):
-            print("PICKCOLORS\n", color8)
-        color8 = at.multiplex(color8, shape[1], 1).reshape(-1, 4)
-        color8f = (color8 / 255).astype(np.float32)
-        self.pickitems = Drawable(
-            self, name=self.name+"_pick", picking=True, lighting=False,
-            pbo = VBO(color8f), color=None,
-            cullface='', drawface=0, **faces)
+            faces = self.faces
+            nelems = self.fcoords.shape[0]
+            next_start = start + nelems
+            color = np.arange(start, next_start, dtype=np.uint32)
+            if self.eltype == 'polygon':
+                shape = (self.object.nelems(), 1)
+            else:
+                shape = self.fcoords.shape[:2]
+            color8 = color.view(np.uint8).reshape(-1, 4)
+            if pf.debugon(pf.DEBUG.PICK):
+                print("PICKCOLORS\n", color8)
+            color8 = at.multiplex(color8, shape[1], 1).reshape(-1, 4)
+            color8f = (color8 / 255).astype(np.float32)
+            self._pickitems = Drawable(
+                self, name=self.name+"_pick", picking=True, lighting=False,
+                pbo = VBO(color8f), color=None,
+                cullface='', drawface=0, **faces)
         return next_start
 
 
@@ -1287,8 +1311,8 @@ class Actor(BaseActor):
         """Render the geometry of this object"""
         if self.invisible:
             return
-        if self.pickitems:
-            self.pickitems.renderpick(renderer)
+        if self._pickitems:
+            self._pickitems.renderpick(renderer)
         for obj in self.children:
             obj.renderpick(renderer)
 

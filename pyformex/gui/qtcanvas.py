@@ -37,6 +37,7 @@ import numpy as np
 
 import pyformex as pf
 from pyformex import utils
+from pyformex.formex import Formex
 
 from pyformex.opengl import canvas
 from pyformex.opengl.gl import GL
@@ -347,7 +348,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.resize(width, height)
 
 
-    def image(self, *, resize=None, picking=False, remove_alpha=True):
+    def image(self, *, resize=None, picking=None, remove_alpha=True):
         """Return the current OpenGL rendering in an image format.
 
         Parameters
@@ -392,7 +393,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         if resize:
             self.resize(w, h)
         if picking:
-            self.renderpick()
+            self.renderpick(picking)
         else:
             self.display()
         self.glFinish()
@@ -452,12 +453,18 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         """Convert picked pixel ids to element Collection"""
         K = Collection(obj_type=obj_type)
         key = 0
-        for start, end in zip(self.pick_nelems[:-1], self.pick_nelems[1:]):
+        for start, end in zip(self.pick_nitems[:-1], self.pick_nitems[1:]):
             mine = (ids >= start) * (ids < end)
-            if obj_type == 'element':
-                K.add(ids[mine] - start, key)
-            elif obj_type == 'actor' and ids[mine].any():
+            if obj_type == 'actor' and ids[mine].any():
                 K.add([key], -1)
+            elif obj_type == 'element':
+                K.add(ids[mine] - start, key)
+            else:  # obj_type = 'point'
+                oids = ids[mine] - start
+                actor = self.actors[key]
+                if isinstance(actor.object, Formex):
+                    oids = actor._translate_mesh_points_formex(oids)
+                K.add(oids, key)
             key += 1
         return K
 
@@ -468,7 +475,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             rect = self.getRectangle()
         x0, y0, x1, y1 = rect
         h = self.height()
-        qim = self.image(picking=True)
+        qim = self.image(picking=obj_type)
         if pf.debugon(pf.DEBUG.PICK):
             qimmy = qim.copy(x0+1,h-y1+1,x1-x0-1,y1-y0-1)  # qt has y downwards
             savefile = pf.preffile.parent / 'pick_debug.png'

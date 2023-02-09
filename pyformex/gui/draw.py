@@ -2091,6 +2091,8 @@ def drawNumbers(G, numbers=None, *, offset=0, trl=None, ontop=True, **kargs):
         numbers = np.arange(X.shape[0])
     if offset:
         numbers = numbers + offset
+    if 'fuse' not in kargs:
+        kargs['fuse'] = True
     return drawMarks(X, numbers, ontop=ontop, **kargs)
 
 

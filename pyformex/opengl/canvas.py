@@ -714,21 +714,21 @@ class Canvas():
         self.glFinish()
 
 
-    def create_pickitems(self):
+    def create_pickitems(self, obj_type):
         start = 1  # 0 is used to identify background pixels
-        self.pick_nelems = [start]
+        self.pick_nitems = [start]
         for a in self.actors:
             if pf.debugon(pf.DEBUG.PICK):
                 print(f"Actor {a.name}, pickable: {a.pickable}")
             if a.pickable:
-                start = a._addPick(start) #, mode='element')
-            self.pick_nelems.append(start)
+                start = a._add_pick(start, obj_type)
+            self.pick_nitems.append(start)
 
 
-    def renderpick(self):
+    def renderpick(self, obj_type):
         """Show rendering for picking"""
         # Create pickitems
-        self.create_pickitems()
+        self.create_pickitems(obj_type)
         self.picking = True
         self.display()
 
