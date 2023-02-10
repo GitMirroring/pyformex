@@ -412,7 +412,7 @@ class Drawable(Attributes):
         if self.ibo:
             self.ibo.bind()
 
-        if self.pbo:
+        if self.pbo:   # we may also add drawables without pick buffers
             self.pbo.bind()
             i = renderer.shader.attribute['pickColor']
             i = GL.glGetAttribLocation(renderer.shader.shader, 'pickColor')
@@ -457,7 +457,8 @@ class Drawable(Attributes):
         # Cleanup
         if self.ibo:
             self.ibo.unbind()
-        self.pbo.unbind()
+        if self.pbo:
+            self.pbo.unbind()
         GL.glDisableVertexAttribArray(renderer.shader.attribute['pickColor'])
         self.vbo.unbind()
         GL.glDisableVertexAttribArray(renderer.shader.attribute['vertexCoords'])
@@ -1023,11 +1024,16 @@ class Actor(BaseActor):
             if pf.debugon(pf.DEBUG.PICK):
                 print("PICKCOLORS\n", color8)
             color8f = (color8 / 255).astype(np.float32)
-            self._pickitems = Drawable(
+            D0 = Drawable(   # make faces opak
+                self, name=self.name+"_pick0", picking=True, lighting=False,
+                color=np.array(colors.black), alpha=1.0,
+                opak=True, cullface='', drawface=0, **self.faces)
+            D1 = Drawable(
                 self, vbo=VBO(self.coords), name=self.name+"_pick", picking=True,
                 indices=np.arange(nitems).reshape(-1, 1), glmode=GL.GL_POINTS,
                 lighting=False, opak=True, pointsize=10, pbo=VBO(color8f),
                 color=None)
+            self._pickitems = [D0, D1]
         else:
             faces = self.faces
             nelems = self.fcoords.shape[0]
@@ -1312,7 +1318,11 @@ class Actor(BaseActor):
         if self.invisible:
             return
         if self._pickitems:
-            self._pickitems.renderpick(renderer)
+            if isinstance(self._pickitems, list):
+                for picki in self._pickitems:
+                    picki.renderpick(renderer)
+            else:
+                self._pickitems.renderpick(renderer)
         for obj in self.children:
             obj.renderpick(renderer)
 
