@@ -634,7 +634,7 @@ class Camera():
 ##          second coordinate : pedestal up,
 ##          third  coordinate : dolly out.
 ##        """
-##        #pos = self.position
+##        #pos = self.eye
 ##        ang = self.getAngles()
 ##        tr = [dx,dy,dz]
 ##        for i in [1,0,2]:

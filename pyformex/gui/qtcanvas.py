@@ -38,6 +38,7 @@ import numpy as np
 import pyformex as pf
 from pyformex import utils
 from pyformex.formex import Formex
+from pyformex.mesh import Mesh
 
 from pyformex.opengl import canvas
 from pyformex.opengl.gl import GL
@@ -388,7 +389,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         # With new FrameBufferObject
         # vcanvas = QtGui.QOpenGLFramebufferObject(
         #     w, h, QtGui.QOpenGLFramebufferObject.Depth)
-        #print("IMAGE", vcanvas.attachment())
+        # print("IMAGE", vcanvas.attachment())
         vcanvas.bind()
         if resize:
             self.resize(w, h)
@@ -808,6 +809,59 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             print(f"self.picked={self.picked}")
 
 
+    def filter_closest(self, picked):
+        """Narrow a Collection to its single item closest to the camera plane"""
+        if not picked:
+            return picked
+        imin = -1
+        jmin = None
+        dmin = None
+        if picked.obj_type == 'actor':
+            for i in picked[-1]:
+                o = self.actors[i].object
+                # we use normal towards objects to have positive distances
+                d = o.points().distanceFromPlane(
+                    self.camera.eye, -self.camera.axis)
+                # print(f"{d=}")
+                d = d.min()
+                if imin < 0 or d < dmin:
+                    imin, dmin = i, d
+            picked.clear()
+            picked.add([imin], key=-1)
+            picked.depth = dmin
+        elif picked.obj_type == 'point':
+            for i in picked:
+                v = picked[i]
+                o = self.actors[i].object
+                d = o.points()[v].distanceFromPlane(
+                    self.camera.eye, -self.camera.axis)
+                # print(f"{d=}")
+                j = d.argmin()
+                # print(f"{dmin=}, {j=}, {d[j]=}")
+                if imin < 0 or d[j] < dmin:
+                    imin, jmin, dmin = i, v[j], d[j]
+            picked.clear()
+            picked.add([jmin], key=imin)
+            picked.depth = dmin
+        elif picked.obj_type == 'element':
+            for i in picked:
+                v = picked[i]
+                o = self.actors[i].object
+                if isinstance(o, Formex):
+                    X = o.coords[v]
+                elif isinstance(o, Mesh):
+                    X = o.coords[o.elems[v]]
+                d = X.distanceFromPlane(self.camera.eye, -self.camera.axis)
+                # print(f"{d=}")
+                j = d.argmin() // X.shape[1]
+                # print(f"{dmin=}, {j=}, {d[j]=}")
+                if imin < 0 or d[j] < dmin:
+                    imin, jmin, dmin = i, v[j], d[j]
+            picked.clear()
+            picked.add([jmin], key=imin)
+            picked.depth = dmin
+
+
     def pick_parts(self, store_closest):
         """Set the list of actor parts inside the pick_window.
 
@@ -850,6 +904,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                 else:
                     self.picked.add(picked, key=i)
 
+                # TODO: THIS FAILS with 'actor' mode
                 if store_closest and len(picked) > 0:
                     w = zdepth.argmin()
                     if self.closest_pick is None or zdepth[w] < self.closest_pick[1]:
@@ -857,6 +912,37 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
 
     def modify_selection(self):
+        """Modify the current selection.
+
+        This method is intended for use in the `func` of the :meth:`pick`
+        method, to update the selection after each atomic pick.
+        It modifies the selection depending on the used filters and on the
+        modifier key pressed when doing the pick. Default is:
+
+        - None: add to the selection
+        - SHIFT: set as the selection (forgetting previous picks)
+        - CTRL: remove from the selection
+
+        Without filter, all the items in the last pick are involved.
+        With a filter only a subset may be involved.
+        """
+        if self.pick_tool in ['any', 'all']:
+            self.modify_selection_old()
+        if self.selection_filter == 'connected':
+            utils.warn("Can not yet use the 'connected' filter")
+        if self.mod == _PICK_SET:
+            self.selection.set(self.picked)
+        elif self.mod == _PICK_ADD:
+            self.selection.add(self.picked)
+        elif self.mod == _PICK_REMOVE:
+            self.selection.remove(self.picked)
+        print(f"{self.selection=!s}")
+        if self.selection_filter == 'single':
+            self.filter_closest(self.selection)
+        print(f"{self.selection=!s}")
+
+
+    def modify_selection_old(self):
         """Modify the current selection.
 
         This method is intended for use in the `func` of the :meth:`pick`
@@ -1002,6 +1088,11 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                     print(f"{self.pick_tool=}, {self.rectangle=}")
                 if self.pick_tool == 'pix':
                     self.pick_pixels()   # pick by pixels
+                    if self.selection_filter in ['single', 'closest']:
+                        print(f"{self.picked=!s}")
+                        if self.selection_filter in ['single', 'closest']:
+                            self.filter_closest(self.picked)
+                        print(f"{self.picked=!s}")
                 else:
                     store_closest = self.selection_filter in use_closest_pick
                     self.pick_parts(store_closest)  # pick by points

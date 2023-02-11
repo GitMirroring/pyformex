@@ -105,7 +105,7 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
     def _tool_filter_choices(tool):
         """Return the possible selection filters for the tool"""
         if tool == 'pix':
-            filters = [pf.canvas.selection_filters[i] for i in [0]]
+            filters = pf.canvas.selection_filters[:3]
         else:
             if mode == 'element':
                 filters = pf.canvas.selection_filters
