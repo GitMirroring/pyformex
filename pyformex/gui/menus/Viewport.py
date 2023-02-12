@@ -465,6 +465,7 @@ def showObjectDialog(show=True):
 MenuData = ('Viewport', [
     ('Clear', draw.clear),
     ('Clear All Viewports', clearAll),
+    ('Remove Highlight', draw.removeHighlight),
     ('Axes Triade', setTriade),
     ('Canvas Grid', setGrid),
     ('Background Color', setBgColor),

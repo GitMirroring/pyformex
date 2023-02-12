@@ -1013,9 +1013,35 @@ class Actor(BaseActor):
         return ids
 
 
-    def _add_pick(self, start, obj_type):
-        """Actor for fine element picking"""
-        if obj_type == 'point':
+    def _add_pick(self, start, mode):
+        """Add drawables for picking
+
+        Picking (parts of) an actor is done by rendering the parts of the actor
+        offscreen with a unique color in a flat opak mode, and identifying the
+        parts by their pixel color. All parts of all objects thus need a unique
+        integer identifier in order to be recognized.
+
+        Parameters
+        ----------
+        start: int
+            First id value usable for this actor. This means that no higher
+            value is used yet by other actors.
+        mode: str
+            Identifies which parts of the actor should be pickable.
+
+            - 'point': add pickable points and opak elements (hiding points)
+            - 'point0': add pickable points only
+            - anything else: add pickable elements
+
+            TODO: pickable edges, pickable faces
+
+        Returns
+        -------
+        next_start: int
+            The next available identifier. This means that all ids used
+            by this actor are in ``range(start, next_start)``.
+        """
+        if mode in ['point', 'point0']:
             points = self.coords
             nitems = points.shape[0]
             next_start = start + nitems
@@ -1024,16 +1050,18 @@ class Actor(BaseActor):
             if pf.debugon(pf.DEBUG.PICK):
                 print("PICKCOLORS\n", color8)
             color8f = (color8 / 255).astype(np.float32)
-            D0 = Drawable(   # make faces opak
-                self, name=self.name+"_pick0", picking=True, lighting=False,
-                color=np.array(colors.black), alpha=1.0,
-                opak=True, cullface='', drawface=0, **self.faces)
-            D1 = Drawable(
+            D0 = Drawable(
                 self, vbo=VBO(self.coords), name=self.name+"_pick", picking=True,
                 indices=np.arange(nitems).reshape(-1, 1), glmode=GL.GL_POINTS,
                 lighting=False, opak=True, pointsize=10, pbo=VBO(color8f),
                 color=None)
-            self._pickitems = [D0, D1]
+            self._pickitems = D0
+            if mode == 'point':
+                D1 = Drawable(   # make faces opak
+                    self, name=self.name+"_pick0", picking=True, lighting=False,
+                    color=np.array(colors.black), alpha=1.0,
+                    opak=True, cullface='', drawface=0, **self.faces)
+                self._pickitems = [D0, D1]
         else:
             faces = self.faces
             nelems = self.fcoords.shape[0]
@@ -1331,38 +1359,47 @@ class Actor(BaseActor):
                return_depth=False):
         """Test whether the actor is rendered inside rect of camera.
 
-        Parameters:
+        Parameters
+        ----------
+        camera: Camera
+            A properly initialized Camera. Usually it will be the current
+            canvas camera (``pf.canvas.camera``).
+        rect: tuple[int], optional
+            A tuple (x,y,w,h) specifying a rectangular subregion of the
+            camera's viewport. (x,y) is the lower left angle, (w,h) are
+            the width and height, all in pixels. If not provided
+            the full camera viewport is used.
+        mode: str
+            The testing mode. Currently one of:
 
-        - `camera`: a Camera that has been set up properly. Usually it
-          will be the current canvas camera, pf.canvas.camera.
-        - `rect`: a tuple of 4 values (x,y,w,h) specifying
-          a rectangular subregion of the camera's viewport. The default
-          is the full camera viewport.
-        - `mode`: the testing mode. Currently defined modes:
+            - 'actor' (default): test if the actor is (partly) inside
+            - 'element': test which elements of the actor are inside
+            - 'point': test which vertices of the actor are inside
 
-          - 'actor' (default): test if the actor is (partly) inside
-          - 'element': test which elements of the actor are inside
-          - 'point': test which vertices of the actor are inside
+        sel: str
+            One of 'all' or 'any'. This is not used with 'point' mode.
+            For the other modes it specifies whether all or any of the
+            points of the actor or element should be inside the rectangle
+            in order to be flagged as a positive.
+        return_depth: bool
+            If True, also returns the z-depth of the objects that are found
+            inside the rectangle. The z-depth is the closest distance of the
+            object to the camera.
 
-        - `sel`: either 'all' or 'any'. This is not used with 'point' mode.
-          It specifies whether all or any of the points of the actor,
-          element, ... should be inside the rectangle in order to be flagged
-          as a positive.
-
-        The return value depends on the mode:
-
-        - 'actor': True or False
-        - 'element': the indices of the elements inside
-        - 'point': the indices of the vertices inside
-
-        If `return_depth` is True, a second value is returned, with the z-depth
-        value of all the objects inside.
-
+        Returns
+        -------
+        inside: bool | int array
+            In 'actor' mode, returns True if the Actor is inside the rectangle,
+            or False otherwise. If 'element' and 'point' mode, returns
+            an array  with the indices of the actor's elements or points that
+            are inside the rectangle.
+        depth: float array
+            The z-depth of the objects inside the rectangle. Only returned
+            if `return_depth` is True.
         """
         ins = camera.inside(self.object.points(), rect, return_depth)
         if return_depth:
             ins, depth = ins
-            #print("INS,DEPTHS",ins,depth)
 
         if mode == 'point':
             ok = np.where(ins)[0]
@@ -1380,7 +1417,6 @@ class Actor(BaseActor):
                         f"Element picking on objects of type {type(self.object)}"
                         f"is not implemented")
 
-                #print("PICK: elems\n",elems)
             elif mode == 'edge':
                 # TODO: add edges selector
                 #elems =

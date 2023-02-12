@@ -3957,8 +3957,8 @@ def findFirst(target, values):
     True
     """
     from pyformex import varray
-    target = checkArray1D(target, kind='i').reshape(-1, 1)
-    values = checkArray1D(values, kind='i')
+    target = checkArray1D(target, kind='i', allow='u').reshape(-1, 1)
+    values = checkArray1D(values, kind='i', allow='u')
     inv = varray.Varray(target).inverse(sort=True)
     return np.array([inv[i][0]
                      if i >= 0 and i < inv.nrows and len(inv[i]) > 0 else -1

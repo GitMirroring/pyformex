@@ -138,9 +138,6 @@ def createPlaneVisual3Points():
 
 ################# Pick and Query ###################
 
-def oldpicksel(obj_type):
-    toolbar.picksel(obj_type, tool='any')
-
 
 def report_selection():
     if pf.canvas.selection is None:
@@ -1185,11 +1182,6 @@ def create_menu(before='help'):
             ("Actors", toolbar.picksel, {'data': 'actor'}),
             ("Elements", toolbar.picksel, {'data': 'element'}),
             ("Points", toolbar.picksel, {'data': 'point'}),
-            ]),
-        ('OldPick', [
-            ("Actors", oldpicksel, {'data': 'actor'}),
-            ("Elements", oldpicksel, {'data': 'element'}),
-            ("Points", oldpicksel, {'data': 'point'}),
             ]),
         ('With picked', [
             ('Show Report', report_selection),

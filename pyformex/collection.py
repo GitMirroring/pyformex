@@ -29,7 +29,7 @@
 
 This module defines the Collection class.
 """
-
+from copy import deepcopy
 import numpy as np
 import pyformex as pf
 
@@ -75,11 +75,17 @@ class Collection:
     [-1, 2, 3]
     >>> 2 in a
     True
+    >>> del a[2]
+    >>> 2 in a
+    False
 
     """
     def __init__(self, obj_type=None):
         self.d = {}
         self.obj_type = obj_type
+
+    def copy(self):
+        return deepcopy(self)
 
     def __len__(self):
         return len(self.d)
@@ -198,6 +204,10 @@ class Collection:
     def __getitem__(self, key):
         """Return item with given key."""
         return self.d[key]
+
+    def __delitem__(self, key):
+        """Delete an item with given key"""
+        del self.d[key]
 
     def get(self, key, default=[]):
         """Return item with given key or default."""

@@ -2929,15 +2929,20 @@ class Mesh(Geometry):
             or face (2).
         mask: :term:`array_like`, bool or int
             Flags the elements that are considered walkable. It is an int array
-            with the walkable element numbers, or a bool array flagging the
-            these elements with a value True.
+            with the walkable element numbers, or a bool array flagging
+            these elements with a value True. If none of the start elements
+            is in mask, the result will obviously be nil.
 
+        Returns
+        -------
+        array
+            List of element indices that can be reached from any of the start
+            elements by walking only over elements in mask.
         """
         startat = np.asarray(startat).reshape(-1)
         if len(np.intersect1d(startat, np.arange(self.nelems()))) < len(startat):
             raise ValueError("Wrong elem index found in startat, "
                              f"outside range 0 - {self.nelems()}")
-
         mask = np.asarray(mask)
         if mask.dtype == bool:
             if len(mask)!=self.nelems():
@@ -2948,11 +2953,9 @@ class Mesh(Geometry):
         if len(np.intersect1d(mask, np.arange(self.nelems()))) < len(mask):
             raise ValueError("Wrong elem index found in mask, "
                              f"outside range 0 - {self.nelems()}")
-
         startat = np.intersect1d(startat, mask)
         if len(startat) == 0:
             return []
-
         startat = at.findFirst(mask, startat)
         return mask[self.select(mask).reachableFrom(startat, level=level)]
 

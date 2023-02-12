@@ -98,19 +98,13 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
         started.
     """
     from pyformex.gui import draw
-    # pix tool currently only picks actors or elements
-    # if tool == 'pix' and mode not in ['actor', 'element']:
-    #     tool = 'any'
 
     def _tool_filter_choices(tool):
         """Return the possible selection filters for the tool"""
-        if tool == 'pix':
-            filters = pf.canvas.selection_filters[:3]
+        if mode == 'element':
+            filters = pf.canvas.selection_filters
         else:
-            if mode == 'element':
-                filters = pf.canvas.selection_filters
-            else:
-                filters = pf.canvas.selection_filters[:3]
+            filters = pf.canvas.selection_filters[:3]
         return filters
 
     def _set_selection_filter(item):
@@ -146,22 +140,18 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
     pick_buttons = widgets.ButtonBox('Selection:', [
         ('Cancel', pf.canvas.cancel_selection),
         ('OK', pf.canvas.accept_selection)])
-
+    # combobox for filter selection
     filters = _tool_filter_choices(tool)
     filter_combo = widgets.InputCombo(
         'Filter:', None, choices=filters, func=_set_selection_filter)
     if filter is not None and filter in filters:
         filter_combo.setValue(filter)
-
-    if mode == 'point':
-        tool_button = None
-    else:
-        # allow tool switching
-        pick_tools = {'pix': 'Pixels', 'any': 'Any Point', 'all': 'All Points'}
-        txt = pick_tools[tool]
-        tool_button = widgets.InputCombo(
-            'Pick by ', txt, choices=list(pick_tools.values()),
-            func=_set_pick_tool)
+    # combobox for tool switching
+    pick_tools = {'pix': 'Pixels', 'any': 'Any Point', 'all': 'All Points'}
+    txt = pick_tools[tool]
+    tool_combo = widgets.InputCombo(
+        'Pick by ', txt, choices=list(pick_tools.values()),
+        func=_set_pick_tool)
 
     if prompt is None:
         prompt = f"Pick: Mode {mode}; Tool {tool}; Filter {filter}"
@@ -169,8 +159,7 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
         print(prompt)
     pf.GUI.statusbar.addWidget(pick_buttons)
     pf.GUI.statusbar.addWidget(filter_combo)
-    if tool_button:
-        pf.GUI.statusbar.addWidget(tool_button)
+    pf.GUI.statusbar.addWidget(tool_combo)
     try:
         if pf.debugon(pf.DEBUG.PICK):
             print(f"PICK {mode=}, {tool=}, {func=}, {filter=}, "
@@ -183,8 +172,7 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
             pf.canvas.finish_selection()
         pf.GUI.statusbar.removeWidget(pick_buttons)
         pf.GUI.statusbar.removeWidget(filter_combo)
-        if tool_button:
-            pf.GUI.statusbar.removeWidget(tool_button)
+        pf.GUI.statusbar.removeWidget(tool_combo)
     return sel
 
 
@@ -216,8 +204,8 @@ def query(obj_type, **kargs):
     **kargs:
         Extra parameters to be passed to :func:`pick`
     """
-    from pyformex.gui.draw import pick
     return pick(obj_type, func=report_func, **kargs)
+
 
 # TODO: we could have a mode that shows distance on every point selected
 def query_distance(colorid=0, colorstep=1, show=True, prec=None):

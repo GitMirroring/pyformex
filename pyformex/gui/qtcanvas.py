@@ -31,7 +31,6 @@ module :mod:`canvas`.
 `QtCanvas` is a single interactive OpenGL canvas, while `MultiCanvas`
 implements a dynamic array of multiple canvases.
 """
-
 import math
 import numpy as np
 
@@ -225,7 +224,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                     }
     custom_cursor_shape = {'pick': 'mouse-pick'}
 
-    selection_filters = ['none', 'single', 'closest', 'connected']
+    selection_filters = ['none', 'single', 'closest', 'conn0', 'conn1', 'conn2']
 
     # private signal class
     class Communicate(QtCore.QObject):
@@ -277,7 +276,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.selection = Collection()
         self.trackfunc = None
         self.picked = None
-        self.closest_pick = None
         self.pickable = None
         self.drawmode = None
         self.drawing_mode = None
@@ -803,10 +801,47 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             pickable = [a for a in self.actors if a.pickable]
         else:
             pickable = self.pickable
-        self.closest_pick = None
         self.picked = self.insideRect(self.rectangle, self.pick_mode)
         if pf.debugon(pf.DEBUG.PICK):
             print(f"self.picked={self.picked}")
+
+
+    def pick_parts(self):
+        """Set the list of actor parts inside the pick_window.
+
+        This implements the 'any' and 'all' picking tool.
+        The picked object numbers are stored in self.picked.
+        """
+        if pf.debugon(pf.DEBUG.PICK):
+            print(f"PICK_PARTS {self.pick_mode=} "
+                  f"{self.pick_tool=} {store_closest=}")
+        # Allow a different pickable list than the pickable actors.
+        # This is used in the draw2d plugin.
+        if self.pickable is None:
+            pickable = [a for a in self.actors if a.pickable]
+        else:
+            pickable = self.pickable
+        self.picked = Collection(self.pick_mode)
+        x0, y0, x1, y1 = self.rectangle
+        x, y = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
+        w, h = x1 - x0, y1 - y0
+        if w <= 1 or h <= 1:
+            w, h = pf.cfg['draw/picksize']
+        vp = GL.glGetIntegerv(GL.GL_VIEWPORT)
+        self.pick_window = (x, y, w, h, vp)
+        if pf.debugon(pf.DEBUG.PICK):
+            print(f"{self.pick_window=}")
+        # Make sure we always return Actor index from self.actors
+        for i, a in enumerate(self.actors):
+            if a in pickable:
+                picked = a.inside(
+                    self.camera, rect=self.pick_window[:4], mode=self.pick_mode,
+                    sel=self.pick_tool, return_depth=False)
+                if self.pick_mode == 'actor':
+                    if picked:
+                        self.picked.add([i], key=-1)
+                else:
+                    self.picked.add(picked, key=i)
 
 
     def filter_closest(self, picked):
@@ -822,7 +857,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                 # we use normal towards objects to have positive distances
                 d = o.points().distanceFromPlane(
                     self.camera.eye, -self.camera.axis)
-                # print(f"{d=}")
                 d = d.min()
                 if imin < 0 or d < dmin:
                     imin, dmin = i, d
@@ -835,9 +869,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                 o = self.actors[i].object
                 d = o.points()[v].distanceFromPlane(
                     self.camera.eye, -self.camera.axis)
-                # print(f"{d=}")
                 j = d.argmin()
-                # print(f"{dmin=}, {j=}, {d[j]=}")
                 if imin < 0 or d[j] < dmin:
                     imin, jmin, dmin = i, v[j], d[j]
             picked.clear()
@@ -852,9 +884,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                 elif isinstance(o, Mesh):
                     X = o.coords[o.elems[v]]
                 d = X.distanceFromPlane(self.camera.eye, -self.camera.axis)
-                # print(f"{d=}")
                 j = d.argmin() // X.shape[1]
-                # print(f"{dmin=}, {j=}, {d[j]=}")
                 if imin < 0 or d[j] < dmin:
                     imin, jmin, dmin = i, v[j], d[j]
             picked.clear()
@@ -862,53 +892,29 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             picked.depth = dmin
 
 
-    def pick_parts(self, store_closest):
-        """Set the list of actor parts inside the pick_window.
-
-        This implements the 'any' and 'all' picking tool.
-        The picked object numbers are stored in self.picked.
-        If store_closest==True, the closest picked object is stored in
-        self.closest_pick as a tuple ([actor, object], distance)
-        """
-        if pf.debugon(pf.DEBUG.PICK):
-            print(f"PICK_PARTS {self.pick_mode=} "
-                  f"{self.pick_tool=} {store_closest=}")
-        # Allow a different pickable list than the pickable actors.
-        # This is used in the draw2d plugin.
-        if self.pickable is None:
-            pickable = [a for a in self.actors if a.pickable]
-        else:
-            pickable = self.pickable
-        self.picked = Collection(self.pick_mode)
-        self.closest_pick = None
-        x0, y0, x1, y1 = self.rectangle
-        x, y = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
-        w, h = x1 - x0, y1 - y0
-        if w <= 1 or h <= 1:
-            w, h = pf.cfg['draw/picksize']
-        vp = GL.glGetIntegerv(GL.GL_VIEWPORT)
-        self.pick_window = (x, y, w, h, vp)
-        if pf.debugon(pf.DEBUG.PICK):
-            print(f"{self.pick_window=}")
-        # Make sure we always return Actor index from self.actors
-        for i, a in enumerate(self.actors):
-            if a in pickable:
-                picked = a.inside(
-                    self.camera, rect=self.pick_window[:4], mode=self.pick_mode,
-                    sel=self.pick_tool, return_depth=store_closest)
-                if store_closest:
-                    picked, zdepth = picked
-                if self.pick_mode == 'actor':
-                    if picked:
-                        self.picked.add([i], key=-1)
-                else:
-                    self.picked.add(picked, key=i)
-
-                # TODO: THIS FAILS with 'actor' mode
-                if store_closest and len(picked) > 0:
-                    w = zdepth.argmin()
-                    if self.closest_pick is None or zdepth[w] < self.closest_pick[1]:
-                        self.closest_pick = ([i, picked[w]], zdepth[w])
+    def filter_connected(self, picked, level=1):
+        """Narrow a Collection to the items connected or self.selection"""
+        if not picked:
+            return
+        if not self.selection:
+            # set to closest picked item
+            self.selection = picked.copy()
+            self.filter_closest(self.selection)
+        imin = -1
+        jmin = None
+        dmin = None
+        if picked.obj_type == 'element':
+            for i in self.selection:
+                if i in picked:
+                    o = self.actors[i].object
+                    if not isinstance(o, Mesh):
+                        del picked[i]
+                    else:
+                        start = self.selection[i]
+                        new = self.picked[i]
+                        test = np.union1d(start, new)
+                        ok = o.connectedElements(start, test, level)
+                        self.picked[i] = np.intersect1d(ok, new)
 
 
     def modify_selection(self):
@@ -926,82 +932,14 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         Without filter, all the items in the last pick are involved.
         With a filter only a subset may be involved.
         """
-        if self.pick_tool in ['any', 'all']:
-            self.modify_selection_old()
-        if self.selection_filter == 'connected':
-            utils.warn("Can not yet use the 'connected' filter")
         if self.mod == _PICK_SET:
             self.selection.set(self.picked)
         elif self.mod == _PICK_ADD:
             self.selection.add(self.picked)
         elif self.mod == _PICK_REMOVE:
             self.selection.remove(self.picked)
-        print(f"{self.selection=!s}")
         if self.selection_filter == 'single':
             self.filter_closest(self.selection)
-        print(f"{self.selection=!s}")
-
-
-    def modify_selection_old(self):
-        """Modify the current selection.
-
-        This method is intended for use in the `func` of the :meth:`pick`
-        method, to update the selection after each atomic pick.
-        It modifies the selection depending on the used filters and on the
-        modifier key pressed when doing the pick. Default is:
-
-        - None: add to the selection
-        - SHIFT: set as the selection (forgetting previous picks)
-        - CTRL: remove from the selection
-
-        Without filter, all the items in the last pick are involved.
-        With a filter only a subset may be involved.
-        """
-        if len(self.picked) == 0:  # nothing picked
-            if self.mod == _PICK_SET:
-                self.selection.set([])
-            return
-        if self.selection_filter is None:
-            if self.mod == _PICK_SET:
-                self.selection.set(self.picked)
-            elif self.mod == _PICK_ADD:
-                self.selection.add(self.picked)
-            elif self.mod == _PICK_REMOVE:
-                self.selection.remove(self.picked)
-        elif self.selection_filter == 'single':
-            if self.mod == _PICK_SET:
-                self.selection.set([self.closest_pick[0]])
-            elif self.mod == _PICK_ADD:
-                self.selection.add([self.closest_pick[0]])
-            elif self.mod == _PICK_REMOVE:
-                self.selection.remove([self.closest_pick[0]])
-        elif self.selection_filter == 'closest':
-            if self.selection_front is None or \
-                   self.mod == _PICK_SET or \
-                   (self.mod == _PICK_ADD and
-                    self.closest_pick[1] < self.selection_front[1]):
-                self.selection_front = self.closest_pick
-                self.selection.set([self.closest_pick[0]])
-        elif self.selection_filter == 'connected':
-            if self.selection_front is None or \
-                   self.mod == _PICK_SET or \
-                   len(self.selection) == 0:
-                self.selection_front = self.closest_pick
-                closest_actor, closest_elem = [
-                    int(i) for i in self.selection_front[0]]
-            elif self.mod == _PICK_ADD:
-                closest_elem = self.selection.get(closest_actor)[0]
-            if self.mod == _PICK_SET:
-                self.selection.set(self.picked)
-            elif self.mod == _PICK_ADD:
-                self.selection.add(self.picked)
-            elif self.mod == _PICK_REMOVE:
-                self.selection.remove(self.picked)
-            if self.mod == _PICK_SET or \
-                   self.mod == _PICK_ADD:
-                conn_elems = self.actors[closest_actor].object.connectedElements(
-                    closest_elem, self.selection.get(closest_actor))
-                self.selection.set(conn_elems, closest_actor)
 
 
     @staticmethod
@@ -1047,10 +985,12 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
             - single: keeps only a single item
             - closest: keeps only the item closest to the user.
-            - connected: keeps only the items connected to the item closest
-              to the user, or to the already selected items.
-              This filter only works when picking mode is 'element' and
-              for Actors having a partitionByConnection method.
+            - conn?: keeps only the items connected to the already selected
+              items or to the closest picked item if nothing has been selected
+              yet. The ? can be one of 0, 1 or 2 to define the level of
+              the connectors (point, edge, face). The default is 1 (edge).
+              The conn? filters only work when picking mode is 'element' and
+              for objects of type Mesh.
         _rect: tuple
             A tuple (x0, y0, x1, y1) speciying the rectangular part on the
             canvas that will be picked. Allows simulated picking.
@@ -1074,11 +1014,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.start_selection(mode, tool, filter, pickable)
         self.events = []
         if _rect:
+            #create events for programmed pick
             self.events.extend(self.mouse_rect_pick_events(_rect))
-        # filters that use self.closest_pick
-        use_closest_pick =  ['single', 'closest']
-        if self.pick_mode == 'element':
-            use_closest_pick.append('connected')
         if not callable(func):
             func = self.modify_and_highlight
         while not self.selection_canceled:
@@ -1087,15 +1024,17 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                 if pf.debugon(pf.DEBUG.PICK):
                     print(f"{self.pick_tool=}, {self.rectangle=}")
                 if self.pick_tool == 'pix':
-                    self.pick_pixels()   # pick by pixels
-                    if self.selection_filter in ['single', 'closest']:
-                        print(f"{self.picked=!s}")
-                        if self.selection_filter in ['single', 'closest']:
-                            self.filter_closest(self.picked)
-                        print(f"{self.picked=!s}")
+                    self.pick_pixels()  # pick by pixels
                 else:
-                    store_closest = self.selection_filter in use_closest_pick
-                    self.pick_parts(store_closest)  # pick by points
+                    self.pick_parts()  # pick by points
+                if self.selection_filter in ['single', 'closest']:
+                    self.filter_closest(self.picked)
+                elif str(self.selection_filter)[:4] == 'conn':
+                    try:
+                        connlevel = int(self.selection_filter[5])
+                    except:
+                        connlevel = 1
+                    self.filter_connected(self.picked, connlevel)
                 func(self)
                 self.update()
                 if oneshot or minobj > 0 and self.selection.total() >= minobj:
