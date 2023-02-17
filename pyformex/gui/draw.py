@@ -1213,7 +1213,7 @@ def pickProps(filter=None, oneshot=False, func=None, pickable=None, prompt=None)
         else:
             # Actor with no props: delete it
             del C.d[a]
-    C.setType('prop')
+    C.obj_type = 'prop'
     return C
 
 
@@ -2039,6 +2039,8 @@ def drawMarks(X, M, *, colors=None, prefix='', ontop=True, fuse=False,
     else:
         kargs['color'] = color
     if fuse:
+        # TODO: if multiple colors are used, we should also pick the
+        # corrrect colors.
         X, ind = X.fuse()
         ind = Varray(ind.reshape(-1,1)).inverse()
         M = [','.join([str(M[i]) for i in row]) for row in ind]
@@ -2091,8 +2093,11 @@ def drawNumbers(G, numbers=None, *, offset=0, trl=None, ontop=True, **kargs):
         numbers = np.arange(X.shape[0])
     if offset:
         numbers = numbers + offset
-    if 'fuse' not in kargs:
-        kargs['fuse'] = True
+    # TODO: do not make fuse the default, because it mixes up the order
+    # of points when fuse is not even needed or wanted. This is important
+    # if we use different colors. This should be fixed upstream.
+    # if 'fuse' not in kargs:
+    #     kargs['fuse'] = True
     return drawMarks(X, numbers, ontop=ontop, **kargs)
 
 

@@ -740,7 +740,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         if filter is None:
             self.selection_front = None
         self.selection.clear()
-        self.selection.setType(self.pick_mode)
+        self.selection.obj_type = self.pick_mode
         if pf.debugon(pf.DEBUG.PICK):
             print(f"PICK started: {self.pick_mode=}, {self.selection}")
         self.removeHighlight()
@@ -942,7 +942,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.filter_closest(self.selection)
 
 
-    @staticmethod
+    #@staticmethod
     def modify_and_highlight(self):
         """Modify selection and highlight updated selection.
 
@@ -1012,12 +1012,12 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.setFocus()
         self.selection_canceled = False
         self.start_selection(mode, tool, filter, pickable)
+        if not callable(func):
+            func = QtCanvas.modify_and_highlight
         self.events = []
         if _rect:
             #create events for programmed pick
             self.events.extend(self.mouse_rect_pick_events(_rect))
-        if not callable(func):
-            func = self.modify_and_highlight
         while not self.selection_canceled:
             self.wait_interaction()  # wait for user to pick a rectangle
             if not self.selection_canceled:

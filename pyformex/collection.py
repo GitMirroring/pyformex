@@ -36,6 +36,28 @@ import pyformex as pf
 ################# Collection of Actors or Actor Elements ###############
 
 
+def uniq(data, keep_order):
+    """Uniqify data, keeping order if needed"""
+    if keep_order:
+        return np.asarray(list(dict.fromkeys(data)))
+    else:
+        return np.unique(data)
+
+def uniq_add(a, b, keep_order):
+    """Add to a uniq array. a is supposed to be uniq, not checked!"""
+    if keep_order:
+        return np.concatenate([a, [i for i in b if i not in a]])
+    else:
+        return np.union1d(a,b)
+
+def uniq_remove(a, b, keep_order):
+    """Remove from a uniq array. a is supposed to be uniq, not checked!"""
+    if keep_order:
+        return np.asarray([i for i in a if i not in b])
+    else:
+        return np.setdiff1d(a, b)
+
+
 class Collection:
 
     """A collection  is a set of (int,int) tuples.
@@ -80,9 +102,10 @@ class Collection:
     False
 
     """
-    def __init__(self, obj_type=None):
+    def __init__(self, obj_type=None, keep_order=False):
         self.d = {}
         self.obj_type = obj_type
+        self.keep_order = keep_order
 
     def copy(self):
         return deepcopy(self)
@@ -92,9 +115,6 @@ class Collection:
 
     def total(self):
         return sum([len(v) for v in self.d.values()])
-
-    def setType(self, obj_type):
-        self.obj_type = obj_type
 
     def clear(self, keys=[]):
         if keys:
@@ -106,15 +126,26 @@ class Collection:
             self.d = {}
 
     def add(self, data, key=-1):
-        """Add new data to the collection.
+        """Add new data to a Collection.
 
-        data can be a 2d array with (key,val) tuples or a 1-d array
-        of values. In the latter case, the key has to be specified
+        Parameters
+        ----------
+        data: :term:`array_like` | Collection
+            An int array with shape (ndata, 2) or (ndata,), or another
+            Collection with the same obj_type as self. If an array
+            with shape (ndata, 2), each row has a key value in column 0
+            and a data value in column 1. If an (ndata,) shaped array,
+            all items have the same key and it has to be specified separately.
+        key: int
+            The key value if data is an (ndata,) shaped array. Else ignored.
+        keep_order
         separately, or a default value will be used.
 
         data can also be another Collection, if it has the same object
         type.
         """
+        if len(data) == 0:
+            return
         if isinstance(data, Collection):
             if data.obj_type == self.obj_type:
                 for k in data.d:
@@ -122,23 +153,16 @@ class Collection:
                 return
             else:
                 raise ValueError(
-                    "Cannot add Collections with different object type"
-                )
-
-        if len(data) == 0:
-            return
+                    "Cannot add Collections with different object type")
         data = np.asarray(data)
         if data.ndim == 2:
             for key in np.unique(data[:, 0]):
                 self.add(data[data[:, 0] == key, 1], key)
-
         else:
-            key = int(key)
-            data = np.unique(data)
             if key in self.d:
-                self.d[key] = np.union1d(self.d[key], data)
+                self.d[key] = uniq_add(self.d[key], data, self.keep_order)
             elif data.size > 0:
-                self.d[key] = data
+                self.d[key] = uniq(data, self.keep_order)
 
     def set(self, data, key=-1):
         """Set the collection to the specified data.
@@ -158,18 +182,15 @@ class Collection:
                 return
             else:
                 raise ValueError(
-                    "Cannot remove Collections with different object type"
-                )
-
+                    "Cannot remove Collections with different object type")
         data = np.asarray(data)
         if data.ndim == 2:
             for key in np.unique(data[:, 0]):
                 self.remove(data[data[:, 0] == key, 1], key)
-
         else:
             key = int(key)
             if key in self.d:
-                data = np.setdiff1d(self.d[key], np.unique(data))
+                data = uniq_remove(self.d[key], data, self.keep_order)
                 if data.size > 0:
                     self.d[key] = data
                 else:
@@ -186,9 +207,9 @@ class Collection:
         return key in self.d
 
     def __setitem__(self, key, data):
-        """Set new values for the given key."""
+        """Set new values for the given key. This does not force uniqueness"""
         key = int(key)
-        data = np.unique(data)
+        data = np.asarray(data)
         if data.size > 0:
             self.d[key] = data
         else:
@@ -216,8 +237,7 @@ class Collection:
 
     def keys(self):
         """Return a sorted array with the keys"""
-        keys = sorted(self.d.keys())
-        return np.asarray(keys)
+        return np.asarray(sorted(self.d.keys()))
 
     def items(self):
         """Return an iterator over (key,value) pairs."""
@@ -232,6 +252,5 @@ class Collection:
                 s += f"{k} {self.d[k]}; "
             s = s.rstrip()
         return s
-
 
 # End
