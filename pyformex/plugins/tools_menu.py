@@ -36,17 +36,17 @@ from pyformex import geomtools as gt
 from pyformex import utils
 from pyformex import colors
 from pyformex.gui import menu
-from pyformex.gui import draw
+from pyformex.gui import draw as gs
 from pyformex.gui import toolbar
 from pyformex.gui.menus import Globals
 from pyformex.plugins import objects
 from pyformex.plugins import tools
 
 from pyformex.core import *
-from pyformex.gui.draw import _I
+from pyformex.gui.draw import _I, Dialog
 
 def dos2unix():
-    fn = draw.askFilename(mode='multi')
+    fn = gs.askFilename(mode='multi')
     if fn:
         for f in fn:
             print("Converting file to UNIX: %s" % f)
@@ -54,7 +54,7 @@ def dos2unix():
 
 
 def unix2dos():
-    fn = draw.askFilename(mode='multi')
+    fn = gs.askFilename(mode='multi')
     if fn:
         for f in fn:
             print("Converting file to DOS: %s" % f)
@@ -68,7 +68,7 @@ planes = objects.DrawableObjects(clas=Plane)
 pname = utils.autoName(Plane)
 
 def editPlane(plane, name):
-    res = draw.askItems([_I('Point', list(plane.point())),
+    res = gs.askItems([_I('Point', list(plane.point())),
                          _I('Normal', list(plane.normal())),
                          _I('Size', list(plane.size()))],
                         caption = 'Edit Plane')
@@ -82,11 +82,11 @@ Plane.edit = editPlane
 
 def exportDrawPlane(P, name):
     pf.PF[name] = P
-    draw.draw(P, name=name, mode='flatwire')
+    gs.draw(P, name=name, mode='flatwire')
 
 
 def createPlaneCoordsPointNormal():
-    res = draw.askItems([_I('Name', next(pname)),
+    res = gs.askItems([_I('Name', next(pname)),
                          _I('Point', (0., 0., 0.)),
                          _I('Normal', (1., 0., 0.)),
                          _I('Size', (1., 1.))],
@@ -101,7 +101,7 @@ def createPlaneCoordsPointNormal():
 
 
 def createPlaneCoords3Points():
-    res = draw.askItems([_I('Name', next(pname)),
+    res = gs.askItems([_I('Name', next(pname)),
                          _I('Point 1', (0., 0., 0.)),
                          _I('Point 2', (0., 1., 0.)),
                          _I('Point 3', (0., 0., 1.)),
@@ -119,13 +119,13 @@ def createPlaneCoords3Points():
 
 
 def createPlaneVisual3Points():
-    res = draw.askItems([_I('Name', next(pname)),
+    res = gs.askItems([_I('Name', next(pname)),
                          _I('Size', (1., 1.))],
                         caption = 'Create a new Plane')
     if res:
         name = res['Name']
         s = res['Size']
-        picked = draw.pick('point')
+        picked = gs.pick('point')
         pts = tools.getCollection(picked)
         print(pts)
         pts = Coords.concatenate(pts).reshape(-1, 3)
@@ -133,7 +133,7 @@ def createPlaneVisual3Points():
             P = Plane(pts, size=s)
             exportDrawPlane(P, name)
         else:
-            draw.warning("You have to pick exactly three points.")
+            gs.warning("You have to pick exactly three points.")
 
 
 ################# Pick and Query ###################
@@ -141,7 +141,7 @@ def createPlaneVisual3Points():
 
 def report_selection():
     if pf.canvas.selection is None:
-        draw.warning("You need to pick something first.")
+        gs.warning("You need to pick something first.")
         return
     print(tools.report(pf.canvas.selection))
 
@@ -181,7 +181,7 @@ def setpropCollection(K, prop):
                         o.setProp(0)
                     o.prop[K[k]] = prop
                 a.changeColor(color = 'prop')
-    draw.removeHighlight()
+    gs.removeHighlight()
 
 
 def setprop_selection():
@@ -191,10 +191,10 @@ def setprop_selection():
     that have property have their value set to it.
     """
     if pf.canvas.selection is None:
-        draw.warning("You need to pick something first.")
+        gs.warning("You need to pick something first.")
         return
     print(pf.canvas.selection)
-    res = draw.askItems(
+    res = gs.askItems(
         [_I('property', 0)],
         caption = 'Set Property Number for Selection (negative value to remove)')
     if res:
@@ -202,7 +202,7 @@ def setprop_selection():
         if prop < 0:
             prop = None
         setpropCollection(pf.canvas.selection, prop)
-        draw.removeHighlight()
+        gs.removeHighlight()
 
 
 # TODO: can this be removed? zoomRectangle probably works well
@@ -211,15 +211,15 @@ def focus_selection(K=None):
     """Focus on the specified or current selection.
 
     """
-    draw.removeHighlight()
+    gs.removeHighlight()
     if K is None:
         K = pf.canvas.selection
     if K is None:
-        draw.warning("You need to pick some points first.")
+        gs.warning("You need to pick some points first.")
         return
     print(K)
     if K.obj_type != 'point':
-        draw.warning("You need to pick some points first.")
+        gs.warning("You need to pick some points first.")
         return
     X = []
     for k in K.keys():
@@ -228,7 +228,7 @@ def focus_selection(K=None):
         x = o.coords[K[k]]
         X.append(x.center())
     X = Coords(X).center()
-    draw.focus(X)
+    gs.focus(X)
 
 
 def grow_selection():
@@ -245,11 +245,11 @@ def grow_selection():
     tools.growCollection: the function used to grow the selection.
     """
     if pf.canvas.selection is None:
-        draw.warning("You need to pick something first.")
+        gs.warning("You need to pick something first.")
         return
     print("Selection:", pf.canvas.selection)
     pf.canvas.highlightSelection(pf.canvas.selection)
-    res = draw.askItems(caption='Grow selection', items=[
+    res = gs.askItems(caption='Grow selection', items=[
         _I('mode', 'node', itemtype='radio', choices=['node', 'edge'],
            text='Connected by'),
         _I('nsteps', 1, text='Number of steps'),])
@@ -262,14 +262,14 @@ def grow_selection():
 def partition_selection():
     """Partition the current selection and show the result."""
     if pf.canvas.selection is None:
-        draw.warning("You need to pick something first.")
+        gs.warning("You need to pick something first.")
         return
     if not pf.canvas.selection.obj_type in ['actor', 'element']:
-        draw.warning("You need to pick actors or elements.")
+        gs.warning("You need to pick actors or elements.")
         return
     for A in pf.canvas.actors:
         if not A.getType() == TriSurface:
-            draw.warning("Currently I can only partition TriSurfaces.")
+            gs.warning("Currently I can only partition TriSurfaces.")
             return
     tools.partitionCollection(pf,canvas.selection)
     pf.canvas.highlightSelection(pf.canvas.selection)
@@ -278,12 +278,12 @@ def partition_selection():
 def get_partition():
     """Select some partitions from the current selection and show the result."""
     if pf.canvas.selection is None:
-        draw.warning("You need to pick something first.")
+        gs.warning("You need to pick something first.")
         return
     if not pf.canvas.selection.obj_type in ['partition']:
-        draw.warning("You need to partition the selection first.")
+        gs.warning("You need to partition the selection first.")
         return
-    res = draw.askItems([_I('property', [1])],
+    res = gs.askItems([_I('property', [1])],
                  caption='Partition property')
     if res:
         prop = res['property']
@@ -294,7 +294,7 @@ def get_partition():
 def actor_dialog():
     print("actor_dialog")
     if pf.canvas.selection is None or not pf.canvas.selection.obj_type == 'actor':
-        draw.warning("You need to pick some actors first.")
+        gs.warning("You need to pick some actors first.")
         return
 
     actors = [pf.canvas.actors[i] for i in pf.canvas.selection.get(-1, [])]
@@ -323,11 +323,11 @@ def mergedSurface(*objects):
 def drawPointLabels(points, labels=None, colors='range', color=0,
                     prefix='', ontop=True, **kargs):
     """Draw a list of labels at specified points."""
-    A = draw.draw(points, bbox='last', view=None, color=color, opak=True,
+    A = gs.draw(points, bbox='last', view=None, color=color, opak=True,
              ontop=ontop, **kargs)
     if labels is None:
         labels = np.arange(len(points))
-    AN = draw.drawMarks(points, labels, colors=colors, color=color, prefix=prefix,
+    AN = gs.drawMarks(points, labels, colors=colors, color=color, prefix=prefix,
                    **kargs)
     return [A, AN]
 
@@ -339,7 +339,7 @@ def showPoints(X, Q=None):
         # Feedback during operation
         if len(Q) == 1:
             HA = drawPointLabels(X, prefix='point-')
-            draw.undraw(_HA_showPoints)
+            gs.undraw(_HA_showPoints)
             _HA_showPoints = HA
             print(f"Created point {len(X)-1}: {Q}")
     else:
@@ -350,7 +350,7 @@ def showPoints(X, Q=None):
             print(X)
         else:
             print("No points were created!")
-        draw.undraw(_HA_showPoints)
+        gs.undraw(_HA_showPoints)
 
 
 def createPoints(S=None, npoints=-1, func=showPoints, atend=showPoints):
@@ -421,7 +421,7 @@ def createPoints(S=None, npoints=-1, func=showPoints, atend=showPoints):
     # Use a z value guaranteeing the closest point to the viewer
     zmax = S.center()[2] + 0.5*S.dsize()
     _save_perspective = pf.canvas.camera.perspective
-    draw.perspective(False)
+    gs.perspective(False)
     x, y, zplane = pf.canvas.project(0., 0., zmax)
     X = Coords()
     HA = None
@@ -437,156 +437,78 @@ def createPoints(S=None, npoints=-1, func=showPoints, atend=showPoints):
         if callable(func):
             func(X, Q)
 
-    draw.perspective(_save_perspective)
+    gs.perspective(_save_perspective)
     X = X if pf.canvas.draw_accepted else None
     if callable(atend):
         atend(X)
     return X
 
 
-def edit_labels(points, labels):
-    """This changes the points and labels inplace!"""
-    global _HA_labels
-    for i, point, label in zip(range(len(points)), points, labels):
-        res = draw.askItems([
-            _I('point', point, itemtype='point'),
-            _I('label', label)
-            ])
-        if res:
-            points[i] = res['point']
-            labels[i] = res['label']
-            HA = drawPointLabels(points, labels, fuse=True)
-            draw.undraw(_HA_labels)
-            _HA_labels = HA
 
+LABELS = tools.Labels()
 
-def add_labels(K, genlabel=None):
-    if K.obj_type != 'point':
-        raise ValueError("K should be a collection of points")
-    if genlabel is None:
-        genlabel = utils.autoName('point')
-    points = Coords()
-    labels = []
-    for k in K:
-        ids = K[k]
-        obj = pf.canvas.actors[k].object
-        points = points.append(obj.points()[ids])
-        labels.extend([next(genlabel) for i in range(len(ids))])
-    return points, labels
+# def labelPointsClosure():
+#     def labelPoints(edit=None):
+#         global LABELS
+#         if edit is not None:
+#             labelPoints.edit = edit
+#         LABELS = tools.labelPoints(LABELS, edit=labelPoints.edit)
+#     labelPoints.edit = False
+#     return labelPoints
 
+# labelPoints = labelPointsClosure()
 
-_HA_labels = None
-def add_point_labels(genlabel=None, edit=False, pickargs={}):
-    """Interactively add text labels to points.
+def labelPoints(edit=False):
+    global LABELS
+    LABELS = tools.labelPoints(LABELS, edit=edit)
 
-    The point labelling is repeated until you push on ESC or click on Cancel
-    In the dialog you make choose to make the label temporary or permanent.
-    """
-    global _HA_labels
-    if genlabel is None:
-        genlabel = utils.autoName('point')
-    pickargs.setdefault('prompt',
-                        "Pick the points you want to label, ESC to exit")
-    K = draw.pick('point', **pickargs)
-    if not pf.canvas.selection_accepted:
-        return None, None
-    points, labels = add_labels(K, genlabel)
-    draw.removeHighlight()
-    HA = drawPointLabels(points, labels, fuse=True)
-    draw.undraw(_HA_labels)
-    _HA_labels = HA
-    if edit:
-        edit_labels(points, labels)
-    return points, labels
-
-
-def labelPoints(*, genlabel=None, edit=False, pickargs={},
-                drawargs={}):
-    """Interactively add text labels to points.
-
-    Enters an interactive mode where the user can pick points and add
-    labels to these points. Labels are added automatically but can be
-    edited afterwards.
-    The procedure can be stopped by pressing ESC or the Cancel button
-    in the statusbar.
-
-    Parameters
-    ----------
-    genlabel: generator
-        A generator for the subsequent labels. It can be any object
-        having a __next__ method to return the next label, and a peek
-        method to return the next label without advancing the generator.
-        Typically, the :func:`utils.autoName` function is used to create
-        such a generator. The default is ``utils.autoName('point')``.
-    edit: bool
-        If True, the user is given the option to change the autogenerated
-        label interactively, and to even change the label insertion point.
-    pickargs: dict
-        Options to be passed to the :func:`gui.draw.pick` function.
-        For example, ``pickargs={'filter':'single', 'minobj':1}`` will
-        perform the operations one point at a time.
-    drawargs: dict
-        Options to be passed to :func:`drawPointLabels`. For example,
-        'drawargs={'fuse':True} will collect labels at the same point
-        into a single label.
-
-    Returns
-    -------
-    points: Coords
-        The insertion points of the labels
-    labels: list
-        A list of strings with the labels inserted at the points.
-
-    Notes
-    -----
-    ``drawPointLabels(points, labels)`` draws the labels at the points with
-    different colors.
-    """
-    global _HA_labels
-    points = Coords()
-    labels = []
-    one_by_one = pickargs.get('filter',None) == 'single'
-    if not one_by_one:
-        drawargs.setdefault('fuse', True)
-    while True:
-        newpoints, newlabels = add_point_labels(
-            genlabel=genlabel, edit=edit, pickargs=pickargs)
-        if not pf.canvas.selection_accepted:
-            break
-        points = points.append(newpoints)
-        labels.extend(newlabels)
-        print(points)
-        print(labels)
-        HA = drawPointLabels(points, labels, **drawargs)
-        draw.undraw(_HA_labels)
-        _HA_labels = HA
-        if not one_by_one:
-            break
-    return points, labels
-
-
-def removeLabels():
-    global _HA_labels
-    draw.undraw(_HA_LABELS)
-
-
-def label_points():
-    _name = 'labelPoints'
+def labelPointsDialog():
+    global LABELS
+    _name = 'Label Points'
     _data = _name + '_data'
-    res = draw.askItems(caption=_name, store=_data, items=[
-        _I('autoname', 'point'),
-        _I('start', utils.autoName('point').nr),
-        _I('edit', True),
-        _I('one by one',True),
-        _I('color', 'range',
-           tooltip="Single color name or 'range' for multiple colors"),
+    LABELS.draw()
+    def func(item):
+        txt = item.value()
+        if txt in utils._autoname:
+            start = utils._autoname[txt].nr
+        else:
+            start = 0
+        dia = item.dialog()
+        dia['start'].setValue(start)
+    # check genlabel for existing autoname:
+    update = {}
+    genlabel = LABELS.genlabel
+    if isinstance(genlabel, utils.NameSequence):
+        # check that it is an autoname:
+        stem = None
+        for k in utils._autoname:
+            if utils._autoname[k] is genlabel:
+                stem = k
+                break
+        if stem:
+            update['autoname'] = stem
+            update['start'] = genlabel.nr
+    gencolor = LABELS.gencolor
+    if isinstance(gencolor, utils.Counter):
+        update['color'] = gencolor.nr
+        update['step'] = gencolor.step
+    print(update)
+    dia = Dialog(caption=_name, store=_data, items=[
+        _I('autoname', 'point', text='Default label text', func=func),
+        _I('start', 0, text='First label number'),
+        _I('color', 0, text="First color number"),
+        _I('colorstep', 1, text="Color number step"),
+        _I('edit', True, text="Edit each label at creation"),
         ])
+    dia.updateData(update)
+    res = dia.getResults()
     if res:
-        genlabel = utils.autoName(res['autoname'])
-        genlabel.nr = res['start']
-        pickargs = {'filter':'single', 'minobj':1} if res['one by one'] else {}
-        return labelPoints(genlabel=genlabel, edit=res['edit'],
-                           pickargs=pickargs)
+        genlabel = utils.autoName(res.pop('autoname'))
+        genlabel.nr = res.pop('start')
+        LABELS.genlabel = genlabel
+        LABELS.gencolor = utils.Counter(res.pop('color'), res.pop('colorstep'))
+        labelPoints(edit = res['edit'])
+
 
 ##################### Query ###################
 
@@ -675,9 +597,9 @@ def pickSinglePoint(pickable=None):
     """
     while True:
         print ('pick one single point')
-        K = draw.pick(mode='point', filter='single', oneshot=False, func=None, pickable=pickable, prompt=None)
+        K = gs.pick(mode='point', filter='single', oneshot=False, func=None, pickable=pickable, prompt=None)
         if pf.canvas.selection_accepted == False:
-            draw.warning("you want to ESCAPE the picking functionality")
+            gs.warning("you want to ESCAPE the picking functionality")
             return None
         elif len(K.keys()) == 1 and len(K[K.keys()[0]]) == 1:
             k = K.keys()[0]
@@ -687,7 +609,7 @@ def pickSinglePoint(pickable=None):
             x = A.object.points()
             return k, A.getType(), p, x[p]
         else:
-            draw.showInfo("Invalid picking: try again")
+            gs.showInfo("Invalid picking: try again")
 
 
 def _create_point():
@@ -705,7 +627,7 @@ def _create_point():
     while True:
         p = pf.canvas.idraw(mode='point', npoints=1, zplane=0., func=None, coords=None, preview=True)
         if pf.canvas.draw_accepted == False:
-            draw.warning("you want to ESCAPE the drawing functionality")
+            gs.warning("you want to ESCAPE the drawing functionality")
             return None
         else:
             if len(p) == 0:  # empty Coords
@@ -714,8 +636,8 @@ def _create_point():
             elif len(p) == 1:
                 p = p[0]
                 if isPerspective():
-                    draw.showInfo("You can not pick 2D points if perspective is on. Please re-pick now.")
-                    draw.perspective(False)
+                    gs.showInfo("You can not pick 2D points if perspective is on. Please re-pick now.")
+                    gs.perspective(False)
                 else:
                     #~ print ('one point created by left click')
                     return p
@@ -801,7 +723,7 @@ def create_points(color=0, obj=None):
         except Exception:
             pass
     if len(S)==0:
-        draw.warning("there are no objects on the screen")
+        gs.warning("there are no objects on the screen")
         return []
     S = TriSurface.concatenate(S)  # the surface of all visible objects
     # now pick points on the surface
@@ -816,15 +738,15 @@ def create_points(color=0, obj=None):
         drawopt = dict(color=col, bbox='last', view=None)
         p = create_point(S)
         if isNoneOrEmpty(p):
-            draw.undraw(D)
+            gs.undraw(D)
             break
         else:
             p = p.squeeze()
         s = '%s'%array2string(p, separator=',')
-        draw.printMessage(s, color=col)  # print in color on pyFormex message board
+        gs.printMessage(s, color=col)  # print in color on pyFormex message board
         D+=[
-        draw.draw(p, **drawopt),
-        draw.drawMarks([p, ], [color, ], size=20, **drawopt)
+        gs.draw(p, **drawopt),
+        gs.drawMarks([p, ], [color, ], size=20, **drawopt)
         ]
         P.append(p)
         color+=1
@@ -856,17 +778,17 @@ def query_point2D(color=0):
         drawopt = dict(color=col, bbox='last', view=None)
         P = create_point()
         if isNoneOrEmpty(P):
-            draw.undraw(D)
+            gs.undraw(D)
             break
         p, CS = toCameraCS(P)
         p = p[:2]
         b, c, d = p[0]*CS.u, p[0]*CS.u + p[1]*CS.v, p[1]*CS.v
         s = np.array2string(p, separator=',')
-        draw.printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
+        gs.printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
         D+=[
-        draw.draw(P, **drawopt),
-        draw.draw(Formex([[CS.o, b], [b, c], [c, d], [d, CS.o]]), **drawopt),
-        draw.drawMarks([b*0.5, d*0.5], ['%.2e'%p[0], '%.2e'%p[1]], size=20, **drawopt)
+        gs.draw(P, **drawopt),
+        gs.draw(Formex([[CS.o, b], [b, c], [c, d], [d, CS.o]]), **drawopt),
+        gs.drawMarks([b*0.5, d*0.5], ['%.2e'%p[0], '%.2e'%p[1]], size=20, **drawopt)
         ]
         color+=1
         points.append(p)
@@ -900,30 +822,30 @@ def query_distance2D(p0=None, p1=None, drawopt=None):
         #~ print ('starting point')
         p0 = create_point()
     if isNoneOrEmpty(p0):
-        draw.undraw(D)
+        gs.undraw(D)
         return
     p0c, CS0 = toCameraCS(p0)
     h0, v0 = p0c[:2]
-    D += [draw.draw(p0, **drawopt)]
+    D += [gs.draw(p0, **drawopt)]
     if p1 is None:
         #~ print ('end point')
         p1 = create_point()
     if isNoneOrEmpty(p1):
-        draw.undraw(D)
+        gs.undraw(D)
         return
     p1c, CS1 = toCameraCS(p1)
     h1, v1 = p1c[:2]
-    D += [draw.draw(p1, **drawopt)]
+    D += [gs.draw(p1, **drawopt)]
     if abs(CS1.w - CS0.w).sum(axis=0)>1.e-5:  # zcam is the camera axis
-        draw.warning("You can not perform 2D measurements if you rotate the camera. Repeat.")
-        draw.undraw(D)
+        gs.warning("You can not perform 2D measurements if you rotate the camera. Repeat.")
+        gs.undraw(D)
         return query_distance2D(*args)
     d = at.length(p1-p0)
     s = np.array2string(np.array([h1-h0, v1-v0, d]), separator=',')
-    draw.printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
+    gs.printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
     D+=[
-    draw.drawMarks([(p0+p1)*0.5], ['%.2e'%d], size=20, **drawopt),
-    draw.draw(Formex([[p0, p1]]), linewidth=3, **drawopt)
+    gs.drawMarks([(p0+p1)*0.5], ['%.2e'%d], size=20, **drawopt),
+    gs.draw(Formex([[p0, p1]]), linewidth=3, **drawopt)
     ]
     return D, np.array([h1-h0, v1-v0]), np.asarray(p1-p0)  # draw_object, 2D distance, 3D distance
 
@@ -946,42 +868,42 @@ def query_angle2D(p0=None, p1=None, p2=None, drawopt=None):
         print("Pick point on first ray")
         p0 = create_point()
     if isNoneOrEmpty(p0):
-        draw.undraw(D)
+        gs.undraw(D)
         return
     w0 = getCameraCS().w
-    D += [draw.draw(p0, **drawopt)]
+    D += [gs.draw(p0, **drawopt)]
     if p1 is None:
         print("Pick the vertex")
         p1 = create_point()
     if isNoneOrEmpty(p1):
-        draw.undraw(D)
+        gs.undraw(D)
         return
     w1 = getCameraCS().w
-    D += [draw.draw(p1, **drawopt)]
+    D += [gs.draw(p1, **drawopt)]
     if abs(w1 - w0).sum(axis=0)>1.e-5:
-        draw.warning("You can not perform 2D measurements if you rotate the camera. Repeat.")
-        draw.undraw(D)
+        gs.warning("You can not perform 2D measurements if you rotate the camera. Repeat.")
+        gs.undraw(D)
         return query_angle2D(*args)
     if p2 is None:
         print("Pick point on second ray")
         p2 = create_point()
     if isNoneOrEmpty(p2):
-        draw.undraw(D)
+        gs.undraw(D)
         return
     w2 = getCameraCS().w
-    D += [draw.draw(p2, **drawopt)]
+    D += [gs.draw(p2, **drawopt)]
     if abs(w2 - w0).sum(axis=0)>1.e-5:
-        draw.warning("You can not perform 2D measurements if you rotate the camera. Repeat.")
-        draw.undraw(D)
+        gs.warning("You can not perform 2D measurements if you rotate the camera. Repeat.")
+        gs.undraw(D)
         return query_angle2D(*args)
     angle = gt.rotationAngle(A=p0-p1, B=p2-p1, m=w0, angle_spec=at.DEG)
     angle = angle[0]
     s = "*** Angle 2D report ***\n"
     s += '%s degrees around camera axis'%angle
-    draw.printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
-    D += [draw.draw(Formex([[p0, p1]]), linewidth=3, **drawopt)]
-    D += [draw.draw(Formex([[p1, p2]]), linewidth=3, **drawopt)]
-    D += [draw.drawMarks([(p0+p2)*0.5], ['%.1f'%angle], size=20, **drawopt)]
+    gs.printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
+    D += [gs.draw(Formex([[p0, p1]]), linewidth=3, **drawopt)]
+    D += [gs.draw(Formex([[p1, p2]]), linewidth=3, **drawopt)]
+    D += [gs.drawMarks([(p0+p2)*0.5], ['%.1f'%angle], size=20, **drawopt)]
     return D, angle, w0, p1  # draw_object, angle, axis, around
 
 
@@ -1004,7 +926,7 @@ def query_distances2D(color=0):
         drawopt = dict(color=col, bbox='last', view=None)
         res = query_distance2D(drawopt=drawopt)
         if isNoneOrEmpty(res):
-            draw.undraw(D)
+            gs.undraw(D)
             break
         D+=res[0]
         color+=1
@@ -1029,7 +951,7 @@ def query_angles2D(color=0):
         drawopt = dict(color=col, bbox='last', view=None)
         res = query_angle2D(drawopt=drawopt)
         if isNoneOrEmpty(res):
-            draw.undraw(D)
+            gs.undraw(D)
             break
         D+=res[0]
         color+=1
@@ -1041,10 +963,10 @@ def sendMail():
     from pyformex import sendmail
     sender = pf.cfg['mail/sender']
     if not sender:
-        draw.warning("You have to configure your email settings first")
+        gs.warning("You have to configure your email settings first")
         return
 
-    res = draw.askItems([
+    res = gs.askItems([
         _I('sender', sender, text="From:", readonly=True),
         _I('to', '', text="To:"),
         _I('cc', '', text="Cc:"),
@@ -1084,7 +1006,7 @@ def selectImage(extra_items=[]):
 
     def select_image(field):
         """Helper function to load and preview image"""
-        fn = draw.askImageFile(field.value())
+        fn = gs.askImageFile(field.value())
         if fn:
             viewer.showImage(fn)
             load_image(fn)
@@ -1095,7 +1017,7 @@ def selectImage(extra_items=[]):
         global image
         image = resizeImage(fn)
         if image.isNull():
-            draw.warning("Could not load image '%s'" % fn)
+            gs.warning("Could not load image '%s'" % fn)
             return None
 
         w, h = image.width(), image.height()
@@ -1112,7 +1034,7 @@ def selectImage(extra_items=[]):
             h = int(h*scale)
         return w, h
 
-    res = draw.askItems([
+    res = gs.askItems([
         _I('filename', filename, text='Image file', itemtype='button', func=select_image),
         _I('viewer', viewer, itemtype='widget'),  # the image previewing widget
         _I('nx', w, text='width'),
@@ -1161,9 +1083,11 @@ def create_menu(before='help'):
                 [("Three points", createPlaneVisual3Points),
                 ]),
             ]),
-        ("Select Plane", planes.ask),
-        ("Draw Selection", planes.draw),
-        ("Forget Selection", planes.forget),
+        ('Planes', [
+            ("Select", planes.ask),
+            ("Draw Selection", planes.draw),
+            ("Forget Selection", planes.forget),
+            ]),
         ("---", None),
         ("Show an Image file on the canvas", showImage),
         ("Show an Image file as Formex", showImage3D),
@@ -1195,8 +1119,14 @@ def create_menu(before='help'):
             ('Actor dialog', actor_dialog),
             ]),
         ('Create Points', createPoints),
-        ('Label Points', label_points),
-        ("Remove Highlights", draw.removeHighlight),
+        ('Labels', [
+            ('Create/Remove', labelPoints, {'data': False}),
+            ('Create/Edit/Remove', labelPoints, {'data': True}),
+            ('Customize', labelPointsDialog),
+            ('Hide Labels', LABELS.undraw),
+            ('Show Labels', LABELS.draw),
+            ]),
+        ("Remove Highlights", gs.removeHighlight),
         ("---", None),
         ]
     return menu.Menu('Tools', items=MenuData, parent=pf.GUI.menu, before=before)

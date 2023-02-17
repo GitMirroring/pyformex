@@ -446,11 +446,8 @@ class InputItem(QtWidgets.QWidget):
 
         if 'buttons' in kargs:
             buttons = kargs['buttons']
-            if isinstance(buttons, tuple):
-                self.buttons = ButtonBox(
-                    '', choices = buttons[0], func = buttons[1],
-                    icons = buttons[2] if len(buttons) == 3 else None,
-                    parent=self)
+            if isinstance(buttons, dict):
+                self.buttons = ButtonBox(parent=self, **buttons)
             elif isinstance(buttons, list):
                 self.buttons = ButtonBox('', actions=buttons, parent=self)
             layout.addWidget(self.buttons)
@@ -588,6 +585,9 @@ class InputString(InputItem):
         if isinstance(max, int) and max > 0:
             self.input.setMaxLength(max)
         self._is_string_ = isinstance(value, str)
+        if self.func:
+            self.input.textChanged.connect(self.on_value_change)
+
 
     def show(self, *args):
         InputItem.show(self, *args)
@@ -2089,16 +2089,26 @@ class Dialog(QtWidgets.QDialog):
         combo or group. Also, any input field should only have one enabler,
         or incorrect operation may result.
         Note: this feature is currently scheduled for revision.
-    actions: list of tuples, optional
-        A list of pushbutton definitions, acceptable as actions argument in
-        the :class:`ButtonBox` class. The generated buttons are added to
-        dialog window above or below the normal input form. They are generally
+    actions: list | dict, optional
+        Parameters to define a :class:`ButtonBox` with actions. If a list,
+        it must be like the actions parameter of :class:`ButtonBox`.
+        If a dict, it must contain the choices, funcs and optionally icons
+        parameters of :class:`ButtonBox`.
+        The generated buttons are added to the dialog window above (default)
+        or below the normal input form. They are generally
         used to perform some overall action on the input dialog, like accepting
-        the values or rejecting them, and close the dialog window, but they can
+        the values or rejecting them, and closing the dialog window, but they can
         be used for anything. Overall actions could also be triggered
         from buttons in the normal dialog form, but it is convenient for the
-        user to make them stand off from the normal input form.
-        If no actions are specified, a default will be created containing two
+        user to make them stand off from the normal input form. The following
+        default actions will be generated if the button text is supplied without
+        a function:
+
+        - 'Cancel': reject (and close) the dialog
+        - 'OK': accept the data in the dialog and close it
+        - 'Close': close the dialog (possible containing non-validated entries).
+
+        If no actions are specified, a default ButtonBox is created two
         buttons: Cancel and OK, to either reject or accept the input values.
         This is most valuable in modal dialogs, where some button is needed
         to end the modal dialog.
@@ -2354,9 +2364,19 @@ class Dialog(QtWidgets.QDialog):
             if default is None:
                 default = 'OK'
         if isinstance(actions, dict):
-            self.actions = ButtonBox(
-                name=message, value=default, parent=self, spacer='l', **actions)
+            kargs = dict(name=message, value=default, parent=self, spacer='l')
+            kargs.update(**actions)
+            self.actions = ButtonBox(**kargs)
         else:
+            default_funcs = {
+                'ok': self.accept,
+                'cancel': self.reject,
+                'close': self.close
+                }
+            for i, a in enumerate(actions):
+                if len(a) < 2 or a[1] is None:
+                    # Fill in default functions
+                    actions[i] = (a[0], default_funcs.get(a[0].lower()))
             self.actions = ButtonBox(
                 name=message, value=default, parent=self, spacer='l',
                 actions=actions)
@@ -2765,6 +2785,23 @@ class Dialog(QtWidgets.QDialog):
         return self.valid
 
 
+    # def done(self, returncode):
+    #     """Finish the dialog if the results are valid.
+
+    #     This calls :meth:`validate` to check the current input field values.
+    #     If all values are valid, they are stored in the results, and the
+    #     dialog is closed. If there are invalid values, they are flagged in
+    #     the dialog, and the dialog remains open to let the user fix the
+    #     problems.
+    #     """
+    #     if self.validate(): # or accept_invalid?
+    #         self.returncode = returncode
+    #         self.signals.VALIDATED.emit()
+    #     else:
+    #         self.returncode = Dialog.REJECTED
+    #         self.results = {}
+
+
     def accept(self):
         """Accept the dialog if the results are valid.
 
@@ -2842,6 +2879,7 @@ class Dialog(QtWidgets.QDialog):
         self.signals.VALIDATED.connect(loop.quit)
         self.rejected.connect(loop.quit)
         loop.exec_()
+        #self.results.returncode = self.returncode
         self.close()
         return self.results
 
@@ -2900,6 +2938,7 @@ InputItems.update({
 #         else:
 #       QtGui.QIcon(QPixmap(utils.findIcon(icon)))
 
+
 class ButtonBox(QtWidgets.QWidget):
     """A horizontal box with action buttons.
 
@@ -2926,19 +2965,18 @@ class ButtonBox(QtWidgets.QWidget):
     actions: list of tuples, optional
         Each action is a tuple (text, func, icon) or (text, func) or (text,),
         where text is the string to be displayed on the button, func is a
-        parameterless callable, and icon is an icon name to be displayed on
-        the button. If icon is omitted, the button only shows text. If func
-        is omitted and text is a recognized standard value, a default func
-        is installed (see parent parameter below)
+        callable with zero or one positional argument, and icon is an icon
+        name to be displayed on the button. If icon is omitted, the button
+        only shows text. If func is omitted and text is a recognized standard
+        value, a default func is installed (see parent parameter below).
+        If func takes a parameter, it is passed the corresponding QPushButton,
+        from where all details of the ButtonBox can be retrieved. See the
+        `func` parameter.
         If the actions parameter is used, the choices, func and icons
-        parameters should not be specified.
+        parameters must not be specified.
     parent: Dialog or :class:`QtWidget.QDialog`, optional
         The parent dialog to which the ButtonBox is added. If specified,
         some default actions are defined for often used button texts:
-
-        - 'Cancel': reject (and close) the parent dialog
-        - 'OK': accept the data in the parent dialog and close it
-        - 'Close': close the parent dialog
 
     value: str, optional
         The text of the default button. The default button is the button
@@ -2947,8 +2985,10 @@ class ButtonBox(QtWidgets.QWidget):
     choices: list of str, optional
         The list of strings to appear on the buttons.
     func: callable, optional
-        A function that will be called whenever a button is pushed. The function
-        receives the index of the button as a parameter.
+        A function that will be called whenever any of the button is pushed.
+        The function receives the triggering button as parameter. This allows
+        the function to operate depending on the button text and to have
+        access to the button's parent ButtonBox. See Notes for an example.
     icons: list of icon names, optional
         A list of strings that specify the icons to be placed on the buttons.
         A None by be used for buttons not needing an icon.
@@ -2958,6 +2998,25 @@ class ButtonBox(QtWidgets.QWidget):
 
     Notes
     -----
+    The following shows a ButtonBox with three buttons. The function prints
+    the button text, but if the 'close' button is pressed, it also closes the
+    ButtonBox::
+
+        def func(b):
+            print(b.text())
+            if b.text() == 'close':
+                 b.parent().close()
+
+        box = ButtonBox(choices=('option1', 'option2', 'close), func=func)
+        box.show()
+
+    The equivalent with using the `actions` parameter would be::
+
+        box = ButtonBox(actions=[
+            ('option1', func), ('option2', func), ('close', func)])
+
+    Note that
+
     Since both ButtonBox and InputPush are implemented as a
     :class:`QButtonGroup` with :class:`QPushButton` elements,
     it is tempting to merge the two classes.
@@ -2990,6 +3049,7 @@ class ButtonBox(QtWidgets.QWidget):
             self.func = self.myFunc
         else:
             self.func = func
+            self.funcs = None
             if icons and len(icons) != len(choices):
                 raise ValueError("choices and icons should have same length")
 
@@ -3019,14 +3079,11 @@ class ButtonBox(QtWidgets.QWidget):
                 b.setText(v)
             if icons and icons[i]:
                 b.setIcon(pyformexIcon(icons[i]))
-            if self.funcs[i] is None:
-                if v == 'Cancel':
-                    self.funcs[i] = self.parent.reject
-                elif v == 'OK':
-                    self.funcs[i] = self.parent.accept
-                elif v == 'Close':
-                    self.funcs[i] = self.parent.close
-
+            if self.funcs and self.funcs[i] is None:
+                if v.lower() == 'close':
+                    self.funcs[i] = self.close
+                else:
+                    raise ValueError(f"No func for action {i}: {choices[i]}")
             self.bg.setId(b, i)
             self.bg.addButton(b, i)
             layout.addWidget(b)
@@ -3053,10 +3110,27 @@ class ButtonBox(QtWidgets.QWidget):
         i = self.bg.id(but)
         f = self.funcs[i]
         if callable(f):
+            # try:
+            #     print(f)
+            #     print(inspect.signature(f).parameters)
+            #     nargs = len(inspect.signature(f).parameters)
+            #     print(nargs)
+            # except:
+            #     nargs = 0
+            # This does not work, because the function may have
+            # keyword parameters with defaults. THey should not be
+            # counted.
+            # if nargs == 0:
+            #     f()
+            # else:
+            #     f(but)
             try:
-                f(i)  # First try passing the button id
-            except:
-                f()   # Try without parameter
+                f()
+            except TypeError:
+                try:
+                    f(but)
+                except:
+                    pass
 
 
 class ListWidget(QtWidgets.QListWidget):
