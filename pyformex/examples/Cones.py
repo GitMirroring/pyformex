@@ -130,7 +130,7 @@ def run():
         ]
     dialog = Dialog(items)
 
-    while not dialog.result() == widgets.TIMEOUT:
+    while not dialog.result() == Dialog.TIMEOUT:
         res = dialog.getResults()
         if not res:
             break

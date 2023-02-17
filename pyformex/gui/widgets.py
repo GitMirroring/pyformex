@@ -32,6 +32,8 @@ dialogs with a minimal effort. Like the rest of the pyFormex GUI, it is
 based on the Qt toolkit. Using this module however makes creating user
 dialogs very simple, even without any knowledge of Qt.
 """
+import inspect
+
 import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
@@ -56,11 +58,6 @@ input_timeout = -1.0  # default timeout value : -1 means no timeout
 def setInputTimeout(timeout):
     global input_timeout
     input_timeout = timeout
-
-# possible values of the returncode/result() after closing a widget
-ACCEPTED = QtWidgets.QDialog.Accepted  # values were accepted
-REJECTED = QtWidgets.QDialog.Rejected  # values were rejected
-TIMEOUT = -1        # the dialog timed out
 
 # QT List selection mode
 selection_mode = {
@@ -2112,7 +2109,7 @@ class Dialog(QtWidgets.QDialog):
         to 'OK'.
     message: str, optional
         A text to be displayed in front of the action buttons. It is most
-        functional if the action buttons are on top, to show information
+        functional when the action buttons are on top, to show information
         about the input form below.
     caption: str, optional
         The title to be shown in the window decoration. Default is
@@ -2191,12 +2188,14 @@ class Dialog(QtWidgets.QDialog):
     Attributes
     ----------
     returncode: int
-        A code depending on how the Dialog was closed. It's value is one of
+        A code depending on how the Dialog was closed. It is generally one of
 
-        - widgets.ACCEPTED: if the Dialog was accepted.
-        - widgets.REJECTED: if the Dialog was rejected.
-        - widgets.TIMEOUT: if the Dialog timed out.
+        - Dialog.ACCEPTED: if the Dialog was accepted.
+        - Dialog.REJECTED: if the Dialog was rejected.
+        - Dialog.TIMEOUT: if the Dialog timed out.
 
+        However, action buttons may finish the Dialog with another return
+        value by calling ``self.done(returncode)``.
     results: dict
         Contains the resulting values of all input fields.
         With a returncode REJECTED, it is an empty dict.
@@ -2211,6 +2210,11 @@ class Dialog(QtWidgets.QDialog):
     See the :doc:`../input-dialogs`.
 
     """
+    # possible values of the returncode/result() after closing a widget
+    REJECTED = 0   # Dialog was canceled
+    ACCEPTED = 1   # Dialog was accepted
+    TIMEOUT = 2    # Dialog timed out
+    RESERVED = 3   # Do no use
 
     default_caption = 'pyFormex-dialog'
 
@@ -2349,9 +2353,13 @@ class Dialog(QtWidgets.QDialog):
             actions = [('Cancel',), ('OK',)]
             if default is None:
                 default = 'OK'
-        if actions:
-            self.actions = ButtonBox(name=message,
-                actions=actions, value=default, parent=self, spacer='l')
+        if isinstance(actions, dict):
+            self.actions = ButtonBox(
+                name=message, value=default, parent=self, spacer='l', **actions)
+        else:
+            self.actions = ButtonBox(
+                name=message, value=default, parent=self, spacer='l',
+                actions=actions)
 
         # add a layout to hold the input form and action buttons
         self._layout = QtWidgets.QVBoxLayout(self)
@@ -2767,12 +2775,11 @@ class Dialog(QtWidgets.QDialog):
         problems.
         """
         if self.validate(): # or accept_invalid?
-            self.returncode = ACCEPTED
+            self.returncode = Dialog.ACCEPTED
             self.signals.VALIDATED.emit()
         else:
-            self.returncode = REJECTED
+            self.returncode = Dialog.REJECTED
             self.results = {}
-
 
 
     def close(self):
@@ -2811,7 +2818,7 @@ class Dialog(QtWidgets.QDialog):
             self.signals.VALIDATED.emit()
         else:
             self.results ={}
-        self.returncode = TIMEOUT
+        self.returncode = Dialog.TIMEOUT
         self.close()
 
 
@@ -2962,7 +2969,6 @@ class ButtonBox(QtWidgets.QWidget):
     buttons and can not store a value. We could implement this ourselves
     (remember which button was pushed last) but it is not considered urgent.
     """
-
     def __init__(self, name='', actions=None, parent=None,
                  value=None, choices=[], func=None, icons=None,
                  iconsonly=False, spacing=2, spacer='l', **kargs):
@@ -3029,7 +3035,6 @@ class ButtonBox(QtWidgets.QWidget):
         self.bg.buttonClicked.connect(self.func)
         self.setLayout(layout)
 
-
     def setText(self, text, index=0):
         """Change the text on button index."""
         self.bg.button(index).setText(text)
@@ -3045,10 +3050,13 @@ class ButtonBox(QtWidgets.QWidget):
         return self.bg.checkedId()
 
     def myFunc(self, but):
-        f = self.funcs[self.bg.id(but)]
+        i = self.bg.id(but)
+        f = self.funcs[i]
         if callable(f):
-            # functions set with the actions parameter do not get a parameter
-            f()
+            try:
+                f(i)  # First try passing the button id
+            except:
+                f()   # Try without parameter
 
 
 class ListWidget(QtWidgets.QListWidget):
@@ -3721,7 +3729,7 @@ class TextBox(QtWidgets.QDialog):
         addTimeOut(self, timeout, self.accept)
 
     def getResults(self):
-        return self.exec_() == ACCEPTED
+        return self.exec_() == Dialog.ACCEPTED
 
     def updateText(self, text, format=''):
         self._t.setText(utils.convertText(text, format))
