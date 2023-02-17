@@ -684,10 +684,10 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             GL.glDisable(GL.GL_COLOR_LOGIC_OP)
             self.swapBuffers()
             self.end_2D_drawing()
-            x0 = min(self.statex, x)
-            y0 = min(self.statey, y)
-            x1 = max(self.statex, x)
-            y1 = max(self.statey, y)
+            x0 = max(min(self.statex, x), 0)
+            y0 = max(min(self.statey, y), 0)
+            x1 = min(max(self.statex, x), self.width())
+            y1 = min(max(self.statey, y), self.height())
             self.rectangle = x0, y0, x1, y1
             self.interaction_busy = False
 
