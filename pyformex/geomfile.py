@@ -32,11 +32,11 @@ pyFormex Geometry File (PGF) format.
 """
 
 import re
-from distutils.version import StrictVersion as Version
 
 import numpy as np
 
 import pyformex as pf
+from pyformex.software import SaneVersion as Version
 from pyformex import Path
 from pyformex import utils
 from pyformex import filewrite

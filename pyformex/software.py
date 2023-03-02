@@ -35,41 +35,151 @@ import sys
 import importlib
 import re
 import operator
-from distutils.version import LooseVersion as SaneVersion
 
 import pyformex as pf
 from pyformex import process
 
+# We have included this source here because distutils will be removed
+# from Python, the replacement setuptools.distutils does not contain
+# version.LooseVersion, and the recommanded Version replacement from
+# packaging.version only deals with Python style version numbers.
+# We however also want to treat version numbers of a bunch of non-Python
+# packages, which may not follow Python's versioning style.
 
-def CompareVersion(a, cmp, b):
-    """Compare versions a and b with comparator cmp
+class Version:
+    """Abstract base class for version numbering classes.  Just provides
+    constructor (__init__) and reproducer (__repr__), because those
+    seem to be the same for all version numbering classes; and route
+    rich comparisons to _cmp.
 
-    Comparisons are done after converting the values with
-    distutils.version.LooseVersion
+    Based on distutils.version, which is scheduled for withdrawal from Python.
 
-    Parameters
-    ----------
-    a, b: str
-        The two version strings to compare. Version strings can
-        be something like '3.1.7a5'.
-    cmp: str
-        The comparator to be used. For example: '>='.
+    Interface for version-number classes -- must be implemented
+    by the following classes (the concrete ones -- Version should
+    be treated as an abstract class)::
 
-    Returns
-    -------
-    bool
-        The result of ``a cmp b``.
+        __init__ (string) - create and take same action as 'parse'
+        parse (string)    - convert a string representation to whatever
+                            internal representation is appropriate for
+                            this style of version numbering
+        __str__ (self)    - convert back to a string; should be very similar
+                            (if not identical to) the string supplied to parse
+        __repr__ (self)   - generate Python code to recreate
+                            the instance
+        _cmp (self, other) - compare two version numbers ('other' may
+                            be an unparsed version string, or another
+                            instance of your version class)
+    """
+    def __init__ (self, vstring):
+        self.parse(vstring)
+
+    def __repr__ (self):
+        return "%s ('%s')" % (self.__class__.__name__, str(self))
+
+    def __eq__(self, other):
+        c = self._cmp(other)
+        if c is NotImplemented:
+            return c
+        return c == 0
+
+    def __lt__(self, other):
+        c = self._cmp(other)
+        if c is NotImplemented:
+            return c
+        return c < 0
+
+    def __le__(self, other):
+        c = self._cmp(other)
+        if c is NotImplemented:
+            return c
+        return c <= 0
+
+    def __gt__(self, other):
+        c = self._cmp(other)
+        if c is NotImplemented:
+            return c
+        return c > 0
+
+    def __ge__(self, other):
+        c = self._cmp(other)
+        if c is NotImplemented:
+            return c
+        return c >= 0
+
+
+class SaneVersion(Version):
+    """Version numbering for anarchists and software realists.
+
+    Based on distutils.version, which is scheduled for removal from Python.
+
+    Implements the standard interface for version number classes as
+    described above.  A version number consists of a series of numbers,
+    separated by either periods or strings of letters.  When comparing
+    version numbers, the numeric components will be compared
+    numerically, and the alphabetic components lexically.  The following
+    are all valid version numbers, in no particular order:
+
+        1.5.1
+        1.5.2b2
+        161
+        3.10a
+        8.02
+        3.4j
+        1996.07.12
+        3.2.pl0
+        3.1.1.6
+        2g6
+        11g
+        0.960923
+        2.2beta29
+        1.13++
+        5.5.kw
+        2.0b1pl0
+
+    In fact, there is no such thing as an invalid version number under
+    this scheme; the rules for comparison are simple and predictable,
+    but may not always give the results you want (for some definition
+    of "want").
 
     Examples
     --------
-    >>> CompareVersion('3.2.7a5', '>=', '3.2.7')
-    True
-    >>> CompareVersion('3.2.7a5', '<', '3.2.8')
-    True
-    >>> CompareVersion('3.3', '<', '3.30')
-    True
+    >>> SaneVersion('2.2beta29').version
+    [2, 2, 'beta', 29]
     """
-    return eval(f"SaneVersion({a!r}) {cmp} SaneVersion({b!r})")
+    component_re = re.compile(r'(\d+ | [a-z]+ | \.)', re.VERBOSE)
+
+    def parse (self, vstring):
+        # I've given up on thinking I can reconstruct the version string
+        # from the parsed tuple -- so I just store the string here for
+        # use by __str__
+        self.vstring = vstring
+        components = [x for x in self.component_re.split(vstring)
+                      if x and x != '.']
+        for i, obj in enumerate(components):
+            try:
+                components[i] = int(obj)
+            except ValueError:
+                pass
+        self.version = components
+
+    def __str__ (self):
+        return self.vstring
+
+    def __repr__ (self):
+        return "SaneVersion ('%s')" % str(self)
+
+    def _cmp (self, other):
+        if isinstance(other, str):
+            other = SaneVersion(other)
+        elif not isinstance(other, SaneVersion):
+            return NotImplemented
+
+        if self.version == other.version:
+            return 0
+        if self.version < other.version:
+            return -1
+        if self.version > other.version:
+            return 1
 
 
 class Software():
@@ -115,17 +225,6 @@ class Software():
     Traceback (most recent call last):
     ValueError: A Software with name 'foo' is already registered
     """
-    # REMOVED
-
-    # Attributes
-    # ----------
-    # name: str
-    #     The registered name of the software.
-    # version: str
-    #     The version of the software. This is set to None when the name is
-    #     registered, and becomes a (possibly empty) string after calling
-    #     the :meth:`detect` method.
-
     register = dict()
 
     def __init__(self, name):
