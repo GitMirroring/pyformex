@@ -304,7 +304,7 @@ class Canvas():
             self.rendermode = mode
 
 
-    def setWireMode(self, state, mode=None):
+    def setWireMode(self, state=None, mode=None):
         """Set the wire mode.
 
         This toggles the drawing of edges on top of 2D and 3D geometry.
@@ -318,14 +318,26 @@ class Canvas():
         value inverses the state.
         """
         oldstate = self.settings.wiremode
-        if mode is None:
-            mode = abs(oldstate)
-        if state is False:
-            state = -mode
+        if state is None and mode is None:
+            # just toggle
+            state = -oldstate
         else:
-            state = mode
+            if mode is None:
+                mode = abs(oldstate)
+            if state is False:
+                state = -mode
+            else:
+                state = mode
         self.settings.wiremode = state
         self.do_wiremode(state, oldstate)
+
+
+    def getToggle(self, attr):
+        """Get the value of a toggle attribute"""
+        if attr == 'perspective':
+            return self.camera.perspective
+        else:
+            return self.settings[attr]
 
 
     def setToggle(self, attr, state):
@@ -334,19 +346,18 @@ class Canvas():
         Furthermore, if a Canvas method do_ATTR is defined, it will be called
         with the old and new toggle state as a parameter.
         """
-        oldstate = self.settings[attr]
+        oldstate = self.getToggle(attr)
         if state not in [True, False]:
             state = not oldstate
-        self.settings[attr] = state
+        if attr == 'perspective':
+            self.camera.perspective = state
+        else:
+            self.settings[attr] = state
         try:
             func = getattr(self, 'do_'+attr)
             func(state, oldstate)
         except Exception:
             pass
-
-
-    def setLighting(self, onoff):
-        self.setToggle('lighting', onoff)
 
 
     def do_wiremode(self, state, oldstate):

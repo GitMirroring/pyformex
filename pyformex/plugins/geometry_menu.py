@@ -1356,10 +1356,10 @@ def create_menu(before='help'):
     ##     I = m.item("Import").item("AutoCAD .dxf")
     ##     I.setEnabled(False)
 
-    if pf.GUI.modebar and pf.cfg['gui/shrinkbutton']:
-        from pyformex.gui.toolbar import addButton
-        addButton(pf.GUI.modebar, 'Toggle Shrink', 'shrink', shrinkRedraw,
-                  toggle=True)
+    # if pf.GUI.modebar and pf.cfg['gui/shrinkbutton']:
+    #     from pyformex.gui.toolbar import addButton
+    #     addButton(pf.GUI.modebar, 'Toggle Shrink', 'shrink', shrinkRedraw,
+    #               toggle=True)
     m['Export']['meshio'].setEnabled(utils.Module.has('meshio') != '')
     return m
 

@@ -1472,6 +1472,10 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
                                 image=pf.cfg['canvas/bgimage'])
         pf.canvas.update()
 
+    # fix button states
+    toolbar.perspective_button.update_status()
+
+
     # setup the status bar
     pf.debug("Setup status bar", pf.DEBUG.GUI)
     if pf.options.canvas:

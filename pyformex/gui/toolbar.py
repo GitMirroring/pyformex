@@ -337,34 +337,18 @@ def addButton(toolbar, tooltip, icon, func, repeat=False, toggle=False,
     if toggle and icon0:
         icon_off = QPixmap(utils.findIcon(icon0))
         iconset.addPixmap(icon_off, QtGui.QIcon.Normal, QtGui.QIcon.Off)
-
     a = toolbar.addAction(iconset, tooltip, func)
     a.setEnabled(enabled)
-
     b = toolbar.widgetForAction(a)
-
     if repeat:
         b.setAutoRepeat(True)
         b.setAutoRepeatDelay(500)
         b.clicked.connect(a.trigger)
-
+        #b.clicked.connect(func)
     if toggle:
-        b.setCheckable(True)
-        b.clicked.connect(b.toggle)
-        b.setChecked(checked)
-
+        raise ValueError("use widgets.ToggleToolButton instead")
     b.setToolTip(tooltip)
     return b
-
-
-def addDropDown(toolbar, title, items, default):
-    """Add a drop-down button to the toolbar"""
-    from pyformex.gui import menu
-    but = widgets.DropDownToolButton(parent=toolbar)
-    menu = menu.Menu(title, parent=toolbar, items=items)
-    but.setMenu(menu)
-    but.setDefaultAction(menu.action(default))
-    toolbar.addWidget(but)
 
 
 def removeButton(toolbar, button):
@@ -420,7 +404,7 @@ def addActionButtons(toolbar):
         if callable(func):
             b = addButton(toolbar, name, icon, func, enabled=enabled)
         elif isinstance(func, dict):
-            b = addDropDown(toolbar, **func)
+            b = widgets.DropDownToolButton(toolbar, **func)
         action[name] = b
     return action
 
@@ -464,116 +448,88 @@ def addCameraButtons(toolbar):
             # only use it if we can detach the button press from trigger
             #b.released.connect(a.trigger)
         if len(but) >= 5:
+            pass
             # This is currently not used
-            b.setCheckable(but[4])
-            b.released.connect(a.toggle)
+            #b.setCheckable(but[4])
+            #b.released.connect(a.toggle)
 
         b.setToolTip(but[0])
 
 
 #######################################################################
-# Viewport Toggle buttons #
-###########################
+# Canvas Toggle buttons #
+#########################
 
+class ViewportToggle(widgets.ToggleToolButton):
+    """A toolbar button that toggles the state of a Viewpor attribute
 
-class Toggle():
-    def __init__(self, state=False):
-        self.state = state
-    def toggle(self, onoff=None):
-        if onoff is None:
-            onoff = not self.state
-        self.state = onoff
-
-
-
-class ViewportToggleButton():
-    def __init__(self, toolbar, tooltip, icon, func, attr, checked=False, icon0=None):
-        self.button = addButton(toolbar, tooltip, icon, func, toggle=True, icon0=icon0)
+    attr: one of 'perspective',
+    """
+    def __init__(self, toolbar, icons, attr, checked=False, tooltip=''):
+        self._vp = toolbar.parent().viewports
         self.attr = attr
+        super().__init__(
+            toolbar, icons, func=self.setstate, status=self.getstate,
+            checked=self.getstate(), # THIS DOES NOT WORK
+            #checked=False,
+            tooltip=tooltip)
 
-    def updateButton(self):
-        """Update the button to current viewport state."""
-        #print "UPDATE TOGGLE %s" % attr
-        vp = pf.GUI.viewports.current
-        if vp == pf.canvas:
-            self.setChecked(vp.settings[self.attr])
-        pf.app.processEvents()
+    def getstate(self):
+        """Get the current state of the viewport attribute."""
+        vp = self._vp.current
+        return False if vp is None else vp.getToggle(self.attr)
 
-    def toggle(self, attr, state=None):
-        """Update the corresponding viewport attribute.
-
-        This does not update the button state.
-        """
-        vp = pf.GUI.viewports.current
-        vp.setToggle(attr, state)
+    def setstate(self, onoff=None):
+        """Toggle the state of the viewport attribute."""
+        vp = self._vp.current
+        if onoff is None:
+            onoff = not vp.getToggle(self.attr)
+        else:
+            onoff = bool(onoff)
+        vp.setToggle(self.attr, onoff)
         vp.update()
         pf.app.processEvents()
 
 
-def toggleButton(attr, state=None):
-    """Update the corresponding viewport attribute.
-
-    This does not update the button state.
-    """
-    vp = pf.GUI.viewports.current
-    vp.setToggle(attr, state)
-    vp.update()
-    pf.app.processEvents()
-
-def updateButton(button, attr):
-    """Update the button to correct state."""
-    if button:
-        vp = pf.GUI.viewports.current
-        button.setChecked(vp.settings[attr])
-        pf.app.processEvents()
-
-
 def updateViewportButtons(vp):
-    ## if vp != pf.GUI.viewports.current:
-    ##     print "viewport %s is not current" % pf.GUI.viewports.viewIndex(vp)
     if vp.focus:
-        #print "viewport %s has focus" % pf.GUI.viewports.viewIndex(vp)
-        updateWireButton()
-        updateTransparencyButton()
-        updateLightButton()
-        updateNormalsButton()
+        transparency_button.update_status()
+        light_button.update_status()
+        normals_button.update_status()
+        perspective_button.update_status()
+        wire_button.update_status()
 
-
-#
-# BEWARE: The toggle functions are currently not passed the state!
-#         It should be got from
-#
 
 ################# Wire Button ###############
+
+# TODO: this is special: toggles an int between + and -
 
 wire_button = None  # the toggle wire button
 
 def addWireButton(toolbar):
     global wire_button
-    wire_button = addButton(toolbar, 'Toggle Wire Mode',
-                            'wireall', toggleWire, icon0='wirenone',
-                            toggle=True)
 
-def toggleWire(state=None):
+    def wire_button_getstate():
+        vp = toolbar.parent().viewports.current
+        return False if vp is None else vp.settings['wiremode'] > 0
+
+    wire_button = widgets.ToggleToolButton(
+        toolbar, icons=('wirenone', 'wireall'),
+        func=wire_button_setstate, status=wire_button_getstate,
+        checked=False, tooltip='Toggle Wire Mode')
+
+
+def wire_button_setstate():
     vp = pf.GUI.viewports.current
-    state = wire_button.isChecked()
-    # TODO:
-    # WELL, it looks like we get here BEFORE the button is updated,
-    # so we need to change the state.
-    # WE should really connect this to a signal that is raised
-    # AFTER the button state is update
-    state = not state
-    vp.setWireMode(state)
+    vp.setWireMode()
     vp.update()
     pf.app.processEvents()
 
 
 def updateWireButton():
     """Update the wire button to correct state."""
-    if wire_button:
-        vp = pf.GUI.viewports.current
-        wire_button.setChecked(vp.settings['wiremode'] > 0)
-        pf.app.processEvents()
+    if wire_button:   # This button is optional!
+        wire_button.update_status()
 
 
 ################# Transparency Button ###############
@@ -582,16 +538,13 @@ transparency_button = None  # the toggle transparency button
 
 def addTransparencyButton(toolbar):
     global transparency_button
-    transparency_button = addButton(toolbar, 'Toggle Transparent Mode',
-                                    'transparent', toggleTransparency,
-                                    toggle=True)
-
-def toggleTransparency(state=None):
-    toggleButton('alphablend', state)
+    transparency_button = ViewportToggle(
+        toolbar, icons=('transparent', 'transparent'), attr='alphablend',
+        checked=False, tooltip='Toggle Transparent Mode')
 
 def updateTransparencyButton():
     """Update the transparency button to correct state."""
-    updateButton(transparency_button, 'alphablend')
+    transparency_button.update_status()
 
 
 ################# Lights Button ###############
@@ -600,16 +553,13 @@ light_button = None
 
 def addLightButton(toolbar):
     global light_button
-    light_button = addButton(toolbar, 'Toggle Lights',
-                             'lamp-on', toggleLight, icon0='lamp',
-                             toggle=True, checked=False)
-
-def toggleLight(state=None):
-    toggleButton('lighting', state)
+    light_button = ViewportToggle(
+        toolbar, icons=('lamp', 'lamp-on'), attr='lighting',
+        checked=False, tooltip='Toggle Lights')
 
 def updateLightButton():
     """Update the light button to correct state."""
-    updateButton(light_button, 'lighting')
+    light_button.update_status()
 
 
 ################# Normals Button ###############
@@ -618,51 +568,34 @@ normals_button = None
 
 def addNormalsButton(toolbar):
     global normals_button
-    normals_button = addButton(toolbar, 'Toggle Normals',
-                               'normals-avg', toggleNormals, icon0='normals-ind',
-                               toggle=True, checked=False)
+    normals_button = ViewportToggle(
+        toolbar, icons=('normals-ind', 'normals-avg'), attr='avgnormals',
+        checked=False, tooltip='Toggle Normals Mode')
 
-def toggleNormals(state=None):
-    toggleButton('avgnormals', state)
-
-def updateNormalsButton(state=True):
+def updateNormalsButton():
     """Update the normals button to correct state."""
-    updateButton(normals_button, 'avgnormals')
+    normals_button.update_status()
 
 
 ################# Perspective Button ###############
 
-perspective_button = None  # the toggle perspective button
-
-def togglePerspective(mode=None):  # Called by the button, not by user
-    vp = pf.GUI.viewports.current
-    if mode is None:
-        mode = not vp.camera.perspective
-    vp.camera.perspective = bool(mode)
-    vp.display()
-    vp.update()
-    pf.app.processEvents()
-    updatePerspectiveButton()
+perspective_button = None
 
 def addPerspectiveButton(toolbar):
     global perspective_button
-    perspective_button = addButton(toolbar, 'Toggle Perspective/Projective Mode',
-                                   'perspect', togglePerspective,
-                                   toggle=True, icon0='project', checked=True)
+    perspective_button = ViewportToggle(
+        toolbar, icons=('project', 'perspect'), attr='perspective',
+        checked=True, tooltip='Toggle Perspective/Projective Mode')
 
-def updatePerspectiveButton(vp=None):
-    """Update the normals button to correct state."""
-    if vp is None:
-        vp = pf.GUI.viewports.current
-    if vp == pf.GUI.viewports.current:
-        perspective_button.setChecked(vp.camera.perspective)
-    pf.app.processEvents()
+def updatePerspectiveButton():
+    """Update the perspective button to correct state."""
+    perspective_button.update_status()
 
 def setPerspective():
-    togglePerspective(True)
+    perspective_button.setstate(True)
 
 def setProjection():
-    togglePerspective(False)
+    perspective_button.setstate(False)
 
 ################# Timeout Button ###############
 

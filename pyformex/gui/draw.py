@@ -2807,7 +2807,7 @@ def smooth_avg():
 
 def lights(state=True):
     """Set the lights on or off"""
-    pf.canvas.setLighting(state)
+    pf.canvas.setToggle('lighting', state)
     pf.canvas.update()
     toolbar.updateLightButton()
     pf.app.processEvents()
@@ -2822,9 +2822,9 @@ def transparent(state=True):
 
 
 def perspective(state=True):
-    pf.canvas.camera.perspective = bool(state)
+    pf.canvas.setToggle('perspective', state)
     pf.canvas.update()
-    toolbar.updatePerspectiveButton(pf.canvas)
+    toolbar.updatePerspectiveButton()
     pf.app.processEvents()
 
 
@@ -2835,21 +2835,21 @@ def set_material_value(typ, val):
     val is a value between 0.0 and 1.0
     """
     setattr(pf.canvas, typ, val)
-    pf.canvas.setLighting(True)
+    pf.canvas.setToggle('lighting', True)
     pf.canvas.update()
     pf.app.processEvents()
 
 def set_light(light, **args):
     light = int(light)
     pf.canvas.lights.set(light, **args)
-    pf.canvas.setLighting(True)
+    pf.canvas.setToggle('lighting', True)
     pf.canvas.update()
     pf.app.processEvents()
 
 def set_light_value(light, key, val):
     light = int(light)
     pf.canvas.lights.set_value(light, key, val)
-    pf.canvas.setLighting(True)
+    pf.canvas.setToggle('lighting', True)
     pf.canvas.update()
     pf.app.processEvents()
 

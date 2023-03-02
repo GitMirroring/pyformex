@@ -3808,18 +3808,57 @@ class TextBox(QtWidgets.QDialog):
     def updateText(self, text, format=''):
         self._t.setText(utils.convertText(text, format))
 
-###################### Dropdown Tool Button ########################
+###################### Special Tool Buttons ########################
 
 class DropDownToolButton(QtWidgets.QToolButton):
-    def __init__(self, parent=None):
-        super().__init__(parent=parent)
-        self.setPopupMode(QtWidgets.QToolButton.MenuButtonPopup)
+    """A toolbar button that drops down a menu"""
+    def __init__(self, toolbar, title, items, default):
+        super().__init__(parent=toolbar)
+        #self.setPopupMode(QtWidgets.QToolButton.MenuButtonPopup)
         self.triggered.connect(self.setDefaultAction)
         # TODO: setting the default in the toolbutton only happens
         #       after executing the function connected to the selected
         #       item. It would be better to set it before by creating
         #       a wrapper function that sets it and then executes the item.
         #       The item's function should then be disconnected.
+        from pyformex.gui.menu import Menu
+        menu = Menu(title, parent=toolbar, items=items)
+        self.setMenu(menu)
+        self.setDefaultAction(menu.action(default))
+        toolbar.addWidget(self)
+
+
+class ToggleToolButton:
+    """A toolbar button that toggles a state.
+
+    icons: tuple of two icon names (off, on)
+    func: function that toggles the external state
+    status: function that reports the external state
+    checked: initial state
+    tooltip:
+    toolbar: the toolbar where the button is added
+    """
+    def __init__(self, toolbar, icons, func, status, checked=False, tooltip=''):
+        iconset = QtGui.QIcon()
+        for i, state in enumerate((QtGui.QIcon.Off, QtGui.QIcon.On)):
+            icon = QPixmap(utils.findIcon(icons[i]))
+            iconset.addPixmap(icon, QtGui.QIcon.Normal, state)
+        a = toolbar.addAction(iconset, tooltip, func)
+        a.setEnabled(True)
+        b = toolbar.widgetForAction(a)
+        b.setCheckable(True)
+        b.setChecked(checked)
+        b.setToolTip(tooltip)
+        b.clicked.connect(self.update_status)
+        self.action = a
+        self.button = b
+        self.func = func if callable(func) else None
+        self.status = status if callable(status) else None
+        self.update_status()
+
+    def update_status(self):
+        self.button.setChecked(self.status())
+        pf.app.processEvents()
 
 
 ############################# Coords box ###########################

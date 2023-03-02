@@ -34,9 +34,9 @@ import os
 import sys
 
 # Detect platform
-if sys.version_info < (3, 6):
+if sys.version_info < (3, 7):
     raise RuntimeError("Python version is %s.%s but pyFormex requires "
-                       ">= 3.6." % sys.version_info[:2])
+                       ">= 3.7." % sys.version_info[:2])
 
 import numpy as np
 from setuptools import setup, Extension
