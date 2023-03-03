@@ -225,9 +225,9 @@ def query_distance(colorid=0, colorstep=1, show=True, prec=None):
 
     def every2_showdistance(self):
         nonlocal points, colorid, drawn
-        if self.closest_pick is None:
+        if not self.picked:
             return
-        k, i = self.closest_pick[0]
+        k, i = next(self.picked.singles())
         self.actors[k].addHighlightPoints(np.array([i]))
         P = self.actors[k].object.points()[i]
         print(f"Actor {k}, point {i}, coords {P}")
@@ -285,9 +285,9 @@ def query_angle(colorid=0, colorstep=1, show=True, prec=None):
 
     def every3_showangle(self):
         nonlocal points, colorid, drawn, temp
-        if self.closest_pick is None:
+        if not self.picked:
             return
-        k, i = self.closest_pick[0]
+        k, i = next(self.picked.singles())
         self.actors[k].addHighlightPoints(np.array([i]))
         P = self.actors[k].object.points()[i]
         print(f"Actor {k}, point {i}, coords {P}")

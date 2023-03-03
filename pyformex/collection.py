@@ -243,6 +243,15 @@ class Collection:
         """Return an iterator over (key,value) pairs."""
         return self.d.items()
 
+    def singles(self):
+        """Return an iterator over the single instances
+
+        Returns next (k, i) pair from the collection.
+        """
+        for k in self:
+            for v in self.d[k]:
+                yield k, v
+
     def __str__(self):
         if len(self) == 0:
             s = 'Empty Collection'
