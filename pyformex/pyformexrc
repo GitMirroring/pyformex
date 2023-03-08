@@ -126,7 +126,7 @@ filters = { \
 
 ################# numpy #################
 [numpy]
-printoptions = {'precision': 4}
+printoptions = {'precision': 4, 'suppress': True}
 
 ################# fonts settings ##############
 [fonts]
