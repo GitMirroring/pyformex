@@ -970,7 +970,7 @@ def lockView():
     pf.canvas.camera.lock(view=True, lens=False)
 def unlockCamera():
     """Fully unlock the camera."""
-    pf.canvas.camera.lock(False)
+    pf.canvas.camera.lock(view=False, lens=False)
 
 def saveCamera(fn=None):
     if fn is None:

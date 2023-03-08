@@ -944,39 +944,15 @@ class Canvas():
             self.camera.resetArea()
 
 
-    def project(self, x, y, z, locked=False):
+    def project(self, x, y, z):
         """Map the object coordinates (x,y,z) to window coordinates."""
-        ## locked=False
-        ## if locked:
-        ##     model, proj, view = self.projection_matrices
-        ## else:
-        ##     self.makeCurrent()
-        ##     self.camera.loadProjection()
-        ##     model = GL.glGetDoublev(GL.GL_MODELVIEW_MATRIX)
-        ##     proj = GL.glGetDoublev(GL.GL_PROJECTION_MATRIX)
-        ##     view = GL.glGetIntegerv(GL.GL_VIEWPORT)
-        ## winx, winy, winz = GLU.gluProject(x, y, z, model, proj, view)
-        ## return winx, winy, winz
         X = self.camera.project([[x, y, z]])
-        #print(X,X.size)
         return X[0]
 
 
-    def unproject(self, x, y, z, locked=False):
+    def unproject(self, x, y, z, *, ndc=False):
         """Map the window coordinates (x,y,z) to object coordinates."""
-        ## locked=False
-        ## if locked:
-        ##     model, proj, view = self.projection_matrices
-        ## else:
-        ##     self.makeCurrent()
-        ##     self.camera.loadProjection()
-        ##     model = GL.glGetDoublev(GL.GL_MODELVIEW_MATRIX)
-        ##     proj = GL.glGetDoublev(GL.GL_PROJECTION_MATRIX)
-        ##     view = GL.glGetIntegerv(GL.GL_VIEWPORT)
-        ## objx, objy, objz = GLU.gluUnProject(x, y, z, model, proj, view)
-        ## return (objx, objy, objz)
-        X = self.camera.unproject([[x, y, z]])
-        #print(X)
+        X = self.camera.unproject([[x, y, z]], ndc=ndc)
         return X
 
 

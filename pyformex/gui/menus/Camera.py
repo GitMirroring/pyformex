@@ -47,6 +47,8 @@ def cameraAction(action):
             func = getfunc(func)
         if callable(func):
             func()
+        else:
+            raise ValueError("Unknown function {func}")
 
 
 MenuData = ('Camera', [

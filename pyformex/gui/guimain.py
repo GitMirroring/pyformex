@@ -639,7 +639,7 @@ class Gui(QtWidgets.QMainWindow):
 
     def toggleCoordsTracker(self, onoff=None):
         def track(x, y, z):
-            (X, Y, Z), = pf.canvas.unproject(x, y, z, True)
+            (X, Y, Z), = pf.canvas.unproject(x, y, z)
             # print(f"{(x, y, z)} --> {(X, Y, Z)}")
             pf.GUI.coordsbox.setValues([X, Y, Z])
 

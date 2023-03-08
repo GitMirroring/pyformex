@@ -29,12 +29,12 @@
 
 Part of the Python OpenGL framework for pyFormex
 """
-
 import numpy as np
 
 from pyformex import arraytools as at
 from pyformex import utils
 from pyformex.coords import Coords
+from pyformex.coordsys import CoordSys
 from pyformex.plugins.nurbs import Coords4
 
 from .matrix import Matrix4, Vector4
@@ -488,6 +488,21 @@ class Camera():
         return self.modelview.rot[:, 2].reshape((3,))
 
 
+    def coordsys(self, origin=None):
+        """Return a coordinate system bound to the camera axes.
+
+        The z-axis is the camera axis, the y-axis is the camera upvector,
+        The x-axis is the vector product y * z.
+        If no origin is specified, it is set to the camera.focus.
+        """
+        if origin is None:
+            origin = self.focus
+        cz = self.axis
+        cy = self.upvector
+        cx = np.cross(cy, cz)
+        return CoordSys(points=[cx, cy, cz, origin])
+
+
     def setAngles(self, angles, axes=None):
         """Set the rotation angles.
 
@@ -534,9 +549,11 @@ class Camera():
             self.lockedview = bool(view)
         if lens is not None:
             self.lockedlens = bool(lens)
+        #print(f"Camera locks: {self.lockedview}, {self.lockedlens}")
 
     def unlock(self):
         self.lock(False, False)
+        #print(f"Camera locks: {self.lockedview}, {self.lockedlens}")
 
     def lockview(self, onoff=True):
         self.lock(view=True, lens=None)
@@ -1129,7 +1146,7 @@ class Camera():
         return self.toWindow(x)
 
 
-    def unproject(self, x):
+    def unproject(self, x, ndc=False):
         """Map the window coordinates x to object coordinates."""
         m = self.modelview @ self.projection
         #print("M*P",m)
@@ -1137,8 +1154,11 @@ class Camera():
         #print("M*P -1",m1)
         x = self.fromWindow(x)
         #print("NORMALIZED DEVICE COORDINATES:",x)
-        x = Coords4(x) @ m1
-        return x.toCoords()
+        X = (Coords4(x) @ m1).toCoords()
+        if ndc:
+            return X, x
+        else:
+            return X
 
 
     def inside(self, x, rect=None, return_depth=False):

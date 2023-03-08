@@ -93,6 +93,11 @@ class Collection:
     -1 [7]; 2 [0 3]; 3 [88];
     >>> print(a.keys())
     [-1  2  3]
+    >>> for k, i in a.singles(): print(k,i)
+    -1 7
+    2 0
+    2 3
+    3 88
     >>> print([k for k in a])
     [-1, 2, 3]
     >>> 2 in a
