@@ -27,7 +27,6 @@
 """opengl/matrix.py
 
 Python OpenGL framework for pyFormex
-
 """
 
 import numpy as np
@@ -35,46 +34,6 @@ import pyformex.arraytools as at
 
 
 DTYPE = at.Float
-
-
-#TODO: replace with Coords4
-
-class Vector4(np.ndarray):
-    """A set of homogeneous coordinates
-
-    The input can be 3D or 4D coordinates. The results is always
-    a 2-dimensional array: a single point has nrows=1.
-
-    Examples
-    --------
-    >>> Vector4([1, 2, 3])
-    Vector4([[1., 2., 3., 1.]])
-    >>> Vector4([[1, 2, 3],[4, 5, 6]])
-    Vector4([[1., 2., 3., 1.],
-             [4., 5., 6., 1.]])
-    >>> Vector4([[1, 2, 3, 0], [4., 5., 6., 1.]])
-    Vector4([[1., 2., 3., 0.],
-             [4., 5., 6., 1.]])
-    >>> Vector4([[1,2,3]]).dtype
-    dtype('float32')
-
-    """
-    def __new__(clas, data=None):
-        """Create a new Vector4 instance"""
-        data = at.checkArray(data, kind='f', allow='i').astype(DTYPE)
-        if data.ndim == 1:
-            data = data.reshape(-1,data.shape[-1])
-        elif data.ndim > 2:
-            raise ValueError("Expected 1-d or 2-d input array")
-        if data.shape[-1] == 4:
-            pass
-        elif data.shape[-1] == 3:
-            data = at.growAxis(data, 1, fill=1)
-        else:
-            raise ValueError("Expected length 3 or 4 for last axis")
-        ar = data.view(clas)
-        return ar
-
 
 class Matrix4(np.ndarray):
     """A 4x4 transformation matrix for homogeneous coordinates.
@@ -97,17 +56,16 @@ class Matrix4(np.ndarray):
      [0.  0.  1.  0.]
      [0.  0.  0.  1.]]
 
-    We can first scale and then rotate, or first rotate and then scale (with
-    another scaling factor):
+    We can first scale and then rotate, or first rotate and then scale:
 
-    >>> a = I.scale([4.,4.,4.]).rotate(45.,[0.,0.,1.])
-    >>> b = I.rotate(45.,[0.,0.,1.]).scale([2.,2.,2.])
+    >>> a = Matrix4().scale([4.,4.,4.]).rotate(45.,[0.,0.,1.])
     >>> a
-    Matrix4([[ 0., 4., 0., 0.],
-             [-4., 0., 0., 0.],
-             [ 0., 0., 8., 0.],
-             [ 0., 0., 0., 1.]])
-    >>> (a==b).all()
+    Matrix4([[ 2.8284,  2.8284,  0.    ,  0.    ],
+             [-2.8284,  2.8284,  0.    ,  0.    ],
+             [ 0.    ,  0.    ,  4.    ,  0.    ],
+             [ 0.    ,  0.    ,  0.    ,  1.    ]])
+    >>> b = Matrix4().rotate(45.,[0.,0.,1.]).scale([4.,4.,4.])
+    >>> np.allclose(a,b)
     True
     """
 
@@ -270,8 +228,8 @@ class Matrix4(np.ndarray):
                  [0., 0., 0., 1.]])
         """
         vector = at.checkArray(vector, (3,), 'f')
-        for i in range(3):
-            self[i, i] *= vector[i]
+        scale3 = np.diagflat(vector)
+        self[:3, :3] = self[:3, :3] @ scale3
         self._gl = None
         return self
 

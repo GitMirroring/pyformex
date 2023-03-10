@@ -946,21 +946,19 @@ class Canvas():
 
     def project(self, x, y, z):
         """Map the object coordinates (x,y,z) to window coordinates."""
-        X = self.camera.project([[x, y, z]])
-        return X[0]
+        return self.camera.project((x, y, z))[0]
 
 
-    def unproject(self, x, y, z, *, ndc=False):
+    def unproject(self, x, y, z):
         """Map the window coordinates (x,y,z) to object coordinates."""
-        X = self.camera.unproject([[x, y, z]], ndc=ndc)
-        return X
+        return self.camera.unproject((x, y, z))[0]
 
 
     def zoom(self, f, dolly=True):
         """Dolly zooming.
 
         Zooms in with a factor `f` by moving the camera closer
-        to the scene. This does noet change the camera's FOV setting.
+        to the scene. This does not change the camera's FOV setting.
         It will change the perspective view though.
         """
         if dolly:

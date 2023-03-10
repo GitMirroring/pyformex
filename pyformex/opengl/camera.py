@@ -37,7 +37,7 @@ from pyformex.coords import Coords
 from pyformex.coordsys import CoordSys
 from pyformex.plugins.nurbs import Coords4
 
-from .matrix import Matrix4, Vector4
+from .matrix import Matrix4
 from . import gl
 
 #
@@ -500,7 +500,7 @@ class Camera():
         cz = self.axis
         cy = self.upvector
         cx = np.cross(cy, cz)
-        return CoordSys(points=[cx, cy, cz, origin])
+        return CoordSys(rot=[cx, cy, cz], trl=origin)
 
 
     def setAngles(self, angles, axes=None):
@@ -1130,7 +1130,7 @@ class Camera():
     def project(self, x):
         """Map the world coordinates (x,y,z) to window coordinates."""
         # Modelview transform
-        e = Vector4(x) @ self.modelview
+        e = Coords4(x).reshape(-1,4) @ self.modelview
         #print("EYE COORDINATES:",e)
         w = -e[:, 2]
         # Projection
@@ -1143,7 +1143,7 @@ class Camera():
             x = x/w
         #print("NORMALIZED DEVICE COORDINATES:",x)
         # Map to window
-        return self.toWindow(x)
+        return self.toWindow(x).reshape(-1, 3)
 
 
     def unproject(self, x, ndc=False):
@@ -1152,7 +1152,7 @@ class Camera():
         #print("M*P",m)
         m1 = np.linalg.inv(m)
         #print("M*P -1",m1)
-        x = self.fromWindow(x)
+        x = self.fromWindow(Coords(x).reshape(-1,3))
         #print("NORMALIZED DEVICE COORDINATES:",x)
         X = (Coords4(x) @ m1).toCoords()
         if ndc:
