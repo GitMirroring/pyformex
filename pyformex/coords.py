@@ -3420,6 +3420,7 @@ class Coords(np.ndarray):
         cutid = [i for i, n in enumerate(nseg) if n > 0]
         # remove the empty intersections
         cuts = [cuts[i] for i in cutid]
+        print(f"{len(cuts)=}, {len(cutid)=}")
 
         # cut the cuts with second set of planes
         cuts = [c.toFormex().intersectionWithPlane(xi, v2).coords
@@ -3427,6 +3428,7 @@ class Coords(np.ndarray):
         npts = [p.shape[0] for p in cuts]
         # remove the empty intersections
         cuts = [c for c, n in zip(cuts, npts) if n > 0]
+        cutid = [c for c, n in zip(cutid, npts) if n > 0]
 
         # find the points closest to self
         cuts = [p.points()[p.closestToPoint(xi)]
