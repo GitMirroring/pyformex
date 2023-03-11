@@ -54,7 +54,7 @@ from pyformex.collection import Collection
 from pyformex.config import Config
 from pyformex.coords import Coords
 from pyformex.arraytools import isInt, unitVector, stuur, checkInt
-from pyformex.gui.signals import *
+from pyformex.gui.signals import Signal
 
 # Some 2D vector operations
 # We could do this with the general functions of coords.py,
@@ -378,7 +378,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         rgb: returns the canvas rendering as a numpy ndarray
         """
         self.makeCurrent()
-        w, h = pf.canvas.getSize()
+        w, h = self.getSize()
         if resize:
             wc, hc = w, h
             w, h = self.saneSize(*resize)
@@ -547,7 +547,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         #
         seg = isoline(data, data.min()+level*rng, nproc=nproc) + [0.5, 0.5]
         if size is not None:
-            wc, hc = pf.canvas.getSize()
+            wc, hc = self.getSize()
             sx = float(wc)/w
             sy = float(hc)/h
             #print("Post scaling %s,%s" % (sx,sy))
@@ -662,9 +662,9 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.makeCurrent()
             self.update()
             if self.trackfunc:
-                pf.canvas.camera.setTracking(True)
-                x, y, z = pf.canvas.camera.focus
-                self.zplane = pf.canvas.project(x, y, z, True)[2]
+                self.camera.setTracking(True)
+                x, y, z = self.camera.focus
+                self.zplane = self.project(x, y, z, True)[2]
                 self.trackfunc(x, y, self.zplane)
             self.begin_2D_drawing()
             GL.glEnable(GL.GL_COLOR_LOGIC_OP)
@@ -942,7 +942,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.filter_closest(self.selection)
 
 
-    #@staticmethod
     def modify_and_highlight(self):
         """Modify selection and highlight updated selection.
 
@@ -999,8 +998,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         -------
         Collection:
             A (possibly empty) Collection with the picked items.
-            After return, the value of the pf.canvas.selection_accepted
-            variable can be tested to find how the picking operation was
+            After return, the value of the selection_accepted
+            attribute can be tested to find how the picking operation was
             exited:
 
             - True: the selection was accepted (right mouse click, ENTER key,
@@ -1018,28 +1017,31 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         if _rect:
             #create events for programmed pick
             self.events.extend(self.mouse_rect_pick_events(_rect))
-        while not self.selection_canceled:
-            self.wait_interaction()  # wait for user to pick a rectangle
-            if not self.selection_canceled:
-                if pf.debugon(pf.DEBUG.PICK):
-                    print(f"{self.pick_tool=}, {self.rectangle=}")
-                if self.pick_tool == 'pix':
-                    self.pick_pixels()  # pick by pixels
-                else:
-                    self.pick_parts()  # pick by points
-                if self.selection_filter in ['single', 'closest']:
-                    self.filter_closest(self.picked)
-                elif str(self.selection_filter)[:4] == 'conn':
-                    try:
-                        connlevel = int(self.selection_filter[5])
-                    except:
-                        connlevel = 1
-                    self.filter_connected(self.picked, connlevel)
-                func(self)
-                self.update()
-                if oneshot or minobj > 0 and self.selection.total() >= minobj:
-                    self.accept_selection()
-        self.finish_selection()
+        try:
+            while not self.selection_canceled:
+                self.wait_interaction()  # wait for user to pick a rectangle
+                if not self.selection_canceled:
+                    # if pf.debugon(pf.DEBUG.PICK):
+                    #     print(f"{self.pick_tool=}, {self.rectangle=}")
+                    if self.pick_tool == 'pix':
+                        self.pick_pixels()  # pick by pixels
+                    else:
+                        self.pick_parts()  # pick by points
+                    if self.selection_filter in ['single', 'closest']:
+                        self.filter_closest(self.picked)
+                    elif str(self.selection_filter)[:4] == 'conn':
+                        try:
+                            connlevel = int(self.selection_filter[5])
+                        except:
+                            connlevel = 1
+                        self.filter_connected(self.picked, connlevel)
+                    func(self)
+                    self.update()
+                    if (oneshot or
+                        minobj > 0 and self.selection.total() >= minobj):
+                        self.accept_selection()
+        finally:
+            self.finish_selection()
         return self.selection
 
 
@@ -1085,60 +1087,83 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
 #################### Interactive drawing ####################################
 
-    def idraw(self, mode='point', npoints=-1, zplane=0., func=None,
-              coords=None, preview=False):
+
+    def add_point(self):
+        from pyformex.gui import draw as gs
+        self.drawing = Coords.concatenate([self.drawing, self.drawn])
+        self.removeHighlight()
+        gs.draw(self.drawing, highlight=True, color=0, marksize=10,
+                ontop=True)
+
+
+    def idraw(self, mode='point', npoints=-1, zplane=0.,
+              func=None, coords=None, preview=False):
         """Interactively draw on the canvas.
 
-        This function allows the user to interactively create points in 3D
+        This function allows the user to interactively create points in 2.5D
         space and collects the subsequent points in a Coords object. The
         interpretation of these points is left to the caller.
-
-        - `mode`: one of the drawing modes, specifying the kind of objects you
-          want to draw. This is passed to the specified `func`.
-        - `npoints`: If -1, the user can create any number of points. When >=0,
-          the function will return when the total number of points in the
-          collection reaches the specified value.
-        - `zplane`: the depth of the z-plane on which the 2D drawing is done.
-        - `func`: a function that is called after each atomic drawing
-          operation. It is typically used to draw a preview using the current
-          set of points. The function is passed the current Coords and the
-          `mode` as arguments.
-        - `coords`: an initial set of coordinates to which the newly created
-          points should be added. If specified, `npoints` also counts these
-          initial points.
-        - `preview`: **Experimental** If True, the preview funcion will also
-          be called during mouse movement with a pressed button, allowing to
-          preview the result before a point is created.
-
         The drawing operation is finished when the number of requested points
         has been reached, or when the user clicks the right mouse button or
         hits 'ENTER' or presses the ESC-button.
-        The return value is a (n,3) shaped Coords array.
-        To know in which way the drawing was finished check
-        pf.canvas.draw_accepted: True means mouse right click / ENTER,
-        False means ESC button on keyboard.
+
+        Parameters
+        ----------
+        mode: str
+            One of the drawing modes, specifying the kind of objects you
+            want to draw. This is passed to the specified `func`.
+        npoints: int
+            Specifies how many points can be created before returning.
+            If < 0, the continuous drawing mode has to be ended explicitely
+            with an accept or cancel.
+        zplane: float
+            The depth of the z-plane on which the 2D drawing is done.
+        func: callable
+            A function that is called after each atomic drawing operation.
+            It is typically used to accumulate the drawn points in a single
+            set of points and draw a preview of the drawing. If not provided,
+            the default will just do that.
+            The function is passed the canvas as a parameter, from which the
+            following data are available:
+
+                - canvas.drawn: the newly drawn point,
+                - canvas.drawing: the accumulated set of points
+                - canvas.drawmode: the current drawing mode
+
+        coords: Coords
+            An initial set of coordinates to which the newly created
+            points should be added. THis can be used to continue a previous
+            idraw operation. If provided, `npoints` also counts these
+            initial points.
+        preview: bool
+            If True, the func will also be called during mouse movement with
+            a depressed button, allowing to preview the result before a point
+            is actually created.
+
+        Returns
+        -------
+        Coords (npts, 3)
+            The Coordinates of the created points. On return
+            canvas.draw_accepted will be True if the function returned
+            because the number of points was reached or the result was
+            accepted with a right mouse click or ENTER key;
+            it will be False if the ESC button was hit.
         """
         self.setFocus()
         self.draw_canceled = False
         self.start_draw(mode, zplane, coords)
+        if not callable(func):
+            func = QtCanvas.add_point
+        self.previewfunc = func if preview else None
         self.events = []
         try:
-            if preview:
-                self.previewfunc = func
-            else:
-                self.previewfunc = None
-
             while not self.draw_canceled:
                 self.wait_interaction()
                 if not self.draw_canceled:
-                    self.drawn = Coords(self.drawn).reshape(-1, 3)
-                    self.drawing = Coords.concatenate([self.drawing, self.drawn])
-                    if func:
-                        func(self.drawing, self.drawmode)
+                    func(self)
+                    self.update()
                 if npoints > 0 and len(self.drawing) >= npoints:
                     self.accept_draw()
-            if func and not self.draw_accepted:
-                func(self.drawing, self.drawmode)
         finally:
             self.finish_draw()
         return self.drawing
@@ -1146,6 +1171,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
     def start_draw(self, mode, zplane, coords):
         """Start an interactive drawing mode."""
+        #self.perspective(False)
+        self.camera.lock()
         self.setMouse(LEFT, self.mouse_draw)
         self.setMouse(RIGHT, self.emit_done)
         self.setMouse(RIGHT, self.emit_cancel, SHIFT)
@@ -1153,6 +1180,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.signals.CANCEL.connect(self.cancel_draw)
         self.drawmode = mode
         self.zplane = float(zplane)
+        print(f"START_DRAW {zplane=}")
         self.drawing = Coords(coords)
 
     def finish_draw(self):
@@ -1163,6 +1191,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.signals.DONE.disconnect(self.accept_draw)
         self.signals.CANCEL.disconnect(self.cancel_draw)
         self.drawmode = None
+        # self.perspective(original_perspective)
+        # self.camera.unlock() # should unlock only if it wasn't lock
 
     def accept_draw(self, clear=False):
         """Cancel an interactive drawing mode.
@@ -1186,31 +1216,28 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         On PRESS, do nothing.
         On MOVE, do nothing.
-        On RELEASE, add the point to the point list.
+        On RELEASE, compute the unprojected point
         """
         if action == PRESS:
             self.makeCurrent()
             self.update()
             if self.trackfunc:
                 print("ENABLE TRACKING")
-                pf.canvas.camera.setTracking(True)
+                self.camera.setTracking(True)
 
         elif action == MOVE:
             if pf.app.hasPendingEvents():
                 return
             if self.trackfunc:
                 self.trackfunc(x, y, self.zplane)
-                #pf.app.processEvents()
             if self.previewfunc:
                 self.swapBuffers()
                 self.drawn = self.unproject(x, y, self.zplane)
-                self.drawn = Coords(self.drawn).reshape(-1, 3)
-                self.previewfunc(Coords.concatenate([self.drawing, self.drawn]), self.drawmode)
+                self.previewfunc(self)
                 self.swapBuffers()
 
         elif action == RELEASE:
             self.drawn = self.unproject(x, y, self.zplane)
-            self.drawn = Coords(self.drawn).reshape(-1, 3)
             self.interaction_busy = False
 
 

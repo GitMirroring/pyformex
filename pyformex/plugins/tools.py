@@ -36,8 +36,38 @@ from pyformex.collection import Collection
 from pyformex.gui import draw as gs
 from pyformex.gui.draw import _T, _I
 
-########################### Labels ####################################
 
+def mergedSurface(*objects):
+    """Create a single surface from multiple Geometry objects
+
+    Parameters
+    ----------
+    objects: list of Geometry
+        Any number of Geometry subclass instances. The objects that are
+        TriSurface or convertible to TriSurface are merged into a single
+        surface. The other ones are skipped with a message.
+
+    Returns
+    -------
+    TriSurface
+        A single TriSurface containing all the geometry objects convertable
+        to surface.
+    """
+    surfaces = []
+    for i, obj in enumerate(objects):
+        if not isinstance(obj, TriSurface):
+            try:
+                obj = obj.toSurface()
+            except Exception:
+                print(type(obj))
+                print(f"Skipping object {i}: can not be converted to TriSurface")
+                continue
+        surfaces.append(obj)
+    if surfaces:
+        return TriSurface.concatenate(surfaces)
+    return TriSurface()
+
+########################### Labels ####################################
 
 class Label:
     """A colored string attached to a point in 3D.
@@ -46,7 +76,7 @@ class Label:
     ----------
     point: :term:`coords_like` (3,)
         The coordinates of the point where the label is attached.
-    label: str
+    text: str
         The string to display at the given point
     color: int
         The color to display the string with. It is an index into
@@ -58,27 +88,32 @@ class Label:
     It should not be used to add large annotation sets, like the numbers
     of all elements or nodes. Use :func:`drawNumbers` for that purpose.
     """
-    def __init__(self, point, label, color=0):
+    def __init__(self, point, text, color=0):
         self.point = Coords(point).reshape(3,)
-        self.label = str(label)
+        self.text = str(text)
         self.color = int(color)
 
     def __repr__(self):
-        return f"Label({list(self.point)}, '{self.label}', {self.color})"
+        return f"Label({list(self.point)}, '{self.text}', {self.color})"
 
     def __str__(self):
-        return f"{self.label} ({self.color}): {self.point}"
+        with np.printoptions(sign=' ', floatmode='fixed'):
+            return f"{self.text} ({self.color}): {self.point}"
 
-    def match(self, point=None, label=None, color=None):
+    def match(self, point=None, text=None, color=None):
         """Check if Label attributes match the given values.
 
         Returns
         -------
-        True is the labels attributes matchs all the specified arguments.
+        True if the Label's attributes match all the specified arguments.
         """
         return ((point is None or np.allclose(self.point, point)) and
-                (label is None or self.label == label) and
+                (text is None or self.text == text) and
                 (color is None or self.color == color))
+
+    def print(self, prefix=''):
+        """Print a Label to the console"""
+        gs.printc(f"{prefix}{self}", color=self.color)
 
     def edit(self, xactions=[]):
         """Interactively edit a Label.
@@ -90,7 +125,7 @@ class Label:
         """
         res = gs.askItems(caption='Edit Label', items=[
             _I('point', self.point, itemtype='point'),
-            _I('label', self.label),
+            _I('text', self.text),
             _I('color', self.color),
         ], actions=xactions+[('Cancel',), ('OK',)])
         if res:
@@ -111,9 +146,9 @@ class Labels:
 
     Parameters
     ----------
-    genlabel: callable, optional
+    gentext: callable, optional
         A function that returns the text for a new label. The
-        default will generate labels like 'point-0', 'point-1'...
+        default will generate texts like 'point-0', 'point-1'...
     gencolor: callable, optional
         A function that returns the color index for a new label.
         The default generates the sequence 0, 1,...
@@ -124,27 +159,37 @@ class Labels:
     autodraw: bool
         If True (default), the labels are (re)drawn automatically after
         each add or remove operation.
+    autoprint: bool
+        If True (default), every label that is added is also printed to the
+        console with its color.
     """
-    def __init__(self, genlabel=None, gencolor=None,
-                 pointsize=10, gravity='ne', autodraw=True):
-        if callable(genlabel):
-            self.genlabel = staticmethod(genlabel)
+    def __init__(self, gentext=None, gencolor=None,
+                 pointsize=10, gravity='ne', autodraw=True, autoprint=True):
+        if callable(gentext):
+            self.gentext = staticmethod(gentext)
         else:
-            self.genlabel = utils.autoName('point')
+            self.gentext = utils.autoName('point')
         if callable(gencolor):
             self.gencolor = staticmethod(gencolor)
         else:
             self.gencolor = utils.Counter()
         self.actors = None
-        self.pointsize = pointsize
-        self.gravity = gravity
-        self.autodraw = autodraw
-        # self.count = 0   # total number of labels generated
+        self.pointsize = float(pointsize)
+        self.gravity = str(gravity)
+        self.autodraw = bool(autodraw)
+        self.autoprint = bool(autoprint)
         self.clear()
 
     def clear(self):
         """Remove all labels."""
+        if self.autodraw:
+            self.undraw()
         self.labellist = np.array([], dtype=object)
+        self.actors = None
+
+    def __iter__(self):
+        """Return an iterator for the Collection"""
+        return self.labellist
 
     @property
     def nlabels(self):
@@ -157,9 +202,9 @@ class Labels:
         return Coords([l.point for l in self.labellist])
 
     @property
-    def labels(self):
+    def texts(self):
         """Return a list with all label texts"""
-        return [l.label for l in self.labellist]
+        return [l.text for l in self.labellist]
 
     @property
     def colors(self):
@@ -172,10 +217,12 @@ class Labels:
     def __getitem__(self, index):
         return self.labellist[index]
 
-    def printc(self):
+    def printc(self, header='LABELS:', indent='  '):
         """Print the list of labels in color on the console"""
+        if header:
+            print(header)
         for l in self.labellist:
-            gs.printc(f"  {l}", color=l.color)
+            gs.printc(f"{indent}{l}", color=l.color)
 
     def add(self, labels):
         """Add one or more labels
@@ -185,17 +232,21 @@ class Labels:
         labels: Label | list[Label]
             One or more :class:`Label` instances to add to the Labels.
         """
-        if isinstance(labels, Label) or (isinstance(labels, list) and all(
+        if isinstance(labels, Label):
+            labels = [labels]
+        if (isinstance(labels, list) and all(
                 isinstance(i, Label) for i in labels)):
             self.labellist = np.append(self.labellist, labels)
-            # self.count += 1  # incorrect, count in addLabel? or not count
             if self.autodraw:
                 self.draw()
+            if self.autoprint:
+                for label in labels:
+                    label.print()
         else:
             raise ValueError("Expected Label or list of Labels")
 
-    def genLabel(self, point, label=None, color=None):
-        """Create a new label without adding it to the collection.
+    def genLabel(self, point, text=None, color=None):
+        """Create a new Label without adding it to the collection.
 
         Parameters: see :class:`Label`.
 
@@ -203,7 +254,7 @@ class Labels:
         -------
         Label
             A Label with the provided attributes or where not provided,
-            those generated by the specified or default genlabel/gencolor
+            those generated by the specified or default gentext/gencolor
             function. This Label is not automatically added to the Labels
             collection.
 
@@ -213,16 +264,18 @@ class Labels:
         addLabel: create a Label and add it to the collection
         """
         point = Coords(point).reshape(1,3)
-        label = self.genlabel() if label is None else str(label)
+        text = self.gentext() if text is None else str(text)
         color = self.gencolor() if color is None else int(color)
-        return Label(point, label, color)
+        return Label(point, text, color)
 
-    def addLabel(self, point, label=None, color=None):
+    def addLabel(self, point, text=None, color=None):
         """Create a new label and add it to the collection."""
-        self.add(self.genLabel(point, label, color))
+        label = self.genLabel(point, text, color)
+        self.add(label)
+        return label
 
-    def match(self, point=None, label=None, color=None):
-        """Match labels by point, label and/or color
+    def match(self, point=None, text=None, color=None):
+        """Match labels by point, text and/or color
 
         Matches all labels in the collection with the given parameters.
 
@@ -234,12 +287,12 @@ class Labels:
 
         See Also
         --------
-        find: return indices of matchin labels
+        find: return indices of matching labels
         """
-        return np.array([item.match(point, label, color)
+        return np.array([item.match(point, text, color)
                          for item in self.labellist], dtype=np.bool)
 
-    def find(self, point=None, label=None, color=None):
+    def find(self, point=None, text=None, color=None):
         """Return indices fo matching labels.
 
         Returns
@@ -247,14 +300,14 @@ class Labels:
         int array
             The indices of the labels matching the provided parameters.
         """
-        return at.where_1d(self.match(point, label, color))
+        return at.where_1d(self.match(point, text, color))
 
-    def remove(self, point=None, label=None, color=None):
-        """Remove labels by point coordinates and/or label name
+    def remove(self, point=None, text=None, color=None):
+        """Remove labels by point coordinates, text or color
 
         Removes all the labels matching the provided parameters.
         """
-        rem = self.match(point, label, color)
+        rem = self.match(point, text, color)
         self.labellist = self.labellist[~rem]
         if self.autodraw:
             self.draw()
@@ -269,7 +322,7 @@ class Labels:
 
         Removed all the labels matching the provided Label's attributes.
         """
-        self.remove(label.point, label.label, label.color)
+        self.remove(label.point, label.text, label.color)
 
     def draw(self):
         """Draw the collection of labels.
@@ -283,7 +336,7 @@ class Labels:
         self.actors = [
             gs.draw(self.points, color=color, pointsize=self.pointsize,
                     ontop=True, rendertype=4, bbox='last', view=None),
-            gs.drawMarks(self.points, self.labels, colors=color,
+            gs.drawMarks(self.points, self.texts, colors=color,
                          gravity=self.gravity)
         ]
         gs.undraw(A)
@@ -293,7 +346,7 @@ class Labels:
         gs.undraw(self.actors)
 
 
-def labelPoints(labels=None, genlabel=None, edit=False):
+def labelPoints(labels=None, gentext=None, edit=False):
     """Interactively create/edit/remove point labels.
 
     Starts a point picking mode and creates a label for every picked
@@ -306,9 +359,9 @@ def labelPoints(labels=None, genlabel=None, edit=False):
         A Labels collection of labels. If provided, the labels are added to
         this collection and existing labels can be edited. If not provided,
         a default Labels is created.
-    labelgen: callable, optional
+    gentext: callable, optional
         Only used if no ``labels`` was provided. The created default Labels
-        will then use this function to generate label names.
+        will then use this function to generate the label text.
     edit: bool, optional
         If True (default), every generated label will immediately show
         an edit Dialog to change its attributes. If False, generated
@@ -350,8 +403,7 @@ def labelPoints(labels=None, genlabel=None, edit=False):
             for p in points:
                 ids = labels.find(p)
                 if len(ids) == 0 and self.mod == _PICK_ADD:
-                    label = labels.genLabel(p)
-                    labels.add(label)
+                    label = labels.addLabel(p)
                     if edit:
                         ids = [-1]
                 if edit:
@@ -374,9 +426,168 @@ def labelPoints(labels=None, genlabel=None, edit=False):
     if isinstance(labels, Labels):
         labels.draw()
     else:
-        labels = Labels(genlabel=genlabel)
+        labels = Labels(gentext=gentext)
     gs.pick('point', func=label_points_func)
     return labels
+
+
+def labelNewPoints(
+        *, surface=None, missing='r', zvalue=None, npoints=-1,
+        labels=None, gravity='e', drawstyle=2,
+        prec=' .4f', sep=(' (', ', ', ')'),
+        labeltext=lambda Q, prec, sep:f"{sep[0]}{Q.x:{prec}}{sep[1]}{Q.y:{prec}}{sep[2]}"):
+    """Interactively create and label points on a plane or a surface.
+
+    Puts the user in an interactive projective mode where each mouse click
+    generates a 3D point. Since the mouse click only generates two coordinates
+    (in a plane perpendicular to the camera axis), the third coordinate
+    (depth) has to be defined by projection in the direction of the camera
+    axis) onto a surface or a plane. This only works well visually if the camera
+    is in projection mode. Therefore perspective mode is switched off during
+    the operation (which may slightly change the rendering) and the camera is
+    locked. The camera is restored at the end.
+
+    All the points are labeled and collected in a
+    :class:`~pyformex.plugins.tools.Labels` instance.
+    The operation ends when either a required number of points is generated,
+    or the user stops the interactive mode by accepting (right mouse button
+    or ENTER) or cancelling (ESC).
+
+    Note that this function does not draw the surface itself. The caller
+    must make sure that the proper surface is drawn to guide the user in
+    putting the points.
+
+    Parameters
+    ----------
+    surface: :class:`TriSurface` | '_merged_', optional
+        The surface on which to draw the points. If provided, the points are
+        created on the specified surface. A special value '_merged_' will create
+        a merged surface of all current actors that can be converted to
+        surfaces. Thus it is possible to draw points on a quad Mesh or even
+        on the surface of a volume Mesh.
+        Mouse clicks outside the surface are handled according to the missing
+        parameter.
+        Note that this function does not draw the surface itself. The caller
+        must make sure that the proper surface is drawn beforehand to guide
+        the user in putting the points.
+    missing: 'r' | 'o' | 'e'
+        In surface mode, defines what to do when clicking outside the surface:
+        with the default 'r', no point is created; with 'o', a point is created
+        on a plane in front of the surface; with 'e' a ProjecionMissing is
+        raised.
+    zvalue: float, optional
+        The depth value of a plane perpendicular on the camera axis on which
+        the points will be created. It is measured from the focus
+        point towards the camera eye. Only used if no surface was provided.
+        If not provided (and neither is surface), a plane through
+        the camera focus is used.
+    npoints: int, optional
+        The number of points to be created. If < 0 (default), an unlimited number
+        of points can be created. It is stopped by clicking the right
+        mouse button of hitting ENTER.
+    labels: :class:`Labels`, optional
+        The Labels class where the generated points should be added. If not
+        provided, a new Labels instance is created.
+    gravity: str | None
+        If not None, overrides the gravity for the labels.
+    labeltext: callable | None
+        If provided, overrides the default label text generator. The
+        callable must take 3 parameters (Q, prec, sep) where Q is the created
+        point in the camera coordinate system, and prec and sep have the
+        meaning as the parameters with the same name.
+    prec: str
+        Format string to use for each of the coordinate values.
+    sep: tuple
+        A tuple of three separator strings: the first is inserted before the
+        first (horizontal) coordinate, the second between the horizontal and
+        vertical coordinate, the third is appended at the end.
+
+    Returns
+    -------
+    labels: :class:`Labels`
+        Returns the passed or created Labels instance, with the generated
+        points added to it. The coordinates of the points can be obtained
+        from labels.points.
+    """
+    if isinstance(labels, Labels):
+        labels.draw()
+    else:
+        labels = Labels()
+    if gravity is not None:
+        labels.gravity = str(gravity)
+    color = 0 if labels.colors.size == 0 else labels.colors.max() + 1
+
+    def add_point(self):
+        nonlocal surface, color, labels, cs
+        P = self.drawn
+        if surface:
+            P = P.projectOnSurface(
+                surface, dir=pf.canvas.camera.axis, missing=missing)
+            if P.shape[0] == 0:
+                return  # No point is created
+        P = P.reshape(3)
+        Q = P.toCS(cs)
+        text = None if labeltext is None else labeltext(Q, prec, sep)
+        label = labels.addLabel(P, text=text, color=color)
+        if drawstyle:
+            O = Coords(cs.o)
+            Q1 = Coords([Q.x, O.y, 0.])
+            P1 = Q1.fromCS(cs)
+            Q2 = Coords([O.x, Q.y, 0.])
+            P2 = Q2.fromCS(cs)
+            if abs(drawstyle) == 1:
+                F = Formex([[O, P]])
+            elif abs(drawstyle) == 2:
+                F = Formex([[O, P1], [P1, P]])
+            elif abs(drawstyle) == 3:
+                F = PolyLine([O, (P.x, O.y, O.z), (P.x, P.y, O.z), P])
+            A = gs.draw(F, color=color, linewidth=2, ontop=True)
+            if drawstyle > 0:
+                labels.actors.append(A)
+        color += 1
+
+    canvas = pf.canvas
+    cam = canvas.camera
+    _save_perspective = cam.perspective
+    gs.perspective(False)
+    cam.lock()  # Needed to ensure unproject
+    cs = cam.coordsys()
+    if surface == '_merged_':
+        surface = mergedSurface(*[a.object for a in canvas.actors])
+    if isinstance(surface, TriSurface):
+        # Use a z value guaranteeing the closest point to the viewer
+        zvalue = surface.center().toCS(cs)[2] + 0.5 * surface.dsize()
+    else:
+        surface = None
+        if zvalue is None:
+            zvalue = 0.
+    front = Coords((0., 0., zvalue)).fromCS(cs)
+    zplane = cam.project(front).reshape(3)[2]
+    canvas.idraw(zplane=zplane, func=add_point)
+    canvas.removeHighlight()
+    cam.unlock()
+    gs.perspective(_save_perspective)
+    return labels
+
+
+def createPoints(**kargs):
+    """Create new points on a surface or a plane.
+
+    This is a wrapper around :func:`labelNewPoints` with drawstyle=0 and
+    labeltext=None. It just creates the 3D points, but does not show the
+    horizontal and vertical coordinates.
+    """
+    kargs['drawstyle'] = 0
+    kargs['labeltext'] = None
+    return labelNewPoints(**kargs)
+
+
+def queryPoints2D(**kargs):
+    """Query the 2D coordinates of points in camera coordinate system.
+
+    This is an alias for :labelNewPoints.
+    """
+    return labelNewPoints(**kargs)
 
 
 ########################### Planes ####################################

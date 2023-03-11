@@ -85,7 +85,7 @@ def createPointsOnSurface():
     from . import tools_menu
     S = selection.check(single=True)
     if S:
-        P = tools_menu.createPoints(S)
+        P = tools_menu.createPoints2D(surface=S)
         if P is not None:
             pname = utils.autoName('coords').peek()
             res = askItems([

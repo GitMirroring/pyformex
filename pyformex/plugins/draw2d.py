@@ -94,7 +94,7 @@ def draw2D(mode='point', npoints=-1, zvalue=0., zplane=None, func=None,
     if preview is None:
         preview = _preview
     if zplane is None:
-        x, y, zplane = pf.canvas.project(0., 0., zvalue)
+        zplane = pf.canvas.project(0., 0., zvalue)[2]
         print('Projected zplane = %s' % zplane)
     return pf.canvas.idraw(mode, npoints, zplane, func, coords, preview)
 
@@ -136,39 +136,21 @@ def drawnObject(points, mode='point'):
         return None
 
 
-def highlightDrawing(points, mode):
+def highlightDrawing(canvas):
     """Highlight a temporary drawing on the canvas.
 
     pts is an array of points.
     """
-    from pyformex.opengl import actors
-    pf.canvas.removeHighlight()
-    PA = draw(points, bbox='last')
+    canvas.removeHighlight()
+    PA = draw(canvas.drawing, bbox='last')
     if PA:
         PA.setHighlight()
-    obj = drawnObject(points, mode=mode)
+    obj = drawnObject(canvas.drawing, mode=canvas.mode)
     if obj is not None:
         OA = draw(obj, bbox='last')
         if OA:
             OA.setHighlight()
-
-    ## #print points[-1]
-    ## PA = actors.Actor(Formex(points))
-    ## PA.specular=0.0
-    ## pf.canvas.addHighlight(PA)
-    ## obj = drawnObject(points, mode=mode)
-    ## if obj is not None:
-    ##     if mode == 'nurbs':
-    ##         OA = obj.actor(color=pf.canvas.settings.slcolor)
-    ##     else:
-    ##         if hasattr(obj, 'toFormex'):
-    ##             F = obj.toFormex()
-    ##         else:
-    ##             F = Formex(obj)
-    ##         OA = actors.Actor(F, color=pf.canvas.settings.slcolor)
-    ##     OA.specular=0.0
-    ##     pf.canvas.addHighlight(OA)
-    pf.canvas.update()
+    canvas.update()
 
 
 # def drawPoints2D(mode='point', npoints=-1, zvalue=0., coords=None):

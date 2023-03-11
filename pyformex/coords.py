@@ -52,6 +52,9 @@ __all__ = ['Coords', 'bbox', 'bboxIntersection', 'origin',
 
 _numpy_printoptions_ = {'precision': 2}
 
+class ProjectionMissing(Exception):
+    pass
+
 ###########################################################################
 ##
 ##   class Coords
@@ -3361,7 +3364,7 @@ class Coords(np.ndarray):
             - 'r': remove the point from the result.
               Use `return_indices` = True to find out which original
               points correspond with the projections.
-            - 'e': raise an exception (default).
+            - 'e': raise a ProjectionMissing exception (default).
         return_indices: bool, optional
             If True, also returns the indices of the points that have a
             projection on the surface.
@@ -3436,7 +3439,7 @@ class Coords(np.ndarray):
 
         if cuts.shape[0] < x.shape[0]:
             if missing == 'e':
-                raise ValueError(
+                raise ProjectionMissing(
                     "The projection of some point(s) in the "
                     "specified direction does not cut the surface")
             elif missing == 'o':

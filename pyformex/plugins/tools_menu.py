@@ -304,168 +304,16 @@ def actor_dialog():
 
 ##################### Create Points and Labels ###################
 
-def mergedSurface(*objects):
-    surfaces = []
-    for i, obj in enumerate(objects):
-        if not isinstance(obj, TriSurface):
-            try:
-                obj = obj.toSurface()
-            except Exception:
-                print(type(obj))
-                print(f"Skipping object {i}: can not be converted to TriSurface")
-                continue
-        surfaces.append(obj)
-    if surfaces:
-        return TriSurface.concatenate(surfaces)
-    return TriSurface()
-
-
-def drawPointLabels(points, labels=None, colors='range', color=0,
-                    prefix='', ontop=True, **kargs):
-    """Draw a list of labels at specified points."""
-    A = gs.draw(points, bbox='last', view=None, color=color, opak=True,
-             ontop=ontop, **kargs)
-    if labels is None:
-        labels = np.arange(len(points))
-    AN = gs.drawMarks(points, labels, colors=colors, color=color, prefix=prefix,
-                   **kargs)
-    return [A, AN]
-
-
-_HA_showPoints = None
-def showPoints(X, Q=None):
-    global _HA_showPoints
-    if Q is not None:
-        # Feedback during operation
-        if len(Q) == 1:
-            HA = drawPointLabels(X, prefix='point-')
-            gs.undraw(_HA_showPoints)
-            _HA_showPoints = HA
-            print(f"Created point {len(X)-1}: {Q}")
-    else:
-        # Operation ended
-        if X is not None:
-            HA = drawPointLabels(X, prefix='point-')
-            print(f"{X.shape[0]} points created:")
-            print(X)
-        else:
-            print("No points were created!")
-        gs.undraw(_HA_showPoints)
-
-
-def createPoints(S=None, npoints=-1, func=showPoints, atend=showPoints):
-    """Interactively create points on a surface.
-
-    Puts the user in an interactive mode where each mouse click on a surface
-    actor generates a point with the clicked (x,y) values and a z-value thus
-    that the point is on the surface closest to the viewer. If the click
-    is outside any surface, no point is generated. All the points
-    are collected in a Coords array and returned at the end, if accepted.
-    The operation ends when either a required number of points is generated,
-    or the user stops the interactive mode by accepting (right mouse button
-    or ENTER) or cancelling (ESC).
-
-    Note that this function does not draw the surface itself. The caller
-    must make sure that the proper surface is drawn to guide the user in
-    putting the points.
-
-    Perspective mode is switched off during the operation, so the current
-    rendering may slightly change. Perspective is restored at the end
-    (if it was on).
-
-    Parameters
-    ----------
-    S: :class:`TriSurface`, optional
-        The surface on which to draw the points. If not provided, a temporary
-        surface will be created from all current Actors that can be converted
-        to surfaces. Thus it is possible to draw points on a quad Mesh or even
-        on the surface of a volume Mesh.
-    npoints: int, optional
-        The number of points to be created. If < 0, an unlimited number
-        of points can be created. It is stopped by clicking the right
-        mouse button of hitting ENTER.
-    func: function, optional
-        A function that is called after each mouse click. The function is
-        passed two Coords arguments: the first is the full set of points
-        created, the second is the last point created. The latter may be
-        empty if a point was clicked that is not on any surface actor.
-        The default function just draws the point and a label with its number,
-        and prints the created Coords at the end.
-    atend: function, optional
-        A function that is called at the end of the operation.
-        The function is passed the created Coords as an argument.
-        It can be used to draw the final configuration, print the created
-        Coords, or do any required cleanup.
-        The default function draws the points with their number,
-        and prints the created Coords.
-
-    Returns
-    -------
-    Coords | None
-        If the interactive mode was stopped by reaching the required number of
-        points or by clicking the right mouse button or pressing the ENTER key,
-        the generated points are returned in a Coords. Note that the number of
-        returned points may be smaller than the requested number, if some points
-        were clicked outside the surface.
-
-        If the ESC button was pressed, None is returned.
-    """
-    if S is None:
-        S = mergedSurface(*[a.object for a in pf.canvas.actors])
-    if not isinstance(S, TriSurface):
-        raise ValueError("Expected a TriSurface as argument")
-
-    print("Left click anywhere on a triangle to create a point.")
-    print("Right click or ENTER to stop and accept, ESC to cancel.")
-
-    # Use a z value guaranteeing the closest point to the viewer
-    zmax = S.center()[2] + 0.5*S.dsize()
-    _save_perspective = pf.canvas.camera.perspective
-    gs.perspective(False)
-    x, y, zplane = pf.canvas.project(0., 0., zmax)
-    X = Coords()
-    HA = None
-
-    while npoints < 0 or len(X) < npoints:
-        P = pf.canvas.idraw('points', 1, zplane, None, None, None)
-        if len(P) == 0:
-            break
-        Q, i = P.projectOnSurface(S, dir=getCameraCS().w, missing='r',
-                                  return_indices=True)
-        if len(Q) == 1:
-            X = Coords.concatenate([X,Q])
-        if callable(func):
-            func(X, Q)
-
-    gs.perspective(_save_perspective)
-    X = X if pf.canvas.draw_accepted else None
-    if callable(atend):
-        atend(X)
-    return X
-
-
-
 LABELS = tools.Labels()
 
-# def labelPointsClosure():
-#     def labelPoints(edit=None):
-#         global LABELS
-#         if edit is not None:
-#             labelPoints.edit = edit
-#         LABELS = tools.labelPoints(LABELS, edit=labelPoints.edit)
-#     labelPoints.edit = False
-#     return labelPoints
-
-# labelPoints = labelPointsClosure()
 
 def labelPoints(edit=False):
-    global LABELS
-    LABELS = tools.labelPoints(LABELS, edit=edit)
+    tools.labelPoints(LABELS, edit=edit)
+
 
 def labelPointsDialog():
-    global LABELS
+    """Present the dialog for labeling existing points"""
     _name = 'Label Points'
-    _data = _name + '_data'
     LABELS.draw()
     def func(item):
         txt = item.value()
@@ -492,8 +340,7 @@ def labelPointsDialog():
     if isinstance(gencolor, utils.Counter):
         update['color'] = gencolor.nr
         update['step'] = gencolor.step
-    print(update)
-    dia = Dialog(caption=_name, store=_data, items=[
+    dia = Dialog(caption=_name, store=_name + '_data', items=[
         _I('autoname', 'point', text='Default label text', func=func),
         _I('start', 0, text='First label number'),
         _I('color', 0, text="First color number"),
@@ -510,292 +357,43 @@ def labelPointsDialog():
         labelPoints(edit = res['edit'])
 
 
+def createPointsDialog():
+    """Present the dialog for creating new points"""
+    _name = "Create Points"
+    surfaces = ['_merged_'] + gs.listAll(clas=TriSurface)
+    dia = Dialog(caption=_name, store=_name+'_ data', items=[
+        _I('action', choices=['Create', 'Query2D'], itemtype='radio'),
+        _I('target', choices=['surface', 'plane'],),# itemtype='radio'),
+        _I('surface', choices=surfaces),
+        _I('missing', choices=['o', 'r', 'e']),
+        _I('zvalue', 0.),
+#        _I('palette', choices=['palette', 'darkpalette', 'lightpalette']),
+    ], enablers=[
+        ('target', 'surface', 'surface', 'missing'),
+        ('target', 'plane', 'zvalue'),
+        ]
+    )
+    res = dia.getResults()
+    if res:
+        target = res.pop('target')
+        if target == 'surface':
+            surfname = res['surface']
+            if surfname != '_merged_':
+                res['surface'] = pf.PF[surfname]
+            res.pop('zvalue')
+        else:
+            res.pop('surface')
+            res.pop('missing')
+        # TODO: create a palette context manager
+        # Probably make this an options of Labels class
+        # palette = res.pop('palette')
+        action = res.pop('action')
+        if action == 'Create':
+            return tools.createPoints(labels=LABELS, **res)
+        else:
+            return tools.queryPoints2D(labels=LABELS, **res)
+
 ##################### Query ###################
-
-
-mypalette = ['darkgrey', 'red', 'green', 'blue', 'cyan', 'magenta', 'yellow',  'black', 'darkred', 'darkgreen', 'darkblue', 'darkcyan', 'darkmagenta', ]
-
-def mycolor(i):
-    return mypalette[i % len(mypalette)]
-
-
-def getCameraCS(origin='global'):
-    """Return the coordinate system of the camera
-
-    origin can be the origin of the global coordinate system (default)
-    or the focus of the camera
-    """
-    cam = pf.canvas.camera
-    cz = cam.axis
-    cy = cam.upvector
-    cx = np.cross(cy, cz)
-    CS = CoordSys(points=Coords([cx, cy, cz, [0., 0., 0.]]))
-    if origin == 'global':
-        return CS
-    elif origin == 'focus':
-        return CS.translate(cam.focus)
-    else:
-        raise ValueError('origin should be either global or focus')
-
-
-def toCameraCS(p):
-    """ Reposition a geometry from global to camera coordinate system
-
-    Returns:
-    - the repositioned geometry
-    - the camera coordinate system
-    """
-    camCS = getCameraCS(origin='global')
-    return  p.transformCS(CoordSys(), camCS), camCS
-
-
-def fromCameraCS(p):
-    """ Reposition a geometry from camera to global coordinate system
-
-    Returns:
-    - the repositioned geometry
-    - the camera coordinate system
-    """
-    camCS = getCameraCS(origin='global')
-    return p.transformCS(camCS, CoordSys()), camCS
-
-
-def isPerspective():
-    import pyformex as pf
-    return pf.canvas.camera.perspective
-
-
-########################## DEPRECATED #######################
-
-# These functions are deprecated because they seem to solve a single
-# user's needs and are not general enough or do not cooperate well with
-# the other tools or do not use the same design principles.
-# Please use standard tools instead, combining, improving them where needed.
-# (In short, these funnctions do too much at once).
-
-    # TODO: Should be adapted to new picked actor index !
-def pickSinglePoint(pickable=None):
-    """Pick a single point and return Actor index, Actor type, Point index and Point coordinates.
-
-    A point is selected with left click and accepted (returned) with right click or ENTER.
-    If your selection is empty it asks you to re-select until you get a valid selection.
-    You can escape the picking without selecting a point by pushing Cancel on GUI
-    or ESC on Keyboard. In this case a None is returned.
-
-    Examples:
-    obj1.attrib.pickable = True # default
-    obj2.attrib(pickable=False)
-    draw(obj1)
-    draw(obj2)
-    pic = pickSinglePoint() # you can only pick points of obj1
-
-    OR
-
-    D = draw(obj)
-    pic = pickSinglePoint(pickable=[obj,])
-
-    """
-    while True:
-        print ('pick one single point')
-        K = gs.pick(mode='point', filter='single', oneshot=False, func=None, pickable=pickable, prompt=None)
-        if pf.canvas.selection_accepted == False:
-            gs.warning("you want to ESCAPE the picking functionality")
-            return None
-        elif len(K.keys()) == 1 and len(K[K.keys()[0]]) == 1:
-            k = K.keys()[0]
-            v = K[k]
-            p = v[0]
-            A = pf.canvas.actors[k]
-            x = A.object.points()
-            return k, A.getType(), p, x[p]
-        else:
-            gs.showInfo("Invalid picking: try again")
-
-
-def _create_point():
-    """Returns a point anywhere on the screen.
-
-    You can exit in 3 ways:
-    - you can escape the create_point without creating a point by pushing ESC on Keyboard: None is returned
-    - right click or ENTER returns an empty list []
-    - left click returns a single point
-
-    You need the perspective OFF, otherwise it will set it OFF for you and re-run the function.
-
-    This function should not be used directly, but through the create_point().
-    """
-    while True:
-        p = pf.canvas.idraw(mode='point', npoints=1, zplane=0., func=None, coords=None, preview=True)
-        if pf.canvas.draw_accepted == False:
-            gs.warning("you want to ESCAPE the drawing functionality")
-            return None
-        else:
-            if len(p) == 0:  # empty Coords
-                print ('this was a right click or ENTER')
-                return []
-            elif len(p) == 1:
-                p = p[0]
-                if isPerspective():
-                    gs.showInfo("You can not pick 2D points if perspective is on. Please re-pick now.")
-                    gs.perspective(False)
-                else:
-                    #~ print ('one point created by left click')
-                    return p
-            else:
-                print (p)
-                raise ValueError('how did you get here?')
-
-
-# GDS: maybe change the projectOnSurface() in coords.py
-def projectOnSurface2(p, **args):
-    """Wrap around projectOnSurface
-    that returns empty list instead of error"""
-    try:
-        return p.projectOnSurface(**args)
-    except Exception:
-        return []
-
-
-def isNoneOrEmpty(p):
-    """Check if p is None or an empty list.
-
-    Returns:
-    - True if p is None or an empty list,
-    - False if p is a non-empty list,
-    - raise error if p is not None and not a list
-    """
-    if p is None:
-        return True
-    if len(p) ==0:
-        return True
-    return False
-
-
-def create_point(obj = None):
-    """Returns a point anywhere on the screen or on a given object.
-
-    If obj is None a point is created anywhere on the screen,
-    otherwise a point is created on the object.
-    The object needs to be converted into a TriSurface.
-    If you want to create a point on multiple objects, first convert all objects to TriSurface
-    objects and then sum them.
-
-    You can exit in 3 ways:
-    - you can escape the create_point without creating a point by pushing ESC on Keyboard: None is returned
-    - right click or ENTER returns an empty list []
-    - left click returns a single point
-
-    You need the perspective OFF, otherwise it will set it OFF for you and re-run the function.
-    """
-    if obj is None:
-        return _create_point()
-    if not(isinstance(obj, TriSurface)):
-        obj = obj.toSurface()
-    p = _create_point()
-    if isNoneOrEmpty(p):
-        return p
-    p = projectOnSurface2(p, S=obj, dir=getCameraCS().w)
-    if len(p) > 0:
-        return p
-    return create_point(obj)
-
-
-def create_points(color=0, obj=None):
-    """Create points on visible objects.
-
-    Points are picked on the surface of a single object, a list of objects
-    or of all visible objects (default).
-    It returns all the points in the order they were picked
-    and a variable indicating how  you have exited:
-    - you can escape the create_points by pushing ESC on Keyboard: None is returned
-    - right mouse click or ENTER returns an empty list []
-    """
-    # build one surface around all visible objects or the given objects
-    if obj is None:
-        canvas = pf.GUI.viewports.current
-        obj = [a.object for a in canvas.actors]
-    if type(obj)!=list:
-        obj = [obj]
-    S = []
-    for o in obj:
-        try:
-            S.append(o.toSurface())
-        except Exception:
-            pass
-    if len(S)==0:
-        gs.warning("there are no objects on the screen")
-        return []
-    S = TriSurface.concatenate(S)  # the surface of all visible objects
-    # now pick points on the surface
-    D = []
-    P = []
-    s = "*** Point 3D report ***\n"
-    s+='left click somewhere on the screen\n'
-    s+='ESC to escape\n'
-    print(s)
-    while True:
-        col = mycolor(color)
-        drawopt = dict(color=col, bbox='last', view=None)
-        p = create_point(S)
-        if isNoneOrEmpty(p):
-            gs.undraw(D)
-            break
-        else:
-            p = p.squeeze()
-        s = '%s'%array2string(p, separator=',')
-        gs.printMessage(s, color=col)  # print in color on pyFormex message board
-        D+=[
-        gs.draw(p, **drawopt),
-        gs.drawMarks([p, ], [color, ], size=20, **drawopt)
-        ]
-        P.append(p)
-        color+=1
-    s = "*** Point 3D report ***\n"
-    s+=array2string(asarray(P), separator=',')
-    print(s)
-    return Coords.concatenate(P), p
-
-
-def query_point2D(color=0):
-    """2D point coordinates based on current camera
-
-    It prints the horizontal and vertical positions from the global origin
-    along the horizontal and vertical directions of the camera.
-    The horizontal direction of the camera is the cross product of
-    camera axis (focus-eye) and camera upvector.
-    The vertical direction of the camera is the upvector.
-    Push on ESC to terminate, otherwise it repeats.
-    """
-    D = []
-    s = "*** Point 2D report ***\n"
-    s += 'left click somewhere on the screen\n'
-    s += 'Press ESC or Right Click to escape functionality\n\n'
-    s += "[Horizontal Coordinate , Vertical Coordinate]\n"
-    print(s)
-    points = []
-    while True:
-        col = mycolor(color)
-        drawopt = dict(color=col, bbox='last', view=None)
-        P = create_point()
-        if isNoneOrEmpty(P):
-            gs.undraw(D)
-            break
-        p, CS = toCameraCS(P)
-        p = p[:2]
-        b, c, d = p[0]*CS.u, p[0]*CS.u + p[1]*CS.v, p[1]*CS.v
-        s = np.array2string(p, separator=',')
-        gs.printMessage(s, color=drawopt['color'])  # print in color on pyFormex message board
-        D+=[
-        gs.draw(P, **drawopt),
-        gs.draw(Formex([[CS.o, b], [b, c], [c, d], [d, CS.o]]), **drawopt),
-        gs.drawMarks([b*0.5, d*0.5], ['%.2e'%p[0], '%.2e'%p[1]], size=20, **drawopt)
-        ]
-        color+=1
-        points.append(p)
-    s = "*** Point 2D report ***\n"
-    s += "[Horizontal Coordinate , Vertical Coordinate]\n"
-    s += np.array2string(np.asarray(points), separator=',')
-    print(s)
 
 def query_distance2D(p0=None, p1=None, drawopt=None):
     """2D distance between 2 points based on current camera
@@ -811,6 +409,7 @@ def query_distance2D(p0=None, p1=None, drawopt=None):
 
     Push on ESC or right mouse click or ENTER to interrupt.
     """
+    lockView()
     args = [p0, p1, drawopt]  # only needed in case you rotate the camera between first and second point
 
     if drawopt is None:
@@ -847,6 +446,7 @@ def query_distance2D(p0=None, p1=None, drawopt=None):
     gs.drawMarks([(p0+p1)*0.5], ['%.2e'%d], size=20, **drawopt),
     gs.draw(Formex([[p0, p1]]), linewidth=3, **drawopt)
     ]
+    unlockCamera()
     return D, np.array([h1-h0, v1-v0]), np.asarray(p1-p0)  # draw_object, 2D distance, 3D distance
 
 
@@ -856,6 +456,7 @@ def query_angle2D(p0=None, p1=None, p2=None, drawopt=None):
     It prints the planar angle on the current camera plane.
     Push on ESC to terminate, otherwise it repeats.
     """
+    lockView()
     args = [p0, p1, p2, drawopt]  # only needed in case you rotate the camera between first and second point
 
     if drawopt is None:
@@ -870,7 +471,7 @@ def query_angle2D(p0=None, p1=None, p2=None, drawopt=None):
     if isNoneOrEmpty(p0):
         gs.undraw(D)
         return
-    w0 = getCameraCS().w
+    w0 = pf.canvas.camera.axis
     D += [gs.draw(p0, **drawopt)]
     if p1 is None:
         print("Pick the vertex")
@@ -878,7 +479,7 @@ def query_angle2D(p0=None, p1=None, p2=None, drawopt=None):
     if isNoneOrEmpty(p1):
         gs.undraw(D)
         return
-    w1 = getCameraCS().w
+    w1 = pf.canvas.camera.axis
     D += [gs.draw(p1, **drawopt)]
     if abs(w1 - w0).sum(axis=0)>1.e-5:
         gs.warning("You can not perform 2D measurements if you rotate the camera. Repeat.")
@@ -890,7 +491,7 @@ def query_angle2D(p0=None, p1=None, p2=None, drawopt=None):
     if isNoneOrEmpty(p2):
         gs.undraw(D)
         return
-    w2 = getCameraCS().w
+    w2 = pf.canvas.camera.axis
     D += [gs.draw(p2, **drawopt)]
     if abs(w2 - w0).sum(axis=0)>1.e-5:
         gs.warning("You can not perform 2D measurements if you rotate the camera. Repeat.")
@@ -904,6 +505,7 @@ def query_angle2D(p0=None, p1=None, p2=None, drawopt=None):
     D += [gs.draw(Formex([[p0, p1]]), linewidth=3, **drawopt)]
     D += [gs.draw(Formex([[p1, p2]]), linewidth=3, **drawopt)]
     D += [gs.drawMarks([(p0+p2)*0.5], ['%.1f'%angle], size=20, **drawopt)]
+    unlockCamera()
     return D, angle, w0, p1  # draw_object, angle, axis, around
 
 
@@ -1092,15 +694,25 @@ def create_menu(before='help'):
         ("Show an Image file on the canvas", showImage),
         ("Show an Image file as Formex", showImage3D),
         ("---", None),
+        ('Create Points', createPointsDialog),
+        ('Labels', [
+            ('Create/Remove', labelPoints, {'data': False}),
+            ('Create/Edit/Remove', labelPoints, {'data': True}),
+            ('Customize', labelPointsDialog),
+            ('Hide Labels', LABELS.undraw),
+            ('Show Labels', LABELS.draw),
+            ('Clear Labels', LABELS.clear),
+            ('Print Labels', LABELS.printc),
+            ]),
         ('Query', [
             ('Actors', toolbar.query, {'data': 'actor'}),
             ('Elements', toolbar.query, {'data': 'element'}),
             ('Points', toolbar.query, {'data': 'point'}),
             ('Distance', toolbar.query_distance),
             ('Angle', toolbar.query_angle),
-            ('Point 2D', query_point2D),
-            ('Distances 2D', query_distances2D),
-            ('Angles 2D', query_angles2D),
+            ('2D Points', createPointsDialog),
+            ('2D Distances', query_distances2D),
+            ('2D Angles', query_angles2D),
             ]),
         ('Pick', [
             ("Actors", toolbar.picksel, {'data': 'actor'}),
@@ -1117,14 +729,6 @@ def create_menu(before='help'):
             # ('Export', export_selection),
             ('Focus', focus_selection),
             ('Actor dialog', actor_dialog),
-            ]),
-        ('Create Points', createPoints),
-        ('Labels', [
-            ('Create/Remove', labelPoints, {'data': False}),
-            ('Create/Edit/Remove', labelPoints, {'data': True}),
-            ('Customize', labelPointsDialog),
-            ('Hide Labels', LABELS.undraw),
-            ('Show Labels', LABELS.draw),
             ]),
         ("Remove Highlights", gs.removeHighlight),
         ("---", None),
