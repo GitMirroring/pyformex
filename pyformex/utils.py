@@ -1459,9 +1459,14 @@ def slugify(text, delim='-'):
 if Module.has('docutils', quiet=True):
     def rst2html(text, writer='html'):
         from docutils.core import publish_string
-        warnings.filterwarnings("ignore", category=DeprecationWarning)
-        return publish_string(text, writer_name=writer)
-        warnings.filterwarnings("default", category=DeprecationWarning)
+        #warnings.filterwarnings("ignore", category=DeprecationWarning)
+        try:
+            s = publish_string(text, writer_name=writer)
+        except Exception as e:
+            print(e)
+            return text
+        return s
+        #warnings.filterwarnings("default", category=DeprecationWarning)
 else:
     def rst2html(text, writer='html'):
         return """.. note:

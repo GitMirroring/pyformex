@@ -91,8 +91,8 @@ class ImplementationError(FatalError):
 #########  Check Python version #############
 
 # intended Python version
-# We only support 3.7+
-minimal_version = 0x03070000
+# We only support 3.8+ because we use self documenting f-strings
+minimal_version = 0x03080000
 target_version = 0x03090000
 future_version = 0x030A0000
 
@@ -117,10 +117,8 @@ if sys.hexversion < minimal_version:
     y = human_version(sys.hexversion)
     m = human_version(minimal_version)
     raise RequirementsError(f"""
-#######################################################################
-##  Your Python version is {y}, but pyFormex requires Python >= {m}.
-##  We advice you to upgrade your Python version.
-#######################################################################
+Your Python version is {y}, but pyFormex requires Python >= {m}.
+We advice you to upgrade your Python version.
 """)
 
 if sys.hexversion & 0xFFFF0000 > target_version:
@@ -128,12 +126,10 @@ if sys.hexversion & 0xFFFF0000 > target_version:
     y = human_version(sys.hexversion)
     t = human_version(target_version)
     startup_warnings.append(f"""
-#######################################################################
-##  Your Python version is {y}, but pyFormex has only been tested
-##  with Python <= {t}. We expect pyFormex to run correctly with
-##  your Python version, but if you encounter problems, please
-##  contact the developers at http://pyformex.org.
-#######################################################################
+Your Python version is {y}, but pyFormex has only been tested
+with Python <= {t}. We expect pyFormex to run correctly with
+your Python version, but if you encounter problems, please
+contact the developers at http://pyformex.org.
 """)
 
 ###################################################################
@@ -242,6 +238,7 @@ if installtype == 'G':
     def run_cmd(cmd):
         """Run command"""
         import subprocess
+        #print(f"COMMAND: {cmd}")
         P = subprocess.Popen(
             str(cmd), stdout=subprocess.PIPE, shell=True, universal_newlines=True
         )
@@ -287,7 +284,7 @@ if installtype == 'G':
     if msg and not sphinx:
         print(msg)
         print("Rebuilding pyFormex libraries, please wait")
-        cmd = f"cd {pyformexdir.parent}; PYTHON={sys.executable} make lib 1&>2"
+        cmd = f"cd {pyformexdir.parent}; PYTHON={sys.executable} make lib"
         run_cmd(cmd)
         msg = checkLibraries()
 

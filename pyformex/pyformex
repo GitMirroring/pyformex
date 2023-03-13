@@ -72,7 +72,7 @@ $ECHO "Python options: $PYOPTS"
 $ECHO "pyFormex args: $@"
 
 # Lowest Python version accepting syntax
-REQVER='3.7.0'
+REQVER='3.8.0'
 # Find the lowest of two version strings in dotted format
 LOWEST=$(printf "$PYVER\n$REQVER\n" | sort -V | head -n 1)
 $ECHO "Minimal Python version: $LOWEST"
