@@ -212,7 +212,7 @@ class Gui(QtWidgets.QMainWindow):
         self.setWindowTitle(windowname)
         self.on_exit = set()    # exit functions
         self.fullscreen = False
-        self.maxsize = qtutils.Size(pf.app.desktop().availableGeometry())
+        self.maxsize = pf.app.maxSize()
         size = qtutils.MinSize(size, self.maxsize)
 
         # The status bar
@@ -1231,6 +1231,11 @@ class Application(QtWidgets.QApplication):
         # Quit application on aboutToQuit or lastWindowClosed signals
         self.aboutToQuit.connect(self.quit)
         self.lastWindowClosed.connect(self.quit)
+
+    def maxSize(self):
+        """Return the maximum available screensize"""
+        return qtutils.Size(self.screens()[0].availableSize())
+
 
     def currentStyle(self):
         """Return the application style in use"""
