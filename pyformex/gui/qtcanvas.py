@@ -73,7 +73,7 @@ def projection(v, w):
     return dotpr(v, w)/length(w)
 
 
-# signals
+################# Constants for event handlers #########################
 
 # keys
 ESC = QtCore.Qt.Key_Escape
@@ -89,7 +89,6 @@ RELEASE = 2
 LEFT = QtCore.Qt.LeftButton
 MIDDLE = QtCore.Qt.MidButton
 RIGHT = QtCore.Qt.RightButton
-_buttons = [LEFT, MIDDLE, RIGHT]
 
 # modifiers
 NONE = QtCore.Qt.NoModifier
@@ -98,30 +97,23 @@ CTRL = QtCore.Qt.ControlModifier
 ALT = QtCore.Qt.AltModifier
 META = QtCore.Qt.MetaModifier
 ALLMODS = SHIFT | CTRL | ALT | META
-_modifiers = [NONE, SHIFT, CTRL, ALT, META]
-_modifiername = ['NONE', 'SHIFT', 'CTRL', 'ALT', 'META']
 
-def modifierFlag(mod):
-    try:
-        return _modifiers[_modifiername.index(mod)]
-    except Exception:
-        return NONE
-
-def modifierName(mod):
-    try:
-        return _modifiername[_modifiers.index(mod)]
-    except Exception:
-        return 'UNKNOWN'
+_modifier = {
+    'NONE': NONE,
+    'SHIFT': SHIFT,
+    'CTRL': CTRL,
+    'ALT': ALT,
+    'META': META,
+}
 
 # mouse modifiers used during picking actions
-_PICK_MOVE = [modifierFlag(i) for i in pf.cfg['gui/mouse_mod_move']]
-_PICK_SET = modifierFlag(pf.cfg['gui/mouse_mod_set'])
-_PICK_ADD = modifierFlag(pf.cfg['gui/mouse_mod_add'])
-_PICK_REMOVE = modifierFlag(pf.cfg['gui/mouse_mod_remove'])
+_PICK_MOVE = [_modifier[i] for i in pf.cfg['gui/mouse_mod_move']]
+_PICK_SET = _modifier[pf.cfg['gui/mouse_mod_set']]
+_PICK_ADD = _modifier[pf.cfg['gui/mouse_mod_add']]
+_PICK_REMOVE = _modifier[pf.cfg['gui/mouse_mod_remove']]
 
 
 ################# Canvas Mouse Event Handler #########################
-
 
 def custom_cursor(base):
     cbfile = pf.cfg['icondir'] / base + '-cb.xpm'
@@ -165,37 +157,57 @@ def custom_cursor(base):
 #         self.setCursorShape(shape)
 
 
-# class CanvasMouseHandler():
-#     """A class for handling the mouse events on the Canvas.
+class MouseHandler():
+    """A class for handling the mouse events on the Canvas.
 
-#     """
-#     def setMouse(self, button, func, mod=NONE):
-#         pf.debug(button, mod, pf.DEBUG.MOUSE)
-#         self.mousefncsaved[mod][button].append(self.mousefnc[mod][button])
-#         self.mousefnc[mod][button] = func
-#         self.setCursorShapeFromFunc(func)
-#         pf.debug("MOUSE %s" % func, pf.DEBUG.MOUSE)
-#         pf.debug("MOUSE SAVED %s" % self.mousefncsaved[mod][button], pf.DEBUG.MOUSE)
+    mousefunc keeps track of the installed mouse functions.
+    For each combination of mouse button and modifier key we keep a list
+    of functions. Installing a function adds it at the start
+    of the list. The first of the list is the active function.
+    Reset pops the first off the list, making the next active.
+    """
+    buttons = [None, LEFT, MIDDLE, RIGHT]  # None is relevant for mouse tracking
+    modifiers = [NONE, SHIFT, CTRL, ALT, META]
+    cursor_shape = {'default': QtCore.Qt.ArrowCursor,
+                    'cross': QtCore.Qt.CrossCursor,
+                    'draw': QtCore.Qt.CrossCursor,
+                    'busy': QtCore.Qt.BusyCursor,
+                    }
+    custom_cursor_shape = {'pick': 'mouse-pick'}
 
+    def __init__(self, canvas):
+        self.canvas = canvas
+        self.mousefnc = {}
+        for button in MouseHandler.buttons:
+            self.mousefnc[button] = {}
+            for mod in MouseHandler.modifiers:
+                self.mousefnc[button][int(mod)] = []
 
-#     def resetMouse(self, button, mod=NONE):
-#         pf.debug("MOUSE SAVED %s" % self.mousefncsaved[mod][button], pf.DEBUG.MOUSE)
-#         try:
-#             func = self.mousefncsaved[mod][button].pop()
-#         except Exception:
-#             pf.debug("AAAAAHHH, COULD NOT POP", pf.DEBUG.MOUSE)
-#             func = None
-#         self.mousefnc[mod][button] = func
-#         self.setCursorShapeFromFunc(func)
-#         pf.debug("RESETMOUSE %s" % func, pf.DEBUG.MOUSE)
-#         pf.debug("MOUSE SAVED %s" % self.mousefncsaved[mod][button], pf.DEBUG.MOUSE)
+    def set(self, button, mod, func):
+        self.mousefnc[button][int(mod)].append(func)
 
+    def reset(self, button, mod):
+        try:
+            self.mousefnc[button][int(mod)].pop()
+        except IndexError:
+            pass
 
-#     def getMouseFunc(self):
-#         """Return the mouse function bound to self.button and self.mod"""
-#         return self.mousefnc.get(int(self.mod), {}).get(self.button, None)
+    def get(self, button, mod):
+        """Return the mouse function bound to button and mod"""
+        try:
+            return self.mousefnc[button][int(mod)][-1]
+        except IndexError:
+            return None
 
-
+    def setCursorShape(self, shape):
+        """Set the cursor shape to shape"""
+        if shape in MouseHandler.custom_cursor_shape:
+            cursor = custom_cursor(MouseHandler.custom_cursor_shape[shape])
+        else:
+            if shape not in MouseHandler.cursor_shape:
+                shape = 'default'
+            cursor = MouseHandler.cursor_shape[shape]
+        self.canvas.setCursor(cursor)
 
 
 ################# Single Interactive OpenGL Canvas ###############
@@ -216,13 +228,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     while the keyword arguments are passed to the canvas.Canvas constructor.
     """
     _exclude_members_ = ['Communicate']
-
-    cursor_shape = {'default': QtCore.Qt.ArrowCursor,
-                    'cross': QtCore.Qt.CrossCursor,
-                    'draw': QtCore.Qt.CrossCursor,
-                    'busy': QtCore.Qt.BusyCursor,
-                    }
-    custom_cursor_shape = {'pick': 'mouse-pick'}
 
     selection_filters = ['none', 'single', 'closest', 'conn0', 'conn1', 'conn2']
 
@@ -248,27 +253,19 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                            QtWidgets.QSizePolicy.MinimumExpanding)
         self.setFocusPolicy(QtCore.Qt.StrongFocus)
         canvas.Canvas.__init__(self, **kargs)
-        self.setCursorShape('default')
+        self.mousehandler = MouseHandler(self)
+        # Initial mouse funcs are dynamic handling
+        # Also some modifier keys are bound to mouse movement operations
+        # These can be used during picking operations
+        for mod in set(_PICK_MOVE):
+            self.mousehandler.set(LEFT, mod, self.dynarot)
+            self.mousehandler.set(MIDDLE, mod, self.dynapan)
+            self.mousehandler.set(RIGHT, mod, self.dynazoom)
+        self.mousehandler.setCursorShape('default')
         self.button = None
         self.mod = NONE
         self.dynamouse = True  # dynamic mouse action works on mouse move
         self.dynamic = None    # what action on mouse move
-        self.mousefnc = {}
-        self.mousefncsaved = {}
-        for mod in _modifiers:
-            self.mousefnc[mod] = {}
-            self.mousefncsaved[mod] = {}
-            for button in _buttons:
-                self.mousefnc[mod][button] = None
-                self.mousefncsaved[mod][button] = []
-        # Initial mouse funcs are dynamic handling
-        # Also some modifier keys are bound to mouse movement operations
-        # These can be used during picking operations
-
-        for mod in set(_PICK_MOVE):
-            self.setMouse(LEFT, self.dynarot, mod)
-            self.setMouse(MIDDLE, self.dynapan, mod)
-            self.setMouse(RIGHT, self.dynazoom, mod)
         self.pick_modes = ['actor', 'element', 'face', 'edge', 'point']
         self.pick_tools = ['pix', 'any', 'all']
         self.pick_mode = None
@@ -282,6 +279,27 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.drawing = None
         # Drawing options
         self.resetOptions()
+
+
+    # def setCursorShape(self, shape):
+    #     """Set the cursor shape to shape"""
+    #     if shape in MouseHandler.custom_cursor_shape:
+    #         cursor = custom_cursor(MouseHandler.custom_cursor_shape[shape])
+    #     else:
+    #         if shape not in MouseHandler.cursor_shape:
+    #             shape = 'default'
+    #         cursor = MouseHandler.cursor_shape[shape]
+    #     self.canvas.setCursor(cursor)
+
+    # def setCursorShapeFromFunc(self, func):
+    #     """Set the cursor shape according to the specified function"""
+    #     if func in [self.mouse_rectangle]:
+    #         shape = 'pick' if self.canvas.pick_mode == 'point' else 'cross'
+    #     elif func == self.mouse_draw:
+    #         shape = 'draw'
+    #     else:
+    #         shape = 'default'
+    #     self.mousehandler.setCursorShape(shape)
 
 
     def getSize(self):
@@ -562,54 +580,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         return F
 
 
-    def setCursorShape(self, shape):
-        """Set the cursor shape to shape"""
-        if shape in QtCanvas.custom_cursor_shape:
-            cursor = custom_cursor(QtCanvas.custom_cursor_shape[shape])
-        else:
-            if shape not in QtCanvas.cursor_shape:
-                shape = 'default'
-            cursor = QtCanvas.cursor_shape[shape]
-        self.setCursor(cursor)
-
-
-    def setCursorShapeFromFunc(self, func):
-        """Set the cursor shape to shape"""
-        if func in [self.mouse_rectangle]:
-            shape = 'pick' if self.pick_mode == 'point' else 'cross'
-        elif func == self.mouse_draw:
-            shape = 'draw'
-        else:
-            shape = 'default'
-        self.setCursorShape(shape)
-
-
-    def setMouse(self, button, func, mod=NONE):
-        pf.debug("setMouse %s %s %s" % (button, mod, func), pf.DEBUG.MOUSE)
-        self.mousefncsaved[mod][button].append(self.mousefnc[mod][button])
-        self.mousefnc[mod][button] = func
-        if button == LEFT and mod == NONE:
-            self.setCursorShapeFromFunc(func)
-        #print self.mousefnc
-
-
-    def resetMouse(self, button, mod=NONE):
-        pf.debug("resetMouse %s %s" % (button, mod), pf.DEBUG.MOUSE)
-        try:
-            func = self.mousefncsaved[mod][button].pop()
-        except Exception:
-            func = None
-        self.mousefnc[mod][button] = func
-        if button == LEFT and mod == NONE:
-            self.setCursorShapeFromFunc(func)
-        #print self.mousefnc
-
-
-    def getMouseFunc(self):
-        """Return the mouse function bound to self.button and self.mod"""
-        return self.mousefnc.get(int(self.mod), {}).get(self.button, None)
-
-
 ####################### MOUSE RECTANGLE ############################
 
     def clip_coords(self, x, y):
@@ -624,7 +594,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         canvas.drawLine(self.statex, self.statey, *self.state)
 
     def draw_state_rect(self, x, y):
-        """Store the pos and draw a rectangle to it."""
+        """Store the pos and draw a line to it."""
         self.state = self.clip_coords(x, y)
         canvas.drawRect(self.statex, self.statey, *self.state)
 
@@ -642,20 +612,22 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     def start_rectangle(self, func=None):
         self.rectangle = None
         self.rectangle_func = func
-        self.setMouse(LEFT, self.mouse_rectangle)
+        self.mousehandler.set(LEFT, NONE, self.mouse_rectangle)
+        self.mousehandler.setCursorShape('cross')
         if func is None:
             func = self.finish_rectangle
         self.signals.RECTANGLE.connect(func)
 
     def finish_rectangle(self):
-        self.resetMouse(LEFT)
+        self.mousehandler.reset(LEFT, NONE)
+        self.mousehandler.setCursorShape('default')
         self.update()
 
     def mouse_rectangle(self, x, y, action):
-        """Process mouse events during interactive rectangle zooming.
+        """Draw a rectangle during mouse move.
 
         On PRESS, record the mouse position.
-        On MOVE, create a rectangular zoom window.
+        On MOVE, show a rectangle.
         On RELEASE, store the picked rectangle and possibly execute a function
         """
         if action == PRESS:
@@ -691,6 +663,75 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.rectangle = x0, y0, x1, y1
             self.interaction_busy = False
 
+    def mouse_line(self, x, y, action):
+        """Draw a line during mouse move.
+
+        On PRESS, record the mouse position.
+        On MOVE, create a rectangular zoom window.
+        On RELEASE, store the picked rectangle and possibly execute a function
+
+        (self.statex, self.statey) is the start point
+        self.state is the current end point
+        """
+        if action == PRESS:
+            self.makeCurrent()
+            self.update()
+            if self.trackfunc:
+                self.camera.setTracking(True)
+                x, y, z = self.camera.focus
+                self.zplane = self.project(x, y, z, True)[2]
+                self.trackfunc(x, y, self.zplane)
+            self.begin_2D_drawing()
+            GL.glEnable(GL.GL_COLOR_LOGIC_OP)
+            GL.glLogicOp(GL.GL_INVERT)   # An alternative is GL_XOR #
+            self.draw_state_line(x, y)   # Draw line
+            self.swapBuffers()
+
+        elif action == MOVE:
+            if self.trackfunc:
+               self.trackfunc(x, y, self.zplane)
+            self.draw_state_line(*self.state)  # Remove oldline
+            self.draw_state_line(x, y)     # Draw new line
+            self.swapBuffers()
+
+        elif action == RELEASE:
+            self.draw_state_line(*self.state)  # Remove line
+            GL.glDisable(GL.GL_COLOR_LOGIC_OP)
+            self.swapBuffers()
+            self.end_2D_drawing()
+            self.drawn = self.unproject(x, y, self.zplane)
+            self.interaction_busy = False
+
+    def mouse_draw(self, x, y, action):
+        """Process mouse events during interactive drawing.
+
+        On PRESS, do nothing.
+        On MOVE, do nothing.
+        On RELEASE, compute the unprojected point
+        """
+        if action == PRESS:
+            self.makeCurrent()
+            self.update()
+            if self.trackfunc:
+                print("ENABLE TRACKING")
+                self.camera.setTracking(True)
+
+        elif action == MOVE:
+            if pf.app.hasPendingEvents():
+                return
+            if self.trackfunc:
+                self.trackfunc(x, y, self.zplane)
+            if self.previewfunc:
+                self.swapBuffers()
+                self.drawn = self.unproject(x, y, self.zplane)
+                self.previewfunc(self)
+                self.swapBuffers()
+
+        elif action == RELEASE:
+            self.drawn = self.unproject(x, y, self.zplane)
+            self.interaction_busy = False
+
+
     def getRectangle(self, yup=True):
         """Let the user pick a rectangle.
 
@@ -724,11 +765,13 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             print(f"PICK: Start selection {mode=}, {tool=}, {filter=}")
         if self.pick_mode is None:
             self.pick_mode = mode
-            self.setMouse(LEFT, self.mouse_rectangle)
-            self.setMouse(LEFT, self.mouse_rectangle, SHIFT)
-            self.setMouse(LEFT, self.mouse_rectangle, CTRL)
-            self.setMouse(RIGHT, self.emit_done)
-            self.setMouse(RIGHT, self.emit_cancel, SHIFT)
+            self.mousehandler.set(LEFT, NONE, self.mouse_rectangle)
+            self.mousehandler.set(LEFT, SHIFT, self.mouse_rectangle)
+            self.mousehandler.set(LEFT, CTRL, self.mouse_rectangle)
+            self.mousehandler.set(RIGHT, NONE, self.emit_done)
+            self.mousehandler.set(RIGHT, SHIFT, self.emit_cancel)
+            self.mousehandler.setCursorShape(
+                'pick' if self.pick_mode == 'point' else 'cross')
             self.signals.DONE.connect(self.accept_selection)
             self.signals.CANCEL.connect(self.cancel_selection)
             self.pickable = pickable
@@ -750,11 +793,12 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         """End an interactive picking mode."""
         if pf.debugon(pf.DEBUG.PICK):
             print("Finish selection")
-        self.resetMouse(LEFT)
-        self.resetMouse(LEFT, SHIFT)
-        self.resetMouse(LEFT, CTRL)
-        self.resetMouse(RIGHT)
-        self.resetMouse(RIGHT, SHIFT)
+        self.mousehandler.reset(LEFT, NONE)
+        self.mousehandler.reset(LEFT, SHIFT)
+        self.mousehandler.reset(LEFT, CTRL)
+        self.mousehandler.reset(RIGHT, NONE)
+        self.mousehandler.reset(RIGHT, SHIFT)
+        self.mousehandler.setCursorShape('default')
         self.signals.DONE.disconnect(self.accept_selection)
         self.signals.CANCEL.disconnect(self.cancel_selection)
         self.pick_mode = None
@@ -1097,7 +1141,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
 
     def idraw(self, mode='point', npoints=-1, zplane=0.,
-              func=None, coords=None, preview=False):
+              func=None, coords=None, preview=False, mouseline=False):
         """Interactively draw on the canvas.
 
         This function allows the user to interactively create points in 2.5D
@@ -1151,7 +1195,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         """
         self.setFocus()
         self.draw_canceled = False
-        self.start_draw(mode, zplane, coords)
+        self.start_draw(mode, zplane, coords, mouseline)
         if not callable(func):
             func = QtCanvas.add_point
         self.previewfunc = func if preview else None
@@ -1169,25 +1213,33 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         return self.drawing
 
 
-    def start_draw(self, mode, zplane, coords):
+    def start_draw(self, mode, zplane, coords, mouseline):
         """Start an interactive drawing mode."""
         #self.perspective(False)
         self.camera.lock()
-        self.setMouse(LEFT, self.mouse_draw)
-        self.setMouse(RIGHT, self.emit_done)
-        self.setMouse(RIGHT, self.emit_cancel, SHIFT)
+        if mouseline:
+            self.mousehandler.set(LEFT, NONE, self.mouse_line)
+            self.mousehandler.set(None, NONE, self.mouse_line)
+            self.mousehandler.setCursorShape('default')
+        else:
+            self.mousehandler.set(LEFT, NONE, self.mouse_draw)
+            self.mousehandler.setCursorShape('draw')
+        self.mousehandler.set(RIGHT, NONE, self.emit_done)
+        self.mousehandler.set(RIGHT, SHIFT, self.emit_cancel)
         self.signals.DONE.connect(self.accept_draw)
         self.signals.CANCEL.connect(self.cancel_draw)
         self.drawmode = mode
         self.zplane = float(zplane)
-        print(f"START_DRAW {zplane=}")
+        #print(f"START_DRAW {zplane=}")
         self.drawing = Coords(coords)
 
     def finish_draw(self):
         """End an interactive drawing mode."""
-        self.resetMouse(LEFT)
-        self.resetMouse(RIGHT)
-        self.resetMouse(RIGHT, SHIFT)
+        self.mousehandler.reset(None, NONE)
+        self.mousehandler.reset(LEFT, NONE)
+        self.mousehandler.reset(RIGHT, NONE)
+        self.mousehandler.reset(RIGHT, SHIFT)
+        self.mousehandler.setCursorShape('default')
         self.signals.DONE.disconnect(self.accept_draw)
         self.signals.CANCEL.disconnect(self.cancel_draw)
         self.drawmode = None
@@ -1287,12 +1339,12 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     def start_drawing(self, mode):
         """Start an interactive line drawing mode."""
         pf.debug("START DRAWING MODE", pf.DEBUG.GUI)
-        self.setMouse(LEFT, self.mouse_draw_line)
-        self.setMouse(RIGHT, self.emit_done)
-        self.setMouse(RIGHT, self.emit_cancel, SHIFT)
+        self.mousehandler.set(LEFT, NONE, self.mouse_draw_line)
+        self.mousehandler.set(RIGHT, NONE, self.emit_done)
+        self.mousehandler.set(RIGHT, SHIFT, self.emit_cancel)
+        self.mousehandler.setCursorShape('default')
         self.signals.DONE.connect(self.accept_drawing)
         self.signals.CANCEL.connect(self.cancel_drawing)
-        #self.setCursorShape('pick')
         self.drawing_mode = mode
         self.edit_mode = None
         self.drawing = empty((0, 2, 2), dtype=int)
@@ -1308,10 +1360,10 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     def finish_drawing(self):
         """End an interactive drawing mode."""
         pf.debug("END DRAWING MODE", pf.DEBUG.GUI)
-        #self.setCursorShape('default')
-        self.resetMouse(LEFT)
-        self.resetMouse(RIGHT)
-        self.resetMouse(RIGHT, SHIFT)
+        self.mousehandler.reset(LEFT, NONE)
+        self.mousehandler.reset(RIGHT, NONE)
+        self.mousehandler.reset(RIGHT, SHIFT)
+        self.mousehandler.setCursorShape('default')
         self.signals.DONE.disconnect(self.accept_drawing)
         self.signals.CANCEL.disconnect(self.cancel_drawing)
         self.drawing_mode = None
@@ -1487,49 +1539,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         if action == RELEASE:
             self.signals.CANCEL.emit()
 
-    def draw_state_line(self, x, y):
-        """Store the pos and draw a line to it."""
-        self.state = x, y
-        canvas.drawLine(self.statex, self.statey, x, y)
-
-
-    def mouse_draw_line(self, x, y, action):
-        """Process mouse events during interactive drawing.
-
-        On PRESS, record the mouse position.
-        On MOVE, draw a line.
-        On RELEASE, add the line to the drawing.
-        """
-        if action == PRESS:
-            self.makeCurrent()
-            self.update()
-            self.begin_2D_drawing()
-            self.swapBuffers()
-            GL.glEnable(GL.GL_COLOR_LOGIC_OP)
-            # An alternative is GL_XOR #
-            GL.glLogicOp(GL.GL_INVERT)
-            # Draw rectangle
-            if self.drawing.size != 0:
-                self.statex, self.statey = self.drawing[-1, -1]
-            self.draw_state_line(x, y)
-            self.swapBuffers()
-
-        elif action == MOVE:
-            # Remove old rectangle
-            self.swapBuffers()
-            self.draw_state_line(*self.state)
-            # Draw new rectangle
-            self.draw_state_line(x, y)
-            self.swapBuffers()
-
-        elif action == RELEASE:
-            GL.glDisable(GL.GL_COLOR_LOGIC_OP)
-            #self.swapBuffers()
-            self.end_2D_drawing()
-
-            self.drawn = asarray([[self.statex, self.statey], [x, y]])
-            self.drawing_busy = False
-
 
     @classmethod
     def has_modifier(clas, e, mod):
@@ -1543,10 +1552,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.statex, self.statey = e.x(), self.height()-e.y()
         self.button = e.button()
         self.mod = e.modifiers() & ALLMODS
-        #imod = int(self.mod)
-        #bmod = f"{imod:032b}"
-        #print("PRESS BUTTON %s WITH MODIFIER %s(%s)" % (self.button,bmod,imod))
-        func = self.getMouseFunc()
+        func = self.mousehandler.get(self.button, self.mod)
         if func:
             func(self.statex, self.statey, PRESS)
         e.accept()
@@ -1554,14 +1560,15 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     def mouseMoveEvent(self, e):
         """Process a mouse move event."""
         # the MOVE event does not identify a button, use the saved one
-        func = self.getMouseFunc()
+        func = self.mousehandler.get(self.button, self.mod)
         if func:
+            #print(f"{func=}")
             func(e.x(), self.height()-e.y(), MOVE)
         e.accept()
 
     def mouseReleaseEvent(self, e):
         """Process a mouse release event."""
-        func = self.getMouseFunc()
+        func = self.mousehandler.get(self.button, self.mod)
         self.button = None        # clear the stored button
         if func:
             func(e.x(), self.height()-e.y(), RELEASE)

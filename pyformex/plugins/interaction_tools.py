@@ -30,6 +30,7 @@ import pyformex as pf
 from pyformex import formex
 
 from pyformex.gui import QtCore
+from pyformex.gui import qtcanvas
 from OpenGL.arrays import vbo
 
 
@@ -79,8 +80,10 @@ class Manipulator:
         setattr(self.actor, 'highlighting', None)
 
         # Start loop of events
-        self.canvas.setMouse(QtCore.Qt.LeftButton, self.left_mouse_button)
-        self.canvas.setMouse(QtCore.Qt.RightButton, self.canvas.emit_done)
+        self.canvas.mousehandler.set(qtcanvas.LEFT, qtcanvas.NONE,
+                                     self.left_mouse_button)
+        self.canvas.mousehandler.set(qtcanvas.RIGHT, qtcanvas.NONE,
+                                     self.canvas.emit_done)
         self.canvas.signals.DONE.connect(self.stop)
 
         self.canvas.adjust_busy = True
@@ -138,8 +141,8 @@ class Manipulator:
         :return:
         """
 
-        self.canvas.resetMouse(Qt.LeftButton)
-        self.canvas.resetMouse(Qt.RightButton)
+        self.canvas.mousehandler.reset(qtcanvas.LEFT, qtcanvas.NONE)
+        self.canvas.mousehandler.reset(qtcanvas.RIGHT, qtcanvas.NONE)
 
         self.canvas.DONE.disconnect(self.stop)
         self.canvas.adjust_busy = False
