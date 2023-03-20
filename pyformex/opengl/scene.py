@@ -24,7 +24,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""This implements an OpenGL drawing widget for painting 3D scenes.
+"""OpenGL 3D scene.
 
 """
 
@@ -48,13 +48,13 @@ class ItemList(list):
         self.scene = scene
         list.__init__(self)
 
-    def add(self, item):
-        """Add an item or a list thereof to a ItemList."""
-        if isinstance(item, (tuple, list)):
-            self.extend(item)
-        else:
-            self.append(item)
-
+    def add(self, items):
+        """Add one or more items to an ItemList."""
+        if not isinstance(items, (tuple, list)):
+            items = [items]
+        for a in items:
+            if a not in self:
+                self.append(a)
 
     def delete(self, items, sticky=True):
         """Remove item(s) from an ItemList.
