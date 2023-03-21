@@ -2145,7 +2145,7 @@ def segmentOrientation(vertices, vertices2=None, point=None):
 def rotationAngle(A, B, m=None, angle_spec=at.DEG):
     """Return rotation angles and vectors for rotations of A to B.
 
-    A and B are (n,3) shaped arrays where each line represents a vector.
+    A and B are (n,3) shaped arrays where each row represents a vector.
     This function computes the rotation from each vector of A to the
     corresponding vector of B.
     If m is None, the return value is a tuple of an (n,) shaped array with

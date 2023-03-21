@@ -47,6 +47,7 @@ import numpy as np
 import pyformex as pf
 
 from pyformex import arraytools as at
+from pyformex import geomtools as gt
 from pyformex import utils
 from pyformex import software
 from pyformex import simple

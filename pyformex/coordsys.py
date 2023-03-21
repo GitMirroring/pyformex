@@ -231,7 +231,7 @@ class CoordSys():
     @property
     def o(self):
         """Return the origin"""
-        return self.trl
+        return Coords(self.trl)
 
     # Some aliases
     origin = o

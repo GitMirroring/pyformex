@@ -378,8 +378,11 @@ palette = [PF_colors[k] for k in (
     'lightgrey',    # 15
 )]
 
-darkpalette = [c for c in palette if luminance(c) < 0.5]
-lightpalette = [c for c in palette if luminance(c) > 0.5]
+Palette = {
+    'default': palette,
+    'dark': [c for c in palette if luminance(c) < 0.5],
+    'light': [c for c in palette if luminance(c) > 0.5],
+    }
 
 
 # End

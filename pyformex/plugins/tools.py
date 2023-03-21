@@ -25,13 +25,14 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""tools.py
+"""A collection of graphical tools for pyFormex.
 
-A collection of graphical tools for pyFormex.
+This is a collection of graphical tools for the pyFormex GUI. Many of
+these tools can be invoked from the Tools menu.
 """
 
 import pyformex as pf
-from pyformex.core import np, at, utils, Coords, Formex, Mesh, TriSurface
+from pyformex.core import np, at, gt, utils, Coords, Formex, Mesh, TriSurface
 from pyformex.collection import Collection
 from pyformex.gui import draw as gs
 from pyformex.gui.draw import _T, _I
@@ -98,7 +99,7 @@ class Label:
 
     def __str__(self):
         with np.printoptions(sign=' ', floatmode='fixed'):
-            return f"{self.text} ({self.color}): {self.point}"
+            return f"({self.color}) {np.array2string(self.point, separator=', ')}: {self.text}"
 
     def match(self, point=None, text=None, color=None):
         """Check if Label attributes match the given values.
@@ -173,7 +174,7 @@ class Labels:
             self.gencolor = staticmethod(gencolor)
         else:
             self.gencolor = utils.Counter()
-        self.actors = None
+        self.actors = []
         self.pointsize = float(pointsize)
         self.gravity = str(gravity)
         self.autodraw = bool(autodraw)
@@ -185,7 +186,7 @@ class Labels:
         if self.autodraw:
             self.undraw()
         self.labellist = np.array([], dtype=object)
-        self.actors = None
+        self.actors = []
 
     def __iter__(self):
         """Return an iterator for the Collection"""
@@ -331,15 +332,16 @@ class Labels:
         previous ones when a new draw is done. Two actors are drawn: one
         with the dots representing the points, and one with the text strings.
         """
-        A = self.actors
         color = self.colors
-        self.actors = [
+        A = [
             gs.draw(self.points, color=color, pointsize=self.pointsize,
                     ontop=True, rendertype=4, bbox='last', view=None),
             gs.drawMarks(self.points, self.texts, colors=color,
                          gravity=self.gravity)
         ]
-        gs.undraw(A)
+        gs.drawActor(self.actors[2:])
+        gs.undraw(self.actors[:2])
+        self.actors[:2] = A
 
     def undraw(self):
         """Remove the labels from the rendering"""
@@ -431,11 +433,24 @@ def labelPoints(labels=None, gentext=None, edit=False):
     return labels
 
 
-def labelNewPoints(
-        *, surface=None, missing='r', zvalue=None, npoints=-1,
-        labels=None, gravity='e', drawstyle=2,
-        prec=' .4f', sep=(' (', ', ', ')'),
-        labeltext=lambda Q, prec, sep:f"{sep[0]}{Q.x:{prec}}{sep[1]}{Q.y:{prec}}{sep[2]}"):
+# Label text options for labelPoints2D
+def label_coords2D(P, prec):
+    return f" ({P.x:{prec}}, {P.y:{prec}})"
+def label_dist2D(P, Q, prec):
+    PQ = Q-P
+    return f" h={PQ.x:{prec}}, v={PQ.y:{prec}}, d={at.length(PQ[:2]):{prec}}"
+def label_angle2D(P, Q, R, prec):
+    angle = gt.rotationAngle(R-Q, P-Q, m=(0.,0.,1.), angle_spec=at.DEG)[0]
+    print(angle)
+    return f" angle={angle:{prec}}"
+
+
+def labelPoints2D(query='point', *,
+                  surface=None, missing='r', zvalue=None, npoints=-1,
+                  labels=None, gravity='e', drawstyle=2, linewidth=2,
+                  prec='+.4f', labeltext=None,
+#                  every=1, keeplines=False
+                  ):
     """Interactively create and label points on a plane or a surface.
 
     Puts the user in an interactive projective mode where each mouse click
@@ -447,21 +462,32 @@ def labelNewPoints(
     the operation (which may slightly change the rendering) and the camera is
     locked. The camera is restored at the end.
 
-    All the points are labeled and collected in a
-    :class:`~pyformex.plugins.tools.Labels` instance.
-    The operation ends when either a required number of points is generated,
-    or the user stops the interactive mode by accepting (right mouse button
-    or ENTER) or cancelling (ESC).
+    The 'query' parameter defines what type of info is put in the labels
+    attached to the/some points. There are currently 4 modes:
 
-    Note that this function does not draw the surface itself. The caller
-    must make sure that the proper surface is drawn to guide the user in
-    putting the points.
+    - 'point': every point is labeled with an index.
+    - 'coords': every point is labeled with the 2D coordinates of the point.
+    - 'dist': every second point is labeled with the 2D distance from the
+      previous point.
+    - 'angle': after every third point the penultimate point is labeled with
+      the 2D angle between the 2D line segments from that point to the next
+      and to the previous point.
+
+    All labeled points are collected in a
+    :class:`~pyformex.plugins.tools.Labels` instance.
+    The operation ends when either a required number of labeled points is
+    generated, or the user stops the interactive mode by accepting (right
+    mouse button or ENTER key) or cancelling (ESC key).
 
     Parameters
     ----------
+    query: str
+        Defines what type of information is put in the labels and how many
+        points are labeled. It should be one of 'point', 'coords', 'dist'
+        or 'angle'. See explanation above.
     surface: :class:`TriSurface` | '_merged_', optional
-        The surface on which to draw the points. If provided, the points are
-        created on the specified surface. A special value '_merged_' will create
+        A surface on which to draw the points. If provided, the points are
+        created on that surface. A special value '_merged_' will create
         a merged surface of all current actors that can be converted to
         surfaces. Thus it is possible to draw points on a quad Mesh or even
         on the surface of a volume Mesh.
@@ -490,24 +516,33 @@ def labelNewPoints(
         provided, a new Labels instance is created.
     gravity: str | None
         If not None, overrides the gravity for the labels.
-    labeltext: callable | None
-        If provided, overrides the default label text generator. The
-        callable must take 3 parameters (Q, prec, sep) where Q is the created
-        point in the camera coordinate system, and prec and sep have the
-        meaning as the parameters with the same name.
+    drawstyle: int
+        Type of line decorations drawn with query = 'point' or 'coords'.
+    linewidth: float
+         Line width to be used in line decorations.
     prec: str
         Format string to use for each of the coordinate values.
-    sep: tuple
-        A tuple of three separator strings: the first is inserted before the
-        first (horizontal) coordinate, the second between the horizontal and
-        vertical coordinate, the third is appended at the end.
+    labeltext: callable | None
+        If provided, overrides the default label text generator. The
+        parameters passed to the callable depend on the query mode: for
+        'point' and 'coords', it is (P, prec), where P is the point in camera
+        coodinates and prec is the prec argument; for 'dist' mode, two
+        points are passed (P, Q, prec) and for 'angle' mode three points
+        (P, Q, R, prec).
 
     Returns
     -------
     labels: :class:`Labels`
         Returns the passed or created Labels instance, with the generated
-        points added to it. The coordinates of the points can be obtained
-        from labels.points.
+        points added to it. The 3D global coordinates of the points can be
+        obtained from labels.points.
+
+    See Also
+    --------
+    :func:`pyformex.plugins.tools_menu.labelPoints2DDialog`: provides a
+        dialog to set and remember some of the parameters for this function
+        and then calls this function with the global Labels collection of the
+        Tools menu.
     """
     if isinstance(labels, Labels):
         labels.draw()
@@ -516,6 +551,34 @@ def labelNewPoints(
     if gravity is not None:
         labels.gravity = str(gravity)
     color = 0 if labels.colors.size == 0 else labels.colors.max() + 1
+    if not labeltext:
+        labeltext = {
+            'point': None,
+            'coords': label_coords2D,
+            'dist': label_dist2D,
+            'angle': label_angle2D,
+            }[query]
+    if query != 'coords':
+        drawstyle = 0
+
+    def connectPoints(P, Q, style=1):
+        """Draw connection between two points"""
+        nonlocal color, labels, cs
+        PP = P.toCS(cs)
+        QQ = Q.toCS(cs)
+        RR = Coords([QQ.x, PP.y, 0.])
+        SS = Coords([QQ.x, QQ.y, 0.])
+        R = RR.fromCS(cs)
+        S = SS.fromCS(cs)
+        if abs(style) == 1:
+            F = Formex([[P, Q]]).setProp(color)
+        elif abs(style) == 2:
+            F = Formex([[P, R], [R, Q]]).setProp(color)
+        elif abs(style) == 3:
+            F = PolyLine([P, (Q.x, P.y, P.z), (Q.x, Q.y, P.z), Q]).setProp(color)
+        A = gs.draw(F, color='prop', linewidth=linewidth, ontop=True)
+        #labels.actors.append(A)
+        return A
 
     def add_point(self):
         nonlocal surface, color, labels, cs
@@ -525,27 +588,33 @@ def labelNewPoints(
                 surface, dir=pf.canvas.camera.axis, missing=missing)
             if P.shape[0] == 0:
                 return  # No point is created
-        P = P.reshape(3)
-        Q = P.toCS(cs)
-        text = None if labeltext is None else labeltext(Q, prec, sep)
-        label = labels.addLabel(P, text=text, color=color)
-        if drawstyle:
-            O = Coords(cs.o)
-            Q1 = Coords([Q.x, O.y, 0.])
-            P1 = Q1.fromCS(cs)
-            Q2 = Coords([O.x, Q.y, 0.])
-            P2 = Q2.fromCS(cs)
-            if abs(drawstyle) == 1:
-                F = Formex([[O, P]])
-            elif abs(drawstyle) == 2:
-                F = Formex([[O, P1], [P1, P]])
-            elif abs(drawstyle) == 3:
-                F = PolyLine([O, (P.x, O.y, O.z), (P.x, P.y, O.z), P])
-            A = gs.draw(F, color=color, linewidth=2, ontop=True)
-            if drawstyle > 0:
-                labels.actors.append(A)
-        color += 1
+        self.drawing = Coords.concatenate([self.drawing, P])
+        if query in ['point', 'coords']:
+            if drawstyle:
+                connectPoints(Coords(cs.o), P, drawstyle)
+            P = P.reshape(3)
+            PP = P.toCS(cs)
+            text = None if labeltext is None else labeltext(PP, prec)
+            label = labels.addLabel(P, text=text, color=color)
+            color += 1
+        else:
+            if query == 'dist' and len(self.drawing) % 2 == 0:
+                P, Q = self.drawing[-2:]
+                drawn.append(connectPoints(P, Q))
+                PP, QQ = P.toCS(cs), Q.toCS(cs)
+                text = labeltext(PP, QQ, prec)
+                label = labels.addLabel(0.5*(P+Q), text=text, color=color)
+                color += 1
+            elif query == 'angle' and len(self.drawing) % 3 == 0:
+                P, Q, R = self.drawing[-3:]
+                drawn.extend([connectPoints(P, Q), connectPoints(Q, R)])
+                PP, QQ, RR = P.toCS(cs), Q.toCS(cs), R.toCS(cs)
+                text = labeltext(PP, QQ, RR, prec)
+                label = labels.addLabel(Q, text=text, color=color)
+                color += 1
 
+
+    drawn = []
     canvas = pf.canvas
     cam = canvas.camera
     _save_perspective = cam.perspective
@@ -563,31 +632,12 @@ def labelNewPoints(
             zvalue = 0.
     front = Coords((0., 0., zvalue)).fromCS(cs)
     zplane = cam.project(front).reshape(3)[2]
-    canvas.idraw(zplane=zplane, func=add_point)
+    canvas.idraw(zplane=zplane, func=add_point, mouseline=False)
     canvas.removeHighlight()
     cam.unlock()
     gs.perspective(_save_perspective)
+    labels.actors.append(drawn)
     return labels
-
-
-def createPoints(**kargs):
-    """Create new points on a surface or a plane.
-
-    This is a wrapper around :func:`labelNewPoints` with drawstyle=0 and
-    labeltext=None. It just creates the 3D points, but does not show the
-    horizontal and vertical coordinates.
-    """
-    kargs['drawstyle'] = 0
-    kargs['labeltext'] = None
-    return labelNewPoints(**kargs)
-
-
-def queryPoints2D(**kargs):
-    """Query the 2D coordinates of points in camera coordinate system.
-
-    This is an alias for :labelNewPoints.
-    """
-    return labelNewPoints(**kargs)
 
 
 ########################### Planes ####################################

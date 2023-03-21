@@ -249,6 +249,7 @@ def query_distance(colorid=0, colorstep=1, show=True, prec=None):
     points=[]
     drawn = []
     print("Pick single points, every 2nd shows distance")
+    print(f"{pf.cfg['draw/querypalette']=}")
     with draw.TempPalette(pf.cfg['draw/querypalette']):
         pick('point', filter='closest', func=every2_showdistance, prompt='')
     return {'points': points, 'drawn': drawn}
