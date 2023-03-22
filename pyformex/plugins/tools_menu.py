@@ -70,19 +70,19 @@ def labelPointsDialog():
             start = 0
         dia = item.dialog()
         dia['start'].setValue(start)
-    # check genlabel for existing autoname:
+    # check gentext for existing autoname:
     update = {}
-    genlabel = LABELS.genlabel
-    if isinstance(genlabel, utils.NameSequence):
+    gentext = LABELS.gentext
+    if isinstance(gentext, utils.NameSequence):
         # check that it is an autoname:
         stem = None
         for k in utils._autoname:
-            if utils._autoname[k] is genlabel:
+            if utils._autoname[k] is gentext:
                 stem = k
                 break
         if stem:
             update['autoname'] = stem
-            update['start'] = genlabel.nr
+            update['start'] = gentext.nr
     gencolor = LABELS.gencolor
     if isinstance(gencolor, utils.Counter):
         update['color'] = gencolor.nr
@@ -97,9 +97,9 @@ def labelPointsDialog():
     dia.updateData(update)
     res = dia.getResults()
     if res:
-        genlabel = utils.autoName(res.pop('autoname'))
-        genlabel.nr = res.pop('start')
-        LABELS.genlabel = genlabel
+        gentext = utils.autoName(res.pop('autoname'))
+        gentext.nr = res.pop('start')
+        LABELS.gentext = gentext
         LABELS.gencolor = utils.Counter(res.pop('color'), res.pop('colorstep'))
         labelPoints(edit = res['edit'])
 
@@ -526,18 +526,18 @@ def create_menu(before='help'):
             ('Clear Labels', LABELS.clear),
             ('Print Labels', LABELS.printc),
             ]),
+        ('Query/Label 2D', [
+            ('Point', labelPoints2DDialog, {'data': 'point'}),
+            ('Coords', labelPoints2DDialog, {'data': 'coords'}),
+            ('Distance', labelPoints2DDialog, {'data': 'dist'}),
+            ('Angle', labelPoints2DDialog, {'data': 'angle'}),
+            ]),
         ('Query', [
             ('Actors', toolbar.query, {'data': 'actor'}),
             ('Elements', toolbar.query, {'data': 'element'}),
             ('Points', toolbar.query, {'data': 'point'}),
             ('Distance', toolbar.query_distance),
             ('Angle', toolbar.query_angle),
-            ]),
-        ('Query/Label 2D', [
-            ('Point', labelPoints2DDialog, {'data': 'point'}),
-            ('Coords', labelPoints2DDialog, {'data': 'coords'}),
-            ('Distance', labelPoints2DDialog, {'data': 'dist'}),
-            ('Angle', labelPoints2DDialog, {'data': 'angle'}),
             ]),
         ('Pick', [
             ("Actors", toolbar.picksel, {'data': 'actor'}),

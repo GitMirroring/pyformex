@@ -157,6 +157,8 @@ class Labels:
         The size of the point drawn where the label is attached.
     gravity: str
         The gravity for alignment of the string with the attachment point.
+    fontsize: int
+        The font size to use for the label text.
     autodraw: bool
         If True (default), the labels are (re)drawn automatically after
         each add or remove operation.
@@ -165,7 +167,8 @@ class Labels:
         console with its color.
     """
     def __init__(self, gentext=None, gencolor=None,
-                 pointsize=10, gravity='ne', autodraw=True, autoprint=True):
+                 pointsize=10, gravity='ne', fontsize=20,
+                 autodraw=True, autoprint=True):
         if callable(gentext):
             self.gentext = staticmethod(gentext)
         else:
@@ -177,6 +180,7 @@ class Labels:
         self.actors = []
         self.pointsize = float(pointsize)
         self.gravity = str(gravity)
+        self.fontsize = int(fontsize)
         self.autodraw = bool(autodraw)
         self.autoprint = bool(autoprint)
         self.clear()
@@ -337,7 +341,7 @@ class Labels:
             gs.draw(self.points, color=color, pointsize=self.pointsize,
                     ontop=True, rendertype=4, bbox='last', view=None),
             gs.drawMarks(self.points, self.texts, colors=color,
-                         gravity=self.gravity)
+                         gravity=self.gravity, size=self.fontsize)
         ]
         gs.drawActor(self.actors[2:])
         gs.undraw(self.actors[:2])
@@ -436,9 +440,12 @@ def labelPoints(labels=None, gentext=None, edit=False):
 # Label text options for labelPoints2D
 def label_coords2D(P, prec):
     return f" ({P.x:{prec}}, {P.y:{prec}})"
+
 def label_dist2D(P, Q, prec):
     PQ = Q-P
-    return f" h={PQ.x:{prec}}, v={PQ.y:{prec}}, d={at.length(PQ[:2]):{prec}}"
+    # return f" h={PQ.x:{prec}}, v={PQ.y:{prec}}, d={at.length(PQ[:2]):{prec}}"
+    return f" dist={at.length(PQ[:2]):{prec}} ({PQ.x:{prec}}, {PQ.y:{prec}})"
+
 def label_angle2D(P, Q, R, prec):
     angle = gt.rotationAngle(R-Q, P-Q, m=(0.,0.,1.), angle_spec=at.DEG)[0]
     print(angle)
@@ -567,9 +574,9 @@ def labelPoints2D(query='point', *,
         PP = P.toCS(cs)
         QQ = Q.toCS(cs)
         RR = Coords([QQ.x, PP.y, 0.])
-        SS = Coords([QQ.x, QQ.y, 0.])
+        #SS = Coords([QQ.x, QQ.y, 0.])
         R = RR.fromCS(cs)
-        S = SS.fromCS(cs)
+        #S = SS.fromCS(cs)
         if abs(style) == 1:
             F = Formex([[P, Q]]).setProp(color)
         elif abs(style) == 2:
@@ -590,9 +597,9 @@ def labelPoints2D(query='point', *,
                 return  # No point is created
         self.drawing = Coords.concatenate([self.drawing, P])
         if query in ['point', 'coords']:
+            P = self.drawing[-1]
             if drawstyle:
-                connectPoints(Coords(cs.o), P, drawstyle)
-            P = P.reshape(3)
+                connectPoints(cs.o, P, drawstyle)
             PP = P.toCS(cs)
             text = None if labeltext is None else labeltext(PP, prec)
             label = labels.addLabel(P, text=text, color=color)
