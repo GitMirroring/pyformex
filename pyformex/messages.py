@@ -114,21 +114,15 @@ warn_radio_enabler = "A 'radio' type input item can currently not be used as an 
 trisurface_remesh = "TriSurface.remesh now uses the instant-meshes program. If you don't have it, you can install if from the pyformex/extra/instant directory or from the Help menu"
 
 varray_width = "Varray.width now returns a tuple with the minimum and maximu width. Use maxwidth to get the old behavior."
-
 warn_viewport_linking = "Linking viewports is an experimental feature and is not fully functional yet."
+
+error_widgets_enableitem = "Error in a dialog item enabler. This should not happen! Please file a bug report."
 warn_writevtp_notclean = "Mesh is not clean: vtk will alter the nodes. To clean: mesh.fuse().compact().renumber()"
 warn_writevtp_duplicates = "Mesh contains duplicate elements. This may give problems in VTK / ParaView.\n Duplicates: %s "
 warn_writevtp_shape = "The number of array cells should be equal to the number of elements"
 warn_writevtp_shape2 = "The number of array points should be equal to the number of points"
-warn_trfMatrix_deprecated = "trfMatrix is deprecated. Use trfmat instead."
-warn_vectorRotation_deprecated = "vectorRotation is deprecated. Use rotMatrix2 instead."
-warn_rotationAnglesFromMatrix_deprecated = "rotationAnglesFromMatrix is deprecated. Use cardanAngles instead."
-
-error_widgets_enableitem = "Error in a dialog item enabler. This should not happen! Please file a bug report."
 
 depr_abqdata_outres = "The use of the `res` and `out` arguments in AbqData is deprecated. Set them inside your Steps instead."
-depr_anyVector = "arraytools.anyVector is deprecated. Use checkArray([1,2,3],shape=(3,),kind='f',allow='i') instead."
-depr_avgNodalScalarOnAdjacentNodes = "avgNodalScalarOnAdjacentNodes is deprecated. It may be removed in future, unless someone can prove its virtue, generalize, cleanup and document the code and provide an example. See the source code for more comments."
 depr_bezierspline_deriv = "The 'deriv' parameter of BezierSpline is deprecated. Use 'tangents' instead"
 depr_cardinalspline = 'CardinalSpline is deprecated. Use BezierSpline with ``curl=(1.-tension)/3.``'
 depr_connectedLineElems = "connectivity.connectedLineElems is deprecated. You should use Connectivity.chained or Connectivity.chain instead. Please read the docstring: the arguments and return values are different!"

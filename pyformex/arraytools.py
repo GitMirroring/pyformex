@@ -1765,8 +1765,7 @@ def isqrt(n):
     >>> isqrt(36)
     6
     """
-    import math
-    i = int(math.sqrt(n) + 0.5)
+    i = int(np.sqrt(n) + 0.5)
     if i*i != n:
         raise ValueError(f"Input is not a perfect square: {n}")
     return i
@@ -4645,14 +4644,13 @@ def movingView(a, size):
      [18 21]]
 
     """
-    from numpy.lib import stride_tricks
     if size < 1:
         raise ValueError("`size` must be at least 1.")
     if size > a.shape[0]:
         raise ValueError("`size` is too long.")
     shape = (size, a.shape[0] - size + 1) + a.shape[1:]
     strides = (a.strides[0],) + a.strides
-    return stride_tricks.as_strided(a, shape=shape, strides=strides)
+    return np.lib.stride_tricks.as_strided(a, shape=shape, strides=strides)
 
 
 def movingAverage(a, n, m0=None, m1=None):
@@ -4795,7 +4793,7 @@ def unitDivisor(div):
     div: int, or list of floats in the range [0.0, 1.0].
         If it is an integer, it specifies the number of equal sized parts
         in which the interval [0.0, 1.0] is to be divided.
-        If a list of floats, its values should be monotonuously increasing
+        If a list of floats, its values should be monotonically increasing
         from 0.0 to 1.0. The values are returned unchanged.
 
     Returns
@@ -4814,7 +4812,7 @@ def unitDivisor(div):
     array([0. , 0.3, 0.7, 1. ])
     """
     if isInt(div):
-        div = np.arange(div+1) / float(div)
+        div = np.linspace(0., 1., div+1, dtype=Float)
     else:
         div = checkArray1D(div, kind='f', allow='i')
     return div
@@ -5252,45 +5250,6 @@ def fmtData1d(data, npl=8, sep=', ', linesep='\n', fmt=str):
         data = data.flat
     return linesep.join([sep.join(map(fmt, data[i:i+npl]))
                          for i in range(0, len(data), npl)])
-
-
-# These are retained for compatibility, but deprecated
-
-
-def trfMatrix(*args, **kargs):
-    warnings.warn("warn_trfMatrix_deprecated")
-    return trfmat(*args, **kargs)
-
-
-def vectorRotation(*args, **kargs):
-    warnings.warn("warn_vectorRotation_deprecated")
-    return rotMatrix2(*args, **kargs)
-
-
-def rotationAnglesFromMatrix(*args, **kargs):
-    warnings.warn("warn_rotationAnglesFromMatrix_deprecated")
-    return cardanAngles(*args, **kargs)
-
-
-def findIndex(*args, **kargs):
-    warnings.warn("warn_findIndex_deprecated")
-    return findFirst(*args, **kargs)
-
-
-def groupPositions(*args, **kargs):
-    warnings.warn("warn_groupPositions_deprecated")
-    return findAll(*args, **kargs)
-
-
-def vectorLength(*args, **kargs):
-    warnings.warn("warn_vectorLength_deprecated")
-    return length(*args, **kargs)
-
-
-def vectorNormalize(A):
-    warnings.warn("warn_vectorNormalize_deprecated")
-    v, ll = normalize(A, return_length=True)
-    return ll, v
 
 
 # End
