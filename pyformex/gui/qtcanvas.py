@@ -370,14 +370,11 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         Parameters
         ----------
-        w: int
-            Requested width of the image (in pixels). If <=0, automatically
-            computed from height and canvas aspect ratio, or set equal to
-            canvas width.
-        h: int
-            Requested height of the image (in pixels). If <=0, automatically
-            computed from width and canvas aspect ratio, or set equal to
-            canvas height.
+        resize: tuple of int, optional
+            A tuple (width, height) with the requested image size. If either
+            of these values is <= 0, it will be set from the other and the
+            canvas aspect ratio. If not provided or both values are <= 0,
+            the current canvas size will be used.
         remove_alpha: bool
             If True (default), the alpha channel is removed from the image.
 
@@ -437,16 +434,15 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         Parameters
         ----------
-        w: int
-            Requested width of the image (in pixels). If <=0, automatically
-            computed from height and canvas aspect ratio, or set equal to
-            canvas width.
-        h: int
-            Requested height of the image (in pixels). If <=0, automatically
-            computed from width and canvas aspect ratio, or set equal to
-            canvas height.
+        resize: tuple of int, optional
+            A tuple (width, height) with the requested image size. If either
+            of these values is <= 0, it will be set from the other and the
+            canvas aspect ratio. If not provided or both values are <= 0,
+            the current canvas size will be used.
         remove_alpha: bool
             If True (default), the alpha channel is removed from the image.
+        picking: bool
+            This argument is for internal use only.
 
         Returns
         -------
@@ -512,35 +508,39 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         return self.split_pickids(ids, obj_type=obj_type)
 
 
-    def outline(self, size=(0, 0), profile='luminance', level=0.5, bgcolor=None, nproc=None):
+    def outline(self, size=(0, 0), profile='luminance', level=0.5, bgcolor=None,
+                nproc=None):
         """Return the outline of the current rendering
 
-        Parameters:
+        Parameters
+        ----------
+        size: tuple
+             A tuple of ints (w,h) specifying the size of the image to
+             be used in outline detection. A non-positive value will be set
+             automatically from the current canvas size or aspect ratio.
+        profile: callable
+            The function to be used to translate pixel colors into a single
+            value. The default is to use the luminance of the pixel color.
+        level: float
+            The isolevel at which to construct the outline.
+        bgcolor: color_like
+            A color that is to be interpreted as background color
+            and will get a pixel value -0.5. This is currently experimental.
+        nproc: int
+            The number of processors to be used in the image processing.
+            Default is to use as many as available.
 
-        - `size`: a tuple of ints (w,h) specifying the size of the image to
-          be used in outline detection. A non-positive value will be set
-          automatically from the current canvas size or aspect ratio.
-        - `profile`: the function used to translate pixel colors into a single
-          value. The default is to use the luminance of the pixel color.
-        - `level`: isolevel at which to construct the outline.
-        - `bgcolor`: a color that is to be interpreted as background color
-          and will get a pixel value -0.5.
-        - `nproc`: number of processors to be used in the image processing.
-          Default is to use as many as available.
-
-        Returns the outline as a Formex of plexitude 2.
-
-        Note:
-
-        - 'luminance' is currently the only profile implemented.
-        - `bgcolor` is currently experimental.
+        Returns
+        -------
+        Formex:
+            The outline as a Formex of plexitude 2.
         """
         from pyformex.plugins.isosurface import isoline
         from pyformex.formex import Formex
         from pyformex.colors import luminance, RGBcolor
         self.camera.lock()
         w, h = self.saneSize(*size)
-        data = self.rgb(w, h)
+        data = self.rgb((w,h))
         shape = data.shape[:2]
 
         if bgcolor:
@@ -554,7 +554,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         else:
             data = luminance(data.reshape(-1, 3)).reshape(shape)
 
-        #print(data[:2,:2])
         rng = data.max() - data.min()
         bbox = self.bbox
         ctr = self.camera.project((bbox[0]+bbox[1])*.05)

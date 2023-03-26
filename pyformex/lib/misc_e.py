@@ -90,7 +90,7 @@ def nodalsum(val, elems, nnod):
 
     for i, elem in enumerate(elems):
         for j, node in enumerate(elem):
-            sum[node] += val[i, j]
+            sum[node] += val[i, j].reshape(nval)
             cnt[node] += 1
 
     return sum, cnt

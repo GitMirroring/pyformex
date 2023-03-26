@@ -2379,7 +2379,7 @@ def lsqCurve(Q, p, nctrl, Wq=None, D=None, I=None, Wd=None, return_param=False):
         The weigths of the ``npts`` points, where the value is non-negative.
         Where negative, a point constraint is added to force the curve
         through the point. If not specified, all weights are set equal to 1.
-    D :term:`coords_like` (nder, 3), optional
+    D: :term:`coords_like` (nder, 3), optional
         The derivatives at ``nder`` points. Note that the length of the vectors
         is significant. See Notes.
     I: :term:`array_like` int (nder,), optional
@@ -2396,9 +2396,9 @@ def lsqCurve(Q, p, nctrl, Wq=None, D=None, I=None, Wd=None, return_param=False):
     Returns
     -------
     N: NurbsCurve
-       A NurbsCurve of the specified degree and with the specified number
-       of control points, passing as close as possible to the given
-       (weighed) points and obeying any specified constraints.
+        A NurbsCurve of the specified degree and with the specified number
+        of control points, passing as close as possible to the given
+        (weighed) points and obeying any specified constraints.
     u: float array (npts, )
         Only returned if return_param=True: the parametric values where
         the input points are found on the NurbsCurve. Thus, N.pointsAt(u)

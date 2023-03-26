@@ -81,6 +81,7 @@ def normalize(x, w):
 
 def denormalize(x, w):
     """Map normalized coordinates to fit a window
+
     Parameters
     ----------
     x: :term:`array_like`

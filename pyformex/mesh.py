@@ -2594,8 +2594,8 @@ class Mesh(Geometry):
 
         Parameters
         ----------
-        ndiv: list
-            A list of divisor specifications for the parametric directions
+        *ndiv: sequence
+            A sequence of divisor specifications for the parametric directions
             of the element. There can not be more divisor specifications
             than the number of parametric directions (self.eltype.ndim).
             If there are less specifications, the last one is repeated up
@@ -2609,6 +2609,7 @@ class Mesh(Geometry):
               In order to completely fill the element, the first and last
               values in the list should be the start and end of the parameter
               range.
+
         fuse: bool, optional
             If True (default), the resulting Mesh is completely fused.
             If False, the Mesh is only fused over each individual
@@ -2620,19 +2621,19 @@ class Mesh(Geometry):
             A Mesh where each element is replaced by a number of
             smaller elements of the same type.
 
-        Note
-        ----
+        Notes
+        -----
         Some element types can not be subdivided: the non-dimensional Point
         and the complex structures Octa and Icosa.
 
         Examples
         --------
-        >>> M = Mesh(eltype='quad4').subdivide(3,2)
         >>> print(M)
         Mesh: nnodes: 12, nelems: 6, nplex: 4, level: 2, eltype: quad4
           BBox: [0.  0.  0.], [1.  1.  0.]
           Size: [1.  1.  0.]
           Length: 4.0  Area: 1.0
+        >>> M = Mesh(eltype='quad4').subdivide(3,2)
         >>> print(M.coords)
         [[0.     0.     0.    ]
          [0.3333 0.     0.    ]
@@ -2646,7 +2647,7 @@ class Mesh(Geometry):
          [0.3333 1.     0.    ]
          [0.6667 1.     0.    ]
          [1.     1.     0.    ]]
-       >>> print(M.elems)
+        >>> print(M.elems)
         [[ 0  1  5  4]
          [ 1  2  6  5]
          [ 2  3  7  6]

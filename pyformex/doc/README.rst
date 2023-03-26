@@ -94,8 +94,8 @@ The documentation is included with the pyFormex distribution. Execute the comman
 pyformex --whereami to find out where the pyformex files are
 installed. The pyformex path contains a directory doc/html with the
 full html ocumentation.
-When working with the pyFormex GUI, you can load this local documentation in your browser
-using the help menu, or view the online documentation at
+When working with the pyFormex GUI, you can load this local documentation in
+your browser using the help menu, or view the online documentation at
 http://pyformex.org/doc.
 
 To use pyFormex, you create a script that builds a structure layout and

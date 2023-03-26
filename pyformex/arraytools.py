@@ -1248,6 +1248,7 @@ def array2str(a):
 
     Examples
     --------
+    >>> np.set_string_function(array2str)
     >>> a = np.arange(5).astype(np.int8)
     >>> print(array2str(a))
     array([0, 1, 2, 3, 4])
@@ -5251,5 +5252,16 @@ def fmtData1d(data, npl=8, sep=', ', linesep='\n', fmt=str):
     return linesep.join([sep.join(map(fmt, data[i:i+npl]))
                          for i in range(0, len(data), npl)])
 
+
+# selftest
+if __name__ == "__main__":
+    import sys, os
+    sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+    import doctest
+    from lib.misc_e import nodalsum
+    np.set_printoptions(precision=4, suppress=True)
+    failures, tests = doctest.testmod(
+        optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
+    print(f"{__file__}: Tests: {tests}; Failures: {failures}")
 
 # End

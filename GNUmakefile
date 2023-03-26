@@ -186,6 +186,7 @@ bumpversion:
 # Fix version in the source files after changing RELEASE file
 version: ${PYFORMEXDIR}/__init__.py \
          ${PYFORMEXDIR}/pyformexrc \
+         ${PYFORMEXDIR}/pyformex \
 	 install.sh \
 	 setup.py \
          ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${SPHINXDIR}/Makefile \
@@ -194,11 +195,17 @@ version: ${PYFORMEXDIR}/__init__.py \
 	make showversion
 
 ${PYFORMEXDIR}/__init__.py: RELEASE
-	sed -i 's|${VERSIONSTRING}|${NEWVERSIONSTRING}|' $@
-	sed -i "/^Copyright/s|2004-....|2004-$$(date +%Y)|" $@
+	sed -i \
+	    -e 's|${VERSIONSTRING}|${NEWVERSIONSTRING}|' \
+	    -e "/^Copyright/s|2004-....|2004-$$(date +%Y)|" \
+	    -e "/^minimal_version =/s|= .*|= ${HEXVERSION}|" \
+	    $@
 
 ${PYFORMEXDIR}/pyformexrc: RELEASE
 	sed -i '/^webdoc =/s/doc-.*"/doc-${DOCVERSION}"/' $@
+
+${PYFORMEXDIR}/pyformex: RELEASE
+	sed -i '/^REQVER=/s/=.*/=${REQVER}/' $@
 
 install.sh: RELEASE
 	sed -i "s|RELEASE=.*|RELEASE=${RELEASE}|" $@

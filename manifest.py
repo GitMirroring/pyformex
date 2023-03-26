@@ -73,7 +73,7 @@ DATA_FILES = listTree(
         'sections\.json',
         'splines\.pgf',
         'supershape\.txt',
-        'teapot\.off',
+        'teapot1\.off',
         'template.py',
         'world\.jpg',
         'xtk_xdat\.gui\.js',

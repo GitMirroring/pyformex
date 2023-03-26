@@ -43,10 +43,10 @@ import logging.config
 #from getpass import getuser
 
 __prog__ = "pyformex"
-__version__ = "3.3.dev0"
+__version__ = "3.3"
 __revision__ = __version__
 __branch__ = "master"
-Copyright = 'Copyright (C) 2004-2022 Benedict Verhegghe'
+Copyright = 'Copyright (C) 2004-2023 Benedict Verhegghe'
 Url = 'http://pyformex.org'
 Description = ("pyFormex is a tool for generating, manipulating and "
                "transforming large geometrical models of 3D structures "
