@@ -42,7 +42,7 @@ import numpy as np
 from setuptools import setup, Extension
 
 # pyFormex release
-__RELEASE__ = '3.3'
+__RELEASE__ = '3.4.dev0'
 
 
 import setuptools.command.install_lib
@@ -145,12 +145,13 @@ def run_setup(options):
         #data_files=manifest.OTHER_DATA,
         classifiers=[
             'Development Status :: 4 - Beta',
+            'Development Status :: 5 - Production/Stable',
             'Environment :: Console',
             'Environment :: X11 Applications :: Qt',
             'Intended Audience :: End Users/Desktop',
             'Intended Audience :: Science/Research',
             'Intended Audience :: Education',
-            'License :: OSI Approved :: GNU General Public License (GPL)',
+            'License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)',
             'Operating System :: POSIX :: Linux',
             'Operating System :: POSIX',
             'Operating System :: OS Independent',

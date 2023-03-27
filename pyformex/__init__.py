@@ -43,7 +43,7 @@ import logging.config
 #from getpass import getuser
 
 __prog__ = "pyformex"
-__version__ = "3.3"
+__version__ = "3.4.dev0"
 __revision__ = __version__
 __branch__ = "master"
 Copyright = 'Copyright (C) 2004-2023 Benedict Verhegghe'

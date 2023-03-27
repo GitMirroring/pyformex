@@ -281,7 +281,7 @@ Start by making an official release number::
    ./publish
    make commit
 
-- Go back to your own (non-master) branch and merge the master::
+- Go back to your own (non-master) branch::
 
     git co <my-branch>
 
@@ -297,7 +297,7 @@ Create html documentation
 -------------------------
 - The documentation is no longer included in the release, but can be build
   on demand (by the user, the installer, or the package builder). The command
-  to build the docuemntation is::
+  to build the documentation is::
 
     make html
 

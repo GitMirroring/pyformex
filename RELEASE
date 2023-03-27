@@ -1,5 +1,5 @@
 # pyFormex release version
-VERSION=3.3
+VERSION=3.4
 
 # version for public documentation directory
 # TODO: this should become ${VERSION} when we have the infrastructure changes
@@ -12,7 +12,7 @@ DOCVERSION=3.0
 # Use 'make bumprelease' to increase .dev? number AFTER creating a .tar.gz.
 # Use 'make bumpversion' to increase VERSION and set a new tail in RELEASE
 # AFTER creating (and tagging) the release.
-RELEASE=${VERSION}
+RELEASE=${VERSION}.dev0
 
 # Lowest accepted Python version: these two should match
 REQVER=3.8.0
