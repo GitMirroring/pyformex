@@ -38,8 +38,6 @@ Note
     of pyFormex without changes.
 
 """
-import warnings
-
 import numpy as np
 
 # NOTE: this overrides the Python builtin function abs. This is no
@@ -917,8 +915,6 @@ def multiplex(a, n, axis, warn=True):
       [3 4 5]]]
 
     """
-    if warn and axis < 0:
-        warnings.warn('warn_multiplex_changed')
     return np.expand_dims(a, axis).repeat(n, axis=axis)
 
 
@@ -3236,148 +3232,6 @@ def multiplicity(a):
     return mult, bins
 
 
-def subsets(a):
-    """Split an array of integers into subsets.
-
-    The subsets of an integer array are sets of elements
-    with the same value.
-
-    Parameters
-    ----------
-    a: int :term:`array_like`, 1-dim
-        Array with integer values to be split in subsets
-
-    Returns
-    -------
-    val: array of ints
-        The unique values in ``a``, sorted in increasing order.
-    ind: :class:`varray.Varray`
-        The Varray has the same number of rows as the number of values in
-        ``ind``. Each row contains the indices in a of the elements with
-        the corresponding value in ``val``.
-
-    Examples
-    --------
-    >>> A = [0,1,4,3,1,4,3,4,3,3]
-    >>> val,ind = subsets(A)
-    >>> print(val)
-    [0 1 3 4]
-    >>> print(ind)
-    Varray (4, (1, 4))
-      [0]
-      [1 4]
-      [3 6 8 9]
-      [2 5 7]
-    <BLANKLINE>
-
-    The inverse of ``ind`` can be used to restore A from val.
-
-    >>> inv = ind.inverse().data
-    >>> print(inv)
-    [0 1 3 2 1 3 2 3 2 2]
-    >>> (val[inv] == A).all()
-    True
-    """
-    from pyformex.varray import Varray
-    a = checkArray(a, ndim=1, kind='i')
-    val = np.unique(a)
-    ind = Varray([where_1d(a==v) for v in val])
-    return val, ind
-
-
-def sortSubsets(a, w=None):
-    """Sort subsets of an integer array a.
-
-    Subsets of an array are the sets of elements with equal values.
-    By default the subsets are sorted according to decreasing number
-    of elements in the set, or if a weight for each element is provided,
-    according to decreasing sum of weights in the set.
-
-    Parameters
-    ----------
-    a: 1-dim int :term:`array_like`
-        Input array containing non-negative integer sets to be sorted.
-    w: 1-dim int or float :term:`array_like`, optional
-        If provided, it should have the same length as a. Each element of a
-        will be attributed the corresponding weight.
-        Specifying no weigth is equivalent to giving all elements the same
-        weight.
-
-    Returns
-    -------
-    : int array
-        Array with same size as a, specifying for each element of a
-        the index of its subset in the sorted list of subsets.
-
-    Examples
-    --------
-    >>> sortSubsets([0,1,3,2,1,3,2,3,2,2])
-    array([3, 2, 1, 0, 2, 1, 0, 1, 0, 0])
-    >>> sortSubsets([0,1,4,3,1,4,3,4,3,3])
-    array([3, 2, 1, 0, 2, 1, 0, 1, 0, 0])
-    >>> sortSubsets([0,1,4,3,1,4,3,4,3,3],w=[9,8,7,6,5,4,3,2,1,0])
-    array([3, 1, 0, 2, 1, 0, 2, 0, 2, 2])
-
-    """
-    a = checkArray(a, ndim=1, kind='i')
-    # Make sure we have unique numbers
-    a = inverseUniqueIndex(renumberIndex(a))[a]
-    if w is None:
-        h, u = multiplicity(a)
-    else:
-        w = checkArray(w, shape=a.shape, kind='f', allow='i')
-        u = np.unique(a)
-        h = [w[a==j].sum() for j in u]
-    srt = np.argsort(h)[::-1]
-    inv = inverseUniqueIndex(srt)
-    return inv[a]
-
-
-def collectOnLength(items, return_index=False):
-    """Separate items in a list according to their length.
-
-    The length of all items in the list are determined and
-    the items are put in separate lists according to their length.
-
-    Parameters
-    ----------
-    items: list
-         A list of any items that can be accepted
-         as parameter of the len() function.
-    return_index: bool
-         If True, also return an index with the positions of the equal
-         length items in the original iterable.
-
-    Returns
-    -------
-    col: dict
-        A dict whose keys are the item lengths and values are lists of
-        items with this length.
-    ind: dict, optional
-        A dict with the same keys as ``col``, and the values being a
-        list of indices in the list where the corresponding item
-        of ``col`` appeared.
-
-    Examples
-    --------
-    >>> collectOnLength(['a','bc','defg','hi','j','kl'])
-    {1: ['a', 'j'], 2: ['bc', 'hi', 'kl'], 4: ['defg']}
-    >>> collectOnLength(['a','bc','defg','hi','j','kl'],return_index=True)[1]
-    {1: [0, 4], 2: [1, 3, 5], 4: [2]}
-    """
-    val, ind = subsets([len(e) for e in items])
-    col = {}
-    index = {}
-    for v, i in zip(val, ind):
-        col[v] = [items[j] for j in i]
-        if return_index:
-            index[v] = i.tolist()
-    if return_index:
-        return col, index
-    else:
-        return col
-
-
 def binsum(val, vbin, nbins=None):
     """Sum values in separate bins
 
@@ -3661,6 +3515,211 @@ def findEqualRows(a, permutations='', return_perm=False):
         return ind, ok
 
 
+def argNearestValue(values, target):
+    """Return the index of the item nearest to target.
+
+    Find in a list of floats the position of the value nearest to
+    the target value.
+
+    Parameters
+    ----------
+    values: list
+        List of float values.
+    target: float
+        Target value to look up in list.
+
+    Returns
+    -------
+    :int
+        The index in `values` of the float value that is closest
+        to `target`.
+
+    See Also
+    --------
+    nearestValue
+
+    Examples
+    --------
+    >>> argNearestValue([0.1,0.5,0.9],0.7)
+    1
+    """
+    v = np.array(values).ravel()
+    c = v - target
+    return np.argmin(c*c)
+
+
+def nearestValue(values, target):
+    """Return the float nearest to target.
+
+    Find in a list of floats the value that is closest to
+    the target value.
+
+    Parameters
+    ----------
+    values: list
+        List of float values.
+    target: float
+        Target value to look up in list.
+
+    Returns
+    -------
+    :float
+        The value from the list that is closest to `target`.
+
+    See Also
+    --------
+    argNearestValue
+
+    Examples
+    --------
+    >>> nearestValue([0.1,0.5,0.9],0.7)
+    0.5
+    """
+    return values[argNearestValue(values, target)]
+
+
+def subsets(a):
+    """Split an array of integers into subsets.
+
+    The subsets of an integer array are sets of elements
+    with the same value.
+
+    Parameters
+    ----------
+    a: int :term:`array_like`, 1-dim
+        Array with integer values to be split in subsets
+
+    Returns
+    -------
+    val: array of ints
+        The unique values in ``a``, sorted in increasing order.
+    ind: :class:`varray.Varray`
+        The Varray has the same number of rows as the number of values in
+        ``ind``. Each row contains the indices in a of the elements with
+        the corresponding value in ``val``.
+
+    Examples
+    --------
+    >>> A = [0,1,4,3,1,4,3,4,3,3]
+    >>> val,ind = subsets(A)
+    >>> print(val)
+    [0 1 3 4]
+    >>> print(ind)
+    Varray (nrows=4, width=1..4)
+      [0]
+      [1 4]
+      [3 6 8 9]
+      [2 5 7]
+    <BLANKLINE>
+
+    The inverse of ``ind`` can be used to restore A from val.
+
+    >>> inv = ind.inverse().data
+    >>> print(inv)
+    [0 1 3 2 1 3 2 3 2 2]
+    >>> (val[inv] == A).all()
+    True
+    """
+    from .varray import Varray
+    a = checkArray(a, ndim=1, kind='i')
+    val = np.unique(a)
+    ind = Varray([where_1d(a==v) for v in val])
+    return val, ind
+
+
+def sortSubsets(a, w=None):
+    """Sort subsets of an integer array a.
+
+    Subsets of an array are the sets of elements with equal values.
+    By default the subsets are sorted according to decreasing number
+    of elements in the set, or if a weight for each element is provided,
+    according to decreasing sum of weights in the set.
+
+    Parameters
+    ----------
+    a: 1-dim int :term:`array_like`
+        Input array containing non-negative integer sets to be sorted.
+    w: 1-dim int or float :term:`array_like`, optional
+        If provided, it should have the same length as a. Each element of a
+        will be attributed the corresponding weight.
+        Specifying no weigth is equivalent to giving all elements the same
+        weight.
+
+    Returns
+    -------
+    : int array
+        Array with same size as a, specifying for each element of a
+        the index of its subset in the sorted list of subsets.
+
+    Examples
+    --------
+    >>> sortSubsets([0,1,3,2,1,3,2,3,2,2])
+    array([3, 2, 1, 0, 2, 1, 0, 1, 0, 0])
+    >>> sortSubsets([0,1,4,3,1,4,3,4,3,3])
+    array([3, 2, 1, 0, 2, 1, 0, 1, 0, 0])
+    >>> sortSubsets([0,1,4,3,1,4,3,4,3,3],w=[9,8,7,6,5,4,3,2,1,0])
+    array([3, 1, 0, 2, 1, 0, 2, 0, 2, 2])
+
+    """
+    a = checkArray(a, ndim=1, kind='i')
+    # Make sure we have unique numbers
+    a = inverseUniqueIndex(renumberIndex(a))[a]
+    if w is None:
+        h, u = multiplicity(a)
+    else:
+        w = checkArray(w, shape=a.shape, kind='f', allow='i')
+        u = np.unique(a)
+        h = [w[a==j].sum() for j in u]
+    srt = np.argsort(h)[::-1]
+    inv = inverseUniqueIndex(srt)
+    return inv[a]
+
+
+def collectOnLength(items, return_index=False):
+    """Separate items in a list according to their length.
+
+    The length of all items in the list are determined and
+    the items are put in separate lists according to their length.
+
+    Parameters
+    ----------
+    items: list
+         A list of any items that can be accepted
+         as parameter of the len() function.
+    return_index: bool
+         If True, also return an index with the positions of the equal
+         length items in the original iterable.
+
+    Returns
+    -------
+    col: dict
+        A dict whose keys are the item lengths and values are lists of
+        items with this length.
+    ind: dict, optional
+        A dict with the same keys as ``col``, and the values being a
+        list of indices in the list where the corresponding item
+        of ``col`` appeared.
+
+    Examples
+    --------
+    >>> collectOnLength(['a','bc','defg','hi','j','kl'])
+    {1: ['a', 'j'], 2: ['bc', 'hi', 'kl'], 4: ['defg']}
+    >>> collectOnLength(['a','bc','defg','hi','j','kl'],return_index=True)[1]
+    {1: [0, 4], 2: [1, 3, 5], 4: [2]}
+    """
+    val, ind = subsets([len(e) for e in items])
+    col = {}
+    index = {}
+    for v, i in zip(val, ind):
+        col[v] = [items[j] for j in i]
+        if return_index:
+            index[v] = i.tolist()
+    if return_index:
+        return col, index
+    else:
+        return col
+
+
 def equalRows(a, permutations='none'):
     """Return equal rows in a 2-dim array.
 
@@ -3702,9 +3761,9 @@ def equalRows(a, permutations='none'):
     >>> equalRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations='roll')
     Varray([[0, 2, 3], [1]])
     """
-    from pyformex import varray
+    from .varray import Varray
     ind, ok = findEqualRows(a, permutations=permutations)
-    return varray.Varray(ind, where_1d(ok))
+    return Varray(ind, where_1d(ok))
 
 
 def uniqueRows(a, permutations='none'):
@@ -3793,69 +3852,6 @@ def uniqueRowsIndex(a, permutations='none'):
     return Va.col(0), Va.inverse().data
 
 
-def argNearestValue(values, target):
-    """Return the index of the item nearest to target.
-
-    Find in a list of floats the position of the value nearest to
-    the target value.
-
-    Parameters
-    ----------
-    values: list
-        List of float values.
-    target: float
-        Target value to look up in list.
-
-    Returns
-    -------
-    :int
-        The index in `values` of the float value that is closest
-        to `target`.
-
-    See Also
-    --------
-    nearestValue
-
-    Examples
-    --------
-    >>> argNearestValue([0.1,0.5,0.9],0.7)
-    1
-    """
-    v = np.array(values).ravel()
-    c = v - target
-    return np.argmin(c*c)
-
-
-def nearestValue(values, target):
-    """Return the float nearest to target.
-
-    Find in a list of floats the value that is closest to
-    the target value.
-
-    Parameters
-    ----------
-    values: list
-        List of float values.
-    target: float
-        Target value to look up in list.
-
-    Returns
-    -------
-    :float
-        The value from the list that is closest to `target`.
-
-    See Also
-    --------
-    argNearestValue
-
-    Examples
-    --------
-    >>> nearestValue([0.1,0.5,0.9],0.7)
-    0.5
-    """
-    return values[argNearestValue(values, target)]
-
-
 def inverseIndex(a, sort=True):
     """Create the inverse of a 2D-index array.
 
@@ -3912,8 +3908,8 @@ def inverseIndex(a, sort=True):
     >>> (inverseIndex(inv) == A).all()
     True
     """
-    from pyformex import varray
-    return varray.Varray(a).inverse(sort=sort).toArray()
+    from .varray import Varray
+    return Varray(a).inverse(sort=sort).toArray()
 
 
 def findFirst(target, values):
@@ -3956,10 +3952,10 @@ def findFirst(target, values):
     >>> (A[ind[ind>=0]] == B[ind>=0]).all()
     True
     """
-    from pyformex import varray
+    from .varray import Varray
     target = checkArray1D(target, kind='i', allow='u').reshape(-1, 1)
     values = checkArray1D(values, kind='i', allow='u')
-    inv = varray.Varray(target).inverse(sort=True)
+    inv = Varray(target).inverse(sort=True)
     return np.array([inv[i][0]
                      if i >= 0 and i < inv.nrows and len(inv[i]) > 0 else -1
                      for i in values])
@@ -4545,36 +4541,36 @@ def histogram2(a, bins, range=None):
 
     Example
     -------
-    >>> hist,ind,bins = histogram2([1,2,3,4,3,2,3,1],[1,2,3,4,5])
+    >>> hist, ind, bins = histogram2([1,2,3,4,3,2,3,1],[1,2,3,4,5])
     >>> print(hist)
     [2 2 3 1]
     >>> print(ind)
-    Varray (4, (1, 3))
+    Varray (nrows=4, width=1..3)
       [0 7]
       [1 5]
       [2 4 6]
       [3]
     >>> print(bins)
     [1 2 3 4 5]
-    >>> hist,bins = np.histogram([[1,2,3,4],[3,2,3,1]],5)
+    >>> hist, bins = np.histogram([[1,2,3,4],[3,2,3,1]],5)
     >>> print(hist)
     [2 2 0 3 1]
     >>> print(bins)
     [1.  1.6 2.2 2.8 3.4 4. ]
-    >>> hist,ind,bins = histogram2([1,2,3,4,3,2,3,1],5)
+    >>> hist, ind, bins = histogram2([1,2,3,4,3,2,3,1],5)
     >>> print(hist)
     [2 2 0 3 1]
     >>> print(bins)
     [1.  1.6 2.2 2.8 3.4 4. ]
     >>> print(ind)
-    Varray (5, (0, 3))
+    Varray (nrows=5, width=0..3)
       [0 7]
       [1 5]
       []
       [2 4 6]
       [3]
     """
-    from pyformex.varray import Varray
+    from .varray import Varray
     a = np.asarray(a)
     bins = np.histogram_bin_edges(a, bins, range)
     bins[-1] = np.nextafter(bins[-1], bins[-1]+0.5)
@@ -5116,6 +5112,8 @@ def gridpoints(seed0, seed1=None, seed2=None):
     return pts.reshape(-1, sh).squeeze()
 
 
+
+
 def nodalSum(val, elems, nnod=-1):
     """Compute the nodal sum of values defined on element nodes.
 
@@ -5160,7 +5158,28 @@ def nodalSum(val, elems, nnod=-1):
     [2 2 2 2 4]
 
     """
-    from pyformex.lib import misc
+    try:
+        from pyformex.lib.misc import nodalsum
+    except ImportError:
+        # Could not import nodalsum form pyformex.lib
+        # So we define a replacement here
+        def nodalsum(val, elems, nnod):
+            """Python emulation of nodalsum from pyformex.lib.misc_c."""
+            if nnod < 0:
+                nnod = elems.max() + 1
+
+            # create return arrays
+            nval = val.shape[2]
+            sum = np.zeros((nnod, nval), dtype=np.float32)
+            cnt = np.zeros((nnod,), dtype=np.int32)
+
+            for i, elem in enumerate(elems):
+                for j, node in enumerate(elem):
+                    sum[node] += val[i, j].reshape(nval)
+                    cnt[node] += 1
+
+            return sum, cnt
+
     if val.ndim != 3:
         val = val.reshape(val.shape+(1,))
     if val.shape[1] == 1:
@@ -5170,7 +5189,7 @@ def nodalSum(val, elems, nnod=-1):
                            f"({val.shape[:2]}) do not match")
     val = val.astype(Float)
     elems = elems.astype(Int)
-    return misc.nodalsum(val, elems, nnod)
+    return nodalsum(val, elems, nnod)
 
 
 def nodalAvg(val, elems, nnod=-1):
@@ -5258,7 +5277,6 @@ if __name__ == "__main__":
     import sys, os
     sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
     import doctest
-    from lib.misc_e import nodalsum
     np.set_printoptions(precision=4, suppress=True)
     failures, tests = doctest.testmod(
         optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)

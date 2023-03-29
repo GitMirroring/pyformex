@@ -140,8 +140,8 @@ class Dict(defaultdict):
     - ``Dict(callable)``: an empty Dict with callable as default_factory
     - ``Dict(noncallable)``: a Dict without default_factory initialized with
       data fron noncallable (e.g. a dict or a sequence of tuples)
-    - ``Dict(callable,noncallable)``: a Dict with callable as default_factory
-      and initialized with data fron noncallable.
+    - ``Dict(callable, noncallable)``: a Dict with callable as default_factory
+      and initialized with data from noncallable.
 
     And since a Dict is callable, but a dict is not, Dict(some_dict) will
     initialize the data in the Dict, while Dict(some_Dict) will use
@@ -408,9 +408,8 @@ class CDict(Dict):
 
 returnNone = Dict.returnNone
 
-
-def __newobj__(cls, *args):
-    return cls.__new__(cls, *args)
+# def __newobj__(cls, *args):
+#     return cls.__new__(cls, *args)
 
 
 if __name__ == "__main__":
