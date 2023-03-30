@@ -32,17 +32,32 @@ To uninstall pyFormex: pyformex --remove
 """
 import os
 import sys
-
-# Detect platform
-if sys.version_info < (3, 7):
-    raise RuntimeError("Python version is %s.%s but pyFormex requires "
-                       ">= 3.7." % sys.version_info[:2])
-
 import numpy as np
 from setuptools import setup, Extension
 
 # pyFormex release
-__RELEASE__ = '3.4.dev0'
+RELEASE = '3.4.dev0'
+
+
+def major(v):
+    """Return the major component of version"""
+    return v >> 24
+
+def minor(v):
+    """Return the minor component of version"""
+    return (v & 0x00FF0000) >> 16
+
+def human_version(v):
+    """Return the human readable string for version"""
+    return f"{major(v)}.{minor(v)}"
+
+# Required Python version
+REQVERSION = 0x03080000  
+if sys.hexversion < REQVERSION:
+    ver = human_version(sys.hexversion)
+    reqver = human_version(REQVERSION)
+    raise RuntimeError(f"Your Python version is {ver} "
+                       f"but pyFormex requires >= {reqver}")
 
 
 import setuptools.command.install_lib
@@ -51,7 +66,7 @@ class install_lib(_install_lib):
     def finalize_options(self):
         print(f"INSTALL_DIR = {self.install_dir}")
         _install_lib.finalize_options(self)
-        self.install_dir = os.path.join(self.install_dir,'pyformex-' + __RELEASE__)
+        self.install_dir = os.path.join(self.install_dir,'pyformex-' + RELEASE)
         print(f"INSTALL_DIR = {self.install_dir}")
 
 
@@ -112,14 +127,14 @@ def run_setup(options):
         #use_scm_version=True,
         #setup_requires=['setuptools_scm'],
         name='pyformex',
-        version=__RELEASE__,
+        version=RELEASE,
         description='Python framework to create, transform, manipulate and render 3D geometry',
         long_description=long_description,
         author='Benedict Verhegghe',
         author_email='bverheg@gmail.com',
         url='http://pyformex.org',
-        download_url='http://download.savannah.gnu.org/releases/pyformex/pyformex-%s.tar.gz' % __RELEASE__,
-        license='GNU General Public License (GPL)',
+        download_url='http://download.savannah.gnu.org/releases/pyformex/pyformex-%s.tar.gz' % RELEASE,
+        license='GNU General Public License v3 or later (GPLv3+)',
         packages=[
             'pyformex',
             'pyformex.gui',
@@ -139,7 +154,7 @@ def run_setup(options):
         # scripts=['pyformex/pyformex'],
         # entry_points = {
         #     'console_scripts': [
-        #         f'pyformex-{__RELEASE__}=pyformex.main:run'
+        #         f'pyformex-{RELEASE}=pyformex.main:run'
         #     ],
         # },
         #data_files=manifest.OTHER_DATA,
@@ -168,46 +183,6 @@ def run_setup(options):
     )
 
 
-# Detect some --no-??? options
-options = {
-    'accel': True,
-    'sphinx': True,
-    }
-for opt in options:
-    try:
-        i = sys.argv.index(f'--no-{opt}')
-        del(sys.argv[i])
-        options[opt] = False
-    except ValueError:
-        pass
-
-msgs = []
-
-if options['sphinx']:
-    try:
-        import sphinx
-    except ImportError:
-        msgs.append("""\
-Sphinx is missing, so I can't compile the local html documentation.
-You should install the package python3-sphinx.
-Or you can setup pyFormex without local docs, using the command:
-    python setup.py build --no-sphinx""")
-
-if msgs:
-    print_msgs(msgs)
-    sys.exit()
-
-try:
-    run_setup(options)
-except Exception as e:
-    msgs.append(e)
-    if options['accel']:
-        msgs.append("""\
-If the installation failed because the acceleration libraries could
-not be compiled, you may try installing without them:
-    python setup.py build --no-accel""")
-
-if msgs:
-    print_msgs(msgs)
+run_setup(options={'accel': True})
 
 # End

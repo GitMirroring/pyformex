@@ -542,7 +542,7 @@ def run(args=[]):  # noqa: C901
     ## Check required modules ##
     software.Module.has('numpy', fatal=True)
     # minimal supported numpy version
-    software.Module.require('numpy', '>=1.16')  # recommended is 1.19
+    software.Module.require('numpy', pf._numpy_version)
     import numpy
     numpy.set_printoptions(**pf.cfg['numpy/printoptions'])
 

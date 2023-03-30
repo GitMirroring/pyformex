@@ -46,6 +46,10 @@ from pyformex import process
 # We however also want to treat version numbers of a bunch of non-Python
 # packages, which may not follow Python's versioning style.
 
+class RequirementError(Exception):
+    pass
+
+
 class Version:
     """Abstract base class for version numbering classes.  Just provides
     constructor (__init__) and reproducer (__repr__), because those
@@ -213,11 +217,11 @@ class Software():
     >>> Software.require('numpy')
     >>> Software.has('foo')
     Traceback (most recent call last):
-    ValueError: foo is not a registered Software
+    pyformex.software.RequirementError: foo is not a registered Software
     >>> foo = Software('foo')
     >>> Software.require('foo')
     Traceback (most recent call last):
-    ValueError: Required Software 'foo' (foo) not found
+    pyformex.software.RequirementError: Required Software 'foo' (foo) not found
     >>> Software.print_all()
       numpy (detected)
       foo (** Not Found **)
@@ -357,7 +361,7 @@ class Software():
         The optional argument check==True forces a new detection.
         """
         if name not in clas.register:
-            raise ValueError(f"{name} is not a registered {clas.__name__}")
+            raise RequirementError(f"{name} is not a registered {clas.__name__}")
         if check or clas.register[name].version is None:
             clas.register[name].detect(fatal=fatal, quiet=quiet)
         return clas.register[name].version
@@ -400,7 +404,7 @@ class Software():
     Probably it is not installed on your system.
     """
             pf.error(errmsg)
-            raise ValueError(f"Required {clas.__name__} '{name}' ({realname}) not found")
+            raise RequirementError(f"Required {clas.__name__} '{name}' ({realname}) not found")
 
         else:
             if version is not None:
@@ -414,7 +418,7 @@ class Software():
     However, the required version for that software could not be found.
     """
                     pf.error(errmsg)
-                    raise ValueError(
+                    raise RequirementError(
                         f"Required version ({version}) of {clas.__name__} "
                         f"'{name}' ({realname}) not found")
 
@@ -474,16 +478,16 @@ class Module(Software):
       pil (** Not Found **)
     >>> Module.has('foo')
     Traceback (most recent call last):
-    ValueError: foo is not a registered Module
+    pyformex.software.RequirementError: foo is not a registered Module
     >>> Module.require('foo')
     Traceback (most recent call last):
-    ValueError: foo is not a registered Module
+    pyformex.software.RequirementError: foo is not a registered Module
     >>> foo = Module('foo','FooBar')
     >>> Module.has('foo')
     ''
     >>> Module.require('foo')
     Traceback (most recent call last):
-    ValueError: Required Module 'foo' (FooBar) not found
+    pyformex.software.RequirementError: Required Module 'foo' (FooBar) not found
 
     Now fake a detection of Module 'foo'
 
@@ -494,7 +498,7 @@ class Module(Software):
     >>> Module.require('foo','>= 1.1.7')
     >>> Module.require('foo','>= 1.3.0')
     Traceback (most recent call last):
-    ValueError: Required version (>= 1.3.0) of Module 'foo' (FooBar) not found
+    pyformex.software.RequirementError: Required version (>= 1.3.0) of Module 'foo' (FooBar) not found
 
     """
 

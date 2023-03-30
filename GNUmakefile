@@ -198,20 +198,26 @@ ${PYFORMEXDIR}/__init__.py: RELEASE
 	sed -i \
 	    -e 's|${VERSIONSTRING}|${NEWVERSIONSTRING}|' \
 	    -e "/^Copyright/s|2004-....|2004-$$(date +%Y)|" \
-	    -e "/^minimal_version =/s|= .*|= ${HEXVERSION}|" \
+	    -e "/^_minimal_version =/s|=.*|= ${MINVERSION}|" \
+	    -e "/^_target_version =/s|=.*|= ${TGTVERSION}|" \
+	    -e "/^_numpy_version =/s|=.*|= ${NUMPYVERSION}|" \
 	    $@
 
 ${PYFORMEXDIR}/pyformexrc: RELEASE
 	sed -i '/^webdoc =/s/doc-.*"/doc-${DOCVERSION}"/' $@
 
 ${PYFORMEXDIR}/pyformex: RELEASE
-	sed -i '/^REQVER=/s/=.*/=${REQVER}/' $@
+	REQVER=$(shell python3 -c "from pyformex import human_version; print(human_version(${MINVERSION}))"); \
+	sed -i "/^REQVER=/s|=.*|=$${REQVER}|" $@
 
 install.sh: RELEASE
 	sed -i "s|RELEASE=.*|RELEASE=${RELEASE}|" $@
 
 setup.py: RELEASE
-	sed -i "s|__RELEASE__ = '.*'|__RELEASE__ = '${RELEASE}'|" $@
+	sed -i \
+	    -e "/^RELEASE =/s|=.*|= '${RELEASE}'|" \
+	    -e "/^REQVERSION =/s|=.*|= ${MINVERSION}|" \
+	    $@
 
 ${SPHINXDIR}/Makefile: RELEASE
 	sed -i "s|^DOCVERSION =.*|DOCVERSION = ${DOCVERSION}|" $@
@@ -442,7 +448,7 @@ testall:
 # Create the C accelerated libraries in 'G' installtype
 lib3:
 	rm -f pyformex/lib/_clust.cpp
-	${PYTHON} setup.py build_ext --no-sphinx
+	${PYTHON} setup.py build_ext
 	find build -name '*.so' -exec mv {} pyformex/lib \;
 	#rm -rf build
 

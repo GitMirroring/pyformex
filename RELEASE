@@ -15,5 +15,8 @@ DOCVERSION=3.0
 RELEASE=${VERSION}.dev0
 
 # Lowest accepted Python version: these two should match
-REQVER=3.8.0
-HEXVERSION=0x03080000
+MINVERSION=0x03080000  # Minimal Python version
+TGTVERSION=0x03090000  # Targeted Python version
+
+# Requirements for NumPy version
+NUMPYVERSION='>=1.16'   # Recommended 1.19

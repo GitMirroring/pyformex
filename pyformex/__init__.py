@@ -92,10 +92,9 @@ class ImplementationError(FatalError):
 
 # intended Python version
 # We only support 3.8+ because we use self documenting f-strings
-minimal_version = 0x03080000
-target_version = 0x03090000
-future_version = 0x030A0000
-
+_minimal_version = 0x03080000  
+_target_version = 0x03090000  
+_numpy_version = '>=1.16'   
 
 def major(v):
     """Return the major component of version"""
@@ -112,19 +111,19 @@ def human_version(v):
     return f"{major(v)}.{minor(v)}"
 
 
-if sys.hexversion < minimal_version:
+if sys.hexversion < _minimal_version:
     # Older than minimal
     y = human_version(sys.hexversion)
-    m = human_version(minimal_version)
+    m = human_version(_minimal_version)
     raise RequirementsError(f"""
 Your Python version is {y}, but pyFormex requires Python >= {m}.
 We advice you to upgrade your Python version.
 """)
 
-if sys.hexversion & 0xFFFF0000 > target_version:
+if sys.hexversion & 0xFFFF0000 > _target_version:
     # Major,minor newer than target:
     y = human_version(sys.hexversion)
-    t = human_version(target_version)
+    t = human_version(_target_version)
     startup_warnings.append(f"""
 Your Python version is {y}, but pyFormex has only been tested
 with Python <= {t}. We expect pyFormex to run correctly with
