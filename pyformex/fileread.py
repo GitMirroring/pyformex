@@ -126,7 +126,7 @@ def readOFF(filename):
      [1. 1. 0.]
      [0. 1. 0.]]
     >>> print(poly.elems)
-    Varray (2, (3, 3))
+    Varray (nrows=2, width=3..3)
       [0 1 2]
       [2 3 0]
 
@@ -239,7 +239,7 @@ def readOBJ(filename):
      [1.  1.  0.]
      [0.  1.  0.]]
     >>> print(poly.elems)
-    Varray (1, (4, 4))
+    Varray (nrows=1, width=4..4)
       [0 1 2 3]
     """
     from pyformex.polygons import Polygons
@@ -332,7 +332,7 @@ def readPLY(filename, check=True):
      [1.  1.  0.]
      [0.  1.  0.]]
     >>> print(poly.elems)
-    Varray (1, (4, 4))
+    Varray (nrows=1, width=4..4)
       [0 1 2 3]
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writePLY(f, M, binary=True)
@@ -347,7 +347,7 @@ def readPLY(filename, check=True):
      [1. 1. 0.]
      [0. 1. 0.]]
     >>> print(P.elems)
-    Varray (2, (3, 3))
+    Varray (nrows=2, width=3..3)
       [0 1 2]
       [2 3 0]
     """

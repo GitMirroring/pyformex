@@ -152,7 +152,7 @@ class Varray():
     Show info about the Varray
 
     >>> print(Va.nrows, Va.width, Va.shape)
-    4 1..3 (4, 3)
+    4 (1, 3) (4, 3)
     >>> print(Va.size, Va.lengths)
     8 [1 2 3 2]
 
@@ -304,6 +304,11 @@ class Varray():
 
     @property
     def width(self):
+        """A tuple with the minimum and maximum width"""
+        return self.minwidth, self.maxwidth
+
+    @property
+    def strwidth(self):
         """A string with the mainimum and maximum row length"""
         return f"{self.minwidth}..{self.maxwidth}"
 
@@ -921,7 +926,7 @@ class Varray():
     def __str__(self):
         """Nicely print the Varray"""
         s = [f"{self.__class__.__name__} "
-             f"(nrows={self.nrows}, width={self.width})"]
+             f"(nrows={self.nrows}, width={self.strwidth})"]
         s.extend([str(row) for row in self])
         return '\n  '.join(s) + '\n'
 

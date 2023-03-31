@@ -217,7 +217,7 @@ def writeOFF(fn, coords, faces=None, *, name=None,
      [1. 1. 0.]
      [0. 1. 0.]]
     >>> print(P.elems)
-    Varray (3, (3, 4))
+    Varray (nrows=3, width=3..4)
       [0 1 4 5]
       [4 1 2]
       [2 3 4]
@@ -323,7 +323,7 @@ def writeOBJ(fn, coords, faces=None, *, edges=None, points=None,
      [1. 1. 0.]
      [0. 1. 0.]]
     >>> print(P.elems)
-    Varray (3, (3, 4))
+    Varray (nrows=3, width=3..4)
       [0 1 4 5]
       [4 1 2]
       [2 3 4]
@@ -444,7 +444,7 @@ def writePLY(fn, coords, faces=None, *, edges=None,
      [1. 1. 0.]
      [0. 1. 0.]]
     >>> print(P.elems)
-    Varray (3, (3, 4))
+    Varray (nrows=3, width=3..4)
       [0 1 4 5]
       [4 1 2]
       [2 3 4]

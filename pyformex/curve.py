@@ -3373,11 +3373,11 @@ class Contour(Curve):
      [1. 0. 0.]
      [1. 1. 0.]
      [0. 1. 0.]]
-    Strokes: Varray (2, (2, 4))
+    Strokes: Varray (nrows=2, width=2..4)
       [0 1]
       [1 2 3 0]
     >>> print(C.elems)
-    Varray (2, (2, 4))
+    Varray (nrows=2, width=2..4)
       [0 1]
       [1 2 3 0]
     >>> print(C.nparts)
@@ -3396,7 +3396,7 @@ class Contour(Curve):
      [1. 0. 0.]
      [1. 1. 0.]
      [0. 1. 0.]]
-      Strokes: Varray (1, (4, 4))
+      Strokes: Varray (nrows=1, width=4..4)
       [1 2 3 0]
     """
     def __init__(self, coords, elems):
