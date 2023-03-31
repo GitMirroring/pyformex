@@ -1405,19 +1405,6 @@ def rreplace(source, old, new, count=1):
     return source.__class__(new.join(source.rsplit(old, count)))
 
 
-def to_str(s):
-    """Silently convert bytes to str.
-
-    The input is either str or bytes. The output is always str.
-    """
-    if isinstance(s, str):
-        return s
-    elif isinstance(s, bytes):
-        return bytes.decode(s)
-    else:
-        raise ValueError("Input should be str or bytes")
-
-
 def strNorm(s):
     """Normalize a string.
 
@@ -1436,12 +1423,12 @@ _punct_re = re.compile(r'[\t !"#$%&\'()*\-/<=>?@\[\\\]^_`{|},.:]+')
 def slugify(text, delim='-'):
     """Convert a string into a URL-ready readable ascii text.
 
-    Example:
+    Examples
+    --------
     >>> slugify("http://example.com/blog/[Some] _ Article's Title--")
     'http-example-com-blog-some-article-s-title'
     >>> slugify("&MenuItem")
     'menuitem'
-
     """
     import unicodedata
     text = str(text)
@@ -1449,8 +1436,7 @@ def slugify(text, delim='-'):
     for word in _punct_re.split(text.lower()):
         word = unicodedata.normalize('NFKD', word).encode('ascii', 'ignore')
         if word:
-            word = to_str(word)
-            result.append(word)
+            result.append(bytes.decode(word))
     return delim.join(result)
 
 ###################### ReST conversion ###################
