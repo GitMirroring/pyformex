@@ -311,8 +311,13 @@ def run_doctest(modules):
 
     # Remove modules that we can not test:
     todo = [m for m in todo if 'vtk' not in m]
+
+    # Remove plugins.mesh_io if we do not have meshio
     if not software.Module.has('meshio'):
-        todo.remove('meshio')
+        m = 'plugins.mesh_io'
+        if m in todo:
+            todo.remove(m)
+
 
     pf.debug(f"Final list of modules to test: {todo}", pf.DEBUG.DOCTEST)
     # Now perform the tests

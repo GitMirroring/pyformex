@@ -31,7 +31,7 @@ import os
 import re
 import tempfile
 
-from pyformex.path import Path
+from .path import Path
 
 
 ####################################################################
