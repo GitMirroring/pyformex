@@ -1343,7 +1343,7 @@ static struct PyModuleDef moduledef = {
   NULL
 };
 
-PyObject *PyInit_misc_c(void)
+PyMODINIT_FUNC PyInit_misc_c(void)
 {
   PyObject* m;
   m = PyModule_Create(&moduledef);

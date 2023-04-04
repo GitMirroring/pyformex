@@ -309,7 +309,7 @@ def inside(surf, pts, atol='auto', multi=True, keep=False):
             ins[i, ok] = True
     else:
         tasks = [(gtsinside, (surf, pts.coords, i)) for i in range(3)]
-        ind = multitask(tasks, 3, _async=True)
+        ind = multitask(tasks, 3)
         for i in range(3):
             ins[i, ind[i]] = True
 

@@ -92,9 +92,9 @@ class ImplementationError(FatalError):
 
 # intended Python version
 # We only support 3.8+ because we use self documenting f-strings
-_minimal_version = 0x03080000  
-_target_version = 0x03090000  
-_numpy_version = '>=1.16'   
+_minimal_version = 0x03080000
+_target_version = 0x03090000
+_numpy_version = '>=1.16'
 
 def major(v):
     """Return the major component of version"""
