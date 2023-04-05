@@ -60,7 +60,7 @@ by default, but provides methods to sort them when needed.
 
 import numpy as np
 
-from . import arraytools as at
+from pyformex import arraytools as at
 
 
 class Varray():

@@ -31,7 +31,7 @@ import os
 import re
 import tempfile
 
-from .path import Path
+from pyformex.path import Path
 
 
 ####################################################################
@@ -280,6 +280,8 @@ def TempFile(*args, **kargs):
     tmpfile.path = Path(tmpfile.name)
     return tmpfile
 
+
+# TODO: in Python3.11 this can be based op Python's contextlib.chdir
 
 class ChDir:
     """A context manager to temporarily change the working directory.
