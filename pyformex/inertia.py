@@ -107,8 +107,8 @@ class Tensor(np.ndarray):
          [5. 4. 3.]]
 
     """
-
-    _contracted_order = [(0, 1, 2, 1, 2, 0), (0, 1, 2, 2, 0, 1)]
+    # this needs to be a tuple at least since numpy 1.24
+    _contracted_order = ((0, 1, 2, 1, 2, 0), (0, 1, 2, 2, 0, 1))
     _contracted_index = np.array([
         [0, 5, 4],
         [5, 1, 3],
@@ -251,10 +251,11 @@ class Tensor(np.ndarray):
 
         >>> t = Tensor([-19., 4.6, -8.3, 11.8, 6.45, -4.7 ])
         >>> p,a = t.principal()
-        >>> print(t.rotate(np.linalg.linalg.inv(a)))
+        >>> r = t.rotate(np.linalg.linalg.inv(a))
+        >>> print(r + 1.e-5)   # add a tol to avoid printing negative zeroes
         [[ 11.6178   0.       0.    ]
-         [ -0.      -9.0015  -0.    ]
-         [  0.      -0.     -25.3163]]
+         [  0.      -9.0015   0.    ]
+         [  0.       0.     -25.3163]]
         """
         rot = at.checkArray(rot, shape=(3, 3), kind='f')
         return Tensor(at.atba(rot, self), self.cs.rotate(rot))
