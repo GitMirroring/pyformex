@@ -31,7 +31,6 @@ Plugin menu with mesh operations.
 """
 
 import pyformex as pf
-from pyformex import timer
 from pyformex.gui import menu
 from pyformex.gui import draw as gs
 from pyformex.mesh import Mesh
@@ -279,7 +278,7 @@ def colorByFront():
         pf.app.processEvents()
         if res:
             selection.remember()
-            with timer.Timer() as t:
+            with Timer() as t:
                 ftype = res['front type']
                 nwidth = res['front width']
                 maxval = nwidth * res['number of colors']
@@ -299,7 +298,7 @@ def partitionByConnection():
     S = selection.check(single=True)
     if S:
         selection.remember()
-        with timer.Timer() as t:
+        with Timer() as t:
             S.prop = S.partitionByConnection()
         nprops = S.prop.max()+1
         print("Partitioned in {nprops} parts ({t.lastread} sec.)")

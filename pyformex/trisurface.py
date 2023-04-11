@@ -39,7 +39,7 @@ from pyformex import filewrite
 from pyformex import geomtools
 from pyformex import inertia
 from pyformex import utils
-from pyformex import timer
+from pyformex.timer import Timer
 from pyformex.path import Path
 from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity
@@ -1648,7 +1648,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
             Only returned if return_points = True: an array with shape (nX,3)
             holding the coordinates of the footpoints on the surface.
         """
-        t = timer.Timer(auto=True)
+        t = Timer(auto=True)
         with t.tag("Vertex distance"):
             # distance from vertices
             ind, dist = geomtools.closest(X, self.coords, return_dist=True)

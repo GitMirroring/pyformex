@@ -31,7 +31,6 @@ Surface operations plugin menu for pyFormex.
 """
 
 import pyformex as pf
-from pyformex import timer
 from pyformex.gui import menu
 from pyformex.plugins import plot2d
 from pyformex.plugins import fe_abq
@@ -384,7 +383,7 @@ def partitionByAngle():
         pf.app.processEvents()
         if res:
             selection.remember()
-            with timer.Timer() as t:
+            with Timer() as t:
                 p = S.partitionByAngle(angle=res['angle'], sort=res['sort by'])
                 S = S.setProp(p + res['firstprop'])
             nprops = len(S.propSet())
@@ -603,7 +602,7 @@ def slicer():
         axis = res['Direction']
         nslices = res['# slices']
         with busyCursor():
-            with timer.Timer("Sliced", auto=True):
+            with Timer("Sliced", auto=True):
                 slices = S.slice(dir=axis, nplanes=nslices)
         print([s.nelems() for s in slices])
         draw([s for s in slices if s.nelems() > 0], color='red',
@@ -1020,7 +1019,7 @@ def remesh():
             if k != res['resolution']:
                 res.pop(k, None)
         res.pop('resolution', None)
-        with timer.Timer('Remeshing') as t:
+        with Timer('Remeshing') as t:
             mesh = S.remesh(**res)
         if mesh:
             pf.verbose(2, f"Converted {name} to {mesh.elName()} Mesh named {qname} in {t.lastread} sec.")

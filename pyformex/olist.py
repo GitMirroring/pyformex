@@ -151,7 +151,7 @@ def remove(a, b):
     >>> remove(range(2,6),[1,3])
     [2, 4]
     """
-    return [ai for i, ai in enumerate(a) if i not in b]
+    return [a[i] for i in range(len(a)) if i not in b]
 
 
 def toFront(l, i):

@@ -325,8 +325,6 @@ logger.info(f"Installation type {installtype} at {pyformexdir}")
 
 ################ Special import mechanisms ##############
 
-find_module = importlib.util.find_spec
-
 def import_lazy(name):
     spec = importlib.util.find_spec(name)
     loader = importlib.util.LazyLoader(spec.loader)
