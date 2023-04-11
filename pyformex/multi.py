@@ -162,10 +162,10 @@ def multitask(tasks, nproc=-1):
     """
     if nproc < 0:
         nproc = min(len(tasks), mp.cpu_count())
-    pool = mp.Pool(nproc)
-    res = pool.map_async(dofunc, tasks)
-    pool.close()
-    pool.join()
-    return res.get(timeout=10)
+    with mp.Pool(nproc) as pool:
+        res = pool.map_async(dofunc, tasks)
+        pool.close()
+        pool.join()
+        return res.get(timeout=10)
 
 # End
