@@ -52,7 +52,7 @@ def human_version(v):
     return f"{major(v)}.{minor(v)}"
 
 # Required Python version
-REQVERSION = 0x03080000  
+REQVERSION = 0x03080000
 if sys.hexversion < REQVERSION:
     ver = human_version(sys.hexversion)
     reqver = human_version(REQVERSION)
@@ -178,7 +178,15 @@ def run_setup(options):
             'Topic :: Scientific/Engineering :: Visualization',
             'Topic :: Scientific/Engineering :: Physics',
         ],
-        #          requires=['numpy','OpenGL','PyQt4 | PySide'],
+        python_requires=">=3.8",
+        install_requires=[
+            'numpy',
+            'scipy',
+            'pyside2',
+            'pyopengl',
+            'pillow',
+            'docutils',
+        ],
         **kargs
     )
 

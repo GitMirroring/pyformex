@@ -2867,28 +2867,40 @@ def quadraticEquation(a, b, c):
     --------
     >>> quadraticEquation(1,-3,2)
     (1.0, 2.0, 0)
+    >>> quadraticEquation(1,3,2)
+    (-2.0, -1.0, 0)
     >>> quadraticEquation(4,-4,1)
     (0.5, 0.5, 1)
     >>> quadraticEquation(1, -4, 13)
     (2.0, 3.0, 2)
     """
-    b2 = b/2
-    D = b2*b2 - a*c
-    if D > 0:
+    if a == 0.0:
+        raise ValueError("Coefficient a of quadratic equation should not be 0")
+
+    b = b/a
+    c = c/a
+    b /= 2
+    d = b*b - c
+    if d > 0:
         kind = 0
-        D = np.sqrt(D)
-        r1, r2 = -b2-D, -b2+D
-    elif D == 0:
+        d = np.sqrt(d)
+        if b >= 0:   # this ensures higher accuracy by avoiding subtraction
+            bd = -(b + d)
+            r1, r2 = bd, c / bd
+        else:
+            bd = -b + d
+            r1, r2 = c / bd, bd
+    elif d == 0:
         kind = 1
-        r1 = r2 = -b2
+        r1 = r2 = -b
     else:
         kind = 2
-        r1, r2 = -b2, np.sqrt(-D)
-    return r1/a, r2/a, kind
+        r1, r2 = -b, np.sqrt(-d)
+    return r1, r2, kind
 
 
 def cubicEquation(a, b, c, d):
-    """Solve a cubiq equation using a direct method.
+    """Solve a cubic equation using a direct method.
 
     Given a polynomial equation of the third degree with real coefficients::
 
@@ -2914,12 +2926,12 @@ def cubicEquation(a, b, c, d):
     Returns
     -------
     r1: float
-        First real root of the cubiq equation
+        First real root of the cubic equation
     r2: float
-        Second real root of the cubiq equation or real part of the
+        Second real root of the cubic equation or real part of the
         complex conjugate second and third root.
     r3: float
-        Third real root of the cubiq equation or imaginary part of the
+        Third real root of the cubic equation or imaginary part of the
         complex conjugate second and third root.
     kind: int
         A value specifying the nature and ordering of the roots:
@@ -2960,7 +2972,7 @@ def cubicEquation(a, b, c, d):
 
     """
     if a == 0.0:
-        raise ValueError("Coefficient a of cubiq equation should not be 0")
+        raise ValueError("Coefficient a of cubic equation should not be 0")
 
     e3 = 1./3.
     pie = np.pi*2.*e3

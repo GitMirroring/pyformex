@@ -24,32 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-#
-##
-##  SPDX-FileCopyrightText: © 2007-2021 Benedict Verhegghe <bverheg@gmail.com>
-##  SPDX-License-Identifier: GPL-3.0-or-later
-##
-##  This file is part of pyFormex 2.6  (Mon Aug 23 15:13:50 CEST 2021)
-##  pyFormex is a tool for generating, manipulating and transforming 3D
-##  geometrical models by sequences of mathematical operations.
-##  Home page: https://pyformex.org
-##  Project page: https://savannah.nongnu.org/projects/pyformex/
-##  Development: https://gitlab.com/bverheg/pyformex
-##  Distributed under the GNU General Public License version 3 or later.
-##
-##  This program is free software: you can redistribute it and/or modify
-##  it under the terms of the GNU General Public License as published by
-##  the Free Software Foundation, either version 3 of the License, or
-##  (at your option) any later version.
-##
-##  This program is distributed in the hope that it will be useful,
-##  but WITHOUT ANY WARRANTY; without even the implied warranty of
-##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-##  GNU General Public License for more details.
-##
-##  You should have received a copy of the GNU General Public License
-##  along with this program.  If not, see http://www.gnu.org/licenses/.
-##
 
 #
 # This script installs pyFormex. Run ./install.sh --help for usage.
@@ -100,6 +74,8 @@ Options:
      The default is \$PREFIX/bin for the root user, and \$HOME/bin
      for other users.
 
+  -w, --wheel: use wheel as the dist format.
+
   -h, --help : display this help page and exit.
 
 EOF
@@ -116,6 +92,8 @@ SINGLE=
 DEFAULT=
 PREFIX=
 BINDIR=
+BDIST=egg
+BDISTCMD=bdist_egg
 USER="$(id -un)"
 
 #
@@ -138,16 +116,15 @@ is_defined() {
 do_build() {
     $ECHO ${PYTHON} setup.py build
     $ECHO make -C pyformex/extra build
-    $ECHO ${PYTHON} setup.py bdist_egg
+    $ECHO ${PYTHON} setup.py $BDISTCMD
 }
 
 do_install() {
-    EGGDIR=$PREFIX/lib/pyformex
     EXECUTABLE=$BINDIR/$PYFVER
     [ -n "$SINGLE" ] && EXECUTABLE=$BINDIR/pyformex
     echo "Installing in $INSTALLDIR and $BINDIR"
     $ECHO install -d $INSTALLDIR $BINDIR
-    $ECHO unzip -o dist/$PYFVER*.egg $PYFVER'/*' -d $INSTALLDIR
+    $ECHO unzip -o dist/$PYFVER*.$BDIST $PYFVER'/*' -d $INSTALLDIR
     $ECHO ln -sfn $INSTALLDIR/$PYFVER/pyformex/pyformex $EXECUTABLE
     [ -n "$DEFAULT" ] && $ECHO ln -sfn $PYFVER $BINDIR/pyformex
     make -C pyformex/extra install prefix=$PREFIX
@@ -162,7 +139,7 @@ do_desktop() {
 # Process command line arguments
 #
 # Execute getopt
-ARGS=$(getopt -o "nsdp:b:h" -l "dry-run,single-version,make-default,prefix:,bindir:,help" -n "$(basename $0)" -- "$@")
+ARGS=$(getopt -o "nsdwp:b:h" -l "dry-run,single-version,make-default,wheel,prefix:,bindir:,help" -n "$(basename $0)" -- "$@")
 
 #Bad arguments
 [ $? -eq 0 ] || { usage; exit 1; }
@@ -177,6 +154,8 @@ while [ "$1" != "--" ]; do
 	    SINGLE=1 ;;
 	-d|--default)
 	    DEFAULT=1 ;;
+	-w|--wheel)
+	    BDIST=whl; BDISTCMD=bdist_wheel ;;
 	-p|--prefix)
 	    PREFIX="$2"; shift ;;
 	-b|--bindir)
