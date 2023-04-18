@@ -74,7 +74,7 @@ Options:
      The default is \$PREFIX/bin for the root user, and \$HOME/bin
      for other users.
 
-  -w, --wheel: use wheel as the dist format.
+  -e, --egg: Use egg as the bdist format. Default is to use a wheel.
 
   -h, --help : display this help page and exit.
 
@@ -90,10 +90,11 @@ PYTHON=python3
 ECHO=
 SINGLE=
 DEFAULT=
-PREFIX=
+PREFIX="$VIRTUAL_ENV"
+SCHEME=
 BINDIR=
-BDIST=egg
-BDISTCMD=bdist_egg
+BDIST=whl
+BDISTCMD=bdist_wheel
 USER="$(id -un)"
 
 #
@@ -130,6 +131,10 @@ do_install() {
     make -C pyformex/extra install prefix=$PREFIX
 }
 
+do_clean() {
+    $ECHO rm -rf build
+}
+
 do_desktop() {
     $ECHO install pyformex/icons/pyformex-64x64.png ${PREFIX}/share/icons/hicolor/64x64/apps/
     $ECHO install pyformex.desktop ${PREFIX}/share/applications/
@@ -139,7 +144,7 @@ do_desktop() {
 # Process command line arguments
 #
 # Execute getopt
-ARGS=$(getopt -o "nsdwp:b:h" -l "dry-run,single-version,make-default,wheel,prefix:,bindir:,help" -n "$(basename $0)" -- "$@")
+ARGS=$(getopt -o "nsdep:b:h" -l "dry-run,single-version,make-default,egg,prefix:,bindir:,help" -n "$(basename $0)" -- "$@")
 
 #Bad arguments
 [ $? -eq 0 ] || { usage; exit 1; }
@@ -154,8 +159,8 @@ while [ "$1" != "--" ]; do
 	    SINGLE=1 ;;
 	-d|--default)
 	    DEFAULT=1 ;;
-	-w|--wheel)
-	    BDIST=whl; BDISTCMD=bdist_wheel ;;
+	-e|--egg)
+	    BDIST=egg; BDISTCMD=bdist_egg ;;
 	-p|--prefix)
 	    PREFIX="$2"; shift ;;
 	-b|--bindir)
@@ -172,18 +177,15 @@ shift  # delete the "--"
 [ -n "$PREFIX" ] || {
     if [ "$USER" = "root" ]; then
 	PREFIX=/usr/local
+	SCHEME="'posix_prefix'"
     else
 	PREFIX=$HOME/.local
+	SCHEME="'posix_user'"
     fi
 }
 [ -n "$BINDIR" ] || BINDIR=$PREFIX/bin
 
-if [ "$USER" = "root" ]; then
-    SCHEME=posix_prefix
-else
-    SCHEME=posix_user
-fi
-INSTALLDIR=$($PYTHON -c "import sysconfig; print(sysconfig.get_paths('$SCHEME')['platlib']);")
+INSTALLDIR=$($PYTHON -c "import sysconfig; print(sysconfig.get_paths($SCHEME)['platlib']);")
 
 cat <<EOF
 
@@ -196,6 +198,7 @@ make-default: $(is_defined $DEFAULT)
 prefix: $PREFIX
 bindir: $BINDIR
 installdir: $INSTALLDIR
+bdist format: $BDIST
 
 EOF
 

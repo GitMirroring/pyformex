@@ -116,8 +116,7 @@ reset = False   # Reset warning filters to Python defaults before loading ours
 # Warnings from upstream packages can be filtered out here
 # Beware! continuation characters are required if multiline
 filters = { \
-#    ("'U' mode is deprecated", 'docutils'), \
-    (".*return_index", 'numpy'), \
+#    (".*return_index", 'numpy'), \
 }
 
 ################# numpy #################

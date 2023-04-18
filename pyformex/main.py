@@ -609,8 +609,8 @@ def run(args=[]):  # noqa: C901
     with redirect_stdout(stdout), redirect_stderr(stderr):
 
         # Display the startup warnings
-        for msg in pf.startup_warnings:
-            utils.warn(msg)
+        #for msg in pf.startup_warnings:
+        #    utils.warn(msg)
 
         if pf.DEBUG.DETECT in pf.options.debuglevel:
             # NOTE: inside an if to avoid computing the report when not printed
