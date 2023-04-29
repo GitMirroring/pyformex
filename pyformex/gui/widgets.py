@@ -533,7 +533,7 @@ class InputLabel(InputItem):
         if value is None:
             value = ''
         self.input = QtWidgets.QLabel()
-        self.input.setText(utils.convertText(value, format))
+        self.input.setText(utils.convertText(value, format)[0])
         super().__init__(name, **kargs)
 
     def value(self):
@@ -632,8 +632,11 @@ class InputText(InputItem):
         """Initialize the input item."""
         self._is_string_ = isinstance(value, str)
         self._format = format
-        self._retformat = ret_format
         self.input =  QtWidgets.QTextEdit()
+        if ret_format == 'markdown' and not hasattr(self.input, 'toMarkdown'):
+            # Early Qt versions didn't support markdown
+            ret_format = 'plain'
+        self._retformat = ret_format
         setExpanding(self.input)
         super().__init__(name, **kargs)
         self.setValue(value)
@@ -671,17 +674,20 @@ class InputText(InputItem):
         """Return the widget's value."""
         if self._retformat == 'html':
             s = self.input.toHtml()
-        # TODO: Markdown is not yet available; use pandoc??
-        # elif self._retformat == 'markdown':
-        #     s = self.input.toMarkdown()
+        elif self._retformat == 'markdown':
+            s = self.input.toMarkdown()
         else:
             s = self.input.toPlainText()
-        return s
 
     def setValue(self, val):
         """Change the widget's value."""
-        val = str(val)
-        self.input.setText(utils.convertText(val,self._format))
+        text, format = utils.convertText(str(val))
+        if format == 'markdown' and hasattr(self.input, 'setMarkdown'):
+            self.input.setMarkdown(text)
+        elif format == 'html':
+            self.input.setHtml(text)
+        else:
+            self.input.setPlainText(text)
         self.input.adjustSize()
 
 
@@ -3763,7 +3769,7 @@ class MessageBox(QtWidgets.QMessageBox):
 
 
     def updateText(self, text, format=''):
-        self.setText(utils.convertText(text, format))
+        self.setText(utils.convertText(text, format)[0])
 
 
 # TODO: can be replaced with a normal Dialog and a label item
@@ -3806,7 +3812,7 @@ class TextBox(QtWidgets.QDialog):
         return self.exec_() == Dialog.ACCEPTED
 
     def updateText(self, text, format=''):
-        self._t.setText(utils.convertText(text, format))
+        self._t.setText(utils.convertText(text, format)[0])
 
 ###################### Special Tool Buttons ########################
 

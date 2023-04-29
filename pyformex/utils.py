@@ -1279,11 +1279,44 @@ else:
 """ + text
 
 
+def textFormat(text):
+    """Detect text format
+
+    Parameters
+    ----------
+    text: str
+        A multiline string in one of the supported formats:
+        plain text, html, rest, markdown
+
+    Returns
+    -------
+    format: str
+        The detected format: one of 'plain', 'html', 'rest' or 'markdown'
+
+    Examples
+    --------
+    >>> textFormat('''..
+    ...     Header
+    ...     ------
+    ... ''')
+    'rest'
+    """
+    if text.startswith('<'):
+        format = 'html'
+    elif text.startswith('..'):
+        format = 'rest'
+    elif text.startswith('#'):
+        format = 'markdown'
+    else:
+        format = 'plain'
+    return format
+
+
 def convertText(text, format=''):
     """Convert a text to a format recognized by Qt.
 
-    Input text format is plain, html or reStructuredText.
-    Output text format is plain or html, with reStructuredText being
+    Input text format is plain, rest, markdown or html.
+    Output text format is plain, markdown or html, with rest being
     converted to html.
 
     Parameters
@@ -1298,7 +1331,9 @@ def convertText(text, format=''):
     Returns
     -------
     text: str
-        The converted text, being either plain or html.
+        The converted text, being either plain markdown or html.
+    format: str
+        The output format: 'plain', 'markdown' or 'html'
 
     Notes
     -----
@@ -1310,23 +1345,21 @@ def convertText(text, format=''):
     >>> convertText('''..
     ...     Header
     ...     ------
-    ... ''').startswith('<?xml')
+    ... ''')[0].startswith('<?xml')
     True
     """
-    if format not in ['plain', 'html', 'rest']:
-        # autorecognition of 'rest'
-        if isinstance(text, str) and text.startswith('..'):
-            format = 'rest'
-
+    if format not in ['plain', 'html', 'rest', 'markdown']:
+        format = textFormat(text)
     # conversion
     if format == 'rest' and pf.cfg['gui/rst2html']:
         # Try conversion to html
         text = rst2html(text)
+        format = 'html'
 
     if isinstance(text, bytes):
         text = text.decode()
 
-    return text
+    return text, format
 
 
 def forceReST(text, underline=False):
