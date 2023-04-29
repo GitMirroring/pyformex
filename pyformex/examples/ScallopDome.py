@@ -27,7 +27,6 @@
 """Scallop Dome
 
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'domes']
 _techniques = ['dialog', 'color']

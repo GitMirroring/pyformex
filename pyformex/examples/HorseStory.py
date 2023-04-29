@@ -31,7 +31,6 @@ loads the surface plugin and cuts the horse in a number of surfaces.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['surface']
 _techniques = ['animation', 'colors']

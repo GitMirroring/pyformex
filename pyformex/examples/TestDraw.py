@@ -29,7 +29,6 @@
 Example for testing the low level drawing functions
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'mesh', 'drawing']
 _techniques = ['widgets', 'dialog', 'random', 'color']

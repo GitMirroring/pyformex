@@ -29,7 +29,6 @@
 This example shows how to use a customized Triade
 """
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['decors']
 _techniques = ['setTriade']

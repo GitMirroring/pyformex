@@ -31,7 +31,6 @@ Create an icon file from a pyFormex model rendering.
 
 This application was used to create some of the toolbar icons for pyFormex
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry']
 _techniques = ['image', 'icon']

@@ -32,7 +32,6 @@ as 3D objects. Most Linux installations have freetype installed.
 The Python bindings to freetype by Nicolas P. Rougier are included
 with pyFormex.
 """
-_status = 'checked'
 _level = 'advanced'
 _topics = ['text']
 _techniques = ['contour', 'font']

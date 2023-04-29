@@ -36,7 +36,6 @@ A final extrusion in the z-direction delivers a quadratic volume.
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['mesh']
 _techniques = ['extrude', 'quadratic']

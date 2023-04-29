@@ -35,7 +35,6 @@ south pole.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'surface', 'sphere']
 _techniques = ['color']

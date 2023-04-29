@@ -32,7 +32,6 @@ reference system after a number of affine transformations.
 """
 
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['geometry']
 _techniques = ['transform']

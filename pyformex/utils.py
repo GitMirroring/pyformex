@@ -2057,6 +2057,8 @@ def memUsed():
 ###########################################################################
 ####  Deprecated  #####
 
+# TODO: remove in 3.4
+
 is_pyFormex = is_script
 
 

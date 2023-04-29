@@ -35,7 +35,6 @@ degrees 1(red), 2(magenta) and 3(blue).
 
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['spline', 'dialog']

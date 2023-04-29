@@ -31,7 +31,6 @@ This example shows the tiling of a plane with different kind of pentagons.
 
 """
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['geometry']
 _techniques = ['formex']

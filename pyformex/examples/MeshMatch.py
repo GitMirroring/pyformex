@@ -37,7 +37,6 @@ common nodes are drawn.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['mesh']
 _techniques = ['draw', 'replicate', 'match', 'cselect']

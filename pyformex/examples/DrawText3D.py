@@ -31,7 +31,6 @@ displayed on a Formex grid and can be manipulated and transformed by
 the usual pyFormex methods.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['text']
 _techniques = ['dialog', 'font', 'text']

@@ -45,7 +45,6 @@ around when its end is reached, and the number of multiplex elements is thus
 always equal to the number of points.
 """
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['formex']
 _techniques = ['color', 'random', 'connect']

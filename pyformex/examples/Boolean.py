@@ -29,7 +29,6 @@
 Perform boolean operations on surfaces
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['surface', 'gts']
 _techniques = ['boolean', 'intersection']

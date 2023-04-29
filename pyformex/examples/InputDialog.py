@@ -30,7 +30,6 @@
 Example demonstrating the components of input dialogs.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = []
 _techniques = ['dialog']

@@ -39,7 +39,6 @@ structures.
 """
 
 
-_status = 'checked'
 _level = 'advanced'
 _topic = ['geometry']
 _techniques = ['dialog', 'persistence']

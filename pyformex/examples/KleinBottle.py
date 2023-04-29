@@ -35,7 +35,6 @@ mathematical formulas.
 
 """
 _name = 'KleinBottle'
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry', 'surface', 'mesh']
 _techniques = ['dialog', 'bkcolor', 'transparency']

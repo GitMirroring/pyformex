@@ -41,7 +41,6 @@ Example showing the use of the PolyLine concatenate method.
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry', 'curve']
 _techniques = ['polyline', 'concatenate']

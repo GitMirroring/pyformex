@@ -35,7 +35,6 @@ are rotated and translated.
 """
 
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['surface']
 _techniques = ['color', 'widgets', 'animation']

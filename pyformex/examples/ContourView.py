@@ -29,7 +29,6 @@
 Saves the contour of an object as shown in the viewport.
 
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'rendering']
 _techniques = ['outline', 'contour']

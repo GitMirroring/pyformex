@@ -71,7 +71,6 @@ Currently there can only be one texture in a scene.
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['color']
 _techniques = ['texture', 'image']

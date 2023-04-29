@@ -40,7 +40,6 @@ on a Bezier curve.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = []

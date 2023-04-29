@@ -33,7 +33,6 @@ onto a 3D surface.
 
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['surface']
 _techniques = ['transform', 'projection', 'dialog', 'image', 'isopar']

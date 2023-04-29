@@ -37,7 +37,6 @@ Finally, before the result is drawn, the geometry can be transformed into some
 other shape or be projected on a another surface.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['image']
 _techniques = ['color', 'image']

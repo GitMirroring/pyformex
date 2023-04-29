@@ -39,7 +39,6 @@ It would be nice a nice exercise to add a GUI to create and position the shapes.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['illustration']
 _techniques = ['animation']

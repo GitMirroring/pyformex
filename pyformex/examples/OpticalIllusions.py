@@ -29,7 +29,6 @@
 
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['illustration', 'geometry']
 _techniques = ['dialog', 'draw', 'persistence', 'random']

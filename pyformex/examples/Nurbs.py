@@ -43,7 +43,6 @@ the curve are shown.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['nurbs']

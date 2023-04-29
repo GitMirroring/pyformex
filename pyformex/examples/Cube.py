@@ -33,7 +33,6 @@ scheme is to be used: no color (black), a single color, a single color per
 face, or a color gradient over the faces.
 """
 _name = 'Cube'
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'surface']
 _techniques = ['color', 'elements', 'reverse']

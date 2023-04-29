@@ -31,7 +31,6 @@ Mesh.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['mesh']
 _techniques = ['']

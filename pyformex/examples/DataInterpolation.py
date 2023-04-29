@@ -42,7 +42,6 @@ The application shows two viewports. In the left viewport element per
 element interpolation is shown. The right viewport shows the result of the
 nodal averaging.
 """
-_status = 'checked'
 _level = 'advanced'
 _topics = ['mesh', 'postprocess']
 _techniques = ['calpy', 'color']

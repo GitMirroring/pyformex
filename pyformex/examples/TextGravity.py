@@ -30,7 +30,6 @@ Show the use of the text gravity parameter.
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = []
 _techniques = ['text']

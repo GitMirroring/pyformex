@@ -55,7 +55,6 @@ circle.
 
 """
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['geometry', 'curve']
 _techniques = ['nurbs', 'border']

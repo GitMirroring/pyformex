@@ -39,7 +39,6 @@ of Wedge6 (magenta) and Hex8 (cyan) type.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['mesh']
 _techniques = ['revolve', 'degenerate']

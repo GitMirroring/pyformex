@@ -30,7 +30,6 @@ Subdivide a cylindrical mesh in different (radial) layers.
 To every layer a different property is assigned.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['surface', 'cylinder']
 _techniques = ['surface', 'subdivide', 'frontwalk', 'layers', 'partitioning']

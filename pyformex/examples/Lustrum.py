@@ -42,7 +42,6 @@ but we are working on an equivalent using the 'fontforge' library.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['curve', 'drawing', 'illustration']
 _techniques = ['color', 'persistence', 'lima', 'import']

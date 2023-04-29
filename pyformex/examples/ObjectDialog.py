@@ -35,7 +35,6 @@ objects. Attributes that can be changed include color, opacity, visibility,
 
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['export']
 _techniques = ['webgl']

@@ -27,7 +27,6 @@
 """Double Layer Flat Space Truss Roof
 
 """
-_status = 'checked'
 _level = 'advanced'
 _topics = ['FEA']
 _techniques = ['color']

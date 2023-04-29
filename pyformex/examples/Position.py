@@ -32,7 +32,6 @@ three points X of object B.
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['position']

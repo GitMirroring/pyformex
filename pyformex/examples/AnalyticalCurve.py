@@ -28,7 +28,6 @@
 
 Play with analytical curves.
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['curve']
 _techniques = ['function', 'extrude']

@@ -32,7 +32,6 @@ ring.
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry', 'domes']
 _techniques = ['color']

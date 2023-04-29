@@ -37,7 +37,6 @@ working directory. Point your WebGL capable browser to the created
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['export']
 _techniques = ['webgl']

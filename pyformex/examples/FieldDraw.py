@@ -30,7 +30,6 @@
 This example demonstrates how to use field variables and how to render them.
 """
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['mesh', 'postprocess']
 _techniques = ['field', 'color']

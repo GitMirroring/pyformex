@@ -35,7 +35,6 @@ cuboid (yellow).
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['formex']
 _techniques = ['extrude']

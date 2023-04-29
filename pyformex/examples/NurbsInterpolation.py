@@ -29,7 +29,6 @@
 This example illustrates the creation of NurbsCurves interpolating or
 approximating a given point set.
 """
-_status = 'checked'
 _level = 'advanced'
 _topics = ['geometry', 'curve']
 _techniques = ['nurbs', 'connect', 'border', 'frenet']

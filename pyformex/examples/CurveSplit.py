@@ -29,7 +29,6 @@
 Examples showing the use of the 'curve' plugin
 
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['widgets', 'persistence', 'import', 'spline', 'frenet']

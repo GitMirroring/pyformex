@@ -28,7 +28,6 @@
 
 Test the GeomFile export and import
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry']
 _techniques = ['color', 'geomfile']

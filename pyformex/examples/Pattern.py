@@ -30,7 +30,6 @@ This example shows the predefined geometries from simple.shape.
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color', 'pattern']

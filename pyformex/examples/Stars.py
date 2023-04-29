@@ -33,7 +33,6 @@ orientation in a confined space. Finally, the stars are drawn with random
 RGB colors.
 """
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color', 'random']

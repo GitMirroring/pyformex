@@ -30,7 +30,6 @@
 This example illustrates the use of the gtsinside program to create a
 voxelization of a closed surface.
 """
-_status = 'checked'
 _level = 'advanced'
 _topics = ['surface']
 _techniques = ['voxelize', 'image']

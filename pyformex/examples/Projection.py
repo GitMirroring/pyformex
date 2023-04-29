@@ -36,7 +36,6 @@ The result shows:
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'surface']
 _techniques = ['projection']

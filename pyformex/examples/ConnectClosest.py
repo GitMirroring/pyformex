@@ -31,7 +31,6 @@ This example connects each point in a set with the closest other point.
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['formex', 'mesh']
 _techniques = ['connect', 'closest', 'regularGrid', 'addNoise']

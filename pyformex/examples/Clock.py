@@ -30,7 +30,6 @@
 Shows an analog clock running for a short time
 """
 
-_status = 'checked'
 _level = 'advanced'
 _topics = []
 _techniques = ['timer']

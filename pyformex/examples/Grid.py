@@ -27,7 +27,6 @@
 """Grid
 
 """
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['dialog', 'actor']

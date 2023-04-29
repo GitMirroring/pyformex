@@ -32,7 +32,6 @@ steel plate, how to add material properties, boundary conditions and loads,
 and how to export the resulting model as an input file for Abaqus(tm) or
 Calculix.
 """
-_status = 'checked'
 _level = 'advanced'
 _topics = ['FEA']
 _techniques = ['properties', 'export', 'extrude']

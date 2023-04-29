@@ -30,7 +30,6 @@ Example illustrating the saving to and loading from a file in
 the pyFormex zip format (PZF).
 
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['save']
 _techniques = ['PzfFile', 'field']

@@ -47,7 +47,6 @@ During the second half, all texts remain on the canvas.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['text']
 _techniques = ['color', 'random', 'animation']

@@ -30,7 +30,6 @@ Example of using the Polygons class.
 
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'polygons']
 _techniques = ['polygons']

@@ -36,7 +36,6 @@ rotationally repeated to create a full circle.
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['circulize', 'rosette']

@@ -27,7 +27,6 @@
 """Barrel Vault Shell
 
 """
-_status = 'checked'
 _level = 'beginner'
 _topics = ['frame']
 _techniques = ['dialog']

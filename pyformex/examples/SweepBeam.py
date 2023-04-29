@@ -32,7 +32,6 @@ This example demonstrates several ways to construct 3D geometry from a
 sweeping, extruding, revolving or connecting.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'surface']
 _techniques = ['color', 'sweep', 'extrude', 'connect', 'revolve', 'timer']

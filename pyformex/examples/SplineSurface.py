@@ -52,7 +52,6 @@ splines can be chosen. The number of elements across the splines is
 currently unused.
 """
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['geometry', 'surface']
 _techniques = ['spline']

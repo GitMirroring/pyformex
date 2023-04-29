@@ -29,7 +29,6 @@
 This example illustrates how to create isocontours through pixel data.
 """
 
-_status = 'checked'
 _level = 'expert'
 _topics = ['image', 'curve']
 _techniques = ['isoline', ]

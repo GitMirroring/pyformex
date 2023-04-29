@@ -31,7 +31,6 @@ Los Manantiales by Felix Candela.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'surface', 'domes']
 _techniques = ['dialog', 'color', 'boolean']

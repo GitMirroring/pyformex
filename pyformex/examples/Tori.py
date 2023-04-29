@@ -29,7 +29,6 @@
 
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry']
 _techniques = ['programming', 'widgets', 'globals']

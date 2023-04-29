@@ -28,7 +28,6 @@
 
 """
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['FEA']
 _techniques = ['color', 'persistence']

@@ -34,7 +34,6 @@ The example BeamFreq_calix provides comparable functionality, but based on
 the external program calix.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['FEA', 'curve', 'drawing']
 _techniques = ['external', 'viewport']

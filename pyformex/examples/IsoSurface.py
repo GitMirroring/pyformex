@@ -31,7 +31,6 @@ This example illustrates the use of the isosurface plugin to construct
 isosurface through a set of data
 """
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['surface']
 _techniques = ['isosurface', 'timer']

@@ -30,7 +30,6 @@
 Shows how to draw with textures and how to set a background image.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['Image', 'Geometry']
 _techniques = ['texture']

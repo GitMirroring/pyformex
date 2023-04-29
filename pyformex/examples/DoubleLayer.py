@@ -29,7 +29,6 @@
 Shows a spatial frame structure consisting of two layers of horizontal
 bars (in red and green) connected by diagonals (blue).
 """
-_status = 'checked'
 _level = 'beginner'
 _topics = ['structure']
 _techniques = ['color']

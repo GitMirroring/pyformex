@@ -32,7 +32,6 @@ and the pickable attribute of Actors.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['pick']
 _techniques = ['pickable']

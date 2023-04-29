@@ -1330,6 +1330,7 @@ def createGUI():
     Qt wil remove the recognized Qt and X11 options.
     """
     pf.app = Application()
+    pf.X11 = pf.app.platformName() in ('xcb', )
 
     # Set OpenGL format and check if we have DRI
     qtgl.setOpenGLFormat()

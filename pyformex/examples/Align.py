@@ -29,7 +29,6 @@
 Create some objects and align them.
 """
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['drawing']
 _techniques = ['align', 'attrib', 'Formex']

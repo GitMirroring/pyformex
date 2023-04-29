@@ -33,7 +33,6 @@ installed. On Debian GNU/Linux you can achieve this by installing the package
 
 """
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['curve', 'font']
 _techniques = ['bezier', 'borderfill']

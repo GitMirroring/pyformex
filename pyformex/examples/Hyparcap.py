@@ -30,7 +30,6 @@
 
 """
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['Formex', 'color']

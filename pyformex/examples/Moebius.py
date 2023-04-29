@@ -30,7 +30,6 @@ This example dynamically illustrates the creation of a Möbius ring.
 See also :func:`simple.Moebius' for the final result.
 """
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['geometry', 'surface']
 _techniques = ['dialog', 'animation', 'color']

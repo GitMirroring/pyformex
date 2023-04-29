@@ -29,7 +29,6 @@
 This example illustrates remeshing a TriSurface
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['surface']
 _techniques = ['remesh']

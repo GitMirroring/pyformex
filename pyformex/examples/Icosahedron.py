@@ -40,7 +40,6 @@ is shown.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['Mesh', 'Geometry', 'Sphere']
 _techniques = ['subdivide', 'projection', 'animation']

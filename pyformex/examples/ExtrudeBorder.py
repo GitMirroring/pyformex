@@ -33,7 +33,6 @@ then extruded over a gioven length in the direction of the plane's positive
 normal.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['surface']
 _techniques = ['extrude', 'borderfill', 'cut']

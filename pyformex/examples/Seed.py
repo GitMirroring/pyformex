@@ -29,7 +29,6 @@
 Graphical feedback to the creeation of non-uniform seeds.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['meshing']
 _techniques = ['seed', 'dialog', 'fslider', 'undraw']

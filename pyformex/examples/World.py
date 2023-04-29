@@ -38,7 +38,6 @@ image and can possibly be transformed to a sphere or a half sphere.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['image']
 _techniques = ['color', 'filename']

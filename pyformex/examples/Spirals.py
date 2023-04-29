@@ -31,7 +31,6 @@ evenly along a curve.
 
 See also the Sweep example for a more sophisticated application of spirals.
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['transform', 'spiral']

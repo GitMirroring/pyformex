@@ -30,7 +30,6 @@ Torsing a horse is like horsing a torse.
 """
 
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['geometry', 'surface']
 _techniques = ['animation', 'color']

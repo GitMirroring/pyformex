@@ -30,7 +30,6 @@
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['mesh']
 _techniques = ['connect', 'color']

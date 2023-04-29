@@ -35,7 +35,6 @@ Finally, the lines are subdivided in smaller segments.
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color', 'interpolate', 'subdivide']

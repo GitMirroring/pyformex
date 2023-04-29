@@ -31,7 +31,6 @@ It uses the cutWithPlane function with a series of cutting planes.
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['surface']
 _techniques = ['cut']

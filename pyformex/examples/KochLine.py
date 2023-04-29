@@ -39,7 +39,6 @@ The actual draw method is choosen randomly. Execute again to see another one.
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['illustration']
 _techniques = ['color', 'lime']

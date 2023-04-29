@@ -27,7 +27,6 @@
 """Wire Stent
 
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry']
 _techniques = ['dialog', 'persistence', 'color']

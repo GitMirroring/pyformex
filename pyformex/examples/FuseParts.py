@@ -39,7 +39,6 @@ to fuse a Mesh by parts and adjust the nonfused nodes.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['mesh']
 _techniques = ['fuse']

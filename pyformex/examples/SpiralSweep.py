@@ -30,7 +30,6 @@ This example illustrates the creation of spiral curves and the sweeping
 of a plane cross section along thay curve.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve', 'mesh']
 _techniques = ['sweep', 'spiral']

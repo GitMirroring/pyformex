@@ -38,7 +38,6 @@ The 'remove surface' option removes the surface, leaving only the curves.
 """
 
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['geometry', 'surface', 'mesh']
 _techniques = ['intersection', 'dialog']

@@ -43,7 +43,6 @@ superimposed, in black and red respectively. Transparency is set on.
 After the pause, the original structure is removed, and transparency is set off.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry']
 _techniques = ['dialog', 'color', 'isopar', 'undraw']

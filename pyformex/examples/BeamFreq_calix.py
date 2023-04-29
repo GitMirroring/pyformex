@@ -34,7 +34,6 @@ Make sure you have version 1.5-a8 or higher.
 
 See example BeamFreq for a version that does not require calix.
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['FEA', 'curve', 'drawing']
 _techniques = ['external', 'viewport']

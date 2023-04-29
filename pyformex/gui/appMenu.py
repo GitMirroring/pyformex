@@ -62,12 +62,11 @@ def classify(appdir, pkg, nmax=0):
     """
     class failed():
         """A class to allow failing examples in the catalog"""
-        _status = 'failed'
+        pass
 
     all_apps = sorted(apps.detect(appdir))
-    kat = ['byname', 'status', 'level', 'topics', 'techniques']
+    kat = ['byname', 'level', 'topics', 'techniques']
     cat = dict([(k, set()) for k in kat])
-    cat['status'] = ['failed', 'checked', 'unchecked']
     cat['level'] = ['beginner', 'normal', 'advanced']
     print(cat)
     col = {}
@@ -98,7 +97,7 @@ def classify(appdir, pkg, nmax=0):
                     v = [vi.lower() for vi in v]
                 else:
                     v = v.lower()
-                if k in ['status', 'level']:
+                if k in ['level']:
                     v = [v]
                 else:
                     cat[k].update(v)

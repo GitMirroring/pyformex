@@ -29,7 +29,6 @@
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['structure', 'domes']
 _techniques = ['color', 'circulize']

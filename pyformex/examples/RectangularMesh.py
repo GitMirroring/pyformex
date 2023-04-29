@@ -31,7 +31,6 @@ This example illustrates the use of the mesh.rectangle function
 and the use of seeds in generating Meshes.
 
 """
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry', 'mesh']
 _techniques = ['rectangular', 'seed', 'layout']

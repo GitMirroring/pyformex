@@ -34,7 +34,6 @@ techniques = ['dialog', 'color']
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry', 'surface']
 _techniques = ['dialog', 'color']

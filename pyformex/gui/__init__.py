@@ -96,24 +96,4 @@ class QImage(QtGui.QImage):
         QtGui.QImage.__init__(self, *args)
 
 
-# Load X11 color names
-
-def loadX11Colors(filename):
-    """Load the X11 colors"""
-    x11colors = {}
-    with open(filename) as f:
-        for line in f:
-            s = line.strip().split()
-            name = ''.join(s[3:]).lower()
-            try:
-                x11colors[name] = tuple(int(i) for i in s[:3])
-            except Exception:
-                pass
-
-    return x11colors
-
-pf.X11colors = loadX11Colors("/etc/X11/rgb.txt")
-pf.X11 = len(pf.X11colors) > 0
-
-
 # End

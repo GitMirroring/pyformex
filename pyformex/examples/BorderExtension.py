@@ -32,7 +32,6 @@ surface techniques.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['surface']
 _techniques = ['extrude', 'borderfill', 'cut']

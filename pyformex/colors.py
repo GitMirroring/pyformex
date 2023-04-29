@@ -60,8 +60,25 @@ import numpy as np
 import pyformex as pf
 import pyformex.arraytools as at
 
-# TODO: This should become a Color class
 
+# TODO: this should be lazyloaded !
+X11_colors = {}
+
+def loadX11Colors(filename):
+    """Load the X11 colors"""
+    with open(filename) as f:
+        for line in f:
+            s = line.strip().split()
+            name = ''.join(s[3:]).lower()
+            try:
+                X11_colors[name] = tuple(int(i) for i in s[:3])
+            except Exception:
+                pass
+
+loadX11Colors("/etc/X11/rgb.txt")
+
+
+# TODO: This should become a Color class
 
 def GLcolor(color):
     """Convert a color to an OpenGL RGB color.
@@ -145,9 +162,9 @@ def GLcolor(color):
         if col in PF_colors:
             # string defined in PF_colors:
             return PF_colors[col]
-        elif col in pf.X11colors:
-            # str defined in pf.X11colors:
-            col = pf.X11colors[col]
+        elif col in X11_colors:
+            # str defined in X11_colors:
+            col = X11_colors[col]
         else:
             # Try conversion to QColor
             col = QtGui.QColor(col)
@@ -192,7 +209,6 @@ def QTcolor(color):
     return QtGui.QColor.fromRgbF(*GLcolor(color))
 
 
-# TODO: Should convert result to Int8 ?
 def RGBcolor(color):
     """Return an RGB (0-255) tuple for a color
 

@@ -30,7 +30,6 @@
 A collection of NurbsCurve examples taken from the Nurbs book.
 
 """
-_status = 'checked'
 _level = 'advanced'
 _topics = ['Geometry', 'Curve']
 _techniques = ['nurbs']

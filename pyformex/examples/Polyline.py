@@ -29,7 +29,6 @@
 Examples of PolyLine approximation of curves and coarsening of PolyLines.
 
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['widgets', 'persistence', 'import', 'polyline', 'coarsening']

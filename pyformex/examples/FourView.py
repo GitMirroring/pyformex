@@ -35,7 +35,6 @@ Note: This is a feature under development. Currently you need to construct
 the scene first and then set/lock the layout.
 """
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['surface']
 _techniques = ['viewport', 'frontview', 'camera']

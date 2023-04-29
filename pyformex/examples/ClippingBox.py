@@ -29,7 +29,6 @@
 Clips a mesh with sheared box without using VTK.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['surface']
 _techniques = ['boolean', 'partition']

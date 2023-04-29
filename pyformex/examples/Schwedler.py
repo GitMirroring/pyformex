@@ -39,7 +39,6 @@ Both are drawn at the same time, juxtaposed by the align function.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'domes']
 _techniques = ['color', 'align', 'withprop']

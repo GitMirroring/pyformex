@@ -30,7 +30,6 @@
 Example showing the use of the 'colorscale' plugin.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['FEA']
 _techniques = ['dialog', 'color']

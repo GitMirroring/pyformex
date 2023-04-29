@@ -57,7 +57,6 @@ This process is illustrated in this example.
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['viewport', 'color', 'symmetry']

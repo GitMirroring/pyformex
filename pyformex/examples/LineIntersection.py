@@ -28,7 +28,6 @@
 
 Find the intersection points of polylines
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['curve']
 _techniques = ['intersection']

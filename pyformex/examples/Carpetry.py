@@ -31,7 +31,6 @@ This example illustrates the use of the Mesh conversion techniques and the
 creation of colored value plots on surfaces.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['mesh', 'illustration', 'surface']
 _techniques = ['color', 'random', 'image', 'movie', 'extrude']

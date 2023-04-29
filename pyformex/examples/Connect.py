@@ -29,7 +29,6 @@
 
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['formex', 'surface']
 _techniques = ['connect', 'color']

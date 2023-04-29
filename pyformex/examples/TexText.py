@@ -30,7 +30,6 @@ This example illustrates some of the possibilities of text drawing
 using textures.
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['Text']
 _techniques = ['texture']

@@ -32,7 +32,6 @@ Computing geometrical properties of plane sections.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'section2d']
 _techniques = []

@@ -30,7 +30,6 @@ Show applications of the front walk method of a Mesh.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['mesh']
 _techniques = ['frontwalk']

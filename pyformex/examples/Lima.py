@@ -38,7 +38,6 @@ turtle
 The turtle plugin allows the creation of line drawings through Turtle
 graphics.
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['illustration']
 _techniques = ['dialog', 'lima']

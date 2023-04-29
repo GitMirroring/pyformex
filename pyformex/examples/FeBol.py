@@ -29,7 +29,6 @@
 
 """
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['FEA']
 _techniques = ['properties', 'export']

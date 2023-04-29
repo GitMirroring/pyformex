@@ -30,7 +30,6 @@
 This example is intended for testing the drawing functions for each of the
 implemented element types.
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'mesh']
 _techniques = ['dialog', 'elements']

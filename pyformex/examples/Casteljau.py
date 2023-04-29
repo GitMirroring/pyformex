@@ -50,7 +50,6 @@ are computed from Bernstein polynomials, just like in example BezierCurve.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['pattern', 'delay']

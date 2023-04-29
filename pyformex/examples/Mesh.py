@@ -63,7 +63,6 @@ Exercises
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry', 'mesh']
 _techniques = ['extrude', 'border', 'pause']

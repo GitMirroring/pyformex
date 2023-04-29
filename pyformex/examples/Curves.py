@@ -30,7 +30,6 @@ Examples showing the use of the 'curve' plugin
 
 """
 _name = 'Curves'
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['widgets', 'persistence', 'import', 'spline', 'frenet']

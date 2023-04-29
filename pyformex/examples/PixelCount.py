@@ -28,7 +28,6 @@
 
 Count the pixels from a snapshot of the pyFormex canvas
 """
-_status = 'checked'
 _level = 'normal'
 _topics = ['draw', 'camera', 'image']
 _techniques = ['image', 'delay', 'boolean']

@@ -34,7 +34,6 @@ techniques = ['connect','color','solve']
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['geometry', 'curve']
 _techniques = ['connect', 'color', 'solve']

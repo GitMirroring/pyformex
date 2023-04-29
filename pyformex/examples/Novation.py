@@ -28,7 +28,6 @@
 
 """
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'surface']
 _techniques = ['dialog', 'persistence', 'color']

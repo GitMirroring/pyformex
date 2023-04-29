@@ -32,7 +32,6 @@ operations.
 """
 
 
-_status = 'checked'
 _level = 'normal'
 _topics = ['drawing']
 _techniques = ['color', 'rgba', 'transparency']

@@ -31,7 +31,6 @@ It was intended mainly to create an illustration for the manual.
 """
 
 
-_status = 'checked'
 _level = 'beginner'
 _topics = ['illustration']
 _techniques = ['draw']
