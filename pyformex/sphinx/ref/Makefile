@@ -39,7 +39,7 @@ AUTOMODULES= coords formex mesh arraytools script gui.draw colors
 COREMODULES= adjacency apps attributes \
     candy cmdtools collection config connectivity coords coordsys curve \
     database elements field fileread filetools filewrite flatkeydb \
-    geometry geomfile geomtools inertia \
+    geometry geomfile geomtools globalformat inertia \
     main multi mydict olist options path polygons process project pzffile \
     script simple software \
     timer track trisurface utils varray

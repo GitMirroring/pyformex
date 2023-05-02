@@ -126,6 +126,7 @@ main pyformex path are considered to belong to the pyformex core functionality.
    ref/geometry
    ref/geomfile
    ref/geomtools
+   ref/globalformat
    ref/inertia
    ref/main
    ref/multi

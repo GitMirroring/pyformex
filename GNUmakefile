@@ -29,9 +29,10 @@
 # GNUmakefile
 #
 # This is the makefile for maintenance tasks of pyFormex.
-# This file is not distributed with the releases and is not neede
+# This file is not distributed with the releases and is not needed
 # for installing pyFormex.
 #
+SHELL:= /bin/bash
 include RELEASE
 
 PKGNAME= pyformex
@@ -237,15 +238,15 @@ ${PYFORMEXDIR}/plugins/fe_abq.py: RELEASE
 
 # Stamp files with the version/release date
 
-Stamp.stamp: SHELL:=/bin/bash   # setting the shell to bash for this one
+#Stamp.stamp: SHELL:=/bin/bash   # setting the shell to bash for this one
 Stamp.stamp: Stamp.template RELEASE
 	LANG=C; DATE="$$(date)"; ${STAMP} -t$< header="This file is part of pyFormex ${VERSION}  ($$DATE)" copyright="2007-$${DATE: -4}" -s$@
 
-Stamp.static: SHELL:=/bin/bash   # setting the shell to bash for this one
+#Stamp.static: SHELL:=/bin/bash   # setting the shell to bash for this one
 Stamp.static: Stamp.template
 	LANG=C; DATE="$$(date)"; ${STAMP} -t$< header='This file is part of pyFormex.' copyright="2007-$${DATE: -4}" -s$@
 
-Stamp.staticdir: SHELL:=/bin/bash   # setting the shell to bash for this one
+#Stamp.staticdir: SHELL:=/bin/bash   # setting the shell to bash for this one
 Stamp.staticdir: Stamp.template
 	LANG=C; DATE="$$(date)"; ${STAMP} -t$< header='The files in this directory are part of pyFormex.' copyright="2007-$${DATE: -4}" -s$@
 
@@ -412,7 +413,7 @@ stats:
 
 # Create the Sphinx documentation
 html:
-	make -C ${SPHINXDIR} html | tee htmldoc.log
+	make -C ${SPHINXDIR} html |& tee htmldoc.log
 
 # package the documentation
 #docdist: see above
