@@ -67,7 +67,7 @@ ply = 'Stanford Polygon File Format files (*.ply)'
 png = 'PNG images (*.png)'
 poly = 'Polygon files (*.off *.obj *.ply)'
 postproc = 'Postproc scripts (*.post.py)'
-pyformex = 'pyFormex scripts (*.py *.pye)'
+pyformex = 'pyFormex scripts (*.py)'
 pyf = 'pyFormex projects (*.pyf)'
 python = 'Python files (*.py)'
 pzf = 'pyFormex zip files (*.pzf)'
@@ -689,7 +689,7 @@ FileType('ply', 'Stanford Polygon File Format files', 'ply')
 FileType('png', 'PNG images', 'png')
 FileType('poly', 'Polygon files', 'off', 'obj', 'ply')
 FileType('postproc', 'Postproc scripts', 'post.py')
-FileType('pyformex', 'pyFormex scripts', 'py', 'pye')
+FileType('pyformex', 'pyFormex scripts', 'py')
 FileType('pyf', 'pyFormex projects', 'pyf')
 FileType('python', 'Python files', 'py')
 FileType('pzf', 'pyFormex zip files', 'pzf')
@@ -1611,10 +1611,10 @@ def is_script(appname):
     Returns
     -------
     bool:
-        True if appname ends with '.py' or '.pye', or contains a '/'.
+        True if appname ends with '.py', or contains a '/'.
     """
     appname = str(appname)
-    return appname.endswith('.py') or appname.endswith('.pye') or '/' in appname
+    return appname.endswith('.py') or '/' in appname
 
 
 def is_app(appname):

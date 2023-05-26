@@ -313,10 +313,7 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
     g.update({'_argv_': argv})
 
     # TODO: Should we continue support for this?
-    if encoding=='pye':
-        n = (len(scr)+1) // 2
-        scr = utils.mergeme(scr[:n], scr[n:])
-    elif encoding=='egg':
+    if encoding=='egg':
         import base64
         scr = base64.b64decode(scr)
 
@@ -404,8 +401,6 @@ def runScript(fn, argv=[]):
         print(msg)
     pf.debug(f"  Executing with arguments: {argv}", pf.DEBUG.SCRIPT)
     encoding = None
-    if fn.suffix == '.pye':
-        encoding = 'pye'
 
     with Timer() as t:
         res = playScript(fn.read_text(), fn, fn, argv, encoding)

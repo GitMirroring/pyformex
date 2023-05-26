@@ -698,7 +698,7 @@ class Gui(QtWidgets.QMainWindow):
             # script file
             label = 'Script:'
             name = Path(appname).name
-            self.canPlay = self.canEdit = utils.is_pyFormex(appname) or appname.endswith('.pye')
+            self.canPlay = self.canEdit = utils.is_pyFormex(appname)
 
         pf.prefcfg['curfile'] = appname
         #self.curfile.label.setText(label)

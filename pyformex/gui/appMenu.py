@@ -246,7 +246,7 @@ class AppMenu(menu.Menu):
 
     ::
 
-      AppMenu('History',files=["/my/script1.py","/some/other/script.pye"],\
+      AppMenu('History',files=["/my/script1.py","/some/other/script.py"],\
           mode='script',recursive=False)
 
     is typically used to create a history menu of previously visited script
