@@ -35,7 +35,6 @@ module.
 import os
 import sys
 import time
-import shutil
 
 import pyformex as pf
 from pyformex import utils
@@ -886,10 +885,7 @@ def mkdir(path, clear=False, new=False):
     if new and path.exists():
         raise OSError(f"Path already exists: {path}")
     if clear and path.exists():
-        if path.is_dir():
-            shutil.rmtree(str(path))
-        else:
-            path.unlink()
+        path.removeTree(top=not new)
     os.makedirs(path, exist_ok=not new)
     return path
 
