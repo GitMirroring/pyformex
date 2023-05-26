@@ -332,6 +332,7 @@ class PyConsole(QtWidgets.QWidget):
     fontsize: int
         The font size
     """
+    encoding = 'utf-8'
     # text colors
     COLOR_DEFAULT = None
     COLOR_INPUT = 'blue'     # command input
