@@ -88,7 +88,7 @@ def run():
     # layout(n,3)
     t = Timer(auto=True)
     for i, method in enumerate(methods):
-        with t.tag(f"Computing ({method})"):
+        with t.newtag(f"Computing ({method})"):
             if method == 'Sweep':
                 path = simple.line([0, 0, 0], [0, 0, l], el).toCurve()
                 Beam = Section.sweep(path, normal=[0., 0., 1.], upvector=[0., 1., 0.])
@@ -112,7 +112,7 @@ def run():
 
         # viewport(i)
         # smoothwire()
-        with t.tag("Drawing"):
+        with t.newtag("Drawing"):
             clear()
             draw(Beam.getBorderMesh(), name='Beam', color='red', linewidth=2)
         export({f'Beam_{method}': Beam})

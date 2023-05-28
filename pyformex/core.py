@@ -63,6 +63,7 @@ from pyformex.elements import Elems
 from pyformex.field import Field
 from pyformex.formex import *
 from pyformex.geomfile import GeometryFile
+from pyformex.globalformat import floatformat
 from pyformex.mesh import Mesh
 from pyformex.path import Path
 from pyformex.polygons import Polygons

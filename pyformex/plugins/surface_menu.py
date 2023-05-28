@@ -387,7 +387,7 @@ def partitionByAngle():
                 p = S.partitionByAngle(angle=res['angle'], sort=res['sort by'])
                 S = S.setProp(p + res['firstprop'])
             nprops = len(S.propSet())
-            print(f"Partitioned in {nprops} parts ({t.lastread} sec.)")
+            print(f"Partitioned in {nprops} parts ({t.mem:.6f} sec.)")
             for p in S.propSet():
                 print(" p: %s; n: %s" % (p, (S.prop==p).sum()))
             selection.draw()
@@ -1022,7 +1022,7 @@ def remesh():
         with Timer('Remeshing') as t:
             mesh = S.remesh(**res)
         if mesh:
-            pf.verbose(2, f"Converted {name} to {mesh.elName()} Mesh named {qname} in {t.lastread} sec.")
+            pf.verbose(2, f"Converted {name} to {mesh.elName()} Mesh named {qname} in {t.mem:.6f} sec.")
             pf.verbose(2, mesh)
             export({qname:mesh})
             pf.GUI.selection['geometry'].set([qname])

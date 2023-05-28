@@ -96,7 +96,7 @@ def run():
                 scale = ones(3)
             else:
                 data, scale = ia.dicom2numpy(files)
-                print("Spacing: %s" % scale)
+                print(f"Spacing: {scale}")
                 # normalize
                 dmin, dmax = data.min(), data.max()
                 data = (data-dmin).astype(float32)/(dmax-dmin)
@@ -134,10 +134,10 @@ def run():
         # level at which the isosurface is computed
         level = 0.5*data.max()
 
-    print("IMAGE DATA: %s, %s" % (data.shape, data.dtype))
-    print("Pixel Spacing: %s" % str(scale))
-    print("levels: min = %s, max = %s" % (data.min(), data.max()))
-    print("isolevel: %s" % level)
+    print(f"Image Data: {data.shape}, {data.dtype}")
+    print(f"Pixel Spacing: {scale}")
+    print(f"{data.min()=:.6f}, {data.max()=:.6f}")
+    print(f"iso{level=:.6f}")
 
     fast = True
 
@@ -146,7 +146,7 @@ def run():
         with Timer() as t:
             tri = sf.isosurface(data, level, nproc=4, tet=tet)
         ntri = len(tri)
-        print(f"Got {ntri} triangles in {t.lastread} seconds")
+        print(f"Got {ntri} triangles in {t.mem:.6f} seconds")
         if ntri > 0:
             S = TriSurface(tri).scale(scale[::-1])
             draw(S, color=blue, bkcolor=red)

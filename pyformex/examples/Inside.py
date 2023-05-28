@@ -122,7 +122,7 @@ def testInside(S, P, method, atol, multi):
         ind = S.inside(P, method=method, tol=atol, multi=multi)
 
     print(f"{method}_inside: {P.shape[0]} points / {S.nelems()} faces:"
-          f" found {len(ind)} inside points in {t.lastread} seconds")
+          f" found {len(ind)} inside points in {t.mem:.6f} seconds")
 
     if len(ind) > 0:
         draw(P[ind], color=green, marksize=3, ontop=True, nolight=True, bbox='last')

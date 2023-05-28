@@ -1,9 +1,9 @@
 ..
-  
+
 ..
   SPDX-FileCopyrightText: © 2007-2023 Benedict Verhegghe <bverheg@gmail.com>
   SPDX-License-Identifier: GPL-3.0-or-later
-  
+
   This file is part of pyFormex 3.3  (Sun Mar 26 20:16:15 CEST 2023)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
@@ -11,21 +11,21 @@
   Project page: https://savannah.nongnu.org/projects/pyformex/
   Development: https://gitlab.com/bverheg/pyformex
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 .. include:: defines.inc
 .. include:: links.inc
 
@@ -646,8 +646,8 @@ processes as follows:
   the other items.
   See `filename_structure`_ for the full set of valid filenames.
 - If the file name has no suffix, the value is set from the filename
-  (see `_value_in_filename`_). If the file name has a suffix .npy,
-   the file is read into a numpy array using
+  (see `value_in_filename`_). If the file name has a suffix .npy,
+  the file is read into a numpy array using
   :func:`numpy.lib.format.read_array` and this becomes the value.
   If the suffix is .txt, the file is read as text, and if a modifier was used,
   the resulting string is transformed into a dict.
@@ -714,7 +714,7 @@ field
 
 Custom pzf_load
 ...............
-In some cases the ``__init__` method of the registered object class is not
+In some cases the ``__init__`` method of the registered object class is not
 fit to reconstruct the object from the stored data. Therefore, a special
 method `pzf_load` may be defined in the class to process the object dict
 and produce whatever result is required. If an object's registered class
@@ -838,10 +838,10 @@ The pzf_dict then looks like this::
 TriSurface
 ----------
 TriSurface is a subclass of Mesh with a fixed ElementType ('tri3').
-It's pzf_dict is therefore the same as that of Mesh, but without the
+Its pzf_dict is therefore the same as that of Mesh, but without the
 eltype entry. However, TriSurface.__init__ has a different signature.
 It does not have coords, elems arguments, but rather a list of
-positional arguments *args. Therefore it needs a pzf_args as
+positional arguments \*args. Therefore it needs a pzf_args as
 discussed in `pzf_args`_.
 
 Polygons

@@ -1649,13 +1649,13 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
             holding the coordinates of the footpoints on the surface.
         """
         t = Timer(auto=True)
-        with t.tag("Vertex distance"):
+        with t.newtag("Vertex distance"):
             # distance from vertices
             ind, dist = geomtools.closest(X, self.coords, return_dist=True)
             if return_points:
                 points = self.coords[ind]
 
-        with t.tag("Edge distance"):
+        with t.newtag("Edge distance"):
             # distance from edges
             Ep = self.coords[self.edges]
             res = geomtools.edgeDistance(X, Ep, return_points)  # OKpid, OKdist, (OKpoints)
@@ -1666,7 +1666,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
                 if return_points:
                     points[okE[closer]] = res[2][closer]
 
-        with t.tag("Face distance"):
+        with t.newtag("Face distance"):
             # distance from faces
             Fp = self.coords[self.elems]
             res = geomtools.faceDistance(X, Fp, return_points)  # OKpid, OKdist, (OKpoints)
