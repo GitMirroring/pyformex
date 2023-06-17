@@ -35,9 +35,7 @@ import datetime
 start_time = datetime.datetime.now()
 
 import os, sys
-import importlib
-import importlib.machinery
-import importlib.util
+#import importlib
 import logging
 import logging.config
 #from getpass import getuser
@@ -233,6 +231,7 @@ libraries = ['misc_c', 'nurbs_c', 'clust_c']
 
 if installtype == 'G':
     # We are running from a source tree (Git)
+    import importlib.machinery
 
     def run_cmd(cmd):
         """Run command"""
@@ -326,6 +325,7 @@ logger.info(f"Installation type {installtype} at {pyformexdir}")
 ################ Special import mechanisms ##############
 
 def import_lazy(name):
+    import importlib.util
     spec = importlib.util.find_spec(name)
     loader = importlib.util.LazyLoader(spec.loader)
     spec.loader = loader
@@ -335,6 +335,7 @@ def import_lazy(name):
     return module
 
 def import_direct(file):
+    import importlib.util
     import tokenize
     file_path = tokenize.__file__
     module_name = tokenize.__name__
