@@ -718,12 +718,12 @@ def processArgs(args):
             # next arg is a script
             txt = args.pop(0)
         if '++' in args:
+            # this is experimental and not documented
             i = args.index('++')
             argv = args[:i]
             args = args[i+1:]
         else:
             argv = args
-            args = []
         if fn == '-c':
             res = playScript(txt, name='__inline__', argv=argv)
         else:
