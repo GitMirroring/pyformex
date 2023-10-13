@@ -306,32 +306,17 @@ class Formex(Geometry):
         elif data is None:
             coords = Coords().reshape(0, 1, 3)
         else:
-            # TODO: can we just put coords = Coords(data) ?
-            data = np.asarray(data).astype(at.Float)
-
-            if data.size == 0:   # TODO: MAYBE THIS SHOULD BE CHANGED ?????
-                if len(data.shape) == 3:
-                    nplex = data.shape[1]
-                elif len(data.shape) == 2:
-                    nplex = 1
+            coords = Coords(data)
+            assert coords.shape[-1] == 3
+            # check dimensionsionality of data
+            if coords.ndim != 3:
+                if coords.ndim in (1,2):
+                    # expand to 3-d
+                    coords = coords.reshape(-1, 1, 3)
                 else:
-                    nplex = 0
-                coords = data.reshape(0, nplex, 3)  # An empty Formex
-            else:
-                # check dimensions of data
-                if not len(data.shape) in [1, 2, 3]:
                     raise ValueError(
                         f"Formex init: needs a 1-, 2- or 3-dim. data array, "
-                        f"got shape {data.shape}")
-                if len(data.shape) == 1:
-                    data = data.reshape(1, 1, data.shape[0])
-                elif len(data.shape) == 2:
-                    data = data.reshape(data.shape[0], 1, data.shape[1])
-                if not data.shape[-1] in [1, 2, 3]:
-                    raise ValueError(
-                        f"Formex init: last axis dimension of data array "
-                        f"should be 1, 2 or 3, got shape {data.shape}")
-                coords = Coords(data)
+                        f"got shape {coords.shape}")
 
         self.coords = coords
         self.setProp(prop)
