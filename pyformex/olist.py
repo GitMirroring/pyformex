@@ -199,7 +199,8 @@ class List(list):
     def __getattr__(self, attr):
 
         def on_all(*args, **kwargs):
-            return List([getattr(obj, attr)(*args, **kwargs) for obj in self])
+            return self.__class__([getattr(obj, attr)(*args, **kwargs)
+                                   for obj in self])
 
         return on_all
 
