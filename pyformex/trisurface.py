@@ -122,7 +122,7 @@ class TriSurface(Mesh):
     TriSurface: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
       BBox: [0. 0. 0.], [1. 1. 0.]
       Size: [1. 1. 0.]
-      Length: 4.0  Area: 1.0  Volume: 0.0
+      Length: 4.0  Area: 1.0
     >>> print(S.coords)
     [[0. 0. 0.]
      [1. 0. 0.]
@@ -1034,7 +1034,7 @@ class TriSurface(Mesh):
             True if the surface is a closed manifold.
         """
         stype = self.surfaceType()
-        return stype[0] and stype[1]
+        return stype[0] and stype[2]
 
 
     def isConvexManifold(self):
