@@ -1418,10 +1418,10 @@ class BezierSpline(Curve):
             return self.coords
         if k is None:
             k = j + 1
-        if any(i not in range(0, self.nparts) for i in (j, k-1)):
+        if j < 0 or k < 0 or j > self.nparts or k > self.nparts:
             raise ValueError(
                 f"j, k-1 should be in range(0,nparts) with nparts={self.nparts}")
-        degree = getattr(self, 'degree', 1)
+        degree = self.degree
         start = degree * j
         end = degree * k + 1
         if self.closed:
