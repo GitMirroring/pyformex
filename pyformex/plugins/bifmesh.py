@@ -28,8 +28,8 @@
 """Vascular Sweeping Mesher
 
 """
+import numpy as np
 
-#from numpy import *
 from pyformex.trisurface import *
 from pyformex.core import *
 from pyformex.simple import *

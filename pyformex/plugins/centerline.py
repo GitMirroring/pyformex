@@ -31,17 +31,16 @@ Determine the (inner) voronoi diagram of a triangulated surface.
 Determine approximation for the centerline.
 """
 
-from numpy import *
+import numpy as np
 
 import pyformex as pf
+from pyformex import arraytools as at
 from pyformex import Path
 from pyformex import utils
 from pyformex.trisurface import TriSurface
 from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity
 from pyformex.plugins import tetgen
-from pyformex.arraytools import det4
-
 
 
 def circumcenter(nodes, elems):
@@ -52,22 +51,22 @@ def circumcenter(nodes, elems):
     """
     kwadSum = (nodes*nodes).sum(axis=-1)
     one = np.zeros(nodes.shape[0])+1
-    nodesOne = append(nodes, one.reshape(-1, 1), 1)
-    nodesKwadOne = append(kwadSum.reshape(-1, 1), nodesOne, 1)
+    nodesOne = np.append(nodes, one.reshape(-1, 1), 1)
+    nodesKwadOne = np.append(kwadSum.reshape(-1, 1), nodesOne, 1)
     #construct necessary 4 by 4 arrays
     Wx = nodesKwadOne[:, [0, 2, 3, 4]]
     Wy = nodesKwadOne[:, [0, 1, 3, 4]]
     Wz = nodesKwadOne[:, [0, 1, 2, 4]]
     #calculate derminants of the 4 by 4 arrays
-    Dx = det4(Wx[elems])
-    Dy = -det4(Wy[elems])
-    Dz = det4(Wz[elems])
-    alfa = det4(nodesOne[elems[:]])
+    Dx = at.det4(Wx[elems])
+    Dy = -at.det4(Wy[elems])
+    Dz = at.det4(Wz[elems])
+    alfa = at.det4(nodesOne[elems[:]])
     #circumcenters
     centers = np.column_stack([Dx[:]/(2*alfa[:]), Dy[:]/(2*alfa[:]), Dz[:]/(2*alfa[:])])
     #calculate radii of the circumscribed spheres
     vec = centers[:]-nodes[elems[:, 0]]
-    radii = sqrt((vec*vec).sum(axis=-1))
+    radii = np.sqrt((vec*vec).sum(axis=-1))
     return centers, radii
 
 ## Voronoi: vor diagram is determined using Tetgen. Some of the vor nodes may fall outside the surface. This should be avoided as this may compromise the centerline determination. Therefore, we created a second definition to determine the inner voronoi diagram (voronoiInner).
@@ -95,7 +94,7 @@ def voronoi(fn):
     nodesVor = tetgen.readNodeFile(fn.with_suffix('.1.v.node'))[0]
     #calculate the radii of the voronoi spheres
     vec = nodesVor[:]-nodes[elems[:, 0]]
-    radii = sqrt((vec*vec).sum(axis=-1))
+    radii = np.sqrt((vec*vec).sum(axis=-1))
     return nodesVor, radii
 
 
@@ -133,7 +132,7 @@ def voronoiInner(fn):
     nodesVorInner = centers[w]
     #calculate the radii of the voronoi spheres
     vec = nodesVorInner[:]-nodes[elemsInner[:, 0]]
-    radii = sqrt((vec*vec).sum(axis=-1))
+    radii = np.sqrt((vec*vec).sum(axis=-1))
     return nodesVorInner, radii
 
 
@@ -176,8 +175,8 @@ def selectMaxVor(nodesVor, radii, r1=1., r2=2., q=0.7, maxruns=-1):
             radii = radii[~ttot2]
             nodesVor = nodesVor[~ttot2]
         #add local maximum to a list
-        nodesCent = append(nodesCent, maxP)
-        radCent = append(radCent, maxR)
+        nodesCent = np.append(nodesCent, maxP)
+        radCent = np.append(radCent, maxR)
         run += 1
     return nodesCent.reshape(-1, 1, 3), radCent
 
@@ -194,8 +193,8 @@ def connectVorNodes(nodes, radii):
     connections = np.array([]).astype(int)
     v = 4
     for i in range(nodes.shape[0]):
-        t1 =  (nodes[:] > (nodes[i]-v*radii[i])).all(axis=2)
-        t2 =  (nodes[:] < (nodes[i]+v*radii[i])).all(axis=2)
+        t1 = (nodes[:] > (nodes[i]-v*radii[i])).all(axis=2)
+        t2 = (nodes[:] < (nodes[i]+v*radii[i])).all(axis=2)
         t = t1*t2
         t[i] = False
         w1 = np.where(t == 1)[0]
@@ -204,8 +203,8 @@ def connectVorNodes(nodes, radii):
         w2 = d < radii[w1] + radii[i]
         w = w1[w2]
         for j in w:
-            connections = append(connections, i)
-            connections = append(connections, j)
+            connections = np.append(connections, i)
+            connections = np.append(connections, j)
     connections = Connectivity(connections.reshape(-1, 2), eltype='line2')
     return connections.removeDuplicate()
 
@@ -222,11 +221,11 @@ def removeTriangles(elems):
         w = np.where(rev[:, -3] != -1)[0]
         for i in w:
             el = rev[i].compress(rev[i] != -1)
-            u = unique(elems[el].reshape(-1))
+            u = np.unique(elems[el].reshape(-1))
             NB = u.compress(u != i)
-            int = intersect1d(w, NB)
-            if int.shape[0] == 2:
-                tri = append(int, i)
+            inter = np.intersect1d(w, NB)
+            if inter.shape[0] == 2:
+                tri = np.append(inter, i)
                 w1 = np.where(tri != tri.min())[0]
                 t = (elems[:, 0] == tri[w1[0]])*(elems[:, 1] == tri[w1[1]])
                 elems[t] = -1
@@ -241,8 +240,8 @@ def centerline(fn):
     The output are the centerline nodes, an array containing the connectivity information
     and radii of the voronoi spheres.
     """
-    nodesVor, radii= voronoiInner('%s' %fn)
-    nodesC, radii=selectMaxVor(nodesVor, radii)
+    nodesVor, radii = voronoiInner('%s' %fn)
+    nodesC, radii = selectMaxVor(nodesVor, radii)
     elemsC = connectVorNodes(nodesC, radii)
     elemsC = removeTriangles(elemsC)
     return nodesC, elemsC, radii

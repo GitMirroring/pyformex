@@ -37,13 +37,12 @@ vtk and pyFormex.
 import sys
 import re
 import numpy as np
-# TODO: remove the following line
-from numpy import *
 
 import pyformex as pf
-from pyformex import Path
-from pyformex import utils, warning
+from pyformex import utils
+from pyformex import warning
 from pyformex import arraytools as at
+from pyformex.path import Path
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh
 from pyformex.coords import Coords
@@ -187,9 +186,9 @@ def checkClean(mesh):
     may no longer correspond to the vtk points.
     """
     m1 = mesh.fuse().compact().renumber()
-    if any(m1.coords!=mesh.coords):
+    if (m1.coords != mesh.coords).any():
         return False
-    if any(m1.elems!=mesh.elems):
+    if (m1.elems != mesh.elems).any():
         return False
     return True
 
@@ -792,9 +791,9 @@ def intersectionWithLines(self, q, q2, method='line', atol=1e-5, closest=False, 
     [[lineids.append(i) for j in range(cellidstmp[i].GetNumberOfIds())] for i in range(q.shape[0])]
     [[pts.append(ptstmp[i].GetData().GetTuple3(j)) for j in range(ptstmp[i].GetData().GetNumberOfTuples())] for i in range(q.shape[0])]
 
-    cellids=np.asarray(cellids)
-    lineids=np.asarray(lineids)
-    pts=np.asarray(pts)
+    cellids = np.asarray(cellids)
+    lineids = np.asarray(lineids)
+    pts = np.asarray(pts)
 
     if closest:
         d = at.length((pts-q[lineids]))
@@ -1001,83 +1000,85 @@ def _vtkSphere(c, r):
 
 # TODO: this is broken because of the non-existent CoordinateSystem
 # Either someone fixes it, or it will get removed.
-##trf2CS is needed by setVTKbox
-def trf2CS(CS, angle_spec=at.DEG):
-    """Return the transformations to change coordinate system.
+# trf2CS is needed by _vtkBox
+# removed 20-10-2023 since nobody wants to fix it
+# def trf2CS(CS, angle_spec=at.DEG):
+#     """Return the transformations to change coordinate system.
 
-    Return a series of ordered transformations required to position
-    an object into a new cartesian coordinate system (CS):
-    scaling, rotation about x, rotation about y, rotation about z, translation.
-    The scaling is needed for CS with non-unitary axes'vectors.
-    Scaling, rotations and translations should be applied in order.
-    An error is raised if CS is not orthogonal because
-    shearing is not supported.
-    """
-    def isOrthogonal(CS, tol=1.e-4):
-        """Check if a coordinate system is orthogonal
-        """
-        from pyformex.geomtools import rotationAngle
-        r, ax = rotationAngle(CS[0]-CS[3], CS[1]-CS[3])
-        if abs(r-90.)<tol:
-            if np.sum(abs(at.normalize(CS[2]-CS[3]) - ax))<tol:
-                return True
-        return False
-    if isOrthogonal(CS) == False:
-        raise ValueError('the coordinate system is not orthogonal')
-    sz = at.length(CS[:3]-CS[3])  # axes`s length
-    j = [3, 0, 2]  # z,x,o
-    mat, t = at.trfmat(CoordinateSystem()[j], CS[j])
-    rx, ry, rz = at.cardanAngles(mat, angle_spec)
-    return sz, rx, ry, rz, t
+#     Return a series of ordered transformations required to position
+#     an object into a new cartesian coordinate system (CS):
+#     scaling, rotation about x, rotation about y, rotation about z, translation.
+#     The scaling is needed for CS with non-unitary axes'vectors.
+#     Scaling, rotations and translations should be applied in order.
+#     An error is raised if CS is not orthogonal because
+#     shearing is not supported.
+#     """
+#     def isOrthogonal(CS, tol=1.e-4):
+#         """Check if a coordinate system is orthogonal
+#         """
+#         from pyformex.geomtools import rotationAngle
+#         r, ax = rotationAngle(CS[0]-CS[3], CS[1]-CS[3])
+#         if abs(r-90.)<tol:
+#             if np.sum(abs(at.normalize(CS[2]-CS[3]) - ax))<tol:
+#                 return True
+#         return False
+#     if isOrthogonal(CS) == False:
+#         raise ValueError('the coordinate system is not orthogonal')
+#     sz = at.length(CS[:3]-CS[3])  # axes`s length
+#     j = [3, 0, 2]  # z,x,o
+#     mat, t = at.trfmat(CoordinateSystem()[j], CS[j])
+#     rx, ry, rz = at.cardanAngles(mat, angle_spec)
+#     return sz, rx, ry, rz, t
 
 
 # TODO: Use opengl.matrix.Matrix4
-##When 4x4 matrices will be added to pyFormex, the box
-##could be also sheared by first rotating and then scaling.
-def _vtkBox(p=None, trMat4x4=None):
-    """_Return scaled an positioned vtkBox.
+# When 4x4 matrices will be added to pyFormex, the box
+# could be also sheared by first rotating and then scaling.
+# removed 20-10-2023 because of missing trf2CS
+# def _vtkBox(p=None, trMat4x4=None):
+#     """_Return scaled an positioned vtkBox.
 
-    Parameters:
+#     Parameters:
 
-    - `p`: a coordinate system, 4 coords, a formex or a mesh.
-    - `trMat4x4`: a 4x4 matrix.
+#     - `p`: a coordinate system, 4 coords, a formex or a mesh.
+#     - `trMat4x4`: a 4x4 matrix.
 
-    A vtkBox is an implicit vtk function defining a scaled cuboid in space.
-    In order to place the cuboid in space you cannot assing coordinates to
-    this vtk class, but you can transform an original box
-    using affine transformations. In general a 4x4 matrix
-    would be appropriate but it is not yet implemented in pyFormex.
-    !! INCORRECT: opengl.matrix has Matrix4 class
-    Alternatively, 4 points corresponding to the x,y,z,o of an orthogonal
-    coordinate system can be used. In this case p can be either a list of 4 coords,
-    a coordinate system, a cuboid defined as hex8-element Formex
-    or Mesh (in this case only 4 points are taken).
-    """
-    box = vtk.vtkBox()
+#     A vtkBox is an implicit vtk function defining a scaled cuboid in space.
+#     In order to place the cuboid in space you cannot assing coordinates to
+#     this vtk class, but you can transform an original box
+#     using affine transformations. In general a 4x4 matrix
+#     would be appropriate but it is not yet implemented in pyFormex.
+#     !! INCORRECT: opengl.matrix has Matrix4 class
+#     Alternatively, 4 points corresponding to the x,y,z,o of an orthogonal
+#     coordinate system can be used. In this case p can be either a list of 4 coords,
+#     a coordinate system, a cuboid defined as hex8-element Formex
+#     or Mesh (in this case only 4 points are taken).
+#     """
+#     box = vtk.vtkBox()
 
-    if trMat4x4 is not None:
-        if p is not None:
-            raise ValueError('a box cannot be defined both by coordinates and matrix')
-        else:
-            vtkMat4x4 = convertTransform4x4ToVtk(trMat4x4)
-            box.SetTransform(vtkMat4x4)
-            return box
-    elif p is not None:
-        if isinstance(p, Mesh):
-            p = p.toFormex()
-        if isinstance(p, Formex):
-            p = p.points()[[1, 3, 4, 0]]
-        L, r0, r1, r2, trv = trf2CS(p)
-        box = vtkBox()  # vtk equivalent of simple.cuboid(xmin=xmin,xmax=xmax)
-        box.SetXMin([0., 0., 0.])
-        box.SetXMax(L)
-        trans = vtk.vtkTransform()
-        trans.RotateWXYZ(-r0, 1., 0., 0.)
-        trans.RotateWXYZ(-r1, 0., 1., 0.)
-        trans.RotateWXYZ(-r2, 0., 0., 1.)
-        trans.Translate(-trv)
-        box.SetTransform(trans)
-        return box
+#     if trMat4x4 is not None:
+#         if p is not None:
+#             raise ValueError('a box cannot be defined both by coordinates and matrix')
+#         else:
+#             vtkMat4x4 = convertTransform4x4ToVtk(trMat4x4)
+#             box.SetTransform(vtkMat4x4)
+#             return box
+#     elif p is not None:
+#         if isinstance(p, Mesh):
+#             p = p.toFormex()
+#         if isinstance(p, Formex):
+#             p = p.points()[[1, 3, 4, 0]]
+#         L, r0, r1, r2, trv = trf2CS(p)
+#         box = vtkBox()  # vtk equivalent of simple.cuboid(xmin=xmin,xmax=xmax)
+#         box.SetXMin([0., 0., 0.])
+#         box.SetXMax(L)
+#         trans = vtk.vtkTransform()
+#         trans.RotateWXYZ(-r0, 1., 0., 0.)
+#         trans.RotateWXYZ(-r1, 0., 1., 0.)
+#         trans.RotateWXYZ(-r2, 0., 0., 1.)
+#         trans.Translate(-trv)
+#         box.SetTransform(trans)
+#         return box
 
 
 def vtkCut(self, implicitdata, method=None):
@@ -1116,9 +1117,10 @@ def vtkCut(self, implicitdata, method=None):
     elif method=='sphere':
         c, r = implicitdata
         return _vtkCutter(self, _vtkSphere(c, r))
-    elif method=='box':
-        box = implicitdata
-        return _vtkCutter(self, _vtkBox(box))
+    # Removed because of missing _vtkBox
+    # elif method=='box':
+    #     box = implicitdata
+    #     return _vtkCutter(self, _vtkBox(box))
     # BV: uncommented both as there are two implementations of 'boxplanes
     # TODO: somebody should fix this
     # elif method=='boxplanes':
@@ -1175,9 +1177,9 @@ def vtkClip(self, implicitdata, method=None, insideout=False):
     elif method=='sphere':
         c, r = implicitdata
         return _vtkClipper(self, _vtkSphere(c, r), insideout)
-    elif method=='box':
-        box = implicitdata
-        return _vtkClipper(self, _vtkBox(box), insideout)
+    # elif method=='box':
+    #     box = implicitdata
+    #     return _vtkClipper(self, _vtkBox(box), insideout)
     elif method=='boxplanes':
         utils.warn('warn_vtkboxplanes_removed')
         # TODO this has to be removed

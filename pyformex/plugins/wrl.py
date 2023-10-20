@@ -27,9 +27,8 @@
 """Wrl
 
 """
+import numpy as np
 
-
-from numpy import *
 from pyformex.gui.draw import *
 
 _prop_ = 0
@@ -48,7 +47,7 @@ def position(*args):
 def IndexedFaceSet(coords, faces=None):
     global _prop_
     _prop_ += 1
-    coords = asarray(coords).reshape(-1, 3)
+    coords = np.asarray(coords).reshape(-1, 3)
     print(coords.shape, _prop_)
     F = Formex(coords, _prop_)
     print(F.prop)
@@ -59,7 +58,7 @@ def IndexedFaceSet(coords, faces=None):
 
 
 def IndexedLineSet(coords, lines):
-    coords = asarray(coords).reshape(-1, 3)
+    coords = np.asarray(coords).reshape(-1, 3)
     print(coords.shape)
     F = Formex(coords, _prop_)
     draw(F)
