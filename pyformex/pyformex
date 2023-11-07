@@ -26,19 +26,42 @@
 ##
 
 #
-# pyFormex startup script
+# pyFormex startup script (pyformex --help for explanation)
 #
 
-usage() {
-    cat<<EOF
+get_versions() {
+    compgen -c pyformex|grep -E '^pyformex(-[0-9.]+)?$'|uniq|sort
+}
 
-Usage: $(basename $0) [-D] [PYFORMEX OPTIONS]
+list_versions() {
+    [ -z "$VERSIONS" ] && VERSIONS=$(getversions)
+    echo "Available pyFormex versions:"
+    for ver in $VERSIONS; do
+	echo "  $ver"
+    done
+}
 
-Options:
-
-D: switch on debugging info for this script
-
-EOF
+exec_version() {
+    # Execute VERSION option
+    VERSIONS=$(get_versions)
+    if [ "$VERSION" = '?' ]; then
+	list_versions
+	exit 0
+    else
+	for ver in $VERSIONS; do
+	    PYFVER=pyformex-$VERSION
+	    if [ "$ver" = "$PYFVER" ]; then
+		echo "Using $PYFVER"
+		[ "$ECHO" = "echo" ] && PYOPTS="-D $PYOPTS"
+		eval "$PYFVER $PYOPTS $@"
+		exit $?
+	    fi
+	done
+	echo "No such pyFormex version: $VERSION"
+	list_versions
+	exit 2
+    fi
+    exit 3
 }
 
 ################################
@@ -48,24 +71,42 @@ EOF
 ECHO=":"   # do nothing command (implements -D option)
 PYTHON=${PYTHON:-python3}     # Python interpreter to use
 PYOPTS=    # Python interpreter options
+VERSION=   # A specified pyFormex version
+
 while [ "${1::1}" = "-" ]; do
     case $1 in
 	-- ) shift; break ;;
 	--* | -h | -c | -m ) break ;;
 	-D ) ECHO="echo" ;;
+	-V ) if [ -z "${2}" -o "${2::1}" = "-" ]; then
+		 VERSION='?'
+	     else
+		 VERSION="$2"
+		 shift
+	     fi
+	     ;;
 	* ) PYOPTS="$PYOPTS $1" ;;
     esac
     shift
 done
 
+# Remaining args are passed to pyFormex
+
+if [ -n "$VERSION" ]; then
+    exec_version
+fi
+
 script=$(readlink -f $0)
 scriptdir=$(dirname $script)
+PYFORMEX_PATH=${PYFORMEX_PATH:-$(dirname $scriptdir)}
 PYVER=$($PYTHON -V | sed 's/.* //')
+export PYFORMEX_PATH
 
 $ECHO "Script: $0"
 $ECHO "Pid: $$"
 $ECHO "Cmd: $(cat /proc/$$/cmdline | tr '\000' ' ')"
 $ECHO "pyFormex start script: $script"
+$ECHO "PYFORMEX_PATH: $PYFORMEX_PATH"
 $ECHO "Python interpreter: $PYTHON"
 $ECHO "Python version: $PYVER"
 $ECHO "Python options: $PYOPTS"
@@ -84,15 +125,15 @@ if [ "$LOWEST" = "$PYVER" ]; then
     exit 1
 fi
 
-if [ -f "$scriptdir/__main__.py" ]; then
-    $ECHO "Running from source tree (development mode)"
-    set exec $PYTHON $PYOPTS $scriptdir/__main__.py "$script" "$@"
+MAIN=$PYFORMEX_PATH/pyformex/__main__.py
+if [ -f "$MAIN" ]; then
+    $ECHO "Running pyFormex from $PYFORMEX_PATH"
+    set exec $PYTHON $PYOPTS $MAIN "$script" "$@"
 elif [ -f "pyformex/__init__.py" ]; then
-    $ECHO "Invalid installation type. Try to run the command from"
-    $ECHO "another directory."
+    $ECHO "Invalid installation type. Try to run the command from another directory."
     exit 1
 else
-    $ECHO "Running from an installation"
+    $ECHO "Running from a script $script"
     set exec $PYTHON $PYOPTS -s -m pyformex "$script" "$@"
 fi
 if [ "$ECHO" = "echo" ]; then
