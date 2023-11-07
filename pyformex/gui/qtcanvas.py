@@ -1243,7 +1243,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.signals.CANCEL.disconnect(self.cancel_draw)
         self.drawmode = None
         # self.perspective(original_perspective)
-        # self.camera.unlock() # should unlock only if it wasn't lock
+        self.camera.unlock() # should unlock only if it wasn't locked before
 
     def accept_draw(self, clear=False):
         """Cancel an interactive drawing mode.
