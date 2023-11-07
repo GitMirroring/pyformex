@@ -127,7 +127,10 @@ do_install() {
     $ECHO install -d $INSTALLDIR $BINDIR
     $ECHO unzip -o dist/$PYFVER*.$BDIST $PYFVER'/*' -d $INSTALLDIR
     $ECHO ln -sfn $INSTALLDIR/$PYFVER/pyformex/pyformex $EXECUTABLE
-    [ -n "$DEFAULT" ] && $ECHO ln -sfn $PYFVER $BINDIR/pyformex
+    [ -n "$DEFAULT" ] && {
+	$ECHO ln -sfn $PYFVER $BINDIR/pyformex
+	$ECHO ln -sfn $PYFVER/pyformex $INSTALLDIR/pyformex
+    }
     make -C pyformex/extra install prefix=$PREFIX
 }
 
@@ -162,6 +165,7 @@ while [ "$1" != "--" ]; do
 	-e|--egg)
 	    BDIST=egg; BDISTCMD=bdist_egg ;;
 	-p|--prefix)
+	    echo "--prefix option is not supported in this version"; exit
 	    PREFIX="$2"; shift ;;
 	-b|--bindir)
 	    BINDIR="$2"; shift ;;
@@ -174,18 +178,19 @@ done
 shift  # delete the "--"
 
 # Fill in defaults for missing required values
-[ -n "$PREFIX" ] || {
+if [ -n "$PREFIX" ]; then
+    SCHEME=posix_prefix
+else
     if [ "$USER" = "root" ]; then
 	PREFIX=/usr/local
-	SCHEME="'posix_prefix'"
+	SCHEME=posix_local
     else
 	PREFIX=$HOME/.local
-	SCHEME="'posix_user'"
+	SCHEME=posix_user
     fi
-}
+fi
 [ -n "$BINDIR" ] || BINDIR=$PREFIX/bin
-
-INSTALLDIR=$($PYTHON -c "import sysconfig; print(sysconfig.get_paths($SCHEME)['platlib']);")
+INSTALLDIR=$($PYTHON -c "import sysconfig; print(sysconfig.get_paths('$SCHEME')['platlib']);")
 
 cat <<EOF
 
@@ -197,6 +202,7 @@ single version: $(is_defined $SINGLE)
 make-default: $(is_defined $DEFAULT)
 prefix: $PREFIX
 bindir: $BINDIR
+scheme: $SCHEME
 installdir: $INSTALLDIR
 bdist format: $BDIST
 
