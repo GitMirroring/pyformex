@@ -287,7 +287,7 @@ def inside(surf, pts, atol='auto', multi=True, keep=False):
     bb = bboxIntersection(surf, pts)
     if bb.size == 0:
         # No bbox intersection: no points inside
-        return array([], dtype=Int)
+        return np.array([], dtype=at.Int)
 
     # Limit the points to the common part
     # Add point numbers as property, to allow return of original numbers
