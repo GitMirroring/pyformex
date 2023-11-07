@@ -1771,7 +1771,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         Returns
         -------
         TriSurface
-            A TriSurface obtaine by moving all the nodes of the input surface
+            A TriSurface obtained by moving all the nodes of the input surface
             over the specified distance in the direction of the averaged
             normal vector.
         """
@@ -1784,32 +1784,70 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
     def dualMesh(self, method='median'):
         """Return the dual mesh of a compacted triangulated surface.
 
-        Creates a new triangular mesh where all triangles with prop `p`
-        represent the dual mesh region around the original surface node `p`.
+        Creates a Quad4 Mesh where all elements with prop `p` represent
+        the dual mesh region around the original surface node `p`.
 
         Parameters
         ----------
         method: 'median' | 'voronoi'
+            The method to be used to create the dual mesh. The default
+            'median' connects the center of each triangle with the
+            centers of its edges. The 'voronoi' method constructs domains
+            where each point belongs to the closest node.
 
         Returns
         -------
         Mesh
-            The dual Mesh. The elements have property numbers equal to
-            the node number around which they are based.
+            The dual Quad4 :class:`Mesh`. The elements have property numbers
+            equal to the node number around which they are based.
 
-        .. Note: This needs more explanation.
+        Examples
+        --------
+        >>> S = Formex('3:.12').toSurface().subdivide(2)
+        >>> T = S.dualMesh()
+        >>> print(T.elems)
+        [[ 0  6 18  8]
+         [ 1  7 18  6]
+         [ 3  8 18  7]
+         [ 1  9 19 11]
+         [ 2 10 19  9]
+         [ 4 11 19 10]
+         [ 3 12 20 14]
+         [ 4 13 20 12]
+         [ 5 14 20 13]
+         [ 1 15 21 17]
+         [ 4 16 21 15]
+         [ 3 17 21 16]]
+        >>> print(T.fuse().elems.listDegenerate())
+        []
+        >>> T = S.dualMesh('voronoi')
+        >>> print(T.elems)
+        [[ 0  6 18  8]
+         [ 1  7 18  6]
+         [ 3  8 18  7]
+         [ 1  9 19 11]
+         [ 2 10 19  9]
+         [ 4 11 19 10]
+         [ 3 12 20 14]
+         [ 4 13 20 12]
+         [ 5 14 20 13]
+         [ 1 15 21 17]
+         [ 4 16 21 15]
+         [ 3 17 21 16]]
+        >>> print(T.fuse().elems.listDegenerate())
+        [ 0  2  3  5  6  8  9 10]
         """
-        if self.ncoords()!=self.compact().ncoords():
+        if self.ncoords() != self.compact().ncoords():
             raise ValueError("Expected a compacted surface")
         Q = self.convert('quad4', fuse=False)
         if method == 'voronoi':
             from pyformex.geomtools import triangleCircumCircle
             Q.coords[-self.nelems():] = triangleCircumCircle(
                 self.coords[self.elems], bounding=False)[1]
-        nconn = Q.nodeConnections()[np.arange(self.ncoords())]
+        nodcon = Q.nodeConnections()
         p = np.zeros(Q.nelems(), dtype=int)
-        for i, conn in enumerate(nconn):
-            p[conn[conn>-1]]=i
+        for i in range(self.ncoords()):
+            p[nodcon[i]] = i
         Q = Q.setProp(p)
         return Q
 
