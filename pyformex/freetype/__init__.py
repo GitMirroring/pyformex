@@ -1044,7 +1044,7 @@ class Face( object ):
         library = get_handle( )
         face = FT_Face( )
         self._FT_Face = None
-        print(filename)
+        #print(filename)
         #error = FT_New_Face( library, filename, 0, byref(face) )
         u_filename = c_char_p(filename.encode())
         error = FT_New_Face( library, u_filename, index, byref(face) )

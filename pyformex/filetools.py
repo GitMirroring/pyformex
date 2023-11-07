@@ -31,7 +31,9 @@ import os
 import re
 import tempfile
 
+import pyformex as pf
 from pyformex.path import Path
+from pyformex import utils
 
 
 ####################################################################
@@ -512,17 +514,17 @@ def zipExtract(filename, members=None):
 
 def dos2unix(infile):
     """Convert a text file to unix line endings."""
-    return system(f"sed -i 's|$|\\r|' {infile}")
+    return utils.system(f"sed -i 's|$|\\r|' {infile}")
 
 
 def unix2dos(infile, outfile=None):
     """Convert a text file to dos line endings."""
-    return system(f"sed -i 's|\\r||' {infile}")
+    return utils.system(f"sed -i 's|\\r||' {infile}")
 
 
 def countLines(fn):
     """Return the number of lines in a text file."""
-    P = system(["wc", fn])
+    P = utils.system(["wc", fn])
     if P.returncode == 0:
         return int(P.stdout.split()[0])
     else:
@@ -837,9 +839,15 @@ def listFonts(mono=False):
     -----
     This uses the 'fc-list' command from the fontconfig package and will
     produce a warning if fontconfig is not installed.
+
+    Examples
+    --------
+    >>> fonts = listFonts(mono=True)
+    >>> print(len(fonts) > 0 and fonts[0].exists())
+    True
     """
     cmd = "fc-list : file | sed 's|.*file=||;s|:||'"
-    P = system(cmd, shell=True)
+    P = utils.system(cmd, shell=True)
     if P.returncode:
         warning("fc-list could not find your font files.\n"
                 "Maybe you do not have fontconfig installed?")
