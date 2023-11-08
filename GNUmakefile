@@ -283,17 +283,21 @@ cleandist:
 dist: cleandist html manifest sdist clean
 
 # with distutils, add --no-defaults !!!
-sdist:
+sdist: manpages MANIFEST.in
 	@echo "Creating ${PKGDIR}/${PKG}"
 	( ${PYTHON} setup.py sdist --dist-dir ${PKGDIR}; \
 	ln -sfn ${PKG} ${PKGDIR}/${LATESTDEV} ) \
 	| tee makedist.log
 
-manifest: manpages
+manifest: MANIFEST
+
+MANIFEST: manifest.py manifest_check.py
 	./manifest.py manifest
 	git status
 	git status --porcelain -b -uno
 	${PYTHON} manifest_check.py
+
+MANIFEST.in: MANIFEST
 	( echo 'prune *'; sed s'/^/include /' MANIFEST ) > MANIFEST.in
 
 pkglist: ${PKGDIR}/${PKGLST}

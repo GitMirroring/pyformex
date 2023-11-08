@@ -125,7 +125,7 @@ do_install() {
     [ -n "$SINGLE" ] && EXECUTABLE=$BINDIR/pyformex
     echo "Installing in $INSTALLDIR and $BINDIR"
     $ECHO install -d $INSTALLDIR $BINDIR
-    $ECHO unzip -o dist/$PYFVER*.$BDIST $PYFVER'/*' -d $INSTALLDIR
+    $ECHO unzip -o dist/$PYFVER-*.$BDIST $PYFVER'/*' -d $INSTALLDIR
     $ECHO ln -sfn $INSTALLDIR/$PYFVER/pyformex/pyformex $EXECUTABLE
     [ -n "$DEFAULT" ] && {
 	$ECHO ln -sfn $PYFVER $BINDIR/pyformex

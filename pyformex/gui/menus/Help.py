@@ -349,11 +349,11 @@ if pf.installtype in 'UG':
         ]
     dev_docs = [
         ('Developer Guides', dev_docs),
-        # TODO: for some reason we need to specify the data=None argument
-        # otherwise Qt passes False to the function. Is this new?
-        # there may be other places where this fails. Set data=None by default?
         ('Build local documentation', buildHtmlDocs),
         ]
+else:
+    dev_installs = dev_docs = []
+
 
 ########## The help menu ##########
 
