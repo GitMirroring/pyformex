@@ -72,13 +72,15 @@ int max(int a, int b)
 
 /* cumsum of a list of integer values */
 /* v and cs have same length */
-static void cumsum(int *v, int nv, int *cs)
+/* returns the total sum (the last element of cs) */
+int cumsum(int *v, int nv, int *cs)
 {
   int i, sum = 0;
   for (i=0; i<nv; ++i) {
     sum += v[i];
     cs[i] = sum;
   }
+  return cs[nv-1];
 }
 
 /* Dot product of two vectors of length n */
@@ -2425,11 +2427,7 @@ static PyObject * curveKnotRemove(PyObject *self, PyObject *args)
 
   /* Compute derived data as needed by curve_knot_remove */
   int *Sm = (int*) malloc(nv*sizeof(int));
-  cumsum(Um,nv,Sm);
-  /* printf("Cumsum: "); */
-  /* for (i=0; i<nv; ++i) printf("%d, ",Sm[i]); */
-  /* printf("\n"); */
-  nk = Sm[nv-1];
+  nk = cumsum(Um,nv,Sm);
   double *U = (double*) malloc(nk*sizeof(double));
   k = 0;
   for (i=0; i<nv; ++i)
