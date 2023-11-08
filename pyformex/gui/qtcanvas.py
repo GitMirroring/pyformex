@@ -926,23 +926,26 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                     X = o.coords[v]
                 elif isinstance(o, Mesh):
                     X = o.coords[o.elems[v]]
-                d = X.distanceFromPlane(self.camera.eye, -self.camera.axis)
-                j = d.argmin() // X.shape[1]
+                d = X.points().distanceFromPlane(
+                    self.camera.eye, -self.camera.axis)
+                j = d.argmin()
+                k = j // X.shape[1]
                 if imin < 0 or d[j] < dmin:
-                    imin, jmin, dmin = i, v[j], d[j]
+                    imin, jmin, dmin = i, v[k], d[j]
             picked.clear()
             picked.add([jmin], key=imin)
             picked.depth = dmin
 
 
     def filter_connected(self, picked, level=1):
-        """Narrow a Collection to the items connected or self.selection"""
+        """Narrow a Collection to the items connected to self.selection"""
         if not picked:
             return
         if not self.selection:
             # set to closest picked item
             self.selection = picked.copy()
             self.filter_closest(self.selection)
+            print(f"INITIAL SELECTION {self.selection}")
         imin = -1
         jmin = None
         dmin = None
