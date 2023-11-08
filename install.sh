@@ -44,7 +44,8 @@ Targets:
   build: build the binary version but do not install it
   install: install the previously build binary version
   all: do all (build + install)
-
+  clean: remove the build directory (used in building the wheel)
+  mrproper: remove the build directory and the built wheel (in dist)
 
 Options:
 
@@ -138,9 +139,19 @@ do_clean() {
     $ECHO rm -rf build
 }
 
+do_mrproper() {
+    do_clean
+    $ECHO rm -f dist/$PYFVER-*.$BDIST
+}
+
 do_desktop() {
     $ECHO install pyformex/icons/pyformex-64x64.png ${PREFIX}/share/icons/hicolor/64x64/apps/
     $ECHO install pyformex.desktop ${PREFIX}/share/applications/
+}
+
+do_all() {
+    do_build
+    do_install
 }
 
 ################################
@@ -218,10 +229,8 @@ EOF
 for cmd in "$@"; do
     echo "** $cmd"
     case $cmd in
-	build | install ) do_$cmd ;;
-	all )
-	    do_build
-	    do_install
+	build | install | clean | mrproper | all)
+	    do_$cmd
 	    ;;
 	* ) echo "No such command: $cmd"
 	    exit 1

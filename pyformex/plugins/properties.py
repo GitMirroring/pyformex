@@ -136,7 +136,7 @@ class ElemSection(CDict):
         - 'general' : anything else (automatically set if not specified).
         - 'rigid'   : a rigid body
 
-      .. note: Currently only 'solid', 'general' and 'rigid' are allowed.
+      .. note:: Currently only 'solid', 'general' and 'rigid' are allowed.
 
       The other possible (useful) keys in the section dict depend on the
       sectiontype. Again for :mod:`fe_abq`:

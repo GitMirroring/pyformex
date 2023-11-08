@@ -33,7 +33,7 @@ The user can select an image file. A rectangular grid with corrersponding
 number of cells is constructed. The grid is shown with the colors from the
 image and can possibly be transformed to a sphere or a half sphere.
 
-.. note:
+.. note::
   This example is slow when using high resolution images.
 """
 

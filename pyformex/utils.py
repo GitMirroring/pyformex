@@ -1270,7 +1270,7 @@ if Module.has('docutils', quiet=True):
         #warnings.filterwarnings("default", category=DeprecationWarning)
 else:
     def rst2html(text, writer='html'):
-        return """.. note:
+        return """.. note::
    This is a reStructuredText message, but it is currently displayed
    as plain text, because it could not be converted to html.
    If you install python-docutils, you will see this text (and other

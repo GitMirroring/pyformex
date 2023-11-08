@@ -177,7 +177,7 @@ class Camera():
     Therefore we give here a extensive description of how the pyFormex
     camera handling and 3D to 2D coordinate transformation works.
 
-    .. note: The remainder below is obsolete and needs to be rewritten.
+    .. note:: The remainder below is obsolete and needs to be rewritten.
 
     Camera position and orientation:
 

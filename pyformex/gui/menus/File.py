@@ -138,7 +138,7 @@ def setProject(proj):
     proj: Project
         An open Project, such as returned by :func:`readProjectFile`.
 
-    .. note: The remainder is obsolete
+    .. note:: The remainder is obsolete
 
     The user is asked for a Project file name and the access modalities.
     Depending on the results of the dialog:
