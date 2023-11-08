@@ -859,7 +859,7 @@ class InputSelect(InputItem):
         else:
             f = self.setSelected
         f(val, True)
-        f([i for i in self._choices_ if i != val], False)
+        f([i for i in self._choices_ if i not in val], False)
 
     def setAll(self):
         """Mark all items as selected/checked."""
