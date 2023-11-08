@@ -63,7 +63,7 @@ INSTALL:= $(SU) install
 INSTALLDIR:= $(INSTALL) -d
 INSTALLBIN:= $(INSTALL) -m 0755
 INSTALLDATA:= $(INSTALL) -m 0644
-RST2MAN:= /usr/share/docutils/scripts/python3/rst2man
+RST2MAN:= rst2man
 
 PRG= dxfparser
 SRC= $(PRG).cc $(PRG).h
