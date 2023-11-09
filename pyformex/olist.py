@@ -32,6 +32,7 @@ order of the items in the lists.
 """
 import functools
 
+
 def lrange(*args):
     """Return a range as a list."""
     return list(range(*args))
@@ -85,8 +86,8 @@ def intersection(a, b):
 def concatenate(a):
     """Concatenate a list of lists.
 
-    >>> concatenate([lrange(3),lrange(1,4)])
-    [0, 1, 2, 1, 2, 3]
+    >>> concatenate([lrange(3), lrange(1,4), [2,5]])
+    [0, 1, 2, 1, 2, 3, 2, 5]
     """
     return functools.reduce(list.__add__, a)
 
@@ -115,21 +116,26 @@ def flatten(a, recurse=False):
 
 
 def group(a, n):
-    """Group a list by sequences of maximum n items.
+    """Split a list in sequences of maximum n items.
 
-    Parameters:
+    Parameters
+    ----------
+    a: list
+        The list to spliy
+    n: int
+        The (maximum) number of items in each sublist
 
-    - `a`: list
-    - `n`: integer
+    Returns
+    -------
+    list of lists
+        A list of lists containing all the items of the input list in the
+        same order. Each sublist has length n, except for the last one, which
+        may be shorter.
 
-    Returns a list of lists. Each sublist has length n, except for
-    the last one, which may be shorter.
-
-    Examples:
-
-      >>> group( [3.0, 2, 6.5, 5, 'hi'],2)
-      [[3.0, 2], [6.5, 5], ['hi']]
-
+    Examples
+    --------
+    >>> group( [3.0, 2, 6.5, 5, 'hi'],2)
+    [[3.0, 2], [6.5, 5], ['hi']]
     """
     return [a[i:i + n] for i in range(0, len(a), n)]
 
@@ -154,6 +160,7 @@ def remove(a, b):
     return [a[i] for i in range(len(a)) if i not in b]
 
 
+# TODO: what if i is multiple times in l?
 def toFront(l, i):
     """Add or move i to the front of list l
 

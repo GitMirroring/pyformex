@@ -353,7 +353,7 @@ class PyConsole(QtWidgets.QWidget):
         self.content.setContentsMargins(0, 0, 0, 0)
         self.content.setSpacing(0)
 
-        # Display for output and stderr
+        # Display for stdout and stderr
         self.outdisplay = QtWidgets.QPlainTextEdit(self)
         self.outdisplay.setMaximumBlockCount(blockcount)
         self.outdisplay.setReadOnly(True)
@@ -420,7 +420,7 @@ class PyConsole(QtWidgets.QWidget):
         Parameters
         ----------
         filename: str
-            File name fir the saved output. Existing file will be overwritten.
+            File name for the saved output. Existing file will be overwritten.
         contents: str
             One of 'all', 'commands' or 'output'. The first character suffices.
             Determines what to write: all output, only commands, or only the

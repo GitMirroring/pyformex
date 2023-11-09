@@ -70,6 +70,18 @@ from pyformex.gui import views
 
 @contextmanager
 def busyCursor():
+    """Context manager that changes the mouse cursor to a busy shape.
+
+    This can conveniently be used to display a busy cursor during
+    execution of a block of statements that could take a long time
+    to finish:
+
+        some_fast_code
+        with busyCursor():
+            some_slow_code
+        more_fast_code
+
+    """
     pf.app.setOverrideCursor(QtCore.Qt.WaitCursor)
     try:
         yield pf.app.overrideCursor()
@@ -108,7 +120,8 @@ def closeDialog(name):
     pf.GUI.closeDialog(name)
 
 
-def showMessage(text, actions=['OK'], level='info', modal=True, align='00', **kargs):
+def showMessage(text, actions=['OK'], level='info', modal=True, align='00',
+                **kargs):
     """Show a short message widget and wait for user acknowledgement.
 
     There are three levels of messages: 'info', 'warning' and 'error'.
@@ -352,18 +365,26 @@ def showDoc(obj=None, rst=True, modal=False):
 def editFile(fn, exist=False):
     """Load a file into the editor.
 
-    Parameters:
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The file to be loaded into the editor.
+    exist: bool
+        If True, the file ``fn`` is only loaded if it exists and nothing is
+        done if it doesn't exist. The default (False) opens an empty file
+        for non-existing file names.
 
-    - `fn`: filename. The corresponding file is loaded into the editor.
-    - `exist`: bool. If True, only existing filenames will be accepted.
-
+    Notes
+    -----
     Loading a file in the editor is done by executing an external command with
     the filename as argument. The command to be used can be set in the
-    configuration. If none is set, pyFormex will try to lok at the `EDITOR`
-    and `VISUAL` environment settings.
+    configuration. If it is not set, pyFormex will look at the `EDITOR`
+    and `VISUAL` environment settings and use one of those.
 
-    The main author of pyFormex uses 'emacsclient' as editor command,
-    to load the files in a running copy of Emacs.
+    The main author of pyFormex uses a custom script 'edt' as editor command,
+    which either loads the files in a running copy of the Emacs editor,
+    or starts a new Emacs session if none is running.
+    Emacs
     """
     print("Edit File: %s" % fn)
     if pf.cfg['editor']:
@@ -598,6 +619,7 @@ def askDirname(path=None, change=True, byfile=False, **kargs):
 
 
 def askImageFile(fn=None, compr=False):
+    """Ask the user to select an image file"""
     if not fn:
         fn = pf.cfg['pyformexdir']
     return askFilename(fn, filter=['img', 'all'], mode='exist')
@@ -875,6 +897,7 @@ def printviewportsettings():
     pf.GUI.viewports.printSettings()
 
 def reportCamera():
+    """Print the current camera report"""
     print(pf.canvas.camera.report())
 
 
@@ -1028,14 +1051,13 @@ def zoom(f):
 def focus(point):
     """Move the camera focus to the specified point.
 
-    Parameters:
-
-    - `point`: float(3,) or alike
-
-    The camera focus is set to the specified point, while keeping
-    a parallel camera direction and same zoom factor.
-    The specified point becomes the center of the screen and
-    the center of camera rotations.
+    Parameters
+    ----------
+    point: :term:`array_like`
+        A float (3,) array with the coordinates of the point that the
+        camera should center on while keeping all other camera parameters
+        unchanged. The focus point becomes the center of the screen and
+        the center of camera rotations.
     """
     pf.canvas.camera.focus = point
     pf.canvas.camera.setArea(0., 0., 1., 1., True, center=True)
@@ -2172,22 +2194,26 @@ def drawBboxGrid():
 
 
 def drawText(text, pos, **kargs):
-    """Show a text at position pos.
+    """Draw a text at a given canvas or world position.
 
     Draws a text at a given position. The position can be either a 2D
     canvas position, specified in pixel coordinates (int), or a 3D position,
     specified in global world coordinates (float). In the latter case the
-    text will be displayed on the canvas at the projected world point, and
+    text is displayed on the canvas at the projected world point, and
     will move with that projection, while keeping the text unscaled and
     oriented to the viewer. The 3D mode is especially useful to annotate
     parts of the geometry with a label.
 
-    Parameters:
-
-    - `text`: string to be displayed.
-    - `pos`: (2,) int or (3,) float: canvas or world position.
-    - any other parameters are passed to :class:`opengl.textext.Text`.
-
+    Parameters
+    ----------
+    text: str
+        The string to be displayed
+    pos: :term:`array_like`
+        Defines where to show the text. Either a (2,) int array with the
+        (fixed) canvas coordinates, or a (3,) float array with the world
+        coordinates.
+    **kargs:
+       Other parameters to be passed to :class:`opengl.textext.Text`.
     """
     A = actors.Text(text, pos, **kargs)
     drawActor(A)
@@ -2235,28 +2261,33 @@ def drawPrincipal(F, weight=None, **kargs):
     return drawAxes(F.principalCS(weight), **kargs)
 
 
+# TODO: this should draw on a rectangular Mesh
 def drawImage3D(image, nx=0, ny=0, pixel='dot'):
     """Draw an image as a colored Formex
 
     Draws a raster image as a colored Formex. While there are other and
     better ways to display an image in pyFormex (such as using the imageView
-    widget), this function allows for interactive handling the image using
-    the OpenGL infrastructure.
+    widget), this function allows for interactively handling and transforming
+    the image using the OpenGL infrastructure.
 
-    Parameters:
+    Parameters
+    ----------
+    image:
+        QImage or any data that can be converted to a QImage,
+        e.g. the name of a raster image file.
+    nx, ny: int, int
+        Width and height the displayed image.
+        If the provided image has a different size, it will be rescaled.
+        Values <= 0 will be replaced with the corresponding actual size of
+        the image.
+    pixel: the Formex representing a single pixel. It should be either
+        a single element Formex, or one of the strings 'dot' or 'quad'. If 'dot'
+        a single point will be used, if 'quad' a unit square. The difference
+        will be important when zooming in. The default is 'dot'.
 
-    - `image`: a QImage or any data that can be converted to a QImage,
-      e.g. the name of a raster image file.
-    - `nx`,`ny`: width and height (in cells) of the Formex grid.
-      If the supplied image has a different size, it will be rescaled.
-      Values <= 0 will be replaced with the corresponding actual size of
-      the image.
-    - `pixel`: the Formex representing a single pixel. It should be either
-      a single element Formex, or one of the strings 'dot' or 'quad'. If 'dot'
-      a single point will be used, if 'quad' a unit square. The difference
-      will be important when zooming in. The default is 'dot'.
-
-    Returns the drawn Actor.
+    Returns
+    -------
+        An Actor with a the drawn image.
 
     See also :func:`drawImage`.
     """
@@ -2916,6 +2947,7 @@ def saveCanvas(fn=None):
 
 
 def loadCanvas(fn=None):
+    """Load Canvas settings from a file"""
     if fn is None:
         fn = askFilename(pf.cfg['workdir'], ['pzf', 'all'])
     if fn:
