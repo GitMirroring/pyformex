@@ -121,7 +121,7 @@ input_tabgroup = [
     ]
 
 input_data = [
-    _T('Text', input_text[:3], width=600),
+    _T('Text', input_text, width=600),
     _T('Selection', input_select, width=600),
     _T('Numerical', input_numerical, width=600),
     _T('Special', input_special, width=600),

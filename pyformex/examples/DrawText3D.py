@@ -52,6 +52,8 @@ def sameLength(text):
 def draw3DText(text, font=None, ftsize=10, color=None, texmode=2, ontop=True):
     if isinstance(text, str):
         text = text.split('\n')
+    if not isinstance(text, list):
+        raise ValueError(f"Expected a str or a list of str, got {type(text)=}")
     text = sameLength(text)
     nrows = len(text)
     ncols = len(text[0])

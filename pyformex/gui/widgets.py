@@ -678,6 +678,7 @@ class InputText(InputItem):
             s = self.input.toMarkdown()
         else:
             s = self.input.toPlainText()
+        return s
 
     def setValue(self, val):
         """Change the widget's value."""
