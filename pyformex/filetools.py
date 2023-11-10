@@ -821,86 +821,112 @@ def autoName(clas):
     return _autoname[name]
 
 
-def listFonts(mono=False):
+def listFonts(pattern='', include=None, exclude=None):
     """List the fonts known to the system.
+
+    This uses the 'fc-list' command from the fontconfig package to find a list
+    of font files installed on the user's system. The list of files can be
+    restricted by three parameters: a pattern to be passed to the fc-list
+    command, an include regexp specifying which of the matching font files
+    should be retained, and an exclude regexp specifying which files
+    should be removed from the remaining list.
 
     Parameters
     ----------
-    mono: bool
-        If True, only returns the monospace fonts. Default is to return all
-        fonts.
+    pattern: str
+        A pattern string to pass to the fc-list command. For example,
+        a pattern 'mono' will only list monospaced fonts. Multiple
+        elements can be combined with a colon as separator. Example:
+        pattern='family=DejaVuSans:style=Bold'. An empty string selects
+        all font files.
+    include: str
+        Regex for grep to select the font files to include in the result.
+        If not specified, the pattern from the configuration variable
+        'fonts/include' is used. Example: the default configured
+        include='\.ttf$' will only return font files with a .ttf suffix.
+        An empty string will include all files selected by the ``pattern``.
+    exclude: str
+        Regex for grep to select the font files to include in the result.
+        If not specified, the pattern from the configuration variable
+        'fonts/include' is used. Example: the default configured
+        exclude='Emoji' will exclude font files that have 'Emoji' in their name.
+        An empty string will exclude no files.
 
     Returns
     -------
     list of :class:`Path`
-        A list of the font files found on the system.
-
-    Notes
-    -----
-    This uses the 'fc-list' command from the fontconfig package and will
-    produce a warning if fontconfig is not installed.
+        A list of the font files found on the system. If fontconfig is not
+        installed, produces a warning and returns an empty list.
 
     Examples
     --------
-    >>> fonts = listFonts(mono=True)
-    >>> print(len(fonts) > 0 and fonts[0].exists())
+    >>> fonts = listFonts('mono')
+    >>> print(len(fonts) > 0 and fonts[0].is_file())
     True
     """
-    cmd = "fc-list : file | sed 's|.*file=||;s|:||'"
+    if include is None:
+        include = pf.cfg['fonts/include']
+    if exclude is None:
+        exclude = pf.cfg['fonts/exclude']
+    cmd = f"fc-list :{pattern} file | sed 's|.*file=||;s|:.*||;s| ||g'"
+    if include:
+        cmd += f" | grep '{include}'"
+    if exclude:
+        cmd += f" |grep -v '{exclude}'"
+    cmd += " | sort"
     P = utils.system(cmd, shell=True)
     if P.returncode:
         warning("fc-list could not find your font files.\n"
                 "Maybe you do not have fontconfig installed?")
         fonts = []
     else:
-        fonts = sorted([Path(f.strip()) for f in P.stdout.split('\n')])
-        if len(fonts[0]) <= 1:
-            fonts = fonts[1:]
-    if mono:
-        fonts = [f for f in fonts if is_valid_mono_font(f)]
+        fonts = [Path(f) for f in P.stdout.split('\n') if f]
     return fonts
 
 
-def is_valid_mono_font(fontfile):
-    """Filter valid monotype fonts
-
-    Parameters
-    ----------
-    fontfile: Path
-        Path of a font file.
-
-    Returns
-    -------
-    bool
-        True if the provided font file has a .ttf suffix, is a fixed width
-        font and the font basename is not listed in the 'fonts/ignore'
-        configuration variable.
-    """
-    from pyformex import freetype as ft
-    return fontfile.suffix == '.ttf' and \
-        fontfile.name not in pf.cfg['fonts/ignore'] and \
-        ft.Face(fontfile).is_fixed_width
-
-
-def defaultMonoFont():
-    """Return a default monospace font for the system."""
-    fonts = listFonts(mono=True)
-    if not fonts:
-        raise ValueError("I could not find any monospace font file on your system")
-    for f in fonts:
-        if f.endswith('DejaVuSansMono.ttf'):
-            return f
-    return fonts[0]
-
-
 def listMonoFonts():
-    """List only the monospace fonts
+    """List the monospace fonts found on the system
+
+    This is equivalent to ``listFonts('mono')``
 
     See Also
     --------
     listFonts
     """
-    return listFonts(mono=True)
+    return listFonts('mono')
+
+
+def defaultMonoFont():
+    """Return a default monospace font for the system.
+
+    Returns
+    -------
+    :class:`Path`
+        If the configured 'fonts/default' has a matching font file on the
+        system, that  Path is returned. Else, the first file from
+        ``fontList('mono')`` is returned.
+
+    Raises
+    ------
+    ValuerError
+        If no monospace font was found on the system
+
+    Examples
+    --------
+    >>> print(defaultMonoFont())
+    /...DejaVuSansMono.ttf
+    """
+    for pattern in (
+            f"fullname={pf.cfg['fonts/default']}",
+            'mono',
+            ):
+        fonts = listFonts(pattern)
+        if len(fonts) > 0:
+            font = fonts[0]
+            if font.is_file():
+                return font
+    raise ValueError(
+        "I could not find any monospace font file on your system")
 
 
 def diskSpace(path, units=None, ndigits=2):

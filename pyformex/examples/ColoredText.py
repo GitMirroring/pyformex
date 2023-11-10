@@ -80,6 +80,7 @@ def run():
 
 
     for i in range(n):
+        print(fonts[f[i]])
         TB = drawText(T[t[i]], a[i], font=fonts[f[i]], size=size[i],
                       color=list(colors[i]), rotate=rot[i])
         sleep(0.4)

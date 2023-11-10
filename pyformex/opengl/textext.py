@@ -113,7 +113,7 @@ class FontTexture(Texture):
         except Exception:
             raise RuntimeError("Can not load font '%s' at size %s" % (filename, size))
         if not face.is_fixed_width:
-            raise RuntimeError("Font is not monospace")
+            raise RuntimeError(f"Font is not fixed width: {filename}")
 
         # Determine largest glyph size
         width, height, ascender, descender = 0, 0, 0, 0

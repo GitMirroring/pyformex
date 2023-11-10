@@ -125,7 +125,9 @@ printoptions = {'precision': 4, 'suppress': True}
 
 ################# fonts settings ##############
 [fonts]
-ignore = ['NotoColorEmoji.ttf']
+default = 'DejaVuSansMono'   #  default monospace font
+include = '\.ttf$'           #  grep pattern for fonts to include
+exclude = 'FreeMono\|Emoji'  #  grep pattern for fonts to exclude
 
 ################# GUI settings ##############
 [gui]
