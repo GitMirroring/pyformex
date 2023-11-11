@@ -2205,23 +2205,23 @@ def drawViewportAxes3D(pos, color=None):
 def drawAxes(cs=None, **kargs):
     """Draw the axes of a coordinate system.
 
-    Parameters:
+    Parameters
+    ----------
+    cs: :class:`coordsys.CoordSys`
+        The coordinate system for which to draw the axes.
+        If not specified, the global coordinate system is used.
+    **kargs:
+        Other arguments to be passed to the :func:`candy.Axes`.
+        The defaults draw the positive parts of the axes in the colors R,G,B
+        and the negative parts in C,M,Y.
 
-    - `cs`: a :class:`coordsys.CoordSys`
-      If not specified, the global coordinate system is used.
-
-    Other arguments can be added just like in the :class:`candy.Axes` class.
-
-    By default this draws the positive parts of the axes in the colors R,G,B
-    and the negative parts in C,M,Y.
+    Return
+    ------
+    List
+        The list of Actors drawn.
     """
-    from pyformex.candy import Axes
-    from pyformex.coordsys import CoordSys
-    if cs is None:
-        cs = CoordSys()
-
-    A = draw(Axes(cs, **kargs))
-    return A
+    from pyformex import candy
+    return draw(candy.Axes(cs, **kargs))
 
 
 def drawPrincipal(F, weight=None, **kargs):
