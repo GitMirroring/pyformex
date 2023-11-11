@@ -80,12 +80,13 @@ try:
 
     def glyphCurve(c):
         """Convert a glyph contour to a list of quad bezier curves."""
+        print(c)
+        print([type(ci) for ci in c])
         points = []
         control = []
         P0 = c[0]
         points.append([P0.x, P0.y])
-        for i in (np.arange(len(c))+1) % len(c):
-            P = c[i]
+        for P in c:
             if P0.on_curve and P.on_curve:
                 # straight segment
                 control.append([0.5*(P0.x+P.x), 0.5*(P0.y+P.y)])
@@ -116,7 +117,6 @@ try:
                 continue
 
         return Coords(points), Coords(control)
-
 
 
     def contourCurve(c):
