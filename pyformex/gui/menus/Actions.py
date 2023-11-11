@@ -88,7 +88,7 @@ def saveBoard():
     extra = [draw._I('contents', choices=['all', 'commands', 'output'])]
     res = draw.askFile(filter=['*.txt', '*'], extra=extra)
     if res:
-        pf.GUI.console.save(res['filename'], res['contents'])
+        pf.GUI.console.saveoutput(res['filename'], res['contents'])
 
 
 def clearBoard():
