@@ -164,7 +164,7 @@ def princTensor2D(Ixx, Iyy, Ixy):
     R = np.sqrt(D**2 + Ixy**2)
     IXX = C+R
     IYY = C-R
-    alpha = np.atan2(Ixy, D) * 0.5
+    alpha = np.arctan2(Ixy, D) * 0.5
     return alpha, IXX, IYY
 
 
