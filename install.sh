@@ -59,12 +59,13 @@ Options:
      Note that the multi-version method is only available as of
      pyFormex 2.7.
 
-  -d, --make-default : make the installed version the default
+  -d, --default : make the installed version the default
      pyformex version. This symlinks the \$BINDIR/pyformex-VERSION
      executable to \$BINDIR/pyformex.
      Ignored when --single-version is specified.
 
-  -p, --prefix=PREFIX : the path prefix to be used for the install.
+  -i, --installdir=INSTALLDIR : the path where to install pyFormex.
+     prefix to be used for the install.
      All files will be installed in a single directory
      $PREFIX/lib/pyformex/pyformex-VERSION.
      The default prefix is /usr/local if the install.sh script is run by the
@@ -87,7 +88,7 @@ EOF
 #
 RELEASE=3.4.dev0
 PYFVER=pyformex-$RELEASE
-PYTHON=python3
+PYTHON=${PYTHON:-python3}
 ECHO=
 SINGLE=
 DEFAULT=
@@ -96,6 +97,8 @@ SCHEME=
 BINDIR=
 BDIST=whl
 BDISTCMD=bdist_wheel
+DISTDIR=_dist
+INSTALLDIR=
 USER="$(id -un)"
 
 #
@@ -118,7 +121,7 @@ is_defined() {
 do_build() {
     $ECHO ${PYTHON} setup.py build
     $ECHO make -C pyformex/extra build
-    $ECHO ${PYTHON} setup.py $BDISTCMD
+    $ECHO ${PYTHON} setup.py $BDISTCMD --dist-dir=$DISTDIR
 }
 
 do_install() {
@@ -126,7 +129,10 @@ do_install() {
     [ -n "$SINGLE" ] && EXECUTABLE=$BINDIR/pyformex
     echo "Installing in $INSTALLDIR and $BINDIR"
     $ECHO install -d $INSTALLDIR $BINDIR
-    $ECHO unzip -o dist/$PYFVER-*.$BDIST $PYFVER'/*' -d $INSTALLDIR
+    $ECHO unzip -o $DISTDIR/$PYFVER-*.$BDIST $PYFVER'/*' -d $INSTALLDIR
+    echo "Hardwire Python version $PYTHON in startup script"
+    sed -i "/PYTHON=/s|=.*|=$PYTHON|" $INSTALLDIR/$PYFVER/pyformex/pyformex
+    echo "Linking executable $INSTALLDIR/$PYFVER/pyformex/pyformex to $EXECUTABLE"
     $ECHO ln -sfn $INSTALLDIR/$PYFVER/pyformex/pyformex $EXECUTABLE
     [ -n "$DEFAULT" ] && {
 	$ECHO ln -sfn $PYFVER $BINDIR/pyformex
@@ -154,11 +160,27 @@ do_all() {
     do_install
 }
 
+# Find the installation path for a given scheme
+# If the scheme exists, return its 'platlib' path
+# If not, return the installation path of numpy
+find_installdir() {
+    $PYTHON <<EOF
+import sysconfig
+scheme = "$SCHEME"
+if scheme in sysconfig.get_scheme_names():
+    print(sysconfig.get_paths(scheme)['platlib'])
+else:
+    import os, numpy
+    print(os.path.dirname(os.path.dirname(numpy.__file__)))
+EOF
+}
+
 ################################
 # Process command line arguments
 #
 # Execute getopt
-ARGS=$(getopt -o "nsdep:b:h" -l "dry-run,single-version,make-default,egg,prefix:,bindir:,help" -n "$(basename $0)" -- "$@")
+
+ARGS=$(getopt -o "nsdei:b:h" -l "dry-run,single-version,default,egg,installdir:,bindir:,help" -n "$(basename $0)" -- "$@")
 
 #Bad arguments
 [ $? -eq 0 ] || { usage; exit 1; }
@@ -169,15 +191,14 @@ while [ "$1" != "--" ]; do
     case "$1" in
 	-n|--dry-run)
 	    ECHO=echo ;;
-	-s|--single)
+	-s|--single-version)
 	    SINGLE=1 ;;
 	-d|--default)
 	    DEFAULT=1 ;;
 	-e|--egg)
 	    BDIST=egg; BDISTCMD=bdist_egg ;;
-	-p|--prefix)
-	    echo "--prefix option is not supported in this version"; exit
-	    PREFIX="$2"; shift ;;
+	-i|--installdir)
+	    INSTALLDIR="$2"; shift ;;
 	-b|--bindir)
 	    BINDIR="$2"; shift ;;
 	-h|--help)
@@ -201,21 +222,27 @@ else
     fi
 fi
 [ -n "$BINDIR" ] || BINDIR=$PREFIX/bin
-INSTALLDIR=$($PYTHON -c "import sysconfig; print(sysconfig.get_paths('$SCHEME')['platlib']);")
+[ -n "$INSTALLDIR" ] || INSTALLDIR=$(find_installdir)
+[ -n "$INSTALLDIR" ] || {
+    echo "I could not find the correct installation path."
+    echo "You may need to fix your installation."
+    echo "Or use the --installdir option."
+    exit 1
+}
 
 cat <<EOF
 
-Installing pyFormex with the following options:
+Installing pyFormex with the following configuration:
 
+$($PYTHON --version)
 user: $USER
 dry-run: $(is_defined $ECHO)
-single version: $(is_defined $SINGLE)
-make-default: $(is_defined $DEFAULT)
-prefix: $PREFIX
-bindir: $BINDIR
+single-version: $(is_defined $SINGLE)
+default: $(is_defined $DEFAULT)
 scheme: $SCHEME
 installdir: $INSTALLDIR
-bdist format: $BDIST
+bindir: $BINDIR
+dist format: $BDIST
 
 EOF
 
