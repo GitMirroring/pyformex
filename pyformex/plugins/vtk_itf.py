@@ -209,7 +209,7 @@ def elems2VTK(elems):
     # create vtk connectivity
     Nelems = len(elems)
     Ncxel = len(elems[0])
-    elmsv = np.concatenate([Ncxel*ones(Nelems).reshape(-1, 1), elems], axis=1).ravel()
+    elmsv = np.concatenate([Ncxel*np.ones(Nelems).reshape(-1, 1), elems], axis=1).ravel()
     elmsv = array2VTK(elmsv, vtk.vtkIdTypeArray().GetDataType())
     # set vtk Cell data
     datav = vtk.vtkCellArray()
