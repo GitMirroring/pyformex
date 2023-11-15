@@ -65,15 +65,13 @@ Options:
      Ignored when --single-version is specified.
 
   -i, --installdir=INSTALLDIR : the path where to install pyFormex.
-     prefix to be used for the install.
-     All files will be installed in a single directory
-     $PREFIX/lib/pyformex/pyformex-VERSION.
-     The default prefix is /usr/local if the install.sh script is run by the
-     root user, or \$HOME/.local for other users.
+     Normally, the install procedure will detect the correct installation
+     path. Only use this if you need to use another path and you know what
+     you're doing.
 
   -b, --bindir=BINDIR : the path where to link the executable script.
      This should normally be a directory that is in your PATH variable.
-     The default is \$PREFIX/bin for the root user, and \$HOME/bin
+     The default is /usr/local/bin for the root user, and \$HOME/.local/bin
      for other users.
 
   -e, --egg: Use egg as the bdist format. Default is to use a wheel.
@@ -92,7 +90,7 @@ PYTHON=${PYTHON:-python3}
 ECHO=
 SINGLE=
 DEFAULT=
-PREFIX="$VIRTUAL_ENV"
+PREFIX=
 SCHEME=
 BINDIR=
 BDIST=whl
@@ -112,6 +110,21 @@ is_defined() {
     else
 	echo true
     fi
+}
+
+# Find the installation path for a given scheme
+# If the scheme exists, return its 'platlib' path
+# If not, return the installation path of numpy
+find_installdir() {
+    $PYTHON <<EOF
+import sysconfig
+scheme = "$SCHEME"
+if scheme in sysconfig.get_scheme_names():
+    print(sysconfig.get_paths(scheme)['platlib'])
+else:
+    import os, numpy
+    print(os.path.dirname(os.path.dirname(numpy.__file__)))
+EOF
 }
 
 #
@@ -160,21 +173,6 @@ do_all() {
     do_install
 }
 
-# Find the installation path for a given scheme
-# If the scheme exists, return its 'platlib' path
-# If not, return the installation path of numpy
-find_installdir() {
-    $PYTHON <<EOF
-import sysconfig
-scheme = "$SCHEME"
-if scheme in sysconfig.get_scheme_names():
-    print(sysconfig.get_paths(scheme)['platlib'])
-else:
-    import os, numpy
-    print(os.path.dirname(os.path.dirname(numpy.__file__)))
-EOF
-}
-
 ################################
 # Process command line arguments
 #
@@ -210,16 +208,12 @@ done
 shift  # delete the "--"
 
 # Fill in defaults for missing required values
-if [ -n "$PREFIX" ]; then
-    SCHEME=posix_prefix
+if [ "$USER" = "root" ]; then
+    PREFIX=/usr/local
+    SCHEME=posix_local
 else
-    if [ "$USER" = "root" ]; then
-	PREFIX=/usr/local
-	SCHEME=posix_local
-    else
-	PREFIX=$HOME/.local
-	SCHEME=posix_user
-    fi
+    PREFIX=$HOME/.local
+    SCHEME=posix_user
 fi
 [ -n "$BINDIR" ] || BINDIR=$PREFIX/bin
 [ -n "$INSTALLDIR" ] || INSTALLDIR=$(find_installdir)
