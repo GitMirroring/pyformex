@@ -1,4 +1,4 @@
-RST2MAN:= /usr/share/docutils/scripts/python3/rst2man
+RST2MAN:= rst2man
 
 manpages: pyformex.1
 
