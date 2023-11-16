@@ -74,8 +74,6 @@ all() {
 
 [ -n "$1" ] || { usage; exit; }
 
-pwd
-exit
 # Execute the specified tests
 for arg in "$@"; do
     echo "=== run_tests $arg ==="

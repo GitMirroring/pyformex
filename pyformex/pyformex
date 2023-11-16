@@ -3,7 +3,7 @@
 ##  SPDX-FileCopyrightText: © 2007-2023 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
 ##
-##  This file is part of pyFormex 3.3  (Sun Mar 26 20:16:15 CEST 2023)
+##  This file is part of pyFormex 3.4  (Thu Nov 16 18:07:39 CET 2023)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: https://pyformex.org
@@ -26,11 +26,11 @@
 ##
 
 #
-# pyFormex startup script (pyformex --help for explanation)
+# pyFormex startup script
 #
 
 get_versions() {
-    compgen -c pyformex|grep -E '^pyformex(-[0-9.]+)?$'|uniq|sort
+    compgen -c pyformex|grep -E '^pyformex(-[0-9.]+)?$'|sort|uniq
 }
 
 list_versions() {
@@ -73,18 +73,22 @@ PYTHON=${PYTHON:-python3}     # Python interpreter to use
 PYOPTS=    # Python interpreter options
 VERSION=   # A specified pyFormex version
 
+# Undocumented PRE-pyformex options
+# -D    debug this script
+# -V    show installed pyformex versions
+# -Vver:  use pyFormex version ver
+# anything but --*, -h, -c, -m: PYTHON options
+# Python option arguments should be joined to the option like: -Wdefault
+
+
 while [ "${1::1}" = "-" ]; do
     case $1 in
 	-- ) shift; break ;;
 	--* | -h | -c | -m ) break ;;
 	-D ) ECHO="echo" ;;
-	-V ) if [ -z "${2}" -o "${2::1}" = "-" ]; then
-		 VERSION='?'
-	     else
-		 VERSION="$2"
-		 shift
-	     fi
-	     ;;
+	-V* ) VERSION="${1:2}"
+	      [ -z "$VERSION" ] && VERSION='?'
+	      ;;
 	* ) PYOPTS="$PYOPTS $1" ;;
     esac
     shift
@@ -113,7 +117,7 @@ $ECHO "Python options: $PYOPTS"
 $ECHO "pyFormex args: $@"
 
 # Lowest Python version accepting syntax
-REQVER=3.8
+REQVER=
 # Find the lowest of two version strings in dotted format
 LOWEST=$(printf "$PYVER\n$REQVER\n" | sort -V | head -n 1)
 $ECHO "Minimal Python version: $LOWEST"

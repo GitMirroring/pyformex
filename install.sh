@@ -3,7 +3,7 @@
 ##  SPDX-FileCopyrightText: © 2007-2023 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
 ##
-##  This file is part of pyFormex 3.3  (Sun Mar 26 20:16:15 CEST 2023)
+##  This file is part of pyFormex 3.4  (Thu Nov 16 18:07:39 CET 2023)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: https://pyformex.org
@@ -41,28 +41,37 @@ Install pyFormex from source (either a git source or a tar.gz release).
 
 Targets:
 
+  all: do all (build + install)
   build: build the binary version but do not install it
   install: install the previously build binary version
-  all: do all (build + install)
   clean: remove the build directory (used in building the wheel)
-  mrproper: remove the build directory and the built wheel (in dist)
+  find: find existing pyformex installations
 
 Options:
 
   -n, --dry-run : show what commands would be run, but do not actually
      execute them.
 
-  -s, --single-version : install a single pyFormex version, overwriting
-     a previously installed (possibly other) version of pyFormex.
-     The default is to install multiple versions with their own executable
-     named pyformex-VERSION (see also --default).
-     Note that the multi-version method is only available as of
-     pyFormex 2.7.
+  -s, --single-version : install a single pyFormex version. This will allow
+     only one version of pyFormex to exist in the target installation path.
+     Without this option, multiple pyFormex versions can be installed in
+     parallel and executed each by The default is to install multiple versions
+     which can each be executed by their own executable named pyformex-VERSION.
+     One of them can be made the default (using the -d option) and can then
+     be executed as pyformex.
+     The -s option implies the -d option. If pyformex installations exist in
+     the target path, the user will be asked if they can be removed. If not
+     allowed, the installation is aborted. The -S option is a variant that
+     forces removal of existing installations without user confirmation.
+
+  -S, --Single-version: force a single version install. This is like the -s
+     option, but forces removal of existing pyformex installations without
+     asking the user. Use with care. Useful for unattended installation.
 
   -d, --default : make the installed version the default
-     pyformex version. This symlinks the \$BINDIR/pyformex-VERSION
-     executable to \$BINDIR/pyformex.
-     Ignored when --single-version is specified.
+     pyformex version. This symlinks the pyformex-VERSION/pyformex package
+     to pyformex and the \$BINDIR/pyformex-VERSION executable
+     to \$BINDIR/pyformex. This option is implied by the -s or -S option.
 
   -i, --installdir=INSTALLDIR : the path where to install pyFormex.
      Normally, the install procedure will detect the correct installation
@@ -75,6 +84,7 @@ Options:
      for other users.
 
   -e, --egg: Use egg as the bdist format. Default is to use a wheel.
+     Deprecated.
 
   -h, --help : display this help page and exit.
 
@@ -84,7 +94,7 @@ EOF
 #
 # Define constants and default values for variables
 #
-RELEASE=3.4.dev0
+RELEASE=3.4
 PYFVER=pyformex-$RELEASE
 PYTHON=${PYTHON:-python3}
 ECHO=
@@ -95,7 +105,7 @@ SCHEME=
 BINDIR=
 BDIST=whl
 BDISTCMD=bdist_wheel
-DISTDIR=_dist
+DISTDIR=build
 INSTALLDIR=
 USER="$(id -un)"
 
@@ -103,10 +113,14 @@ USER="$(id -un)"
 # helper functions
 #
 
-# Return 'true' if $1 is defined, else false
+# Return 'false' if $1 is undefined
+# Return 'true' if $1 is defined and first char is not upper case
+# Return 'force' if $1 is defined and first char is upper case
 is_defined() {
     if [ -z "$1" ]; then
 	echo false
+    elif [[ "${1::1}" == [A-Z] ]]; then
+	echo force
     else
 	echo true
     fi
@@ -127,6 +141,38 @@ else:
 EOF
 }
 
+# Find installed pyformex versions in the INSTALLDIR
+find_installed() {
+    INSTALLED=$(ls -d $INSTALLDIR/pyformex/ $INSTALLDIR/pyformex-*/ 2>/dev/null)
+    if [ -n "$INSTALLED" ]; then
+	echo "Existing pyFormex installations in the target path:"
+	echo "$INSTALLED"
+	if [ -n "$SINGLE" ]; then
+	    if [[ $SINGLE == 'S' ]]; then
+		ans=y
+	    else
+	        ans=N
+		read -p "Single-version install: Should I remove these? (N/y) " ans
+	    fi
+	    if [[ ${ans::1} == [yY] ]]; then
+	        remove_installed
+	    else
+		echo "Aborting single version installation"
+		exit
+	    fi
+	fi
+    fi
+}
+
+# Remove existing installations
+remove_installed() {
+    echo "Removing existing installations"
+    for pyfver in $INSTALLED; do
+	echo "Removing $pyfver"
+	rm -rf "$pyfver"
+    done
+}
+
 #
 # functions defining the actions
 #
@@ -138,29 +184,25 @@ do_build() {
 }
 
 do_install() {
-    EXECUTABLE=$BINDIR/$PYFVER
-    [ -n "$SINGLE" ] && EXECUTABLE=$BINDIR/pyformex
     echo "Installing in $INSTALLDIR and $BINDIR"
+    EXECUTABLE=$BINDIR/$PYFVER
     $ECHO install -d $INSTALLDIR $BINDIR
+    find_installed
     $ECHO unzip -o $DISTDIR/$PYFVER-*.$BDIST $PYFVER'/*' -d $INSTALLDIR
     echo "Hardwire Python version $PYTHON in startup script"
-    sed -i "/PYTHON=/s|=.*|=$PYTHON|" $INSTALLDIR/$PYFVER/pyformex/pyformex
+    [ -n "$ECHO" ] || sed -i "/PYTHON=/s|=.*|=$PYTHON|" $INSTALLDIR/$PYFVER/pyformex/pyformex
     echo "Linking executable $INSTALLDIR/$PYFVER/pyformex/pyformex to $EXECUTABLE"
     $ECHO ln -sfn $INSTALLDIR/$PYFVER/pyformex/pyformex $EXECUTABLE
     [ -n "$DEFAULT" ] && {
+	echo "Making $PYFVER the default pyformex"
 	$ECHO ln -sfn $PYFVER $BINDIR/pyformex
 	$ECHO ln -sfn $PYFVER/pyformex $INSTALLDIR/pyformex
     }
-    make -C pyformex/extra install prefix=$PREFIX
+    $ECHO make -C pyformex/extra install prefix=$PREFIX
 }
 
 do_clean() {
     $ECHO rm -rf build
-}
-
-do_mrproper() {
-    do_clean
-    $ECHO rm -f dist/$PYFVER-*.$BDIST
 }
 
 do_desktop() {
@@ -178,7 +220,7 @@ do_all() {
 #
 # Execute getopt
 
-ARGS=$(getopt -o "nsdei:b:h" -l "dry-run,single-version,default,egg,installdir:,bindir:,help" -n "$(basename $0)" -- "$@")
+ARGS=$(getopt -o "nsSdei:b:h" -l "dry-run,single-version,Single-version,default,egg,installdir:,bindir:,help" -n "$(basename $0)" -- "$@")
 
 #Bad arguments
 [ $? -eq 0 ] || { usage; exit 1; }
@@ -187,20 +229,13 @@ eval set -- $ARGS
 
 while [ "$1" != "--" ]; do
     case "$1" in
-	-n|--dry-run)
-	    ECHO=echo ;;
-	-s|--single-version)
-	    SINGLE=1 ;;
-	-d|--default)
-	    DEFAULT=1 ;;
-	-e|--egg)
-	    BDIST=egg; BDISTCMD=bdist_egg ;;
-	-i|--installdir)
-	    INSTALLDIR="$2"; shift ;;
-	-b|--bindir)
-	    BINDIR="$2"; shift ;;
-	-h|--help)
-	    usage; exit;;
+	-n|--dry-run) ECHO=echo ;;
+	-s|-S|--single-version|--Single-version) SINGLE="${1:1:1}" ;;
+	-d|--default) DEFAULT=1 ;;
+	-e|--egg) BDIST=egg; BDISTCMD=bdist_egg ;;
+	-i|--installdir) INSTALLDIR="$2"; shift ;;
+	-b|--bindir) BINDIR="$2"; shift ;;
+	-h|--help) usage; exit;;
 	*) echo "Unknown option: $1" >&2; exit 1 ;;
    esac
    shift  # delete "$1"
@@ -208,6 +243,7 @@ done
 shift  # delete the "--"
 
 # Fill in defaults for missing required values
+[ -n "$SINGLE" ] && DEFAULT=1
 if [ "$USER" = "root" ]; then
     PREFIX=/usr/local
     SCHEME=posix_local
@@ -250,12 +286,9 @@ EOF
 for cmd in "$@"; do
     echo "** $cmd"
     case $cmd in
-	build | install | clean | mrproper | all)
-	    do_$cmd
-	    ;;
-	* ) echo "No such command: $cmd"
-	    exit 1
-	    ;;
+	build | clean | install | all) do_$cmd ;;
+	find ) find_installed ;;
+	* ) echo "No such command: $cmd"; exit 1 ;;
     esac
 done
 

@@ -4,7 +4,7 @@
   SPDX-FileCopyrightText: © 2007-2023 Benedict Verhegghe <bverheg@gmail.com>
   SPDX-License-Identifier: GPL-3.0-or-later
 
-  This file is part of pyFormex 3.3  (Sun Mar 26 20:16:15 CEST 2023)
+  This file is part of pyFormex 3.4  (Thu Nov 16 18:07:39 CET 2023)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
   Home page: https://pyformex.org
@@ -27,45 +27,41 @@
 
 
 .. _`email us`: mailto:bverheg@gmail.com
-.. _`pyFormex website`: http://pyformex.org
-.. _`Home Page`: http://pyformex.nongnu.org
-.. _`Documentation-2.0`: http:///pyformex.nongnu.org/doc-2.0
-.. _`Documentation-1.0`: http:///pyformex.nongnu.org/doc-1.0
-.. _`Documentation-0.9`: http:///pyformex.nongnu.org/doc-0.9
+.. _`pyFormex website`: https://pyformex.org
+.. _`Home Page`: https://pyformex.nongnu.org
+.. _`Documentation-3.0`: https:///pyformex.nongnu.org/doc-3.0
+.. _`Documentation-2.0`: https:///pyformex.nongnu.org/doc-2.0
+.. _`Documentation-1.0`: https:///pyformex.nongnu.org/doc-1.0
+.. _`Documentation-0.9`: https:///pyformex.nongnu.org/doc-0.9
 
-.. _`Installing pyFormex-2.0`: http:///pyformex.nongnu.org/doc-2.0/install.html
-.. _`Installing pyFormex-1.0`: http:///pyformex.nongnu.org/doc-1.0/install.html
-.. _`Installing pyFormex-0.9`: http:///pyformex.nongnu.org/doc-0.9/install.html
+.. _`Installing pyFormex-3.4`: https:///pyformex.nongnu.org/doc-3.4/install.html
+.. _`Installing pyFormex-2.0`: https:///pyformex.nongnu.org/doc-2.0/install.html
+.. _`Installing pyFormex-1.0`: https:///pyformex.nongnu.org/doc-1.0/install.html
+.. _`Installing pyFormex-0.9`: https:///pyformex.nongnu.org/doc-0.9/install.html
 
-.. _`Online manual`: http:///pyformex.nongnu.org/doc/index.html
-.. _`Introduction to pyFormex`: http:///pyformex.nongnu.org/doc/intro.html
-.. _`pyFormex tutorial`: http:///pyformex.nongnu.org/doc/tutorial.html
-.. _`pyFormex reference manual`: http:///pyformex.nongnu.org/doc/refman.html
-.. _`pyFormex user guide`: http:///pyformex.nongnu.org/doc/user-guide.html
-.. _`pyFormex examples`: http:///pyformex.nongnu.org/doc/examples.html
-.. _`PDF version`: http://download.savannah.gnu.org/releases/pyformex/pyformex-2.0.pdf
+.. _`Online manual`: https:///pyformex.nongnu.org/doc/index.html
+.. _`Introduction to pyFormex`: https:///pyformex.nongnu.org/doc/intro.html
+.. _`pyFormex tutorial`: https:///pyformex.nongnu.org/doc/tutorial.html
+.. _`pyFormex reference manual`: https:///pyformex.nongnu.org/doc/refman.html
+.. _`pyFormex user guide`: https:///pyformex.nongnu.org/doc/user-guide.html
+.. _`pyFormex examples`: https:///pyformex.nongnu.org/doc/examples.html
+.. _`PDF version`: https://download.savannah.gnu.org/releases/pyformex/pyformex-2.0.pdf
 
-.. _`Savannah`: http://savannah.nongnu.org/
-.. _`Project page`: http://savannah.nongnu.org/projects/pyformex/
-.. _`Support tracker`: http://savannah.nongnu.org/support/?group=pyformex
-.. _`Bug tracker`: http://savannah.nongnu.org/bugs/?group=pyformex
-.. _`Git repository`: http://savannah.nongnu.org/git/?group=pyformex
-.. _`News`: http://savannah.nongnu.org/news/?group=pyformex
-.. _`Releases`: http://download.savannah.gnu.org/releases/pyformex/
+.. _`Savannah`: https://savannah.nongnu.org/
+.. _`Project page`: https://savannah.nongnu.org/projects/pyformex/
+.. _`Support tracker`: https://savannah.nongnu.org/support/?group=pyformex
+.. _`Bug tracker`: https://savannah.nongnu.org/bugs/?group=pyformex
+.. _`Git repository`: https://savannah.nongnu.org/git/?group=pyformex
+.. _`News`: https://savannah.nongnu.org/news/?group=pyformex
+.. _`Releases`: https://download.savannah.gnu.org/releases/pyformex/
+.. _`latest`: https://download.savannah.gnu.org/releases/pyformex/pyformex-latest.tar.gz
+.. _`Development repository`: https://gitlab.com/bverheg/pyformex
 
-.. _`FTP site`: ftp://bumps.ugent.be/pub/pyformex/
-.. _`latest`: http://download.savannah.gnu.org/releases/pyformex/pyformex-latest.tar.gz
-
-.. _`local FTP server`: ftp://bumps.ugent.be/pub/pyformex
-.. _`local package repository`: http://bumps.ugent.be/repos
-.. _`latest BuMPix image`: ftp://bumps.ugent.be/pub/bumpix/bumpix-latest.img
-.. _`BuMPix Live GNU/Linux`: ftp://bumps.ugent.be/pub/bumpix
-.. _`Calpy`: ftp://bumps.ugent.be/pub/calpy
-
-
-.. _`Python`: http://python.org
-.. _`Python documentation`: http://python.org/doc
-.. _`Python tutorial`: http://docs.python.org/3/tutorial
+.. _`Python`: https://python.org
+.. _`Python documentation`: https://python.org/doc
+.. _`Python tutorial`: https://docs.python.org/3/tutorial
+.. _`Python setuptools`: https://pypi.org/project/setuptools/
+.. _`Python wheel`: https://pypi.org/project/wheel/
 .. _`NumPy`: http://numpy.org
 .. _`PyOpenGL`: http://pyopengl.sourceforge.net
 .. _`Qt5`: http://doc.qt.io

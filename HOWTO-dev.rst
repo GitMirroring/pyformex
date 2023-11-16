@@ -208,7 +208,7 @@ Start by making an official release number::
   - SpaceTrussRoof_abq
   - WebGL
 
-.. The above could be automated with
+.. The above can be automated with
    pyformex examples.FePlast ++ examples.SpaceTrussRoof_abq ++ examples.WebGL
 
 - Rebuild the html documentation ::

@@ -12,11 +12,11 @@ DOCVERSION=3.0
 # Use 'make bumprelease' to increase .dev? number AFTER creating a .tar.gz.
 # Use 'make bumpversion' to increase VERSION and set a new tail in RELEASE
 # AFTER creating (and tagging) the release.
-RELEASE=${VERSION}.dev0
+RELEASE=${VERSION}
 
 # Lowest accepted Python version: these two should match
-MINVERSION=0x03080000  # Minimal Python version
-TGTVERSION=0x03090000  # Targeted Python version
+MINVERSION=0x03080000  # Minimal Python version (3.8)
+TGTVERSION=0x030B0000  # Targeted Python version (3.11)
 
 # Requirements for NumPy version
-NUMPYVERSION='>=1.16'   # Recommended 1.19
+NUMPYVERSION='>=1.16'   # Recommended 1.24

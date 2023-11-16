@@ -3,7 +3,7 @@
 ##  SPDX-FileCopyrightText: © 2007-2023 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
 ##
-##  This file is part of pyFormex 3.3  (Sun Mar 26 20:16:15 CEST 2023)
+##  This file is part of pyFormex 3.4  (Thu Nov 16 18:07:39 CET 2023)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: https://pyformex.org
@@ -41,7 +41,7 @@ import logging.config
 #from getpass import getuser
 
 __prog__ = "pyformex"
-__version__ = "3.4.dev0"
+__version__ = "3.4"
 __revision__ = __version__
 __branch__ = "master"
 Copyright = 'Copyright (C) 2004-2023 Benedict Verhegghe'
@@ -89,9 +89,9 @@ class ImplementationError(FatalError):
 #########  Check Python version #############
 
 # intended Python version
-# We only support 3.8+ because we use self documenting f-strings
+# We support 3.8+ only, because we use self documenting f-strings
 _minimal_version = 0x03080000
-_target_version = 0x03090000
+_target_version = 0x030B0000
 _numpy_version = '>=1.16'
 
 def major(v):
@@ -123,8 +123,8 @@ if sys.hexversion & 0xFFFF0000 > _target_version:
     y = human_version(sys.hexversion)
     t = human_version(_target_version)
     startup_warnings.append(f"""
-Your Python version is {y}, but pyFormex has only been tested
-with Python <= {t}. We expect pyFormex to run correctly with
+Your Python version is {y}, but {Version()} has only been tested
+with Python <= {t}. We expect {Version()} to run correctly with
 your Python version, but if you encounter problems, please
 contact the developers at http://pyformex.org.
 """)

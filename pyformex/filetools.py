@@ -3,7 +3,7 @@
 ##  SPDX-FileCopyrightText: © 2007-2023 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
 ##
-##  This file is part of pyFormex 3.3  (Sun Mar 26 20:16:15 CEST 2023)
+##  This file is part of pyFormex 3.4  (Thu Nov 16 18:07:39 CET 2023)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: https://pyformex.org
@@ -843,7 +843,7 @@ def listFonts(pattern='', include=None, exclude=None):
         Regex for grep to select the font files to include in the result.
         If not specified, the pattern from the configuration variable
         'fonts/include' is used. Example: the default configured
-        include='\.ttf$' will only return font files with a .ttf suffix.
+        include='\\.ttf$' will only return font files with a .ttf suffix.
         An empty string will include all files selected by the ``pattern``.
     exclude: str
         Regex for grep to select the font files to include in the result.

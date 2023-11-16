@@ -4,7 +4,7 @@
   SPDX-FileCopyrightText: © 2007-2023 Benedict Verhegghe <bverheg@gmail.com>
   SPDX-License-Identifier: GPL-3.0-or-later
 
-  This file is part of pyFormex 3.3  (Sun Mar 26 20:16:15 CEST 2023)
+  This file is part of pyFormex 3.4  (Thu Nov 16 18:07:39 CET 2023)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
   Home page: https://pyformex.org
@@ -23,7 +23,7 @@
   GNU General Public License for more details.
 
   You should have received a copy of the GNU General Public License
-  along with this program.  If not, see http://www.gnu.org/licenses/.
+  along with this program.  If not, see https://www.gnu.org/licenses/.
 
 
 What is pyFormex?
@@ -50,7 +50,7 @@ generated structures provides a wide range of features and is easily
 expandable.
 
 The project page for pyFormex development, support and bug reports is at
-http://savannah.nongnu.org/projects/pyformex/.
+https://savannah.nongnu.org/projects/pyformex/.
 
 
 Installation
@@ -81,27 +81,31 @@ Quick installation from official .tar.gz release or from git clone:
    Add a '-d' to the install.sh options to make the installed version
    the default by linking this executable under the generic name 'pyformex'.
 
-3. (Optional) Remove temporary build files with one of::
+   Add a '-s' or '-S' to the install.sh options to create a single version
+   installation. Older versions are removed after user acknowledgment
+   (with -s) or silently (with -S).This option implies '-d'.
 
-     ./install.sh clean      /* removes the full build directory
-     ./install.sh mrproper   /* like clean but also removes the wheel file
+3. (Optional) Remove the temporary build directory with::
 
-    Add 'sudo' if you used it to build.
+     ./install.sh clean
 
-.. note::
-   The installation manual at http://www.nongnu.org/pyformex/doc-2.0/index.html
-   and in the pyFormex source file ``sphinx/install.rst`` are obsolete.
+   Add 'sudo' if you also used it to build.
+
+A more comprehensive installation manual is available at
+https://www.nongnu.org/pyformex/doc-3.0/install.html and in
+and in the pyFormex source file ``pyformex/doc/html/install.html``.
+
 
 Documentation
 =============
 
-The documentation is included with the pyFormex distribution. Execute the command
-pyformex --whereami to find out where the pyformex files are
+The documentation is included with the pyFormex distribution. Execute the
+command ``pyformex --whereami`` to find out where the pyformex files are
 installed. The pyformex path contains a directory doc/html with the
 full html ocumentation.
 When working with the pyFormex GUI, you can load this local documentation in
 your browser using the help menu, or view the online documentation at
-http://pyformex.org/doc.
+https://pyformex.org/doc.
 
 To use pyFormex, you create a script that builds a structure layout and
 geometry. Look at the examples to get the feeling of how it is working.
@@ -114,12 +118,14 @@ Help and Feedback
 =================
 
 For any questions or feedback, please go to the pyFormex support tracker at
-http://savannah.nongnu.org/support/?group=pyformex
+https://savannah.nongnu.org/support/?group=pyformex
 
 If you find any bugs or malfunctions in pyFormex, please submit them to
-the pyFormex Bug tracker http://savannah.nongnu.org/bugs/?group=pyformex
+the pyFormex Bug tracker https://savannah.nongnu.org/bugs/?group=pyformex
+or to the pyFormex development issue tracker at
+https://gitlab.com/bverheg/pyformex/-/issues
 
-.. _`GIT repository`: http://savannah.nongnu.org/git/?group=pyformex
+.. _`GIT repository`: https://savannah.nongnu.org/git/?group=pyformex
 
 .. target-notes::
 
