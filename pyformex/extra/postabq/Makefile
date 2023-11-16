@@ -62,7 +62,10 @@ INSTALL:= $(SU) install
 INSTALLDIR:= $(INSTALL) -d
 INSTALLBIN:= $(INSTALL) -m 0755
 INSTALLDATA:= $(INSTALL) -m 0644
-RST2MAN:= rst2man
+RST2MAN:= $(shell which rst2man)
+ifndef RST2MAN
+  RST2MAN:= /usr/share/docutils/scripts/python3/rst2man
+endif
 
 PRG= postabq
 SRC= $(PRG).c
