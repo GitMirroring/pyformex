@@ -3914,6 +3914,54 @@ def arc2points(x0, x1, R, pos='-'):
 # Other functions
 
 
+def deCasteljau(P, u):
+    """Compute points on a Bezier curve using deCasteljau algorithm
+
+    Parameters:
+
+    P is an array with n+1 points defining a Bezier curve of degree n.
+    u is a single parameter value between 0 and 1.
+
+    Returns:
+
+    A list with point sets obtained in the subsequent deCasteljau
+    approximations. The first one is the set of control points, the last one
+    is the point on the Bezier curve.
+
+    This function works with Coords as well as Coords4 points.
+    """
+    n = P.shape[0]-1
+    C = [P]
+    for k in range(n):
+        Q = C[-1]
+        Q = (1.-u) * Q[:-1] + u * Q[1:]
+        C.append(Q)
+    return C
+
+
+def splitBezier(P, u):
+    """Split a Bezier curve at parametric values
+
+    Parameters:
+
+    P is an array with n+1 points defining a Bezier curve of degree n.
+    u is a single parameter value between 0 and 1.
+
+    Returns two arrays of n+1 points, defining the Bezier curves of degree n
+    obtained by splitting the input curve at parametric value u. These results
+    can be used with the control argument of BezierSpline to create the
+    corresponding curve.
+
+    This works for u < 0 and u > 1, to extend the curve.
+    If u < 0, the left part is returned reverse, if u
+
+    """
+    C = deCasteljau(P, u)
+    L = np.stack([x[0] for x in C])
+    R = np.stack([x[-1] for x in C[::-1]])
+    return L, R
+
+
 def _g(value, precision=None):
     """Format a float in g format but add a trailing dot if None
 
@@ -4036,53 +4084,5 @@ def bezierPowerMatrix(p):
             sign = -sign
         pk -= 1
     return M
-
-
-def deCasteljau(P, u):
-    """Compute points on a Bezier curve using deCasteljau algorithm
-
-    Parameters:
-
-    P is an array with n+1 points defining a Bezier curve of degree n.
-    u is a single parameter value between 0 and 1.
-
-    Returns:
-
-    A list with point sets obtained in the subsequent deCasteljau
-    approximations. The first one is the set of control points, the last one
-    is the point on the Bezier curve.
-
-    This function works with Coords as well as Coords4 points.
-    """
-    n = P.shape[0]-1
-    C = [P]
-    for k in range(n):
-        Q = C[-1]
-        Q = (1.-u) * Q[:-1] + u * Q[1:]
-        C.append(Q)
-    return C
-
-
-def splitBezier(P, u):
-    """Split a Bezier curve at parametric values
-
-    Parameters:
-
-    P is an array with n+1 points defining a Bezier curve of degree n.
-    u is a single parameter value between 0 and 1.
-
-    Returns two arrays of n+1 points, defining the Bezier curves of degree n
-    obtained by splitting the input curve at parametric value u. These results
-    can be used with the control argument of BezierSpline to create the
-    corresponding curve.
-
-    This works for u < 0 and u > 1, to extend the curve.
-    If u < 0, the left part is returned reverse, if u
-
-    """
-    C = deCasteljau(P, u)
-    L = np.stack([x[0] for x in C])
-    R = np.stack([x[-1] for x in C[::-1]])
-    return L, R
 
 # End
