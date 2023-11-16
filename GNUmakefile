@@ -44,7 +44,7 @@ DOCDIR= ${PYFORMEXDIR}/doc
 BINDIR= ${PYFORMEXDIR}/bin
 EXTDIR= ${PYFORMEXDIR}/extra
 DATADIR= ${PYFORMEXDIR}/data
-SPHINXDIR= pyformex/sphinx
+SPHINXDIR= sphinx
 
 SOURCE= ${PYFORMEXDIR}/pyformex \
 	$(wildcard ${PYFORMEXDIR}/*.py) \

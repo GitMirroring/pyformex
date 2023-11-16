@@ -60,9 +60,14 @@ def run_docmodule(module):
     """
     from . import py2rst
     out = py2rst.do_module(module)
-    outfile = pf.cfg['sphinxdir'] / 'ref' / module + '.rst'
-    outfile.write_text(out)
-    print(f"Wrote {outfile}")
+    refdir = pf.cfg['sphinxdir'] / 'ref'
+    if refdir.exists():
+        outfile =  refdir / module + '.rst'
+        outfile.write_text(out)
+        print(f"Wrote {outfile}")
+    else:
+        raise RuntimeError(
+            f"The ref directory {refdir} does not exist")
 
 
 def loadUserConfig():  # noqa: C901

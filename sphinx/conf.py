@@ -45,8 +45,8 @@
 
 import os
 import sys
-sys.path.insert(0, os.path.abspath('../../pyformex'))
-sys.path.insert(0, os.path.abspath('../..'))
+sys.path.insert(0, os.path.abspath('../pyformex'))
+sys.path.insert(0, os.path.abspath('..'))
 sys.path.append(os.path.abspath('exts'))
 
 parentdir = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
@@ -133,12 +133,12 @@ napoleon_use_rtype = False
 
 # intersphinx settings
 intersphinx_mapping = {
-    'blog': ('https://docs.python.org/3', None),
-    'numpy': ('https://docs.scipy.org/doc/numpy', None),
+    'python': ('https://docs.python.org/3', None),
+    'numpy': ('https://numpy.org/doc/stable', None),
     'PyQt5': ('https://www.riverbankcomputing.com/static/Docs/PyQt5', None),
 #    'PyQt5': ('https://doc.qt.io/qt-5/', None),
 #    'scipy': ('http://docs.scipy.org/doc/scipy/reference', None),
-#    'matplotlib': ('http://matplotlib.sourceforge.net', None),
+    'matplotlib': ('https://matplotlib.org', None),
 }
 
 qt_documentation = "PySide2"
@@ -258,22 +258,23 @@ latex_logo = 'images/pyformex_logo_with_dome.png'
 def list_toctree(app, doctree, docname):
     """Change the numbering of the  multiple toctrees in a document"""
     if docname == "refman":
-        print(app.env.toc_num_entries)
-        print(app.env.toc_secnumbers)
+        #print(app.env.toc_num_entries)
+        #print(app.env.toc_secnumbers)
         numberedfrom = 0
         for node in doctree.traverse():
             #print node.tagname
             if node.tagname == 'title':
-                print(node)
+                pass
+                #print(node)
             if node.tagname == 'toctree':
                 att = node.attributes
-                print(att.keys())
+                #print(att.keys())
                 if att.get('numberedfrom',0) < 0:
                     att['numberedfrom'] = numberedfrom
                 nentries = len(att['entries'])
-                print(numberedfrom,nentries)
+                #print(numberedfrom,nentries)
                 numberedfrom += nentries
-                print(att)
+                #print(att)
 
 
 def setup(app):

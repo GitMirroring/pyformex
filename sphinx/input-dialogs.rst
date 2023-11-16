@@ -1,9 +1,9 @@
 ..
-  
+
 ..
   SPDX-FileCopyrightText: © 2007-2023 Benedict Verhegghe <bverheg@gmail.com>
   SPDX-License-Identifier: GPL-3.0-or-later
-  
+
   This file is part of pyFormex 3.3  (Sun Mar 26 20:16:15 CEST 2023)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
@@ -11,23 +11,24 @@
   Project page: https://savannah.nongnu.org/projects/pyformex/
   Development: https://gitlab.com/bverheg/pyformex
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 .. include:: defines.inc
 .. include:: links.inc
+
 
 .. _sec:input-dialogs:
 
@@ -66,7 +67,7 @@ A simple dialog
 In many cases we can just make use of the :func:`gui.draw.askItems`
 function.  Here's a simple example (dialog1):
 
-.. literalinclude:: ../scripts/userguide/dialog1.py
+.. literalinclude:: ../pyformex/scripts/userguide/dialog1.py
 
 The askItems function takes a list of input items as its first (and only
 required) argument. Each input item is a dict where the keys have predefined
@@ -125,7 +126,7 @@ the name and value as positional arguments.
 We will study this function in more detail in :ref:`sec:input-items`.
 Using the ``_I`` function, we can simplify the dialog1 script to (dialog2):
 
-.. literalinclude:: ../scripts/userguide/dialog2.py
+.. literalinclude:: ../pyformex/scripts/userguide/dialog2.py
 
 The :code:`globals().update(res)` is a convenient shortcut to convert
 all the values returned from the dialog to global variables. Of course
@@ -159,7 +160,7 @@ a better way: specify the value bounds on the input item, and let the
 pyFormex GUI handle the validation (dialog3):
 
 .. _script_dialog3:
-.. literalinclude:: ../scripts/userguide/dialog3.py
+.. literalinclude:: ../pyformex/scripts/userguide/dialog3.py
 
 The min and max values specify the lowest and highest acceptable int value
 for the field. For nrows, we accept any non-negative value. For ncols, we
@@ -211,7 +212,7 @@ that are to be executed when activated, usually by clicking some button.
 
 Here is the above dialog3 converted to a modeless dialog (dialog4):
 
-.. literalinclude:: ../scripts/userguide/dialog4.py
+.. literalinclude:: ../pyformex/scripts/userguide/dialog4.py
 
 The first function, ``create_array``, is the same as before
 The next two functions are the actions that we want to be provided
@@ -247,7 +248,7 @@ most commonly used features. See the :doc:`refman` for a full description.
 
 Here is an example that is slightly more complex than the previous (dialog5):
 
-.. literalinclude:: ../scripts/userguide/dialog5.py
+.. literalinclude:: ../pyformex/scripts/userguide/dialog5.py
 
 
 

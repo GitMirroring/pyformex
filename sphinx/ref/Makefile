@@ -79,7 +79,7 @@ AUTOSRC= $(addsuffix .rst, ${AUTOREF})
 .SILENT:
 
 # pyFormex root directory
-PYFORMEXDIR= ../..
+PYFORMEXDIR= ../../pyformex
 
 # the pyFormex executable
 PYFORMEX= ${PYFORMEXDIR}/pyformex

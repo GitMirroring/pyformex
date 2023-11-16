@@ -28,12 +28,13 @@
 # Makefile for pyFormex documentation
 
 # You can set these variables from the command line.
-SPHINXOPTS    =
-SPHINXBUILD   = sphinx-build
-PAPER         =
-BUILDDIR      = ../doc
+SPHINXOPTS =
+SPHINXBUILD = sphinx-build
+PAPER =
+SOURCEDIR = ../pyformex
+BUILDDIR = ../pyformex/doc
 DOCVERSION = 3.0
-PUBDIR = ../../www/doc-${DOCVERSION}
+PUBDIR = ../www/doc-${DOCVERSION}
 
 # Internal variables.
 PAPEROPT_a4     = -D latex_paper_size=a4
@@ -48,8 +49,7 @@ THE_PDF= $(BUILDDIR)/latex/pyformex.pdf
 .PHONY: default help clean html README pdf linkcheck prereq ref fixfix pub
 
 # where to search for source files
-PYFORMEXDIR=../../pyformex
-vpath %.py $(addprefix ${PYFORMEXDIR}, / /gui/ /plugins/)
+vpath %.py $(addprefix ${SOURCEDIR}, / /gui/ /plugins/)
 
 default: html
 
@@ -97,8 +97,8 @@ prereq: ref pyformex.help
 ref:
 	make -s -C ref # We should add logging here
 
-pyformex.help: ${PYFORMEXDIR}/pyformex
-	${PYFORMEXDIR}/pyformex --help > $@
+pyformex.help: ${SOURCEDIR}/pyformex
+	${SOURCEDIR}/pyformex --help > $@
 
 # Fix a strange bug in building the docs
 fixfix:

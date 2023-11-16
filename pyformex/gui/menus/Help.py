@@ -339,18 +339,17 @@ if pf.installtype in 'UG':
         # ('dxfparser', (_E, 'dxfparser', 'pyformex-dxfparser')),  # fails
         ('postabq', (_E, 'postabq', 'pyformex-postabq')),
         ('gtsinside', (_E, 'gts', 'gtsinside')),
-        ]
+    ]
     dev_docs = [
-        ('Developer HOWTO', (_F, devdir / "HOWTO-dev.rst")),
-        ('pyFormex coding style guide', (_F, devdir / "HOWTO-style.rst")),
-        ('Installation of extra software', (_F, devdir / "install-extra.rst")),
-        ('Numpy documentation guidelines', (_U, 'https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard')),
-        ('re-structured text (reST)', (_U, 'http://docutils.sourceforge.io/rst.html')),
-        ]
-    dev_docs = [
-        ('Developer Guides', dev_docs),
+        ('Developer Guides',[
+            ('Developer HOWTO', (_F, devdir / "HOWTO-dev.rst")),
+            ('pyFormex coding style guide', (_F, devdir / "HOWTO-style.rst")),
+            ('Installation of extra software', (_F, devdir / "install-extra.rst")),
+            ('Numpy documentation guidelines', (_U, 'https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard')),
+            ('re-structured text (reST)', (_U, 'http://docutils.sourceforge.io/rst.html')),
+        ]),
         ('Build local documentation', buildHtmlDocs),
-        ]
+    ]
 else:
     dev_installs = dev_docs = []
 

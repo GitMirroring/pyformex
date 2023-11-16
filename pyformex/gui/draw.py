@@ -74,7 +74,7 @@ def busyCursor():
 
     This can conveniently be used to display a busy cursor during
     execution of a block of statements that could take a long time
-    to finish:
+    to finish::
 
         some_fast_code
         with busyCursor():
