@@ -97,7 +97,7 @@ from pyformex import process
 from pyformex.path import Path
 
 # These are here to re-export them as utils functions
-from pyformex.filetools import *
+from pyformex.filetools import *    # noqa: F403
 from pyformex.software import Module, External    # noqa: F401
 from pyformex.mydict import formatDict            # noqa: F401
 
@@ -820,7 +820,7 @@ def fileTypesFromFilter(fdesc):
     >>> fileTypesFromFilter('Images (*.png *.jpg *.jpeg)')
     ['png', 'jpg', 'jpeg']
     """
-    m =  re.compile(r'.*\((.*)\).*').match(fdesc)
+    m = re.compile(r'.*\((.*)\).*').match(fdesc)
     ext = m.groups()[0] if m else fdesc
     return [e.lstrip('*').lstrip('.') for e in ext.split(' ')]
 
@@ -1260,14 +1260,14 @@ def slugify(text, delim='-'):
 if Module.has('docutils', quiet=True):
     def rst2html(text, writer='html'):
         from docutils.core import publish_string
-        #warnings.filterwarnings("ignore", category=DeprecationWarning)
+        # warnings.filterwarnings("ignore", category=DeprecationWarning)
         try:
             s = publish_string(text, writer_name=writer)
         except Exception as e:
             print(e)
             return text
         return s
-        #warnings.filterwarnings("default", category=DeprecationWarning)
+        # warnings.filterwarnings("default", category=DeprecationWarning)
 else:
     def rst2html(text, writer='html'):
         return """.. note::
@@ -1897,7 +1897,7 @@ class DictDiff():
 
     def report(self):
         """Create a reports of the differences"""
-        return(f"""Dict difference report:
+        return (f"""Dict difference report:
     (1) items added : {', '.join(self.added())}
     (2) items removed : {', '.join(self.removed())}
     (3) keys same in both but changed values : {', '.join(self.changed())}
@@ -2096,12 +2096,12 @@ is_pyFormex = is_script
 
 
 @deprecated_by('utils.globFiles', 'Path.glob')
-def globFiles(pattern, sort=hsorted):
+def globFiles(pattern, sort=hsorted):    # noqa: F405
     return Path.glob(pattern)
 
 @deprecated_by('utils.listAllFonts', 'utils.listFonts')
 def listAllFonts():
-    return listFonts()
+    return listFonts()    # noqa: F405
 
 @deprecated_by('utils.runCommand', 'utils.command')
 def runCommand(cmd, timeout=None, shell=True, **kargs):

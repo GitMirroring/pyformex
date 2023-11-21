@@ -34,11 +34,10 @@ It is the very first thing that is loaded when starting pyFormex.
 import datetime
 start_time = datetime.datetime.now()
 
-import os, sys
-#import importlib
+import os
+import sys
 import logging
 import logging.config
-#from getpass import getuser
 
 __prog__ = "pyformex"
 __version__ = "3.4"
@@ -236,7 +235,6 @@ if installtype == 'G':
     def run_cmd(cmd):
         """Run command"""
         import subprocess
-        #print(f"COMMAND: {cmd}")
         P = subprocess.Popen(
             str(cmd), stdout=subprocess.PIPE, shell=True, universal_newlines=True
         )
@@ -345,6 +343,7 @@ def import_direct(file):
     spec.loader.exec_module(module)
     return module
 
+
 ################ pyFormex global variables and functions ###############
 
 # The GUI parts
@@ -383,6 +382,7 @@ def print_err(*args, **kargs):
     """Print to stderr"""
     file = kargs.pop('file', sys.stderr)
     print(*args, **kargs, file=file)
+
 
 warning = print_err
 error = print_err

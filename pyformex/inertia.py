@@ -129,7 +129,7 @@ class Tensor(np.ndarray):
         ar = data.view(clas)
         if cs is None:
             cs = CoordSys()
-        if not(isinstance(cs, CoordSys)):
+        if not isinstance(cs, CoordSys):
             raise ValueError('Wrong Coordinate System')
         ar.cs = cs
         return ar

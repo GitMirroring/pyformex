@@ -2017,8 +2017,8 @@ class Mesh(Geometry):
 
         See also :meth:`coords.Coords.match`
         """
-        if not(isinstance(coords, Coords)):
-            coords=coords.coords
+        if not isinstance(coords, Coords):
+            coords = coords.coords
         return self.coords.match(coords, **kargs)
 
 

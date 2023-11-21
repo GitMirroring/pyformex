@@ -134,6 +134,7 @@ class PyObject(ctypes.Structure):
 class PyFile(ctypes.Structure):
     pass
 
+
 PyObject_p = ctypes.py_object
 Inquiry_p = ctypes.CFUNCTYPE(ctypes.c_int, PyObject_p)
 # return type is void* to allow ctypes to convert python integers to
@@ -200,7 +201,7 @@ PyTypeObject._fields_ = [
 override_dict = {
     '__str__': ('tp_str', "tp_str"),
     '__repr__': ('tp_repr', "tp_repr"),  # added by BV
-    }
+}
 
 
 def override_dunder(klass, attr, func):
@@ -248,6 +249,7 @@ def revert_dunder(klass, attr):
         cfunc = tp_as_dict[(klass, attr)]
         setattr(tyobj, impl_method, cfunc)
 
+
 # End (c) Lincoln de Sousa
 
 _float_format = ''
@@ -268,7 +270,7 @@ def setfloatformat(fmt):
     """
     global _float_format
     if fmt:
-        f"{1.5:{fmt}}"   #  force an exception on invalid format
+        f"{1.5:{fmt}}"   # force an exception on invalid format
         _float_format = fmt
         override_dunder(float, '__repr__', float_repr)
     else:
@@ -297,6 +299,7 @@ class floatformat:
 
     def __exit__(self, *exc):
         setfloatformat(self.prev)
+
 
 _int_format = ''
 

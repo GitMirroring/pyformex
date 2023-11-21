@@ -619,6 +619,75 @@ def splitDigits(s, pos=-1):
 ######################## Useful classes ##################
 
 
+def template_from_name(name, ext=''):
+    """Return template and current number from a given name.
+
+    Return a template for generating a family names with an increasing
+    numeric part.
+
+    Parameters
+    ----------
+    name: str
+        The intended name format. The name is split in three parts
+        (prefix, numeric, suffix), where numeric only contains digits and
+        suffix does not contain any digits. Thus, numeric is the last numeric
+        part in the name. If the name does not contain any numeric part,
+        it is split as a file name in stem and suffix, and '-0' is appended
+        to the stem. Thus, 'point.png' will be treated like 'point-0.png'.
+        Finally, if name is an empty string, it is replaced with '0'.
+    ext: str, optional
+        An extra string to be append to the returned template string.
+        This can be used to make the variable part not the last numeric
+        part in the name.
+
+    Returns
+    -------
+    template: str
+        A template that can be user to generate names like the input but
+        with other numeric part. It is the concatenation of
+        (prefix, '%0#d', suffix, ext), where # is the length of the numeric part.
+    number: int
+        The integer value of the numeric part or 0 if there wasn't one.
+
+    Notes
+    -----
+    If the input name contained a numeric part, and ext is empty, the result
+    of template % number is the input name.
+
+    Examples
+    --------
+    >>> t, n = template_from_name('abc-8x.png')
+    >>> (t, n)
+    ('abc-%01dx.png', 8)
+    >>> t % n
+    'abc-8x.png'
+    >>> template_from_name('abc-000.png')
+    ('abc-%03d.png', 0)
+    >>> template_from_name('abc.png')
+    ('abc-%d.png', 0)
+    >>> template_from_name('abc', ext='-1.png')
+    ('abc-%d-1.png', 0)
+    >>> template_from_name('abc')
+    ('abc-%d', 0)
+    >>> template_from_name('')
+    ('%d', 0)
+    """
+    prefix, number, suffix = splitDigits(name)
+    if len(number) > 0:
+        nr = int(number)
+        fmt = f"%0{len(number)}d"
+    else:
+        nr = 0
+        if name:
+            p = Path(name)
+            prefix, suffix = p.stem, p.suffix
+            fmt = "-%d"
+        else:
+            prefix = suffix = ''
+            fmt = "%d"
+    return prefix+fmt+suffix+ext, nr
+
+
 class NameSequence:
     """A class for autogenerating sequences of names.
 
@@ -713,18 +782,15 @@ class NameSequence:
     """
     def __init__(self, template, ext='', start=0, step=1):
         """Initialize a new NameSequence"""
-        self.nr = int(start)
         self.step = int(step)
         if '%' in template:
             self.template = template
+            self.nr = int(start)
         else:
-            self.set_template_from_name(template, ext)
+            self.template, self.nr = template_from_name(template, ext)
             if start != 0:
                 self.nr = int(start)
-        try:
-            s = self.peek()
-        except:
-            raise ValueError("Invalid parameters for NameSeq")
+        self.peek()  # Test that template is working
 
     def peek(self):
         """Peek at the next name"""
@@ -737,23 +803,6 @@ class NameSequence:
         return name
 
     __call__ = __next__
-
-    def set_template_from_name(self, name, ext=''):
-        """Set template and current number from a given name"""
-        prefix, number, suffix = splitDigits(name)
-        if len(number) > 0:
-            self.nr = int(number)
-            fmt = f"%0{len(number)}d"
-        else:
-            self.nr = 0
-            if name:
-                p = Path(name)
-                prefix, suffix = p.stem, p.suffix
-                fmt = "-%d"
-            else:
-                prefix = suffix = ''
-                fmt = "%d"
-        self.template = prefix+fmt+suffix+ext
 
     def glob(self):
         """Return a UNIX glob pattern for the generated names.
@@ -876,8 +925,8 @@ def listFonts(pattern='', include=None, exclude=None):
     cmd += " | sort"
     P = utils.system(cmd, shell=True)
     if P.returncode:
-        warning("fc-list could not find your font files.\n"
-                "Maybe you do not have fontconfig installed?")
+        utils.warning("fc-list could not find your font files.\n"
+                      "Maybe you do not have fontconfig installed?")
         fonts = []
     else:
         fonts = [Path(f) for f in P.stdout.split('\n') if f]
@@ -916,10 +965,7 @@ def defaultMonoFont():
     >>> print(defaultMonoFont())
     /...DejaVuSansMono.ttf
     """
-    for pattern in (
-            f"fullname={pf.cfg['fonts/default']}",
-            'mono',
-            ):
+    for pattern in (f"fullname={pf.cfg['fonts/default']}", 'mono'):
         fonts = listFonts(pattern)
         if len(fonts) > 0:
             font = fonts[0]
@@ -1044,7 +1090,8 @@ def getDocString(pyfile):
 
 # selftest
 if __name__ == "__main__":
-    import sys, os
+    import sys
+    import doctest
     sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
     print(sys.path)
     failures, tests = doctest.testmod(

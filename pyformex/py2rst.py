@@ -35,7 +35,6 @@ This command automatically extracts class & function docstrings and argument
 list from a module and ships out the information in a format that can be
 used by the Sphinx document preprocessor.
 """
-import sys
 import inspect
 import importlib
 
@@ -97,7 +96,7 @@ def debug(s):
 
 def ship_module(name, docstring, members):
     shortdoc, longdoc = split_doc(docstring)
-    auto = 'auto' #'' if name.endswith('_c') else 'auto'
+    auto = 'auto'  # '' if name.endswith('_c') else 'auto'
     ship(f"""\
 ..  -*- rst -*-
 .. pyformex reference manual --- {name}
@@ -125,8 +124,7 @@ def ship_end():
 .. moduleauthor:: pyFormex project (http://pyformex.org)
 
 .. End
-"""
-    )
+""")
 
 
 def ship_functions(members=[]):
@@ -140,7 +138,7 @@ def ship_class(name, members=[], special=[], exclude=[]):
     if members:
         ship(f"      :members: {','.join(members)}")
     else:
-        ship(f"      :members:")
+        ship("      :members:")
     if special:
         ship(f"      :special-members: {','.join(special)}")
     if exclude:
@@ -152,7 +150,7 @@ def ship_attribute(name):
 
 
 def ship_section_init(secname, modname):
-    indent = 3 # 0 if modname.endswith('_c') else 3
+    indent = 3  # 0 if modname.endswith('_c') else 3
     ship(
         add_indent(
             '\n' + underlineHeader(
@@ -316,7 +314,7 @@ def get_py_members(module, fullname):
 
 def get_c_members(members):
     """Select the attributes, classes and functions from module"""
-    attrnames = [] # 'accelerated' ]
+    attrnames = []  # 'accelerated' ]
     functions = [m for m in members if callable(m[1])]
     functions = filter_names(functions)
     functions = filter_docstrings(functions)

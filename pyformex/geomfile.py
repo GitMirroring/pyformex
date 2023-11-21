@@ -1054,7 +1054,7 @@ class GeometryFile():
         coords = at.readArray(self.fil, at.Float, (ncoords, ndim), sep=sep)
         control = at.readArray(self.fil, at.Float, (nparts, 2, ndim), sep=sep)
         return BezierSpline(control=at.interleave(
-            coords, control[:,0], control[:,1]), closed=closed)
+            coords, control[:, 0], control[:, 1]), closed=closed)
 
 
     def rewrite(self):

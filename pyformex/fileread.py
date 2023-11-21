@@ -733,7 +733,7 @@ def stlConvert(stlname, outname=None, binary=False, options='-d'):
 
     if ftype in ['off', 'stl', 'stla', 'stlb']:
         utils.External.has('admesh')
-        cmdopt = {'off': '--write-off', 'stlb':'-b'}.get(ftype, '-a')
+        cmdopt = {'off': '--write-off', 'stlb': '-b'}.get(ftype, '-a')
         cmd = f"admesh {options} {cmdopt} '{outname}' '{stlname}'"
     elif ftype == 'gts':
         cmd = f"stl2gts < '{stlname}' > '{outname}'"
@@ -829,7 +829,7 @@ def convertInp(filename):
     """Convert an Abaqus .inp to a .mesh set of files"""
     filename = Path(filename).resolve()
     converter = pf.cfg['bindir'] / 'read_abq_inp.awk'
-    cmd = "cd {filename.parent}; awk -f {converter} {filename.name}"
+    cmd = f"cd {filename.parent}; awk -f {converter} {filename.name}"
     print(cmd)
     P = utils.command(cmd, shell=True)
     print(P.stdout)

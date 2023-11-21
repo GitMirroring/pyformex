@@ -74,10 +74,10 @@ class Version:
                             be an unparsed version string, or another
                             instance of your version class)
     """
-    def __init__ (self, vstring):
+    def __init__(self, vstring):
         self.parse(vstring)
 
-    def __repr__ (self):
+    def __repr__(self):
         return "%s ('%s')" % (self.__class__.__name__, str(self))
 
     def __eq__(self, other):
@@ -152,7 +152,7 @@ class SaneVersion(Version):
     """
     component_re = re.compile(r'(\d+ | [a-z]+ | \.)', re.VERBOSE)
 
-    def parse (self, vstring):
+    def parse(self, vstring):
         # I've given up on thinking I can reconstruct the version string
         # from the parsed tuple -- so I just store the string here for
         # use by __str__
@@ -166,13 +166,13 @@ class SaneVersion(Version):
                 pass
         self.version = components
 
-    def __str__ (self):
+    def __str__(self):
         return self.vstring
 
-    def __repr__ (self):
+    def __repr__(self):
         return "SaneVersion ('%s')" % str(self)
 
-    def _cmp (self, other):
+    def _cmp(self, other):
         if isinstance(other, str):
             other = SaneVersion(other)
         elif not isinstance(other, SaneVersion):
@@ -404,7 +404,8 @@ class Software():
     Probably it is not installed on your system.
     """
             pf.error(errmsg)
-            raise RequirementError(f"Required {clas.__name__} '{name}' ({realname}) not found")
+            raise RequirementError(
+                f"Required {clas.__name__} '{name}' ({realname}) not found")
 
         else:
             if version is not None:
@@ -412,11 +413,11 @@ class Software():
                     realname = clas.register[name].name
                     errmsg = f"""..
 
-    **{clas.__name__} version {name} ({ver}) does not meet requirements ({version})!**
+**{clas.__name__} version {name} ({ver}) does not meet requirements ({version})!**
 
-    You activated some functionality requiring {clas.__name__} '{realname}'.
-    However, the required version for that software could not be found.
-    """
+You activated some functionality requiring {clas.__name__} '{realname}'.
+However, the required version for that software could not be found.
+"""
                     pf.error(errmsg)
                     raise RequirementError(
                         f"Required version ({version}) of {clas.__name__} "
@@ -499,7 +500,6 @@ class Module(Software):
     >>> Module.require('foo','>= 1.3.0')
     Traceback (most recent call last):
     pyformex.software.RequirementError: Required version (>= 1.3.0) of Module 'foo' (FooBar) not found
-
     """
 
     register = dict()

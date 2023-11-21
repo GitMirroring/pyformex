@@ -48,7 +48,7 @@ def uniq_add(a, b, keep_order):
     if keep_order:
         return np.concatenate([a, [i for i in b if i not in a]])
     else:
-        return np.union1d(a,b)
+        return np.union1d(a, b)
 
 def uniq_remove(a, b, keep_order):
     """Remove from a uniq array. a is supposed to be uniq, not checked!"""

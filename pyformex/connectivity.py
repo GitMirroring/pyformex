@@ -312,7 +312,7 @@ class Connectivity(np.ndarray):
 
     def report(self):
         """Format a Connectivity table"""
-        s = f"Connectivity {self.shape}, eltype={self/eltype}"
+        s = f"Connectivity {self.shape}, eltype={self.eltype}"
         return s + '\n' + np.ndarray.__str__(self)
 
 

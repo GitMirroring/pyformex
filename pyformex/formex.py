@@ -310,7 +310,7 @@ class Formex(Geometry):
             assert coords.shape[-1] == 3
             # check dimensionsionality of data
             if coords.ndim != 3:
-                if coords.ndim in (1,2):
+                if coords.ndim in (1, 2):
                     # expand to 3-d
                     coords = coords.reshape(-1, 1, 3)
                 else:

@@ -50,7 +50,7 @@ generated structures provides a wide range of features and is easily
 expandable.
 
 The project page for pyFormex development, support and bug reports is at
-https://savannah.nongnu.org/projects/pyformex/.
+https://gitlab.com/bverheg/pyformex.
 
 
 Installation
@@ -93,7 +93,7 @@ Quick installation from official .tar.gz release or from git clone:
 
 A more comprehensive installation manual is available at
 https://www.nongnu.org/pyformex/doc-3.0/install.html and in
-and in the pyFormex source file ``pyformex/doc/html/install.html``.
+the pyFormex source file ``pyformex/doc/html/install.html``.
 
 
 Documentation
@@ -125,9 +125,6 @@ the pyFormex Bug tracker https://savannah.nongnu.org/bugs/?group=pyformex
 or to the pyFormex development issue tracker at
 https://gitlab.com/bverheg/pyformex/-/issues
 
-.. _`GIT repository`: https://savannah.nongnu.org/git/?group=pyformex
-
-.. target-notes::
 
 Copyright
 =========

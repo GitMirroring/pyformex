@@ -63,7 +63,7 @@ from pyformex.varray import Varray
 import sys
 cache = functools.cache if sys.hexversion >= 0x03090000 else functools.lru_cache
 
-_numpy_printoptions_ = {'precision':3}
+_numpy_printoptions_ = {'precision': 3}
 
 ###########################################################################
 ##
@@ -2255,7 +2255,7 @@ Most likely because 'python-scipy' is not installed on your system.""")
         c1 = np.arange(0, self.degree*self.nparts, self.degree)
         e = np.column_stack([c1+i for i in range(nplex)])
         if self.closed:
-            e[-1,-1] = e[0,0]
+            e[-1, -1] = e[0, 0]
         return Mesh(X, e, eltype=f"line{nplex}", prop=self.prop)
 
 
@@ -2297,7 +2297,7 @@ def _cubic_bezier_interpolate(Q, T=None, closed=False, curl=1/3):
     if T is None:
         T = P.avgDirections()
     else:
-        deriv = at.checkArray(T, (-1,3), 'f', 'i')
+        deriv = at.checkArray(T, (-1, 3), 'f', 'i')
         nderiv = deriv.shape[0]
         if not (nderiv == ncoords or nderiv == 2):
             raise ValueError(
@@ -2316,12 +2316,12 @@ def _cubic_bezier_interpolate(Q, T=None, closed=False, curl=1/3):
         R1 = Q + T*curl*ampl
         R2 = Q - T*curl*np.roll(ampl, 1, axis=0)
         R2 = np.roll(R2, -1, axis=0)
-        segments = np.stack([Q, R1, R2], axis=1).reshape(-1,3)
+        segments = np.stack([Q, R1, R2], axis=1).reshape(-1, 3)
     else:
         R1 = Q[:-1] + T[:-1]*curl*ampl
         R2 = Q[1:] - T[1:]*curl*ampl
         segments = np.stack([Q[:-1], R1, R2], axis=1)
-        segments = Coords(segments.reshape(-1,3))
+        segments = Coords(segments.reshape(-1, 3))
         segments = Coords.concatenate([segments, Q[-1]])
     return segments
     # return BezierSpline(control=segments, degree=3, closed=closed)
@@ -2375,7 +2375,7 @@ def _quadratic_bezier_interpolate(Q, T=None, *, closed=False):
             Qm = 0.5 * (R0 + R1)
             return [R0, Qm, R1]
 
-    Q = at.checkArray(Q, (-1,3), 'f', 'i')
+    Q = at.checkArray(Q, (-1, 3), 'f', 'i')
     ncoords = Q.shape[0]
     if ncoords < 2:
         raise ValueError("Need at least two points to create a curve")
@@ -2390,7 +2390,7 @@ def _quadratic_bezier_interpolate(Q, T=None, *, closed=False):
         Q0, T0 = Q[:-1], T[:-1]
         Q1, T1 = Q[1:], T[1:]
     t0, t1 = gt.intersectLineWithLine(Q0, T0, Q1, T1, mode='pair', times=True)
-    R = 0.5 * (Q0 + t0[:,np.newaxis]*T0 + Q1 + t1[:,np.newaxis]*T1)
+    R = 0.5 * (Q0 + t0[:, np.newaxis]*T0 + Q1 + t1[:, np.newaxis]*T1)
     ok = (t0 > 0.0) * (t1 < 0.0)
     segments = []
     n = Q.shape[0]

@@ -1623,7 +1623,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         return s
 
 
-    def distanceOfPoints(self, X, return_points=False):
+    def distanceOfPoints(self, X, return_points=False, timeit=False):
         """Find the distances of points X to the TriSurface.
 
         The distance of a point is the minimum of:
@@ -1647,8 +1647,21 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         footpoints: array
             Only returned if return_points = True: an array with shape (nX,3)
             holding the coordinates of the footpoints on the surface.
+
+        Examples
+        --------
+        >>> from pyformex import simple
+        >>> S = simple.sphere()
+        >>> dist, pts = S.distanceOfPoints([[1,0,0], [1,1,0], [1,1,1]], True)
+        >>> dist
+        array([0.    , 0.4181, 0.7321])
+        >>> pts
+        Coords([[1.    , 0.    , 0.    ],
+                [0.7199, 0.6896, 0.    ],
+                [0.5774, 0.5774, 0.5774]])
         """
-        t = Timer(auto=True)
+        X = Coords(X)
+        t = Timer(auto=timeit)
         with t.newtag("Vertex distance"):
             # distance from vertices
             ind, dist = geomtools.closest(X, self.coords, return_dist=True)
@@ -1658,24 +1671,22 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         with t.newtag("Edge distance"):
             # distance from edges
             Ep = self.coords[self.edges]
-            res = geomtools.edgeDistance(X, Ep, return_points)  # OKpid, OKdist, (OKpoints)
-            okE, distE = res[:2]
-            closer = distE < dist[okE]
+            ok, okdist, *okpts = geomtools.edgeDistance(X, Ep, return_points)
+            closer = okdist < dist[ok]
             if closer.size > 0:
-                dist[okE[closer]] = distE[closer]
+                dist[ok[closer]] = okdist[closer]
                 if return_points:
-                    points[okE[closer]] = res[2][closer]
+                    points[ok[closer]] = okpts[0][closer]
 
         with t.newtag("Face distance"):
             # distance from faces
             Fp = self.coords[self.elems]
-            res = geomtools.faceDistance(X, Fp, return_points)  # OKpid, OKdist, (OKpoints)
-            okF, distF = res[:2]
-            closer = distF < dist[okF]
+            ok, okdist, *okpts = geomtools.faceDistance(X, Fp, return_points)
+            closer = okdist < dist[ok]
             if closer.size > 0:
-                dist[okF[closer]] = distF[closer]
+                dist[ok[closer]] = okdist[closer]
                 if return_points:
-                    points[okF[closer]] = res[2][closer]
+                    points[ok[closer]] = okpts[0][closer]
 
         if return_points:
             return dist, points

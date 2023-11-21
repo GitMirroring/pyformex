@@ -237,11 +237,11 @@ def run_pytest(modules):
         print("Can not import pytest")
         pass
 
-    #warnings.filterwarnings("always", category=DeprecationWarning)
-    #warnings.filterwarnings("always", category=PendingDeprecationWarning)
+    # warnings.filterwarnings("always", category=DeprecationWarning)
+    # warnings.filterwarnings("always", category=PendingDeprecationWarning)
 
     testpath = pf.cfg['testdir']
-    #print(f"TESTPATH={testpath}")
+    # print(f"TESTPATH={testpath}")
     args = ['--maxfail=10', '-W', 'always::DeprecationWarning']
     if not modules:
         pytest.main(args + [testpath])

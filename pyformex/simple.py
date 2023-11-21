@@ -177,7 +177,7 @@ def grid1(npts):
         the x-axis at equal distance 1. The first point is at the
         origin, the last point is at x=npts-1.
     """
-    return Coords(np.arange(npts).reshape(-1,1))
+    return Coords(np.arange(npts).reshape(-1, 1))
 
 
 def point(x=0., y=0., z=0.):

@@ -62,7 +62,7 @@ def run_docmodule(module):
     out = py2rst.do_module(module)
     refdir = pf.cfg['sphinxdir'] / 'ref'
     if refdir.exists():
-        outfile =  refdir / module + '.rst'
+        outfile = refdir / module + '.rst'
         outfile.write_text(out)
         print(f"Wrote {outfile}")
     else:
@@ -461,7 +461,7 @@ def run(args=[]):  # noqa: C901
         from pyformex import software
         print(whereami())
         override_config('bindings', 'gui/bindings')
-        from pyformex import gui  # needed to get the correct bindings
+        from pyformex import gui  # noqa: F401 (to get correct bindings)
         print("Detecting installed helper software")
         print(software.reportSoftware())
         ret = True
@@ -666,7 +666,7 @@ def run(args=[]):  # noqa: C901
             # Save the preferences that have changed
             pf.debug("Saving preferences", pf.DEBUG.INFO)
             if not savePreferences():
-               print("!!! Preferences could not be saved !!!")
+                print("!!! Preferences could not be saved !!!")
 
     if pf.options.interactive:
         # Go into console interactive mode
@@ -681,7 +681,7 @@ def run(args=[]):  # noqa: C901
     pf.debug("Running (nongui) exit functions", pf.DEBUG.INFO)
     for func in pf.on_exit:
         func()
-    #pf.logger.info(f"{pf.fullVersion()} exit with status {res}")
+    # pf.logger.info(f"{pf.fullVersion()} exit with status {res}")
     pf.debug(f"Exiting main with code {res}", pf.DEBUG.INFO)
     return res
 

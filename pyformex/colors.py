@@ -57,7 +57,6 @@ RGB values in 0..1 range and luminance.
 
 import numpy as np
 
-import pyformex as pf
 import pyformex.arraytools as at
 
 
@@ -74,6 +73,7 @@ def loadX11Colors(filename):
                 X11_colors[name] = tuple(int(i) for i in s[:3])
             except Exception:
                 pass
+
 
 loadX11Colors("/etc/X11/rgb.txt")
 
@@ -398,7 +398,7 @@ Palette = {
     'default': palette,
     'dark': [c for c in palette if luminance(c) < 0.5],
     'light': [c for c in palette if luminance(c) > 0.5],
-    }
+}
 
 
 # End

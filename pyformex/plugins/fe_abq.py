@@ -3202,7 +3202,7 @@ Script: %s
                         nels = len(els)
 
                         if nels > 0:
-                            if not(group_by_eset or group_by_group) and not(subsets):
+                            if not (group_by_eset or group_by_group) and not subsets:
                                 pf.verbose(2, "Writing %s elements from set %s"
                                       % (nels, setname))
                                 writeElems(fil, els, p.eltype, name=setname,

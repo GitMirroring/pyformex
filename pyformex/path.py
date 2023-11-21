@@ -1144,7 +1144,7 @@ class Path(str):
                 if not re.fullmatch(pat, entry.name):
                     ok = False
             if ok:
-                yield(entry)
+                yield entry
 
     def iterdir(self, *args, **kargs):
         """Yield Path objects of the directory contents.

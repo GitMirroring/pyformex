@@ -88,6 +88,6 @@ if len(sys.argv) > 1:
 if __name__ == "__main__":
     from pyformex import main
     res = main.run(sys.argv[2:])
-    #sys.exit(res)
+    # sys.exit(res)
 
 # End
