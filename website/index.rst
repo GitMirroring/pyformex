@@ -43,7 +43,6 @@
    documentation <http://www.nongnu.org/pyformex/doc/index.html>
    gallery
    support
-   links
 
 .. index:: About
 
@@ -67,8 +66,10 @@ About
 
 Overview
 ========
-.. warning:: All versions prior to 2.0 are now deprecated and no longer
-   supported. As of pyFormex 2.0, Python2.x is no longer supported.
+.. warning:: pyFormex 3.4 is now the recommended version for all users and
+	     the only fully supported version. Limited bugfixes to the
+	     2.6 version may be provided for who needs to stay on the
+	     2.x line.
 
 .. raw:: html
 
@@ -81,21 +82,17 @@ Overview
 
       <p class="biglink"><a class="biglink" href="http://savannah.nongnu.org/projects/pyformex/">Project page</a><br/><span class="linkdescr">where the development takes place</span></p>
 
-      <p class="biglink"><a class="biglink" href="links.html">Links</a><br/><span class="linkdescr">to providers, users and just friends</span></p>
-
     </td><td width="50%">
 
   <p class="biglink"><span class="biglink">Documentation: </span>
-  <a class="biglink" href="doc-0.9/index.html">0.9</a> |
-  <a class="biglink" href="doc-1.0/index.html">1.0</a> |
+  <a class="biglink" href="doc-3.0/index.html">3.4</a> |
   <a class="biglink" href="doc-2.0/index.html">2.0</a> |
-  <a class="biglink" href="doc-3.0/index.html">3.0</a>
+  <a class="biglink" href="doc-1.0/index.html">1.0.7</a> |
+  <a class="biglink" href="doc-0.9/index.html">0.9.1</a>
   <br/><span class="linkdescr">learn all about pyFormex</span></p>
 
   <p class="biglink"><span class="biglink">Install: </span>
-  <a class="biglink" href="doc-0.9/install.html">0.9</a> |
-  <a class="biglink" href="doc-1.0/install.html">1.0</a> |
-  <a class="biglink" href="doc-2.0/install.html">2.0</a>
+  <a class="biglink" href="doc-3.0/install.html">3.4</a>
   <br/><span class="linkdescr">discover the many ways to install</span></p>
 
       <p class="biglink"><a class="biglink" href="support.html">Support</a><br/><span class="linkdescr">everyone at times needs help with something</span></p>

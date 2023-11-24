@@ -56,6 +56,7 @@
 .. _`Releases`: https://download.savannah.gnu.org/releases/pyformex/
 .. _`latest`: https://download.savannah.gnu.org/releases/pyformex/pyformex-latest.tar.gz
 .. _`Development repository`: https://gitlab.com/bverheg/pyformex
+.. _`Issue tracker`: https://gitlab.com/bverheg/pyformex/-/issues
 
 .. _`Python`: https://python.org
 .. _`Python documentation`: https://python.org/doc

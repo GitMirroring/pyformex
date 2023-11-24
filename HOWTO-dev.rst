@@ -229,7 +229,8 @@ Start by making an official release number::
   - stashing them away (the changes will then NOT be in the tarball)
   - quit the procedure (not creating a tarball)
 
-- Create an entry in ReleaseNotes with the most important changes.
+- Create an entry in Release --all
+  Notes with the most important changes.
 
 - Commit the changes to the branch, push the branch::
 
@@ -1027,7 +1028,7 @@ Look at the result under the _build subdirectory. Some links (notably to
 the documentation) will not work from the local files.
 If the result is ok, it can be published as follows::
 
-  make pubdoc
+  make pub
 
 This moves the resulting files to the `www` subdirectory, which is a
 cvs mirror of the website. Upload the files just as for the documentation::
