@@ -40,7 +40,7 @@ import logging
 import logging.config
 
 __prog__ = "pyformex"
-__version__ = "3.4"
+__version__ = "3.5.dev0"
 __revision__ = __version__
 __branch__ = "master"
 Copyright = 'Copyright (C) 2004-2023 Benedict Verhegghe'
@@ -89,9 +89,9 @@ class ImplementationError(FatalError):
 
 # intended Python version
 # We support 3.8+ only, because we use self documenting f-strings
-_minimal_version = 0x03080000
-_target_version = 0x030B0000
-_numpy_version = '>=1.16'
+_minimal_version = 0x03080000  
+_target_version = 0x030B0000  
+_numpy_version = '>=1.16'   
 
 def major(v):
     """Return the major component of version"""

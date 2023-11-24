@@ -41,7 +41,7 @@
 
 /****************** LIBRARY VERSION AND DOCSTRING *******************/
 
-static char *__version__ = "3.4";
+static char *__version__ = "3.5.dev0";
 static char *__doc__ = "Accelerated NURBS functions\n\
 \n\
 This module provides compiled C versions of the pyFormex low level\n\
