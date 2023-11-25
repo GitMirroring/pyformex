@@ -138,7 +138,7 @@ def saneColor(color=None):
         # Looks like we have a sane color array
         return color.astype(np.float32)
 
-    print(f"Invalid color array shape: color.shape")
+    print(f"Invalid color array shape: {color.shape}")
     return None
 
 
@@ -227,9 +227,8 @@ def saneColorSet(color=None, colormap=None, *, shape=(1,)):
     if at.isInt(shape):  # make sure we get a tuple
         shape = (shape, )
     color = np.asarray(color)
-    pf.debug(
-        f"SANECOLORSET: color {color.shape}, {color.dtype} to shape {shape}",
-        pf.DEBUG.DRAW)
+    if pf.debugon(pf.DEBUG.DRAW):
+        print(f"SANECOLORSET: color {color.shape}, {color.dtype} to shape {shape}")
 
     if color.dtype.kind in 'iu':
         # color index
@@ -237,9 +236,7 @@ def saneColorSet(color=None, colormap=None, *, shape=(1,)):
         if colormap is None:
             # we need a color map: use the default
             colormap = pf.canvas.settings.colormap
-        #print(f"{colormap.shape=}")
         colormap = saneColor(colormap)
-        #print(f"{colormap.shape=}")
         ncolors = color.max() + 1
         colormap = at.resizeArray(colormap, (ncolors, colormap.shape[1]))
         if color.ndim == 0:
@@ -249,30 +246,21 @@ def saneColorSet(color=None, colormap=None, *, shape=(1,)):
             # a single color index is also converted to a single color
             color, colormap = colormap[color.flat[0]], None
         else:
-            #print(f"Before resize: {color.shape}")
             while color.ndim < 2:
                 color = at.addAxis(color, 1)
-            #return color.shape, shape
             color = at.resizeArray(color, shape)
-            #print(f"After resize: {color.shape}")
     else:
         # direct color
         color = saneColor(color)
         colormap = None
         shape += (3,)
         if color.ndim > 1:
-            #print(f"Before resize: {color.shape}")
             while color.ndim < len(shape):
                 color = at.addAxis(color, 1)
-            #return color.shape, shape
             color = at.resizeArray(color, shape)
-            #print(f"After resize: {color.shape}")
-    # else:
-    #     print(color)
-    #     raise ValueError("Invalid color input")
-    #return color.ndim, color.shape, color.dtype
 
-    pf.debug("SANECOLORSET RESULT: %s" % str(color.shape), pf.DEBUG.DRAW)
+    if pf.debugon(pf.DEBUG.DRAW):
+        print(f"SANECOLORSET RESULT: {color.shape}")
     return color, colormap
 
 

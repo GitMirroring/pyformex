@@ -34,7 +34,7 @@ modify the rendered scene.
 import pyformex as pf
 from .actors import Actor
 from pyformex import colors
-from pyformex.gui.widgets import _T, _G, _I, Dialog
+from pyformex.gui.widgets import _T, _I, Dialog
 
 
 def objectDialog(obj=None, unlike='object_', **kargs):
@@ -52,33 +52,39 @@ def objectDialog(obj=None, unlike='object_', **kargs):
         key = field.text()
         val = field.value()
         if key in ['objectColor', 'objectBkColor']:
-            #print("VALUE %s" % val)
             val = colors.GLcolor(val)
-        print("%s: %s = %s" % (actor.name, key, val))
+        print(f"{actor.name}: {key} = {val}")
         setattr(actor, key, val)
         pf.canvas.update()
 
     def objectItems(obj):
         if not isinstance(obj, Actor):
-           return []
+            return []
 
         items = [
-#            _I('name', obj.name),
+            # _I('name', obj.name),
             _I('visible', True, func=set_attr, data=obj),
             _I('opak', obj.opak, func=set_attr, data=obj),
-            ]
+        ]
 
         if 'objectColor' in obj:
-            items.append(_I('objectColor', obj.objectColor, itemtype='color',min=0.0, max=100.0, scale=0.01, func=set_attr, data=obj))
+            items.append(_I('objectColor', obj.objectColor, itemtype='color',
+                            min=0.0, max=100.0, scale=0.01, func=set_attr,
+                            data=obj))
         if 'objectBkColor' in obj:
-            items.append(_I('objectBkColor', obj.objectBkColor, itemtype='color', min=0.0, max=100.0, scale=0.01, func=set_attr, data=obj))
+            items.append(_I('objectBkColor', obj.objectBkColor, itemtype='color',
+                            min=0.0, max=100.0, scale=0.01, func=set_attr,
+                            data=obj))
         if 'alpha' in obj:
-            items.append(_I('alpha', obj.alpha, itemtype='fslider', min=0.0, max=1.0, scale=0.01, func=set_attr, data=obj))
+            items.append(_I('alpha', obj.alpha, itemtype='fslider', min=0.0,
+                            max=1.0, scale=0.01, func=set_attr, data=obj))
         if 'bkalpha' in obj:
-            items.append(_I('bkalpha', obj.bkalpha, itemtype='fslider', min=0.0, max=1.0, scale=0.01, func=set_attr, data=obj))
+            items.append(_I('bkalpha', obj.bkalpha, itemtype='fslider', min=0.0,
+                            max=1.0, scale=0.01, func=set_attr, data=obj))
         if 'pointsize' in obj:
-            items.append(_I('pointsize', obj.marksize, itemtype='fslider', min=0.0, max=100.0, scale=0.1, func=set_attr, data=obj))
-
+            items.append(_I('pointsize', obj.marksize, itemtype='fslider',
+                            min=0.0, max=100.0, scale=0.1, func=set_attr,
+                            data=obj))
         return items
 
     # process obj
@@ -96,7 +102,7 @@ def objectDialog(obj=None, unlike='object_', **kargs):
             obj = [o for o in obj if not o.name.startswith(unlike)]
         items = [
             _T(o.name, objectItems(o)) for o in obj
-            ]
+        ]
 
     if items:
         return Dialog(items, caption='Object Render Dialog', **kargs)

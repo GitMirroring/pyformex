@@ -35,12 +35,11 @@ and its data onto the graphics system.
 (C) 2013 Benedict Verhegghe and the pyFormex project.
 
 """
-
 import pyformex as pf
 from pyformex.software import SaneVersion
 from pyformex.gui import qtgl
 from . import gl
-from .gl import GL, shaders
+GL = gl.GL
 
 
 def defaultShaders():
@@ -52,10 +51,10 @@ def defaultShaders():
     vmajor, vminor = version.split('.')[:2]
     fmt = qtgl.getOpenGLFormat()
     major, minor = fmt.majorVersion(), fmt.minorVersion()
-    availversion = "%s.%s" % (vmajor, vminor)
-    activeversion = "%s.%s" % (major, minor)
-    pf.debug("Vendor: %s; Renderer: %s; Available version: %s; Active version %s" % (vendor, renderer, availversion, activeversion), pf.DEBUG.OPENGL)
-    #shortversion = "%s.%s" % (major,minor)
+    availversion = f"{vmajor}.{vminor}"
+    activeversion = f"{major}.{minor}"
+    if pf.debugon(pf.DEBUG.OPENGL):
+        print(f"{vendor=}; {renderer=}; {availversion=}; {activeversion=}")
     # Default shaders
     dirname = pf.pyformexdir / 'glsl'
     vertexshader = str(dirname / "vertex_shader")
@@ -67,10 +66,11 @@ def defaultShaders():
 
         # Default shaders for some hardware
 
-        pf.debug("Selecting best default shader", pf.DEBUG.OPENGL)
+        if pf.debugon(pf.DEBUG.OPENGL):
+            print("Selecting best default shader")
 
-        #if 'Mesa' in renderer or 'Mesa' in version:
-        #    pf.options.shader = 'mesa'
+        # if 'Mesa' in renderer or 'Mesa' in version:
+        #     pf.options.shader = 'mesa'
 
         # For Radeon, select 330 if available
         if 'Radeon' in renderer and SaneVersion(availversion) >= SaneVersion('3.3'):
@@ -78,11 +78,13 @@ def defaultShaders():
 
 
     if pf.options.shader:
-        vertexshader += '_%s' % pf.options.shader
-        fragmentshader += '_%s' % pf.options.shader
+        optionstag = f"_{pf.options.shader}"
+        vertexshader += optionstag
+        fragmentshader += optionstag
     vertexshader += '.c'
     fragmentshader += '.c'
-    pf.debug(f"Using shaders {vertexshader} and {fragmentshader}", pf.DEBUG.OPENGL)
+    if pf.debugon(pf.DEBUG.OPENGL):
+        print(f"Using shaders {vertexshader} and {fragmentshader}")
     return vertexshader, fragmentshader
 
 
@@ -104,13 +106,13 @@ class Shader():
 
     # Default attributes and uniforms
     attributes = [
-    'pickColor',
-    'vertexCoords',
-    'vertexNormal',
-    'vertexColor',
-    'vertexTexturePos',
-    'vertexScalar',
-    'vertexOffset',
+        'pickColor',
+        'vertexCoords',
+        'vertexNormal',
+        'vertexColor',
+        'vertexTexturePos',
+        'vertexScalar',
+        'vertexOffset',
     ]
 
     # int and bool uniforms
@@ -125,7 +127,7 @@ class Shader():
         'drawface',
         'lighting',
         'nlights',
-        ]
+    ]
 
     uniforms_float = [
         'pointsize',
@@ -135,7 +137,7 @@ class Shader():
         'shininess',
         'alpha',
         'bkalpha',
-        ]
+    ]
 
     uniforms_vec3 = [
         'objectColor',
@@ -148,7 +150,7 @@ class Shader():
         'highlightColor',
     ]
 
-    uniforms = uniforms_int + uniforms_float +  uniforms_vec3 + [
+    uniforms = uniforms_int + uniforms_float + uniforms_vec3 + [
         'modelview',
         'projection',
         'modelviewprojection',
@@ -156,17 +158,20 @@ class Shader():
         'picking',
     ]
 
-    def __init__(self, canvas, vshader=None, fshader=None, attributes=None, uniforms=None):
+    def __init__(self, canvas, vshader=None, fshader=None, attributes=None,
+                 uniforms=None):
         _vertexshader, _fragmentshader = defaultShaders()
         if vshader is None:
             vshader = _vertexshader
-        pf.debug("Using vertex shader %s" % vshader, pf.DEBUG.OPENGL)
+        if pf.debugon(pf.DEBUG.OPENGL):
+            print(f"Using vertex shader {vshader}")
         with open(vshader) as f:
             VertexShader = f.read()
 
         if fshader is None:
             fshader = _fragmentshader
-        pf.debug("Using fragment shader %s" % fshader, pf.DEBUG.OPENGL)
+        if pf.debugon(pf.DEBUG.OPENGL):
+            print(f"Using fragment shader {fshader}")
         with open(fshader) as f:
             FragmentShader = f.read()
 
@@ -176,13 +181,13 @@ class Shader():
         if uniforms is None:
             uniforms = Shader.uniforms
 
-        vertex_shader = shaders.compileShader(VertexShader, GL.GL_VERTEX_SHADER)
-        fragment_shader = shaders.compileShader(FragmentShader, GL.GL_FRAGMENT_SHADER)
-        self.shader = shaders.compileProgram(vertex_shader, fragment_shader)
+        vertex_shader = gl.shaders.compileShader(VertexShader, GL.GL_VERTEX_SHADER)
+        fragment_shader = gl.shaders.compileShader(FragmentShader, GL.GL_FRAGMENT_SHADER)
+        self.shader = gl.shaders.compileProgram(vertex_shader, fragment_shader)
 
         self.attribute = self.locations(GL.glGetAttribLocation, attributes)
         self.uniform = self.locations(GL.glGetUniformLocation, uniforms)
-        #self.picking = 0  # Default render mode
+        # self.picking = 0  # Default render mode
 
 
     def locations(self, func, keys):
@@ -232,13 +237,13 @@ class Shader():
 
     def bind(self, picking=False):
         """Bind the shader program"""
-        shaders.glUseProgram(self.shader)
+        gl.shaders.glUseProgram(self.shader)
         self.uniformInt('picking', picking)
 
 
     def unbind(self):
         """Unbind the shader program"""
-        shaders.glUseProgram(0)
+        gl.shaders.glUseProgram(0)
 
 
     def loadUniforms(self, D):
@@ -249,10 +254,10 @@ class Shader():
         int, float, or vec3.
         """
         for attribs, func in [
-            (self.uniforms_int, self.uniformInt),
-            (self.uniforms_float, self.uniformFloat),
-            (self.uniforms_vec3, self.uniformVec3),
-            ]:
+                (self.uniforms_int, self.uniformInt),
+                (self.uniforms_float, self.uniformFloat),
+                (self.uniforms_vec3, self.uniformVec3),
+        ]:
             for a in attribs:
                 v = D[a]
                 if v is not None:
@@ -262,7 +267,7 @@ class Shader():
     def __del__(self):
         """Delete a shader instance.
 
-        This will unbinf the shader program before deleting it.
+        This will unbind the shader program before deleting it.
         """
         self.unbind()
 

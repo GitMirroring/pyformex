@@ -27,7 +27,6 @@
 """OpenGL 3D scene.
 
 """
-
 import numpy as np
 
 from pyformex import arraytools as at
@@ -78,7 +77,7 @@ class ItemList(list):
 #            #
 #            try:
 #            except Exception:
-#                print("Could not remove object of type %s from list" % type(a))
+#                print(f"Could not remove object of type {type(a)} from list")
 #                ids = [id(i) for i in self]
 #                try:
 #                    ind = ids.index(id(a))
@@ -154,7 +153,7 @@ class Scene():
             2: self.decorations,
             -2: self.decorations,
             3: self.backgrounds,
-            }
+        }
         self._bbox = None
 
 
@@ -325,7 +324,7 @@ def sane_bbox(bb):
     try:
         bb = np.nan_to_num(bb)
     except Exception as e:
-        print("Invalid Bbox: %s" % bb)
+        print(f"Invalid Bbox: {bb}")
         raise e
     # make sure bbox size is nonzero in all directions
     sz = bb[1]-bb[0]

@@ -149,10 +149,10 @@ def pick_matrix(x, y, w, h, viewport):
 
     """
     m = Matrix4()
-    m[0, 0] = viewport[2] / w;
-    m[1, 1] = viewport[3] / h;
-    m[3, 0] = (viewport[2] + 2.0 * (viewport[0] - x)) / w;
-    m[3, 1] = (viewport[3] + 2.0 * (viewport[1] - y)) / h;
+    m[0, 0] = viewport[2] / w
+    m[1, 1] = viewport[3] / h
+    m[3, 0] = (viewport[2] + 2.0 * (viewport[0] - x)) / w
+    m[3, 1] = (viewport[3] + 2.0 * (viewport[1] - y)) / h
     return m
 
 
@@ -234,10 +234,13 @@ class Camera():
     :meth:`loadProjection` method, which will test the flags to see whether
     the corresponding matrix needs a rebuild.
 
-    The default camera is at distance 1.0 of the center point [0.,0.,0.] and
-    looking in the -z direction.
+    The default camera is positioned at (0.,0.,1.) looking along the -z
+    axis in the direction of the point (0.,0.,0.) and with the upvector
+    in the direction of the y-axis.
     Near and far clipping planes are by default set to 0.1, resp 10 times
     the camera distance.
+
+
 
     Properties:
 
@@ -251,47 +254,58 @@ class Camera():
     #    For operations in other modes, an explicit switch before the operations
     #    and afterwards back to Modelview should be performed.
 
-# With a traditional camera, there were two ways to zoom in (move the object closer to the viewer):
-# - bring the camera closer to the object (Camera.dolly)
-# - change the focal distance of the lens (Camera.zoom)
-# Likewise, there were two ways to pan left (move the object left as seen by the viewer):
-# - move the camera to the right (Camera.truck)
-# - rotate the camera to the right (Camera.pan)
+    # With a traditional camera, there were two ways to zoom in (move the object
+    # closer to the viewer):
+    # - bring the camera closer to the object (Camera.dolly)
+    # - change the focal distance of the lens (Camera.zoom)
+    # Likewise, there were two ways to pan left (move the object left as seen
+    # by the viewer):
+    # - move the camera to the right (Camera.truck)
+    # - rotate the camera to the right (Camera.pan)
+    # All these function change the perspective of the view.
 
-# All these function change the perspective of the view.
+    # With a digital camera, there is another way of doing it. Since the image
+    # is captured on a sensor and stored in memory, it can be transformed before
+    # showing it to the viewer. Thus, we can also zoom in by:
+    # - mapping a smaller image area to the viewport (Camera.zoomArea)
+    # and we can also pan left by
+    # - moving the viewport to the on the image (Camera.transArea)
+    # These functions do not change the image, only the part that is shown
+    # to the user.
 
-# With a digital camera, there is another way of doing it. Since the image is captured on a sensor and stored in memory, it can be transformed before showing it to the viewer.
-# Thus, we can zoom in by:
-# - mapping a smaller image area to the viewport (Camera.zoomArea)
-# and we can pan left by
-# - moving the viewport to the on the image (Camera.transArea)
+    # When I implemented the *Area functions, I found that I found that the
+    # digital zoom and pan is precisely what one wants in most cases.
+    # I use zoom in/out mostly to enlarge the image or to fit more on the
+    # viewport. And I pan usually to move (some part of) the image more
+    # centrally on the sceen. But I agree that the classical zoom/pan functions
+    # may occasionally be more appropriate and should work also.
 
-# These functions do not change the image, only the part that is shown to the user.
+    # For zoom, this is the case (these are default settings):
+    # - zooming with mouse wheel does a digital zoom
+    # - zooming with the -/+ toolbar buttons does a lens zoom.
+    # - zooming with the right mouse button pressed does a digital zoom when
+    #   moving horizontally and a lens zoom when moving vertically (You can
+    #   actually just change the perspective while keeping the object size,
+    #   by moving the mouse diagonally right-down or left up).
 
-# When I implemented the *Area functions, I found that I found that the digital zoom and pan is precisely what one wants in most cases. I use zoom in/out mostly to enlarge the image or to fit more on the viewport.
-# And I pan usually to move (some part of) the image more centrally on the sceen. But I agree that the classical zoom/pan functions may occasionally be more appropriate and should work also.
-
-# For zoom, this the case (these are default settings):
-# - zooming with mouse wheel does a digital zoom
-# - zooming with the -/+ toolbar buttons does a lens zoom.
-# - zooming with the right mouse button pressed does a digital zoom when moving horizontally and a lens zoom when moving vertically (You can actually just change the perspective while keeping the object size, by moving the mouse diagonally right-down or left up).
-
-# For pan, this is currently broken (I noticed the 'broken' comment in the Camera source, and some commented out functions). I guess the panning with perspective change was never missed so much, as it took quite some years before someone noticed it. And clearly I forgot about it being broken. But if I have some time left, maybe someday I will fix it.
-# Maybe we should do like for zoom: connect the toolbar buttons with camera panning (translate or rotate?) and bind them also to moving the mouse with the middle button pressed plus some modifier keys (CTRL+ALT?). Notice however that with transArea, the image nicely follows the mouse movement. That won't be the case with camera panning.
-
+    # For pan, this is currently broken (I noticed the 'broken' comment in the
+    # Camera source, and some commented out functions). I guess the panning with
+    # perspective change was never missed so much, as it took quite some years
+    # before someone noticed it. And clearly I forgot about it being broken.
+    # But if I have some time left, maybe someday I will fix it.
+    # Maybe we should do like for zoom: connect the toolbar buttons with camera
+    # panning (translate or rotate?) and bind them also to moving the mouse with
+    # the middle button pressed plus some modifier keys (CTRL+ALT?).
+    # Notice however that with transArea, the image nicely follows the mouse
+    # movement. That won't be the case with camera panning.
 
     def __init__(self, focus=(0., 0., 0.), angles=(0., 0., 0.), dist=1.,
                  fovy=45., aspect=4./3., clip=(0.01, 100.), perspective=True,
                  area=(0., 0., 1., 1.),
                  lockedview=False, lockedlens=False, locked=False,
                  keep_aspect=True, tracking=False,
-    ):
-        """Create a new camera.
-
-        The default camera is positioned at (0.,0.,1.) looking along the -z
-        axis in the direction of the point (0.,0.,0.) and with the upvector
-        in the direction of the y-axis.
-        """
+                 ):
+        """Initialize the camera"""
         self.lockedlens = lockedlens or locked
         self.lockedview = lockedview or locked
         self.focus = focus
@@ -333,7 +347,7 @@ class Camera():
             'lockedlens': self.lockedlens,
             'tracking': self.tracking,
             'keep_aspect': self.keep_aspect,
-            }
+        }
 
 
     @property
@@ -519,8 +533,8 @@ class Camera():
             if angles is None:
                 return
             if isinstance(angles, str):
-                raise ValueError("Invalid value for camera angles: %s" % angles)
-                #angles = view_angles.get(angles)
+                raise ValueError(f"Invalid value for camera {angles=}")
+                # angles = view_angles.get(angles)
             if axes is None:
                 axes = ((0., -1., 0.), (1., 0., 0.), (0., 0., -1.))
             self.setModelview(angles=list(zip(angles, axes))[::-1])
@@ -550,11 +564,9 @@ class Camera():
             self.lockedview = bool(view)
         if lens is not None:
             self.lockedlens = bool(lens)
-        #print(f"Camera locks: {self.lockedview}, {self.lockedlens}")
 
     def unlock(self):
         self.lock(False, False)
-        #print(f"Camera locks: {self.lockedview}, {self.lockedlens}")
 
     def lockview(self, onoff=True):
         self.lock(view=True, lens=None)
@@ -562,20 +574,20 @@ class Camera():
 
     def report(self):
         """Return a report of the current camera settings."""
-        return """Camera Settings:
-  Eye: %s
-  Focus: %s
-  Distance: %s
-  Angles: %s
-  Axis: %s
-  UpVector: %s
+        return f"""Camera Settings:
+  Eye: {self.eye}
+  Focus: {self.focus}
+  Distance: {self.dist}
+  Angles: {self.angles}
+  Axis: {self.axis}
+  UpVector: {self.upvector}
   Rotation Matrix:
-  %s
-  Field of View y: %s
-  Aspect Ratio: %s
-  Area: %s, %s
-  Near/Far Clip: %s, %s
-""" % (self.eye, self.focus, self.dist, self.angles, self.axis, self.upvector, self.rot, self.fovy, self.aspect, self.area[0], self.area[1], self.near, self.far)
+  {self.rot}
+  Field of View y: {self.fovy}
+  Aspect Ratio: {self.aspect}
+  Area: {self.area}
+  Near/Far Clip: {self.near}, {self.far}
+"""
 
 
     def dolly(self, val):
@@ -607,9 +619,10 @@ class Camera():
         if not self.lockedview:
             if axis==0 or axis ==1:
                 pos = self.eye
+                # eye -> spherical
                 self.eye[axis] = (self.eye[axis] + val) % 360
                 print(self.report())
-                self.focus = diff(pos, sphericalToCartesian(self.eye))
+                self.focus = pos - self.eye.toCartesian()
                 print(self.report())
             elif axis==2:
                 print(self.report())
@@ -638,28 +651,29 @@ class Camera():
         vector. This has the effect of moving the scene in opposite direction.
         """
         if not self.lockedview:
-            #x, y, z = self.ctr
+            # x, y, z = self.ctr
             print(f"MOVING CAMERA OVER {dx}, {dy}, {dz}")
             self.focus += [dx, dy, dz]
             self.viewChanged = True
 
-##    def truck(self,dx,dy,dz):
-##        """Move the camera translation vector in local coordinates.
+    # def truck(self,dx,dy,dz):
+    #     """Move the camera translation vector in local coordinates.
 
-##        This has the effect of moving the scene in opposite direction.
-##        Positive coordinates mean:
-##          first  coordinate : truck right,
-##          second coordinate : pedestal up,
-##          third  coordinate : dolly out.
-##        """
-##        #pos = self.eye
-##        ang = self.getAngles()
-##        tr = [dx,dy,dz]
-##        for i in [1,0,2]:
-##            r = rotationMatrix(i,ang[i])
-##            tr = multiply(tr, r)
-##        self.move(*tr)
-##        self.viewChanged = True
+    #     This has the effect of moving the scene in opposite direction.
+    #     Positive coordinates mean:
+
+    #     - first  coordinate : truck right,
+    #     - second coordinate : pedestal up,
+    #     - third  coordinate : dolly out.
+    #     """
+    #     #pos = self.eye
+    #     ang = self.getAngles()
+    #     tr = [dx,dy,dz]
+    #     for i in [1,0,2]:
+    #         r = rotationMatrix(i,ang[i])
+    #         tr = multiply(tr, r)
+    #     self.move(*tr)
+    #     self.viewChanged = True
 
 
     # TODO
@@ -694,7 +708,8 @@ class Camera():
         self.setArea(0., 0., 1., 1., False)
 
 
-    def setArea(self, hmin, vmin, hmax, vmax, relative=True, focus=False, center=False, clip=True):
+    def setArea(self, hmin, vmin, hmax, vmax, relative=True, focus=False,
+                center=False, clip=True):
         """Set the viewable area of the camera.
 
         Note: Use relative=False and clip=False if you want to set the zoom
@@ -720,7 +735,7 @@ class Camera():
                     mean = np.zeros(2)
                 area[0] = mean-diff
                 area[1] = mean+diff
-                #print("RELATIVE AREA %s" % (area))
+                # print("RELATIVE AREA {area}")
                 area = (1.-area) * self.area[0] + area * self.area[1]
 
             if center:
@@ -728,8 +743,8 @@ class Camera():
                 mean = (area[1]+area[0]) * 0.5
                 area += 0.5-mean
 
-            #print("OLD ZOOM AREA %s (aspect %s)" % (self.area,self.aspect))
-            #print("NEW ZOOM AREA %s" % (area))
+            # print("OLD ZOOM {self.area=}, {self.aspect=}")
+            # print("NEW ZOOM {self.area=}")
 
             self.area = area
             self.lensChanged = True
@@ -743,17 +758,17 @@ class Camera():
         Values smaller than 1.0 zoom in, larger values zoom out.
         """
         if val>0:
-            #val = (1.-val) * 0.5
-            #self.setArea(val,val,1.-val,1.-val,focus=focus)
+            # val = (1.-val) * 0.5
+            # self.setArea(val,val,1.-val,1.-val,focus=focus)
             if area is None:
                 area = self.area
-            #print("ZOOM AREA %s (%s)" % (area.tolist(),val))
+            # print(f"ZOOM AREA {self.area=}, {val=}")
             mean = (area[1]+area[0]) * 0.5
             diff = (area[1]-area[0]) * 0.5 * val
             area[0] = mean-diff
             area[1] = mean+diff
             self.area = area
-            #print("CAMERA AREA %s" % self.area.tolist())
+            # print(f"CAMERA AREA {self.area}")
             self.lensChanged = True
 
 
@@ -763,7 +778,7 @@ class Camera():
         dx and dy are relative movements in fractions of the
         current area size.
         """
-        #print("TRANSAREA %s,%s" % (dx,dy))
+        # print(f"TRANSAREA {dx}, {dy}")
         area = self.area
         diff = (area[1]-area[0]) * np.array([dx, dy])
         area += diff
@@ -807,7 +822,7 @@ class Camera():
         """Enable/disable coordinate tracking using the camera"""
         if onoff:
             self.tracking = True
-            #self.set3Datrices()
+            # self.set3Datrices()
         else:
             self.tracking = False
 
@@ -1001,7 +1016,6 @@ class Camera():
         if m is None and angles is not None:
             m = Matrix4()
             m.translate([0, 0, -self.dist])
-            #print(list(angles))
             for angle, axis in angles:
                 m.rotate(angle, axis)
             m.translate(-self.focus)
@@ -1068,7 +1082,6 @@ class Camera():
         # This is only correct when glDepthRange(0.0, 1.0)
         # We should not change the depth range
         vp = gl.gl_viewport()
-        #print([[vp[0], vp[1], 0], [vp[2], vp[3], 1]])
         return denormalize(x[:, :3], [[vp[0], vp[1], 0], [vp[2], vp[3], 1]])
 
 
@@ -1131,18 +1144,18 @@ class Camera():
     def project(self, x):
         """Map the world coordinates (x,y,z) to window coordinates."""
         # Modelview transform
-        e = Coords4(x).reshape(-1,4) @ self.modelview
-        #print("EYE COORDINATES:",e)
+        e = Coords4(x).reshape(-1, 4) @ self.modelview
+        # print("EYE COORDINATES:",e)
         w = -e[:, 2]
         # Projection
         x = e @ self.projection
-        #print("CLIP COORDINATES:",x)
+        # print("CLIP COORDINATES:",x)
         # Perspective division
         if self._perspective:
             ## if (w == 0.0):
             ##     return [np.inf,np.inf,np.inf]
             x = x/w
-        #print("NORMALIZED DEVICE COORDINATES:",x)
+        # print("NORMALIZED DEVICE COORDINATES:",x)
         # Map to window
         return self.toWindow(x).reshape(-1, 3)
 
@@ -1150,11 +1163,11 @@ class Camera():
     def unproject(self, x, ndc=False):
         """Map the window coordinates x to object coordinates."""
         m = self.modelview @ self.projection
-        #print("M*P",m)
+        # print("M*P",m)
         m1 = np.linalg.inv(m)
-        #print("M*P -1",m1)
-        x = self.fromWindow(Coords(x).reshape(-1,3))
-        #print("NORMALIZED DEVICE COORDINATES:",x)
+        # print("M*P -1",m1)
+        x = self.fromWindow(Coords(x).reshape(-1, 3))
+        # print("NORMALIZED DEVICE COORDINATES:",x)
         X = (Coords4(x) @ m1).toCoords()
         if ndc:
             return X, x
@@ -1206,7 +1219,7 @@ class Camera():
     ## PZF interface ##
 
     def pzf_dict(self):
-        return { 'kargs:p': self.settings() }
+        return {'kargs:p': self.settings()}
 
 
     ## DEPRECATED ##
@@ -1218,8 +1231,8 @@ class Camera():
         """Save the camera settings to file"""
         from pyformex.pzffile import dict2str
         with open(filename, 'w') as fil:
-             fil.write("#Camera settings saved from pyFormex\n" +
-                       dict2str(self.settings(), 'c') + "\n#End\n")
+            fil.write("#Camera settings saved from pyFormex\n" +
+                      dict2str(self.settings(), 'c') + "\n#End\n")
 
 
     @utils.deprecated('camera_save')
@@ -1227,7 +1240,7 @@ class Camera():
         """Load the camera settings from file"""
         from pyformex.pzffile import str2dict
         with open(filename, 'r') as fil:
-             config = fil.read()
+            config = fil.read()
         self.loadConfig(str2dict(config, 'c'))
 
 # End

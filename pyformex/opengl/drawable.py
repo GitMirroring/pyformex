@@ -158,7 +158,7 @@ class Drawable(Attributes):
         'linewidth', 'pointsize', 'lighting', 'offset', 'vbo', 'nbo', 'ibo',
         'alpha', 'drawface', 'objectColor', 'useObjectColor', 'rgbamode',
         'texture', 'texcoords', 'counts', 'indexptr',
-        ]
+    ]
 
     def __init__(self, parent, **kargs):
         """Create a new drawable."""
@@ -171,7 +171,7 @@ class Drawable(Attributes):
             self.lighting = False
 
         self.prepareColor()
-        #self.prepareNormals()  # The normals are currently always vertex
+        # self.prepareNormals()  # The normals are currently always vertex
         self.prepareIndex()
         if self.texture is not None:
             self.prepareTexture()
@@ -196,7 +196,7 @@ class Drawable(Attributes):
             # we set single highlight color in shader
             # Currently do everything in Formex model
             # And we always need this one
-            ###self.avbo = VBO(self.fcoords)
+            # self.avbo = VBO(self.fcoords)
             self.useObjectColor = 1
             self.objectColor = np.array(colors.red)
 
@@ -222,7 +222,7 @@ class Drawable(Attributes):
                     self.vertexColor = at.growAxis(self.vertexColor, 1,
                                                    fill=self.alpha)
                 self.cbo = VBO(self.vertexColor.astype(float32))
-                #size_report("Created cbo VBO", self.cbo)
+                # size_report("Created cbo VBO", self.cbo)
 
                 # print(f"{self.name=}, {self.useObjectColor=}, {self.objectColor=}")
                 # print(f"{self.vertexColor=}")
@@ -258,9 +258,8 @@ class Drawable(Attributes):
         """Prepare texture and texture coords"""
         if self.useTexture == 1:
             if self.texcoords.ndim == 2:
-                #curshape = self.texcoords.shape
-                self.texcoords = at.multiplex(self.texcoords, self.object.nelems(), axis=-3, warn=False)
-                #print("Multiplexing texture coords: %s -> %s " % (curshape, self.texcoords.shape))
+                self.texcoords = at.multiplex(
+                    self.texcoords, self.object.nelems(), axis=-3, warn=False)
         self.tbo = VBO(self.texcoords.astype(float32))
         self.texture.activate()
 
@@ -276,10 +275,9 @@ class Drawable(Attributes):
                            target=GL.GL_ELEMENT_ARRAY_BUFFER)
 
 
-    def render(self, renderer):
+    def render(self, renderer):  # noqa: C901
         """Render the geometry of this object"""
         if self.offset:
-            pf.debug("POLYGON OFFSET", pf.DEBUG.DRAW)
             GL.glPolygonOffset(1.0, 1.0)
 
         if self.linewidth:
@@ -368,16 +366,16 @@ class Drawable(Attributes):
                 self.glmode, 0, np.asarray(self.vbo.shape[:-1]).prod())
         else:
             if self.counts is not None and self.indexptr is not None:
-               GL.glMultiDrawElements(
+                GL.glMultiDrawElements(
                     self.glmode, self.counts, GL.GL_UNSIGNED_INT,
                     self.indexptr, self.counts.shape[0])
             else:
-                #GL.glDrawElementsui(self.glmode, self.ibo)
+                # GL.glDrawElementsui(self.glmode, self.ibo)
                 # This is more general
                 GL.glDrawElements(
                     self.glmode, self.ibo.data.size,  # not self.ibo.size !
                     # We do not pass the ibo because we already bind it.
-                    GL.GL_UNSIGNED_INT, None) #self.ibo)
+                    GL.GL_UNSIGNED_INT, None)  # self.ibo)
 
         # Cleanup
         if self.ibo:
@@ -452,7 +450,7 @@ class Drawable(Attributes):
                 GL.glDrawElements(
                     self.glmode, self.ibo.data.size,  # not self.ibo.size !
                     # We do not pass the ibo because we already bind it.
-                    GL.GL_UNSIGNED_INT, None) #self.ibo)
+                    GL.GL_UNSIGNED_INT, None)  # self.ibo)
 
         # Cleanup
         if self.ibo:
@@ -623,7 +621,7 @@ class Actor(BaseActor):
 
         try:
             self.eltype = ElementType.get(eltype)
-        except:
+        except Exception:
             self.eltype = eltype
 
         # Store minimal data and remember available data
@@ -657,7 +655,7 @@ class Actor(BaseActor):
         # Currently do everything in Formex model
         # And we always need this one
         self.vbo = VBO(self.fcoords)
-        #print(f"vbo shape is {self.vbo.shape}")
+        # print(f"vbo shape is {self.vbo.shape}")
 
 
     def getType(self):
@@ -708,8 +706,8 @@ class Actor(BaseActor):
             return self.object.vnormals
         if self._normals is None:
             self._normals = gt.polygonNormals(self.fcoords.astype(float32))
-            #print(f"COMPUTED NORMALS for {self.name}: {self._normals.shape}")
-            #print(self._normals)
+            # print(f"COMPUTED NORMALS for {self.name}: {self._normals.shape}")
+            # print(self._normals)
         return self._normals
 
 
@@ -723,8 +721,8 @@ class Actor(BaseActor):
             self._avgnormals = gt.polygonAvgNormals(
                 self.coords, self.elems,
                 atnodes=False, treshold=tol).astype(float32)
-            #print(f"COMPUTED AVGNORMALS for {self.name}: {self._avgnormals.shape}")
-            #print(self._avgnormals)
+            # print(f"COMPUTED AVGNORMALS for {self.name}: {self._avgnormals.shape}")
+            # print(self._avgnormals)
         return self._avgnormals
 
 
@@ -745,7 +743,7 @@ class Actor(BaseActor):
         """
         self.prepareColor()
         for d in self.drawable:
-             d.prepareColor()
+            d.prepareColor()
         pf.canvas.update()
 
 
@@ -760,7 +758,7 @@ class Actor(BaseActor):
         # print(f"OK COLOR: {self.color.shape}, {self.colormap}")
         if self.bkcolor is not None:
             self.bkcolor = self.okColor(self.bkcolor, self.bkcolormap)
-        ##print("ok bkcolor", self.bkcolor)
+        # print("ok bkcolor", self.bkcolor)
         self.useObjectColor = None
         if self.color is not None:
             if self.color.ndim == 1:
@@ -784,7 +782,7 @@ class Actor(BaseActor):
         Since the attributes may be dependent on the rendering mode,
         this method is called on each mode change.
         """
-        #print(f"PREPARE {self.name}")
+        # print(f"PREPARE {self.name}")
         self.prepareColor()
         self.setAlpha(self.alpha, self.bkalpha)
         self.setTexture(self.texture, self.texcoords, self.texmode)
@@ -798,10 +796,7 @@ class Actor(BaseActor):
 
     def changeMode(self, canvas):
         """Modify the actor according to the specified mode"""
-        #print("CHANGEMODE")
-        #pf.debug("GEOMACTOR.changeMode", pf.DEBUG.DRAW)
         self.drawable = []
-        #print(f"NDIM {self.ndim}")
         if self.ndim >= 2:
             self._prepareNormals(canvas)
             if self.mode:
@@ -817,18 +812,19 @@ class Actor(BaseActor):
                 self._addFaces()
                 # Overlay the black edges (or not)
                 if rendermode.endswith('wire'):
-                    #print("ADDWIRES")
+                    # print("ADDWIRES")
                     self._addWires(self.edges)
         else:
             # Lines or points
-            #print("FACES", self.faces)
+            # print("FACES", self.faces)
             self._addLinesPoints(self.faces)
 
         #### CHILDREN ####
         for child in self.children:
             child.changeMode(canvas)
 
-        pf.debug("GEOMACTOR.changeMode create %s drawables" % len(self.drawable), pf.DEBUG.DRAW)
+        if pf.debugon(pf.DEBUG.DRAW):
+            print(f"GEOMACTOR.changeMode create {len(self.drawable)} drawables")
 
 
     def _prepareNormals(self, canvas):
@@ -837,14 +833,13 @@ class Actor(BaseActor):
         The normals buffer object depends on the renderer settings:
         lighting, avgnormals
         """
-        #if renderer.canvas.settings.lighting:
+        # if renderer.canvas.settings.lighting:
         if True:
             if canvas.settings.avgnormals:
                 normals = self.b_avgnormals
             else:
                 normals = self.b_normals
             # Normals are always full fcoords size
-            #print("SIZE OF NORMALS: %s; COORDS: %s" % (normals.size,self.fcoords.size))
             self.nbo = VBO(normals)
 
 
@@ -892,7 +887,7 @@ class Actor(BaseActor):
             if elems is None:
                 # draw without index buffer (points, lines, triangles in order)
                 nplex = self.eltype.nplex
-                res = { 'glmode': glObjType(nplex) }
+                res = {'glmode': glObjType(nplex)}
             else:
                 nelems, nplex = elems.shape
                 if nplex <= 3:
@@ -909,7 +904,7 @@ class Actor(BaseActor):
                         'counts': np.full((nelems,), nplex, dtype=np.int32),
                         'indexptr': np.arange(0, 4*nelems*nplex, 4*nplex,
                                               dtype=np.int32),
-                        }
+                    }
         elif self.eltype == 'polygon':
             # draw Polygons
             obj = self.object
@@ -918,10 +913,10 @@ class Actor(BaseActor):
                 'glmode': GL.GL_TRIANGLE_FAN,
                 'counts': obj.elems.lengths.astype(int32),
                 'indexptr': (4 * obj.elems.ind[:-1]).astype(int32),
-                }
+            }
         else:
             raise pf.ImplementationError("This shouldn't happen")
-        #print(f"FACES MULTIPLEX {self.multiplex}")
+        # print(f"FACES MULTIPLEX {self.multiplex}")
         return res
 
 
@@ -935,7 +930,7 @@ class Actor(BaseActor):
             if elems is None:
                 # draw without index buffer (points, lines, triangles in order)
                 nplex = self.eltype.nplex
-                res = { 'glmode': glObjType(nplex) }
+                res = {'glmode': glObjType(nplex)}
             else:
                 nelems, nplex = elems.shape
                 if nplex <= 3:
@@ -952,7 +947,7 @@ class Actor(BaseActor):
                         'counts': np.full((nelems,), nplex, dtype=np.int32),
                         'indexptr': np.arange(0, 4*nelems*nplex, 4*nplex,
                                               dtype=np.int32),
-                        }
+                    }
         elif self.eltype == 'polygon':
             # draw Polygons
             obj = self.object
@@ -961,10 +956,10 @@ class Actor(BaseActor):
                 'glmode': GL.GL_TRIANGLE_FAN,
                 'counts': obj.elems.lengths.astype(int32),
                 'indexptr': (4 * obj.elems.ind[:-1]).astype(int32),
-                }
+            }
         else:
             raise pf.ImplementationError("This shouldn't happen")
-        #print(f"FACES COMPUTED RESULT {res}")
+        # print(f"FACES COMPUTED RESULT {res}")
         return res
 
 
@@ -980,20 +975,20 @@ class Actor(BaseActor):
             elems = self.subElems(nsel=self.eltype.getDrawEdges())
         elif self.eltype == 'polygon':
             face_ind = self.object.elems.__class__(self.faces['indices'],
-                              ind=self.object.elems.ind)
-            #print("FACE_IND", face_ind)
+                                                   ind=self.object.elems.ind)
+            # print("FACE_IND", face_ind)
             edge_sel = [self.object.__class__.edgeSelector(l)
-                for l in self.object.elems.lengths]
-            #print("EDGE_SEL", edge_sel)
+                        for l in self.object.elems.lengths]
+            # print("EDGE_SEL", edge_sel)
             elems = np.row_stack([f[i] for f, i in zip(face_ind, edge_sel)])
-            #print("EDGES", elems)
+            # print("EDGES", elems)
         else:
             raise pf.ImplementationError("This shouldn't happen")
-        #print(f"EDGES SHAPE: {elems.shape}")
+        # print(f"EDGES SHAPE: {elems.shape}")
         return {
             'indices': elems.astype(np.int32),
             'glmode': GL.GL_LINES if elems.shape[-1] == 2 else GL.GL_POINTS,
-            }
+        }
 
 
     def _translate_mesh_points_formex(self, ids):
@@ -1078,7 +1073,7 @@ class Actor(BaseActor):
             color8f = (color8 / 255).astype(np.float32)
             self._pickitems = Drawable(
                 self, name=self.name+"_pick", picking=True, lighting=False,
-                pbo = VBO(color8f), color=None,
+                pbo=VBO(color8f), color=None,
                 cullface='', drawface=0, **faces)
         return next_start
 
@@ -1103,14 +1098,14 @@ class Actor(BaseActor):
             # Then the front sides, using same ibo and indexptr
             D = Drawable(self, name=self.name+"_back",
                          cullface='front', drawface=-1, **faces,
-                         ibo = D.ibo, # Add in same ibo to avoid copy
+                         ibo=D.ibo,  # Add in same ibo to avoid copy
                          )
             self.drawable.append(D)
 
 
     def _addLinesPoints(self, elems):
         """Draw lines or points"""
-        #print("ADDLINESPOINTS",elems)
+        # print("ADDLINESPOINTS",elems)
         # if elems is None:
         #     nplex = self.object.nplex()
         # else:
@@ -1129,7 +1124,6 @@ class Actor(BaseActor):
         if wiremode > 0 and self.edges is not None:
             if wiremode == 1:
                 # all edges:
-                #print("ADDWIRES %s" % elems)
                 pass
             elif wiremode == 2:
                 # border edges
@@ -1143,9 +1137,6 @@ class Actor(BaseActor):
                 elems = None
 
         if elems is not None and elems['indices'].size > 0:
-            #print("ADDWIRES SIZE %s" % (elems['indices'].shape,))
-            #print(f"ELEMS {elems}")
-            #print(f"EDGES {self.edges}")
             D = Drawable(self, name=self.name+"_wires",
                          **self.edges,
                          lighting=False, color=saneColor(colors.black),
@@ -1230,32 +1221,32 @@ class Actor(BaseActor):
                     color = fld.convert('elemn').data
                     colormap = None
                 else:
-                    pf.warning("Could not set color from field %s" % color)
+                    pf.warning(f"Could not set color from field {color}")
 
         if self.eltype == 'polygon':
             shape = (self.object.nelems(), 1)
-            #print(color, shape)
+            # print(color, shape)
         else:
             shape = self.fcoords.shape[:2]
-        #print(f"FCOORDS SHAPE {self.fcoords.shape}")
-        #print(f"BEFORE SANITIZING {np.asarray(color).shape}, {shape}")
+        # print(f"FCOORDS SHAPE {self.fcoords.shape}")
+        # print(f"BEFORE SANITIZING {np.asarray(color).shape}, {shape}")
         color, colormap = saneColorSet(color, colormap, shape=shape)
-        #print(f"AFTER SANITIZING: {color.shape}")
+        # print(f"AFTER SANITIZING: {color.shape}")
         if color is not None:
             if self.eltype == 'polygon':
-                #print(f"color is {color}")
+                # print(f"color is {color}")
                 if color.ndim > 1:
-                    #print(f"MULTIPLEXING POLYGONS COLOR FROM {color.shape}")
+                    # print(f"MULTIPLEXING POLYGONS COLOR FROM {color.shape}")
                     color = np.repeat(color, self.object.elems.lengths, axis=0)
-                    #print(f"MULTIPLEXED COLOR TO {color.shape}")
-                    #print(color)
+                    # print(f"MULTIPLEXED COLOR TO {color.shape}")
+                    # print(color)
             if color.dtype.kind == 'i':
                 # We have a color index
                 if colormap is None:
                     colormap = np.array(colors.palette)
                 color = colormap[color]
 
-        ##print("final color", color)
+        # print("final color", color)
         return color
 
 
@@ -1281,9 +1272,9 @@ class Actor(BaseActor):
             if not isinstance(texture, Texture):
                 try:
                     texture = Texture(texture)
-                except Exception:
-                    print("Error while creating Texture from %s" % type(texture))
-                    raise
+                except Exception as e:
+                    print(f"Error while creating Texture from {type(texture)}")
+                    raise e
                     texture = None
             if texture is not None:
                 if texcoords is None:
@@ -1291,7 +1282,7 @@ class Actor(BaseActor):
                             self.eltype.ndim == 2):
                         texcoords = np.array(self.eltype.vertices[..., :2])
                     else:
-                        print("Texture not allowed for eltype %s" % self.eltype)
+                        print(f"Texture not allowed for eltype {self.eltype}")
                         self.texture = self.texcoords = None
                         return
                 if not isinstance(self.eltype, ElementType):
@@ -1299,7 +1290,7 @@ class Actor(BaseActor):
                         f"Can not yet use texture with eltype {self.eltype}")
                 if texcoords.shape[-2:] != (self.eltype.nplex, 2):
                     print(self.eltype.nplex)
-                    print("Shape of texcoords does not match: %s" % str(texcoords.shape))
+                    print(f"{texcoords.shape=}: shape does not match")
                     texcoords = texture = None
             if texmode is None:
                 texmode = 1
@@ -1419,7 +1410,7 @@ class Actor(BaseActor):
 
             elif mode == 'edge':
                 # TODO: add edges selector
-                #elems =
+                # elems =
                 raise ValueError("Edge picking is not implemented yet")
 
             ins = ins[elems]
@@ -1434,7 +1425,7 @@ class Actor(BaseActor):
             if mode == 'actor':
                 ok = ok.any()
                 if return_depth:
-                    depth =  depth[np.unique(elems)].min()
+                    depth = depth[np.unique(elems)].min()
 
             else:
                 ok = np.where(ok)[0]
@@ -1454,7 +1445,7 @@ class Actor(BaseActor):
         _show_buffers(d)
         s = utils.formatDict(d)
         for i, d in enumerate(self.drawable):
-            s += "\n** Drawable %s **\n" % i
+            s += f"\n** Drawable {i} **\n"
             s += d.report()
         return s
 

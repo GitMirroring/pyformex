@@ -49,28 +49,25 @@ class Material():
 
 
     def setValues(self, **kargs):
-        #print "setValues",kargs
         for k in kargs:
-            #print k,kargs[k]
             if hasattr(self, k):
-                #print getattr(self,k)
                 setattr(self, k, float(kargs[k]))
-                #print getattr(self,k)
 
 
     def dict(self):
         """Return the material light parameters as a dict"""
-        return dict([(k, getattr(self, k)) for k in ['ambient', 'diffuse', 'specular', 'emission', 'shininess']])
+        return dict([(k, getattr(self, k)) for k in
+                     ('ambient', 'diffuse', 'specular', 'emission', 'shininess')])
 
 
     def __str__(self):
-        return """MATERIAL: %s
-    ambient:  %s
-    diffuse:  %s
-    specular: %s
-    emission: %s
-    shininess: %s
-""" % (self.name, self.ambient, self.diffuse, self.specular, self.emission, self.shininess)
+        return f"""MATERIAL: {self.name}
+    ambient: {self.ambient}
+    diffuse: {self.diffuse}
+    specular: {self.specular}
+    emission: {self.emission}
+    shininess: {self.shininess}
+"""
 
 
 def getMaterials():
@@ -120,12 +117,12 @@ class Light():
 
 
     def __str__(self, name=''):
-        return """LIGHT%s (enabled: %s):
-    ambient color:  %s
-    diffuse color:  %s
-    specular color: %s
-    position: %s
-""" % (name, self.enabled, self.ambient, self.diffuse, self.specular, self.position)
+        return f"""LIGHT{name} (enabled: {self.enabled}):
+    ambient color:  {self.ambient}
+    diffuse color:  {self.diffuse}
+    specular color: {self.specular}
+    position: {self.position}
+"""
 
 
 class LightProfile():
@@ -142,9 +139,9 @@ class LightProfile():
 
 
     def __str__(self):
-        s = """LIGHTPROFILE:
-    global ambient:  %s
-    """ % self.ambient
+        s = f"""LIGHTPROFILE:
+    global ambient:  {self.amnient}
+    """
         for i, l in enumerate(self.lights):
             s += '  ' + l.__str__(i)
         return s
@@ -210,7 +207,7 @@ class CanvasSettings(Dict):
             'transparency': 1.0,
             'wiremode': -1,
             'avgnormals': False,
-            }),
+        }),
         'smooth': Dict({
             'smooth': True,
             'fill': True,
@@ -219,7 +216,7 @@ class CanvasSettings(Dict):
             'transparency': 0.5,
             'wiremode': -1,
             'avgnormals': False,
-            }),
+        }),
         'smooth_avg': Dict({
             'smooth': True,
             'fill': True,
@@ -228,7 +225,7 @@ class CanvasSettings(Dict):
             'transparency': 0.5,
             'wiremode': -1,
             'avgnormals': True,
-            }),
+        }),
         'smoothwire': Dict({
             'smooth': True,
             'fill': True,
@@ -237,7 +234,7 @@ class CanvasSettings(Dict):
             'transparency': 0.5,
             'wiremode': 1,
             'avgnormals': False,
-            }),
+        }),
         'flat': Dict({
             'smooth': False,
             'fill': True,
@@ -246,7 +243,7 @@ class CanvasSettings(Dict):
             'transparency': 0.5,
             'wiremode': -1,
             'avgnormals': False,
-            }),
+        }),
         'flatwire': Dict({
             'smooth': False,
             'fill': True,
@@ -255,8 +252,8 @@ class CanvasSettings(Dict):
             'transparency': 0.5,
             'wiremode': 1,
             'avgnormals': False,
-            }),
-        }
+        }),
+    }
     bgcolor_modes = ['solid', 'vertical', 'horizontal', 'full']
     edge_modes = ['none', 'feature', 'all']
 
@@ -292,14 +289,14 @@ class CanvasSettings(Dict):
         ok = {}
         for k, v in dict.items():
             try:
-                if k in ['bgcolor', 'fgcolor', 'bkcolor', 'slcolor',
-                          'colormap', 'bkcolormap', 'textcolor']:
+                if k in ('bgcolor', 'fgcolor', 'bkcolor', 'slcolor',
+                         'colormap', 'bkcolormap', 'textcolor'):
                     if v is not None:
                         v = saneColor(v)
-                elif k in ['bgimage']:
+                elif k in ('bgimage',):
                     v = str(v)
-                elif k in ['smooth', 'fill', 'lighting', 'culling',
-                           'alphablend', 'avgnormals', ]:
+                elif k in ('smooth', 'fill', 'lighting', 'culling',
+                           'alphablend', 'avgnormals'):
                     v = bool(v)
                 elif k in ['linewidth', 'pointsize', 'marksize']:
                     v = float(v)
@@ -311,8 +308,8 @@ class CanvasSettings(Dict):
                     v = max(min(float(v), 1.0), 0.0)
                 elif k == 'bgmode':
                     v = str(v).lower()
-                    if not v in clas.bgcolor_modes:
-                        raise
+                    if v not in clas.bgcolor_modes:
+                        raise ValueError(f"Invalid background color mode {v}")
                 elif k == 'marktype':
                     pass
                 elif k == 'rendermode':

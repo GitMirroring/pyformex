@@ -29,20 +29,7 @@
 This module defines all OpenGL Actors that are directly available to the users.
 
 """
-import numpy as np
-from numpy import int32, float32
-from .gl import GL
-
 import pyformex as pf
-from pyformex import utils
-from pyformex import colors
-from pyformex import geomtools as gt
-from pyformex import arraytools as at
-from pyformex.formex import Formex
-from pyformex.mesh import Mesh
-from pyformex.attributes import Attributes
-from pyformex.elements import ElementType
-from .texture import Texture
 
 if not pf.sphinx and pf.options.gl3:
     from pyformex.opengl3.drawable import Actor
@@ -50,8 +37,8 @@ else:
     from .drawable import Actor
 
 # We import the other Actors, so they they all can be imported from actors.
-from .textext import *
-from .decors import *
+from .textext import Text, TextArray, Mark  # noqa: F401
+from .decors import BboxActor, Rectangle, Line, Grid2D, ColorLegend, Grid  # noqa: F401
 
 
 #  TODO: this replaces legacy PlaneActor, but could probably be derived from
@@ -67,6 +54,7 @@ class PlaneActor(Actor):
                  **kargs):
         """A plane perpendicular to the x-axis at the origin."""
         from pyformex.formex import Formex
+        from pyformex import arraytools as at
         F = Formex('4:0123').replicm((2, 2)).centered().scale(size).\
             rotate(at.rotMatrix2([0, 0, 1], n, [0, 1, 0])).trl(P)
         F.attrib(mode=mode, lighting=False, color=color, alpha=alpha,

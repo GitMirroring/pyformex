@@ -31,13 +31,12 @@ All calls to opengl functions are collected here, so we can easily
 select different gl engines.
 """
 import pyformex as pf
-from pyformex.software import SaneVersion
 
 if not pf.sphinx and pf.options.gl3:
     from pyformex.opengl3.GL import GL, GLU
 else:
-    from OpenGL import GL, GLU
-    from OpenGL.GL import shaders
+    from OpenGL import GL, GLU     # noqa: F401
+    from OpenGL.GL import shaders  # noqa: F401
 
 ######## For Camera class #######
 
@@ -48,7 +47,11 @@ def gl_modelview():
     """Get the OpenGL modelview matrix"""
     return GL.glGetDoublev(GL.GL_MODELVIEW_MATRIX)
 def gl_viewport():
-    """Get the OpenGL viewport"""
+    """Return the current OpenGL Viewport
+
+    Returns a tuple x,y,w,h specifying the position and size of the
+    current OpenGL viewport (in pixels).
+    """
     return GL.glGetIntegerv(GL.GL_VIEWPORT)
 def gl_loadmodelview(m):
     """Load the OpenGL modelview matrix"""
@@ -72,7 +75,8 @@ def gl_version(mode='all'):
         'version': str(GL.glGetString(GL.GL_VERSION)),
         # Does not always exist, and is unneeded as of 3.3
         # 'glsl_version': str(GL.glGetString(GL.GL_SHADING_LANGUAGE_VERSION)),
-        }
+    }
+
 
 # Used in CanvasSettings.glOverride !
 gl_linewidth = GL.glLineWidth
@@ -81,16 +85,17 @@ gl_pointsize = GL.glPointSize
 fill_modes = [GL.GL_FRONT_AND_BACK, GL.GL_FRONT, GL.GL_BACK]
 fill_mode = GL.GL_FRONT_AND_BACK
 
-def gl_fillmode(mode):
+def gl_fill_mode(mode):
     global fill_mode
     if mode in fill_modes:
         fill_mode = mode
-def gl_frontfill():
-    glFillMode(GL.GL_FRONT)
-def gl_backfill():
-    glFillMode(GL.GL_BACK)
-def gl_bothfill():
-    glFillMode(GL.GL_FRONT_AND_BACK)
+
+def gl_fill_front():
+    gl_fill_mode(GL.GL_FRONT)
+def gl_fill_back():
+    gl_fill_mode(GL.GL_BACK)
+def gl_fill_both():
+    gl_fill_mode(GL.GL_FRONT_AND_BACK)
 
 def gl_fill(fill=True):
     if fill:
@@ -153,12 +158,9 @@ def gl_enable(facility, onoff):
     onoff can be True or False to enable, resp. disable the facility, or
     None to leave it unchanged.
     """
-    #pf.debug("%s: %s" % (facility,onoff),pf.DEBUG.DRAW)
     if onOff(onoff):
-        #pf.debug("ENABLE",pf.DEBUG.DRAW)
         GL.glEnable(facility)
     else:
-        #pf.debug("DISABLE",pf.DEBUG.DRAW)
         GL.glDisable(facility)
 
 
@@ -172,11 +174,11 @@ def gl_polygonfillmode(mode):
     if isinstance(mode, str):
         mode = mode.lower()
         if mode == 'Front and Back':
-            gl_bothFill()
+            gl_fill_both()
         elif mode == 'Front':
-            gl_frontFill()
+            gl_fill_front()
         elif mode == 'Back':
-            gl_backFill()
+            gl_fill_back()
 
 
 def gl_polygonmode(mode):
@@ -200,26 +202,5 @@ def gl_polygonoffset(value):
     else:
         GL.glEnable(GL.GL_POLYGON_OFFSET_FILL)
         GL.glPolygonOffset(value, value)
-
-
-def gl_viewport():
-    """Return the current OpenGL Viewport
-
-    Returns a tuple x,y,w,h spcifying the position and size of the
-    current OpenGL viewport (in pixels).
-    """
-    return GL.glGetIntegerv(GL.GL_VIEWPORT)
-
-
-### OLD: to be rmoved (still used in viewport menu)
-def gl_settings(settings):
-    pf.debug("GL SETTINGS: %s" % settings, pf.DEBUG.DRAW)
-    gl_shadeModel(settings.get('Shading', None))
-    gl_culling(settings.get('Culling', None))
-    #glLighting(settings.get('Lighting', None))
-    gl_linesmooth(onOff(settings.get('Line Smoothing', None)))
-    gl_polygonfillmode(settings.get('Polygon Fill', None))
-    gl_polygonmode(settings.get('Polygon Mode', None))
-    pf.canvas.update()
 
 # End

@@ -51,8 +51,8 @@ class Texture():
 
     """
     # This fails on mesa: probably too early
-    #max_texture_units = GL.glGetIntegerv(GL.GL_MAX_TEXTURE_UNITS)
-    #active_textures =
+    # max_texture_units = GL.glGetIntegerv(GL.GL_MAX_TEXTURE_UNITS)
+    # active_textures =
 
     def __init__(self, image, mode=1, format=GL.GL_RGBA, texformat=GL.GL_RGBA):
         self.texid = None
@@ -61,11 +61,10 @@ class Texture():
             image = image2array(image, 'RGBA')
         else:
             image = np.asarray(image)
-        s = "Texture: type %s, size %s" % (image.dtype, image.shape)
+        s = f"Texture: {image.dtype=}, {image.shape=}"
         image = np.require(image, dtype='ubyte', requirements='C')
-        pf.debug(s+"; Converted to: type %s, size %s" % (image.dtype, image.shape), pf.DEBUG.IMAGE)
-        # if len(image.shape) != 3 or image.shape[2] != 4:
-        #     raise ValueError("Invalid texture array shape: expected (ny, nx, 4)")
+        if pf.debugon(pf.DEBUG.IMAGE):
+            print(s + f"; Converted to: {image.dtype=}, {image.shape=}")
         ny, nx = image.shape[:2]
 
         # Generate a texture id
@@ -73,7 +72,6 @@ class Texture():
         self.texun = None
         # Make our new texture the current 2D texture
         GL.glEnable(GL.GL_TEXTURE_2D)
-        #GL.glTexEnvf(GL.GL_TEXTURE_ENV,GL.GL_TEXTURE_ENV_MODE,GL.GL_MODULATE)
         # select texture unit 0
         GL.glActiveTexture(GL.GL_TEXTURE0)
         GL.glBindTexture(GL.GL_TEXTURE_2D, self.texid)
@@ -89,12 +87,12 @@ class Texture():
         if mode is None:
             mode = self.mode
         texmode = {0: GL.GL_REPLACE,
-                    1: GL.GL_MODULATE,
-                    2: GL.GL_DECAL,
-                    }[mode]
+                   1: GL.GL_MODULATE,
+                   2: GL.GL_DECAL,
+                   }[mode]
         texfiltr = {0: GL.GL_NEAREST,
-                     1: GL.GL_LINEAR,
-                     }[filtr]
+                    1: GL.GL_LINEAR,
+                    }[filtr]
 
         # Configure the texture rendering parameters
         GL.glEnable(GL.GL_TEXTURE_2D)

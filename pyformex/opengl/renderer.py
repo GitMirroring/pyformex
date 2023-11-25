@@ -83,9 +83,9 @@ class Renderer():
             'alphablend': self.canvas.settings.alphablend,
             'alpha': self.canvas.settings.transparency,
             'bkalpha': self.canvas.settings.transparency,
-            })
-        #if pf.options.gl3:
-            #print("LIGHT PROFILE to shader: %s" % settings)
+        })
+        # if pf.options.gl3:
+        #     print(f"LIGHT PROFILE to shader: {settings}")
         self.shader.loadUniforms(settings)
 
 
@@ -127,7 +127,7 @@ class Renderer():
         """Render a list of objects for picking"""
         for obj in objects:
             GL.glDepthFunc(GL.GL_LESS)
-            #self.setDefaults()
+            # self.setDefaults()
             if obj.trl or obj.rot or obj.trl0:
                 self.loadMatrices(rot=self.rot, trl=self.trl, trl0=self.trl0)
             obj.renderpick(self)
@@ -176,7 +176,7 @@ class Renderer():
 
         # sort actors in back and front, and select visible
         actors = back(actors) + front(actors)
-        actors =  [o for o in actors if o.visible is not False]
+        actors = [o for o in actors if o.visible is not False]
 
         GL.glEnable(GL.GL_DEPTH_TEST)
         GL.glDepthMask(GL.GL_TRUE)
@@ -274,7 +274,7 @@ class Renderer():
         elif pf.cfg['render/textblend'] == 'zero':
             GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ZERO)
         else:
-             GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
+            GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
         self.renderObjects(transp)
         GL.glDisable(GL.GL_BLEND)
         GL.glDepthMask(GL.GL_TRUE)
@@ -286,8 +286,6 @@ class Renderer():
         """
         if not actors:
             return
-
-        #print("Render %s backgrounds" % len(actors))
 
         # Set modelview/projection
         modelview = projection = Matrix4()

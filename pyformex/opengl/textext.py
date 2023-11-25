@@ -35,7 +35,6 @@ import numpy as np
 
 import pyformex as pf
 from pyformex import Path
-from pyformex import utils
 from pyformex import arraytools as at
 from pyformex.coords import Coords
 from pyformex.formex import Formex
@@ -72,11 +71,12 @@ class FontTexture(Texture):
     def __init__(self, filename, size, save=False):
         """Initialize a FontTexture"""
         nrows, ncols = FontTexture.layout
+        layouttag = f"{nrows}x{ncols}"  # to mark the shape in the filename
         filename = Path(filename)
         if not filename.is_absolute():
             filename = pf.cfg['fontsdir'] / filename
         if not filename.exists():
-            raise ValueError("Font file %s does not exist" % filename)
+            raise ValueError(f"Font file {filename} does not exist")
 
         if filename.suffix == '.ttf':
             # generate texture from .ttf file
@@ -84,34 +84,37 @@ class FontTexture(Texture):
 
             if save:
                 stem = filename.stem
-                fn = pf.cfg['fontsdir'] / (stem+'.%sx%s.png'%(nrows, ncols))
+                fn = pf.cfg['fontsdir'] / stem + f".{layouttag}.png"
                 if not fn.exists():
-                    print("Saving Font Texture: %s" % fn)
+                    print(f"Saving Font Texture: {fn}")
                     array2image(image, str(fn))
 
         elif filename.suffix == '.png':
             stem = filename.stem
-            if not stem.endswith("%sx%s" % FontTexture.layout):
-                raise ValueError("Invalid layout for font %s" % filename)
+            if not stem.endswith(layouttag):
+                raise ValueError(f"No or invalid layouttag for font {filename}")
             image = image2array(filename, flip=False)  # ! no flipping for fonts
 
         self.height = image.shape[0] / nrows
         self.width = image.shape[1] / ncols
-        pf.debug("Image size %s, w%s, h%s, type %s" % (image.shape, self.width, self.height, image.dtype), pf.DEBUG.FONT)
-
+        if pf.debugon(pf.DEBUG.FONT):
+            print(f"Font: {image.dtype=}, {image.shape=}, "
+                  f"{self.height=}, {self.width=}")
         Texture.__init__(self, image, format=GL.GL_ALPHA, texformat=GL.GL_ALPHA)
 
 
     def generateFromFont(self, filename, size, save=False):
         """Initialize a FontTexture"""
         from pyformex import freetype as ft   # lazy loading
-        pf.debug("Creating FontTexture(%s) in size %s" % (filename, size), pf.DEBUG.FONT)
+        if pf.debugon(pf.DEBUG.FONT):
+            print("Creating FontTexture({filename}) in size {size}")
         # Load font  and check it is monospace
         face = ft.Face(str(filename))
         try:
             face.set_char_size(int(size*64))
         except Exception:
-            raise RuntimeError("Can not load font '%s' at size %s" % (filename, size))
+            raise RuntimeError(
+                f"Can not load font '{filename}' at size {size}")
         if not face.is_fixed_width:
             raise RuntimeError(f"Font is not fixed width: {filename}")
 
@@ -119,15 +122,11 @@ class FontTexture(Texture):
         width, height, ascender, descender = 0, 0, 0, 0
         for c in range(32, 128):
             face.load_char(chr(c), ft.FT_LOAD_RENDER | ft.FT_LOAD_FORCE_AUTOHINT)
-            bitmap    = face.glyph.bitmap
-            width     = max(width, bitmap.width)
-            ascender  = max(ascender, face.glyph.bitmap_top)
+            bitmap = face.glyph.bitmap
+            width = max(width, bitmap.width)
+            ascender = max(ascender, face.glyph.bitmap_top)
             descender = max(descender, bitmap.rows-face.glyph.bitmap_top)
-            #print("chr %s; ord %s; width %s, ascender %s, descender %s" % (
-            #    chr(c), c, bitmap.width, face.glyph.bitmap_top, bitmap.rows-face.glyph.bitmap_top))
         height = ascender+descender
-        #print("width %s, ascender %s, descender %s, height %s" % (
-        #    width, ascender, descender, height ))
 
         # Generate texture data
         nrows, ncols = FontTexture.layout
@@ -135,11 +134,11 @@ class FontTexture(Texture):
         for j in range(nrows):
             for i in range(ncols):
                 k = 32+j*ncols+i
-                face.load_char(chr(k), ft.FT_LOAD_RENDER | ft.FT_LOAD_FORCE_AUTOHINT)
+                face.load_char(chr(k),
+                               ft.FT_LOAD_RENDER | ft.FT_LOAD_FORCE_AUTOHINT)
                 bitmap = face.glyph.bitmap
-                x = i*width  + face.glyph.bitmap_left
+                x = i*width + face.glyph.bitmap_left
                 y = j*height + ascender - face.glyph.bitmap_top
-                #print("%s %s:  %s  %s, %s" % (k,chr(k),face.glyph.bitmap_left,x,y))
                 image[y:y+bitmap.rows, x:x+bitmap.width].flat = bitmap.buffer
         return image
 
@@ -184,7 +183,7 @@ class FontTexture(Texture):
         if at.isInt(char):
             dx, dy = 1./ncols, 1./nrows
             k = char-32
-            x0, y0 = (k%ncols)*dx, (k//ncols)*dy
+            x0, y0 = (k % ncols)*dx, (k // ncols)*dy
             return (x0, y0+dy), (x0+dx, y0+dy), (x0+dx, y0), (x0, y0)
 
         else:
@@ -280,7 +279,8 @@ class Text(Actor):
             pos = [0., 0., 0.]
             if offset3d.ndim > 1:
                 if offset3d.shape[0] != len(text[0]):
-                    raise ValueError("Length of text(%s) and pos(%s) should match!" % (len(text), len(pos)))
+                    raise ValueError(f"Length of text({len(text)}) and "
+                                     f"pos({len(pos)}) should match!")
                 # Flag vertex offset to shader
                 rendertype = -1
 
@@ -290,7 +290,6 @@ class Text(Actor):
         if isinstance(font, str):
             font = FontTexture(font, size)
         if width is None:
-            #print("Font %s / %s" % (font.height,font.width))
             aspect = float(font.width) / font.height
             width = size * aspect
         self.width = width
@@ -323,9 +322,9 @@ class Text(Actor):
         if rotate is not None:
             grid = grid.rotate(rotate)
 
-        color = kargs.pop('color',pf.cfg['canvas/textcolor'])
+        color = kargs.pop('color', pf.cfg['canvas/textcolor'])
         if colors is None:
-            colors = [ color ]
+            colors = [color]
         # cycle line colors if not enough
         colors = cycle(colors)
 
@@ -387,7 +386,7 @@ class TextArray(Text):
         val = [prefix+str(v) for v in val]
         cs = at.cumsum0([len(v) for v in val])
         val = ''.join(val)
-        nc = cs[1:] - cs[:-1] # lengths of the strings including prefix
+        nc = cs[1:] - cs[:-1]  # lengths of the strings including prefix
         pos = [at.multiplex(p, n, 0) for p, n in zip(pos, nc)]
         pos = np.concatenate(pos, axis=0)
         pos = at.multiplex(pos, 4, 1)
@@ -397,7 +396,7 @@ class TextArray(Text):
             if isinstance(colors, str) and colors == 'range':
                 colors = np.arange(len(val))
             mcolors = []
-            for n,c in zip(nc, cycle(colors)):
+            for n, c in zip(nc, cycle(colors)):
                 mcolors.extend([c] * n)
             kargs['color'] = mcolors
 
@@ -416,11 +415,12 @@ class Mark(Actor):
 
     - `pos` : 3D point where the mark will be drawn
     """
-
     def __init__(self, pos, tex, size, opak=False, ontop=True, **kargs):
         self.pos = pos
         F = Formex([[[0, 0], [1, 0], [1, 1], [0, 1]]]).scale(size).align('000')
-        Actor.__init__(self, F, rendertype=1, texture=tex, texmode=4, offset3d=pos, opak=opak, ontop=ontop, mode='flat', **kargs)
+        Actor.__init__(self, F, rendertype=1, texture=tex, texmode=4,
+                       offset3d=pos, opak=opak, ontop=ontop, mode='flat',
+                       **kargs)
 
 
 # End

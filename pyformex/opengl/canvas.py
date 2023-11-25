@@ -34,17 +34,12 @@ import pyformex as pf
 from . import gl
 from .gl import GL, GLU
 
-from pyformex import utils
 from pyformex import arraytools as at
 from pyformex import colors
 from pyformex.coords import Coords, bbox
-from pyformex.mydict import Dict
-from pyformex.collection import Collection
 from pyformex.simple import cuboid2d
-from pyformex.gui import views
-from .sanitize import saneColor
 from .canvas_settings import CanvasSettings, Light, LightProfile
-from .scene import Scene, ItemList
+from .scene import Scene
 from .renderer import Renderer
 from .actors import Actor
 from .camera import Camera
@@ -129,7 +124,7 @@ def print_camera(self):
 def print_lighting(s):
     try:
         settings = pf.GUI.viewports.current.settings
-        print("%s: LIGTHING %s (%s)" %(s, settings.lighting, id(settings)))
+        print(f"{s}: LIGTHING {settings.lighting} ({id(settings)})")
     except Exception:
         print("No settings yet")
 
@@ -160,11 +155,10 @@ class Canvas():
 
     def __init__(self, settings={}):
         """Initialize an empty canvas with default settings."""
-        from pyformex.gui import views
-        #loadLibGL()
+        # loadLibGL()
         self.scene = Scene(self)
         self.renderer = None
-        self.highlights = ItemList(self)
+        # self.highlights = ItemList(self)
         self.camera = None
         self.triade = None
         self.grid = None
@@ -175,8 +169,9 @@ class Canvas():
         self.resetLighting()
         self._focus = None
         self.focus = False
-        self.state = (0,0)
-        pf.debug("Canvas Setting:\n%s"% self.settings, pf.DEBUG.DRAW)
+        self.state = (0, 0)
+        if pf.debugon(pf.DEBUG.DRAW):
+            print("Canvas Settings:\n", self.settings)
         self.makeCurrent()  # we need correct OpenGL context
 
     @property
@@ -186,7 +181,7 @@ class Canvas():
     @rendermode.setter
     def rendermode(self, mode):
         if mode not in CanvasSettings.RenderProfiles:
-            raise ValueError("Invalid render mode %s" % mode)
+            raise ValueError(f"Invalid render mode {mode}")
         self.settings.rendermode = mode
 
     @property
@@ -240,31 +235,28 @@ class Canvas():
         self.lightmodel = pf.cfg['render/lightmodel']
         self.setMaterial(pf.cfg['render/material'])
         self.lightset = pf.cfg['render/lights']
-        lights = [Light(**pf.cfg['light/%s' % light]) for light in self.lightset]
+        lights = [Light(**pf.cfg['light/' + light]) for light in self.lightset]
         self.lightprof = LightProfile(pf.cfg['render/ambient'], lights)
 
 
     def resetOptions(self):
         """Reset the Drawing options to default values"""
         self.drawoptions = dict(
-            view = None,        # Keep the current camera angles
-            bbox = 'auto',      # Automatically zoom on the drawed object
-            clear_ = False,     # Clear on each drawing action
-            shrink = False,
-            shrink_factor = 0.8,
-            wait = True,
-            silent = True,
-            single = False,
-            )
+            view=None,        # Keep the current camera angles
+            bbox='auto',      # Automatically zoom on the drawed object
+            clear_=False,     # Clear on each drawing action
+            shrink=False,
+            shrink_factor=0.8,
+            wait=True,
+            silent=True,
+            single=False,
+        )
 
     def setOptions(self, d):
         """Set the Drawing options to some values"""
-
-        ## # BEWARE
-        ## # We rename the 'clear' to 'clear_', because we use a Dict
-        ## # to store these (in __init__.draw) and Dict does not allow
-        ## # a 'clear' key.
-
+        # We rename the 'clear' to 'clear_', because we use a Dict
+        # to store these (in __init__.draw) and Dict does not allow
+        # a 'clear' key.
         if 'clear' in d and isinstance(d['clear'], bool):
             d['clear_'] = d['clear']
             del d['clear']
@@ -285,7 +277,7 @@ class Canvas():
         and everything is redrawn with the new mode.
         """
         if mode not in CanvasSettings.RenderProfiles:
-            raise ValueError("Invalid render mode %s" % mode)
+            raise ValueError(f"Invalid render {mode=}")
 
         self.settings.update(CanvasSettings.RenderProfiles[mode])
         if lighting is None:
@@ -300,7 +292,8 @@ class Canvas():
             self.reset()
 
         else:
-            pf.debug("NO camera, but setting rendermode anyways", pf.DEBUG.OPENGL)
+            if pf.debugon(pf.DEBUG.OPENGL):
+                print("NO camera, but setting rendermode anyways")
             self.rendermode = mode
 
 
@@ -362,26 +355,21 @@ class Canvas():
 
     def do_wiremode(self, state, oldstate):
         """Change the wiremode"""
-        #print("CANVAS.do_wiremode: %s -> %s"%(oldstate, state))
         if state != oldstate and (state>0 or oldstate>0):
-            # switching between two <= modes does not change anything
-            #print("Changemode %s" % self.settings.wiremode)
+            # TODO: switching between two <= modes does not change anything
             self.scene.changeMode(self)
             self.display()
 
 
     def do_alphablend(self, state, oldstate):
         """Toggle alphablend on/off."""
-        #print("CANVAS.do_alphablend: %s -> %s"%(state,oldstate))
         if state != oldstate:
-            #self.renderer.changeMode(self)
             self.scene.changeMode(self)
             self.display()
 
 
     def do_lighting(self, state, oldstate):
         """Toggle lights on/off."""
-        #print("CANVAS.do_lighting: %s -> %s"%(state,oldstate))
         if state != oldstate:
             self.enable_lighting(state)
             self.scene.changeMode(self)
@@ -389,7 +377,6 @@ class Canvas():
 
 
     def do_avgnormals(self, state, oldstate):
-        #print("CANVAS.do_avgnormals: %s -> %s" % (state, oldstate))
         if state!=oldstate and self.settings.lighting:
             self.scene.changeMode(self)
             self.display()
@@ -417,11 +404,13 @@ class Canvas():
         and set the canvas background accordingly. Only (and all) the specified
         parameters get a new value.
 
-        Parameters:
-
-        - `color`: either a single color, a list of two colors or a list of
-          four colors.
-        - `image`: an image to be set.
+        Parameters
+        ----------
+        color:
+            Either a single color, a list of two colors or a list of
+            four colors.
+        image:
+            An image to be set.
         """
         self.scene.backgrounds.clear()
         if color is not None:
@@ -430,7 +419,8 @@ class Canvas():
             self.settings.update(dict(bgimage=image))
         color = self.settings.bgcolor
         if color.ndim == 1 and not self.settings.bgimage:
-            pf.debug("Clearing fancy background", pf.DEBUG.DRAW)
+            if pf.debugon(pf.DEBUG.DRAW):
+                print("Clearing fancy background")
         else:
             self.createBackground()
 
@@ -630,7 +620,6 @@ class Canvas():
     def setDefaults(self):
         """Activate the canvas settings in the GL machine."""
         self.settings.activate()
-        #self.enable_lighting(self.settings.lighting)
         GL.glDepthFunc(GL.GL_LESS)
 
 
@@ -712,9 +701,8 @@ class Canvas():
         """
         self.makeCurrent()
         if self.picking:
-            #self.settings.lighting = False
             GL.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT)
-            GL.glClearColor(0.0,0.0,0.0,0.0)
+            GL.glClearColor(0.0, 0.0, 0.0, 0.0)
             gl.gl_flat()
             GL.glDisable(GL.GL_BLEND)
         else:
@@ -757,9 +745,7 @@ class Canvas():
         It is assumed that you will not try to change/refresh the normal
         3D drawing cycle during this operation.
         """
-        #pf.debug("Start 2D drawing",pf.DEBUG.DRAW)
         if self.mode2D:
-            #pf.debug("WARNING: ALREADY IN 2D MODE",pf.DEBUG.DRAW)
             return
         GL.glMatrixMode(GL.GL_MODELVIEW)
         GL.glPushMatrix()
@@ -769,35 +755,42 @@ class Canvas():
         GL.glLoadIdentity()
         self.zoom_2D()
         GL.glDisable(GL.GL_DEPTH_TEST)
-        #self.enable_lighting(False)
         self.mode2D = True
 
 
     def end_2D_drawing(self):
         """Cancel the 2D drawing mode initiated by begin_2D_drawing."""
-        #pf.debug("End 2D drawing",pf.DEBUG.DRAW)
         if self.mode2D:
             GL.glEnable(GL.GL_DEPTH_TEST)
             GL.glMatrixMode(GL.GL_PROJECTION)
             GL.glPopMatrix()
             GL.glMatrixMode(GL.GL_MODELVIEW)
             GL.glPopMatrix()
-            #self.enable_lighting(self.settings.lighting)
             self.mode2D = False
 
 
-    def addHighlight(self, itemlist):
-        """Add a highlight or a list thereof to the 3D scene"""
-        self.highlights.add(itemlist)
+    # def addHighlight(self, itemlist):
+    #     """Add a highlight or a list thereof to the 3D scene"""
+    #     self.highlights.add(itemlist)
 
-    def removeHighlight(self,itemlist=None):
+    # def removeHighlight(self, itemlist=None):
+    #     """Remove a highlight or a list thereof from the 3D scene.
+
+    #     Without argument, removes all highlights from the scene.
+    #     """
+    #     if itemlist is None:
+    #         itemlist = self.highlights[:]
+    #     self.highlights.delete(itemlist)
+
+
+    def removeHighlight(self, actors=None):
         """Remove a highlight or a list thereof from the 3D scene.
 
         Without argument, removes all highlights from the scene.
         """
-        if itemlist is None:
-            itemlist = self.highlights[:]
-        self.highlights.delete(itemlist)
+        self.scene.removeHighlight(actors)
+        # for actor in self.scene.actors:
+        #     actor.removeHighlight()
 
 
     def addAny(self, itemlist):
@@ -814,7 +807,7 @@ class Canvas():
 
     def removeAll(self, sticky=False):
         self.scene.clear(sticky)
-        self.highlights.clear()
+        # self.highlights.clear()
 
 
     def dummy(self):
@@ -824,7 +817,6 @@ class Canvas():
 
 
     def setBbox(self, bbox):
-        #print("SETBBOX %s" % bbox)
         self.scene.bbox = bbox
 
 
@@ -862,12 +854,14 @@ class Canvas():
         #
         # TODO: we should add the rectangle (digital) zooming to
         #       the docstring
+        from pyformex.gui import views
 
         self.makeCurrent()
 
         # set scene center
         if bbox is not None:
-            pf.debug("SETTING BBOX: %s" % bbox, pf.DEBUG.DRAW)
+            if pf.debugon(pf.DEBUG.DRAW):
+                print("Setting {bbox=}")
             self.setBbox(bbox)
 
             X0, X1 = self.scene.bbox
@@ -875,29 +869,23 @@ class Canvas():
 
         # set camera angles
         if isinstance(angles, str):
-            #print("canvas0: %s (%s)" % (angles, orient))
             angles, orient = views.getAngles(angles)
-            #print("canvas1: %s (%s)" % (angles, orient))
         if angles is not None:
-            #print("canvas2: %s (%s)" % (angles, orient))
             try:
                 axes = views.getAngleAxes(orient)
-                #print("canvas3: %s" % str(axes))
                 if orient == 'xz':
                     angles = angles + (-90.,)
                     axes = axes + ((1., 0., 0.),)
-                    #print("canvas4: %s (%s)" % (angles, axes))
                 self.camera.setAngles(angles, axes)
             except Exception:
-                raise ValueError("Invalid view angles specified: %s %s" % (angles, orient))
+                raise ValueError(
+                    f"Invalid view angles specified: {angles}, {orient}")
 
         # set camera distance and clipping planes
         if bbox is not None:
-            #print("SET CAMERA %s" % bbox)
             # Currently, we keep the default fovy/aspect
             # and change the camera distance to focus
             fovy = self.camera.fovy
-            #pf.debug("FOVY: %s" % fovy,pf.DEBUG.DRAW)
             self.camera.setLens(fovy, self.aspect)
             # Default correction is sqrt(3)
             correction = float(pf.cfg['gui/autozoomfactor'])
@@ -914,32 +902,25 @@ class Canvas():
             dist = (vsize/tf + offset) / correction
 
             if dist == np.nan or dist == np.inf:
-                pf.debug("DIST: %s" % dist, pf.DEBUG.DRAW)
+                if pf.debugon(pf.DEBUG.DRAW):
+                    print(f"Invalid {dist=}")
                 return
             if dist <= 0.0:
                 dist = 1.0
             self.camera.dist = dist
 
-            ## print "vsize,dist = %s, %s" % (vsize,dist)
-            ## near,far = 0.01*dist,100.*dist
-            ## print "near,far = %s, %s" % (near,far)
-            #near,far = dist-1.2*offset/correction,dist+1.2*offset/correction
             near, far = dist-2.0*dsize, dist+2.0*dsize
-            # print "near,far = %s, %s" % (near,far)
-            #print (0.0001*vsize,0.01*dist,near)
             # We set this very extreme, because near and far are not changed
             # in the zoom functions. TODO: fix this.
             near = max(near, 0.001*vsize, 0.001*dist)
             far = min(far, 10000.*vsize, 1000.*dist)
             # make sure near is positive far > near
-            #print(f"NEAR = {near}; FAR = {far}")
             # Very small near gives rounding problems
             near = max(near, 0.1)
-            #if near < 0.:
-            #    near = np.finfo(at.Float).eps
+            # if near < 0.:
+            #     near = np.finfo(at.Float).eps
             if far <= near:
                 far = 2*near
-            # print(f"DIST={dist}; DSIZE={dsize}; NEAR={near}; FAR={far}")
             self.camera.setClip(near, far)
             self.camera.resetArea()
 
@@ -1037,16 +1018,6 @@ class Canvas():
                         self.actors[i].addHighlightElements(K[i])
                     elif K.obj_type == 'point':
                         self.actors[i].addHighlightPoints(K[i])
-
-
-    def removeHighlight(self):
-        """Remove a highlight or a list thereof from the 3D scene.
-
-        Without argument, removes all highlights from the scene.
-        """
-        self.scene.removeHighlight()
-        for actor in self.scene.actors:
-            actor.removeHighlight()
 
 
 ### End

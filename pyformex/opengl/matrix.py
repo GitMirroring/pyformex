@@ -95,7 +95,8 @@ class Matrix4(np.ndarray):
     def __array_wrap__(self, out_arr, context=None):
         res = super().__array_wrap__(out_arr, context)
         if type(res) == Matrix4 and (
-                res.dtype != DTYPE or res.shape != (4,4) ):
+                res.dtype != DTYPE or res.shape != (4, 4)
+        ):
             res = res.view(np.ndarray)
         return res
 
@@ -265,12 +266,14 @@ class Matrix4(np.ndarray):
     def transform(self, x):
         """Transform a vertex using this matrix.
 
-        - `x`: a (3,) or (4,) vector.
-
-        If the vector has length 4, it holds homogeneous coordinates, and
-        the result is the dot product of the vector with the Matrix:  x * M.
-        If the vector has length 3, the 4th homogeneous coordinate is
-        assumed to be 1, and the product is computed in an optimized way.
+        Parameters
+        ----------
+        x: :a (3,) or (4,) float array
+            The point to transform.
+            If the vector has length 4, it holds homogeneous coordinates, and
+            the result is the dot product of the vector with the Matrix:  x * M.
+            If the vector has length 3, the 4th homogeneous coordinate is
+            assumed to be 1, and the product is computed in an optimized way.
         """
         try:
             x = at.checkArray(x, (3,), 'f')
@@ -283,10 +286,13 @@ class Matrix4(np.ndarray):
     def invtransform(self, x):
         """Transform a vertex with the inverse of this matrix.
 
-        - `x`: a (3,) or (4,) vector.
-
+        Parameters
+        ----------
+        x: :a (3,) or (4,) float array
+            The point to transform.
         """
-        return np.dot(Vector4(x), self.inverse())
+        from pyformex.plugins.nurbs import Coords4
+        return np.dot(Coords4(x), self.inverse())
 
 
     def transinv(self):
