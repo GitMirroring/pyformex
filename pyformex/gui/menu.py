@@ -29,11 +29,8 @@
 This modules implements specialized classes and functions for building
 the pyFormex GUI menu system.
 """
-import os
-
 import pyformex as pf
 from pyformex import utils
-from pyformex import script
 from pyformex.path import Path
 from pyformex.gui import QtGui, QtCore, QtWidgets, QPixmap
 
@@ -93,7 +90,8 @@ class BaseMenu():
     """
     def __init__(self, parent=None, *, before=None, items=None, func=None):
         """Create a menu."""
-        pf.debug(f"Creating menu {self.title()}", pf.DEBUG.MENU)
+        if pf.debugon(pf.DEBUG.MENU):
+            print(f"Creating menu {self.title()}")
         self.parent = parent
         if items:
             self.insertItems(items)
@@ -151,17 +149,16 @@ class BaseMenu():
             in self before this insert operation is started.
 
         """
-        pf.debug(f"Inserting {len(items)} items in menu {self.title()}",
-                 pf.DEBUG.MENU)
+        if pf.debugon(pf.DEBUG.MENU):
+            print(f"Inserting {len(items)} items in menu {self.title()}")
         before = self.action(before)
         for item in items:
             txt, val = item[:2]
-            #pf.debug(f"Inserting {txt}: {val}", pf.DEBUG.MENU)
             if len(item) > 2:
                 options = item[2]
             else:
                 options = {}
-            if  val is None:
+            if val is None:
                 # separator
                 a = self.insert_sep(before)
                 a.setData(txt)  # Separators should have no text
@@ -408,15 +405,15 @@ class Menu(QtWidgets.QMenu, BaseMenu):
             self.parent.removeItem(self.title())
 
 
-    def toolbar(self, name):
-        """Create a new toolbar corresponding to the menu."""
-        # TODO: Fix this error!
-        tb = QtWidgets.QToolBar(name)
-        print(f"NEW TOOLBAR {nb}")
-        for n in self.actions:
-            print(f"ADDED ACTION {n}")
-            self.toolbar.addAction(self.actions[a])
-        return tb
+    # def toolbar(self, name):
+    #     """Create a new toolbar corresponding to the menu."""
+    #     # TODO: Fix this error!
+    #     tb = QtWidgets.QToolBar(name)
+    #     print(f"NEW TOOLBAR {tb}")
+    #     for n in self.actions:
+    #         print(f"ADDED ACTION {n}")
+    #         self.toolbar.addAction(self.actions[a])
+    #     return tb
 
 
 ################################ MenuBar ##################################
@@ -511,13 +508,13 @@ class Action(QtWidgets.QAction):
         """Execute the connected function"""
         args = self.data()
         if args is None:
-            #print("EXECUTE FUNC WITHOUT ARGS")
+            # print("EXECUTE FUNC WITHOUT ARGS")
             self.func()
         elif isinstance(args, tuple):
-            #print(f"EXECUTE FUNC WITH ARGS {args}")
+            # print(f"EXECUTE FUNC WITH ARGS {args}")
             self.func(*args)
         else:
-            #print(f"EXECUTE FUNC WITH SINGLE ARG {args}")
+            # print(f"EXECUTE FUNC WITH SINGLE ARG {args}")
             self.func(args)
 
 
@@ -584,7 +581,7 @@ class ActionList():
             if self.menu:
                 self.menu.removeAction(action)
             if self.toolbar:
-                 self.toolbar.removeAction(action)
+                self.toolbar.removeAction(action)
             del self.actions[name]
 
 
@@ -599,15 +596,15 @@ class ActionList():
         return list(self.actions.keys())
 
 
-    def toolbar(self, name):
-        """Create a new toolbar corresponding to the menu."""
-        # TODO: Fix this error!
-        tb = QtWidgets.QToolBar(name)
-        print(f"NEW TOOLBAR {nb}")
-        for n in self.actions:
-            print(f"ADDED ACTION {n}")
-            self.toolbar.addAction(self.actions[a])
-        return tb
+    # def toolbar(self, name):
+    #     """Create a new toolbar corresponding to the menu."""
+    #     # TODO: Fix this error!
+    #     tb = QtWidgets.QToolBar(name)
+    #     print(f"NEW TOOLBAR {nb}")
+    #     for n in self.actions:
+    #         print(f"ADDED ACTION {n}")
+    #         self.toolbar.addAction(self.actions[a])
+    #     return tb
 
 
 # End

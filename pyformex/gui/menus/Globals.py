@@ -30,11 +30,8 @@
 Graphic Tools plugin menu for pyFormex.
 """
 import pyformex as pf
-from pyformex import utils
 from pyformex.script import listAll, export, forgetAll
-from pyformex.gui.draw import askItems, ack
-from pyformex.plugins import objects
-
+from pyformex.gui.draw import askItems, ack, _I
 from pyformex.formex import Formex
 
 def editFormex(F, name):
@@ -54,6 +51,7 @@ def editFormex(F, name):
         print(p)
         print(e)
         F.__init__(x, F.prop, e)
+
 
 Formex.edit = editFormex
 
@@ -120,7 +118,7 @@ def create():
     if res:
         name = res['name']
         if name in database:
-            warning("The variable named '%s' already exists!")
+            pf.warning(f"{name=} already exists!")
         else:
             export({name: '__initial__'})
 
@@ -148,7 +146,7 @@ def rename_():
     F = database.check(single=True)
     if F is not None:
         oldname = database.names[0]
-        res = askItems([('Name', oldname)], caption = 'Rename variable')
+        res = askItems([('Name', oldname)], caption='Rename variable')
         if res:
             name = res['Name']
             export({name: F})
@@ -174,7 +172,7 @@ MenuData = ('Globals', [
     ('  Keep', keep_),
     ('  Delete', forget_),
     ('  Delete All', delete_all),
-    ])
+])
 
 
 # End

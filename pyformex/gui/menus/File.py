@@ -94,10 +94,15 @@ def openProject(fn=None, exist=False, access=['wr', 'rw', 'w', 'r'],
     with draw.busyCursor():  # loading  may take a while
         proj = project.Project(signature=signature, **res)
     if proj.signature != signature:
-        pf.warning("The project was written with %s, while you are now running %s. If the latter is the newer one, this should probably not cause any problems. Saving is always done in the current format of the running version. Save your project and this message will be avoided on the next reopening." % (proj.signature, signature))
-
+        pf.warning(
+            f"The project was written with {proj.signature}, while you are"
+            f" now running {signature}. If the latter is the newer one, this"
+            " should probably not cause any problems. Saving is always done"
+            " in the current format of the running version. Save your project"
+            " and this message will be avoided on the next reopening.")
     proj.hits = 0
-    pf.debug("START COUNTING HITS", pf.DEBUG.PROJECT)
+    if pf.debugon(pf.DEBUG.PROJECT):
+        print("START COUNTING HITS")
     return proj
 
 
@@ -126,7 +131,7 @@ def readProjectFile(fn):
         except Exception:
             pass
 
-    pf.warning("The project file '%s' could not be loaded" % fn)
+    pf.warning(f"The project file '{fn}' could not be loaded")
     return None
 
 
@@ -171,15 +176,16 @@ def setProject(proj):
     should be added to the project. Set True or False to force or reject
     the adding without asking.
     """
-    print("Setting current project to %s" % proj.filename)
-    print("Project contents: %s" % proj.contents())
+    print("Setting current project to", proj.filename)
+    print("Project contents:", proj.contents())
     keep = {}
     if pf.PF:
-        print("Current pyFormex globals: %s" % pf.PF.contents())
+        print("Current pyFormex globals:", pf.PF.contents())
         _delete = "Delete"
         _add = "Keep non existing"
         _overwrite = "Keep all (overwrite project)"
-        res = draw.ask("What shall I do with the current pyFormex globals?", [_delete, _add, _overwrite])
+        res = draw.ask("What shall I do with the current pyFormex globals?",
+                       [_delete, _add, _overwrite])
         if res == _add:
             keep = utils.removeDict(pf.PF, proj)
         elif res == _overwrite:
@@ -191,7 +197,7 @@ def setProject(proj):
         updateSettings({
             'curproj': pf.PF.filename,
             'workdir': Path(pf.PF.filename).parent,
-            }, save=True)
+        }, save=True)
     pf.GUI.setcurproj(pf.PF.filename)
 
     if hasattr(proj, '_autoscript_'):
@@ -199,9 +205,12 @@ def setProject(proj):
         _show = "Show it"
         _edit = "Load it in the editor"
         _exec = "Execute it"
-        res = draw.ask("There is an autoscript stored inside the project.\nIf you received this project file from an untrusted source, you should probably not execute it.", [_ignore, _show, _edit, _exec])
+        res = draw.ask(
+            "There is an autoscript stored inside the project.\nIf you"
+            " received this project file from an untrusted source, you"
+            " should probably not execute it.", [_ignore, _show, _edit, _exec])
         if res == _show:
-            res = draw.showText(proj._autoscript_)  # ,actions=[_ignore,_edit,_show])
+            res = draw.showText(proj._autoscript_)
             return
         if res == _exec:
             draw.playScript(proj._autoscript_)
@@ -214,7 +223,9 @@ def setProject(proj):
             openScript(fn)
             editApp(fn)
 
-    if hasattr(proj, 'autofile') and draw.ack("The project has an autofile attribute: %s\nShall I execute this script?" % proj.autofile):
+    if hasattr(proj, 'autofile') and draw.ack(
+            f"The project has an autofile attribute: {proj.autofile}\n"
+            "Shall I execute this script?"):
         draw.processArgs([proj.autofile])
 
     listProject()
@@ -251,12 +262,12 @@ def importProject():
     proj = openProject(exist=True, access='r')
     if proj:  # only if non-empty
         keys = proj.contents()
-        res = draw.askItems(
-            [_I('mode', choices=['All', 'Defined', 'Undefined', 'Selected', 'None'], itemtype='radio'),
-                _I('selected', choices=keys, itemtype='select'),
-                ],
-            caption='Select variables to import',
-            )
+        res = draw.askItems([
+            _I('mode',
+               choices=['All', 'Defined', 'Undefined', 'Selected', 'None'],
+               itemtype='radio'),
+            _I('selected', choices=keys, itemtype='select'),
+        ], caption='Select variables to import')
         if res:
             mode = res['mode'][0]
             if mode == 'A':
@@ -269,7 +280,7 @@ def importProject():
                 proj = utils.selectDict(proj, res['selected'])
             elif mode == 'N':
                 return
-            print("Importing symbols: %s" % proj.contents())
+            print("Importing symbols:", proj.contents())
             pf.PF.update(proj)
             listProject()
 
@@ -301,7 +312,7 @@ def saveProject():
     This function does nothing if the current project is a temporary one.
     """
     if pf.PF.filename is not None:
-        print("Saving Project contents: %s" % pf.PF.contents())
+        print("Saving Project contents", pf.PF.contents())
         # Always put the current version is projects saved from file menu!
         pf.PF.signature = pf.fullVersion()
         with draw.busyCursor():
@@ -331,13 +342,13 @@ def saveAsProject():
         updateSettings({
             'curproj': pf.PF.filename,
             'workdir': Path(pf.PF.filename).parent,
-            }, save=True)
+        }, save=True)
         pf.GUI.setcurproj(pf.PF.filename)
 
 
 def listProject():
     """Print all global variable names."""
-    print("pyFormex globals: %s" % pf.PF.contents())
+    print("pyFormex globals:", pf.PF.contents())
 
 def clearProject():
     """Clear the contents of the current project."""
@@ -357,22 +368,22 @@ def closeProject(save=None, clear=None):
     if pf.PF.filename is not None:
         if save is None:
             save = draw.ack("Save the current project before closing it?")
-        print("Closing project %s (save=%s)" % (pf.PF.filename, save))
+        print(f"Closing project {pf.PF.filename} ({save=})")
         if save:
             saveProject()
             if pf.PF:
                 listProject()
                 if clear is None:
-                    clear = draw.ask("What shall I do with the existing globals?", ["Delete", "Keep"]) == "Delete"
-
+                    clear = draw.ask(
+                        "What shall I do with the existing globals?",
+                        ["Delete", "Keep"]) == "Delete"
     if clear:
         pf.PF.clear()
-
     pf.PF.filename = None
     pf.GUI.setcurproj('None')
     updateSettings({
         'curproj': pf.PF.filename,
-        }, save=True)
+    }, save=True)
 
 
 def closeProjectWithoutSaving():
@@ -383,7 +394,8 @@ def closeProjectWithoutSaving():
 def convertProjectFile():
     proj = openProject(pf.PF.filename, access=['c'], default='c', exist=True)
     if proj is not None:
-        pf.debug("Converting project file %s" % proj.filename, pf.DEBUG.PROJECT|pf.DEBUG.INFO)
+        if pf.debugon(pf.DEBUG.PROJECT | pf.DEBUG.INFO):
+            print("Converting project file", proj.filename)
         proj.convert(proj.filename.replace('.pyf', '_converted.pyf'))
 
 
@@ -455,7 +467,7 @@ def editApp(appname=None):
         else:
             fn = apps.findAppSource(app)
         if not fn.exists():
-            draw.showWarning("The file '%s' does not exist" % fn)
+            draw.showWarning(f"The file '{fn}' does not exist")
             return
 
     draw.editFile(fn)
@@ -480,7 +492,8 @@ def saveImage(multi=False):
     if res:
         pf.verbose(3, res)
         del res['set_size']
-        pf.debug(res, pf.DEBUG.IMAGE)
+        if pf.debugon(pf.DEBUG.IMAGE):
+            print(res)
         # updateSettings({'workdir': Path(opt.fn).parent}, save=True)
         image.saveImage(**res)
 
@@ -506,6 +519,7 @@ def saveIcon():
     if fn:
         image.saveIcon(fn, size=32)
 
+
 viewer = None
 def showImage():
     """Display an image file."""
@@ -521,7 +535,6 @@ def listAll():
     print(pf.PF)
 
 
-
 def createMovieInteractive():
     """Create a movie from a saved sequence of images.
 
@@ -533,28 +546,26 @@ def createMovieInteractive():
     names = image.multisave['filename']
     glob = names.glob()
 
-    res = draw.askItems(
-        [_I('files', glob),
-          _I('encoder', choices=['mencoder', 'convert', 'ffmpeg']),
-          _G('Mencoder', [
-              _I('fps', 10),
-              _I('vbirate', 800),
-              ]),
-          _G('Convert', [
-              _I('delay', 1),
-              _I('colors', 256),
-              ]),
-          ],
-        enablers = [
-            ('encoder', 'mencoder', 'Mencoder'),
-            ('encoder', 'convert', 'Convert'),
-          ])
+    res = draw.askItems([
+        _I('files', glob),
+        _I('encoder', choices=['mencoder', 'convert', 'ffmpeg']),
+        _G('Mencoder', [
+            _I('fps', 10),
+            _I('vbirate', 800),
+        ]),
+        _G('Convert', [
+            _I('delay', 1),
+            _I('colors', 256),
+        ]),
+    ], enablers=[
+        ('encoder', 'mencoder', 'Mencoder'),
+        ('encoder', 'convert', 'Convert'),
+    ])
     if not res:
         return
 
     with draw.busyCursor():
         image.createMovie(**res)
-
 
 
 #
@@ -566,12 +577,12 @@ def createMovieInteractive():
 #     fn = draw.askNewFilename(pf.cfg['workdir'], ['pgf', 'all'])
 #     if fn:
 #         with draw.busyCursor():
-#             print("Exporting current scene to %s" % fn)
+#             print("Exporting current scene to", fn)
 #             fn = fn.with_suffix('.pgf')
 #             W = WebGL(fn.stem)
 #             W.addScene()
 #             res = W.exportPGF(fn, sep='')
-#             print("Contents: %s" % res)
+#             print("Contents:", res)
 
 
 last_exported_webgl = None
@@ -600,20 +611,21 @@ def multiWebGL():
     if draw.the_multiWebGL is None:
         print("NO CURRENT EXPORT")
     else:
-        print("CURRENTLY EXPORTED: %s" % draw.the_multiWebGL.scenes)
+        print("CURRENTLY EXPORTED:", draw.the_multiWebGL.scenes)
 
     if draw.the_multiWebGL is None:
         fn = draw.askNewFilename(pf.cfg['workdir'], 'html')
         if fn:
-            print("Exporting multiscene WebGL to %s" % fn)
+            print("Exporting multiscene WebGL to", fn)
             draw.multiWebGL(fn=fn)
             print(draw.the_multiWebGL)
 
     if draw.the_multiWebGL is not None:
         res = draw.askItems([
-            _I('name', draw.the_multiWebGL.name, text='Name of the scene', tooltip='An empty name will skip the export of the current scene'),
+            _I('name', draw.the_multiWebGL.name, text='Name of the scene',
+               tooltip='An empty name will skip the export of the current scene'),
             _I('finish', False, text='Finish the export'),
-            ])
+        ])
         if res['name']:
             draw.multiWebGL(res['name'])
         if res['finish']:
@@ -630,9 +642,10 @@ def showWebGL():
 
 def recordSession():
     """Record the current pyFormex session."""
-    pf.debug("RECORDING with dri=%s" % pf.options.dri, pf.DEBUG.IMAGE)
+    if pf.debugon(pf.DEBUG.IMAGE):
+        print(f"RECORDING with {pf.options.dri=}")
     utils.External.require('ffmpeg')
-    dia =  dialogs.RecordSessionDialog(pf.cfg['workdir'])
+    dia = dialogs.RecordSessionDialog(pf.cfg['workdir'])
     res = dia.getResults()
     if res:
         image.recordSession(**res)
@@ -676,6 +689,6 @@ MenuData = ('File', [
     ('Show exported WebGL', showWebGL),
     ('Show HTML', draw.showHtml),
     ('Record Session', recordSession),
-    ])
+])
 
 # End

@@ -124,7 +124,7 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
         nonlocal filters, filter_combo, tool
         pf.canvas.pick_tool = item.value()[:3].lower()
         filters = _tool_filter_choices(tool)
-        #print("CHANGE FILTERS",tool,filters)
+        # print("CHANGE FILTERS",tool,filters)
         filter_combo.setChoices(filters)
         filter_combo.setValue(filters[0])
 
@@ -165,7 +165,7 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
             print(f"PICK {mode=}, {tool=}, {func=}, {filter=}, "
                   f"{pickable=}, {_rect=}, {minobj=}")
         sel = pf.canvas.pick(mode, tool, oneshot, func,
-                                 filter, pickable, _rect, minobj)
+                             filter, pickable, _rect, minobj)
     finally:
         # cleanup
         if pf.canvas.pick_mode is not None:
@@ -276,8 +276,8 @@ def query_angle(colorid=0, colorstep=1, show=True, prec=None):
         angle, n = gt.rotationAngle(P0-P1, P2-P1)
         angle, n = angle[0], n[0]
         draw.printc(f"Angle: {angle:.{prec}} degrees, axis: {n}",
-                        color=color)
-        lines = draw.draw(Formex([[P0, P1],[P1, P2]]), linewidth=3, color=color,
+                    color=color)
+        lines = draw.draw(Formex([[P0, P1], [P1, P2]]), linewidth=3, color=color,
                           rendertype=4, ontop=True, bbox='last', view=None)
         marks = draw.drawMarks([(P0+P1+P2)/3], [f"{angle:.{prec}}"], size=20,
                                color=color, gravity='')
@@ -345,7 +345,7 @@ def addButton(toolbar, tooltip, icon, func, repeat=False, toggle=False,
         b.setAutoRepeat(True)
         b.setAutoRepeatDelay(500)
         b.clicked.connect(a.trigger)
-        #b.clicked.connect(func)
+        # b.clicked.connect(func)
     if toggle:
         raise ValueError("use widgets.ToggleToolButton instead")
     b.setToolTip(tooltip)
@@ -361,43 +361,44 @@ def removeButton(toolbar, button):
 
 pickmenudata ={
     'title': 'Pick tools',
-    'items' : [
-        ('Pick point', picksel, {'data':'point', 'icon':'pick-point'}),
-        ('Pick element', picksel, {'data':'element', 'icon':'pick-element'}),
-        ('Pick actor', picksel, {'data':'actor', 'icon':'pick-actor'}),
+    'items': [
+        ('Pick point', picksel, {'data': 'point', 'icon': 'pick-point'}),
+        ('Pick element', picksel, {'data': 'element', 'icon': 'pick-element'}),
+        ('Pick actor', picksel, {'data': 'actor', 'icon': 'pick-actor'}),
     ],
     'default': 'Pick element',
 }
 
 querymenudata = {
     'title': 'Query tools',
-    'items' : [
-        ('Query point', query, {'data':'point', 'icon':'query-point'}),
-        ('Query element', query, {'data':'element', 'icon':'query-element'}),
-        ('Query actor', query, {'data':'actor', 'icon':'query-actor'}),
-        ('Query distance', query_distance, {'icon':'query-dist'}),
-        ('Query angle', query_angle, {'icon':'query-angle'}),
-   ],
+    'items': [
+        ('Query point', query, {'data': 'point', 'icon': 'query-point'}),
+        ('Query element', query, {'data': 'element', 'icon': 'query-element'}),
+        ('Query actor', query, {'data': 'actor', 'icon': 'query-actor'}),
+        ('Query distance', query_distance, {'icon': 'query-dist'}),
+        ('Query angle', query_angle, {'icon': 'query-angle'}),
+    ],
     'default': 'Query element',
 }
 
 
 def addActionButtons(toolbar):
     """Add the script action buttons to the toolbar."""
+    from pyformex import core
     from pyformex.gui import draw
     from pyformex.gui.menus import File
     action = {}
     avail_buttons = [
         ("Play", "next", draw.play, False),
         ("ReRun", "rerun", draw.replay, False),
-        ## ( "Step", "nextstop", draw.step, False ),
+        # ( "Step", "nextstop", draw.step, False ),
         ("Continue", "ff", draw.fforward, False),
-        ("Stop", "stop", draw.raiseExit, False),
+        ("Stop", "stop", core.raiseExit, False),
         ("Edit", "pencil", File.editApp, False),
-#        ("Info", "info", draw.showDoc, False),
+        # ("Info", "info", draw.showDoc, False),
         ("Query", "query", querymenudata, True),
         ("Pick", "pick", pickmenudata, True),
-        ]
+    ]
     # Filter configured buttons
     show_buttons = pf.cfg['gui/actionbuttons']
     show_buttons = [b for b in avail_buttons if b[0].lower() in show_buttons]
@@ -440,20 +441,19 @@ def addCameraButtons(toolbar):
     ]
     for but in buttons:
         icon = widgets.pyformexIcon(but[1])
-        a = toolbar.addAction(icon, but[0], but[2])
+        toolbar.addAction(icon, but[0], but[2])
         b = toolbar.children()[-1]  # Get the QToolButton for the last action
         if len(but) < 4 or but[3]:
             b.setAutoRepeat(True)
             b.setAutoRepeatDelay(500)
             # This causes a double action on the button click
             # only use it if we can detach the button press from trigger
-            #b.released.connect(a.trigger)
+            # b.released.connect(a.trigger)
         if len(but) >= 5:
             pass
             # This is currently not used
-            #b.setCheckable(but[4])
-            #b.released.connect(a.toggle)
-
+            # b.setCheckable(but[4])
+            # b.released.connect(a.toggle)
         b.setToolTip(but[0])
 
 
@@ -462,7 +462,7 @@ def addCameraButtons(toolbar):
 #########################
 
 class ViewportToggle(widgets.ToggleToolButton):
-    """A toolbar button that toggles the state of a Viewpor attribute
+    """A toolbar button that toggles the state of a Viewport attribute
 
     attr: one of 'perspective',
     """
@@ -471,9 +471,7 @@ class ViewportToggle(widgets.ToggleToolButton):
         self.attr = attr
         super().__init__(
             toolbar, icons, func=self.setstate, status=self.getstate,
-            checked=self.getstate(), # THIS DOES NOT WORK
-            #checked=False,
-            tooltip=tooltip)
+            checked=self.getstate(), tooltip=tooltip)
 
     def getstate(self):
         """Get the current state of the viewport attribute."""
@@ -598,6 +596,7 @@ def setPerspective():
 def setProjection():
     perspective_button.setstate(False)
 
+
 ################# Timeout Button ###############
 
 timeout_button = None  # the timeout toggle button
@@ -616,10 +615,12 @@ def toggleTimeout(onoff=None):
         # THIS SUSPENDS ALL WAITING! WE SHOULD IMPLEMENT A TIMEOUT!
         # BY FORCING ALL INDEFINITE PAUSES TO A WAIT TIME EQUAL TO
         # WIDGET INPUT TIMEOUT
-        pf.debug("FREEING the draw lock")
+        if pf.debugon(pf.DEBUG.DRAW):
+            print("FREEING the draw lock")
         pf.GUI.drawlock.free()
     else:
-        pf.debug("ALLOWING the draw lock")
+        if pf.debugon(pf.DEBUG.DRAW):
+            print("ALLOWING the draw lock")
         pf.GUI.drawlock.allow()
     return onoff
 
@@ -629,7 +630,8 @@ def addTimeoutButton(toolbar):
     global timeout_button
     if pf.cfg['gui/timeoutbutton']:
         if timeout_button is None:
-            timeout_button = addButton(toolbar, 'Toggle Timeout', 'clock', toggleTimeout, toggle=True, checked=False)
+            timeout_button = addButton(toolbar, 'Toggle Timeout', 'clock',
+                                       toggleTimeout, toggle=True, checked=False)
     else:
         if timeout_button is not None:
             removeButton(toolbar, timeout_button)

@@ -38,39 +38,43 @@ This module also detects the underlying windowing system.
 Currently, the pyFormex GUI is only guaranteed on X11.
 For other systems, a warning will be printed that some things may not work.
 """
-import sys
-
 import pyformex as pf
 from pyformex import Path
-from pyformex import utils
+from pyformex import software
 
-BINDINGS = ('pyside2', 'pyqt5')
+BINDINGS = ('pyside2', 'pyqt5', 'pyside6', 'pyqt6')
 bindings = pf.cfg['gui/bindings'].lower()
 
 if bindings in BINDINGS:
-    utils.Module.require(bindings)
+    software.Module.require(bindings)
 else:
     # Try using any existing bindings
     bindings = ''
     for b in BINDINGS:
-        if utils.Module.has(b):
+        if software.Module.has(b):
             bindings = b
             break
 
 if bindings == 'pyside2':
-    from PySide2 import QtCore, QtGui, QtOpenGL, QtWidgets
-    from PySide2.QtCore import Signal, Slot
+    from PySide2 import QtCore, QtGui, QtOpenGL, QtWidgets    # noqa: F401
+    from PySide2.QtCore import Signal, Slot    # noqa: F401
 
 elif bindings == 'pyqt5':
-    from PyQt5 import QtCore, QtGui, QtOpenGL, QtWidgets
-    from PyQt5.QtCore import pyqtSignal as Signal
-    from PyQt5.QtCore import pyqtSlot as Slot
+    from PyQt5 import QtCore, QtGui, QtOpenGL, QtWidgets    # noqa: F401
+    from PyQt5.QtCore import pyqtSignal as Signal    # noqa: F401
+    from PyQt5.QtCore import pyqtSlot as Slot    # noqa: F401
 
 else:
     bindings = ''
 
 if not bindings:
-    raise ValueError("\n"+"*"*40+"\nThe pyFormex GUI requires Python bindings for the Qt libraries.\n These are available as PySide2 or PyQt5.\nI could not find neither of them, so I can not continue.\nInstall one of these bindings for Python3 (including its OpenGL component)\nand then retry."+"\n"+"*"*40)
+    raise ValueError("\n" + "*"*40 + """
+The pyFormex GUI requires Python3 bindings for the Qt5 libraries.
+These are available as PySide2 or PyQt5 but I couldn't find either,
+so I can not continue.
+Install one of these bindings (at least its QtCore, QtGui, QtOpenGL
+and QtWidgets components) and then try again.
+""" + "*"*40)
 
 
 if bindings == 'pyside2':
@@ -79,6 +83,15 @@ if bindings == 'pyside2':
         return str(self)[2:-1]
     QtCore.QByteArray.toStr = QByteArrayToStr
 
+
+# If we get here, either PySide2 or PyQt5 are imported
+# Check for OpenGL and PIL
+if not pf.sphinx:
+    if pf.options.mgl:
+        software.Module.has('moderngl', fatal=True)
+    elif not pf.options.gl3:
+        software.Module.has('pyopengl', fatal=True)
+software.Module.has('pil', fatal=True)
 
 # Some Qt wrappers
 

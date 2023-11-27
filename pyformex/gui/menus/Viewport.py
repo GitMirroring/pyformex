@@ -49,15 +49,16 @@ def setTriade():
         _I('pos', pos, choices=[
             'lt', 'lc', 'lb', 'ct', 'cc', 'cb', 'rt', 'rc', 'rb']),
         _I('size', size),
-        ])
+    ])
     if res:
         draw.setTriade(res['triade'], res['pos'], res['size'])
 
 
 def setGrid():
-    canvasgrid_settings = dict([
-        (k, pf.cfg['canvasgrid/'+k]) for k in ['showgrid', 'spacing', 'size',
-                'linewidth', 'color', 'twocolor', 'color2', 'ontop']])
+    canvasgrid_settings = dict(
+        [(k, pf.cfg['canvasgrid/'+k]) for k in [
+            'showgrid', 'spacing', 'size', 'linewidth', 'color', 'twocolor',
+            'color2', 'ontop']])
     res = draw.askItems(store=canvasgrid_settings, save=False, items=[
         _I('showgrid', True, text='Show grid'),
         _I('spacing', text='Distance between grid lines'),
@@ -68,9 +69,9 @@ def setGrid():
         _I('color2', itemtype='color', text='Second line color'),
         _I('ontop', ),
         _I('_save_', False, text='Save as my defaults'),
-        ], enablers=[
-            ('twocolor', True, 'color2')
-        ])
+    ], enablers=[
+        ('twocolor', True, 'color2')
+    ])
     if res:
         if res['twocolor']:
             color = (res['color'], res['color2'])
@@ -78,7 +79,9 @@ def setGrid():
             color = res['color']
         s = res['size'] if res['size'] >= 1 else None
         if res['showgrid']:
-            draw.setGrid(on=res['showgrid'], d=res['spacing'], s=s, linewidth=res['linewidth'], ontop=res['ontop'], color=color, lighting=False)
+            draw.setGrid(on=res['showgrid'], d=res['spacing'], s=s,
+                         linewidth=res['linewidth'], ontop=res['ontop'],
+                         color=color, lighting=False)
         save = res['_save_']
         del res['showgrid']
         del res['_save_']
@@ -95,7 +98,7 @@ def setBgColor():
     bgmodes = pf.canvas.settings.bgcolor_modes
     mode = pf.canvas.settings.bgmode
     print(pf.canvas.settings.bgcolor)
-    color = saneColor(pf.canvas.settings.bgcolor).reshape(-1,3)
+    color = saneColor(pf.canvas.settings.bgcolor).reshape(-1, 3)
     if color.shape[0] != 4:
         color = at.resizeAxis(color, 4, 0)
     cur = Path(pf.canvas.settings.bgimage)
@@ -111,33 +114,35 @@ def setBgColor():
         if res:
             setBackground(**res)
 
-    bgcolor_dialog = widgets.Dialog(
-        [
-            _I('mode', mode, choices=bgmodes),
-            _I('color1', color[0], itemtype='color', func=changeColor, text='Background color 1 (Bottom Left)'),
-            _I('color2', color[1], itemtype='color', func=changeColor, text='Background color 2 (Bottom Right)'),
-            _I('color3', color[2], itemtype='color', func=changeColor, text='Background color 3 (Top Right)'),
-            _I('color4', color[3], itemtype='color', func=changeColor, text='Background color 4 (Top Left'),
-            _I('showimage', showimage, text='Show background image'),
-            _I('image', cur, text='Background image', itemtype='filename', filter='img', mode='exist', preview=viewer),
-            viewer,
-            _I('_save_', False, text='Save as default'),
-            ],
-        caption='Background settings',
-        enablers=[
-            ('mode', 'vertical', 'color4'),
-            ('mode', 'horizontal', 'color2'),
-            ('mode', 'full', 'color2', 'color3', 'color4'),
-            ('showimage', True, 'image'),
-            #('mode', 'solid', '_save_'),
-           ]
-        )
+    bgcolor_dialog = widgets.Dialog(items=[
+        _I('mode', mode, choices=bgmodes),
+        _I('color1', color[0], itemtype='color', func=changeColor,
+           text='Background color 1 (Bottom Left)'),
+        _I('color2', color[1], itemtype='color', func=changeColor,
+           text='Background color 2 (Bottom Right)'),
+        _I('color3', color[2], itemtype='color', func=changeColor,
+           text='Background color 3 (Top Right)'),
+        _I('color4', color[3], itemtype='color', func=changeColor,
+           text='Background color 4 (Top Left'),
+        _I('showimage', showimage, text='Show background image'),
+        _I('image', cur, text='Background image', itemtype='filename',
+           filter='img', mode='exist', preview=viewer),
+        viewer,
+        _I('_save_', False, text='Save as default'),
+    ], caption='Background settings', enablers=[
+        ('mode', 'vertical', 'color4'),
+        ('mode', 'horizontal', 'color2'),
+        ('mode', 'full', 'color2', 'color3', 'color4'),
+        ('showimage', True, 'image'),
+        # ('mode', 'solid', '_save_'),
+    ])
     res = bgcolor_dialog.getResults()
     if res:
         setBackground(**res)
 
 
-def setBackground(mode, color1, color2, color3, color4, showimage, image, _save_):
+def setBackground(mode, color1, color2, color3, color4, showimage, image,
+                  _save_):
     if mode == 'solid':
         color = color1
     elif mode == 'vertical':
@@ -160,9 +165,6 @@ def setBackground(mode, color1, color2, color3, color4, showimage, image, _save_
 
 def setColors():
     """Set the canvas colors"""
-
-    save_settings = pf.prefcfg['canvas']
-
     def close():
         nonlocal dia
         dia.close()
@@ -201,7 +203,7 @@ def setColors():
         nonlocal dia
         if not dia.validate():
             return
-        res = dia.results
+        # res = dia.results
         accept()
 
     dia = widgets.Dialog([
@@ -211,11 +213,11 @@ def setColors():
         _I('slcolor', pf.canvas.settings.slcolor, itemtype='color',
            text='Highlight color', func=on_color_change,
            tooltip='The color used for selected items in picking operations'),
-        ], actions=[
-            ('Cancel', close),
-            ('Accept for this session', accept),
-            ('Accept and Save', acceptAndSave),
-        ])
+    ], actions=[
+        ('Cancel', close),
+        ('Accept for this session', accept),
+        ('Accept and Save', acceptAndSave),
+    ])
     dia.show()
 
 
@@ -235,7 +237,7 @@ def setCanvasSize():
     res = draw.askItems([
         _I('w', pf.canvas.width()),
         _I('h', pf.canvas.height())
-        ], caption='Canvas size')
+    ], caption='Canvas size')
     if res:
         draw.canvasSize(res['w'], res['h'])
 
@@ -278,7 +280,10 @@ def canvasSettings():
             return
         res = dia.results
         vp = getVp(res['viewport'])
-        pf.debug("Changing Canvas settings for viewport %s to:\n%s"%(pf.GUI.viewports.viewIndex(vp), res), pf.DEBUG.CANVAS)
+        if pf.debugon(pf.DEBUG.CANVAS):
+            print("Changing Canvas settings for viewport "
+                  f"{pf.GUI.viewports.viewIndex(vp)} to:")
+            print(res)
         pf.canvas.settings.update(res, strict=False)
         pf.canvas.redrawAll()
         pf.canvas.update()
@@ -304,8 +309,9 @@ def canvasSettings():
 
     canv = pf.canvas
     vp = pf.GUI.viewports
-    pf.debug("Focus: %s; Current: %s" % (canv, vp), pf.DEBUG.CANVAS)
-    s = canv.settings
+    if pf.debugon(pf.DEBUG.CANVAS):
+        print(f"Focus canvas: {canv}; Current canvas: {vp}")
+    # s = canv.settings
 
     vp_choices = ['focus', 'current'] + [
         str(i) for i in range(len(pf.GUI.viewports.all))]
@@ -326,16 +332,16 @@ def canvasSettings():
             _I('alphablend'),
             _I('transparency', min=0.0, max=1.0),
             _I('avgnormals',),
-            ],
+        ],
         enablers=[
             ('alphablend', ('transparency')),
-            ],
+        ],
         actions=[
             ('Close', close),
             ('Apply and Save', acceptAndSave),
             ('Apply', accept),
-            ],
-        )
+        ],
+    )
     dia.show()
 
 
@@ -354,13 +360,14 @@ def viewportLayout():
     nrows = (nvps+ncols-1) // ncols
     if curdir == 1:
         nrows, ncols = ncols, nrows
-    res = draw.askItems([
+    res = draw.askItems(caption='Viewport configuration', items=[
         _I('nvps', nvps, text='Number of viewports'),
         _I('dir', directions[curdir], text='Layout direction', choices=directions),
         _I('ncols', ncols, text='Number of columns'),
         _I('nrows', nrows, text='Number of rows'),
-    ], enablers=[('dir', directions[0], 'ncols'), ('dir', directions[1], 'nrows')
-    ], caption='Viewport configuration')
+    ], enablers=[
+        ('dir', directions[0], 'ncols'), ('dir', directions[1], 'nrows')
+    ])
 
     if res:
         nvps = res['nvps']
@@ -380,8 +387,7 @@ def drawOptions(d={}):
     A dictionary may be specified to override the current defaults.
     """
     draw.setDrawOptions(d)
-    #print(pf.canvas.drawoptions)
-    res = draw.askItems(caption="Draw options",  items=[
+    res = draw.askItems(items=[
         _I('view', choices=['None']+views.viewNames(),
            tooltip="Camera viewing direction"),
         _I('bbox', choices=['auto', 'last'],
@@ -394,8 +400,7 @@ def drawOptions(d={}):
         _I('wait', tooltip="Activate the draw lock, guaranteeing the rendering"
            "will be visible for some time ('drawdelay')"),
         _I('silent', tooltip="Silently ignore non-drawable objects"),
-        ], store=pf.canvas.drawoptions, save=False,
-    )
+    ], caption="Draw options", store=pf.canvas.drawoptions, save=False)
     if not res:
         return
     if res['view'] == 'None':
@@ -410,16 +415,19 @@ def cameraSettings():
 
 def openglSettings():
     dia = None
+
     def apply_():
         if dia.validateData():
             canvas.glSettings(dia.results)
+
     def close():
         dia.close()
 
     dia = widgets.Dialog(caption='OpenGL settings', items=[
         _I('Line Smoothing', 'Off', itemtype='radio', choices=['On', 'Off']),
         _I('Polygon Mode', None, itemtype='radio', choices=['Fill', 'Line']),
-        _I('Polygon Fill', None, itemtype='radio', choices=['Front and Back', 'Front', 'Back']),
+        _I('Polygon Fill', None, itemtype='radio',
+           choices=['Front and Back', 'Front', 'Back']),
         _I('Culling', 'Off', itemtype='radio', choices=['On', 'Off']),
         # These are currently set by the render mode
         #            ('Shading',None,'radio',{'choices':['Smooth','Flat']}),
@@ -485,7 +493,7 @@ MenuData = ('Viewport', [
     ('Remove last viewport', draw.removeViewport),
     ('Save', draw.saveCanvas),
     ('Load', draw.loadCanvas),
-    ])
+])
 
 
 # TODO: Fix problems
@@ -496,10 +504,6 @@ MenuData = ('Viewport', [
 # Viewport->Canvas Settings: change focus
 # Viewport->Camera Settings: multiple failures
 # Viewport->OpenGL Settings: multiple failures
-
-
-def create_menu():
-    """Create the plugin menu."""
 
 
 # End

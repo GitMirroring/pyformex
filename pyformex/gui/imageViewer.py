@@ -28,11 +28,9 @@
 
 Part of this code was borrowed from the TrollTech Qt examples.
 """
+from PySide2 import QtCore, QtGui, QtWidgets
 
 caption = "pyFormex Image Viewer"
-
-import os, sys
-from PySide2 import QtCore, QtGui, QtWidgets
 
 
 def tr(s):
@@ -62,8 +60,9 @@ class ImageViewer(QtWidgets.QMainWindow):
         self.filename = path
         self.image = QtWidgets.QLabel()
         self.image.setBackgroundRole(QtGui.QPalette.Base)
-        self.image.setSizePolicy(QtWidgets.QSizePolicy.Ignored, QtWidgets.QSizePolicy.Ignored)
-        #self.image.setScaledContents(True)
+        self.image.setSizePolicy(QtWidgets.QSizePolicy.Ignored,
+                                 QtWidgets.QSizePolicy.Ignored)
+        # self.image.setScaledContents(True)
 
         self.scroll = QtWidgets.QScrollArea()
         self.scroll.setBackgroundRole(QtGui.QPalette.Dark)
@@ -87,16 +86,18 @@ class ImageViewer(QtWidgets.QMainWindow):
             filename = self.filename
             if filename is None:
                 filename = QtCore.QDir.currentPath()
-            filename = QtWidgets.QFileDialog.getOpenFileName(self, tr("Open File"), filename)[0]
+            filename = QtWidgets.QFileDialog.getOpenFileName(
+                self, tr("Open File"), filename)[0]
             if not filename:
                 return
 
         image = QtGui.QImage(filename)
         if image.isNull():
-            QtWidgets.QMessageBox.information(self, tr(caption), tr("Cannot load {}".format(filename)))
+            QtWidgets.QMessageBox.information(
+                self, tr(caption), tr("Cannot load {}".format(filename)))
             return
 
-        print("Size %sx%s" % (image.width(),image.height()))
+        print("Size %sx%s" % (image.width(), image.height()))
         self.filename = str(filename)
         self.image.setPixmap(QtGui.QPixmap.fromImage(image))
         self.scaleFactor = 1.0
@@ -134,7 +135,7 @@ class ImageViewer(QtWidgets.QMainWindow):
 
     def normalSize(self):
         self.image.resize(self.image.pixmap().size())
-        #self.image.adjustSize()
+        # self.image.adjustSize()
         self.scaleFactor = 1.0
 
     def fitToWindow(self):
@@ -199,7 +200,7 @@ shows how to use QPainter to print an image.</p>
         self.fitToImageAct = QtWidgets.QAction(tr("Fit &Window to Image"), self)
         self.fitToImageAct.setShortcut(tr("Ctrl+W"))
         self.fitToImageAct.setEnabled(False)
-        #self.fitToImageAct.setCheckable(True)
+        # self.fitToImageAct.setCheckable(True)
         self.fitToImageAct.triggered.connect(self.fitToImage)
 
         self.fitToWindowAct = QtWidgets.QAction(tr("&Fit Image to Window"), self)
@@ -281,7 +282,8 @@ shows how to use QPainter to print an image.</p>
 
 
     def adjustScrollBar(self, scrollBar, factor):
-        scrollBar.setValue(int(factor * scrollBar.value() + ((factor - 1) * scrollBar.pageStep()/2)))
+        scrollBar.setValue(int(factor * scrollBar.value() +
+                               ((factor - 1) * scrollBar.pageStep()/2)))
 
 
 def main():

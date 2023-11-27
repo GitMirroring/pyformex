@@ -29,11 +29,8 @@
 Signals are treated by the normal Qt machine. They can be emitted from
 anywhere, causing attached functions to be executed.
 """
-
-
 from pyformex.gui import QtCore
 from pyformex.gui import Signal
-
 
 class Signals(QtCore.QObject):
     """A class with all custom signals in pyFormex.
@@ -54,7 +51,7 @@ class Signals(QtCore.QObject):
     - RECTANGLE: a rectangle has been picked
     """
     CANCEL = Signal()
-    DONE   = Signal()
+    DONE = Signal()
     REDRAW = Signal()
     WAKEUP = Signal()
     TIMEOUT = Signal()

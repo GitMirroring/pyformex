@@ -33,13 +33,14 @@ import pyformex as pf
 from pyformex import arraytools as at
 from pyformex import utils
 from pyformex.gui import QtWidgets
+from . import qtutils
 from . import toolbar
 
-if not pf.sphinx:
-    if pf.options.mgl:
-        from opengl3.mglcanvas import *
-    else:
-        from .qtcanvas import *
+# if not pf.sphinx:
+#     if pf.options.mgl:
+#         from opengl3 import mglcanvas as mgl
+#     else:
+from .qtcanvas import QtCanvas
 
 ###########################################################################
 #####    Multiple Viewports    #######
@@ -70,7 +71,8 @@ class MultiCanvas(QtWidgets.QGridLayout):
         return self.all[i]
 
 
-    def changeLayout(self, nvps=None, ncols=None, nrows=None, pos=None, rstretch=None, cstretch=None, reset=False):
+    def changeLayout(self, nvps=None, ncols=None, nrows=None, pos=None,
+                     rstretch=None, cstretch=None, reset=False):
         """Change the lay-out of the viewports on the OpenGL widget.
 
         nvps: number of viewports
@@ -152,18 +154,17 @@ class MultiCanvas(QtWidgets.QGridLayout):
                 shared = None
 
         # Now shared should be a QtCanvas or None
-        pf.debug("New viewport sharing textures with %s" % shared, pf.DEBUG.DRAW)
+        if pf.debugon(pf.DEBUG.DRAW) and shared:
+            print(f"New viewport sharing textures with {shared}")
         if settings is None:
             try:
                 settings = self.current.settings
             except Exception:
                 settings = {}
-        #pf.debug("Create new viewport with settings:\n%s"%settings, pf.DEBUG.CANVAS)
-        ##
-        ## BEWARE: shared should be positional, settings should be keyword !
-        canv = QtCanvas(self.parent, shared, settings=settings)
-        #print(canv.settings)
-        return(canv)
+        if pf.debugon(pf.DEBUG.CANVAS):
+            print("Create new viewport with settings:\n", settings)
+        # BEWARE: shared should be positional, settings should be keyword !
+        return QtCanvas(self.parent, shared, settings=settings)
 
 
     def addView(self):
@@ -266,22 +267,20 @@ class MultiCanvas(QtWidgets.QGridLayout):
                 self.cstretch = self.cstretch[:col]
 
 
-##     def setCamera(self,bbox,view):
-##         self.current.setCamera(bbox,view)
-
     def updateAll(self):
-         pf.debug("UPDATING ALL VIEWPORTS", pf.DEBUG.GUI)
-         for v in self.all:
-             v.update()
-         pf.app.processEvents()
+        if pf.debugon(pf.DEBUG.GUI):
+            print("UPDATING ALL VIEWPORTS")
+        for v in self.all:
+            v.update()
+        pf.app.processEvents()
 
     def printSettings(self):
         for i, v in enumerate(self.all):
-            print("""
+            print(f"""
 ## VIEWPORTS ##
-Viewport %s;  Current:%s;  Settings:
-%s
-""" % (i, v == self.current, v.settings))
+Viewport {i};  Current:{v == self.current};  Settings:
+{v.settings}
+""")
 
 
     def linkScene(self, vp, to):
@@ -299,14 +298,14 @@ Viewport %s;  Current:%s;  Settings:
     def link(self, vp, to):
         """Link viewport vp to to"""
         nvps = len(self.all)
-        vp = checkInt(vp, 0, nvps-1)
-        to = checkInt(to, 0, nvps-1)
+        vp = at.checkInt(vp, 0, nvps-1)
+        to = at.checkInt(to, 0, nvps-1)
         # resolve links
         while to != vp and to in self.links:
             to = self.links[to]
         if to == vp:
             raise ValueError("Can not link viewport to itself")
-        print("Link viewport %s to %s" % (vp, to))
+        print(f"Link viewport {vp} to {to}")
         self.links[vp] = to
         tovp = self.all[to]
         oldvp = self.all[vp]
@@ -317,11 +316,11 @@ Viewport %s;  Current:%s;  Settings:
         oldvp.close()
         self.showWidget(newvp)
         newvp.scene = tovp.scene
-        #newvp.scene.actors = to.scene.actors
+        # newvp.scene.actors = to.scene.actors
         newvp.show()
         newvp.setCamera()
         newvp.redrawAll()
-        #newvp.updateGL()
+        # newvp.updateGL()
         pf.app.processEvents()
 
 
@@ -334,8 +333,8 @@ Viewport %s;  Current:%s;  Settings:
             'rowwise': self.rowwise,
             'ncols': self.ncols,
             'current': self.viewIndex(self.current),
-#            'canvas': self.viewIndex(pf.canvas),
-            }
+            # 'canvas': self.viewIndex(pf.canvas),
+        }
         for i, vp in enumerate(self.all):
             d[f'canvas{i}'] = dict(vp.settings)
             d[f'camera{i}'] = vp.camera.settings()
@@ -356,7 +355,7 @@ Viewport %s;  Current:%s;  Settings:
         nrows = None
         if not rowwise:
             ncols, nrows = nrows, ncols
-        self.changeLayout(nvps = nvps, ncols=ncols, nrows=nrows)
+        self.changeLayout(nvps=nvps, ncols=ncols, nrows=nrows)
         for i in range(len(self.all)):
             Ci = config[f'canvas{i}']
             canvas = self.all[i]
@@ -372,7 +371,7 @@ Viewport %s;  Current:%s;  Settings:
     ## PZF interface ##
 
     def pzf_dict(self):
-        return { 'kargs:p': self.settings() }
+        return {'kargs:p': self.settings()}
 
     @classmethod
     def pzf_load(clas, **kargs):

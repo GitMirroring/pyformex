@@ -27,7 +27,6 @@
 """General Qt utility functions.
 
 """
-
 import pyformex as pf
 
 def Size(w):
@@ -50,11 +49,11 @@ def relPos(w, parent=None):
         parent = pf.GUI
     x, y = 0, 0
     while w != parent:
-        #print(w)
+        # print(w)
         dx, dy = w.x(), w.y()
         x += dx
         y += dy
-        #print("rel pos = %s, %s; abs pos = %s, %s" % (dx,dy,x,y))
+        # print(f"rel pos = {dx}, {dy}; abs pos = {x}, {y}")
         w = w.parent()
         if not w:
             break

@@ -31,7 +31,6 @@ rendering capabilities of pyFormex. The full contents of this module
 is available to scripts running in the pyFormex GUI without the need
 to import it.
 """
-import sys
 import textwrap
 
 import numpy as np
@@ -43,7 +42,6 @@ from pyformex import process
 from pyformex import utils
 from pyformex import coords
 from pyformex import Path
-from pyformex import colors
 from pyformex.attributes import Attributes
 from pyformex.formex import Formex, connect
 from pyformex.gui import dialogs
@@ -53,17 +51,12 @@ from pyformex.gui import toolbar
 from pyformex.gui import image
 from pyformex.gui import drawlock
 from pyformex.opengl import actors, decors, camera
+from pyformex.core import chdir, named, runAny, PzfFile, Coords, Varray
 
 # Extra things that we want in the scripting language
-from pyformex import print_err
-from pyformex.script import *
-from pyformex.core import *
-from pyformex.colors import *
 from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
-from pyformex.gui.toolbar import timeout
-from pyformex.gui import image
 from pyformex.gui import views
-
+from pyformex.core import *    # noqa: F403, F401
 
 #################### Interacting with the user ###############################
 
@@ -102,10 +95,11 @@ def exitGui(res=0):
 def closeGui():
     """Close the GUI.
 
-    Calling this function from a script closes the GUI and terminates
+    Calling this function from a scriptyes closes the GUI and terminates
     pyFormex.
     """
-    pf.debug("Closing the GUI: currently, this will also terminate pyformex.", pf.DEBUG.GUI)
+    if pf.debugon(pf.DEBUG.GUI):
+        print("Closing the GUI: currently, this will also terminate pyformex.")
     pf.GUI.close()
 
 
@@ -149,11 +143,11 @@ def showError(text, actions=['OK'], **kargs):
     """Show an error message and wait for user acknowledgement."""
     return showMessage(text, actions, 'error', **kargs)
 
-#@utils.deprecated_by('draw.warning', 'draw.showWarning')
+# @utils.deprecated_by('draw.warning', 'draw.showWarning')
 def warning(*args, **kargs):
     showWarning(*args, **kargs)
 
-#@utils.deprecated_by('draw.error', 'draw.showError')
+# @utils.deprecated_by('draw.error', 'draw.showError')
 def error(*args, **kargs):
     showError(*args, **kargs)
 
@@ -206,16 +200,10 @@ def showText(text, itemtype='text', actions=[('OK',)], modal=True,
 
     If modal is False, return the open dialog window.
     """
-    if mono:
-        font = "DejaVu Sans Mono"
-    else:
-        font = "DejaVu Sans"
-    w = Dialog(size=(0.75, 0.75),
-        items=[_I('text', text, itemtype=itemtype, text='', font=font, size=(-1, -1))],
-        modal=modal,
-        actions=actions,
-        caption='pyFormex Text Display',
-        )
+    font = "DejaVu Sans Mono" if mono else "DejaVu Sans"
+    w = Dialog(caption='pyFormex Text Display', size=(0.75, 0.75), items=[
+        _I('text', text, itemtype=itemtype, text='', font=font, size=(-1, -1)),
+    ], modal=modal, actions=actions)
     if modal:
         return w.getResults()
     else:
@@ -325,7 +313,7 @@ def showDoc(obj=None, rst=True, modal=False):
             return
         obj = pf.prefcfg['curfile']
         if utils.is_script(obj):
-            #print "obj is a script"
+            # print "obj is a script"
             from pyformex.utils import getDocString
             text = getDocString(obj)
             obj = None
@@ -337,7 +325,7 @@ def showDoc(obj=None, rst=True, modal=False):
         text = obj.__doc__
 
     if text is None:
-        raise ValueError("No documentation found for object %s" % obj)
+        raise ValueError(f"No documentation found for object {obj}")
 
     text = utils.forceReST(text, underline=True)
     if pf.GUI.doc_dialog is None:
@@ -386,7 +374,7 @@ def editFile(fn, exist=False):
     or starts a new Emacs session if none is running.
     Emacs
     """
-    print("Edit File: %s" % fn)
+    print("Edit File:", fn)
     if pf.cfg['editor']:
         fn = Path(fn)
         if exist and not fn.exists():
@@ -438,7 +426,7 @@ def askItems(items, *, modal=True, timeout=None, timeoutfunc=None, **kargs):
     res = w.getResults(modal=modal, timeout=timeout, timeoutfunc=timeoutfunc)
     _dialog_widget = None
     # The dialog result is currently not available
-    #_dialog_result = w.closure
+    # _dialog_result = w.closure
     return res
 
 
@@ -454,25 +442,25 @@ def currentDialog():
 
 def selectItems(choices, caption='Select from list', default=[], single=False,
                 check=False, sort=False, **kargs):
-     """Ask the user to select one or more items from a list.
+    """Ask the user to select one or more items from a list.
 
-     This is a convenience function presenting a dialog with a single
-     input item: an InputList. It allows the user to select one or more items
-     from a list.
+    This is a convenience function presenting a dialog with a single
+    input item: an InputList. It allows the user to select one or more items
+    from a list.
 
-     Returns
-     -------
-     list
-         A list with the selected items
-     """
-     res = askItems([
-         _I(name='input', value=default, itemtype='select', choices=choices,
-            text='', single=single, check=check, sort=sort, **kargs),
-     ], caption=caption)
-     res = res['input'] if res else []
-     if sort:
-         res.sort()
-     return res
+    Returns
+    -------
+    list
+        A list with the selected items
+    """
+    res = askItems([
+        _I(name='input', value=default, itemtype='select', choices=choices,
+           text='', single=single, check=check, sort=sort, **kargs),
+    ], caption=caption)
+    res = res['input'] if res else []
+    if sort:
+        res.sort()
+    return res
 
 
 def askFile(path=None, filter='all', *, mode='file', compr=False,
@@ -631,7 +619,7 @@ def checkWorkdir():
     Returns True if the current workdir is writable.
     """
     try:
-        tmpfile = utils.TempFile(dir='.')
+        _ = utils.TempFile(dir='.')
     except (FileNotFoundError, PermissionError):
         warning(
             f"Your current working directory {pf.cfg['workdir']} does not exist "
@@ -639,7 +627,7 @@ def checkWorkdir():
             f"existing path where you have write permission.")
         askDirname()   # this also changes the current workdir
         try:
-            tmpfile = utils.TempFile(dir='.')
+            _ = utils.TempFile(dir='.')
         except (FileNotFoundError, PermissionError):
             return False
     return True
@@ -674,7 +662,8 @@ def printc(*args, color=None, sep=' ', end='\n'):
     pf.GUI.update()
     pf.app.processEvents()
 
-# compatibility
+
+# For compatibility
 printMessage = printc
 
 
@@ -776,7 +765,8 @@ def pause(timeout=None, msg=None):
     if msg is None and timeout is None:
         msg = "Use the Play/Step/Continue button to proceed"
 
-    pf.debug("Pause (%s): %s" % (timeout, msg), pf.DEBUG.SCRIPT)
+    if pf.debugon(pf.DEBUG.SCRIPT):
+        print(f"Pause ({timeout}): {msg}")
     if msg:
         print(msg)
 
@@ -813,7 +803,7 @@ def sleep(duration, granularity=0.01, func=None):
     Normally you should set granularity < duration.
     """
     if duration > 0:
-        granularity = min(granularity,duration)
+        granularity = min(granularity, duration)
     R = drawlock.Repeater(func, duration=duration, sleep=granularity)
     R.start()
 
@@ -833,7 +823,7 @@ def do_after(sec, func):
     import threading
     t = threading.Timer(sec, func)
     t.start()
-    pf.logger.info("Started timer for %s: %s" % (sec, func))
+    pf.logger.info(f"Started timer for {sec}: {func}")
 
 
 def monitor_qt(P, check=False):
@@ -854,7 +844,7 @@ def monitor_qt(P, check=False):
             stdout, stderr = P.communicate()
             return process.DoneProcess(P.args, -1, stdout=stdout, stderr=stderr,
                                        timedout=True)
-        except :
+        except Exception:
             # Unexpected error
             P.kill()
             raise
@@ -867,12 +857,12 @@ def monitor_qt(P, check=False):
 
 def runLongTask(args, finished='info', **kargs):
     """Run a long lasting subprocess without blocking the GUI"""
-    #print(f"Starting long task: {args}")
+    # print(f"Starting long task: {args}")
     kargs['wait'] = False
-    #print(f"With options: {kargs}")
+    # print(f"With options: {kargs}")
     P = utils.command(args, **kargs)
     if P:
-        #print(P)
+        # print(P)
         P = monitor_qt(P)
         if finished == 'info':
             showText(f"""..
@@ -1000,13 +990,13 @@ def saveCamera(fn=None):
         fn = askNewFilename(pf.cfg['workdir'], 'pzf')
     if fn:
         PzfFile(fn).save(_camera=True),
-        print("Saved Camera Settings to '%s'" % fn)
+        print(f"Saved Camera Settings to '{fn}'")
 
 def loadCamera(fn=None):
     if fn is None:
-        fn = askFilename(pf.cfg['workdir'], ['pzf','all'])
+        fn = askFilename(pf.cfg['workdir'], ['pzf', 'all'])
     if fn:
-        print("Loading Camera Settings from '%s'" % fn)
+        print(f"Loading Camera Settings from '{fn}'")
         if fn.endswith('.pzf'):
             res = PzfFile(fn).load()
             camera = res.get('_camera', None)
@@ -1087,7 +1077,9 @@ def flyAlong(path, upvector=[0., 1., 0.], sleeptime=None):
         if not path.nplex() in (2, 3):
             raise ValueError
     except Exception:
-        raise ValueError("The camera path should be (convertible to) a plex-2 or plex-3 Formex!")
+        raise ValueError(
+            "The camera path should be (convertible to) a plex-2 "
+            "or plex-3 Formex!")
 
     nplex = path.nplex()
     if sleeptime is None:
@@ -1196,27 +1188,6 @@ def removeAnnotations():
     pf.canvas.scene.removeAny(pf.canvas.scene.annotations)
 
 
-# for comaptibility
-from pyformex.gui.toolbar import pick
-
-# These are undocumented, and deprecated: use pick() instead
-# @utils.deprecated_by('pickActors', 'pick')
-# def pickActors(filter=None, oneshot=False, func=None):
-#     return pick('actor', filter, oneshot, func)
-
-# @utils.deprecated_by('pickElements', 'pick')
-# def pickElements(filter=None, oneshot=False, func=None):
-#     return pick('element', filter, oneshot, func)
-
-# @utils.deprecated_by('pickPoints', 'pick')
-# def pickPoints(filter=None, oneshot=False, func=None):
-#     return pick('point', filter, oneshot, func)
-
-# @utils.deprecated_by('pickEdges', 'pick')
-# def pickEdges(filter=None, oneshot=False, func=None):
-#     return pick('edge', filter, oneshot, func)
-
-
 # This could probably be moved into the canvas picking functions
 def pickProps(filter=None, oneshot=False, func=None, pickable=None, prompt=None):
     """Pick property numbers
@@ -1224,7 +1195,7 @@ def pickProps(filter=None, oneshot=False, func=None, pickable=None, prompt=None)
     This is like pick('element'), but returns the (unique) property numbers
     of the picked elements of the actors instead.
     """
-    C = pick('element', filter, oneshot, func)
+    C = toolbar.pick('element', filter, oneshot, func)
     for a in C.keys():
         actor = pf.canvas.actors[a]
         object = actor.object
@@ -1245,7 +1216,7 @@ def pickFocus():
     This enters interactive point picking mode and
     sets the focus to the center of the picked points.
     """
-    K = pick('point', oneshot=True)
+    K = toolbar.pick('point', oneshot=True)
     removeHighlight()
     if K:
         X = []
@@ -1258,58 +1229,58 @@ def pickFocus():
         focus(X)
 
 
-LineDrawing = None
-edit_modes = ['undo', 'clear', 'close']
+# LineDrawing = None
+# edit_modes = ['undo', 'clear', 'close']
 
-def drawLinesInter(mode ='line', single=False, func=None):
-    """Enter interactive drawing mode and return the line drawing.
+# def drawLinesInter(mode ='line', single=False, func=None):
+#     """Enter interactive drawing mode and return the line drawing.
 
-    See viewport.py for more details.
-    This function differs in that it provides default displaying
-    during the drawing operation and a button to stop the drawing operation.
+#     See viewport.py for more details.
+#     This function differs in that it provides default displaying
+#     during the drawing operation and a button to stop the drawing operation.
 
-    The drawing can be edited using the methods 'undo', 'clear' and 'close',
-    which are presented in a combobox.
-    """
-    def _set_edit_mode(item):
-        """Set the drawing edit mode."""
-        s = item.value()
-        if s in edit_modes:
-            pf.canvas.edit_drawing(s)
-        if pf.canvas.drawing_mode is not None:
-            warning("You need to finish the previous drawing operation first!")
+#     The drawing can be edited using the methods 'undo', 'clear' and 'close',
+#     which are presented in a combobox.
+#     """
+#     def _set_edit_mode(item):
+#         """Set the drawing edit mode."""
+#         s = item.value()
+#         if s in edit_modes:
+#             pf.canvas.edit_drawing(s)
+#         if pf.canvas.drawing_mode is not None:
+#             warning("You need to finish the previous drawing operation first!")
 
-    if pf.canvas.drawing_mode is not None:
-        warning("You need to finish the previous drawing operation first!")
-        return
-    if func is None:
-        func = showLineDrawing
-    drawing_buttons = widgets.ButtonBox('Drawing:', [
-        ('Cancel', pf.canvas.cancel_drawing),
-        ('OK', pf.canvas.accept_drawing)])
-    pf.GUI.statusbar.addWidget(drawing_buttons)
-    edit_combo = widgets.InputCombo(
-        'Edit:', None, choices=edit_modes, func=_set_edit_mode)
-    pf.GUI.statusbar.addWidget(edit_combo)
-    lines = pf.canvas.drawLinesInter(mode, single, func)
-    pf.GUI.statusbar.removeWidget(drawing_buttons)
-    pf.GUI.statusbar.removeWidget(edit_combo)
-    return lines
+#     if pf.canvas.drawing_mode is not None:
+#         warning("You need to finish the previous drawing operation first!")
+#         return
+#     if func is None:
+#         func = showLineDrawing
+#     drawing_buttons = widgets.ButtonBox('Drawing:', [
+#         ('Cancel', pf.canvas.cancel_drawing),
+#         ('OK', pf.canvas.accept_drawing)])
+#     pf.GUI.statusbar.addWidget(drawing_buttons)
+#     edit_combo = widgets.InputCombo(
+#         'Edit:', None, choices=edit_modes, func=_set_edit_mode)
+#     pf.GUI.statusbar.addWidget(edit_combo)
+#     lines = pf.canvas.drawLinesInter(mode, single, func)
+#     pf.GUI.statusbar.removeWidget(drawing_buttons)
+#     pf.GUI.statusbar.removeWidget(edit_combo)
+#     return lines
 
 
-def showLineDrawing(L):
-    """Show a line drawing.
+# def showLineDrawing(L):
+#     """Show a line drawing.
 
-    L is usually the return value of an interactive draw operation, but
-    might also be set by the user.
-    """
-    global LineDrawing
-    if LineDrawing:
-        undecorate(LineDrawing)
-        LineDrawing = None
-    if L.size != 0:
-        LineDrawing = decors.Lines(L, color='yellow', linewidth=3)
-        decorate(LineDrawing)
+#     L is usually the return value of an interactive draw operation, but
+#     might also be set by the user.
+#     """
+#     global LineDrawing
+#     if LineDrawing:
+#         undecorate(LineDrawing)
+#         LineDrawing = None
+#     if L.size != 0:
+#         LineDrawing = decors.Lines(L, color='yellow', linewidth=3)
+#         decorate(LineDrawing)
 
 
 def exportWebGL(fn, createdby=50, **kargs):
@@ -1331,7 +1302,7 @@ def exportWebGL(fn, createdby=50, **kargs):
     """
     from pyformex.plugins.webgl import WebGL
     fn = Path(fn)
-    print("Exporting current scene to %s" % fn)
+    print("Exporting current scene to", fn)
     curdir = Path.cwd()
     with busyCursor():
         chdir(fn.parent, create=True)
@@ -1347,7 +1318,8 @@ def exportWebGL(fn, createdby=50, **kargs):
 
 the_multiWebGL = None
 
-def multiWebGL(name=None, fn=None, title=None, description=None, keywords=None, author=None, createdby=50):
+def multiWebGL(name=None, fn=None, title=None, description=None, keywords=None,
+               author=None, createdby=50):
     """Export the current scene to WebGL.
 
     fn is the (relative or absolute) pathname of the .html and .js files to be
@@ -1372,16 +1344,17 @@ def multiWebGL(name=None, fn=None, title=None, description=None, keywords=None, 
             if fn.is_absolute():
                 chdir(fn.parent)
             proj = fn.stem
-            print("PROJECT %s" % proj)
-            the_multiWebGL = WebGL(proj, title=title, description=description, keywords=keywords, author=author)
+            print("PROJECT", proj)
+            the_multiWebGL = WebGL(proj, title=title, description=description,
+                                   keywords=keywords, author=author)
 
         if the_multiWebGL is not None:
             if name is not None:
-                print("Exporting current scene to %s" % the_multiWebGL.name)
+                print("Exporting current scene to", the_multiWebGL.name)
                 the_multiWebGL.addScene(name)
 
             elif fn is None:  # No name, and not just starting
-                print("Finishing export of %s" % the_multiWebGL.name)
+                print("Finishing export of", the_multiWebGL.name)
                 ret = the_multiWebGL.export(createdby=createdby)
                 the_multiWebGL = None
 
@@ -1530,12 +1503,12 @@ def drawable(objects):
 
 
 # Accepted keyword parameters for draw
-## color='prop',colormap=None,alpha=None,
-## bkcolor=None,bkcolormap=None,bkalpha=None,
-## mode=None,linewidth=None,linestipple=None,
-## marksize=None,nolight=False,ontop=False,
+# color='prop',colormap=None,alpha=None,
+# bkcolor=None,bkcolormap=None,bkalpha=None,
+# mode=None,linewidth=None,linestipple=None,
+# marksize=None,nolight=False,ontop=False,
 
-def draw(F, clear=None, **kargs):
+def draw(F, clear=None, **kargs):    # noqa: C901
     """Draw geometrical object(s) with specified drawing options and settings.
 
     This is the generic drawing function in pyFormex.
@@ -1740,7 +1713,7 @@ def draw(F, clear=None, **kargs):
         kargs['clear_'] = clear
 
     draw_options = ['view', 'bbox', 'clear_', 'shrink', 'shrink_factor',
-                     'wait', 'silent', 'single', ]
+                    'wait', 'silent', 'single', ]
 
     # handle the shrink special case: bool or float
     if 'shrink' in kargs:
@@ -1778,7 +1751,8 @@ def draw(F, clear=None, **kargs):
     nres = len(FL)
 
     if nres < ntot and not opts.silent:
-        raise ValueError("Data contains undrawable objects (%s/%s)" % (ntot-nres, ntot))
+        raise ValueError("Data contains undrawable objects "
+                         f"({ntot-nres}/ntot)")
 
     # Shrink the objects if requested
     if opts.shrink:
@@ -1791,7 +1765,8 @@ def draw(F, clear=None, **kargs):
         clear_canvas()
 
     if opts.view not in [None, 'last', 'cur']:
-        pf.debug("SETTING VIEW to %s" % opts.view, pf.DEBUG.DRAW)
+        if pf.debugon(pf.DEBUG.DRAW):
+            print("SETTING VIEW to", opts.view)
         setView(opts.view)
 
     with busyCursor():
@@ -1824,10 +1799,11 @@ def draw(F, clear=None, **kargs):
 
         view = opts.view
         bbox = opts.bbox
-        pf.debug(pf.canvas.drawoptions, pf.DEBUG.OPENGL)
-        pf.debug(opts, pf.DEBUG.OPENGL)
-        pf.debug(view, pf.DEBUG.OPENGL)
-        pf.debug(bbox, pf.DEBUG.OPENGL)
+        if pf.debugon(pf.DEBUG.DRAW):
+            print(pf.canvas.drawoptions)
+            print(opts)
+            print(view)
+            print(bbox)
 
         # Adjust the camera
         # use the view and bbox args
@@ -1849,7 +1825,8 @@ def draw(F, clear=None, **kargs):
         pf.app.processEvents()
 
         # Save the rendering if autosave on
-        pf.debug("AUTOSAVE %s" % image.autoSaveOn())
+        if pf.debugon(pf.DEBUG.DRAW):
+            print("AUTOSAVE", image.autoSaveOn())
         if image.autoSaveOn():
             image.saveNext()
 
@@ -1887,8 +1864,8 @@ def setDrawOptions(kargs0={}, **kargs):
 
 
 def showDrawOptions():
-    print("Current Drawing Options: %s" % pf.canvas.drawoptions)
-    print("Current Viewport Settings: %s" % pf.canvas.settings)
+    print("Current Drawing Options:", pf.canvas.drawoptions)
+    print("Current Viewport Settings:", pf.canvas.settings)
 
 
 def reset():
@@ -1948,7 +1925,7 @@ def setShrink(shrink=None):
         d = {
             'shrink': True,
             'shrink_factor': shrink,
-            }
+        }
     else:
         if shrink is None:
             shrink = not pf.canvas.drawoptions['shrink']
@@ -1987,7 +1964,7 @@ def drawVectors(P, v, size=None, nolight=True, **drawOptions):
     return draw(connect([P, Q]), nolight=nolight, **drawOptions)
 
 
-def drawPlane(P, N, size=(1.0,1.0), **drawOptions):
+def drawPlane(P, N, size=(1.0, 1.0), **drawOptions):
     from pyformex.plugins.tools import Plane
     p = Plane(P, N, size)
     return draw(p, bbox='last', **drawOptions)
@@ -2064,9 +2041,9 @@ def drawMarks(X, M, *, colors=None, prefix='', ontop=True, fuse=False,
         # TODO: if multiple colors are used, we should also pick the
         # corrrect colors.
         X, ind = X.fuse()
-        ind = Varray(ind.reshape(-1,1)).inverse()
+        ind = Varray(ind.reshape(-1, 1)).inverse()
         M = [','.join([str(M[i]) for i in row]) for row in ind]
-    #print(colors, kargs)
+    print(colors, kargs)
     A = actors.TextArray(val=M, pos=X, colors=colors, prefix=prefix, **kargs)
     drawActor(A)
     return A
@@ -2103,7 +2080,7 @@ def drawNumbers(G, numbers=None, *, offset=0, trl=None, ontop=True, **kargs):
         for doing the real work.
     """
     if ontop is None:
-        ontop = getcfg('draw/numbersontop')
+        ontop = pf.cfg['draw/numbersontop']
     try:
         X = G.centroids()
     except Exception:
@@ -2148,7 +2125,8 @@ def drawVertexNumbers(F, color='black', trl=None, ontop=False):
     FC = F.coords.reshape((-1, 3))
     if trl is not None:
         FC = FC.trl(trl)
-    return drawMarks(FC, np.resize(np.arange(F.coords.shape[-2]), (FC.shape[0])), color=color, ontop=ontop)
+    return drawMarks(FC, np.resize(np.arange(F.coords.shape[-2]), (FC.shape[0])),
+                     color=color, ontop=ontop)
 
 
 def drawBbox(F, *, actor=None, color='black', **kargs):
@@ -2182,7 +2160,7 @@ def drawBbox(F, *, actor=None, color='black', **kargs):
     return A
 
 
-def drawBboxGrid():
+def drawBboxGrid(F):
     """Draw a grid in the bbox of the Geometry object F.
 
     F is any object that has a `bbox` method.
@@ -2191,6 +2169,8 @@ def drawBboxGrid():
     bb = F.bbox()
     nx = np.array([4, 4, 4])
     G = actors.Grid(nx=nx, ox=bb[0], dx=(bb[1]-bb[0])/nx, planes='f')
+    annotate(G)
+    return G
 
 
 def drawText(text, pos, **kargs):
@@ -2292,11 +2272,10 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
     See also :func:`drawImage`.
     """
     from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
-    from pyformex import colors
 
     with busyCursor():
         # Create the colors
-        #print("TYPE %s" % type(image))
+        # print("TYPE", type(image))
         if isinstance(image, np.ndarray):
             # undocumented feature: allow direct draw of 2d array
             color = image
@@ -2304,7 +2283,7 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
                 color = color / 255
             nx, ny = color.shape[:2]
             colortable = None
-            #print(color)
+            # print(color)
         else:
             image = resizeImage(image, nx, ny)
             nx, ny = image.width(), image.height()
@@ -2320,7 +2299,7 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
             F = Formex('1:0')
         F = F.replicm((nx, ny)).centered()
         F.attrib(color=color, colormap=colortable, nolight=True,
-                 imageshape=(nx,ny))
+                 imageshape=(nx, ny))
         # Draw the grid using the image colors
         FA = draw(F)
     return FA
@@ -2516,7 +2495,7 @@ def view(v, wait=True):
     if v != 'last':
         angles, orient = views.getAngles(v)
         if not angles:
-            utils.warn("A view named '%s' has not been created yet" % v)
+            utils.warn(f"A view named '{v}' has not been created yet")
             return
         pf.canvas.setCamera(None, angles, orient)
     setView(v)
@@ -2563,7 +2542,7 @@ def leftView():
 def rightView():
     view("right")
 def topView():
-    view("top");
+    view("top")
 def bottomView():
     view("bottom")
 def isoView():
@@ -2760,7 +2739,7 @@ def colorindex(color):
         return i[0]
     else:
         i = len(cmap)
-        print("Add color %s = %s to viewport colormap" % (i, color))
+        print(f"Add color {i} = {color} to viewport colormap")
         color = color.reshape(1, 3)
         pf.canvas.settings.colormap = np.concatenate([cmap, color], axis=0)
     return i
@@ -2943,7 +2922,7 @@ def saveCanvas(fn=None):
         fn = askNewFilename(pf.cfg['workdir'], 'all')
     if fn:
         PzfFile(fn).save(_canvas=True)
-        print("Saved Canvas Settings to '%s'" % fn)
+        print(f"Saved Canvas Settings to '{fn}'")
 
 
 def loadCanvas(fn=None):
@@ -2951,7 +2930,7 @@ def loadCanvas(fn=None):
     if fn is None:
         fn = askFilename(pf.cfg['workdir'], ['pzf', 'all'])
     if fn:
-        print("Loading Canvas Settings from '%s'" % fn)
+        print(f"Loading Canvas Settings from '{fn}'")
         if fn.endswith('.pzf'):
             res = PzfFile(fn).load()
             canvas = res.get('_canvas', None)
@@ -2970,7 +2949,8 @@ def select(*args):
 # Make _I, _G, _C, _T be included when doing 'from gui.draw import *'
 #
 
-__all__ = [n for n in list(globals().keys()) if not n.startswith('_')] + ['_I', '_G', '_C', '_T']
+__all__ = [n for n in list(globals().keys()) if not n.startswith('_')] + [
+    '_I', '_G', '_C', '_T']
 
 
 #######################################################

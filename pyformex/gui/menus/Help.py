@@ -145,7 +145,7 @@ def searchIndex():
     from pyformex.gui.draw import _I
     res = draw.askItems([
         _I('text', '', text='String to search'),
-        ])
+    ])
 
     if res:
         showLocalURL(f"search.html?q={res['text']}&check_keywords=yes&area=default")
@@ -160,14 +160,13 @@ def searchText():
     from pyformex.gui.draw import _I
     res = draw.askItems([
         _I('pattern', '', text='String to grep'),
-        _I('options', '', text='Options', tooltip=
-           "Some cool options: -a (extended search), -i (ignore case), "
+        _I('options', '', text='Options',
+           tooltip="Some cool options: -a (extended search), -i (ignore case), "
            "-f (literal string), -e (extended regexp)"),
-        ])
-
+    ])
     if res:
         out = utils.grepSource(relative=False, **res)
-        draw.showText(out, mono=True) #, modal=False)
+        draw.showText(out, mono=True)  # , modal=False)
 
 
 def catchAndDisplay(expression):
@@ -211,7 +210,7 @@ A tool for generating, manipulating and transforming 3D geometrical models by se
 {pf.Copyright}
 
 Distributed under the GNU GPL version 3 or later
-""")
+""")  # noqa: E501
 
 def developers():
     """Display the list of developers."""
@@ -240,34 +239,23 @@ def developers():
                   "bverheg@gmail.com\n")
 
 
-_cookies = [
-    "Smoking may be hazardous to your health.",
-    "Windows is a virus.",
-    "Coincidence does not exist. Perfection does.",
-    "It's all in the code.",
-    "Python is the universal glue.",
-    "Intellectual property is a mental illness.",
-    "Programmers are tools for converting caffeine into code.",
-    "There are 10 types of people in the world: those who understand binary, and those who don't.",
-    "Linux: the choice of a GNU generation",
-    "Everything should be made as simple as possible, but not simpler. (A. Einstein)",
-    "Perfection [in design] is achieved, not when there is nothing more to add, but when there is nothing left to take away. (Antoine de Saint-Exupéry)",
-    "Programming today is a race between software engineers striving to build bigger and better idiot-proof programs, and the universe trying to build bigger and better idiots. So far, the universe is winning. (Rick Cook)",
-    "In theory, theory and practice are the same. In practice, they're not. (Yoggi Berra)",
-    "Most good programmers do programming not because they expect to get paid or get adulation by the public, but because it is fun to program. (Linus Torvalds)",
-    "Always code as if the guy who ends up maintaining your code will be a violent psychopath who knows where you live. (Martin Golding)",
-    "If Microsoft had developed Internet, we could not ever see the source code of web pages. HTML might be a compiled language then.",
-    "What one programmer can do in one month, two programmers can do in two months.",
-    "Windows 9x: n. 32 bit extensions and a graphical shell for a 16 bit patch to an 8 bit operating system originally coded for a 4 bit microprocessor, written by a 2 bit company that can't stand 1 bit of competition. (Cygwin FAQ)",
-    "You know, when you have a program that does something really cool, and you wrote it from scratch, and it took a significant part of your life, you grow fond of it. When it's finished, it feels like some kind of amorphous sculpture that you've created. It has an abstract shape in your head that's completely independent of its actual purpose. Elegant, simple, beautiful.\nThen, only a year later, after making dozens of pragmatic alterations to suit the people who use it, not only has your Venus-de-Milo lost both arms, she also has a giraffe's head sticking out of her chest and a cherubic penis that squirts colored water into a plastic bucket. The romance has become so painful that each day you struggle with an overwhelming urge to smash the fucking thing to pieces with a hammer. (Nick Foster)",
-    "One of my most productive days was throwing away 1000 lines of code. (Ken Thompson)",
-    ]
-utils.shuffle(_cookies)
+_NO_COOKIES = 'No cookies found :('
+_cookies = []
 
 def roll(l):
     l.append(l.pop(0))
 
 def cookie():
+    global _cookies
+    if not _cookies:
+        try:
+            cookie_file = pf.cfg['datadir'] / 'cookies.txt'
+            _cookies = cookie_file.read_text().split('\n')
+            print(f"Read {len(_cookies)} cookies")
+            utils.shuffle(_cookies)
+        except Exception:
+            _cookies = [_NO_COOKIES]
+
     draw.showInfo(_cookies[0], ["OK"])
     roll(_cookies)
 
@@ -325,10 +313,12 @@ def showHelp(action):
     If the action's data is a tuple with a callable as first item,
     call it with the remainder of the tuple as arguments.
     """
-    pf.debug(f"SHOWHELP {action.text()}", pf.DEBUG.HELP)
+    if pf.debugon(pf.DEBUG.HELP):
+        print(f"SHOWHELP {action.text()}")
     data = action.data()
     if data and isinstance(data, tuple) and callable(data[0]):
         data[0](*data[1:])
+
 
 ##### extra help items when running from source directory ########
 
@@ -341,12 +331,18 @@ if pf.installtype in 'UG':
         ('gtsinside', (_E, 'gts', 'gtsinside')),
     ]
     dev_docs = [
-        ('Developer Guides',[
-            ('Developer HOWTO', (_F, devdir / "HOWTO-dev.rst")),
-            ('pyFormex coding style guide', (_F, devdir / "HOWTO-style.rst")),
-            ('Installation of extra software', (_F, devdir / "install-extra.rst")),
-            ('Numpy documentation guidelines', (_U, 'https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard')),
-            ('re-structured text (reST)', (_U, 'http://docutils.sourceforge.io/rst.html')),
+        ('Developer Guides', [
+            ('Developer HOWTO', (
+                _F, devdir / "HOWTO-dev.rst")),
+            ('pyFormex coding style guide', (
+                _F, devdir / "HOWTO-style.rst")),
+            ('Installation of extra software', (
+                _F, devdir / "install-extra.rst")),
+            ('Numpy documentation guidelines', (
+                _U, 'https://numpydoc.readthedocs.io/en/latest/'
+                'format.html#docstring-standard')),
+            ('re-structured text (reST)', (
+                _U, 'http://docutils.sourceforge.io/rst.html')),
         ]),
         ('Build local documentation', buildHtmlDocs),
     ]
@@ -356,16 +352,7 @@ else:
 
 ########## The help menu ##########
 
-def menu_enabler(menu):
-    """Disable items that are not available"""
-    if not checkHtmlDir():
-        m = menu['Help']
-        first = m.index('Local documentation')
-        last = m.index('Search in index')
-        for a in m.actions()[first:last+1]:
-            a.setEnabled(False)
-
-MenuData = ('Help',[
+MenuData = ('Help', [
     ('Online documentation', (_U, pf.cfg['help/webdoc'])),
     ('---', None),
     ('Local documentation', (_L, 'index.html')),
@@ -409,8 +396,15 @@ MenuData = ('Help',[
     ('Install Externals', [
         ('Instant Meshes', (_E, 'instant', 'instant-meshes')),
     ] + dev_installs),
-] + dev_docs,
-            { 'func': showHelp }
-)
+] + dev_docs, {'func': showHelp})
+
+def menu_enabler(menu):
+    """Disable items that are not available"""
+    if not checkHtmlDir():
+        m = menu['Help']
+        first = m.index('Local documentation')
+        last = m.index('Search in index')
+        for a in m.actions()[first:last+1]:
+            a.setEnabled(False)
 
 # End

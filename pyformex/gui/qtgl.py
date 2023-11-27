@@ -27,7 +27,6 @@
 """Qt OpenGL format
 
 """
-
 import pyformex as pf
 from pyformex.gui import QtOpenGL
 
@@ -56,9 +55,9 @@ def setOpenGLFormat():
     """
     global _opengl_format
     fmt = QtOpenGL.QGLFormat.defaultFormat()
-    if pf.DEBUG.OPENGL in pf.options.debuglevel:
-        pf.debug(OpenGLVersions(fmt), pf.DEBUG.OPENGL)
-        pf.debug("Initial " + OpenGLFormat(fmt), pf.DEBUG.OPENGL)
+    if pf.debugon(pf.DEBUG.OPENGL):
+        print(OpenGLVersions(fmt))
+        print("Initial " + OpenGLFormat(fmt))
     if pf.options.dri is not None:
         fmt.setDirectRendering(pf.options.dri)
     try:
@@ -71,11 +70,11 @@ def setOpenGLFormat():
     if pf.options.multisample:
         fmt.setSampleBuffers(True)
     QtOpenGL.QGLFormat.setDefaultFormat(fmt)
-    #QtOpenGL.QGLFormat.setOverlayFormat(fmt)
-    #fmt.setDirectRendering(False)
+    # QtOpenGL.QGLFormat.setOverlayFormat(fmt)
+    # fmt.setDirectRendering(False)
     _opengl_format = fmt
-    if pf.DEBUG.OPENGL in pf.options.debuglevel:
-        pf.debug("Set " + OpenGLFormat(fmt), pf.DEBUG.OPENGL)
+    if pf.debugon(pf.DEBUG.OPENGL):
+        print("Set " + OpenGLFormat(fmt))
     return fmt
 
 

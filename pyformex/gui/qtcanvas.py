@@ -35,26 +35,19 @@ import math
 import numpy as np
 
 import pyformex as pf
-from pyformex import utils
+from pyformex import arraytools as at
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh
-
+from pyformex.collection import Collection
+from pyformex.coords import Coords
 from pyformex.opengl import canvas
 from pyformex.opengl.gl import GL
-
-from pyformex import arraytools as at
-from pyformex.gui import QtCore, QtGui, QtOpenGL, QtWidgets
-from pyformex.gui import qtutils
-from pyformex.gui import qtgl
-from pyformex.gui import image
 from pyformex.plugins import imagearray
 
-
-from pyformex.collection import Collection
-from pyformex.config import Config
-from pyformex.coords import Coords
-from pyformex.arraytools import isInt, unitVector, stuur, checkInt
-from pyformex.gui.signals import Signal
+from . import QtCore, QtGui, QtOpenGL, QtWidgets
+from . import qtutils
+from . import qtgl
+from .signals import Signal
 
 # Some 2D vector operations
 # We could do this with the general functions of coords.py,
@@ -235,15 +228,15 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     class Communicate(QtCore.QObject):
         RECTANGLE = Signal()
         CANCEL = Signal()
-        DONE   = Signal()
+        DONE = Signal()
 
 
     def __init__(self, *args, **kargs):
         """Initialize an empty canvas."""
         QtOpenGL.QGLWidget.__init__(self, *args)
-        if pf.DEBUG.OPENGL in pf.options.debuglevel:
+        if pf.debugon(pf.DEBUG.OPENGL):
             fmt = qtgl.OpenGLFormat(self.format())
-            pf.debug(f"QtCanvas.__init__:\n{fmt}", pf.DEBUG.OPENGL)
+            print(f"QtCanvas.__init__:\n{fmt}")
             # TODO: In case of multisample, report the number of samples here
 
         # Define our private signals
@@ -490,17 +483,17 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         h = self.height()
         qim = self.image(picking=obj_type)
         if pf.debugon(pf.DEBUG.PICK):
-            qimmy = qim.copy(x0+1,h-y1+1,x1-x0-1,y1-y0-1)  # qt has y downwards
+            qimmy = qim.copy(x0+1, h-y1+1, x1-x0-1, y1-y0-1)  # qt has y down
             savefile = pf.preffile.parent / 'pick_debug.png'
             imagearray.removeAlpha(qimmy).save(savefile)
         crop = imagearray.qimage2numpy(qim, indexed=False)
-        if (x0,y0) == (x1,y1):
+        if (x0, y0) == (x1, y1):
             # No movement: pick pixel under mouse
             crop = crop[y0, x0]
         else:
             x1, y1 = max(x1, x0+2), max(y1, y0+2)
             crop = crop[y0+1:y1, x0+1:x1]
-        crop = crop.reshape(-1,4)
+        crop = crop.reshape(-1, 4)
         print
         uniq = at.uniqueRows(crop)
         crop = crop[uniq]
@@ -540,7 +533,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         from pyformex.colors import luminance, RGBcolor
         self.camera.lock()
         w, h = self.saneSize(*size)
-        data = self.rgb((w,h))
+        data = self.rgb((w, h))
         shape = data.shape[:2]
 
         if bgcolor:
@@ -557,7 +550,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         rng = data.max() - data.min()
         bbox = self.bbox
         ctr = self.camera.project((bbox[0]+bbox[1])*.05)
-        axis = unitVector(self.camera.eye-self.camera.focus)
+        axis = at.unitVector(self.camera.eye-self.camera.focus)
         #
         # NOTE: the + [0.5,0.5] should be checked and then be
         #       moved inside the isoline function!
@@ -567,7 +560,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             wc, hc = self.getSize()
             sx = float(wc)/w
             sy = float(hc)/h
-            #print("Post scaling %s,%s" % (sx,sy))
+            # print(f"Post scaling {sx}, {sy}")
             seg[..., 0] *= sx
             seg[..., 1] *= sy
         X = Coords(seg).trl([0., 0., ctr[0][2]])
@@ -604,7 +597,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         while self.interaction_busy:
             # This allows us to push mouse rectangle picking events
             if self.events:
-               self.emit_events(self.events.pop(0))
+                self.emit_events(self.events.pop(0))
             timer.msleep(20)
             pf.app.processEvents()
 
@@ -645,7 +638,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         elif action == MOVE:
             if self.trackfunc:
-               self.trackfunc(x, y, self.zplane)
+                self.trackfunc(x, y, self.zplane)
             self.draw_state_rect(*self.state)  # Remove old rectangle
             self.draw_state_rect(x, y)     # Draw new rectangle
             self.swapBuffers()
@@ -688,7 +681,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         elif action == MOVE:
             if self.trackfunc:
-               self.trackfunc(x, y, self.zplane)
+                self.trackfunc(x, y, self.zplane)
             self.draw_state_line(*self.state)  # Remove oldline
             self.draw_state_line(x, y)     # Draw new line
             self.swapBuffers()
@@ -729,7 +722,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         elif action == RELEASE:
             self.drawn = self.unproject(x, y, self.zplane)
             self.interaction_busy = False
-
 
     def getRectangle(self, yup=True):
         """Let the user pick a rectangle.
@@ -825,7 +817,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
 
     def emit_events(self, events):
-        #pf.logger.debug("sending events %s" % events)
+        # pf.logger.debug("sending events %s" % events)
         for event in events:
             pf.app.sendEvent(self, event)
 
@@ -838,12 +830,11 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         """
         if pf.debugon(pf.DEBUG.PICK):
             print(f"PICK_PIXELS {self.pick_mode}")
-        # Allow a different pickable list than the pickable actors.
-        # This is used in the draw2d plugin.
-        if self.pickable is None:
-            pickable = [a for a in self.actors if a.pickable]
-        else:
-            pickable = self.pickable
+        # With pick_pixels, pickable can only be set on the actors.
+        # if self.pickable is None:
+        #     pickable = [a for a in self.actors if a.pickable]
+        # else:
+        #     pickable = self.pickable
         self.picked = self.insideRect(self.rectangle, self.pick_mode)
         if pf.debugon(pf.DEBUG.PICK):
             print(f"self.picked={self.picked}")
@@ -856,8 +847,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         The picked object numbers are stored in self.picked.
         """
         if pf.debugon(pf.DEBUG.PICK):
-            print(f"PICK_PARTS {self.pick_mode=} "
-                  f"{self.pick_tool=} {store_closest=}")
+            print(f"PICK_PARTS {self.pick_mode=}, {self.pick_tool=}")
         # Allow a different pickable list than the pickable actors.
         # This is used in the draw2d plugin.
         if self.pickable is None:
@@ -946,9 +936,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.selection = picked.copy()
             self.filter_closest(self.selection)
             print(f"INITIAL SELECTION {self.selection}")
-        imin = -1
-        jmin = None
-        dmin = None
         if picked.obj_type == 'element':
             for i in self.selection:
                 if i in picked:
@@ -1061,7 +1048,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             func = QtCanvas.modify_and_highlight
         self.events = []
         if _rect:
-            #create events for programmed pick
+            # create events for programmed pick
             self.events.extend(self.mouse_rect_pick_events(_rect))
         try:
             while not self.selection_canceled:
@@ -1078,13 +1065,13 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                     elif str(self.selection_filter)[:4] == 'conn':
                         try:
                             connlevel = int(self.selection_filter[5])
-                        except:
+                        except Exception:
                             connlevel = 1
                         self.filter_connected(self.picked, connlevel)
                     func(self)
                     self.update()
-                    if (oneshot or
-                        minobj > 0 and self.selection.total() >= minobj):
+                    if oneshot or (
+                            minobj > 0 and self.selection.total() >= minobj):
                         self.accept_selection()
         finally:
             self.finish_selection()
@@ -1112,7 +1099,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             - Move the mouse while holding the left button pressed to (x1,y1).
             - Release the left mouse button at (x1,y1).
 
-            The second sublist holds the events to accept the picked area:
+            The second sublist holds the events to accept the picked items:
 
             - Press the right mouse button at (x1,y1).
             - Release the right mouse button at (x1,y1).
@@ -1123,11 +1110,21 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             x1, y1 = self.getSize()
         else:
             x0, y0, x1, y1 = rect
-        event1 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonPress, QtCore.QPoint(x0, y0), QtCore.Qt.LeftButton, QtCore.Qt.LeftButton, QtCore.Qt.NoModifier)
-        event2 = QtGui.QMouseEvent(QtCore.QEvent.MouseMove, QtCore.QPoint(x1, y1), QtCore.Qt.NoButton, QtCore.Qt.LeftButton, QtCore.Qt.NoModifier)
-        event3 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonRelease, QtCore.QPoint(x1, y1), QtCore.Qt.LeftButton, QtCore.Qt.NoButton, QtCore.Qt.NoModifier)
-        event4 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonPress, QtCore.QPoint(x1, y1), QtCore.Qt.RightButton, QtCore.Qt.RightButton, QtCore.Qt.NoModifier)
-        event5 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonRelease, QtCore.QPoint(x1, y1), QtCore.Qt.RightButton, QtCore.Qt.NoButton, QtCore.Qt.NoModifier)
+        event1 = QtGui.QMouseEvent(
+            QtCore.QEvent.MouseButtonPress, QtCore.QPoint(x0, y0),
+            QtCore.Qt.LeftButton, QtCore.Qt.LeftButton, QtCore.Qt.NoModifier)
+        event2 = QtGui.QMouseEvent(
+            QtCore.QEvent.MouseMove, QtCore.QPoint(x1, y1),
+            QtCore.Qt.NoButton, QtCore.Qt.LeftButton, QtCore.Qt.NoModifier)
+        event3 = QtGui.QMouseEvent(
+            QtCore.QEvent.MouseButtonRelease, QtCore.QPoint(x1, y1),
+            QtCore.Qt.LeftButton, QtCore.Qt.NoButton, QtCore.Qt.NoModifier)
+        event4 = QtGui.QMouseEvent(
+            QtCore.QEvent.MouseButtonPress, QtCore.QPoint(x1, y1),
+            QtCore.Qt.RightButton, QtCore.Qt.RightButton, QtCore.Qt.NoModifier)
+        event5 = QtGui.QMouseEvent(
+            QtCore.QEvent.MouseButtonRelease, QtCore.QPoint(x1, y1),
+            QtCore.Qt.RightButton, QtCore.Qt.NoButton, QtCore.Qt.NoModifier)
         return [[event1, event2, event3], [event4, event5]]
 
 
@@ -1217,7 +1214,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
     def start_draw(self, mode, zplane, coords, mouseline):
         """Start an interactive drawing mode."""
-        #self.perspective(False)
+        # self.perspective(False)
         self.camera.lock()
         if mouseline:
             self.mousehandler.set(LEFT, NONE, self.mouse_line)
@@ -1232,7 +1229,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.signals.CANCEL.connect(self.cancel_draw)
         self.drawmode = mode
         self.zplane = float(zplane)
-        #print(f"START_DRAW {zplane=}")
+        # print(f"START_DRAW {zplane=}")
         self.drawing = Coords(coords)
 
     def finish_draw(self):
@@ -1246,7 +1243,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.signals.CANCEL.disconnect(self.cancel_draw)
         self.drawmode = None
         # self.perspective(original_perspective)
-        self.camera.unlock() # should unlock only if it wasn't locked before
+        self.camera.unlock()  # should unlock only if it wasn't locked before
 
     def accept_draw(self, clear=False):
         """Cancel an interactive drawing mode.
@@ -1265,132 +1262,106 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.accept_draw(clear=True)
 
 
-    def mouse_draw(self, x, y, action):
-        """Process mouse events during interactive drawing.
-
-        On PRESS, do nothing.
-        On MOVE, do nothing.
-        On RELEASE, compute the unprojected point
-        """
-        if action == PRESS:
-            self.makeCurrent()
-            self.update()
-            if self.trackfunc:
-                print("ENABLE TRACKING")
-                self.camera.setTracking(True)
-
-        elif action == MOVE:
-            if pf.app.hasPendingEvents():
-                return
-            if self.trackfunc:
-                self.trackfunc(x, y, self.zplane)
-            if self.previewfunc:
-                self.swapBuffers()
-                self.drawn = self.unproject(x, y, self.zplane)
-                self.previewfunc(self)
-                self.swapBuffers()
-
-        elif action == RELEASE:
-            self.drawn = self.unproject(x, y, self.zplane)
-            self.interaction_busy = False
-
-
 ##########################################################################
- # line drawing mode #
+# line drawing mode: currently disabled.
+# Stores 2d int coords. should convert to Coords??
 
-    def drawLinesInter(self, mode='line', oneshot=False, func=None):
-        """Interactively draw lines on the canvas.
+    # def drawLinesInter(self, mode='line', oneshot=False, func=None):
+    #     """Interactively draw lines on the canvas.
 
-        - oneshot: if True, the function returns as soon as the user ends
-          a drawing operation. The default is to let the user
-          draw multiple lines and only to return after an explicit
-          cancel (ESC or right mouse button).
-        - func: if specified, this function will be called after each
-          atomic drawing operation. The current drawing is passed as
-          an argument. This can e.g. be used to show the drawing.
+    #     - oneshot: if True, the function returns as soon as the user ends
+    #       a drawing operation. The default is to let the user
+    #       draw multiple lines and only to return after an explicit
+    #       cancel (ESC or right mouse button).
+    #     - func: if specified, this function will be called after each
+    #       atomic drawing operation. The current drawing is passed as
+    #       an argument. This can e.g. be used to show the drawing.
 
-        When the drawing operation is finished, the drawing is returned.
-        The return value is a (n,2,2) shaped array.
-        """
-        self.setFocus()
-        self.drawing_canceled = False
-        self.start_drawing(mode)
-        while not self.drawing_canceled:
-            self.wait_drawing()
-            if not self.drawing_canceled:
-                if self.edit_mode:  # an edit mode from the edit combo was clicked
-                    if self.edit_mode == 'undo' and self.drawing.size != 0:
-                        self.drawing = delete(self.drawing, -1, 0)
-                    elif self.edit_mode == 'clear':
-                        self.drawing = empty((0, 2, 2), dtype=int)
-                    elif self.edit_mode == 'close' and self.drawing.size != 0:
-                        line = asarray([self.drawing[-1, -1], self.drawing[0, 0]])
-                        self.drawing = append(self.drawing, line.reshape(-1, 2, 2), 0)
-                    self.edit_mode = None
-                else:  # a line was drawn interactively
-                    self.drawing = append(self.drawing, self.drawn.reshape(-1, 2, 2), 0)
-                if func:
-                    func(self.drawing)
-            if oneshot:
-                self.accept_drawing()
-        if func and not self.drawing_accepted:
-            func(self.drawing)
-        self.finish_drawing()
-        return self.drawing
+    #     When the drawing operation is finished, the drawing is returned.
+    #     The return value is a (n,2,2) shaped array.
+    #     """
+    #     self.setFocus()
+    #     self.drawing_canceled = False
+    #     self.start_drawing(mode)
+    #     while not self.drawing_canceled:
+    #         self.wait_drawing()
+    #         if not self.drawing_canceled:
+    #             if self.edit_mode:  # edit mode from the edit combo was clicked
+    #                 if self.edit_mode == 'undo' and self.drawing.size != 0:
+    #                     self.drawing = self.drawing[:-1]
+    #                 elif self.edit_mode == 'clear':
+    #                     self.drawing = empty((0, 2, 2), dtype=int)
+    #                 elif self.edit_mode == 'close' and self.drawing.size != 0:
+    #                     line = asarray([self.drawing[-1, -1], self.drawing[0, 0]])
+    #                     self.drawing = append(self.drawing, line.reshape(-1, 2, 2), 0)
+    #                 self.edit_mode = None
+    #             else:  # a line was drawn interactively
+    #                 self.drawing = append(self.drawing, self.drawn.reshape(-1, 2, 2), 0)
+    #             if func:
+    #                 func(self.drawing)
+    #         if oneshot:
+    #             self.accept_drawing()
+    #     if func and not self.drawing_accepted:
+    #         func(self.drawing)
+    #     self.finish_drawing()
+    #     return self.drawing
 
-    def start_drawing(self, mode):
-        """Start an interactive line drawing mode."""
-        pf.debug("START DRAWING MODE", pf.DEBUG.GUI)
-        self.mousehandler.set(LEFT, NONE, self.mouse_draw_line)
-        self.mousehandler.set(RIGHT, NONE, self.emit_done)
-        self.mousehandler.set(RIGHT, SHIFT, self.emit_cancel)
-        self.mousehandler.setCursorShape('default')
-        self.signals.DONE.connect(self.accept_drawing)
-        self.signals.CANCEL.connect(self.cancel_drawing)
-        self.drawing_mode = mode
-        self.edit_mode = None
-        self.drawing = empty((0, 2, 2), dtype=int)
+    # def start_drawing(self, mode):
+    #     """Start an interactive line drawing mode."""
+    #     if pf.debugon(pf.DEBUG.GUI):
+    #         print("START DRAWING MODE")
+    #     self.mousehandler.set(LEFT, NONE, self.mouse_draw_line)
+    #     self.mousehandler.set(RIGHT, NONE, self.emit_done)
+    #     self.mousehandler.set(RIGHT, SHIFT, self.emit_cancel)
+    #     self.mousehandler.setCursorShape('default')
+    #     self.signals.DONE.connect(self.accept_drawing)
+    #     self.signals.CANCEL.connect(self.cancel_drawing)
+    #     self.drawing_mode = mode
+    #     self.edit_mode = None
+    #     self.drawing = empty((0, 2, 2), dtype=int)
 
-    def wait_drawing(self):
-        """Wait for the user to interactively draw a line."""
-        self.drawing_timer = QtCore.QThread
-        self.drawing_busy = True
-        while self.drawing_busy:
-            self.drawing_timer.msleep(20)
-            pf.app.processEvents()
+    # def wait_drawing(self):
+    #     """Wait for the user to interactively draw a line."""
+    #     self.drawing_timer = QtCore.QThread
+    #     self.drawing_busy = True
+    #     while self.drawing_busy:
+    #         self.drawing_timer.msleep(20)
+    #         pf.app.processEvents()
 
-    def finish_drawing(self):
-        """End an interactive drawing mode."""
-        pf.debug("END DRAWING MODE", pf.DEBUG.GUI)
-        self.mousehandler.reset(LEFT, NONE)
-        self.mousehandler.reset(RIGHT, NONE)
-        self.mousehandler.reset(RIGHT, SHIFT)
-        self.mousehandler.setCursorShape('default')
-        self.signals.DONE.disconnect(self.accept_drawing)
-        self.signals.CANCEL.disconnect(self.cancel_drawing)
-        self.drawing_mode = None
+    # def finish_drawing(self):
+    #     """End an interactive drawing mode."""
+    #     if pf.debugon(pf.DEBUG.GUI):
+    #         print("END DRAWING MODE")
+    #     self.mousehandler.reset(LEFT, NONE)
+    #     self.mousehandler.reset(RIGHT, NONE)
+    #     self.mousehandler.reset(RIGHT, SHIFT)
+    #     self.mousehandler.setCursorShape('default')
+    #     self.signals.DONE.disconnect(self.accept_drawing)
+    #     self.signals.CANCEL.disconnect(self.cancel_drawing)
+    #     self.drawing_mode = None
 
-    def accept_drawing(self, clear=False):
-        """Cancel an interactive drawing mode.
+    # def accept_drawing(self, clear=False):
+    #     """Cancel an interactive drawing mode.
 
-        If clear == True, the current drawing is cleared.
-        """
-        pf.debug("CANCEL DRAWING MODE", pf.DEBUG.GUI)
-        self.drawing_accepted = True
-        if clear:
-            self.drawing = empty((0, 2, 2), dtype=int)
-            self.drawing_accepted = False
-        self.drawing_canceled = True
-        self.drawing_busy = False
+    #     If clear == True, the current drawing is cleared.
+    #     """
+    #     if pf.debugon(pf.DEBUG.GUI):
+    #         print("CANCEL DRAWING MODE")
+    #     self.drawing_accepted = True
+    #     if clear:
+    #         self.drawing = empty((0, 2, 2), dtype=int)
+    #         self.drawing_accepted = False
+    #     self.drawing_canceled = True
+    #     self.drawing_busy = False
 
-    def cancel_drawing(self):
-        """Cancel an interactive drawing mode and clear the drawing."""
-        self.accept_drawing(clear=True)
+    # def cancel_drawing(self):
+    #     """Cancel an interactive drawing mode and clear the drawing."""
+    #     self.accept_drawing(clear=True)
 
-    def edit_drawing(self, mode):
-        """Edit an interactive drawing."""
-        self.edit_mode = mode
-        self.drawing_busy = False
+    # def edit_drawing(self, mode):
+    #     """Edit an interactive drawing."""
+    #     self.edit_mode = mode
+    #     self.drawing_busy = False
 
 
 ######## QtOpenGL interface ##############################
@@ -1400,12 +1371,12 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.initCamera()
         self.resizeGL(self.width(), self.height())
         self.makeCurrent()
-        #self.setCamera()
+        # self.setCamera()
 
-    def	resizeGL(self, w, h):
+    def resizeGL(self, w, h):
         self.setSize(w, h)
 
-    def	paintGL(self):
+    def paintGL(self):
         if not self.mode2D:
             self.display()
 
@@ -1448,7 +1419,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                 a0 = math.atan2(x0[0], x0[1])
                 a1 = math.atan2(x1[0], x1[1])
                 an = (a1-a0) / math.pi * 180
-                ds = stuur(d, [-h/4, h/8, h/4], [-1, 0, 1], 2)
+                ds = at.stuur(d, [-h/4, h/8, h/4], [-1, 0, 1], 2)
                 twist = - an*ds
                 self.camera.rotate(twist, 0., 0., 1.)
             self.state = x1
@@ -1460,8 +1431,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             b = projection(dx, x0)
             if abs(b) > 5:  # only process when the movement is large enough
                 if self.stated:  # mouse action did not start in the corners
-                    val = stuur(b, [-2*h, 0, 2*h], [-180, 0, +180], 1)
-                    rot =  [abs(val), -dx[1], dx[0], 0]
+                    val = at.stuur(b, [-2*h, 0, 2*h], [-180, 0, +180], 1)
+                    rot = [abs(val), -dx[1], dx[0], 0]
                     self.camera.rotate(*rot)
                 self.statex, self.statey = (x, y)
             self.update()
@@ -1497,18 +1468,22 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         zoom operation. The action is one of PRESS, MOVE or RELEASE.
         """
         if action == PRESS:
-            self.state = [self.camera.dist, self.camera.area.tolist(), pf.cfg['gui/dynazoom']]
+            # TODO: make this a tuple?
+            self.state = [self.camera.dist, self.camera.area.tolist(),
+                          pf.cfg['gui/dynazoom']]
 
         elif action == MOVE:
             w, h = self.getSize()
-            dx, dy = float(self.statex-x)/w, float(self.statey-y)/h
-            for method, state, value, size in zip(self.state[2], [self.statex, self.statey], [x, y], [w, h]):
+            # dx, dy = float(self.statex-x)/w, float(self.statey-y)/h
+            for method, state, value, size in zip(
+                    self.state[2], [self.statex, self.statey], [x, y], [w, h]):
                 if method == 'area':
                     d = float(state-value)/size
                     f = math.exp(4*d)
-                    self.camera.zoomArea(f, area=np.asarray(self.state[1]).reshape(2, 2))
+                    self.camera.zoomArea(f, area=np.asarray(
+                        self.state[1]).reshape(2, 2))
                 elif method == 'dolly':
-                    d = stuur(value, [0, state, size], [5, 1, 0.2], 1.2)
+                    d = at.stuur(value, [0, state, size], [5, 1, 0.2], 1.2)
                     self.camera.dist = d*self.state[0]
 
             self.update()
@@ -1564,7 +1539,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         # the MOVE event does not identify a button, use the saved one
         func = self.mousehandler.get(self.button, self.mod)
         if func:
-            #print(f"{func=}")
             func(e.x(), self.height()-e.y(), MOVE)
         e.accept()
 

@@ -89,11 +89,11 @@ import code
 import rlcompleter
 
 if 'pyformex' in sys.modules:
-    from pyformex.gui import QtCore, QtGui, QtWidgets, Signal#, Slot
+    from pyformex.gui import QtCore, QtGui, QtWidgets, Signal  # , Slot
 else:
     try:
         from PySide2 import QtCore, QtGui, QtWidgets
-        from PySide2.QtCore import Signal, Slot
+        from PySide2.QtCore import Signal  # , Slot
     except ModuleNotFoundError:
         try:
             from PyQt5 import QtCore, QtGui, QtWidgets
@@ -101,7 +101,7 @@ else:
             # from PyQt5.QtCore import pyqtSlot as Slot
         except ModuleNotFoundError:
             print("You need PySide2 or PyQt5 to run this")
-
+Qt = QtCore.Qt
 
 
 class LineEdit(QtWidgets.QLineEdit):
@@ -114,6 +114,7 @@ class LineEdit(QtWidgets.QLineEdit):
         size is unlimited.
     """
     newline = Signal(str)  # Signal when return key pressed
+    ctrld = Signal()  # Signal when ctrl-d pressed
 
     def __init__(self, historysize=0):
         super().__init__()
@@ -131,11 +132,38 @@ class LineEdit(QtWidgets.QLineEdit):
         self.history = []
         self.historyindex = 0   # index of next line to append
 
+
+    def complete(self, pos, text):
+        """Try to complete the text before position pos"""
+        if not self.completions:
+            completions = self.getcompletions(text)
+            if not completions:
+                return
+            self.completions = completions
+            self.completerstate = 0
+            self.completerpos = pos
+            if len(completions) > 1:
+                print(f"Completions: {completions}")
+                return
+        if self.hasSelectedText():
+            self.backspace()
+        if self.completerstate < len(self.completions):
+            compl = self.completions[self.completerstate]
+            compl = compl[len(self.completertext):]
+            self.setCursorPosition(self.completerpos)
+            self.insert(compl)
+            self.setSelection(self.completerpos, len(compl))
+            self.completerstate += 1
+        else:
+            self.setCursorPosition(self.completerpos)
+            self.deselect()
+            self.completerstate = 0
+
+
     # We need to override event() because we want to catch TAB
     # otherwise, we could just use keyPressEvent
     def event(self, ev):
         """Event handler: handles special keys."""
-        Qt = QtCore.Qt
         if ev.type() == QtCore.QEvent.KeyPress:
             # First handle TAB
             if ev.key() == Qt.Key_Tab:
@@ -143,29 +171,7 @@ class LineEdit(QtWidgets.QLineEdit):
                 text = self.text()[:pos]
                 if text and (text[-1:] != ' ' or self.completions):
                     # Try completion
-                    if not self.completions:
-                        completions = self.getcompletions(text)
-                        if not completions:
-                            return True
-                        self.completions = completions
-                        self.completerstate = 0
-                        self.completerpos = pos
-                        if len(completions) > 1:
-                            print(f"Completions: {completions}")
-                            return True
-                    if self.hasSelectedText():
-                        self.backspace()
-                    if self.completerstate < len(self.completions):
-                        compl = self.completions[self.completerstate]
-                        compl = compl[len(self.completertext):]
-                        self.setCursorPosition(self.completerpos)
-                        self.insert(compl)
-                        self.setSelection(self.completerpos, len(compl))
-                        self.completerstate += 1
-                    else:
-                        self.setCursorPosition(self.completerpos)
-                        self.deselect()
-                        self.completerstate = 0
+                    self.complete(pos, text)
                     return True
                 else:
                     pass  # to use tab as indent
@@ -196,12 +202,16 @@ class LineEdit(QtWidgets.QLineEdit):
                 return True
 
             elif ev.key() == Qt.Key_Backtab:
-                 self.tabindent(False)
-                 return True
-
-            elif ev.key() == ord('?') and ev.modifiers() & Qt.ControlModifier:
-                self.printhistory()
+                self.tabindent(False)
                 return True
+
+            elif ev.modifiers() & Qt.ControlModifier:
+                # CTRL-key handling
+                if ev.key() == ord('D'):
+                    self.ctrld.emit()
+                elif ev.key() == ord('?'):
+                    self.printhistory()
+                    return True
 
             # Any other key turns off history navigation
             if ev.key() == Qt.Key_Return:
@@ -240,7 +250,7 @@ class LineEdit(QtWidgets.QLineEdit):
 
     def returnkey(self):
         """Handle return key. Record line and emit newline signal"""
-        text = self.text()#.rstrip()
+        text = self.text()  # .rstrip()
         self.record(text)
         self.newline.emit(text)
         self.pending = ''
@@ -331,6 +341,8 @@ class PyConsole(QtWidgets.QWidget):
         Name of the font to be used. It better be a monospace font!
     fontsize: int
         The font size
+    exit_on_ctrl_d: bool
+        If True, sys.exit() is called when CTRL-D is hit.
     """
     encoding = 'utf-8'
     # text colors
@@ -344,7 +356,8 @@ class PyConsole(QtWidgets.QWidget):
 
     def __init__(self, parent=None, context=dict(),
                  historysize=0, blockcount=0,
-                 font="DejaVu Sans Mono", fontsize=10):
+                 font="DejaVu Sans Mono", fontsize=10,
+                 exit_on_ctrl_d=False):
         super().__init__(parent=parent)
         self.buffer = []
         self.errorproxy = ConsoleErrorProxy(self)
@@ -369,6 +382,8 @@ class PyConsole(QtWidgets.QWidget):
         # Enter commands here
         self.editline = LineEdit(historysize=historysize)
         self.editline.newline.connect(self.push)
+        if exit_on_ctrl_d:
+            self.editline.ctrld.connect(self.ctrld)
         self.editline.setFrame(False)
         self.content.addWidget(self.editline, 1, 1)
 
@@ -379,6 +394,9 @@ class PyConsole(QtWidgets.QWidget):
 
         # Set context
         self.setcontext(context)
+
+    def ctrld(self):
+        sys.exit()
 
     def setFocus(self):
         self.editline.setFocus()
@@ -501,7 +519,7 @@ class PyConsole(QtWidgets.QWidget):
         self.outdisplay.ensureCursorVisible()
 
     def keyPressEvent(self, ev):
-        if ev.key() == 17 and ev.modifiers() & Qt.ControlModifier: # CTRL-Q
+        if ev.key() == 17 and ev.modifiers() & Qt.ControlModifier:  # CTRL-Q
             sys.exit()
 
 class ConsoleErrorProxy:
@@ -516,12 +534,12 @@ if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
     window = QtWidgets.QMainWindow()
     if '--qwindowgeometry' not in sys.argv[1:]:
-        window.move(600,0)
+        window.move(600, 0)
         window.resize(800, 600)
     window.setWindowTitle('Python Console')
     _central = QtWidgets.QWidget(window)
     _layout = QtWidgets.QGridLayout(_central)
-    console = PyConsole(context=locals())
+    console = PyConsole(context=locals(), exit_on_ctrl_d=True)
     _layout.addWidget(console, 0, 0, 1, 1)
     window.setCentralWidget(_central)
     window.show()

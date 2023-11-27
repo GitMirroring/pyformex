@@ -32,23 +32,19 @@ dialogs with a minimal effort. Like the rest of the pyFormex GUI, it is
 based on the Qt toolkit. Using this module however makes creating user
 dialogs very simple, even without any knowledge of Qt.
 """
-import inspect
-
 import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex import colors
-from pyformex import gui
 from pyformex.gui import signals
-from pyformex.gui import image
 
 from pyformex.path import Path
 from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
-from pyformex.mydict import Dict
 
 class ValidationError(Exception):
     """Raised in input fields that do not have an acceptable value."""
     pass
+
 
 # timeout value for all widgets providing timeout feature
 #  (currently: Dialog, MessageBox)
@@ -59,6 +55,7 @@ def setInputTimeout(timeout):
     global input_timeout
     input_timeout = timeout
 
+
 # QT List selection mode
 selection_mode = {
     None: QtWidgets.QAbstractItemView.NoSelection,
@@ -67,10 +64,10 @@ selection_mode = {
     'contiguous': QtWidgets.QAbstractItemView.ContiguousSelection,
     'extended': QtWidgets.QAbstractItemView.ExtendedSelection,
     'checked': QtWidgets.QAbstractItemView.SingleSelection,
-    }
+}
 
 # QT File selection mode
-FILE_SELECTION_MODES = [ 'file', 'exist', 'dir', 'any', 'multi' ]
+FILE_SELECTION_MODES = ['file', 'exist', 'dir', 'any', 'multi']
 # we only use the first character as key:
 FILE_SELECTION_MODE = {
     'f': QtWidgets.QFileDialog.AnyFile,
@@ -191,20 +188,21 @@ def addTimeOut(widget, timeout=None, timeoutfunc=None):
     try:
         timeout = float(timeout)
         if timeout >= 0.0:
-            pf.logger.debug("Adding timeout %ss: %s" % (timeout, timeoutfunc))
+            pf.logger.debug(f"Adding timeout {timeout}s: {timeoutfunc}")
             timer = QtCore.QTimer()
             timer.timeout.connect(timeoutfunc)
             timer.setSingleShot(True)
             timeout = int(1000*timeout)  # time count in milliseconds
             timer.start(timeout)
             widget.timer = timer  # make sure this timer stays alive
-    except Exception:
-        raise
-        #raise ValueError("Could not start the timeout timer"
+    except Exception as e:
+        raise e
+        # raise ValueError("Could not start the timeout timer"
 
 
 def setExpanding(w):
-    freePol = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.MinimumExpanding)
+    freePol = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding,
+                                    QtWidgets.QSizePolicy.MinimumExpanding)
     w.setSizePolicy(freePol)
     w.adjustSize()
 
@@ -216,6 +214,10 @@ def hspacer():
 def fileUrls(files):
     """Transform a list of local file names to urls"""
     return [QtCore.QUrl.fromLocalFile(str(f)) for f in files]
+
+
+def _rgb(c):
+    return f"rgb({c[0]},{c[1]},{c[2]})"
 
 #####################################################################
 ########### General Input Dialog ####################################
@@ -372,9 +374,9 @@ class InputItem(QtWidgets.QWidget):
 
     autoname = utils.autoName('item')
 
-    def __init__(self, name, **kargs):
+    def __init__(self, name, **kargs):    # noqa: C901
         """Create a widget with a horizontal box layout"""
-        if not hasattr(self,'input'):
+        if not hasattr(self, 'input'):
             raise ValueError("Subclass should define self.input before"
                              " calling superclass initialization")
         super().__init__()
@@ -396,7 +398,7 @@ class InputItem(QtWidgets.QWidget):
             text = self.key
         if text:
             self.label = QtWidgets.QLabel()
-            #text = standardIcon(text)
+            # text = standardIcon(text)
             if isinstance(text, QPixmap):
                 self.label.setPixmap(text)
             else:
@@ -407,7 +409,7 @@ class InputItem(QtWidgets.QWidget):
         # Insert the label and input widgets, possibly with spacers
         spacer = kargs.get('spacer', '')
         if 'l' in spacer:
-             layout.addItem(hspacer())
+            layout.addItem(hspacer())
 
         if self.label:
             layout.addWidget(self.label)
@@ -416,7 +418,7 @@ class InputItem(QtWidgets.QWidget):
 
         layout.addWidget(self.input)
         if 'r' in spacer:
-             layout.addItem(hspacer())
+            layout.addItem(hspacer())
 
         # Install callback function
         self.func = None
@@ -433,7 +435,7 @@ class InputItem(QtWidgets.QWidget):
             try:
                 self.input.setReadOnly(kargs['readonly'])
             except Exception:
-                print("Can not set readonly: %s,%s" % (name, kargs))
+                print(f"Can not set readonly: {name}, {kargs}")
 
         if 'width' in kargs:
             try:
@@ -462,7 +464,7 @@ class InputItem(QtWidgets.QWidget):
                 self.error.setIcon(icon)
                 self.error.setToolTip(msg)
                 pos = self.layout().indexOf(self.input)
-                self.layout().insertWidget(pos,self.error)
+                self.layout().insertWidget(pos, self.error)
         else:
             self.error.setToolTip(msg)
             if show:
@@ -600,7 +602,7 @@ class InputString(InputItem):
         if not self._is_string_:
             try:
                 s = eval(s)
-            except Exception as e:
+            except Exception:
                 raise ValidationError(
                     "Input should be a valid Python expression")
         return s
@@ -632,7 +634,7 @@ class InputText(InputItem):
         """Initialize the input item."""
         self._is_string_ = isinstance(value, str)
         self._format = format
-        self.input =  QtWidgets.QTextEdit()
+        self.input = QtWidgets.QTextEdit()
         if ret_format == 'markdown' and not hasattr(self.input, 'toMarkdown'):
             # Early Qt versions didn't support markdown
             ret_format = 'plain'
@@ -652,7 +654,7 @@ class InputText(InputItem):
         if hasattr(self, '_size'):
             width, height = self._size
             docsize = self.input.document().size().toSize()
-            #print(f"docsize = {docsize}")
+            # print(f"docsize = {docsize}")
             font = self.input.font()
             if width < 0:
                 width = max(80 * font.pixelSize(), 50* font.pointSize())
@@ -773,7 +775,7 @@ class InputSelect(InputItem):
     def __init__(self, name, value=[], choices=[], sort=False, single=False,
                  check=False, fast_sel=False, maxh=-1, **kargs):
         """Initialize the input item."""
-        if not isinstance(choices, (list,tuple)):
+        if not isinstance(choices, (list, tuple)):
             raise ValueError("Choices should be a list or tuple")
         # if len(choices) == 0:
         #     raise ValueError("List of choices should not empty.")
@@ -907,16 +909,14 @@ class InputCombo(InputItem):
     InputRadio: alternate single selection widget using radio buttons
     InputPush: alternate single selection widget using push buttons
     InputSelect: selection widget allowing zero, one or more selected items
-
     """
-
     def __init__(self, name, value, choices=[], func=None, **kargs):
         """Initialize the input item."""
         try:
             choices = list(choices)
         except Exception:
             raise ValueError(
-                "Choices should be a list or tuple, got %s" % type(choices))
+                f"Choices should be a list or tuple, got {type(choices)}")
         if 'onselect' in kargs:
             utils.warn("warn_inputcombo_onselect")
             func = kargs['onselect']
@@ -992,7 +992,7 @@ class InputRadio(InputItem):
             choices = list(choices)
         except Exception:
             raise ValueError(
-                "Choices should be a list or tuple, got %s" % type(choices))
+                f"Choices should be a list or tuple, got {type(choices)}")
         if len(choices) == 0:
             raise ValueError("List of choices should not empty.")
         if value is None:
@@ -1097,9 +1097,9 @@ class InputPush(InputItem):
         value, choices = Dialog.sanitize_value_choices(value, choices)
         self.input = QtWidgets.QWidget()
         # The vertical layouts do not seem to work in a simple QWidget
-        #self.input = QtWidgets.QGroupBox()
-        #self.input.setFlat(True)
-        #self.input.setStyleSheet("QGroupBox { border: 0px;}")
+        # self.input = QtWidgets.QGroupBox()
+        # self.input.setFlat(True)
+        # self.input.setStyleSheet("QGroupBox { border: 0px;}")
         super().__init__(name, func=func, **kargs)
         if direction[0] == 'v' and count <= 0:
             self.box = QtWidgets.QVBoxLayout()
@@ -1367,7 +1367,7 @@ class InputFSlider(InputFloat):
         self.scale = kargs.get('scale', 1.0)
         vmin = kargs.get('min', 0.) / self.scale
         vmax = kargs.get('max', 100.) / self.scale
-        dec = kargs.get('dec', 6)
+        # dec = kargs.get('dec', 6)
         ticks = kargs.get('ticks', int(round((vmax-vmin)/10)))
         stretch = kargs.get('stretch', 1)
         tracking = kargs.get('tracking', True)
@@ -1386,7 +1386,8 @@ class InputFSlider(InputFloat):
         val = float(val)
         value = val*self.scale
         value = round(value, self.validator.decimals())
-        #pf.debug("  fslider: %s = %s" % (val, value), pf.DEBUG.GUI)
+        # if pf.debugon(pf.DEBUG.GUI):
+        #     print(f"  fslider: {val} = {value}")
         self.input.setText(str(value))
         if self.func:
             self.func(self)
@@ -1603,9 +1604,8 @@ class InputColor(InputItem):
         else:
             tcol = colors.black
         tcol = colors.RGBcolor(tcol)
-        self.input.setStyleSheet(
-            "* { background-color: rgb(%s,%s,%s); color: rgb(%s,%s,%s) }" %
-            (tuple(col)+tuple(tcol)))
+        txt = f"* {{ background-color: {_rgb(col)}; color: {_rgb(tcol)} }}"
+        self.input.setStyleSheet(txt)
         self.input.setText(str(value))
 
 
@@ -1637,7 +1637,7 @@ class InputFont(InputItem):
         font = selectFont()
         if font:
             self.setValue(font.toString())
-            #pf.GUI.setFont(font)
+            # pf.GUI.setFont(font)
 
 
 class InputFilename(InputButton):
@@ -1685,7 +1685,7 @@ class InputFilename(InputButton):
     def changeFilename(self):
         """Pop up a FileDialog to change the filename"""
         from pyformex.gui.draw import askFilename
-        fn = askFilename(self.value(), filter=self._filter,mode=self._mode)
+        fn = askFilename(self.value(), filter=self._filter, mode=self._mode)
         if fn:
             self.setValue(fn)
             if self._preview:
@@ -1755,7 +1755,7 @@ class InputFile(InputItem):
     """
 
     def __init__(self, name, value, filter='*', mode='file', compr=False,
-                  auto_suffix=True, sidebar=[], **kargs):
+                 auto_suffix=True, sidebar=[], **kargs):
         """Initialize the input item."""
         if value is None:
             value = '.'
@@ -1783,7 +1783,7 @@ class InputFile(InputItem):
         w.setSidebarUrls(fileUrls(sidebardirs))
         # remove the dialog buttons, since the widget is embedded
         for b in w.findChildren(QtWidgets.QPushButton):
-           b.close()
+            b.close()
         # Capture the widgets done method
         w.done = self.done
         self.input = w
@@ -2004,8 +2004,6 @@ def simpleInputItem(name=None, value=None, itemtype=None, **kargs):
     if itemtype is not None:
         kargs['itemtype'] = itemtype
     return kargs
-_I = simpleInputItem
-
 
 def groupInputItem(name, items=[], **kargs):
     """A convenience function to create an InputItem dictionary"""
@@ -2013,7 +2011,6 @@ def groupInputItem(name, items=[], **kargs):
     kargs['items'] = items
     kargs['itemtype'] = 'group'
     return kargs
-_G = groupInputItem
 
 def columnInputItem(name, items=[], **kargs):
     """A convenience function to create an InputItem dictionary"""
@@ -2021,7 +2018,6 @@ def columnInputItem(name, items=[], **kargs):
     kargs['items'] = items
     kargs['itemtype'] = 'hbox'
     return kargs
-_C = columnInputItem
 
 def tabInputItem(name, items=[], **kargs):
     """A convenience function to create an InputItem dictionary"""
@@ -2029,6 +2025,12 @@ def tabInputItem(name, items=[], **kargs):
     kargs['items'] = items
     kargs['itemtype'] = 'tab'
     return kargs
+
+
+# Short aliases
+_I = simpleInputItem
+_G = groupInputItem
+_C = columnInputItem
 _T = tabInputItem
 
 
@@ -2235,14 +2237,14 @@ class Dialog(QtWidgets.QDialog):
 
     default_caption = 'pyFormex-dialog'
 
-    def __init__(self, items, *, enablers=[],
+    def __init__(self, items, *, enablers=[],    # noqa: C901
                  actions=None, default=None, message=None,
                  caption=None, parent=None, modal=None, flags=None,
                  store=None, save=None,
                  prefix='', autoprefix=False, flat=None,
                  scroll=False, buttonsattop=pf.cfg['gui/buttonsattop'],
-                 size=None, #align_right=False,
-    ):
+                 size=None,  # align_right=False,
+                 ):
         """Create a dialog window to let the user input some values."""
         if parent is None:
             parent = pf.GUI
@@ -2282,14 +2284,16 @@ class Dialog(QtWidgets.QDialog):
             self.resize(w, h)
 
         self.inputarea = QtWidgets.QWidget()
-        #self.inputarea.resize(1000,800)
-        #self.inputarea.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Expanding)
+        # self.inputarea.resize(1000,800)
+        # self.inputarea.setSizePolicy(QtWidgets.QSizePolicy.Expanding,
+        #                              QtWidgets.QSizePolicy.Expanding)
 
         if scroll:
             self.scroll = QtWidgets.QScrollArea(parent=self)
             # scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
             # scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
-            #self.scroll.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Expanding)
+            # self.scroll.setSizePolicy(QtWidgets.QSizePolicy.Expanding,
+            #                           QtWidgets.QSizePolicy.Expanding)
             self.scroll.setWidget(self.inputarea)
             self.scroll.setWidgetResizable(True)
         else:
@@ -2320,12 +2324,12 @@ class Dialog(QtWidgets.QDialog):
         self.autoprefix = autoprefix
         self.flat = self.autoprefix if flat is None else flat
         self.tab = None  # tabwidget for all the tabs in this form
-        self.actions = None # The actions box for this form
+        self.actions = None  # The actions box for this form
 
         # add the items to the input form
         if pf.cfg['gui/allow_old_dialog_items']:
             # converting old tuple items
-            items = [ _I(*i) if isinstance(i, tuple) else i for i in items]
+            items = [_I(*i) if isinstance(i, tuple) else i for i in items]
         self.add_items(self.form, self.prefix, items)
 
         # add the enablers
@@ -2347,7 +2351,7 @@ class Dialog(QtWidgets.QDialog):
                         elif isinstance(src, InputRadio):
                             utils.warn('warn_radio_enabler')
                             # BV: this does not work
-                            #signal = src.input.buttonClicked[int]
+                            # signal = src.input.buttonClicked[int]
                         elif isinstance(src, InputCombo):
                             signal = src.input.currentIndexChanged[int]
                         elif isinstance(src, InputGroup):
@@ -2379,7 +2383,7 @@ class Dialog(QtWidgets.QDialog):
                 'ok': self.accept,
                 'cancel': self.reject,
                 'close': self.close
-                }
+            }
             for i, a in enumerate(actions):
                 if len(a) < 2 or a[1] is None:
                     # Fill in default functions
@@ -2395,7 +2399,7 @@ class Dialog(QtWidgets.QDialog):
         self._layout.addWidget(self.scroll)
         if self.actions and not buttonsattop:
             self._layout.addWidget(self.actions)
-        self.setLayout(self._layout);
+        self.setLayout(self._layout)
 
         # smart placement keeps pos/size for dialogs with same caption
         if pf.cfg['gui/smart_placement']:
@@ -2523,7 +2527,7 @@ class Dialog(QtWidgets.QDialog):
             form.hboxes.append(hbox)
 
         w = InputHBox(prefix+name, hbox, **kargs)
-        #w.resize(1000,w.height())
+        # w.resize(1000,w.height())
         if self.autoprefix:
             prefix += name+'/'
         self.add_items(w.form, prefix, items)
@@ -2590,9 +2594,9 @@ class Dialog(QtWidgets.QDialog):
 
         if 'choices' in item:
             item['value'], item['choices'] = Dialog.sanitize_value_choices(
-                item['value'], item['choices'] )
+                item['value'], item['choices'])
 
-        if not 'itemtype' in item or item['itemtype'] is None:
+        if 'itemtype' not in item or item['itemtype'] is None:
             item['itemtype'] = defaultItemType(item)
 
         itemtype = item['itemtype']
@@ -2613,7 +2617,7 @@ class Dialog(QtWidgets.QDialog):
                 elif isinstance(value, float):
                     item['itemtype'] = 'fslider'
                 else:
-                    raise ValueError("Invalid value type for slider: %s" % value)
+                    raise ValueError(f"Invalid value type for slider: {value}")
 
         item['parent'] = self
 
@@ -2701,8 +2705,8 @@ class Dialog(QtWidgets.QDialog):
             return items[0]
         else:
             print(self.fieldNames())
-            raise ValueError("No input field named: %s" % name)
-            #return self.groups.get(name,None)
+            raise ValueError(f"No input field named: {name}")
+            # return self.groups.get(name,None)
 
 
     def updateData(self, d):
@@ -2744,16 +2748,16 @@ class Dialog(QtWidgets.QDialog):
 
         """
         # Set the keyboard focus to the first input field
-        #self.fields[0].input.setFocus()
+        # self.fields[0].input.setFocus()
         self.status = None
 
         self.setModal(modal)
         if not modal:
             self.setAttribute(QtCore.Qt.WA_DeleteOnClose)
 
-        #self.adjustSize()
-        #self.setMaximumHeight(800)
-        #print self.maximumHeight()
+        # self.adjustSize()
+        # self.setMaximumHeight(800)
+        # print self.maximumHeight()
         QtWidgets.QDialog.show(self)
         addTimeOut(self, timeout, timeoutfunc)
 
@@ -2818,7 +2822,7 @@ class Dialog(QtWidgets.QDialog):
         the dialog, and the dialog remains open to let the user fix the
         problems.
         """
-        if self.validate(): # or accept_invalid?
+        if self.validate():  # or accept_invalid?
             self.returncode = Dialog.ACCEPTED
             self.signals.VALIDATED.emit()
         else:
@@ -2857,7 +2861,8 @@ class Dialog(QtWidgets.QDialog):
         """
         # TODO: we should check the default action, and not return results
         # in case it is a 'CANCEL'.
-        pf.debug("TIMEOUT", pf.DEBUG.GUI)
+        if pf.debugon(pf.DEBUG.GUI):
+            print("TIMEOUT")
         if self.validate():
             self.signals.VALIDATED.emit()
         else:
@@ -2886,7 +2891,7 @@ class Dialog(QtWidgets.QDialog):
         self.signals.VALIDATED.connect(loop.quit)
         self.rejected.connect(loop.quit)
         loop.exec_()
-        #self.results.returncode = self.returncode
+        # self.results.returncode = self.returncode
         self.close()
         return self.results
 
@@ -2914,6 +2919,7 @@ def getInputItemDict(base=InputItem):
         d.update(getInputItemDict(k))
     return d
 
+
 InputItems = getInputItemDict()
 
 
@@ -2924,7 +2930,7 @@ InputItems.update({
     # None: InputItem,
     'str': InputString,
 })
-#print(list(InputItems.keys()))
+# print(list(InputItems.keys()))
 
 
 ####################################################################
@@ -3048,7 +3054,7 @@ class ButtonBox(QtWidgets.QWidget):
             try:
                 self.funcs = list(next(cfi))
             except StopIteration:
-                self.funcs = [ None ] * len(choices)
+                self.funcs = [None] * len(choices)
             try:
                 icons = next(cfi)
             except StopIteration:
@@ -3060,12 +3066,12 @@ class ButtonBox(QtWidgets.QWidget):
             if icons and len(icons) != len(choices):
                 raise ValueError("choices and icons should have same length")
 
-        #value, choices = Dialog.sanitize_value_choices(value, choices)
+        # value, choices = Dialog.sanitize_value_choices(value, choices)
         layout = QtWidgets.QHBoxLayout()
         layout.setContentsMargins(2, 2, 2, 2)
         layout.setSpacing(spacing)
         if 'l' in spacer:
-             layout.addItem(hspacer())
+            layout.addItem(hspacer())
         if name:
             lbl = QtWidgets.QLabel()
             if name.startswith(':movie:'):
@@ -3095,7 +3101,7 @@ class ButtonBox(QtWidgets.QWidget):
             self.bg.addButton(b, i)
             layout.addWidget(b)
         if 'r' in spacer:
-             layout.addItem(hspacer())
+            layout.addItem(hspacer())
         self.bg.buttonClicked.connect(self.func)
         self.setLayout(layout)
 
@@ -3136,7 +3142,7 @@ class ButtonBox(QtWidgets.QWidget):
             except TypeError:
                 try:
                     f(but)
-                except:
+                except Exception:
                     pass
 
 
@@ -3164,24 +3170,29 @@ class ListWidget(QtWidgets.QListWidget):
 
     def setSize(self):
         w, h = self.reqSize()
-        pf.debug("Required list size is %s,%s" % (w, h), pf.DEBUG.WIDGET)
+        if pf.debugon(pf.DEBUG.WIDGET):
+            print(f"Required list size is {w=}, {h=}")
         if self.maxh > -1:
-            self.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Expanding)
+            self.setSizePolicy(QtWidgets.QSizePolicy.Expanding,
+                               QtWidgets.QSizePolicy.Expanding)
             if self.maxh > 0:
                 h = min(h, self.maxh)
             w, hs = objSize(QtWidgets.QListWidget.sizeHint(self))
-            pf.debug("QListWidget hints size %s,%s" % (w, hs), pf.DEBUG.WIDGET)
+            if pf.debugon(pf.DEBUG.WIDGET):
+                print(f"QListWidget hints size {w=}, {hs=}")
 
         if self.maxh < 0:
             self.setFixedSize(w, h)
 
-        pf.debug("Setting list size to %s,%s" % (w, h), pf.DEBUG.WIDGET)
+        if pf.debugon(pf.DEBUG.WIDGET):
+            print(f"Setting list size to {w}, {h}")
         self._size = QtCore.QSize(w, h)
 
     def sizeHint(self):
         if self.maxh > 0:
             w, h = objSize(QtWidgets.QListWidget.sizeHint(self))
-            print("QListWidget hints size %s,%s" % (w, h), pf.DEBUG.WIDGET)
+            if pf.debugon(pf.DEBUG.WIDGET):
+                print(f"QListWidget hints size {w=}, {h=}")
             h = max(h, self.maxh)
             return QtCore.QSize(w, h)
         else:
@@ -3241,7 +3252,8 @@ class TableModel(QtCore.QAbstractTableModel):
     ArrayModel: a more efficient but not resizeable model for numpy arrays
     """
 
-    def __init__(self, data, chead=None, rhead=None, celltype=None, rowtype=None, coltype=None, edit=True, resize=None):
+    def __init__(self, data, chead=None, rhead=None, celltype=None,
+                 rowtype=None, coltype=None, edit=True, resize=None):
         """Initialize the TableModel"""
         import numpy as np
         super().__init__()
@@ -3346,7 +3358,8 @@ class TableModel(QtCore.QAbstractTableModel):
 
     def headerData(self, col, orientation, role):
         """Return the header data for the sepcified row or column"""
-        if orientation in self.headerdata and self.headerdata[orientation] and role == QtCore.Qt.DisplayRole:
+        if orientation in self.headerdata and self.headerdata[orientation] \
+           and role == QtCore.Qt.DisplayRole:
             return self.headerdata[orientation][col]
         return None
 
@@ -3388,7 +3401,7 @@ _generic_nptype = {
     'i': int,
     'f': float,
     's': str,
-    }
+}
 
 class ArrayModel(QtCore.QAbstractTableModel):
     """A model representing a two-dimensional numpy array.
@@ -3465,13 +3478,13 @@ class ArrayModel(QtCore.QAbstractTableModel):
                 if k == 'f':
                     value, ok = value.toDouble()
                 elif k == 'i':
-                    #value,ok = value.toInt()
-                    #print(type(value))
+                    # value,ok = value.toInt()
+                    # print(type(value))
                     value, ok = int(value), True
                 else:
                     ok = False
                 if not ok:
-                    pf.warning("Expected %s data" % self.generictype)
+                    pf.warning(f"Expected data of type {self.generictype}")
                     return False
                 r, c = [index.row(), index.column()]
                 self._data[r, c] = value
@@ -3480,13 +3493,14 @@ class ArrayModel(QtCore.QAbstractTableModel):
             except Exception:
                 raise ValueError(f"Could not set the value in cell {index}")
         else:
-             print("CAN  NOT EDIT")
+            print("CAN  NOT EDIT")
         return False
 
 
     def headerData(self, col, orientation, role):
         """Return the header data for the sepcified row or column"""
-        if orientation in self.headerdata and self.headerdata[orientation] and role == QtCore.Qt.DisplayRole:
+        if orientation in self.headerdata and self.headerdata[orientation] \
+           and role == QtCore.Qt.DisplayRole:
             return self.headerdata[orientation][col]
         return None
 
@@ -3536,7 +3550,7 @@ class Table(QtWidgets.QTableView):
         self.verticalHeader().setVisible(rhead is not None)
         self.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding,
                            QtWidgets.QSizePolicy.MinimumExpanding)
-        #self.connect(tm,dataChanged
+        # self.connect(tm,dataChanged
         self.autowidth = autowidth
         if self.autowidth:
             self.resizeColumnsToContents()
@@ -3552,22 +3566,15 @@ class Table(QtWidgets.QTableView):
         return [self.rowHeight(i) for i in range(self.tm.rowCount())]
 
     def minimumSizeHint(self):
-        #self.update()
-        #minsize = size = QtWidgets.QTableView.sizeHint(self)
-        #print("ORIG SIZE: %s, %s" % (size.width(),size.height()))
         size = self.size()
-        #print("ACTUAL SIZE: %s, %s" % (size.width(),size.height()))
         width = sum(self.colWidths())
         height = sum(self.rowHeights())
-        #print("NET SIZE: %s, %s" % (width,height))
         width += self.tm.columnCount() * 1 + 1
         height += self.tm.rowCount() * 1 + 1
-        #print("SPACED SIZE: %s, %s" % (width,height))
         if self.horizontalHeader().isVisible():
             height += self.horizontalHeader().height()
         if self.verticalHeader().isVisible():
             width += self.verticalHeader().width()
-        #print("HEADERED SIZE: %s, %s" % (width,height))
         size = QtCore.QSize(width, height)
         return size
 
@@ -3782,7 +3789,9 @@ class TextBox(QtWidgets.QDialog):
     The function returns True if the OK button was clicked or 'ENTER'
     was pressed, False if the 'CANCEL' button was pressed or ESC was pressed.
     """
-    def __init__(self, text, format=None, actions=[('OK',)], modal=None, parent=None, caption=None, mono=False, timeout=None, flags=None):
+    def __init__(self, text, format=None, actions=[('OK',)], modal=None,
+                 parent=None, caption=None, mono=False, timeout=None,
+                 flags=None):
         if parent is None:
             parent = pf.GUI
         super().__init__(parent)
@@ -3821,7 +3830,7 @@ class DropDownToolButton(QtWidgets.QToolButton):
     """A toolbar button that drops down a menu"""
     def __init__(self, toolbar, title, items, default):
         super().__init__(parent=toolbar)
-        #self.setPopupMode(QtWidgets.QToolButton.MenuButtonPopup)
+        # self.setPopupMode(QtWidgets.QToolButton.MenuButtonPopup)
         self.triggered.connect(self.setDefaultAction)
         # TODO: setting the default in the toolbutton only happens
         #       after executing the function connected to the selected
@@ -3950,10 +3959,9 @@ class ImageView(QtWidgets.QLabel):
                     fname = pf.cfg['datadir'] / 'image_not_loaded.png'
                     image = QImage(fname)
                 except Exception:
-                    raise ValueError("Cannot load image file %s" % filename)
+                    raise ValueError(f"Cannot load image file {filename}")
             if maxheight:
                 image = image.scaledToHeight(maxheight)
-        #print("Size %sx%s" % (image.width(),image.height()))
         self.setPixmap(QPixmap.fromImage(image))
         self.filename = filename
         self.image = image
@@ -3986,6 +3994,7 @@ def setCustomColors(col):
         if pf.cfg['gui/bindings'].lower() == 'pyside2':
             col = col.rgb()
         QtWidgets.QColorDialog.setCustomColor(j, col)
+
 
 # Set the QColorDialog custom colors to the pyFormex palette
 setCustomColors(colors.palette)

@@ -57,31 +57,31 @@ class ViewAngles(dict):
     """
 
     built_in_abs_views = {
-        'xy': (0.,   0., 0.),
+        'xy': (0., 0., 0.),
         'x-y': (0., 180., 0.),
         'xz': (0., -90., 0.),
-        'x-z': (0.,  90., 0.),
-        '-xy': (180.,   0., 0.),
+        'x-z': (0., 90., 0.),
+        '-xy': (180., 0., 0.),
         '-x-y': (180., 180., 0.),
-        '-xz': (180.,  90., 0.),
+        '-xz': (180., 90., 0.),
         '-x-z': (180., -90., 0.),
-        'yx': (180.,   0., 90.),
-        'y-x': (0.,   0., 90.),
-        'yz': (90.,   0., 90.),
-        'y-z': (-90.,   0., 90.),
-        '-yx': (0.,   0., -90.),
-        '-y-x': (180.,   0., -90.),
-        '-yz': (-90.,   0., -90.),
-        '-y-z': (90.,   0., -90.),
-        'zx': (-90.,  90., 0.),
+        'yx': (180., 0., 90.),
+        'y-x': (0., 0., 90.),
+        'yz': (90., 0., 90.),
+        'y-z': (-90., 0., 90.),
+        '-yx': (0., 0., -90.),
+        '-y-x': (180., 0., -90.),
+        '-yz': (-90., 0., -90.),
+        '-y-z': (90., 0., -90.),
+        'zx': (-90., 90., 0.),
         'z-x': (-90., -90., 0.),
-        'zy': (-90.,   0., 0.),
+        'zy': (-90., 0., 0.),
         'z-y': (-90., 180., 0.),
         '-zx': (90., -90., 0.),
-        '-z-x': (90.,  90., 0.),
-        '-zy': (90.,   0., 0.),
+        '-z-x': (90., 90., 0.),
+        '-zy': (90., 0., 0.),
         '-z-y': (90., 180., 0.),
-        }
+    }
 
     built_in_rel_views = {
         'iso': (45., 35.2644, 0.),
@@ -93,26 +93,26 @@ class ViewAngles(dict):
         'iso5': (135., -35.2644, 0.),
         'iso6': (225., -35.2644, 0.),
         'iso7': (315., -35.2644, 0.),
-        }
+    }
 
-    aliases = ['front', 'back', 'right', 'left', 'top', 'bottom']
+    aliases = ('front', 'back', 'right', 'left', 'top', 'bottom')
 
-    buttons = aliases + ['iso0', 'iso3']
+    buttons = aliases + ('iso0', 'iso3')
 
     defviews = {
-        'xy': ['xy', '-xy', '-zy', 'zy', 'x-z', 'xz', 'iso0'],
-        'xz': ['xz', '-xz', 'yz', '-yz', 'xy', 'x-y', 'iso0'],
+        'xy': ('xy', '-xy', '-zy', 'zy', 'x-z', 'xz', 'iso0'),
+        'xz': ('xz', '-xz', 'yz', '-yz', 'xy', 'x-y', 'iso0'),
     }
     defaxes = {
         'xy': ((0., -1., 0.), (1., 0., 0.), (0., 0., -1.)),
         'xz': ((0., 0., -1.), (1., 0., 0.), (0., 1., 0.)),
-        }
+    }
 
-    def __init__(self, data = built_in_rel_views):
-       dict.__init__(self, data)
-       for a, n in zip(ViewAngles.aliases, ViewAngles.defviews['xy']):
-           self[a] = ViewAngles.built_in_abs_views[n]
-       self.setOrientation('xz')
+    def __init__(self, data=built_in_rel_views):
+        dict.__init__(self, data)
+        for a, n in zip(ViewAngles.aliases, ViewAngles.defviews['xy']):
+            self[a] = ViewAngles.built_in_abs_views[n]
+        self.setOrientation('xz')
 
 
     def setOrientation(self, orient):
@@ -141,7 +141,7 @@ class ViewAngles(dict):
             icons = [iconName(n) for n in realnames]
             return aliases, realnames, icons
         else:
-            raise ValueError("Invalid front orientation: %s" % orient)
+            raise ValueError(f"Invalid front orientation: {orient}")
 
 
     def get(self, name):

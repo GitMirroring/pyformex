@@ -31,17 +31,16 @@ the pyFormex GUI menu system.
 """
 import pyformex as pf
 from pyformex import utils
-from pyformex import script
-from pyformex.gui import (
-    QtGui, QtCore, Signal,
-    toolbar, image, draw,
-    )
+from pyformex import core
+# from pyformex.gui import QtGui, QtCore, Signal
+from pyformex.gui import toolbar
+from pyformex.gui import draw
 
 # The menu actions can be simply function names instead of strings, if the
 # functions have already been defined here.
 
 def printwindow():
-    #pf.app.syncX()
+    # pf.app.syncX()
     r = pf.GUI.XGeometry()
     print(f"Qt geom(w,h,x,y): {r}")
 
@@ -116,20 +115,20 @@ MenuData = ('Actions', [
     ('Rerun', draw.replay),
     ## ('Step',draw.step),
     ('Continue', draw.fforward),
-    ('Stop', draw.raiseExit),
+    ('Stop', core.raiseExit),
     ("---", None),
     ('Console', [
         ('Save Output', saveBoard),
         ('Clear Output', clearBoard),
         ('Toggle Console', toggleConsole),
         ('Toggle Input Area', toggleConsoleInput),
-        ]),
+    ]),
     ("---", None),
     ('Open Log File', openLogFile),
     ('Close Log File', closeLogFile),
-    ('Print Config', script.printConfig),
+    ('Print Config', core.printConfig),
     ('Print Last Command', printLastCommand),
-    ('Print Loaded Apps', script.printLoadedApps),
+    ('Print Loaded Apps', core.printLoadedApps),
     ('Print sys.path', printSysPath),
     ('Print loaded modules', printModules),
     ('Print Bbox', draw.printbbox),
@@ -140,7 +139,7 @@ MenuData = ('Actions', [
     ('Restore Geometry', restoreGeometry),
     ('Toggle Input Timeout', toolbar.timeout),
     ('Reset GUI', draw.resetGUI),
-   ])
+])
 
 
 # End

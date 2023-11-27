@@ -101,6 +101,12 @@ def get_image_formats_magick():
         List of image formats that can be read by ImageMagick
     formats_w: list of str
         List of image formats that can be written by ImageMagick
+
+    Examples
+    --------
+    >>> r, w = get_image_formats_magick()
+    >>> len(r) == 0 or 'png' in r
+    True
     """
     if not utils.External.has('imagemagick'):
         # ImageMagick not installed/detected
@@ -111,10 +117,8 @@ def get_image_formats_magick():
         return [], []
     formats_r = []
     formats_w = []
-    ok = False
     for line in P.stdout.split('\n'):
         if line[:8] == '-'*8:
-            ok = True
             continue
         s = line.split()
         if len(s) > 3:
@@ -151,12 +155,12 @@ def get_image_formats_gl2ps():
             'eps': gl2ps.GL2PS_EPS,
             'tex': gl2ps.GL2PS_TEX,
             'pdf': gl2ps.GL2PS_PDF,
-            }
+        }
         if utils.Module.check('gl2ps', '>=1.03'):
             _gl2ps_types.update({
                 'svg': gl2ps.GL2PS_SVG,
                 'pgf': gl2ps.GL2PS_PGF,
-                })
+            })
         return [], [fmt for fmt in _gl2ps_types]
     else:
         return [], []
@@ -191,8 +195,9 @@ def get_image_formats(tool):
     if image_formats[tool] is None:
         detect = globals()['get_image_formats_' + str(tool)]
         image_formats[tool] = detect()
-        pf.debug(f"Detected image formats for {tool}:"
-                 f" {image_formats[tool]}", pf.DEBUG.IMAGE)
+        if pf.debugon(pf.DEBUG.IMAGE):
+            print(f"Detected image formats for {tool}:"
+                  f" {image_formats[tool]}")
     return image_formats[tool]
 
 
@@ -275,7 +280,8 @@ def checkImageFormat(tool, mode, fmt, verbose=True):
         The image format if it is supported by the specified
         tool and mode, or else None.
     """
-    pf.debug(f"Format requested: {tool}, {mode}, {fmt}", pf.DEBUG.IMAGE)
+    if pf.debugon(pf.DEBUG.IMAGE):
+        print(f"Format requested: {tool}, {mode}, {fmt}")
     if fmt in imageFormats(tool, mode):
         if fmt == 'tex' and verbose:
             pf.warning("This will only write a LaTeX fragment to include"
@@ -286,7 +292,7 @@ def checkImageFormat(tool, mode, fmt, verbose=True):
         if verbose:
             from pyformex.gui import draw
             draw.showError(f"Sorry, can not save in {fmt} format!\n"
-                       "I suggest you use 'png' format ;)")
+                           "I suggest you use 'png' format ;)")
         return None
 
 
@@ -341,7 +347,8 @@ def save_qt(filename, format, quality=-1, canvas=None, size=None,
     save_window: save the pyFormex window as image file
     save_gl2ps: save the OpenGL rendering in a vector format
     """
-    pf.debug(f"save_qt", pf.DEBUG.IMAGE)
+    if pf.debugon(pf.DEBUG.IMAGE):
+        print("Save image with save_qt")
     # make sure we have the current content displayed (on top)
     canvas.makeCurrent()
     canvas.raise_()
@@ -353,15 +360,17 @@ def save_qt(filename, format, quality=-1, canvas=None, size=None,
     if format is None:
         format = filename.lsuffix.strip('.')
     if format in imageFormats('qt', 'w'):
-        pf.debug("Image format can be saved by Qt", pf.DEBUG.IMAGE)
+        if pf.debugon(pf.DEBUG.IMAGE):
+            print("Image format can be saved by Qt")
         if size is None or size == canvas.getSize():
             #
             # Use direct grabbing from current buffer
             # TODO: We could grab from the OpenGL buffers here!!
             #
             canvas.glFinish()
-            pf.debug(f"Saving image from opengl buffer with"
-                     f"size {canvas.getSize()}", pf.DEBUG.IMAGE)
+            if pf.debugon(pf.DEBUG.IMAGE):
+                print(f"Saving image from opengl buffer with"
+                      f"size {canvas.getSize()}")
             qim = canvas.grabFrameBuffer(withAlpha=alpha)
         else:
             # Render in an off-screen buffer and grab from there
@@ -373,17 +382,17 @@ def save_qt(filename, format, quality=-1, canvas=None, size=None,
                 w, h = size
             except Exception:
                 w, h = wc, hc
-            pf.debug(f"Saving image from virtual buffer with size {w}x{h}",
-                     pf.DEBUG.IMAGE)
+            if pf.debugon(pf.DEBUG.IMAGE):
+                print(f"Saving image from virtual buffer with size {w}x{h}")
             qim = canvas.image(resize=(w, h), remove_alpha=not alpha)
 
-        pf.debug(f"Image has alpha channel: {qim.hasAlphaChannel()}",
-                 pf.DEBUG.IMAGE)
+        if pf.debugon(pf.DEBUG.IMAGE):
+            print(f"Image has alpha channel: {qim.hasAlphaChannel()}")
         if crop:
             qim = qim.copy(*crop)
-        pf.debug(f"Saving canvas to {filename} in format {format}"
-                 f" with size ({crop[2:4]}) and quality {quality}",
-                 pf.DEBUG.IMAGE)
+        if pf.debugon(pf.DEBUG.IMAGE):
+            print(f"Saving canvas to {filename} in format {format}"
+                  f" with size ({crop[2:4]}) and quality {quality}")
         if qim.save(filename, format, quality):
             sta = 0
 
@@ -391,14 +400,12 @@ def save_qt(filename, format, quality=-1, canvas=None, size=None,
 
 
 # if we have gl2ps, or when building docs
-if gl2ps or pf.sphinx :
+if gl2ps or pf.sphinx:
 
-    def save_gl2ps(filename, format=None, canvas=None, title='', producer='',
-               # viewport=None
-    ):
+    def save_gl2ps(filename, format=None, canvas=None, title='', producer=''):
         """ Export the OpenGL rendering to PostScript/PDF/TeX format.
 
-        Exporting OpenGL renderings to PostScript is based on the PS2GL
+        Exporting OpenGL renderings to PostScript is based on the GL2PS
         library by Christophe Geuzaine (http://geuz.org/gl2ps/), linked
         to Python by Toby Whites's wrapper
         (http://www.esc.cam.ac.uk/~twhi03/software/python-gl2ps-1.1.2.tar.gz)
@@ -436,8 +443,8 @@ if gl2ps or pf.sphinx :
         save_window: save the pyFormex window as image file
         """
         from pyformex.opengl.gl import GL
-
-        pf.debug(f"save_window_gl2ps", pf.DEBUG.IMAGE)
+        if pf.debugon(pf.DEBUG.IMAGE):
+            print("Save image with save_window_gl2ps")
         # make sure we have the current content displayed (on top)
         canvas.makeCurrent()
         canvas.raise_()
@@ -448,8 +455,9 @@ if gl2ps or pf.sphinx :
         if format is None:
             format = filename.lsuffix.strip('.')
         if format in imageFormats('gl2ps', 'w'):
-            pf.debug("Image format can be saved by gl2ps", pf.DEBUG.IMAGE)
-            filetype = _gl2ps_types[filetype]
+            if pf.debugon(pf.DEBUG.IMAGE):
+                print("Image format can be saved by gl2ps")
+            filetype = _gl2ps_types[format]
 
         fp = open(filename, "wb")
         if not title:
@@ -460,14 +468,14 @@ if gl2ps or pf.sphinx :
         #     viewport = GL.glGetIntegerv(GL.GL_VIEWPORT)
         bufsize = 0
         state = gl2ps.GL2PS_OVERFLOW
-        opts = ( gl2ps.GL2PS_SILENT |
-                 gl2ps.GL2PS_SIMPLE_LINE_OFFSET |
-                 gl2ps.GL2PS_USE_CURRENT_VIEWPORT
-                 )
-        ##| gl2ps.GL2PS_NO_BLENDING | gl2ps.GL2PS_OCCLUSION_CULL | gl2ps.GL2PS_BEST_ROOT
-        ##color = GL[[0.,0.,0.,0.]]
-        #print(f"VIEWPORT {viewport}")
-        #print(fp)
+        opts = (gl2ps.GL2PS_SILENT |
+                gl2ps.GL2PS_SIMPLE_LINE_OFFSET |
+                gl2ps.GL2PS_USE_CURRENT_VIEWPORT
+                )
+        # | gl2ps.GL2PS_NO_BLENDING | gl2ps.GL2PS_OCCLUSION_CULL | gl2ps.GL2PS_BEST_ROOT
+        # color = GL[[0.,0.,0.,0.]]
+        # print(f"VIEWPORT {viewport}")
+        # print(fp)
         viewport=None
         while state == gl2ps.GL2PS_OVERFLOW:
             bufsize += 1024*1024
@@ -527,7 +535,8 @@ def save_window(filename, format, quality=-1, windowname=None, crop=None):
     save_qt: save the OpenGL rendering as a raster image
     save_gl2ps: save the OpenGL rendering in a vector format
     """
-    pf.debug(f"save_window", pf.DEBUG.IMAGE)
+    if pf.debugon(pf.DEBUG.IMAGE):
+        print("Save image with save_window")
     pf.GUI.raise_()
     pf.GUI.repaint()
     pf.GUI.toolbar.repaint()
@@ -583,9 +592,9 @@ def save_window_rect(filename, format, quality=-1, window='root', crop=None):
     save_window: save the pyFormex window to an image file
     record_rect: record a screen rectangle to a video file
     """
-    pf.debug(f"save_window_rect({filename!r}, {format!r},"
-             f" quality={quality}, window={window!r}, crop={crop})",
-             pf.DEBUG.IMAGE)
+    if pf.debugon(pf.DEBUG.IMAGE):
+        print(f"save_window_rect({filename!r}, {format!r},"
+              f" quality={quality}, window={window!r}, crop={crop})")
     utils.External.require('imagemagick')
     format = format.lower()
     cmd = ['import', '-window', window]
@@ -601,6 +610,7 @@ def save_window_rect(filename, format, quality=-1, window='root', crop=None):
     cmd += [f"{format}:{filename}"]
     P = utils.system(cmd)
     return P.returncode
+
 
 ######## saveImage ######################
 
@@ -657,7 +667,7 @@ def image_extents():
     return extents
 
 
-def saveImage(filename=None,
+def saveImage(filename=None,    # noqa: C901
               extent='canvas', tool='qt',
               format=None, quality=-1, size=None, alpha=True,
               multi=False, hotkey=True, autosave=False,
@@ -796,11 +806,11 @@ def saveImage(filename=None,
             next(fileseq)
         print(f"Start multisave mode to files: {fileseq.template} ({format})")
         if hotkey:
-             pf.GUI.signals.SAVE.connect(saveNext)
-             if verbose:
-                 pf.warning(
-                     f"Each time you hit the {pf.cfg['keys/save']} key,"
-                     f" the image will be saved to the next numbered file.")
+            pf.GUI.signals.SAVE.connect(saveNext)
+            if verbose:
+                pf.warning(
+                    f"Each time you hit the {pf.cfg['keys/save']} key,"
+                    f" the image will be saved to the next numbered file.")
         multisave = {'filename': fileseq, 'tool': tool, 'extent': extent,
                      'format': format, 'quality': quality, 'size': size,
                      'crop': crop, 'alpha': alpha,
@@ -850,13 +860,14 @@ def saveImage(filename=None,
                         break
 
 
-        elif tool == 'ps2gl':
-            sta = save_ps(pf.canvas, filename, filetype=format)
+        elif tool == 'gl2ps':
+            sta = save_gl2ps(pf.canvas, filename, filetype=format)
 
         if sta == 0 and extent != 'allvps':
             print(f"Image file {filename} written")
         else:
-            pf.debug("Error while saving image {filename}", pf.DEBUG.IMAGE)
+            if pf.debugon(pf.DEBUG.IMAGE):
+                print("Error while saving image", filename)
 
 
 # REMOVED 2023-01
@@ -957,7 +968,7 @@ def createMovie(files, encoder='convert', outfn='output', **kargs):
 
        will create an animated gif 'output.gif'.
     """
-    outfn = path(outfn)
+    outfn = Path(outfn)
     if pf.verbosity(2):
         print(f"Encoding {files}")
     if isinstance(files, list):
@@ -974,7 +985,8 @@ def createMovie(files, encoder='convert', outfn='output', **kargs):
     else:
         outfile = outfn.with_suffix('.mp4')
         cmd = f"ffmpeg -qscale 1 -r 1 -i {files} output.mp4"
-        pf.debug(cmd, pf.DEBUG.IMAGE)
+        if pf.debugon(pf.DEBUG.IMAGE):
+            print(cmd)
     P = utils.command(cmd)
     if pf.verbosity(1):
         print(f"Created video file {outfile.resolve()}")
@@ -1000,7 +1012,7 @@ def changeBackgroundColorXPM(fn, color):
 
     This function is mainly intended for use by :func:`saveIcon`.
     """
-    with open(fn,'r') as fil:
+    with open(fn, 'r') as fil:
         t = fil.readlines()
     c = ''
     for l in t[::-1]:
@@ -1092,11 +1104,12 @@ def recordSession(filename, extent='window', framerate=25):
         geom = pf.GUI.frameGeometry().getRect()
     elif extent == 'screen':
         geom = pf.app.primaryScreen().geometry().getRect()
-    print(f"Geometry: geom")
+    print(f"Geometry: {geom}")
     x, y, w, h = geom
     cmd = (f"ffmpeg -video_size {w}x{h} -framerate {framerate} -f x11grab"
            f" -i :0.0+{x},{y} -y {filename}")
-    pf.debug(cmd, pf.DEBUG.IMAGE)
+    if pf.debugon(pf.DEBUG.IMAGE):
+        print(cmd)
     _recording_P = utils.command(cmd, wait=False)
     if _recording_P:
         pf.GUI.onExit(stopRecording)
@@ -1111,7 +1124,8 @@ def stopRecording():
         # Was recording: finish it
         _recording_P.terminate()
         returncode = _recording_P.wait()
-        pf.debug(f"Recording stopped with code {returncode}")
+        if pf.debugon(pf.DEBUG.IMAGE):
+            print(f"Recording stopped with code {returncode}")
         _recording_P = None
     if _recording_button:
         pf.GUI.statusbar.removeWidget(_recording_button)
@@ -1119,44 +1133,45 @@ def stopRecording():
     return returncode
 
 
-def record_rect(filename, size, pos, framerate=25):
-    """Record a rectangular part of the screen to a a video file.
+# TODO: this is unfinished work
+# def record_rect(filename, size, pos, framerate=25):
+#     """Record a rectangular part of the screen to a a video file.
 
-    This uses the external program 'ffmpeg' to record a
-    rectangle from any window on the screen.
+#     This uses the external program 'ffmpeg' to record a
+#     rectangle from any window on the screen.
 
-    Parameters
-    ----------
-    filename: :term:`path_like`
-        The name of the file on which to save the image. This should by
-        preference be a .mp4 file. If you want another format, one can
-        always convert afterwards.
-    size: tuple of int
-        A tuple (w,h) specifying the width and height of the rectangle to grab.
-        It is also the size of the output video. If you need another output
-        size, convert the video afterwards.
-    pos: tuple of int
-        A tuple (x,y) with the position of the top left corner of the rectangle
-        to grab. The values are relative to the primary screen origin.
-    framerate: int, optional
-        The number of frames to capture per second.
+#     Parameters
+#     ----------
+#     filename: :term:`path_like`
+#         The name of the file on which to save the image. This should by
+#         preference be a .mp4 file. If you want another format, one can
+#         always convert afterwards.
+#     size: tuple of int
+#         A tuple (w,h) specifying the width and height of the rectangle to grab.
+#         It is also the size of the output video. If you need another output
+#         size, convert the video afterwards.
+#     pos: tuple of int
+#         A tuple (x,y) with the position of the top left corner of the rectangle
+#         to grab. The values are relative to the primary screen origin.
+#     framerate: int, optional
+#         The number of frames to capture per second.
 
-    See Also
-    --------
-    recordSession: the recommended high level video recording function
-    save_window_rect: save a screen rectangle to an image file
-    """
-    pf.debug(f"record_rect size={size} pos={pos} framerate={framerate}",
-             pf.DEBUG.IMAGE)
-    x, y, w, h = geom
-    cmd = (f"ffmpeg -video_size {w}x{h} -framerate {framerate} -f x11grab"
-           f" -i :0.0+{x},{y} -y {filename}")
-    cmd = f"import -window '{window}' {options} {format}:{filename}"
-    # We need to use shell=True because window name might contain spaces
-    # thus we need to add quotes, but these are not stripped off when
-    # splitting the command line.
-    # TODO: utils should probably be changed to strip quotes after splitting
-    P = utils.command(cmd, shell=True)
-    return P.returncode
+#     See Also
+#     --------
+#     recordSession: the recommended high level video recording function
+#     save_window_rect: save a screen rectangle to an image file
+#     """
+#     if pf.debugon(pf.DEBUG.IMAGE):
+#         print(f"record_rect size={size} pos={pos} framerate={framerate}")
+#     x, y, w, h = geom
+#     cmd = (f"ffmpeg -video_size {w}x{h} -framerate {framerate} -f x11grab"
+#            f" -i :0.0+{x},{y} -y {filename}")
+#     cmd = f"import -window '{window}' {options} {format}:{filename}"
+#     # We need to use shell=True because window name might contain spaces
+#     # thus we need to add quotes, but these are not stripped off when
+#     # splitting the command line.
+#     # TODO: utils should probably be changed to strip quotes after splitting
+#     P = utils.command(cmd, shell=True)
+#     return P.returncode
 
 ### End

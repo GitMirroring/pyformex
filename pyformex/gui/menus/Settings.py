@@ -49,7 +49,8 @@ def updateSettings(res, save=None):
     Add '_save_:False' to res or use save=False to not save and not
     being asked.
     """
-    pf.debug("\nACCEPTED SETTINGS\n%s"% res, pf.DEBUG.CONFIG)
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print("\nACCEPTED SETTINGS", res)
     if save is None:
         save = res.get('_save_', None)
     if save is None:
@@ -98,11 +99,12 @@ def updateSettings(res, save=None):
                 f()
             except Exception as e:
                 print('!' * 72)
-                print("Got an exception while updating settings with %s" % f)
+                print("Got an exception while updating settings with ", f)
                 print(e)
 
-    pf.debug("\nNEW SETTINGS\n%s"%pf.cfg, pf.DEBUG.CONFIG)
-    pf.debug("\nNEW PREFERENCES\n%s"%pf.prefcfg, pf.DEBUG.CONFIG)
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print("\nNEW SETTINGS\n", pf.cfg)
+        print("\nNEW PREFERENCES\n", pf.prefcfg)
     savePreferences()
 
 
@@ -113,16 +115,13 @@ def settings():
     To change the canvas setttings, use menus.Viewport.canvasSettings.
     """
     from pyformex.opengl import canvas
-    from pyformex import sendmail
     from pyformex.elements import ElementType
 
     dia = None
     _actionbuttons = pf.cfg['gui/all_actionbuttons']
-    #print(f"{_actionbuttons=}")
-    #_actionbuttons = ['play', 'rerun', 'step', 'continue', 'stop', 'edit', 'info']
-    #print(f"{_actionbuttons=}")
-
-    # gui_console_options = {'n': 'New PyConsole (default)', 'b': 'Message board only', 'c': 'Console only', 'bc': 'Message board and Console'}
+    # print(f"{_actionbuttons=}")
+    # _actionbuttons = ['play', 'rerun', 'step', 'continue', 'stop', 'edit', 'info']
+    # print(f"{_actionbuttons=}")
 
     def close():
         dia.close()
@@ -136,7 +135,8 @@ def settings():
         res['_save_'] = save
         ok_plugins = utils.subDict(res, '_plugins/')
         res['gui/pluginmenus'] = [p for p in ok_plugins if ok_plugins[p]]
-        res['gui/actionbuttons'] = [t for t in _actionbuttons if res['_gui/%sbutton'%t]]
+        res['gui/actionbuttons'] = [
+            t for t in _actionbuttons if res[f'_gui/{t}button']]
         if res['webgl/script'] == 'custom':
             res['webgl/script'] = res['_webgl_script']
         if res['webgl/guiscript'] == 'custom':
@@ -156,29 +156,51 @@ def settings():
 
     def changeScriptDirs():
         changeDirs('scriptdirs')
+
     def changeAppDirs():
         changeDirs('appdirs')
 
     enablers = []
 
     # Use _ to avoid adding these items in the config
-    plugin_items = [_I('_plugins/'+name, name in pf.cfg['gui/pluginmenus'], text=text) for name, text in plugins.PluginMenu.list()]
+    plugin_items = [
+        _I('_plugins/'+name, name in pf.cfg['gui/pluginmenus'], text=text)
+        for name, text in plugins.PluginMenu.list()
+    ]
 
     ##### GENERAL settings #####
     general_settings = [
-        _I('syspath', tooltip="If you need to import modules from a non-standard path, you can supply additional paths to search here."),
-        _I('editor', tooltip="The command to be used to edit a script file. The command will be executed with the path to the script file as argument."),
-        _I('viewer', tooltip="The command to be used to view an HTML file. The command will be executed with the path to the HTML file as argument."),
-        _I('browser', tooltip="The command to be used to browse the internet. The command will be executed with an URL as argument."),
-       # Don't do this: it makes the dialog way too wide!
-       # _I('help/docs'),
-        _I('autorun', text='Startup script', tooltip='This script will automatically be run at pyFormex startup'),
-        _I('scriptdirs', text='Script Paths', tooltip='pyFormex will look for scripts in these directories', buttons=[('Edit', changeScriptDirs)]),
-        _I('appdirs', text='Applicationt Paths', tooltip='pyFormex will look for applications in these directories', buttons=[('Edit', changeAppDirs)]),
-        _I('autoglobals', text='Auto Globals', tooltip='If checked, global Application variables of any Geometry type will automatically be copied to the pyFormex global variable dictionary (PF), and thus become available in the GUI'),
-        _I('showapploaderrors', text='Show Application Load Error Traceback', tooltip='Show a traceback of exceptions occurring at Application Load time instead of just ignoring failing apps.'),
+        _I('syspath',
+           tooltip="If you need to import modules from a non-standard path, "
+           "you can supply additional paths to search here."),
+        _I('editor',
+           tooltip="The command to be used to edit a script file. The command "
+           "will be executed with the path to the script file as argument."),
+        _I('viewer',
+           tooltip="The command to be used to view an HTML file. The command "
+           "will be executed with the path to the HTML file as argument."),
+        _I('browser',
+           tooltip="The command to be used to browse the internet. The command "
+           "will be executed with an URL as argument."),
+        # _I('help/docs'),  # this would make the dialog way too wide!
+        _I('autorun', text='Startup script',
+           tooltip='This script will automatically be run at pyFormex startup'),
+        _I('scriptdirs', text='Script Paths',
+           tooltip='pyFormex will look for scripts in these directories',
+           buttons=[('Edit', changeScriptDirs)]),
+        _I('appdirs', text='Applicationt Paths',
+           tooltip='pyFormex will look for applications in these directories',
+           buttons=[('Edit', changeAppDirs)]),
+        _I('autoglobals', text='Auto Globals',
+           tooltip="If checked, global Application variables of any Geometry "
+           "type will automatically be copied to the pyFormex global variable "
+           "dictionary (PF), and thus become available in the GUI"),
+        _I('showapploaderrors', text='Show Application Load Error Traceback',
+           tooltip='Show a traceback of exceptions occurring at Application '
+           'Load time instead of just ignoring failing apps.'),
         _I('openlastproj', text="Reload last project on startup"),
-        _I('plot2d', text="Prefered 2D plot library", choices=['matplotlib', 'gnuplot']),
+        _I('plot2d', text="Prefered 2D plot library",
+           choices=['matplotlib', 'gnuplot']),
     ]
 
     ##### STARTUP settings #####
@@ -190,9 +212,12 @@ def settings():
     bindings_choices = ('any',) + gui.BINDINGS
     bindings_current = pf.cfg['gui/bindings'].lower()
     startup_settings = [
-        _I('_info_01_', 'The settings on this page will only become active after restarting pyFormex', itemtype='info'),
-        _I('gui/bindings', bindings_current, choices=bindings_choices, tooltip="The Python bindings for the Qt libraries"),
-        _I('gui/splash', text='Splash image', itemtype='filename', filter='img', mode='exist', preview=splashviewer),
+        _I('_info_01_', 'The settings on this page will only become active '
+           'after restarting pyFormex', itemtype='info'),
+        _I('gui/bindings', bindings_current, choices=bindings_choices,
+           tooltip="The Python bindings for the Qt libraries"),
+        _I('gui/splash', text='Splash image', itemtype='filename', filter='img',
+           mode='exist', preview=splashviewer),
         splashviewer,
     ]
     ##### GUI settings #####
@@ -201,17 +226,24 @@ def settings():
         _I('gui/font', pf.app.font().toString(), 'font'),
         # _I('gui/fontfamily', pf.app.font().family()),
         # _I('gui/fontsize', pf.app.font().pointSize()),
-        ]
-    toolbartip = "Currently, changing the toolbar position will only be in effect when you restart pyFormex"
+    ]
+    toolbartip = ("Currently, changing the toolbar position will only be in "
+                  "effect when you restart pyFormex")
     gui_components = [
-        _I('gui/%s'%t, pf.cfg['gui/%s'%t], text=getattr(pf.GUI, t).windowTitle(), choices=['left', 'right', 'top', 'bottom'], itemtype='radio', tooltip=toolbartip) for t in ['camerabar', 'modebar', 'viewbar']
-        ]
+        _I('gui/'+t, pf.cfg['gui/'+t], text=getattr(pf.GUI, t).windowTitle(),
+           choices=['left', 'right', 'top', 'bottom'], itemtype='radio',
+           tooltip=toolbartip)
+        for t in ('camerabar', 'modebar', 'viewbar')
+    ]
     # Use _ to avoid adding these items in the config
     gui_buttons = [
-        _I('_gui/%sbutton'%t, t in pf.cfg['gui/actionbuttons'], text="%s Button" % t.capitalize()) for t in _actionbuttons
-        ]
+        _I(f'_gui/{t}button', t in pf.cfg['gui/actionbuttons'],
+           text=t.capitalize()+" Button")
+        for t in _actionbuttons
+    ]
     gui_options1 = [
-        _I('gui/redirect', pf.cfg['gui/redirect'], choices=['oe','o','e','']),
+        _I('gui/redirect', pf.cfg['gui/redirect'],
+           choices=['oe', 'o', 'e', '']),
         _I('gui/coordsbox'),
         _I('gui/shrinkbutton', pf.cfg['gui/shrinkbutton']),
         _I('gui/timeoutbutton', pf.cfg['gui/timeoutbutton']),
@@ -230,71 +262,94 @@ def settings():
             _C('col2', gui_buttons, spacer='l'),
         ]),
         _G('Options', [
-            _C('col1',gui_options1,),
-            _C('col2',gui_options2, spacer='l'),
+            _C('col1', gui_options1,),
+            _C('col2', gui_options2, spacer='l'),
         ]),
     ]
 
     ##### CANVAS settings #####
     canvas_settings = [
-        _I('gui/frontview', pf.cfg['gui/defviews'], itemtype='hradio', choices=['xy', 'xz'], tooltip="Axes defining the front view"),
+        _I('gui/frontview', pf.cfg['gui/defviews'], itemtype='hradio',
+           choices=['xy', 'xz'], tooltip="Axes defining the front view"),
         _I('gui/showfocus', pf.cfg['gui/showfocus']),
-        _I('_not_active_', 'More canvas settings can be set from the Viewport Menu', itemtype='info', text=''),
+        _I('_not_active_',
+           'More canvas settings can be set from the Viewport Menu',
+           itemtype='info', text=''),
     ]
 
     ##### DRAWING settings #####
     drawing_settings = [
-        _I('draw/rendermode', pf.cfg['draw/rendermode'], choices=list(canvas.CanvasSettings.RenderProfiles)),
+        _I('draw/rendermode', pf.cfg['draw/rendermode'],
+           choices=list(canvas.CanvasSettings.RenderProfiles)),
         _I('draw/wait', pf.cfg['draw/wait']),
         _I('draw/picksize', pf.cfg['draw/picksize']),
-        _I('draw/disable_depth_test', pf.cfg['draw/disable_depth_test'], text='Disable depth testing for transparent actors'),
+        _I('draw/disable_depth_test', pf.cfg['draw/disable_depth_test'],
+           text='Disable depth testing for transparent actors'),
         _I('render/avgnormaltreshold', pf.cfg['render/avgnormaltreshold']),
-        _I('_info_00_', '', itemtype='info', text='Changes to the options below will only become effective after restarting pyFormex!'),
-        _I('draw/quadline', text='Draw as quadratic lines', itemtype='select', check=True, choices=ElementType.list(1), tooltip='Line elements checked here will be drawn as quadratic lines whenever possible.'),
-        _I('draw/quadsurf', text='Draw as quadratic surfaces', itemtype='select', check=True, choices=ElementType.list(2)+ElementType.list(3), tooltip='Surface and volume elements checked here will be drawn as quadratic surfaces whenever possible.'),
-
+        _I('_info_00_', '', itemtype='info',
+           text="Changes to the options below will only become effective "
+           "after restarting pyFormex!"),
+        _I('draw/quadline', text='Draw as quadratic lines', itemtype='select',
+           check=True, choices=ElementType.list(1),
+           tooltip="Line elements checked here will be drawn as quadratic "
+           "lines whenever possible."),
+        _I('draw/quadsurf', text='Draw as quadratic surfaces',
+           itemtype='select', check=True,
+           choices=ElementType.list(2)+ElementType.list(3),
+           tooltip='Surface and volume elements checked here will be drawn '
+           'as quadratic surfaces whenever possible.'),
     ]
     ##### MOUSE settings #####
-    mouse_settings = autoSettings(['gui/rotfactor', 'gui/panfactor', 'gui/zoomfactor', 'gui/autozoomfactor', 'gui/dynazoom', 'gui/wheelzoom', 'gui/wheelzoomfactor'])
-
+    mouse_settings = autoSettings([
+        'gui/rotfactor', 'gui/panfactor', 'gui/zoomfactor',
+        'gui/autozoomfactor', 'gui/dynazoom', 'gui/wheelzoom',
+        'gui/wheelzoomfactor'])
 
     ##### WEBGL settings #####
     scripts = [
         pf.cfg['webgl/script'],
-#        "https:///fewgl-0.2.js",
-#        (pf.cfg['datadir'] / 'fewgl.js').as_uri(),
-        ]
+        #        "https:///fewgl-0.2.js",
+        #        (pf.cfg['datadir'] / 'fewgl.js').as_uri(),
+    ]
     if pf.installtype == 'G':
         fewgl_dir = pf.pyformexdir.parent / "fewgl"
         if fewgl_dir.exists():
-            scripts += [(fewgl_dir / f).as_uri() for f in ['fewgl.js', 'fewgl_debug.js']]
+            scripts += [
+                (fewgl_dir / f).as_uri() for f in ['fewgl.js', 'fewgl_debug.js']
+            ]
     scripts.append('custom')
     guiscripts = [
         pf.cfg['webgl/guiscript'],
         #        "https://net.feops.com/public/webgl/xtk_xdat.gui.js",
         #       (pf.cfg['datadir'] / 'xtk_xdat.gui.js').as_uri(),
-        ]
+    ]
     guiscripts.append('custom')
     webgl_settings = [
-        _I('webgl/script', pf.cfg['webgl/script'], text='WebGL base script', choices=scripts),
-        _I('_webgl_script', '', text='URL for local WebGL base script', itemtype='filename', filter='js', mode='exist'),
-        _I('webgl/guiscript', pf.cfg['webgl/guiscript'], text='GUI base script', choices=guiscripts),
+        _I('webgl/script', pf.cfg['webgl/script'], text='WebGL base script',
+           choices=scripts),
+        _I('_webgl_script', '', text='URL for local WebGL base script',
+           itemtype='filename', filter='js', mode='exist'),
+        _I('webgl/guiscript', pf.cfg['webgl/guiscript'], text='GUI base script',
+           choices=guiscripts),
         _I('_webgl_guiscript', '', text='URL for local GUI base script'),
-        _I('webgl/autogui', pf.cfg['webgl/autogui'], text='Always add a standard GUI'),
-        _I('webgl/devel', pf.cfg['webgl/devel'], text='Use the pyFormex source WebGL script'),
-        _I('webgl/devpath', pf.cfg['webgl/devpath'], text='Path to the pyFormex source WebGL script'),
-        ]
+        _I('webgl/autogui', pf.cfg['webgl/autogui'],
+           text='Always add a standard GUI'),
+        _I('webgl/devel', pf.cfg['webgl/devel'],
+           text='Use the pyFormex source WebGL script'),
+        _I('webgl/devpath', pf.cfg['webgl/devpath'],
+           text='Path to the pyFormex source WebGL script'),
+    ]
     enablers.extend([
         ('webgl/script', 'custom', '_webgl_script'),
         ('webgl/guiscript', 'custom', '_webgl_guiscript'),
         ('webgl/devel', True, 'webgl/devpath'),
-        ])
+    ])
 
     ##### ENVIRONMENT settings #####
     mail_settings = [
         _I('mail/sender', pf.cfg['mail/sender'], text="My mail address"),
         _I('mail/server', pf.cfg['mail/server'], text="Outgoing mail server")
-        ]
+    ]
     environment_settings = [
         _G('Mail', mail_settings),
         # _G('Jobs',jobs_settings),
@@ -344,12 +399,13 @@ def askConfigPreferences(items, prefix=None, store=None):
     if store is None:
         store = pf.cfg
     if prefix:
-        items = ['%s/%s' % (prefix, i) for i in items]
+        items = [f'{prefix}/{i}' for i in items]
     itemlist = [_I(i, store[i]) for i in items] + [
         _I('_save_', True, text='Save changes')
-        ]
+    ]
     res = widgets.Dialog(itemlist, caption='pyFormex User Preferences').getResults()
-    #pf.debug(res,pf.DEBUG.CONFIG)
+    # if pf.debugon(pf.DEBUG.):
+    #     print(res)
     if res and store==pf.cfg:
         updateSettings(res)
     return res
@@ -361,8 +417,8 @@ def set_mat_value(field):
     vp = pf.GUI.viewports.current
     mat = vp.material
     mat.setValues(**{key: val})
-    #print vp.material
-    #vp.resetLighting()
+    # print vp.material
+    # vp.resetLighting()
     vp.update()
 
 
@@ -406,30 +462,28 @@ def setRendering():
     def accept(save=False):
         if not dia.validate():
             return
-        print("RESULTS", dia.results)
+        # print("RESULTS", dia.results)
         if dia.results['render/mode'].startswith('smooth'):
             res = utils.subDict(dia.results, 'render/', strip=False)
             matname = dia.results['render/material']
             matdata = utils.subDict(dia.results, 'material/')
             # Currently, set both in cfg and Material db
-            pf.cfg['material/%s' % matname] = matdata
+            pf.cfg['material/' + matname] = matdata
             pf.GUI.materials[matname] = canvas.Material(matname, **matdata)
 
             for i in range(4):
-                key = 'light/light%s' % i
+                key = f'light/light{i}'
                 res[key] = utils.subDict(dia.results, key+'/', strip=True)
         else:
             res = utils.selectDict(dia.results, ['render/mode', 'render/lighting'])
         res['_save_'] = save
-        #print("RES", res)
         updateSettings(res)
-        #print(pf.cfg)
         vp = pf.GUI.viewports.current
         vp.resetLighting()
-        #if pf.cfg['render/mode'] != vp.rendermode:
-        print("SETMODE %s %s" % (pf.cfg['render/mode'], pf.cfg['render/lighting']))
+        # if pf.cfg['render/mode'] != vp.rendermode:
+        # print("SETMODE", pf.cfg['render/mode'], pf.cfg['render/lighting'])
         vp.setRenderMode(pf.cfg['render/mode'], pf.cfg['render/lighting'])
-        #print(vp.rendermode,vp.settings.lighting)
+        # print(vp.rendermode, vp.settings.lighting)
         vp.update()
         toolbar.updateLightButton()
 
@@ -443,13 +497,11 @@ def setRendering():
     def createDialog():
         matnames = list(pf.GUI.materials.keys())
         mat = vp.material
-        print("createDialog: %s" % vp.settings.lighting)
-
-        #light0 = {'enabled':True,'ambient':0.0,'diffuse':0.6,'specular':0.4,'position':(1., 1., 2., 0.)}
+        # print("createDialog:", vp.settings.lighting)
         light_items = []
         for i in range(4):
-            name = 'light%s' % i
-            light = pf.cfg['light/%s'%name]
+            name = f'light{i}'
+            light = pf.cfg['light/' + name]
             items = _T(name, [
                 _I("enabled", text="Enabled", value=light['enabled']),
                 _I("ambient", text="Ambient", value=light['ambient'],
@@ -460,7 +512,7 @@ def setRendering():
                     itemtype='color', func=changeLight),
                 _I("position", text="Position", value=light['position'][:3],
                     itemtype='point'),
-                ])
+            ])
             light_items.append(items)
 
         items = [
@@ -473,33 +525,33 @@ def setRendering():
             _G('light', text='Lights', items=light_items),
             _I('render/material', vp.material.name, text='Material',
                 choices=matnames, func=updateLightParams),
-            _G('material', text='Material Parameters', items=[
-                _I(a, text=a, value=getattr(mat, a), itemtype='slider',
-                    min=0, max=100, scale=0.01,
-                    func=set_mat_value) for a in [
-                        'ambient', 'diffuse', 'specular', 'emission']] + [
-                _I(a, text=a, value=getattr(mat, a), itemtype='slider',
-                    min=1, max=128, scale=1.,
-                   func=set_mat_value) for a in ['shininess']
-                ]),
-            ]
-
+            _G('material', text='Material Parameters',
+               items=[
+                   _I(a, text=a, value=getattr(mat, a), itemtype='slider',
+                      min=0, max=100, scale=0.01, func=set_mat_value)
+                   for a in ('ambient', 'diffuse', 'specular', 'emission')
+               ] + [
+                   _I(a, text=a, value=getattr(mat, a), itemtype='slider',
+                      min=1, max=128, scale=1., func=set_mat_value)
+                   for a in ('shininess', )
+               ]),
+        ]
         enablers = [
             ('render/lighting', True, 'render/ambient', 'render/material', 'material'),
-            ]
+        ]
         dia = widgets.Dialog(
             caption='pyFormex Render Settings',
-            enablers = enablers,
-            #store=pf.cfg, save=False,
+            enablers=enablers,
+            # store=pf.cfg, save=False,
             items=items,
-            #prefix='render/',
+            # prefix='render/',
             autoprefix=True,
             actions=[
                 ('Cancel', close),
                 ('Apply and Save', acceptAndSave),
                 ('Apply for this session', accept),
-                ]
-            )
+            ]
+        )
         enableLightParams(vp.rendermode)
         return dia
 
@@ -515,7 +567,7 @@ def addAppdir(path, name=None, dircfg='appdirs'):
     else:
         p = path.parent
     if not p.is_dir():
-        print("Invalid path: %s" % path)
+        print("Invalid path:", path)
         return
     if name is None:
         name = p.name.capitalize()
@@ -559,8 +611,7 @@ def setDirs(dircfg):
         if row > 0:
             a, b = _table.model()._data[row-1:row+1]
             _table.model()._data[row-1:row+1] = b, a
-        _table.setFocus()  # For some unkown reason, this seems needed to
-                          # immediately update the widget
+        _table.setFocus()  # this seems needed to immediately update the widget
         _table.update()
         pf.app.processEvents()
 
@@ -568,7 +619,8 @@ def setDirs(dircfg):
         if _dia.validate():
             data = [tuple(d) for d in _dia.results[dircfg]]
             pf.prefcfg[dircfg] = pf.cfg[dircfg] = [tuple(d) for d in data]
-            pf.debug(f"Set {dircfg} to {pf.prefcfg[dircfg]}", pf.DEBUG.CONFIG)
+            if pf.debugon(pf.DEBUG.CONFIG):
+                print(f"Set {dircfg} to {pf.prefcfg[dircfg]}")
             from pyformex.gui import appMenu
             appMenu.reloadMenu(mode=mode)
 
@@ -576,16 +628,16 @@ def setDirs(dircfg):
         _dia.close()
 
     data = [list(c) for c in pf.cfg[dircfg]]
-    _dia = widgets.Dialog(caption=title, items = [
-        _I(dircfg, data, itemtype='table', chead = ['Label', 'Path']),
-    ], actions = [
+    _dia = widgets.Dialog(caption=title, items=[
+        _I(dircfg, data, itemtype='table', chead=['Label', 'Path']),
+    ], actions=[
         ('New', insertRow),
         ('Delete', removeRow),
         ('Move Up', moveUp),
         ('Apply', reloadMenu),
         ('Close', close),
     ])
-    _table = _dia[dircfg].input
+    _table=_dia[dircfg].input
     _dia.show()
 
     return _dia
@@ -607,7 +659,10 @@ def setDebug():
 
 def resetWarnings():
     """Reset the warning filters to the default."""
-    if draw.showWarning('This will remove all your warning filters and return them to factory defaults. This may only become effective in your next session.', actions=['Cancel', 'OK']) == 'OK':
+    if draw.showWarning(
+            'This will remove all your warning filters and return them to '
+            'factory defaults. This may only become effective in your next '
+            'session.', actions=['Cancel', 'OK']) == 'OK':
         del pf.prefcfg['warnings/filters']
         # There should never be such a value, but just in case:
         del pf.cfg['warnings/filters']
@@ -616,12 +671,18 @@ def resetWarnings():
 
 
 def resetDefaults():
-    if draw.showWarning('This will reset all the current pyFormex settings to your stored defaults.', actions=['Cancel', 'OK']) == 'OK':
+    if draw.showWarning(
+            'This will reset all the current pyFormex settings to your '
+            'stored defaults.', actions=['Cancel', 'OK']) == 'OK':
         pf.cfg.clear()
 
 
 def resetFactory():
-    if draw.showWarning('Beware! This will throw away all your personalized pyFormex settings and return to the shipped default settings.\nSome settings may only become active after you restart pyFormex.', actions=['Cancel', 'OK']) == 'OK':
+    if draw.showWarning(
+            'Beware! This will throw away all your personalized pyFormex '
+            'settings and return to the shipped default settings.\nSome '
+            'settings may only become active after you restart pyFormex.',
+            actions=['Cancel', 'OK']) == 'OK':
         pf.cfg.clear()
         pf.prefcfg.clear()
 
@@ -660,7 +721,10 @@ def updateDrawWait():
     pf.GUI.drawwait = pf.cfg['draw/wait']
 
 def updateQtBindings():
-    pf.warning("You changed the Python Qt bindings setting to '%s'.\nThis setting will only become active after you restart pyFormex." % pf.cfg['gui/bindings'])
+    pf.warning(
+        "You changed the Python Qt bindings setting to '"
+        + pf.cfg['gui/bindings']
+        + "'.\nThis setting will only become active after you restart pyFormex.")
 
 
 # This sets the functions that should be called when a setting has changed
@@ -681,7 +745,7 @@ _activate_settings = {
     'canvas/bgimage': updateBackground,
     'appdirs': updateAppdirs,
     'draw/wait': updateDrawWait,
-    }
+}
 
 def setDrawWait():
     askConfigPreferences(['draw/wait'])
@@ -711,11 +775,15 @@ def editPreferences():
         return
 
     if not savePreferences():
-        if pf.warning("Could not save to preferences file %s\nEdit the file anyway?" % pf.preffile) == 'Cancel':
+        if pf.warning(
+                "Could not save to preferences file "
+                + pf.preffile
+                + "\nEdit the file anyway?") == 'Cancel':
             return
 
     pf.GUI.filewatch.addWatch(pf.preffile, reloadPreferences)
     P = draw.editFile(pf.preffile)
+    print(P)
     # TODO: Unfinished, untested
 
 
@@ -754,6 +822,6 @@ MenuData = ('Settings', [
     ('Edit Preferences File', editPreferences),
     ('Save Preferences', saveAndUnwatchPreferences),
     ('Reload Preferences', reloadAndUnwatchPreferences),
-    ])
+])
 
 # End

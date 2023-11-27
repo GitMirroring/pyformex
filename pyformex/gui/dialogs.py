@@ -31,12 +31,11 @@ pyFormex GUI function. Most of these dialogs are normally accessed from
 the GUI menus. But the user can also use these in his scripts.
 """
 import pyformex as pf
-from pyformex import utils
 from pyformex.path import Path
 from pyformex.script import chdir
-from pyformex.gui.widgets import Dialog, _I, _C, _G, _T, InputBool
-from pyformex.gui import image
-from pyformex.gui import qtutils
+
+from . import image
+from .widgets import Dialog, _I, _C, InputBool
 
 
 def addToSidebar(path):
@@ -112,7 +111,7 @@ class FileDialog(Dialog):
         'dir': 'Select a directory',
         'any': 'Select a file or a directory',
         'multi': 'Select multiple existing paths from one directory',
-        }
+    }
 
     def __init__(self, path='.', filter='*', *, mode='file',
                  compr=False, auto_suffix=True,
@@ -125,7 +124,7 @@ class FileDialog(Dialog):
         items=[
             _I('filename', path, itemtype='file', filter=filter, mode=mode,
                compr=compr, auto_suffix=auto_suffix, sidebar=sidebar, text=''),
-            ] + extra
+        ] + extra
         # TODO: if we want to make the auto_suffix a dialog item,
         # we have to connect the changing of the auto_suffix value to an
         # auto_suffix setter on the filename item.
@@ -138,15 +137,15 @@ class FileDialog(Dialog):
         if add_to_sidebar is not None:
             self.sidebar = InputBool(
                 '_sidebar', add_to_sidebar, text='Add to sidebar')
-            layout.addWidget(self.sidebar,2,2)
+            layout.addWidget(self.sidebar, 2, 2)
         if chdir is not None:
             self.chdir = InputBool(
                 '_chdir', chdir, text='Change workdir')
-            layout.addWidget(self.chdir,3,2)
+            layout.addWidget(self.chdir, 3, 2)
             self.mode = mode
 
 
-    def selectFile(self,fn):
+    def selectFile(self, fn):
         """Set the current selection on the file widget"""
         self['filename'].input.selectFile(fn)
 
@@ -154,9 +153,9 @@ class FileDialog(Dialog):
     def close(self):
         """Perform additional actions on close"""
         if self.results:
-            if hasattr(self,'sidebar') and self.sidebar.value():
+            if hasattr(self, 'sidebar') and self.sidebar.value():
                 addToSidebar(self.results['filename'])
-            if hasattr(self,'chdir') and self.chdir.value():
+            if hasattr(self, 'chdir') and self.chdir.value():
                 dirname = self.results['filename']
                 if self.mode == 'multi':
                     dirname = dirname[0]
@@ -177,9 +176,9 @@ class GeometryFileDialog(FileDialog):
         """Create the dialog."""
         print(f"KARGS1 {kargs}")
         kargs.setdefault('caption', "pyFormex Geometry File Dialog")
+        kargs.setdefault('exist', False)
         # TODO: should set mode based on access and exist
         kargs['mode'] = 'file'
-        exist = kargs.setdefault('exist', False)
         if intend == 'r':
             access = ['r']
         elif intend == 'w':
@@ -190,7 +189,7 @@ class GeometryFileDialog(FileDialog):
             _I('access', itemtype='radio', text="Access Mode", choices=access,
                spacer='r',
                tooltip="wr=read if exist; rw=must exist; w=overwrite; r=readonly"
-            )]
+               )]
         if 'w' in access:
             extra.extend([
                 _I('mode', fmode, itemtype='radio', text="Write mode",
@@ -198,13 +197,13 @@ class GeometryFileDialog(FileDialog):
                    tooltip="'binary' produces smaller files, "
                    "'short lines ascii' is easier to edit, "
                    "'ascii' types may be compressed to produce smaller files",
-                ),
+                   ),
                 _I('compression', compression, itemtype='slider',
                    min=0, max=9, ticks=1,
                    text="Compression level (0-9)",
                    tooltip="Higher compression levels result in smaller "
                    "files, but higher load and save times."
-                )
+                   )
             ])
         print(f"KARGS2 {kargs}")
         super().__init__(path, filter='pgf', extra=extra, **kargs)
@@ -228,7 +227,7 @@ class ProjectDialog(FileDialog):
             _I('access', itemtype='radio', text="Access Mode", choices=access,
                spacer='r',
                tooltip="wr=read if exist; rw=must exist; w=overwrite; r=readonly"
-            ),
+               ),
         ]
         if exist:
             extra.append(
@@ -240,7 +239,7 @@ class ProjectDialog(FileDialog):
                    "is if you still need to read your files with older "
                    "versions of pyFormex. The conversion will not be "
                    "performed if pyFormex can not correctly read your file.",
-                ))
+                   ))
         if not exist:
             if protocol is None:
                 protocol = project.default_protocol
@@ -248,15 +247,15 @@ class ProjectDialog(FileDialog):
                 _I('protocol', protocol, itemtype='int',
                    text="Protocol",
                    min=0, max=pickle.HIGHEST_PROTOCOL, ticks=1,
-                   tooltip = "Use at most protocol 2 if you need to read "
+                   tooltip="Use at most protocol 2 if you need to read "
                    "back the project from Python2 version"
-                ),
+                   ),
                 _I('compression', compression, itemtype='slider',
                    min=0, max=9, ticks=1,
                    text="Compression level (0-9)",
                    tooltip="Higher compression levels result in smaller "
                    "files, but higher load and save times."
-                )
+                   )
             ])
         super().__init__(path, filter='pyf', extra=extra, **kargs)
 
@@ -295,7 +294,7 @@ class SaveImageDialog(FileDialog):
         kargs['caption'] = "pyFormex Save Image Dialog"
         kargs['exist'] = False
         extra=[
-            _C('',[
+            _C('', [
                 _I('extent', choices=image.image_extents(),
                    text="Extent:",
                    func=self.change_extent,
@@ -305,7 +304,7 @@ class SaveImageDialog(FileDialog):
                    # func=self.change_tool,  # can not do both !!
                    tooltip="The tool to be used for saving the image."
                    " The possible extents and formats depend on it."),
-               _I('set_size', choices=['No', 'Width', 'Height', 'Both'],
+                _I('set_size', choices=['No', 'Width', 'Height', 'Both'],
                    text='Set Size:',
                    tooltip="Adjust one or both image dimensions. Beware, "
                    " this may give incorrect results if transparency is used."),
@@ -315,7 +314,7 @@ class SaveImageDialog(FileDialog):
                    text="Size:",
                    tooltip="The size of the save image."),
             ], newline=True),
-            _C('',[
+            _C('', [
                 _I('format', choices=['From Extension'],
                    text="Format:",
                    tooltip="The image format to be used. Normally derived from"
@@ -327,7 +326,7 @@ class SaveImageDialog(FileDialog):
                 _I('alpha', False, text="Keep Alpha",
                    tooltip="Keep the alpha channel in the result (Experimental!)"),
             ], spacer='l'),
-            _C('',[
+            _C('', [
                 _I('multi', False,
                    text="Multisave mode",
                    tooltip="In multisave mode you can save sequences of images,"
@@ -410,12 +409,12 @@ class RecordSessionDialog(FileDialog):
     def __init__(self, path=None, filter=['video', 'all']):
         """Create the dialog."""
         extra = [
-            _C('',[
+            _C('', [
                 _I('extent', choices=image.record_extents,
                    text="Extent:",
                    tooltip="The part(s) of the pyFormex window to be saved"),
             ]),
-            _C('',[
+            _C('', [
                 _I('framerate', 25,
                    text="framerate:",
                    tooltip="The number of frames saved per second."),
@@ -423,4 +422,4 @@ class RecordSessionDialog(FileDialog):
         ]
 
         super().__init__(path, filter, extra=extra,
-                       caption="pyFormex Record Session Dialog")
+                         caption="pyFormex Record Session Dialog")

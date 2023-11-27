@@ -44,6 +44,7 @@ def viewport_func(funcname):
     on the current script viewport (pf.canvas).
     """
     draw_func = getattr(draw, funcname)
+
     def newf(*args, **kargs):
         """Performs the draw.func on the current GUI viewport"""
         save = pf.canvas

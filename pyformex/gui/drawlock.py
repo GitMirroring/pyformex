@@ -64,7 +64,8 @@ class DrawLock():
             if time is None:
                 time = pf.GUI.drawwait
             if time > 0.:
-                pf.debug('STARTING TIMER', pf.DEBUG.SCRIPT)
+                if pf.debugon(pf.DEBUG.SCRIPT):
+                    print('STARTING TIMER')
                 self.locked = True
                 self.timer = threading.Timer(time, self.release)
                 self.timer.start()
@@ -141,7 +142,8 @@ class Repeater():
     """
     def __init__(self, func, duration=-1, maxcount=-1, sleep=0):
         """Create a new repeater"""
-        pf.debug("REPEAT: %s, %s" % (duration, maxcount), pf.DEBUG.SCRIPT)
+        if pf.debugon(pf.DEBUG.SCRIPT):
+            print("REPEAT: %s, %s" % (duration, maxcount))
         self.exitcode = False
         self.func = func
         self.duration = duration
@@ -157,7 +159,8 @@ class Repeater():
             timer.start()
         count = 0
         while self.exitcode == 0:
-            pf.debug("Loop Exitcode %s, Count: %s" % (self.exitcode, count), pf.DEBUG.SCRIPT)
+            if pf.debugon(pf.DEBUG.SCRIPT):
+                print("Loop Exitcode %s, Count: %s" % (self.exitcode, count))
             pf.app.processEvents()
             if callable(self.func):
                 # DO NOT USE self.exitcode HERE
@@ -173,7 +176,8 @@ class Repeater():
             if self.sleep > 0:
                 time.sleep(self.sleep)
 
-        pf.debug("Exit Repeater with Exitcode %s, Count: %s" % (self.exitcode, count), pf.DEBUG.SCRIPT)
+        if pf.debugon(pf.DEBUG.SCRIPT):
+            print("Exit Repeater with Exitcode %s, Count: %s" % (self.exitcode, count))
 
     def timeOut(self):
         """Stop the repeater because of a timeout"""

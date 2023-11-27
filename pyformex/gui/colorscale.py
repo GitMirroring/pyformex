@@ -46,10 +46,8 @@ of results from Finite Element simulation programs.
   'GWB', 'BWG', 'BW', 'WB', 'PLASMA', 'VIRIDIS', 'INFERNO', 'MAGMA'.
 
 """
-
 from pyformex import colors
-from pyformex.arraytools import stuur
-import numpy as np
+from pyformex import arraytools as at
 
 # predefined color palettes
 Palette = {
@@ -66,7 +64,7 @@ Palette = {
     'BWG': (colors.blue, colors.white, colors.green),
     'BW': (colors.black, None, colors.white),
     'WB': (colors.white, colors.grey(0.5), colors.black),
-            # could be None or grey(0.5)
+    # could be None or grey(0.5)
     # From matplotlib:
     'PLASMA': ((0.050383, 0.029803, 0.527975),
                (0.794549, 0.275770, 0.473117),
@@ -78,8 +76,8 @@ Palette = {
                 (0.735683, 0.215906, 0.330245),
                 (0.988362, 0.998364, 0.644924)),
     'MAGMA': ((0.001462, 0.000466, 0.013866),
-                (0.716387, 0.214982, 0.47529),
-                (0.987053, 0.991438, 0.749504)),
+              (0.716387, 0.214982, 0.47529),
+              (0.987053, 0.991438, 0.749504)),
 }
 
 
@@ -137,7 +135,8 @@ class ColorScale():
 
     """
 
-    def __init__(self, palet='RAINBOW', minval=0., maxval=1., midval=None, exp=1.0, exp2=None):
+    def __init__(self, palet='RAINBOW', minval=0., maxval=1., midval=None,
+                 exp=1.0, exp2=None):
         """Initialize the ColorScale.
 
         """
@@ -174,12 +173,15 @@ class ColorScale():
         exp2 and exp onto the intervals -1..0 and 0..1.
         """
         if self.exp2 is None:
-            return stuur(val, [self.xmin, self.x0, self.xmax], [-1., 0., 1.], self.exp)
+            return at.stuur(val, [self.xmin, self.x0, self.xmax],
+                            [-1., 0., 1.], self.exp)
 
         if val < self.x0:
-            return stuur(val, [self.xmin, (self.x0+self.xmin)/2, self.x0], [-1., -0.5, 0.], self.exp2)
+            return at.stuur(val, [self.xmin, (self.x0+self.xmin)/2, self.x0],
+                            [-1., -0.5, 0.], self.exp2)
         else:
-            return stuur(val, [self.x0, (self.x0+self.xmax)/2, self.xmax], [0., 0.5, 1.0], self.exp)
+            return at.stuur(val, [self.x0, (self.x0+self.xmax)/2, self.xmax],
+                            [0., 0.5, 1.0], self.exp)
 
 
     def color(self, val):
@@ -288,8 +290,8 @@ if __name__ == '__main__':
     print(CL.limits)
     for x in [-45+10.*i for i in range(30)]:
         print(x, ": ", CL.color(x))
-    CL.underflowcolor = black
-    CL.overflowcolor = white
+    CL.underflowcolor = colors.black
+    CL.overflowcolor = colors.white
 
     print(CL.color(-55))
     print(CL.color(255))

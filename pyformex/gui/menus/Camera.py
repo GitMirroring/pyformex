@@ -27,14 +27,14 @@
 """Camera handling menu.
 
 """
-from pyformex.gui.draw import setLocalAxes, setGlobalAxes
-from pyformex.gui.toolbar import setProjection, setPerspective
+# from pyformex.gui.draw import setLocalAxes, setGlobalAxes
+# from pyformex.gui.toolbar import setProjection, setPerspective
 from pyformex.gui.guifunc import viewport_func
-from pyformex.plugins.cameratools import showCameraTool
+# from pyformex.plugins.cameratools import showCameraTool
 
 
 def getfunc(name):
-    if not name in globals():
+    if name not in globals():
         globals()[name] = viewport_func(name)
     return globals()[name]
 
@@ -48,7 +48,7 @@ def cameraAction(action):
         if callable(func):
             func()
         else:
-            raise ValueError("Unknown function {func}")
+            raise ValueError(f"Unknown function {func}")
 
 
 MenuData = ('Camera', [
@@ -73,7 +73,7 @@ MenuData = ('Camera', [
         ('Rotate Up', 'rotUp'),
         ('Rotate ClockWise', 'twistRight'),
         ('Rotate CCW', 'twistLeft'),
-        ]),
+    ]),
     # TODO: Translate is currently incorrect. Do we need it?
     # ('Translate', [
     #     ('Translate Left', 'transLeft'),
@@ -89,7 +89,7 @@ MenuData = ('Camera', [
     ('Settings', 'showCameraTool'),
     ('Save', 'saveCamera'),
     ('Load', 'loadCamera'),
-    ], {'func':cameraAction})
+], {'func': cameraAction})
 
 
 # End
