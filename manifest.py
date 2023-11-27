@@ -61,6 +61,7 @@ DATA_FILES = listTree(
         'blippo\.pgf',
         'blippok\.ttf',
         'butterfly\.png',
+        'cookies\.txt',
         'fewgl\.js',
         'hesperia-nieve\.prop',
         'horse\.off',

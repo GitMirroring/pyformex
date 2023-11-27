@@ -1416,7 +1416,7 @@ class Elems(Connectivity):
             except Exception:
                 eltype = None
             raise ValueError("I don't know how to extrude an Elems"
-                             "of eltype '{eltype}' in degree {degree}")
+                             f"of eltype '{eltype}' in degree {degree}")
         # create hypermesh Elems
         elems = np.concatenate([self+i*nnod for i in range(degree+1)], axis=-1)
         # Reorder nodes if necessary
@@ -1809,7 +1809,7 @@ Quad16 = Lagrange2D(
 ## Serendipity ##
 
 Quad8 = ElementType(
-    'quad8', "An 8-node serendipity quadrilateral of degree {degree}",
+    'quad8', "An 8-node serendipity quadrilateral of degree (2,2)",
     ndim = 2,
     nplex = 8,
     degree = (2,2),
@@ -1833,7 +1833,7 @@ Quad8 = ElementType(
 )
 
 # Quad13 = ElementType(
-#     'quad13', "A 13-node serendipity quadrilateral of degree {degree}",
+#     'quad13', f"A 13-node serendipity quadrilateral of degree {degree}",
 #     ndim = 2,
 #     nplex = 13,
 #     degree = (3,3),
@@ -1896,7 +1896,7 @@ def Quad12_fixh(self):
             - vv[3] * hh[3](r,s)
 
 Quad12 = ElementType(
-    'quad12', "A 12-node serendipity quadrilateral of degree {degree}",
+    'quad12', "A 12-node serendipity quadrilateral of degree (3,3)",
     ndim = 2,
     nplex = 12,
     degree = (3,3),

@@ -114,8 +114,8 @@ executed from outside the source.
     pyfver = f"{pf.__prog__}-{pf.__version__}"
 
     if installdir.name != pyfver:
-        print("INSTALLDIR = {installdir}")
-        print("VERSION = {pyfver}")
+        print(f"INSTALLDIR = {installdir}")
+        print(f"VERSION = {pyfver}")
         print("Version doesn't match installdir")
         return
 

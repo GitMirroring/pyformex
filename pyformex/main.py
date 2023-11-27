@@ -25,9 +25,6 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-# This is the only pyFormex module that is imported by the main script,
-# so this is the place to put startup code
-
 """pyFormex main module
 
 This module contains the main function of pyFormex, which is run by the

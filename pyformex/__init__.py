@@ -89,9 +89,9 @@ class ImplementationError(FatalError):
 
 # intended Python version
 # We support 3.8+ only, because we use self documenting f-strings
-_minimal_version = 0x03080000  
-_target_version = 0x030B0000  
-_numpy_version = '>=1.16'   
+_minimal_version = 0x03080000
+_target_version = 0x030B0000
+_numpy_version = '>=1.16'
 
 def major(v):
     """Return the major component of version"""
@@ -464,9 +464,33 @@ class DEBUG(Flag):
         return reduce(or_, [cls.item(name) for name in names])
 
 
-def debugon(topic):
-    """Return True if the specified debug topic is on"""
-    return topic in options.debuglevel
+def debugon(topics):
+    """Return True if any of specified debug topics is in options.debuglevel.
+
+    Parameters
+    ----------
+    topics: :class:`DEBUG`
+        A DEBUG topic or any combination of them.
+
+    Returns
+    -------
+    bool:
+        True if any of the flags in topics is in options.debuglevel.
+        This is effectively the bool value of the binary AND of
+        topics and options.debuglevel.
+
+    Examples
+    --------
+    >>> options.debuglevel = DEBUG.INFO | DEBUG.OPENGL | DEBUG.GUI | DEBUG.MENU
+    >>> debugon(DEBUG.WARNING | DEBUG.OPENGL)
+    True
+    >>> debugon(DEBUG.WARNING & DEBUG.OPENGL)
+    False
+    >>> debugon(DEBUG.WARNING & DEBUG.OPENGL | DEBUG.GUI)
+    True
+    >>> options.debuglevel = DEBUG.NONE
+    """
+    return bool(options.debuglevel & topics)
 
 
 def debug(s, level=DEBUG.ALL):
@@ -481,7 +505,7 @@ def debug(s, level=DEBUG.ALL):
         level are only printed if the global variable pf.options.debuglevel
         has the specified DEBUG flag set.
     """
-    if level in options.debuglevel:
+    if debugon(level):
         print(f"{level}: {s}")
 
 

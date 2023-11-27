@@ -725,7 +725,7 @@ def stlConvert(stlname, outname=None, binary=False, options='-d'):
         if outname.resolve() == stlname.resolve():
             raise ValueError("stlname and outname resolve to the same file")
     if outname.exists() and stlname.mtime < outname.mtime:
-        return outname, 0, "File '{outname}' seems to be up to date"
+        return outname, 0, f"File '{outname}' seems to be up to date"
 
     ftype = outname.ftype
     if ftype == 'stl' and binary:

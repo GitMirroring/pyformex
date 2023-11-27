@@ -56,6 +56,7 @@ from pyformex import filewrite
 from pyformex import colors
 
 from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
+from pyformex.script import *
 from pyformex.coords import *
 from pyformex.coordsys import *
 from pyformex.curve import PolyLine, BezierSpline
@@ -299,7 +300,7 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
             nobj += 1
 
     else:
-        pf.error("Don't know how to export in '{ftype}' format")
+        pf.error(f"Don't know how to export in '{ftype}' format")
 
     return nobj
 

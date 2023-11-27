@@ -1467,7 +1467,7 @@ def levelVolumes(x):
         return at.vectorTripleProduct(x[:, 1]-x[:, 0], x[:, 2]-x[:, 1],
                                       x[:, 3]-x[:, 0]) / 6
     else:
-        raise ValueError("Plexitude should be one of 2, 3 or 4; got {nplex}")
+        raise ValueError(f"Plexitude should be one of 2, 3 or 4; got {nplex}")
 
 
 # TODO: move to Coords, rename to principalSizes(order=False)
