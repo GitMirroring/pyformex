@@ -2758,8 +2758,11 @@ class Coords(np.ndarray):
                  [3.  , 0.  , 3.  ]]])
 
         """
+        def default_func(x):
+            return np.where(abs(x)<xb, 1.-(x/3)**2, 0)
+
         if func is None:
-            func = lambda x: np.where(abs(x)<xb, 1.-(x/3)**2, 0)
+            func = default_func
         if func(0.) == 0.:
             raise ValueError("Invalid func: f(0)=0")
         f = self.copy()
@@ -2819,18 +2822,20 @@ class Coords(np.ndarray):
                 [4.  , 0.  , 0.  ],
                 [5.  , 0.  , 0.  ]])
         """
+        flare_func = (
+            lambda x: (1.-(x-xmin)/xf) ** exp,
+            lambda x: (1.-(xmax-x)/xf) ** exp
+        )
         ix, iz = dir
         bb = self.bbox()
         if end == 0:
             xmin = bb[0][ix]
             endx = self.test(dir=ix, max=xmin+xf)
-            func = lambda x: (1.-(x-xmin)/xf) ** exp
         else:
             xmax = bb[1][ix]
             endx = self.test(dir=ix, min=xmax-xf)
-            func = lambda x: (1.-(xmax-x)/xf) ** exp
         x = self.copy()
-        x[endx, iz] += f * func(x[endx, ix])
+        x[endx, iz] += f * flare_func[end](x[endx, ix])
         return x
 
 

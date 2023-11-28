@@ -652,7 +652,7 @@ class GeometryFile():
                 if s.startswith('objtype'):
                     if count > 0 and len(self.results) >= count:
                         break
-                    self.readGeometry(**self.decode(s))
+                    self.read_geometry(**self.decode(s))
 
                 elif s.startswith('field'):
                     self.readField(**self.decode(s))
@@ -722,10 +722,11 @@ class GeometryFile():
         self.header_done = True
 
 
-    def readGeometry(self, objtype='Formex', name=None, nelems=None,
-                     ncoords=None, nplex=None, props=None, eltype=None,
-                     normals=None, color=None, colormap=None, closed=None,
-                     degree=None, nknots=None, sep=None, size=None, **kargs):
+    def read_geometry(self, *, objtype='Formex', name=None,    # noqa: C901
+                      nelems=None, ncoords=None, nplex=None, eltype=None,
+                      props=None, normals=None, color=None, colormap=None,
+                      closed=None, degree=None, nknots=None,
+                      sep=None, size=None, **kargs):
         """Read a geometry record of a pyFormex geometry file.
 
         If an object was successfully read, it is set in self.geometry
@@ -939,7 +940,7 @@ class GeometryFile():
     ### OLD READ FUNCTIONS ###
 
 
-    def readLegacy(self, count=-1):
+    def readLegacy(self, count=-1):    # noqa: C901
         """Read the objects from a pyFormex Geometry File format <= 1.7.
 
         This function reads all the objects of a Geometry File.

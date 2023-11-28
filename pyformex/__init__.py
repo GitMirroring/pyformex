@@ -31,14 +31,10 @@ This module initializes the pyFormex global variables and
 defines a few essential functions.
 It is the very first thing that is loaded when starting pyFormex.
 """
-import datetime
-start_time = datetime.datetime.now()
-
 import os
 import sys
-import logging
-import logging.config
-
+import datetime
+start_time = datetime.datetime.now()
 __prog__ = "pyformex"
 __version__ = "3.5.dev0"
 __revision__ = __version__
@@ -167,6 +163,7 @@ if installtype == 'R':
 
 ########## start the logger ####################
 # TODO: this is work in progress
+import logging    # noqa: E402
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
@@ -210,7 +207,7 @@ LOGGING = {
         }
     },
 }
-
+import logging.config    # noqa: E402
 logging.config.dictConfig(LOGGING)
 logger = logging.getLogger('pyformex')
 logger.info(f"{fullVersion()} start on Python{human_version(sys.hexversion)}")

@@ -906,7 +906,7 @@ neu_pyf_order = {
     4: (0, 1, 3, 2, 4, 5, 7, 6),
 }
 
-def readNEU(filename, return_numbering=False):
+def readNEU(filename, return_numbering=False):    # noqa: C901
     """Read a Mesh from a Gambit neutral file.
 
     Parameters

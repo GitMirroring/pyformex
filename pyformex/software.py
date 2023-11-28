@@ -29,7 +29,6 @@
 A module to help with detecting required software and helper software,
 and to check the versions of it.
 """
-
 import os
 import sys
 import importlib
@@ -499,7 +498,8 @@ class Module(Software):
     >>> Module.require('foo','>= 1.1.7')
     >>> Module.require('foo','>= 1.3.0')
     Traceback (most recent call last):
-    pyformex.software.RequirementError: Required version (>= 1.3.0) of Module 'foo' (FooBar) not found
+    pyformex.software.RequirementError: Required version (>= 1.3.0) \
+     of Module 'foo' (FooBar) not found
     """
 
     register = dict()

@@ -2787,7 +2787,7 @@ def _cut3AtPlane(F, p, n, side='', atol=None, newprops=None):
     return _select_side(side, [F_pos, F_neg])
 
 
-def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):
+def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):  # noqa: C901
     """_This function needs documentation.
 
     Should it be called by the user? or only via _cut3AtPlane?

@@ -1913,7 +1913,8 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
 
     # This may replace CutWithPlane after it has been proved stable
     # and has been expanded to multiple planes
-    def cutWithPlane1(self, p, n, side='', return_intersection=False, atol=0.):
+    def cutWithPlane1(self, p, n, side='',    # noqa: C901
+                      return_intersection=False, atol=0.):
         """Cut a surface with a plane.
 
         Cut the surface with a plane defined by a point p and normal n.

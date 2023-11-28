@@ -188,9 +188,11 @@ PyTypeObject._fields_ = [
     ('tp_basicsize', Py_ssize_t),
     ('tp_itemsize', Py_ssize_t),
     ('tp_dealloc', ctypes.CFUNCTYPE(None, PyObject_p)),
-    ('printfunc', ctypes.CFUNCTYPE(ctypes.c_int, PyObject_p, FILE_p, ctypes.c_int)),
+    ('printfunc', ctypes.CFUNCTYPE(ctypes.c_int, PyObject_p, FILE_p,
+                                   ctypes.c_int)),
     ('getattrfunc', ctypes.CFUNCTYPE(PyObject_p, PyObject_p, ctypes.c_char_p)),
-    ('setattrfunc', ctypes.CFUNCTYPE(ctypes.c_int, PyObject_p, ctypes.c_char_p, PyObject_p)),
+    ('setattrfunc', ctypes.CFUNCTYPE(ctypes.c_int, PyObject_p, ctypes.c_char_p,
+                                     PyObject_p)),
     ('tp_as_async', ctypes.CFUNCTYPE(PyAsyncMethods)),
     ('tp_repr', ctypes.CFUNCTYPE(PyObject_p, PyObject_p)),  # added by BV
     ('tp_str', ctypes.CFUNCTYPE(PyObject_p, PyObject_p)),

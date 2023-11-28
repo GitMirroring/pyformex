@@ -98,7 +98,7 @@ Precision 2: 0.09 sec. Acc: 0.15 sec.
 
 When using multiple timers it is often convenient to be able to use a single
 variable to keep all Timer instances alive, or to print all the timers at once.
-The :class:`Timers` class provides a list of Timer instances to allow that.
+The :class:`Timers` class provides a dict of Timer instances to allow that.
 
 >>> timers = Timers(t, t1, t2)
 >>> print(timers)
@@ -109,20 +109,22 @@ Timer report
 >>> print(len(timers))
 3
 
-Plain list methods can be used on the Timers class, but you shouldn't add
-anything but Timer instances. The :meth:`get` method retrieves a Timer by its
-tag. If multiple timers have the same tag, you can only get the first one.
+Plain dict methods can be used on the Timers class, but you shouldn't add
+anything but Timer instances. Using the :meth:`add` method is recomended,
+as its tests for the object being a Timer.
 
->>> print(timers.get('No accumulation'))
+>>> print(timers['No accumulation'])
 No accumulation: 0.13... sec.
->>> t3 = Timer('Precision 2')
->>> timers.append(t3)
+>>> t3 = Timer('Precision 2')  # this overrides existing with same tag
 >>> print(len(timers))
-4
+3
+>>> timers.add(t3)
+>>> print(len(timers))
+3
 >>> timers.get('Precision 2') is t3
-False
->>> timers.get('Precision 2') is t2
 True
+>>> timers.get('Precision 2') is t2
+False
 >>> timers.clear()
 >>> print(len(timers))
 0
@@ -267,7 +269,7 @@ class Timer:
             raise ValueError("timefunc should return a float")
         self.start()
         if isinstance(reg, Timers):
-            reg.append(self)
+            reg[self._tag] = self
 
     @property
     def value(self):
@@ -370,14 +372,15 @@ class Timer:
     __str__ = format
 
 
-class Timers(list):
+class Timers(dict):
     """A collection of timers
 
-    Timers is a :class:`list` of :class:`Timer` instances. All normal
-    list methods are available. Thould take care though to add nothing but
-    :class:`Timer` instances to the list.
+    Timers is a :class:`dict` with :class:`Timer` instances using their
+    tag attribute as the dict key. All dict methods are can be used,
+    but care should be taken to add nothing but :class:`Timer` instances
+    to the dict.
 
-    The benefits over using a plain :class:`list` is that printing a Timers
+    The benefits over using a plain :class:`dict` are that printing a Timers
     will give a nicely formatted output of the timers and
     that the Timers can be used as a content manager to activate
     all its Timer instances at once. The latter is e.g. convenient to measure
@@ -390,28 +393,15 @@ class Timers(list):
 
     """
     def __init__(self, *timers):
+        super().__init__()
         for t in timers:
-            if not isinstance(t, Timer):
-                raise ValueError("Arguments should be Timer instances")
-        super().__init__(timers)
+            self.add(t)
 
-    def get(self, tag):
-        """Return the (first) timer in the list with the specified tag
-
-        Parameters
-        ----------
-        tag: str
-            The tag string of a Timer to be found in the Timers list.
-
-        Returns
-        -------
-        :class:`Timer` | None
-            If the tag was found in the list, returns the first matching Timer.
-            Else, returns None.
-        """
-        for t in self:
-            if t._tag == tag:
-                return t
+    def add(self, timer):
+        """Add a Timer to the Timers"""
+        if not isinstance(timer, Timer):
+            raise ValueError(f"Argument should be Timer instance: {timer}")
+        self[timer.tag] = timer
 
     def report(self, *tags):
         """Return a full report of all existing or requested Timers.
@@ -429,24 +419,25 @@ class Timers(list):
             the string that will be shown by the print function.
         """
         if tags:
-            timers = (t:=self.get(tag) for tag in tags if t is not None)
+            timers = (t for t in (self.get(tag, None) for tag in tags)
+                      if t is not None)
         else:
             timers = self
-        return '\n  '.join(['Timer report'] + [str(t) for t in timers])
+        return '\n  '.join(['Timer report'] + [str(self[t]) for t in timers])
 
     def __str__(self):
         return self.report()
 
     def __enter__(self):
         """Enter the context manager"""
-        for timer in self:
-            timer.__enter__()
+        for tag in self:
+            self[tag].__enter__()
         return self
 
     def __exit__(self, *exc):
         """Exit the context manager"""
-        for timer in reversed(self):  # TODO: Should we use reversed or not?
-            timer.__exit__()
+        for tag in reversed(self):  # TODO: Should we use reversed or not?
+            self[tag].__exit__()
 
 
 if __name__ == "__main__":
