@@ -1,0 +1,12 @@
+#!/bin/bash
+# Test pyFormex source with flake8
+# Exits with 0 if nothing found
+
+cd pyformex
+flake8 *.py || exit 1
+flake8 gui/*.py || exit 2
+flake8 gui/menus/*.py || exit 3
+flake8 opengl/*.py || exit 4
+flake8 plugins/*.py || exit 5
+
+# End
