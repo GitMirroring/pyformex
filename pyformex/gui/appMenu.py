@@ -307,12 +307,16 @@ class AppMenu(menu.Menu):
 
     def loadCatalog(self):
         catfile = self.dir / catname
-        kat = []
-        cat = col = {}
+        if pf.debugon(pf.DEBUG.APPS):
+            print(f"Loading {catfile=}: {catfile.exists()}")
+        mylocals = {}
         if catfile.exists():
             # This overrides the variables defined above
-            utils.execFile(str(catfile), globals())
+            utils.execFile(catfile, globals(), mylocals)
+            kat, cat, col = (mylocals.pop(i) for i in('kat', 'cat', 'col'))
             for k in kat:
+                if pf.debugon(pf.DEBUG.APPS):
+                    print(f"Creating submenu {k}")
                 if k == 'all_apps' and self.mode != 'app':
                     files = col[k]
                 else:
