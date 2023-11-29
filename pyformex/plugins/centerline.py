@@ -30,10 +30,8 @@
 Determine the (inner) voronoi diagram of a triangulated surface.
 Determine approximation for the centerline.
 """
-
 import numpy as np
 
-import pyformex as pf
 from pyformex import arraytools as at
 from pyformex import Path
 from pyformex import utils
@@ -46,30 +44,35 @@ from pyformex.plugins import tetgen
 def circumcenter(nodes, elems):
     """Calculate the circumcenters of a list of tetrahedrons.
 
-    For a description of the method: http://mathworld.wolfram.com/Circumsphere.html
+    For a description of the method:
+    http://mathworld.wolfram.com/Circumsphere.html
     The output are the circumcenters and the corresponding radii.
     """
     kwadSum = (nodes*nodes).sum(axis=-1)
     one = np.zeros(nodes.shape[0])+1
     nodesOne = np.append(nodes, one.reshape(-1, 1), 1)
     nodesKwadOne = np.append(kwadSum.reshape(-1, 1), nodesOne, 1)
-    #construct necessary 4 by 4 arrays
+    # construct necessary 4 by 4 arrays
     Wx = nodesKwadOne[:, [0, 2, 3, 4]]
     Wy = nodesKwadOne[:, [0, 1, 3, 4]]
     Wz = nodesKwadOne[:, [0, 1, 2, 4]]
-    #calculate derminants of the 4 by 4 arrays
+    # calculate derminants of the 4 by 4 arrays
     Dx = at.det4(Wx[elems])
     Dy = -at.det4(Wy[elems])
     Dz = at.det4(Wz[elems])
     alfa = at.det4(nodesOne[elems[:]])
-    #circumcenters
+    # circumcenters
     centers = np.column_stack([Dx[:]/(2*alfa[:]), Dy[:]/(2*alfa[:]), Dz[:]/(2*alfa[:])])
-    #calculate radii of the circumscribed spheres
+    # calculate radii of the circumscribed spheres
     vec = centers[:]-nodes[elems[:, 0]]
     radii = np.sqrt((vec*vec).sum(axis=-1))
     return centers, radii
 
-## Voronoi: vor diagram is determined using Tetgen. Some of the vor nodes may fall outside the surface. This should be avoided as this may compromise the centerline determination. Therefore, we created a second definition to determine the inner voronoi diagram (voronoiInner).
+# Voronoi:
+# vor diagram is determined using Tetgen. Some of the vor nodes may fall outside
+# the surface. This should be avoided as this may compromise the centerline
+# determination. Therefore, we created a second definition to determine the
+# inner voronoi diagram (voronoiInner).
 
 def voronoi(fn):
     """Determine the voronoi diagram of a triangulated surface.
@@ -86,13 +89,13 @@ def voronoi(fn):
     if ftype != '.smesh':
         fn = fn.with_suffix('.smesh')
         S.write(fn)
-    P = utils.command('tetgen -zpv %s' % fn)
-    #information tetrahedra
+    _ = utils.command('tetgen -zpv %s' % fn)
+    # information tetrahedra
     elems = tetgen.readEleFile(fn.with_suffix('.1.ele'))[0]
     nodes = tetgen.readNodeFile(fn.with_suffix('.1.node'))[0]
-    #voronoi information
+    # voronoi information
     nodesVor = tetgen.readNodeFile(fn.with_suffix('.1.v.node'))[0]
-    #calculate the radii of the voronoi spheres
+    # calculate the radii of the voronoi spheres
     vec = nodesVor[:]-nodes[elems[:, 0]]
     radii = np.sqrt((vec*vec).sum(axis=-1))
     return nodesVor, radii
@@ -112,25 +115,27 @@ def voronoiInner(fn):
     if ftype != '.smesh':
         fn = fn.with_suffix('.smesh')
         S.write(fn)
-    P = utils.command('tetgen -zp %s' % fn)
-    #information tetrahedra
+    _ = utils.command('tetgen -zp %s' % fn)
+    # information tetrahedra
     elems = tetgen.readEleFile(fn.with_suffix('.1.ele'))[0]
     nodes = tetgen.readNodeFile(fn.with_suffix('.1.node'))[0]
-    #calculate surface normal for each point
+    # calculate surface normal for each point
     elemsS = np.array(S.elems)
     NT = S.normals()
     NP = np.zeros([nodes.shape[0], 3])
     for i in [0, 1, 2]:
         NP[elemsS[:, i]] = NT
-    #calculate centrum circumsphere of each tetrahedron
+    # calculate centrum circumsphere of each tetrahedron
     centers = circumcenter(nodes, elems)[0]
-    #check if circumcenter falls within the geomety described by the surface
-    ie = np.column_stack([((nodes[elems[:, j]] - centers[:])*NP[elems[:, j]]).sum(axis=-1) for j in [0, 1, 2, 3]])
+    # check if circumcenter falls within the geomety described by the surface
+    ie = np.column_stack([
+        ((nodes[elems[:, j]] - centers[:])*NP[elems[:, j]]).sum(axis=-1)
+        for j in [0, 1, 2, 3]])
     ie = ie[:, :]>=0
     w = np.where(ie.all(1))[0]
     elemsInner = elems[w]
     nodesVorInner = centers[w]
-    #calculate the radii of the voronoi spheres
+    # calculate the radii of the voronoi spheres
     vec = nodesVorInner[:]-nodes[elemsInner[:, 0]]
     radii = np.sqrt((vec*vec).sum(axis=-1))
     return nodesVorInner, radii
@@ -140,14 +145,15 @@ def selectMaxVor(nodesVor, radii, r1=1., r2=2., q=0.7, maxruns=-1):
     """Select the local maxima of the voronoi spheres.
 
     Description of the procedure:
-    1) The largest voronoi sphere in the record is selected (voronoi node N and radius R).
+    1) The largest voronoi sphere in the record is selected (voronoi node N and
+       radius R).
     2) All the voronoi nodes laying within a cube all deleted from the record.
-    This cube is defined by:
+       This cube is defined by:
         a) the centrum of the cube N.
         b) the edge length which is 2*r1*R.
     3) Some voronoi nodes laying within a 2nd, larger cube are also deleted.
-    This is when their corresponding radius is smaller than q times R.
-    This cube is defined by:
+       This is when their corresponding radius is smaller than q times R.
+       This cube is defined by:
         a) the centrum of the cube N.
         b) the edge length which is 2*r2*R.
     4) These three operations are repeated until all nodes are deleted.
@@ -156,25 +162,25 @@ def selectMaxVor(nodesVor, radii, r1=1., r2=2., q=0.7, maxruns=-1):
     radCent = np.array([])
     run = 0
     while nodesVor.shape[0] and (maxruns < 0 or run < maxruns):
-        #find maximum voronoi sphere in the record
+        # find maximum voronoi sphere in the record
         w = np.where(radii[:] == radii[:].max())[0]
         maxR = radii[w].reshape(-1)
         maxP = nodesVor[w].reshape(-1)
-        #remove all the nodes within the first cube
-        t1 =  (nodesVor[:] > (maxP-r1*maxR)).all(axis=1)
-        t2 =  (nodesVor[:] < (maxP+r1*maxR)).all(axis=1)
+        # remove all the nodes within the first cube
+        t1 = (nodesVor[:] > (maxP-r1*maxR)).all(axis=1)
+        t2 = (nodesVor[:] < (maxP+r1*maxR)).all(axis=1)
         ttot1 = t1*t2
         radii = radii[~ttot1]
         nodesVor = nodesVor[~ttot1]
-        #remove some of the nodes within the second cube
-        t3 =  (nodesVor[:] > (maxP-r2*maxR)).all(axis=1)
-        t4 =  (nodesVor[:] < (maxP+r2*maxR)).all(axis=1)
+        # remove some of the nodes within the second cube
+        t3 = (nodesVor[:] > (maxP-r2*maxR)).all(axis=1)
+        t4 = (nodesVor[:] < (maxP+r2*maxR)).all(axis=1)
         t5 = (radii<maxR*q)
         ttot2 = t3*t4*t5
         if ttot2.shape[0]:
             radii = radii[~ttot2]
             nodesVor = nodesVor[~ttot2]
-        #add local maximum to a list
+        # add local maximum to a list
         nodesCent = np.append(nodesCent, maxP)
         radCent = np.append(radCent, maxR)
         run += 1
@@ -234,11 +240,12 @@ def removeTriangles(elems):
 
 
 def centerline(fn):
-    """Determine an approximated centerline corresponding with a triangulated surface.
+    """Determine approximated centerline of a triangulated surface.
 
-    fn is the file name of a surface, including the extension (.off, .stl, .gts, .neu or .smesh)
-    The output are the centerline nodes, an array containing the connectivity information
-    and radii of the voronoi spheres.
+    fn is the file name of a surface, including the extension
+    (.off, .stl, .gts, .neu or .smesh)
+    The output are the centerline nodes, an array containing the connectivity
+    information and radii of the voronoi spheres.
     """
     nodesVor, radii = voronoiInner('%s' %fn)
     nodesC, radii = selectMaxVor(nodesVor, radii)

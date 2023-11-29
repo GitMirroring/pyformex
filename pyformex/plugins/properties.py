@@ -36,8 +36,7 @@ import numpy as np
 
 import pyformex as pf
 from pyformex import arraytools as at
-from pyformex import Path
-from pyformex.database import Record, Database
+from pyformex.database import Database
 from pyformex.mydict import Dict, CDict
 
 
@@ -75,7 +74,7 @@ class MaterialDB(Database):
         """Initialize the database."""
         if data == '':
             data = pf.cfg['prop/matdb']
-        super().__init__(data=data, key=key) #, record=Dict)
+        super().__init__(data=data, key=key)  # , record=Dict)
 
 
 class SectionDB(Database):
@@ -823,7 +822,7 @@ if __name__ == '__script__' or __name__ == '__draw__':
 
     author = P.Prop(tag='author', alias='Alfred E Neuman',
                     address=Dict({'street': 'Krijgslaan', 'city': 'Gent',
-                                   'country': 'Belgium'}))
+                                  'country': 'Belgium'}))
 
     print(P.getProp(tag='author')[0])
 

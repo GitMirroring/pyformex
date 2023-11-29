@@ -154,7 +154,7 @@ def cutPart(M, x0, x1):
     draw(meshlist, flat=True, alpha=1, linewidth=3)
 
 
-    #print erf
+    # print erf
     meshlist = olist.flatten(meshlist)
     if len(meshlist) == 1:
         pl = meshlist[0]
@@ -258,7 +258,7 @@ def slicer(S, s0, s1, cutat=-1, visual=False):
     # Orient all PolyLines so that first points is at max. z-value
     for i, s in enumerate(sections):
         if s.coords[0, 2] < s.coords[-1, 2]:
-            #print "Reversing PL %s" % i
+            # print "Reversing PL %s" % i
             sections[i] = s.reverse()
 
     #[draw([s.coords[-1] for s in sections], marksize=1) ]

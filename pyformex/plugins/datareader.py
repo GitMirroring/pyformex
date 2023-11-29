@@ -34,7 +34,8 @@ __all__ = ['splitFloat', 'readData']
 import re
 
 _re_float = re.compile(r'[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?')
-_re_float_string = re.compile(r'(?P<float>[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?)(?P<string>.*)')
+_re_float_string = re.compile(
+    r'(?P<float>[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?)(?P<string>.*)')
 
 
 def splitFloat(s):

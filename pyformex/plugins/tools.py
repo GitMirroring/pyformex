@@ -89,6 +89,11 @@ class Label:
     The Label class is intended to add discrete annotations to a rendering.
     It should not be used to add large annotation sets, like the numbers
     of all elements or nodes. Use :func:`drawNumbers` for that purpose.
+
+    Examples
+    --------
+    >>> label = Label([0., 0., 0.], 'origin')
+    >>> print(label)
     """
     def __init__(self, point, text, color=0):
         self.point = Coords(point).reshape(3,)
@@ -100,7 +105,8 @@ class Label:
 
     def __str__(self):
         with np.printoptions(sign=' ', floatmode='fixed'):
-            return f"({self.color}) {np.array2string(self.point, separator=', ')}: {self.text}"
+            pt = np.array2string(self.point, separator=', ')
+            return f"({self.color}) {pt}: {self.text}"
 
     def match(self, point=None, text=None, color=None):
         """Check if Label attributes match the given values.

@@ -1144,8 +1144,8 @@ def sectionizeSelection():
         return
 
     sections, ctr, diam = sectionize.sectionize(F, segments, th)
-    #print("Centers: %s" % ctr)
-    #print("Diameters: %s" % diam)
+    # print("Centers: %s" % ctr)
+    # print("Diameters: %s" % diam)
     if ack('Save section data?'):
         types = ['Text Files (*.txt)', 'All Files (*)']
         fn = askNewFilename(pf.cfg['workdir'], types)

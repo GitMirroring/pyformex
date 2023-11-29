@@ -99,7 +99,7 @@ def sectionChar(F):
     """
     if F.nplex() != 2:
         raise ValueError("Expected a plex-2 Formex!")
-    #pf.debug("The circumference has %d segments" % F.nelems())
+    # pf.debug("The circumference has %d segments" % F.nelems())
     x = F.x
     y = F.y
     x0 = x[:, 0]
@@ -115,7 +115,7 @@ def sectionChar(F):
         'Ixx': (a*(y0*y0+y0*y1+y1*y1)).sum()/6,
         'Iyy': (a*(x0*x0+x0*x1+x1*x1)).sum()/6,
         'Ixy': -(a*(x0*y0+x1*y1+(x0*y1+x1*y0)/2)).sum()/6,
-        }
+    }
 
 
 def extendedSectionChar(S):
@@ -133,8 +133,8 @@ def extendedSectionChar(S):
     - `IXX`, `IYY` : principal second area moments around X,Y respectively. (The
       second area product is always zero.)
     """
-    xG =  S['Sy']/S['A']
-    yG =  S['Sx']/S['A']
+    xG = S['Sy']/S['A']
+    yG = S['Sx']/S['A']
     IGxx = S['Ixx'] - S['A'] * yG**2
     IGyy = S['Iyy'] - S['A'] * xG**2
     IGxy = S['Ixy'] + S['A'] * xG*yG
@@ -148,7 +148,7 @@ def extendedSectionChar(S):
         'alpha': alpha,
         'IXX': IXX,
         'IYY': IYY,
-        }
+    }
 
 
 def princTensor2D(Ixx, Iyy, Ixy):

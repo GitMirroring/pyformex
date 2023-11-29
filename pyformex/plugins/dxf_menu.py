@@ -127,7 +127,7 @@ def pickParts(filter=None):
     if not parts:
         return
     selection = pick('actor', filter=filter)
-    #print selection
+    # print selection
     try:
         selection = selection[-1]
         export({'_last_selection_': selection})

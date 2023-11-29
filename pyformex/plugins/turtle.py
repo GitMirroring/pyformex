@@ -154,6 +154,7 @@ def play(scr, glob=None):
                 eval(line)
     return list
 
+
 reset()
 
 if __name__ == '__main__':

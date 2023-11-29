@@ -36,12 +36,11 @@ can be made to good use. If you have SciPy installed, you will have these
 extended functionalities.
 On Debian/Ubuntu-likes install package 'python3-scipy'.
 """
-
-from pyformex import utils
-utils.Module.require('scipy')
-
+from pyformex import arraytools as at
+from pyformex import software
 from pyformex.connectivity import Connectivity
-import pyformex.arraytools as at
+
+software.Module.require('scipy', '>=0.12.0')
 
 
 def convexHull(points):
@@ -71,7 +70,6 @@ def convexHull(points):
     all the points of a 2D set are on a line.
 
     """
-    utils.Module.require('scipy', '>=0.12.0')
     from scipy.spatial import ConvexHull
 
     points = at.checkArray(points, ndim=2, kind='f')

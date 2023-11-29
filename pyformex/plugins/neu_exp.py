@@ -48,9 +48,9 @@ pyf_neu_eltype = {
     'quad4': (2, 4),
     'quad8': (2, 8),
     'quad9': (2, 9),
-    'tri3':  (3, 3),
-    'tri6':  (3, 6),
-    # 'tri7':  (3, 7),  # NA
+    'tri3': (3, 3),
+    'tri6': (3, 6),
+    # 'tri7': (3, 7),  # NA
     'hex8': (4, 8),
     'hex20': (4, 20),
     'hex27': (4, 27),
@@ -72,7 +72,7 @@ neu_pyf_order = {
     'quad9': (0, 2, 4, 6, 1, 3, 5, 7, 8),
     'tri6': (0, 2, 4, 1, 3, 5),
     'hex8': (0, 1, 3, 2, 4, 5, 7, 6),
-    'hex20': (0,2,7,5, 12,14,19,17, 1,4,6,3, 13,16,18,15, 8,9,11,10),
+    'hex20': (0, 2, 7, 5, 12, 14, 19, 17, 1, 4, 6, 3, 13, 16, 18, 15, 8, 9, 11, 10),
     'tet10': (0, 2, 5, 9, 1, 3, 6, 4, 8, 7),
 }
 
@@ -90,7 +90,7 @@ pyf_neu_faces = {
 def writeHeading(fil, ncoords, nelems, ngroups, nbsets, heading):
     """Write the heading of the Gambit neutral file."""
     datetime = strftime('%d %b %Y    %H:%M:%S', gmtime())
-    version = pf.__version__.split('-')[0]
+    # version = pf.__version__.split('-')[0]
     fil.write(f"""\
         CONTROL INFO 2.4.6
 ** GAMBIT NEUTRAL FILE
@@ -116,14 +116,14 @@ def writeNodes(fil, coords):
 def writeElems(fil, elems, eltyp, nplex):
     """Write the element connectivity to a Gambit neutral file"""
     pf.verbose(2, f"Writing {len(elems)} elements of type {eltyp} mplex {nplex}")
-    fmt = '%8d %2d %2d ' + '%8d' * min(7,nplex) + '\n'
+    fmt = '%8d %2d %2d ' + '%8d' * min(7, nplex) + '\n'
     more = nplex-7
     while more > 0:
         fmt += ' '*15 + '%8d' * min(7, more) + '\n'
         more -= 7
     fil.write('      ELEMENTS/CELLS 2.4.6\n')
     for i, e in enumerate(elems+nofs):
-        fil.write(fmt%((i+eofs, eltyp, nplex)+tuple(e)))
+        fil.write(fmt % ((i+eofs, eltyp, nplex)+tuple(e)))
     fil.write('ENDOFSECTION\n')
 
 
@@ -158,11 +158,11 @@ def writeBCsets(fil, bcsets, eltyp, order):
         itype = 1  # currently only face BC
         nentry = len(faces)
         nvalues = 0
-        ibcodes = (6, ) # currently ELEMENT_SIDE only
+        ibcodes = (6,)  # currently ELEMENT_SIDE only
         fmt = '%32s' + '%8d' * (3+len(ibcodes)) + '\n'
         fil.write(fmt % ((bc, itype, nentry, nvalues) + ibcodes))
         for v in faces:
-            fil.write('%10d%5d%5d\n'%(v[0], eltyp, v[1]))
+            fil.write('%10d%5d%5d\n' % (v[0], eltyp, v[1]))
         fil.write('ENDOFSECTION\n')
 
 
@@ -260,7 +260,7 @@ def writeNEU(filename, M, bcsets={}, heading=None):
     else:
         elems = M.elems
     if M.prop is None:
-        groups = { 0: np.arange(nelems) }
+        groups = {0: np.arange(nelems)}
     else:
         groups = M.propDict()
     with utils.File(filename, 'w') as fil:

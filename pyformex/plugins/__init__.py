@@ -113,7 +113,7 @@ class PluginMenu():
             self.menu.insertItems([
                 ("Reload Menu", self.reload),
                 ("Close Menu", self.close),
-                ])
+            ])
 
     def close(self):
         """Close the menu."""
@@ -127,7 +127,7 @@ class PluginMenu():
         self.refresh()
         try:
             self.module.on_reload()
-        except:
+        except Exception:
             pass
         self.show(before=before)
 
@@ -149,6 +149,7 @@ class PluginMenu():
     @classmethod
     def get(clas, name):
         return clas._register_.get(name, None)
+
 
 # Register the pyFormex plugin menus
 PluginMenu('Geometry')

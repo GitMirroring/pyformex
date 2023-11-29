@@ -29,11 +29,9 @@
 This module allows to import and export some simple geometrical items
 in DXF format.
 """
-
-
-from pyformex.core import *
 from pyformex import curve
 from pyformex import utils
+from pyformex.core import Formex
 
 
 # Avoid compilation problems
@@ -190,7 +188,8 @@ def convertDXF(text):
         Vertices.append([x, y, z])
 
 
-    l = {'Line': Line, 'Arc': Arc, 'Circle': Circle, 'Polyline': Polyline, 'EndPolyline': EndPolyline, 'Vertex': Vertex}
+    l = {'Line': Line, 'Arc': Arc, 'Circle': Circle, 'Polyline': Polyline,
+         'EndPolyline': EndPolyline, 'Vertex': Vertex}
     execSource(text, l)
     EndEntity()
     return Entities
@@ -333,14 +332,14 @@ class DxfExporter():
         """
         self.out(0, 'ARC')
         self.out(8, layer)
-        for k, v in [
-            (10, C[0]),
-            (20, C[1]),
-            (30, C[2]),
-            (40, R),
-            (50, a[0]),
-            (51, a[1]),
-            ]:
+        for k, v in (
+                (10, C[0]),
+                (20, C[1]),
+                (30, C[2]),
+                (40, R),
+                (50, a[0]),
+                (51, a[1]),
+        ):
             self.out(k, v)
 
 
@@ -414,10 +413,11 @@ def exportDxfText(filename, parts):
 # An example
 
 if __name__ == '__draw__':
-    #chdir(__file__)
+    # chdir(__file__)
     from pyformex.simple import circle
+    from pyformex.gui.draw import draw
     c = circle(360./20., 360./20., 360.)
     draw(c)
     exportDXF('circle1.dxf', c)
 
-#End
+# End

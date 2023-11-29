@@ -80,6 +80,8 @@ Formex.plexitude = Formex.nplex
 
 def grade(self):
     return 3
+
+
 Formex.grade = grade
 
 Formex.cantle = Formex.element

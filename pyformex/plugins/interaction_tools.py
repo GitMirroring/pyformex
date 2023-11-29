@@ -24,47 +24,44 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 import numpy as np
+from OpenGL.arrays import vbo
+
 import pyformex as pf
 from pyformex import formex
 
 from pyformex.gui import QtCore
 from pyformex.gui import qtcanvas
-from OpenGL.arrays import vbo
 
 
 class Manipulator:
+    """Manipulate actor
 
-    def __init__(self, actor, canvas=None, app=None, selection_width=20, select_closest=True, extra=None, **kwargs):
-        """Manipulate actor
-
-        :param actor: drawable actor
-        :param canvas: canvas where actor is drawn
-        :param app: pyformex app
-        :param selection_width: selection width in pixels
-        :param select_closest: select closest item
-        :param kwargs: options for highlighting
-        """
-
+    Parameters
+    ----------
+    actor:
+        drawable actor
+    canvas:
+        canvas where actor is drawn
+    app:
+        pyformex app
+    selection_width: int
+        The selection width in pixels
+    select_closest: bool
+        If True, select the closest item
+    kwargs:
+        Options for highlighting
+    """
+    def __init__(self, actor, canvas=None, app=None, selection_width=20,
+                 select_closest=True, extra=None, **kargs):
+        """Initialize the Manipulator"""
         self.actor = actor
-
         # Use currently active canvas and app if not specified
-        if canvas is None:
-            self.canvas = pf.canvas
-        else:
-            self.canvas = canvas
-
-        if app is None:
-            self.app = pf.app
-        else:
-            self.app = app
-
-        self.selection_width = selection_width
-        self.select_closest = select_closest
-        self.highlight = dict()
-        self.highlight.update(**kwargs)
-
+        self.canvas = pf.canvas if canvas is None else canvas
+        self.app = pf.app if app is None else app
+        self.selection_width = int(selection_width)
+        self.select_closest = bool(select_closest)
+        self.highlight = kargs
         self.extra = extra
 
     def start(self):
@@ -195,7 +192,8 @@ class Manipulator:
 
             # Highlight point
             if self.highlight:
-                self.actor.highlighting = self.actor.coords[selected].actor(**self.highlight)
+                self.actor.highlighting = self.actor.coords[selected].actor(
+                    **self.highlight)
 
         return selected
 
@@ -283,9 +281,10 @@ class Manipulator:
 
         test_2 = ~ np.equal(edges[:, :, 1, 1], edges[:, :, 0, 1])
 
-        test_2[test_2] = (edges[:, :, 0, 0][test_2] - edges[:, :, 0, 1][test_2] * (
+        test_2[test_2] = (
+            edges[:, :, 0, 0][test_2] - edges[:, :, 0, 1][test_2] * (
                 edges[:, :, 1, 0] - edges[:, :, 0, 0])[test_2] / (
-                                  edges[:, :, 1, 1] - edges[:, :, 0, 1])[test_2]) > 0
+                    edges[:, :, 1, 1] - edges[:, :, 0, 1])[test_2]) > 0
 
         test = (test_0 & test_1 & test_2).sum(axis=-1) % 2 == 1
 

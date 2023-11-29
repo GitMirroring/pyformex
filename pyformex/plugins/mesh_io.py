@@ -32,13 +32,12 @@ You need to have python3-meshio installed to use this module.
 Source available from https://github.com/nschloe/meshio
 
 """
-from pyformex import software
-software.Module.require('meshio')
-import meshio
-
 import pyformex as pf
 from pyformex.path import Path
-from pyformex.mesh import Mesh
+from pyformex import software
+software.Module.require('meshio')
+import meshio    # noqa: E402
+
 
 pyformex_to_meshio_type = {
     'line2': 'line',
@@ -97,7 +96,7 @@ def writeMesh(fn, M):
             f"Can not write Mesh with eltype {eltype} to file {fn}")
     pf.verbose(1, f"Write Mesh to file {fn}")
     points = M.coords
-    cells = { cell_type: M.elems }
+    cells = {cell_type: M.elems}
     meshio.write_points_cells(fn, points, cells)
     pf.verbose(2, f"File size: {fn.size} bytes")
 

@@ -93,7 +93,7 @@ class DictModel(QtCore.QAbstractTableModel):
         vals = dic.values()
         typs = [str(type(v)) for v in vals]
         self.items = list(zip(keys, typs, vals))
-        #print(self.items)
+        # print(self.items)
 
     def rowCount(self, parent):
         return len(self.items)
@@ -135,14 +135,14 @@ class Table(QtWidgets.QDialog):
         table.horizontalHeader().setVisible(True)
         table.verticalHeader().setVisible(False)
         table.resizeColumnsToContents()
-        #print(table.size())
+        # print(table.size())
         form.addWidget(table)
 
         but = widgets.ButtonBox(actions, default, parent=self)
         form.addWidget(but)
         self.setLayout(form)
-        #print(table.size())
-        #print(form.size())
+        # print(table.size())
+        # print(form.size())
         #self.resize(table.size())
         self.table = table
         self.show()
@@ -167,13 +167,13 @@ def showfields():
 
 
 def tblIndex():
-    #print(tbl.table.currentIndex())
+    # print(tbl.table.currentIndex())
     r = tbl.table.currentIndex().row()
     c = tbl.table.currentIndex().column()
-    #print("(%s,%s)" % (r,c))
+    # print("(%s,%s)" % (r,c))
     m = tbl.table.model()
     p = m.data(m.index(r, c))
-    #print(p,p.toString(),p.toBool())
+    # print(p,p.toString(),p.toBool())
 
 def showattr(name=None, dic=None):
     """Show the table of field acronyms."""
@@ -182,7 +182,7 @@ def showattr(name=None, dic=None):
         dic = globals()
     k = dic.keys()
     sort(k)
-    #print(k)
+    # print(k)
     if name is None:
         name = 'dia_full'
     tbl = AttributeTable(name, dic, actions=[('Cancel',), ('Ok',), ('Print', tblIndex)])
@@ -217,11 +217,11 @@ def showModel(nodes=True, elems=True):
     lights(False)
     transparent(True)
     clear()
-    #print(DB.elems)
+    # print(DB.elems)
     for k in DB.elems:
         # TODO: WHY HAS THIS LOST THE ELTYPE coming from EeEx calpy????????
-        #print("%s: %s" % (k, len(DB.elems[k])))
-        #print(type(DB.elems[k]))
+        # print("%s: %s" % (k, len(DB.elems[k])))
+        # print(type(DB.elems[k]))
         DB.elems[k] = Elems(DB.elems[k], eltype='quad%d'%DB.elems[k].shape[1])
     M = [Mesh(DB.nodes, DB.elems[k], prop=k) for k in DB.elems]
     if nodes:
@@ -297,7 +297,7 @@ def showResults(nodes, elems, displ, text, val, showref=False, dscale=100.,
 
         if logma < 0:
             multiplier = 3 * ((2 - logma) // 3)
-            #print("MULTIPLIER %s" % multiplier)
+            # print("MULTIPLIER %s" % multiplier)
 
         CS = ColorScale('RAINBOW', vmin, vmax, vmid, 1., 1.)
         cval = np.array([CS.color(v) for v in val])
@@ -333,11 +333,11 @@ def showResults(nodes, elems, displ, text, val, showref=False, dscale=100.,
         bboxes.append(bbox(deformed))
         # We store the changing parts of the display, so that we can
         # easily remove/redisplay them
-        #print(val)
+        # print(val)
         if val is None:
             F = [draw(df, color='blue', view=None, bbox='last', wait=False) for df in deformed]
         else:
-            #print([ df.report() + "\nCOLORS %s" % str(cval[el].shape)  for df,el in zip(deformed,elems) ])
+            # print([ df.report() + "\nCOLORS %s" % str(cval[el].shape)  for df,el in zip(deformed,elems) ])
             F = [draw(df, color=cval[el], view=None, bbox='last', wait=False) for df, el in zip(deformed, elems)]
         T = drawText('Deformation scale = %s' % dsc, (200, 10))
 

@@ -48,18 +48,16 @@ Then there are higher level functions that read data from the property module
 and write them to the Abaqus input file and some data classes to organize all
 the data involved with the finite element model.
 """
-
 import sys
 from datetime import datetime
 
 import numpy as np
 
 import pyformex as pf
-import pyformex.arraytools as at  # import isInt, fmtData1d, isqrt
+import pyformex.arraytools as at
 
 from pyformex import Path
 from pyformex.plugins.properties import PropertyDB, ElemLoad, Nset, Eset
-from pyformex.mesh import Mesh
 from pyformex.plugins.fe import FEModel
 from pyformex.mydict import Dict
 from pyformex import utils
@@ -1571,7 +1569,7 @@ def fmtOrientation(prop):
     """
     out = ''
     for p in prop:
-        #cmd = Command('ORIENTATION', name=p.name)
+        # cmd = Command('ORIENTATION', name=p.name)
         cmd = f"ORIENTATION, NAME={p.name}"
         if p.definition is not None:
             cmd += f", definition={p.definition}"
@@ -2197,6 +2195,7 @@ def writeNodes(fil, nodes, name='Nall', nofs=1):
         fil.write("%d, %14.6e, %14.6e, %14.6e\n" % ((i+nofs,)+tuple(n)))
     if name != 'Nall':
         fil.write('*NSET, NSET=Nall\n%s\n' % name)
+
 
 #
 # Translation of element connectivity from pyFormex to Abaqus
@@ -2943,7 +2942,8 @@ class Step(Dict):
         self.extra = extra
 
 
-    def write(self, fil, propDB, out=[], res=[], resfreq=1, timemarks=False):
+    def write(self, fil, propDB, out=[], res=[],    # noqa: C901
+              resfreq=1, timemarks=False):
         """Write a simulation step.
 
         propDB is the properties database to use.
@@ -3097,7 +3097,8 @@ class AbqData():
         self.extra = extra
 
 
-    def write(self, jobname=None, group_by_eset=True, group_by_group=False,
+    def write(self, jobname=None,    # noqa: C901
+              group_by_eset=True, group_by_group=False,
               subsets=True, comment=None, header='', create_part=False):
         """Write an Abaqus input (INP) file.
 
@@ -3203,8 +3204,8 @@ Script: %s
 
                         if nels > 0:
                             if not (group_by_eset or group_by_group) and not subsets:
-                                pf.verbose(2, "Writing %s elements from set %s"
-                                      % (nels, setname))
+                                pf.verbose(
+                                    2, f"Writing {nels} elements from set {setname}")
                                 writeElems(fil, els, p.eltype, name=setname,
                                            eid=elnrs, nofs=self.nofs, eofs=self.eofs)
                             else:
@@ -3212,14 +3213,16 @@ Script: %s
                                 subsetname = Eset(p.nr, 'grp', i, setname)
                                 pf.verbose(2, "GROUP NAME %s" % grpname)
                                 pf.verbose(2, "SUBSET NAME %s" % subsetname)
-                                pf.verbose(2, "Writing %s elements from group %s" % (nels, i))
+                                pf.verbose(2, f"Writing {nels} elements"
+                                           f" from group {i}")
                                 writeElems(fil, els, p.eltype, name=subsetname,
                                            eid=elnrs, nofs=self.nofs, eofs=self.eofs)
                                 nelems += nels
                                 if group_by_eset:
                                     writeSet(fil, 'ELSET', setname, [subsetname])
                                 if group_by_group:
-                                    pf.verbose(2, "write grpset %s: %s" % (grpname, subsetname))
+                                    pf.verbose(2, "write grpset %s: %s" % (
+                                        grpname, subsetname))
                                     writeSet(fil, 'ELSET', grpname, [subsetname])
                 else:
                     writeSet(fil, 'ELSET', p.name, p.set, ofs=self.eofs)

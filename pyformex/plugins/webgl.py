@@ -35,7 +35,6 @@ possibly also some geometry data files. The HTML file is loaded in the
 browser and starts the Javascript program, responsible for rendering the
 WebGL scene.
 """
-
 import numpy as np
 
 import pyformex as pf
@@ -63,8 +62,8 @@ controller_format = {
 }
 
 default_control = ['visible', 'opacity', 'color', 'face opacity', 'face color',
-    'show edges', 'edge opacity', 'edge color',
-    'show wires', 'wire opacity', 'wire color']
+                   'show edges', 'edge opacity', 'edge color',
+                   'show wires', 'wire opacity', 'wire color']
 
 def saneSettings(k):
     """Sanitize sloppy settings for JavaScript output"""
@@ -101,7 +100,8 @@ def properties(o):
     properties are public attributes (not starting with an '_') that
     are not callable.
     """
-    keys = [k for k in sorted(dir(o)) if not k.startswith('_') and not callable(getattr(o, k))]
+    keys = [k for k in sorted(dir(o)) if not k.startswith('_') and
+            not callable(getattr(o, k))]
     return utils.selectDict(o.__dict__, keys)
 
 
@@ -194,7 +194,7 @@ class WebGL:
                     scripts.append('xtk_xdat.gui.js')
                 scripts = [
                     (pf.cfg['webgl/devpath'] / f).as_uri() for f in scripts
-                    ]
+                ]
             else:
                 scripts = [pf.cfg['webgl/script']]
                 if gui:
@@ -256,19 +256,28 @@ class WebGL:
 
         self.bgcolor = pf.canvas.settings.bgcolor
         print("Exporting %s actors from current scene" % len(pf.canvas.actors))
-        sorted_actors = [a for a in pf.canvas.actors if a.opak] + [a for a in pf.canvas.actors if not a.opak]
+        sorted_actors = [a for a in pf.canvas.actors if a.opak] + [
+            a for a in pf.canvas.actors if not a.opak]
         for i, a in enumerate(sorted_actors):
             o = a.object
             atype = type(a).__name__
             otype = type(o).__name__
-            pf.debug("Actor %s: %s %s Shape=(%s,%s) Color=%s"% (i, atype, otype, o.nelems(), o.nplex(), a.color), pf.DEBUG.WEBGL)
+            pf.debug("Actor %s: %s %s Shape=(%s,%s) Color=%s" %
+                     (i, atype, otype, o.nelems(), o.nplex(), a.color),
+                     pf.DEBUG.WEBGL)
             self.addActor(a)
 
         if camera is True:
             ca = pf.canvas.camera
             print(ca.report())
             if not np.allclose(ca.area, ((0., 0.), (1., 1.))):
-                pf.warning("You current display uses soft zooming. The exported WebGL model currently does not have that feature, so the displayed area may be different from the pyFormex view.\nTo create a pyFormex display without soft zooming, use Camera->ZoomAll and the zoom in or out using only the Camera->DollyIn and/or Camera->Dolly/Out.")
+                pf.warning(
+                    "You current display uses soft zooming. The exported"
+                    " WebGL model currently does not have that feature,"
+                    " so the displayed area may be different from the pyFormex"
+                    " view.\nTo create a pyFormex display without soft zooming,"
+                    " use Camera->ZoomAll and the zoom in or out using only the"
+                    " Camera->DollyIn and/or Camera->Dolly/Out.")
             self.setCamera(focus=ca.focus, position=ca.eye, up=ca.upvector)
         elif camera is False:
             self._camera = None
@@ -279,7 +288,7 @@ class WebGL:
             self.exportScene(name)
 
 
-    def addActor(self, actor):
+    def addActor(self, actor):    # noqa: C901
         """Add an actor to the model.
 
         The actor's drawable objects are added to the WebGL model
@@ -292,7 +301,8 @@ class WebGL:
         # add drawables
         for i, d in enumerate(actor.drawable):
             attrib = Attributes(actor, d)
-            attrib.file = '%s_s%s_%s%s' % (self.name, len(self.scenes), actor.name, self.dataformat)
+            attrib.file = '%s_s%s_%s%s' % (self.name, len(self.scenes),
+                                           actor.name, self.dataformat)
             # write the object to a .pgf file
             # we do not store the back faces, reuse the front faces file instead
             if not attrib.name.endswith('_back'):
@@ -301,7 +311,8 @@ class WebGL:
                     elems = np.asarray(attrib.ibo)
                 else:
                     nelems, nplex = coords.shape[:2]
-                    elems = np.arange(nelems*nplex).reshape(nelems, nplex).astype(np.int32)
+                    elems = np.arange(nelems*nplex).reshape(
+                        nelems, nplex).astype(np.int32)
                 coords = coords.reshape(-1, 3)
                 obj = Mesh(coords, elems)
                 if attrib.nbo is not None:
@@ -316,7 +327,7 @@ class WebGL:
                         #      from the fewgl.js, which only has RGB no RGBA
                         color = np.asarray(attrib.cbo).reshape(-1, 4)
                         obj.attrib(color=color[elems, :3])
-                #print("WRITING %s" % attrib.name)
+                # print("WRITING %s" % attrib.name)
                 Geometry.write(obj, attrib.file, sep=self.sep)
 
             # add missing attributes
@@ -347,20 +358,25 @@ class WebGL:
 
         # add faces if there are drawables for the front and back faces
         names = [attrib.name for attrib in drawables]
-        #print("NAMES: %s" % names)
+        # print("NAMES: %s" % names)
         if actor.name+'_front' in names and actor.name+'_back' in names:
-            #print("ADDING FACES CONTROL")
-            attrib = Attributes(dict(name=actor.name+'_faces', children=[actor.name+'_front', actor.name+'_back']))
+            # print("ADDING FACES CONTROL")
+            attrib = Attributes({
+                'name': actor.name+'_faces',
+                'children': [actor.name+'_front', actor.name+'_back'],
+            })
             contr = []
             if 'show faces' in control:
                 contr.append((attrib.name, 'show faces', 'visible'))
             if 'face opacity' in control:
                 contr.append((attrib.name, 'face opacity', 'opacity'))
                 attrib.alpha = drawables[names.index(actor.name+'_front')].alpha
-            if 'face color' in control and drawables[names.index(actor.name+'_front')].useObjectColor:
+            if ('face color' in control and
+                    drawables[names.index(actor.name+'_front')].useObjectColor):
                 contr.append((attrib.name, 'face color', 'color'))
                 # use frontface color
-                attrib.useObjectColor = drawables[names.index(actor.name+'_front')].useObjectColor
+                attrib.useObjectColor = drawables[
+                    names.index(actor.name+'_front')].useObjectColor
                 attrib.color = drawables[names.index(actor.name+'_front')].color
             drawables.append(attrib)
             controllers = contr + controllers
@@ -419,8 +435,8 @@ class WebGL:
             if attr.useObjectColor == 2 and attr.drawface == -1:
                 # we have back faces with different color
                 s += "%s.color = %s;\n" % (name, list(attr.objectBkColor))
-            elif attr.useObjectColor is not None and attr.useObjectColor > 0 \
-                 and attr.objectColor is not None:
+            elif (attr.useObjectColor is not None and attr.useObjectColor > 0
+                  and attr.objectColor is not None):
                 # front faces or back faces same color as front
                 s += "%s.color = %s;\n" % (name, list(attr.objectColor))
             else:
@@ -470,7 +486,9 @@ the_controls = gui;
             s += "var %s = gui.addFolder('%s');\n" % (guiname, caption)
             for objname, name, attr in attrs:
                 cname = "%s_%s" % (guiname, "".join(name.split()))
-                s += "var %s = %s.%s.name('%s');\n" % (cname, guiname, self.format_gui_controller(objname, attr), name)
+                s += "var %s = %s.%s.name('%s');\n" % (
+                    cname, guiname,
+                    self.format_gui_controller(objname, attr), name)
 
         # add camera controls
         guiname = "gui_camera"
@@ -567,15 +585,15 @@ r.init();
         if self._camera:
             s += '\n'
             if 'position' in self._camera:
-                s +=  "r.camera.position = %s;\n" % list(self._camera.position)
+                s += "r.camera.position = %s;\n" % list(self._camera.position)
             if 'focus' in self._camera:
-                s +=  "r.camera.focus = %s;\n" % list(self._camera.focus)
+                s += "r.camera.focus = %s;\n" % list(self._camera.focus)
             if 'up' in self._camera:
-                s +=  "r.camera.up = %s;\n" % list(self._camera.up)
+                s += "r.camera.up = %s;\n" % list(self._camera.up)
             if 'zoomstep' in self._camera:
-                s +=  "r.camera.zoomstep = %s;\n" % self._camera.zoomstep
+                s += "r.camera.zoomstep = %s;\n" % self._camera.zoomstep
             if 'fovy' in self._camera:
-                s +=  "r.camera.fovy = %s;\n" % self._camera.fovy
+                s += "r.camera.fovy = %s;\n" % self._camera.fovy
 
         s += """
 r.render();
@@ -699,7 +717,8 @@ def createMultiWebGL():
     models = askFilename(filter=['html', 'js'], mode='multi')
     if not models:
         return
-    combined = askNewFilename(filter=['html', 'js'], caption="Enter name of the combined model")
+    combined = askNewFilename(filter=['html', 'js'],
+                              caption="Enter name of the combined model")
     if not combined:
         return
 
@@ -734,7 +753,7 @@ def createMultiWebGL():
     var r = the_renderer;
     """, file=fout)
             else:
-                raise ValueError("Invalid WebGL script %s" % fn)
+                raise ValueError("Invalid WebGL script %s" % fout)
 
             while len(s) > 0:
                 line = s.pop(0)
@@ -751,9 +770,9 @@ def createMultiWebGL():
             pf.cfg['webgl/script'],
             pf.cfg['webgl/guiscript'],
             combined.with_suffix('.js')
-            ],
+        ],
         body=body
-        )
+    )
 
     if ack("Show the scene in your browser?"):
         showHtml(fn)

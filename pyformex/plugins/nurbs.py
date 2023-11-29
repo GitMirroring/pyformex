@@ -1989,8 +1989,9 @@ def quadraticInterpolate(Q, T=None, corners=False, reduce=True,
     newR = []
     for i in range(nc-1):
         newQ.append(Q[i])
-        if ((t0[i] > 0.0 and t1[i] < 0.0)  # Normal segment
-            or corners and (t0[i] == 0.0 or t1[i] == 0.0)):  # Corner
+        if (
+                (t0[i] > 0.0 and t1[i] < 0.0)  # Normal segment
+                or corners and (t0[i] == 0.0 or t1[i] == 0.0)):  # Corner
             newR.append(R[i])
         else:
             QQ = at.normalize(Q[i+1] - Q[i])  # chord length

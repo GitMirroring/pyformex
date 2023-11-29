@@ -28,16 +28,14 @@
 
 This module provides access to GTS from inside pyFormex.
 """
-import numpy as np
 import re
 
-import pyformex as pf
+import numpy as np
+
 from pyformex import utils
 from pyformex import arraytools as at
-from pyformex.path import Path
-from pyformex.coords import Coords, bboxIntersection
+from pyformex.coords import bboxIntersection
 from pyformex.formex import Formex
-from pyformex.mesh import Mesh
 from pyformex.multi import multitask
 
 #
@@ -67,7 +65,6 @@ def read_intersectioncurve(fn):
         m = RE.match(line)
         if m:
             r.append(m.group('data'))
-    nelems = len(r)
     x = np.fromstring('\n'.join(r), sep=' ').reshape(-1, 2, 3)
     return Formex(x).toMesh()
 
@@ -155,9 +152,9 @@ def gtsset(surf1, surf2, op, filt='', ext='', curve=False, check=False,
         tmp = tmpdir / 'surface1.gts'
         tmp1 = tmpdir / 'surface2.gts'
         tmp2 = tmpdir / ('result'+ext)
-        #print("Writing temp file %s" % tmp)
+        # print("Writing temp file %s" % tmp)
         surf1.write(tmp, 'gts')
-        #print("Writing temp file %s" % tmp1)
+        # print("Writing temp file %s" % tmp1)
         surf2.write(tmp1, 'gts')
         print(f"Performing boolean operation {op}")
         cmd = f"cd {tmpdir} && gtsset {options} {op} {tmp} {tmp1} {filt}"
@@ -220,21 +217,22 @@ def gtsinside(surf, pts, dir, keep=False):
         tmp1 = tmpdir / 'points.dta'
         tmp2 = tmpdir / 'result.out'
         tmp3 = tmpdir / 'result.stderr'
-        #print("Writing temp file %s" % tmp0)
+        # print("Writing temp file %s" % tmp0)
         S.write(tmp0, 'gts')
-        #print("Writing temp file %s" % tmp1)
+        # print("Writing temp file %s" % tmp1)
         with open(tmp1, 'w') as f:
             P.tofile(f, sep=' ', format='%f')
             f.write('\n')
-        #print("Performing inside testing")
+        # print("Performing inside testing")
         cmd = "gtsinside %s %s" % (tmp0, tmp1)
         from pyformex import process
         P = process.run(cmd, stdout=open(tmp2, 'w'), stderr=open(tmp3, 'w'))
         if P.returncode:
-            print("An error occurred during the testing.\nSee file %s for more details." % tmp2)
+            print("An error occurred during the testing.\nSee file"
+                  f" {tmp2} for more details.")
             print(P.stdout)
             return None
-        #print("Reading results from %s" % tmp2)
+        # print("Reading results from %s" % tmp2)
         ind = np.fromfile(tmp2, sep=' ', dtype=at.Int)
     return ind
 
@@ -293,19 +291,19 @@ def inside(surf, pts, atol='auto', multi=True, keep=False):
     # Add point numbers as property, to allow return of original numbers
     pts.setProp(np.arange(pts.nelems()))
     pts = pts.clip(pts.testBbox(bb, atol=atol))
-    #print(f"Clipped points: {pts.prop}")
+    # print(f"Clipped points: {pts.prop}")
 
     ins = np.zeros((3, pts.nelems()), dtype=bool)
     if not multi:
         for i in range(3):
-            #dirs = np.roll(np.arange(3), -i)[1:]
+            # dirs = np.roll(np.arange(3), -i)[1:]
             # clip the surface perpendicular to the shooting direction
             # !! gtsinside seems to fail sometimes when using clipping
-            #S = surf  # .clip(testBbox(surf,bb,dirs=dirs,atol=atol),compact=False)
+            # S = surf  # .clip(testBbox(surf,bb,dirs=dirs,atol=atol),compact=False)
             # find inside points shooting in direction i
             ok = gtsinside(surf, pts.coords, i)
-#                           tmpdir = None if tmpdir is None else
-#                           Path(tmpdir)/f"gtsinside-{i}")
+            # tmpdir = None if tmpdir is None else
+            # Path(tmpdir)/f"gtsinside-{i}")
             ins[i, ok] = True
     else:
         tasks = [(gtsinside, (surf, pts.coords, i)) for i in range(3)]

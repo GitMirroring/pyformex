@@ -30,33 +30,11 @@
 """
 import numpy as np
 
-import pyformex as pf
-from pyformex.core import *
-from pyformex.geometry import Geometry
-from pyformex.curve import PolyLine
-from pyformex.trisurface import TriSurface
-from pyformex import utils
+from pyformex import arraytools as at
+from pyformex.gui import draw
+from pyformex.core import Coords, Formex, Geometry, PolyLine, TriSurface
 
 ############################################################################
-
-#
-# TODO : this should be integrated with CoordSys
-#
-def projected(X, N):
-    """Returns 2-D coordinates of a set of 3D coordinates.
-
-    The returned 2D coordinates are still stored in a 3D Coords object.
-    The last coordinate will however (approximately) be zero.
-    """
-    from pyformex.geomtools import rotationAngle
-    if N is None:
-        N = self.normal
-    a, A = rotationAngle([0., 0., 1.], N)
-    a, A = a[0], A[0]
-    X = X.rotate(angle=-a, axis=A)
-    C = X.center()
-    X = X.translate(-C)
-    return X, C, A, a
 
 
 # TODO: replace with scipy delaunay/voronoi
@@ -122,7 +100,7 @@ class Polygon(Geometry):
         A convex polygon has all angles of the same sign.
         """
         a = self.angles()
-        va =  a - np.roll(a, 1)
+        va = a - np.roll(a, 1)
         va[va <= -180.] += 360.
         va[va > 180.] -= 360.
         return va
@@ -137,7 +115,7 @@ class Polygon(Geometry):
         - -1 if the Polygon is convex, but turning clockwise,
         - 0 if the Polygon is not convex.
         """
-        return int(sign(self.externalAngles()).sum()) / self.npoints()
+        return int(np.sign(self.externalAngles()).sum()) / self.npoints()
 
 
     def internalAngles(self):
@@ -161,9 +139,8 @@ class Polygon(Geometry):
 
         Returns a TriSurface filling the surface inside the polygon.
         """
-        #print("AREA(self) %s" % self.area())
+        # print("AREA(self) %s" % self.area())
         # creating elems array at once (more efficient than appending)
-        #from pyformex.gui.draw import draw, pause, undraw, drawNumbers
         from pyformex.geomtools import insideTriangle
         x = self.coords
         n = x.shape[0]
@@ -173,18 +150,18 @@ class Polygon(Geometry):
         c = self.internalAngles()
         # loop in order of smallest angles
         itri = 0
-        #draw(x)
-        #drawNumbers(x)
+        # draw.draw(x)
+        # draw.drawNumbers(x)
         while n > 3:
-            #print("ANGLES",c)
+            # print("ANGLES",c)
             # try minimal angle
             srt = c.argsort()
             for j in srt:
-                #print("ANGLE: %s" % c[j])
+                # print("ANGLE: %s" % c[j])
                 if c[j] > 180.:
                     print("OOPS, I GOT STUCK!\nMaybe the curve is self-intersecting?")
-                    #print("Remaining points: %s" % e)
-                    #raise
+                    # print("Remaining points: %s" % e)
+                    # raise
                     #
                     # We could return here also the remaining part
                     #
@@ -207,7 +184,7 @@ class Polygon(Geometry):
                 if not check.any():
                     # Triangle is ok
                     break
-            #draw(TriSurface(x,newtri),bbox='last',color='red')
+            # draw.draw(TriSurface(x,newtri),bbox='last',color='red')
             # accept new triangle
             tri[itri] = newtri
             c = np.roll(np.concatenate([cnew, np.roll(c, 1-j)[3:]]), j-1)
@@ -245,13 +222,14 @@ if __name__ == '__draw__':
     def randomPL(n=5, r=0.7, noise=0.0):
         x = at.randomNoise((n), r*3., 3.)
         y = sorted(at.randomNoise((n), 0., 360.))
-        #y = y[::-1] # reverse
+        # y = y[::-1]  # reverse
         z = np.zeros(n)
         X = Coords(np.column_stack([x, y, z])).cylindrical().addNoise(noise)
         return PolyLine(X, closed=True)
 
     def readPL(n=5, r=0.7, noise=0.0):
-        fn = askFilename()
+        from pyformex import fileread
+        fn = draw.askFilename()
         if not fn:
             return None
         G = fileread.readPGF(fn)
@@ -259,16 +237,16 @@ if __name__ == '__draw__':
 
 
     def run():
-        from pyformex.trisurface import fillBorder
-        clear()
+        from pyformex import colors
+        draw.clear()
 
-        ## layout(3,2)
-        ## for i in range(2):
-        ##     viewport(i)
-        ##     clear()
-        ##     smoothwire()
+        # draw.layout(3,2)
+        # for i in range(2):
+        #     draw.viewport(i)
+        #     draw.clear()
+        #     draw.smoothwire()
 
-        ans = ask("Read curve or create random?", ["Read", "Random", "Cancel"])
+        ans = draw.ask("Read curve or create random?", ["Read", "Random", "Cancel"])
 
         PL = None
         if ans == "Random":
@@ -280,12 +258,11 @@ if __name__ == '__draw__':
             return
 
         PG = Polygon(PL.coords).reverse()
-        X = PG.coords
-        #drawNumbers(X)
-        draw(PL, color=cyan, linewidth=3)
+        # draw.drawNumbers(PG.coords)
+        draw(PL, color=colors.cyan, linewidth=3)
 
-        v = at.normalize(PG.vectors())
-        #drawVectors(PG.coords,v,color=red,linewidth=2)
+        # v = at.normalize(PG.vectors())
+        # draw.drawVectors(PG.coords, v, color=red, linewidth=2)
 
         a = PG.angles()
         ae = PG.externalAngles()
@@ -298,11 +275,11 @@ if __name__ == '__draw__':
         print("Sum of external angles: ", ae.sum())
         print("The polygon is convex: %s" % PG.isConvex())
 
-        ## viewport(2)
+        # viewport(2)
         S = PG.fill()
-        draw(S, color=red)
-        #drawNumbers(S)
-        drawText(S.check(), (100, 20))
+        draw.draw(S, color=colors.red)
+        # draw.drawNumbers(S)
+        draw.drawText(S.check(), (100, 20))
 
     run()
 

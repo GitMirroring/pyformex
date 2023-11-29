@@ -162,17 +162,17 @@ def deleteTriangles():
     S = selection.check(single=True)
     if S:
         picked = pick('element')
-        #print picked
+        # print picked
         if picked:
             picked = picked[0]
-            #print picked
+            # print picked
             if len(picked) > 0:
-                #print S.nelems()
+                # print S.nelems()
                 S = S.cclip(picked)
-                #print "DELETE",type(S)
+                # print "DELETE",type(S)
                 name = selection.names[0]
-                #print name
-                #print S.nelems()
+                # print name
+                # print S.nelems()
                 export({name: S})
                 selection.draw()
 
@@ -633,7 +633,7 @@ def spliner():
         hasnan = [isnan(s.coords).any() for s in split]
         print(hasnan)
         print(sum(hasnan))
-        #print [s.closed for s in split]
+        # print [s.closed for s in split]
         export({'%s/split' % selection[0]: split})
         draw(split, color='blue', bbox='last', view=None)
         splines = [BezierSpline(s.coords[s.elems[:, 0]], closed=True) for s in split]

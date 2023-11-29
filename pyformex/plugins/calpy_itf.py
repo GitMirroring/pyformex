@@ -40,11 +40,11 @@ import pyformex as pf
 from pyformex import utils
 
 calpy_path = None  # never tried to detect
-#calpy_path = pf.cfg['pyformexdir'] / 'lib' / 'calpy'
+# calpy_path = pf.cfg['pyformexdir'] / 'lib' / 'calpy'
 
 def detect(trypaths=None):
     """Check if we have calpy and if so, add its path to sys.path."""
-    #print("DETECTING CALPY")
+    # print("DETECTING CALPY")
     global calpy_path
 
     calpy = utils.External.has('calpy')
@@ -71,7 +71,7 @@ def detect(trypaths=None):
                 pf.debug('path does not exist: %s' % path)
                 path = ''
     if path:
-        #path += '/calpy'
+        # path += '/calpy'
         print("I found calpy in '%s'" % path)
         sys.path.append(path)
 
@@ -79,23 +79,25 @@ def detect(trypaths=None):
 
 
 def check(trypaths=None):
-    #print("CHECKING CALPY")
+    # print("CHECKING CALPY")
     if calpy_path is None:
         detect(trypaths)
 
     else:
-        if not calpy_path in sys.path:
+        if calpy_path not in sys.path:
             sys.path.append(calpy_path)
 
     try:
-        import calpy
+        import calpy    # noqa: F401
     except ImportError:
         pass
 
     if utils.Module.has('calpy', check=True):
         return True
     else:
-        pf.warning("Sorry, I can not run this example, because you do not have calpy installed (at least not in a place where I can find it).")
+        pf.warning(
+            "I can not run this example, because you do not have calpy"
+            " installed (at least not in a place where I can find it).")
         return False
 
 
@@ -128,15 +130,13 @@ else:
                 tempfilename = 'dummy'
 
             def __init__(self, nelems, nplex, gprule):
-                from numpy import array
                 plane.Quad.__init__(self, 'myQuad', gprule, self.Model)
                 self.nnod = nplex
                 self.nelems = nelems
-                self.natCoords = np.array([1, 1, -1, 1, -1, -1, 1, -1, 0, 1, -1, 0, 0, -1, 1, 0, 0, 0], dtype=float).reshape((9, 2))[:self.nnod, :]
-
-
+                self.natCoords = np.array(
+                    [1, 1, -1, 1, -1, -1, 1, -1, 0, 1, -1, 0, 0, -1, 1, 0, 0, 0],
+                    dtype=float).reshape((9, 2))[:self.nnod, :]
     else:
-
         print("Could not import calpy")
 
 

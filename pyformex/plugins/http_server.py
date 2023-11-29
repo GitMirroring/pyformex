@@ -31,6 +31,7 @@ browser using the 'http:' transport mechanism instead of 'file:'.
 It was created to allow viewing WebGL models from a local directory.
 """
 import os
+import subprocess
 
 import pyformex as pf
 from pyformex import utils
@@ -113,11 +114,11 @@ class HttpServer:
         try:
             print("waiting")
             P.wait(timeout=5)
-        except TimeoutExpired:
+        except subprocess.TimeoutExpired:
             P.kill()
             try:
                 P.wait(timeout=5)
-            except TimeoutExpired:
+            except subprocess.TimeoutExpired:
                 pass
         HttpServer._servers.remove(self)
         return P
@@ -178,7 +179,8 @@ def showHtml(path):
 
     This is a convenient wrapper function if you have a single file to
     show. If you need to show multiple files from the same directory, you
-    may want to create a single :class:`HttpServer` for the directory and\           use multiple calls to its :meth:`~HttpServer.connect` method.
+    may want to create a single :class:`HttpServer` for the directory and
+    use multiple calls to its :meth:`~HttpServer.connect` method.
 
     Parameters
     ----------

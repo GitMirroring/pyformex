@@ -304,8 +304,5 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
 
     return nobj
 
-#print("After loading core")
-#print(sorted(globals().keys()))
-#print(pyformex.utils)
 
 # End

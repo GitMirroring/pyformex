@@ -38,15 +38,16 @@ from pyformex.arraytools import stuur
 dialog = None
 
 def getCameraSettings(cam):
-        # USING 'eye' creates an endless recursion!!!
-    return dict([(k, getattr(cam, k)) for k in ['focus', 'dist', 'fovy', 'aspect', 'area', 'near', 'far']])
+    # USING 'eye' creates an endless recursion!!!
+    return dict([(k, getattr(cam, k)) for k in
+                 ('focus', 'dist', 'fovy', 'aspect', 'area', 'near', 'far')])
 
 
 def apply():
     global dialog
     if dialog.validate():
         settings = dialog.results
-        print(f"NEW SETTINGS", settings)
+        print("NEW SETTINGS", settings)
         cam = pf.canvas.camera
         cam.setClip(settings['near'], settings['far'])
         pf.canvas.update()
@@ -68,14 +69,14 @@ def setNear(fld):
     val = fld.value()/100.
     cam = pf.canvas.camera
     res = stuur(val, [0., 0.5, 1.0], [0.01*cam.dist, cam.dist, 100.*cam.dist])
-    #print "%s = %s" % (val,res)
+    # print "%s = %s" % (val,res)
     cam.setClip(res, cam.far)
     pf.canvas.update()
 def setFar(fld):
     val = fld.value()/100.
     cam = pf.canvas.camera
     res = stuur(val, [0., 0.5, 1.0], [0.01*cam.dist, cam.dist, 100.*cam.dist])
-    #print "%s = %s" % (val,res)
+    # print "%s = %s" % (val,res)
     cam.setClip(cam.near, res)
     pf.canvas.update()
 
@@ -119,10 +120,9 @@ def showCameraTool():
             _I('far', dec=6, text='Far clipping plane',
                itemtype='fslider', func=setFar,
                tooltip='Distance of the far clipping plane to the camera.'),
-        ],
-        actions = [
+        ], actions=[
             ('Close', close),
-            ('Apply',apply),
+            ('Apply', apply),
         ], default='Close',
     )
     cam.modelview_callback = updateSettings

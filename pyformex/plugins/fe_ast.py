@@ -28,17 +28,15 @@
 """Exporting finite element models in code Aster file formats (.mail and .comm).
 
 """
-
 from datetime import datetime
 import sys
 
+import numpy as np
+
 import pyformex as pf
 from pyformex import Path
-from pyformex.plugins.fe_abq import fmtData
-from pyformex.plugins.properties import *
-from pyformex.plugins.fe import *
-from pyformex.mydict import Dict, CDict
-
+from pyformex.plugins.properties import PropertyDB
+from pyformex.plugins.fe import Model
 
 def astInputNames(job):
     """Returns corresponding Code Aster input filename.
@@ -79,7 +77,7 @@ def writeNodes(fil, nodes, type, name=None):
 
     Type can be 2D or 3D.
     """
-    if not type in ['2D', '3D']:
+    if type not in ['2D', '3D']:
         raise ValueError("Type should be 2D or 3D")
     out = 'COOR_%s' % type
     if name is not None:
@@ -113,13 +111,13 @@ def writeElems(fil, elems, type, name=None, eid=None, eofs=0, nofs=0):
     else:
         fl = nn//4
         fmt = 'M%d' + fl*(4*' N%d' + '\n')
-        if nn%4 != 0:
-            fmt += (nn%4)*' N%d' + '\n'
+        if nn % 4 != 0:
+            fmt += (nn % 4)*' N%d' + '\n'
 
     if eid is None:
         eid = np.arange(elems.shape[0])
     else:
-        eid = asarray(eid)
+        eid = np.asarray(eid)
     for i, e in zip(eid+eofs, elems+nofs):
         fil.write(fmt % ((i,)+tuple(e)))
 
@@ -296,10 +294,11 @@ def fmtMaterial(mat):
         if mat.poisson_ratio is None and mat.shear_modulus is not None:
             mat.poisson_ratio = 0.5 * mat.young_modulus / mat.shear_modulus - 1.0
 
-        out += '    ELAS=_F(E=%s,NU=%s),\n' % (float(mat.young_modulus), float(mat.poisson_ratio))
+        out += '    ELAS=_F(E=%s,NU=%s),\n' % (
+            float(mat.young_modulus), float(mat.poisson_ratio))
 
     if mat.plastic is not None:
-        mat.plastic = asarray(mat.plastic)
+        mat.plastic = np.asarray(mat.plastic)
         if mat.plastic.ndim != 2:
             raise ValueError("Plastic data should be 2-dim array")
         out1 = 'SIGMF=DEFI_FONCTION(\n'
@@ -369,7 +368,7 @@ def fmtSections(prop):
 
 
 class AstData():
-    """Contains all data required to write the Code Aster mesh (.mail) and command (.comm) files.
+    """Data required for Code Aster mesh (.mail) and command (.comm) files.
 
     - `model` : a :class:`Model` instance.
     - `prop` : the `Property` database.
@@ -379,13 +378,14 @@ class AstData():
     - `bound` : a tag or alist of the initial boundary conditions.
       The default is to apply ALL boundary conditions initially.
       Specify a (possibly non-existing) tag to override the default.
-
     """
-
-    def __init__(self, model, prop, nprop=None, eprop=None, steps=[], res=[], out=[], bound=None, type='3D'):
+    def __init__(self, model, prop, nprop=None, eprop=None, steps=[], res=[],
+                 out=[], bound=None, type='3D'):
         """Create new AstData."""
         if not isinstance(model, Model) or not isinstance(prop, PropertyDB):
-            raise ValueError("Invalid arguments: expected Model and PropertyDB, got %s and %s" % (type(model), type(prop)))
+            raise ValueError(
+                "Invalid arguments: expected Model and PropertyDB,"
+                " got %s and %s" % (type(model), type(prop)))
 
         self.model = model
         self.prop = prop
@@ -399,8 +399,7 @@ class AstData():
 
 
     def writeMesh(self, jobname=None, header=''):
-        """Write a Code Aster mesh file (.mail).
-        """
+        """Write a Code Aster mesh file (.mail)."""
 
         # Create the Code Aster mesh file
         if jobname is None:
@@ -411,7 +410,8 @@ class AstData():
             fil = open(filename, 'w')
             print("Writing mesh to file %s" % (filename))
 
-        fil.write(fmtHeadingMesh("""Model: %s     Date: %s      Created by pyFormex
+        fil.write(fmtHeadingMesh("""\
+Model: %s     Date: %s      Created by pyFormex
 Script: %s
 %s
 """ % (jobname, datetime.now(), pf.scriptName, header)))
@@ -420,7 +420,6 @@ Script: %s
         nnod = self.model.nnodes()
         print("Writing %s nodes" % nnod)
         writeNodes(fil, self.model.coords, self.type)
-
 
         # write elements
         print("Writing elements and element sets")
@@ -433,7 +432,8 @@ Script: %s
             elif p.prop is not None:
                 # element set is specified by eprop nrs
                 if self.eprop is None:
-                    raise ValueError("elemProp has a 'prop' field but no 'eprop' was specified")
+                    raise ValueError(
+                        "elemProp has a 'prop' field but no 'eprop' was specified")
                 set = np.where(self.eprop == p.prop)[0]
             else:
                 # default is all elements
@@ -445,13 +445,11 @@ Script: %s
                 print('Writing elements of type %s: %s' % (p.eltype, set))
                 gl, gr = self.model.splitElems(set)
                 elems = self.model.getElems(gr)
-
-                elnrs = np.array([]).astype(int)
                 els = np.array([]).astype(int)
                 for i in elems:
                     nels = len(i)
                     if nels > 0:
-                        els = append(els, i).reshape(-1, i.shape[1])
+                        els = np.append(els, i).reshape(-1, i.shape[1])
                         nelems += nels
                 writeElems(fil, els, p.eltype, name=setname, eid=set)
 
@@ -472,7 +470,8 @@ Script: %s
             elif p.prop is not None:
                 # set is specified by nprop nrs
                 if self.nprop is None:
-                    raise ValueError("nodeProp has a 'prop' field but no 'nprop' was specified")
+                    raise ValueError(
+                        "nodeProp has a 'prop' field but no 'nprop' was specified")
                 set = np.where(self.nprop == p.prop)[0]
             else:
                 # default is all nodes
@@ -482,23 +481,24 @@ Script: %s
             writeSet(fil, 'NSET', setname, set)
 
 
-        ## # write element sets
-        ## print("Writing element sets")
-        ## for p in self.prop.getProp('e',noattr=['eltype']):
-            ## if p.set is not None:
-                ## # element set is directly specified
-                ## set = p.set
-            ## elif p.prop is not None:
-                ## # element set is specified by eprop nrs
-                ## if self.eprop is None:
-                    ## raise ValueError("elemProp has a 'prop' field but no 'eprop' was specified"
-                ## set = np.where(self.eprop == p.prop)[0]
-            ## else:
-                ## # default is all elements
-                ## set = range(telems)
+        # # write element sets
+        # print("Writing element sets")
+        # for p in self.prop.getProp('e',noattr=['eltype']):
+        #     if p.set is not None:
+        #         # element set is directly specified
+        #         set = p.set
+        #     elif p.prop is not None:
+        #         # element set is specified by eprop nrs
+        #         if self.eprop is None:
+        #             raise ValueError(
+        #                 "elemProp has a 'prop' field but no 'eprop' was specified")
+        #         set = np.where(self.eprop == p.prop)[0]
+        #     else:
+        #         # default is all elements
+        #         set = range(telems)
 
-            ## setname = esetName(p)
-            ## writeSet(fil,'ELSET',setname,set)
+        #     setname = esetName(p)
+        #     writeSet(fil,'ELSET',setname,set)
 
 
         fil.write('FIN')

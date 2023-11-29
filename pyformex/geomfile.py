@@ -735,7 +735,7 @@ class GeometryFile():
         self.geometry = None
 
         if objtype == 'Formex':
-            obj = self.readFormex(nelems, nplex, props, eltype, sep)
+            obj = self.read_formex(nelems, nplex, props, eltype, sep)
         elif objtype in ['Mesh', 'TriSurface']:
             obj = self.readMesh(ncoords, nelems, nplex, props, eltype,
                                 normals, sep, objtype)
@@ -832,7 +832,7 @@ class GeometryFile():
                        "this block will be skipped.")
 
 
-    def readFormex(self, nelems, nplex, props, eltype, sep):
+    def read_formex(self, nelems, nplex, props, eltype, sep):
         """Read a Formex from a pyFormex geometry file.
 
         The coordinate array for nelems*nplex points is read from the file.
@@ -999,7 +999,7 @@ class GeometryFile():
 
             # OK, we have a legal header, try to read data
             if objtype == 'Formex':
-                obj = self.readFormex(nelems, nplex, props, eltype, sep)
+                obj = self.read_formex(nelems, nplex, props, eltype, sep)
             elif objtype in ['Mesh', 'TriSurface']:
                 obj = self.readMesh(ncoords, nelems, nplex, props, eltype,
                                     normals, sep, objtype)

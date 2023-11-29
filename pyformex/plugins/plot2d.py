@@ -53,13 +53,19 @@ def init_plot2d_system(plot2d=None):
                 import Gnuplot as plt
             elif plot2d == 'qwt':
                 # currently not supported
-                #from gui.Qwt5.qplt import *
+                # from gui.Qwt5.qplt import *
                 plot2d = None
             elif plot2d == 'matplotlib':
                 import matplotlib.pyplot as plt
         else:
             plot2d = None
-            pf.error("I can not draw the plot because I could not load the requested 2d plot library '%s' for your Python version (%s). You need to install one of the supported plot libraries and/or set the appropriate preference in your pyFormex configuration file or via the Settings->Settings Dialog menu item." % (plot2d_system, 3))
+            pf.error(
+                "I can not draw the plot because I could not load the"
+                f" requested 2d plot library '{plot2d_system}'."
+                " You need to install one of the supported plot libraries"
+                " and/or set the appropriate preference in your pyFormex"
+                " configuration file or via the Settings->Settings Dialog"
+                " menu item.")
 
     plot2d_system = plot2d
     return plot2d_system
@@ -93,7 +99,7 @@ def showStepPlot(x, y, xlabel='', ylabel='', label='', title=None):
     elif plot2d_system == 'matplotlib':
         g = plt.figure()  # create new fig
         plots.append(g)
-        #plt.close() # close the current figure (if any)
+        # plt.close() # close the current figure (if any)
         plt.step(x, y, where='post', label=label)
         if xlabel:
             plt.xlabel(xlabel)

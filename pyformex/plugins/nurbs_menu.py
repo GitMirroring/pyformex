@@ -47,7 +47,7 @@ class NurbsObjects(DrawableObjects):
         updates the geometry_menu when changes are made.
         """
         DrawableObjects.toggleAnnotation(self, i, onoff)
-        geometry_menu = pf.GUI.menu.item(_menu)
+        geometry_menu = pf.GUI.menu.item("geometry")
         toggle_menu = geometry_menu.item("toggle annotations")
         # This relies on the menu having the same items as the annotation list
         action = toggle_menu.actions()[i]

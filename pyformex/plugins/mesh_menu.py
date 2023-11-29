@@ -205,9 +205,9 @@ def convertMesh():
                 meshes = [m.fuse() for m in meshes]
             elif  _merge == 'All':
                 from pyformex.mesh import mergeMeshes
-                #print(_merge)
+                # print(_merge)
                 coords, elems = mergeMeshes(meshes)
-                #print(elems)
+                # print(elems)
                 ## names = [ "_merged_mesh_%s" % e.nplex() for e in elems ]
                 ## meshes = [ Mesh(coords,e,eltype=meshes[0].eltype) for e in elems ]
                 ## print meshes[0].elems

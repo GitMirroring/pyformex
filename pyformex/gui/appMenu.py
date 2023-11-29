@@ -313,7 +313,7 @@ class AppMenu(menu.Menu):
         if catfile.exists():
             # This overrides the variables defined above
             utils.execFile(catfile, globals(), mylocals)
-            kat, cat, col = (mylocals.pop(i) for i in('kat', 'cat', 'col'))
+            kat, cat, col = (mylocals.pop(i) for i in ('kat', 'cat', 'col'))
             for k in kat:
                 if pf.debugon(pf.DEBUG.APPS):
                     print(f"Creating submenu {k}")

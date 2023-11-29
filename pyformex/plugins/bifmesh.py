@@ -113,7 +113,7 @@ def cpBoundaryLayer(BS,  centr, issection0=False,  bl_rel=0.2):
     bllength=length(BS-centr).reshape(-1, 1)*bl_rel
     blvecn=findBisectrixUsingPlanes(BS, centr)  # unit vectors similar to bisectrix but obtained as intersection of planes
     #draw(Formex(centr))
-    #print bisbs
+    # print bisbs
     if issection0:  # inside the bifurcation center the 3 half sections need to touch each others on 1 single line. Thus, because the control points on this line (the bifurcation axis) needs to be the same, these 2 special points are defined differently, but only at the first section of each branches.
         blvecn[0]=normalize(centr-BS[0])
         midp=BS.shape[0]//2  # is 12 if use 24 control points, will be 24 with 48 cp.
@@ -209,7 +209,7 @@ def cpAllSections(HC, OC, start_end_branching=[False, False]):
     """control points of all sections divided  in 3 groups of control points: for the inner part, for the transitional part and for the boundary layer. if start_end_branching is [True,True] the first and the last section are considered bifurcation sections and therefore meshed differently. """
     isBranching=np.zeros([HC.shape[0]], dtype=bool)
     isBranching[[0, -1]]=start_end_branching  # if first section is a branching section
-    #print isBranching
+    # print isBranching
     cpain, cpatr, cpabl=[], [], []
     for hc, oc, isBr in zip(HC, OC, isBranching):
         i=cpOneSection(hc, oc,  isBranchingSection=isBr)
