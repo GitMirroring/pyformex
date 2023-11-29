@@ -3430,12 +3430,9 @@ def fillBorder(border, method='radial', dir=None):
         from pyformex.plugins import polygon
         x = coords[elems]
         e = np.arange(x.shape[0])
-
         if dir is None:
             dir = geomtools.smallestDirection(x)
-
-        X, C, A, a = polygon.projected(x, dir)
-        P = polygon.Polygon(X)
+        P = polygon.Polygon(x.projectOnPlane(dir))
         if P.area() < 0.0:
             P = P.reverse()
             e = at.reverseAxis(e, 0)
