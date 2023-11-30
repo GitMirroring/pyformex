@@ -57,6 +57,8 @@ from pyformex.core import chdir, named, runAny, PzfFile, Coords, Varray
 from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
 from pyformex.gui import views
 from pyformex.core import *    # noqa: F403, F401
+from pyformex.colors import *     # noqa: F403, F401
+from pyformex.gui.toolbar import pick     # noqa: F403, F401
 
 #################### Interacting with the user ###############################
 
@@ -2043,7 +2045,7 @@ def drawMarks(X, M, *, colors=None, prefix='', ontop=True, fuse=False,
         X, ind = X.fuse()
         ind = Varray(ind.reshape(-1, 1)).inverse()
         M = [','.join([str(M[i]) for i in row]) for row in ind]
-    print(colors, kargs)
+    # print(colors, kargs)
     A = actors.TextArray(val=M, pos=X, colors=colors, prefix=prefix, **kargs)
     drawActor(A)
     return A

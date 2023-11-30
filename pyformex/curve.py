@@ -3519,6 +3519,7 @@ class CardinalSpline(BezierSpline):
 ##############################################################################
 
 # DEPRECATED 2022-11-08
+# UNDEPRECATED 2023-11-30  (useful for bending of beams?, see BeamFreq example)
 
 class NaturalSpline(Curve):
     """A class representing a natural spline.
@@ -3544,7 +3545,7 @@ class NaturalSpline(Curve):
         values to specify different end conditions for both ends.
         This argument is ignored for a closed curve.
         """
-        utils.warn('depr_naturlspline')
+        # utils.warn('depr_naturalspline')
         super().__init__()
         coords = Coords(coords)
         if closed:

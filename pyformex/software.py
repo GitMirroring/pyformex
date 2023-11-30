@@ -581,6 +581,7 @@ class Module(Software):
 Module('pyformex')
 Module('calpy')
 Module('docutils')
+Module('fontforge')
 Module('gl2ps', attr='GL2PS_VERSION')
 Module('gnuplot', modname='Gnuplot')
 # Module('ipython', modname='IPython',)
