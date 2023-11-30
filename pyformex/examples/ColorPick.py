@@ -64,6 +64,16 @@ def report_color(self):
         print(e)
         pass
 
+def simulate_pick(rect=None):
+    """Create the events for picking the specified rectangle"""
+    events = pf.canvas.mouse_click_events((200, 200), 'left')
+    pf.canvas.events.extend(events)
+    events = pf.canvas.mouse_click_events((240, 230), 'left')
+    pf.canvas.events.extend(events)
+    events = pf.canvas.mouse_click_events((200, 200), 'right')
+    pf.canvas.events.extend(events)
+
+
 def run():
     clear()
     flatwire()
@@ -75,7 +85,11 @@ def run():
     iblack = colornames.index('black')
     M.prop[M.prop >= ncolors] = iblack
     draw(M, colormap=colormap)
-    pick('element', func=report_color, prompt='Pick any color to show its name and value (ESC or right mouse to stop)')
+    if pf.GUI.runallmode:
+        # Start an autopick function
+        do_after(1, simulate_pick)
+    pick('element', func=report_color, prompt=
+         'Pick any color to show its name and value (ESC or right mouse to stop)')
 
 
 if __name__ == '__draw__':

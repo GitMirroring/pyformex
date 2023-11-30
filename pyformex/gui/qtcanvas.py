@@ -1078,6 +1078,36 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         return self.selection
 
 
+    # TODO: can we flatten the return list and that of next function
+    def mouse_click_events(self, xy, button='left'):
+        """Create the events for a mouse click.
+
+        Parameters
+        ----------
+        xy: (int, int)
+            A tuple (x,y) specifying the mouse position where the click
+            events are to be generated.
+            Values are in pixels relative to the canvas widget.
+        button: 'left' | 'right'
+            The mouse button be be clicked at the given point.
+
+        Returns
+        -------
+        list
+            A nested list of events. The list contains one list with two
+            events: a mouse button press at the given point,
+            and a mouse button release.
+        """
+        button = getattr(QtCore.Qt, button.capitalize()+'Button')
+        event1 = QtGui.QMouseEvent(
+            QtCore.QEvent.MouseButtonPress, QtCore.QPoint(*xy),
+            button, button, QtCore.Qt.NoModifier)
+        event2 = QtGui.QMouseEvent(
+            QtCore.QEvent.MouseButtonRelease, QtCore.QPoint(*xy),
+            button, QtCore.Qt.NoButton, QtCore.Qt.NoModifier)
+        return [[event1, event2]]
+
+
     def mouse_rect_pick_events(self, rect=None):
         """Create the events for a mouse rectangle pick.
 

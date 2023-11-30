@@ -184,11 +184,11 @@ LOGGING = {
             'class': 'logging.StreamHandler',
             'formatter': 'detail',
         },
-        'memory': {
-            'class': 'logging.handlers.MemoryHandler',
-            'capacity': 100,
-            'formatter': 'default',
-        },
+        # 'memory': {
+        #     'class': 'logging.handlers.MemoryHandler',
+        #     'capacity': 100,
+        #     'formatter': 'default',
+        # },
         # TODO: activate logfile, but we cant use pf.cfg yet!
         # maybe first use memory logger and later switch to file logger
         # 'logfile': {
@@ -203,7 +203,7 @@ LOGGING = {
     'loggers': {
         'pyformex': {
             'level': 'INFO',
-            'handlers': ['memory'],
+            'handlers': ['console'],
         }
     },
 }
