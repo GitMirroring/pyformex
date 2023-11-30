@@ -383,7 +383,7 @@ def partitionByAngle():
         pf.app.processEvents()
         if res:
             selection.remember()
-            with Timer() as t:
+            with Timing() as t:
                 p = S.partitionByAngle(angle=res['angle'], sort=res['sort by'])
                 S = S.setProp(p + res['firstprop'])
             nprops = len(S.propSet())
@@ -602,7 +602,7 @@ def slicer():
         axis = res['Direction']
         nslices = res['# slices']
         with busyCursor():
-            with Timer("Sliced", auto=True):
+            with Timing("Sliced", auto=True):
                 slices = S.slice(dir=axis, nplanes=nslices)
         print([s.nelems() for s in slices])
         draw([s for s in slices if s.nelems() > 0], color='red',
@@ -1019,7 +1019,7 @@ def remesh():
             if k != res['resolution']:
                 res.pop(k, None)
         res.pop('resolution', None)
-        with Timer('Remeshing') as t:
+        with Timing('Remeshing') as t:
             mesh = S.remesh(**res)
         if mesh:
             pf.verbose(2, f"Converted {name} to {mesh.elName()} Mesh named {qname} in {t.mem:.6f} sec.")

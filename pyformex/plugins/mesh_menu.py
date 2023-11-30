@@ -278,7 +278,7 @@ def colorByFront():
         pf.app.processEvents()
         if res:
             selection.remember()
-            with Timer() as t:
+            with Timing() as t:
                 ftype = res['front type']
                 nwidth = res['front width']
                 maxval = nwidth * res['number of colors']
@@ -298,7 +298,7 @@ def partitionByConnection():
     S = selection.check(single=True)
     if S:
         selection.remember()
-        with Timer() as t:
+        with Timing() as t:
             S.prop = S.partitionByConnection()
         nprops = S.prop.max()+1
         print(f"Partitioned in {nprops} parts ({t.mem:.6f} sec.)")

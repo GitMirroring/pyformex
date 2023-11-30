@@ -72,7 +72,7 @@ from pyformex.project import Project
 from pyformex.pzffile import PzfFile
 from pyformex.olist import List
 from pyformex.varray import Varray
-from pyformex.timer import Timer
+from pyformex.timing import Timing
 from pyformex.trisurface import *
 
 

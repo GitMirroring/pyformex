@@ -86,7 +86,7 @@ def run():
 
     n = len(methods)
     # layout(n,3)
-    t = Timer(auto=True)
+    t = Timing(auto=True)
     for i, method in enumerate(methods):
         with t.newtag(f"Computing ({method})"):
             if method == 'Sweep':

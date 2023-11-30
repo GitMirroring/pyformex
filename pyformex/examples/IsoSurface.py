@@ -143,7 +143,7 @@ def run():
 
     # Compute the isosurface
     with busyCursor():
-        with Timer() as t:
+        with Timing() as t:
             tri = sf.isosurface(data, level, nproc=4, tet=tet)
         ntri = len(tri)
         print(f"Got {ntri} triangles in {t.mem:.6f} seconds")

@@ -118,7 +118,7 @@ def testInside(S, P, method, atol, multi):
         warning("You need to install python-vtk!")
         return
 
-    with Timer() as t:
+    with Timing() as t:
         ind = S.inside(P, method=method, tol=atol, multi=multi)
 
     print(f"{method}_inside: {P.shape[0]} points / {S.nelems()} faces:"

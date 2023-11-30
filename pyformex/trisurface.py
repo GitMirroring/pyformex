@@ -39,7 +39,7 @@ from pyformex import filewrite
 from pyformex import geomtools
 from pyformex import inertia
 from pyformex import utils
-from pyformex.timer import Timer
+from pyformex.timing import Timing
 from pyformex.path import Path
 from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity
@@ -1661,7 +1661,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
                 [0.5774, 0.5774, 0.5774]])
         """
         X = Coords(X)
-        t = Timer(auto=timeit)
+        t = Timing(auto=timeit)
         with t.newtag("Vertex distance"):
             # distance from vertices
             ind, dist = geomtools.closest(X, self.coords, return_dist=True)

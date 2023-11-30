@@ -39,7 +39,7 @@ import time
 import pyformex as pf
 from pyformex import utils
 from pyformex.path import Path
-from pyformex.timer import Timer
+from pyformex.timing import Timing
 from pyformex.geometry import Geometry
 
 
@@ -51,7 +51,7 @@ class _Exit(Exception):
     pass
 
 
-_script_timer = Timer('_script_')
+_script_timer = Timing('_script_')
 
 ############################# Globals for scripts ############################
 

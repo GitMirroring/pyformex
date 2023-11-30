@@ -42,7 +42,7 @@ COREMODULES= adjacency apps attributes \
     geometry geomfile geomtools globalformat inertia \
     main multi mydict olist options path polygons process project pzffile \
     script simple software \
-    timer track trisurface utils varray
+    timing track trisurface utils varray
 # sendmail currently fails
 
 GUIMODULES= $(addprefix gui., \

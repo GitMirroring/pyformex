@@ -359,12 +359,6 @@ console = None  # alternate Python console
 # use debug (unintentionally) before the debuglevel is set
 
 
-class options:
-    debuglevel = {}  # Make sure we can use  VAR in pf.options.debuglevel
-    verbose = 1     # Make sure we can use
-    uselib = False  # initial default to keep sphinx happy
-
-
 # Important pyFormex globals
 PF = {}  # explicitely exported globals
 GS = None  # only set in gui mode
@@ -459,6 +453,12 @@ class DEBUG(Flag):
         from operator import or_
         from functools import reduce
         return reduce(or_, [cls.item(name) for name in names])
+
+
+class options:
+    debuglevel = DEBUG.NONE  # Make sure we can use options.debuglevel
+    verbose = 1     # Make sure we can use
+    uselib = False  # initial default to keep sphinx happy
 
 
 def debugon(topics):
