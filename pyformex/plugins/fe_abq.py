@@ -3379,6 +3379,7 @@ def exportMesh(filename, mesh, eltype='ELTYPE', header=''):
 
     Examples
     --------
+    >>> from pyformex.mesh import Mesh
     >>> f = Path('test_filewrite.off')
     >>> M = Mesh(eltype='quad4').subdivide(2,2)
     >>> exportMesh(f, M, 'S4')

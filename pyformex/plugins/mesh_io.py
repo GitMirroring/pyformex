@@ -70,6 +70,7 @@ def writeMesh(fn, M):
 
     Examples
     --------
+    >>> from pyformex.mesh import Mesh
     >>> f = Path('test_filewrite.off')
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeMesh(f, M)

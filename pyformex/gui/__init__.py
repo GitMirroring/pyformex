@@ -86,11 +86,13 @@ if bindings == 'pyside2':
 
 # If we get here, either PySide2 or PyQt5 are imported
 # Check for OpenGL and PIL
-if not pf.sphinx:
-    if pf.options.mgl:
+try:
+    if 'mgl' in pf.options and pf.options.mgl:
         software.Module.has('moderngl', fatal=True)
-    elif not pf.options.gl3:
+    elif 'gl3' in pf.options and not pf.options.gl3:
         software.Module.has('pyopengl', fatal=True)
+except Exception as e:
+    print(e)
 software.Module.has('pil', fatal=True)
 
 # Some Qt wrappers

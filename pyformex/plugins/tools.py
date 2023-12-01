@@ -94,6 +94,7 @@ class Label:
     --------
     >>> label = Label([0., 0., 0.], 'origin')
     >>> print(label)
+    (0) [ 0.0000,  0.0000,  0.0000]: origin
     """
     def __init__(self, point, text, color=0):
         self.point = Coords(point).reshape(3,)
