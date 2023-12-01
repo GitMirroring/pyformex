@@ -1552,33 +1552,6 @@ def prefixText(text, prefix):
 
 
 
-# These two functions are undocumented for a reason. Believe me! BV
-def splitme(s):  # noqa: E302
-    return s[::2], s[1::2]
-def mergeme(s1, s2):  # noqa: E302
-    return ''.join([a+b for a, b in zip(s1, s2)])
-
-
-def timeEval(s, glob=None):
-    """Return the time needed for evaluating a string.
-
-    s is a string with a valid Python instructions.
-    The string is evaluated using Python's eval() and the difference
-    in seconds between the current time before and after the evaluation
-    is printed. The result of the evaluation is returned.
-
-    This is a simple method to measure the time spent in some operation.
-    It should not be used for microlevel instructions though, because
-    the overhead of the time calls. Use Python's timeit module to measure
-    microlevel execution time.
-    """
-    start = time.time()
-    res = eval(s, glob)
-    stop = time.time()
-    print(f"Timed evaluation: {stop-start} seconds")
-    return res
-
-
 ##########################################################################
 ##  Miscellaneous            ##
 ###############################
