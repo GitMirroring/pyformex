@@ -87,7 +87,7 @@ def run():
     draw(M, colormap=colormap)
     if pf.GUI.runallmode:
         # Start an autopick function
-        do_after(1, simulate_pick)
+        t = Timer(2, simulate_pick)
     pick('element', func=report_color, prompt=
          'Pick any color to show its name and value (ESC or right mouse to stop)')
 

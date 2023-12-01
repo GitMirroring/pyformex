@@ -66,13 +66,13 @@ def run():
     # pick elements
     if pf.GUI.runallmode:
         # Start an autopick function
-        do_after(2, simulate_pick)
+        t = Timer(2, simulate_pick)
     pick('element', prompt="Pick elements and notice that the cone is not pickable")
 
     # force pick from sphere and cone!
     if pf.GUI.runallmode:
         # Start an autopick function
-        do_after(2, simulate_pick)
+        t = Timer(2, simulate_pick)
     pick('element', pickable=actors[:2], prompt="Pick elements and notice that this time the sphere and the cone are the only pickables")
 
 
