@@ -38,17 +38,22 @@ from pyformex.gui.draw import *
 from pyformex import colors
 import math
 
-colordict = colors.X11_colors
-colormap = np.array(list(colordict.values())) / 255.
-colornames = list(colordict)
-maxlen = max(len(color) for color in colordict)
-print(maxlen)
+colornames = list(colors.PF_colors) + list(X11_colors)
+colormap = np.concatenate([
+    np.array(list(colors.PF_colors.values())),
+    np.array(list(colors.X11_colors.values())) / 255.,
+    ])
+maxlen = max(len(color) for color in colornames)
 square = "\u2B1B\u2B1B"
 
 def print_color(i):
     color = colornames[i]
-    rgb = colordict[color]
-    gl = colors.GLcolor(rgb)
+    if i < len(colors.PF_colors):
+        gl = colors.PF_colors[color]
+        rgb = colors.RGBcolor(gl)
+    else:
+        rgb = colors.X11_colors[color]
+        gl = colors.GLcolor(rgb)
     rgbstr = f"({rgb[0]:3}, {rgb[1]:3}, {rgb[2]:3})"
     glstr = f"({gl[0]:.6f}, {gl[1]:.6f}, {gl[2]:.6f})"
     web = colors.WEBcolor(rgb)
@@ -77,11 +82,17 @@ def simulate_pick(rect=None):
 def run():
     clear()
     flatwire()
-    ncolors = len(X11_colors)
+    npf = len(colors.PF_colors)
+    nx11 = len(colors.X11_colors)
+    ncolors = len(colornames)
     ny = math.ceil(math.sqrt(ncolors / pf.canvas.aspect))
     nx = math.ceil(ncolors / ny)
+    print(f"{npf=}, {nx11=}, {ncolors=}, {nx=}, {ny=}, {nx*ny=}")
+    print(f"{colormap.shape=}")
     M = Mesh(eltype='quad4').scale(pf.canvas.aspect, 0).subdivide(nx, ny)
     M.setProp('range')
+    print(M.shape)
+    print(M.prop)
     iblack = colornames.index('black')
     M.prop[M.prop >= ncolors] = iblack
     draw(M, colormap=colormap)

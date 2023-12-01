@@ -60,6 +60,23 @@ import numpy as np
 import pyformex.arraytools as at
 
 
+def normalize_color_name(col):
+    """Normalize a color name.
+
+    Different sources use different styles to name colors.
+    This functions normalizes color names by removing spaces,
+    converting everything to lower case, and converting 'gray' to 'grey'.
+
+    Examples
+    --------
+    >>> normalize_color_name('DarkGray')
+    'darkgrey'
+    >>> normalize_color_name(' dark gray')
+    'darkgrey'
+    """
+    return col.replace(' ', '').lower().replace('gray', 'grey')
+
+
 # TODO: this should be lazyloaded !
 X11_colors = {}
 
@@ -68,7 +85,7 @@ def loadX11Colors(filename):
     with open(filename) as f:
         for line in f:
             s = line.strip().split()
-            name = ''.join(s[3:]).lower()
+            name = normalize_color_name(''.join(s[3:]))
             try:
                 X11_colors[name] = tuple(int(i) for i in s[:3])
             except Exception:
@@ -159,11 +176,10 @@ def GLcolor(color):
         # single float value: convert to a grey value
         return grey(col)
     elif isinstance(col, str):
+        col = normalize_color_name(col)
         if col in PF_colors:
-            # string defined in PF_colors:
             return PF_colors[col]
         elif col in X11_colors:
-            # str defined in X11_colors:
             col = X11_colors[col]
         else:
             # Try conversion to QColor
