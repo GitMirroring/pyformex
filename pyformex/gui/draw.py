@@ -825,7 +825,7 @@ def do_after(sec, func):
     import threading
     t = threading.Timer(sec, func)
     t.start()
-    pf.logger.info(f"Started timer for {sec}: {func}")
+    # pf.logger.info(f"Started timer for {sec}: {func}")
 
 
 def monitor_qt(P, check=False):

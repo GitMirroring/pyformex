@@ -184,7 +184,7 @@ def load(appname, refresh=False, strict=False):
     if not appname:
         raise RuntimeError("No appname specified!")
     pf.debug(f"Loading {appname} with refresh={refresh}", pf.DEBUG.APPS)
-    pf.logger.info(f"Loading application {appname}")
+    # pf.logger.info(f"Loading application {appname}")
     try:
         _traceback = ''
         importlib.import_module(appname)

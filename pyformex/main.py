@@ -76,7 +76,7 @@ def loadUserConfig():  # noqa: C901
     when pyFormex is imported in Python and not started from the
     pyformex command.
     """
-    pf.logger.info("Loading configuration files")
+    # pf.logger.info("Loading configuration files")
     from pyformex import Path
     from pyformex.config import Config
     # Set the config files

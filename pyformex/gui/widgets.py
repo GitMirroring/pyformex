@@ -188,7 +188,7 @@ def addTimeOut(widget, timeout=None, timeoutfunc=None):
     try:
         timeout = float(timeout)
         if timeout >= 0.0:
-            pf.logger.debug(f"Adding timeout {timeout}s: {timeoutfunc}")
+            # pf.logger.debug(f"Adding timeout {timeout}s: {timeoutfunc}")
             timer = QtCore.QTimer()
             timer.timeout.connect(timeoutfunc)
             timer.setSingleShot(True)

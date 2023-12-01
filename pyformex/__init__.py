@@ -163,54 +163,54 @@ if installtype == 'R':
 
 ########## start the logger ####################
 # TODO: this is work in progress
-import logging    # noqa: E402
-LOGGING = {
-    'version': 1,
-    'disable_existing_loggers': False,
-    'formatters': {
-        'default': {
-            'format': "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
-        },
-        'short': {
-            'format': "%(asctime)s %(message)s",
-        },
-        'detail': {
-            'format': "%(asctime)s::%(levelname)s::%(name)s::"
-            "%(filename)s::%(lineno)d::%(message)s",
-        },
-    },
-    'handlers': {
-        'console': {
-            'class': 'logging.StreamHandler',
-            'formatter': 'detail',
-        },
-        # 'memory': {
-        #     'class': 'logging.handlers.MemoryHandler',
-        #     'capacity': 100,
-        #     'formatter': 'default',
-        # },
-        # TODO: activate logfile, but we cant use pf.cfg yet!
-        # maybe first use memory logger and later switch to file logger
-        # 'logfile': {
-        #     'level':'DEBUG',
-        #     'class':'logging.handlers.RotatingFileHandler',
-        #     'filename': pf.cfg['logfile'],
-        #     'maxBytes': 1024*1024*5, # 5 MB
-        #     'backupCount': 100,
-        #     'formatter':'standard',
-        # },
-    },
-    'loggers': {
-        'pyformex': {
-            'level': 'INFO',
-            'handlers': ['console'],
-        }
-    },
-}
-import logging.config    # noqa: E402
-logging.config.dictConfig(LOGGING)
-logger = logging.getLogger('pyformex')
-logger.info(f"{fullVersion()} start on Python{human_version(sys.hexversion)}")
+# import logging    # noqa: E402
+# LOGGING = {
+#     'version': 1,
+#     'disable_existing_loggers': False,
+#     'formatters': {
+#         'default': {
+#             'format': "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+#         },
+#         'short': {
+#             'format': "%(asctime)s %(message)s",
+#         },
+#         'detail': {
+#             'format': "%(asctime)s::%(levelname)s::%(name)s::"
+#             "%(filename)s::%(lineno)d::%(message)s",
+#         },
+#     },
+#     'handlers': {
+#         'console': {
+#             'class': 'logging.StreamHandler',
+#             'formatter': 'detail',
+#         },
+#         # 'memory': {
+#         #     'class': 'logging.handlers.MemoryHandler',
+#         #     'capacity': 100,
+#         #     'formatter': 'default',
+#         # },
+#         # TODO: activate logfile, but we cant use pf.cfg yet!
+#         # maybe first use memory logger and later switch to file logger
+#         # 'logfile': {
+#         #     'level':'DEBUG',
+#         #     'class':'logging.handlers.RotatingFileHandler',
+#         #     'filename': pf.cfg['logfile'],
+#         #     'maxBytes': 1024*1024*5, # 5 MB
+#         #     'backupCount': 100,
+#         #     'formatter':'standard',
+#         # },
+#     },
+#     'loggers': {
+#         'pyformex': {
+#             'level': 'INFO',
+#             'handlers': ['console'],
+#         }
+#     },
+# }
+# import logging.config    # noqa: E402
+# logging.config.dictConfig(LOGGING)
+# logger = logging.getLogger('pyformex')
+# logger.info(f"{fullVersion()} start on Python{human_version(sys.hexversion)}")
 
 ########## special global flags ##############
 
@@ -314,8 +314,8 @@ You should probably exit pyFormex, fix the problem and then restart pyFormex.
     set_revision()
     set_branch()
 
-logger.info(f"This is {fullVersion()}")
-logger.info(f"Installation type {installtype} at {pyformexdir}")
+# logger.info(f"This is {fullVersion()}")
+# logger.info(f"Installation type {installtype} at {pyformexdir}")
 
 ################ Special import mechanisms ##############
 
