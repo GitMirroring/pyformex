@@ -37,20 +37,20 @@ from pyformex import utils
 os.chdir(os.path.dirname(__file__))
 
 def test_system():
-    P = utils.system('../pyformex --version')
+    P = utils.system('../pyformex/pyformex --version')
     assert P.returncode==0
     assert P.stderr==''
     assert P.stdout.strip()==pf.fullVersion()
 
 def test_command(capsys):
-    P = utils.command('../pyformex --version')
+    P = utils.command('../pyformex/pyformex --version')
     assert P.returncode==0
     stdout, stderr = capsys.readouterr()
     assert stdout.startswith("Running command")
 
 def test_lastCommandReport():
-    utils.system('../pyformex --version')
+    utils.system('../pyformex/pyformex --version')
     s = str(utils.last_command).split('\n')
-    assert "args: ['../pyformex', '--version']" in s
+    assert "args: ['../pyformex/pyformex', '--version']" in s
 
 # End

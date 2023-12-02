@@ -59,7 +59,6 @@ installall() {
 # !! We do not run it from inside pyFormex because that does not
 # catch the DeprecationWarning
 pytest() {
-    mkdir -p test
     python3 -m pytest || exit 2
 }
 
