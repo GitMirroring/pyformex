@@ -53,35 +53,35 @@ DOC_FILES = listTree(
 DATA_FILES = listTree(
     'pyformex/data',
     excludedir=['benchmark','ply'],
-    excludefile=['.*\.pyc','.*~$','PTAPE.*'],
+    excludefile=['.*\\.pyc','.*~$','PTAPE.*'],
     includefile=[
         'README',
-        'benedict_6\.jpg',
-        'bifurcation\.off.gz',
-        'blippo\.pgf',
-        'blippok\.ttf',
-        'butterfly\.png',
-        'cookies\.txt',
-        'fewgl\.js',
-        'hesperia-nieve\.prop',
-        'horse\.off',
-        'horse\.pgf',
-        'image_not_loaded\.png',
-        'man\.off',
-        'man\.pgf',
-        'mark_cross\.png',
-        'materials\.json',
-        'sections\.json',
-        'splines\.pgf',
-        'supershape\.txt',
-        'teapot1\.off',
+        'benedict_6\\.jpg',
+        'bifurcation\\.off.gz',
+        'blippo\\.pgf',
+        'blippok\\.ttf',
+        'butterfly\\.png',
+        'cookies\\.txt',
+        'fewgl\\.js',
+        'hesperia-nieve\\.prop',
+        'horse\\.off',
+        'horse\\.pgf',
+        'image_not_loaded\\.png',
+        'man\\.off',
+        'man\\.pgf',
+        'mark_cross\\.png',
+        'materials\\.json',
+        'sections\\.json',
+        'splines\\.pgf',
+        'supershape\\.txt',
+        'teapot1\\.off',
         'template.py',
-        'world\.jpg',
-        'xtk_xdat\.gui\.js',
+        'world\\.jpg',
+        'xtk_xdat\\.gui\\.js',
         ],
 ) + listTree('pyformex/scripts',
-) + listTree('pyformex/glsl', ftypes='f', includefile=['.*\.c',],
-) + listTree('pyformex/fonts', includefile=['.*\.png',],
+) + listTree('pyformex/glsl', ftypes='f', includefile=['.*\\.c',],
+) + listTree('pyformex/fonts', includefile=['.*\\.png',],
 )
 
 # scripts to install extra programs
@@ -99,16 +99,16 @@ EXTRA_FILES = listTree(
     includefile=[
         'README',
         'Makefile',
-        '.*\.sh$',
-        '.*\.rst$',
-        '.*\.patch$',
-        '.*\.c$',
-        '.*\.cc$',
-        '.*\.h$',
-        '.*\.i$',
-        '.*\.py$',
-        '.*\.1$',
-        '.*\.pc$',
+        '.*\\.sh$',
+        '.*\\.rst$',
+        '.*\\.patch$',
+        '.*\\.c$',
+        '.*\\.cc$',
+        '.*\\.h$',
+        '.*\\.i$',
+        '.*\\.py$',
+        '.*\\.1$',
+        '.*\\.pc$',
         ],
     )
 
@@ -141,27 +141,27 @@ DIST_FILES = [
     listTree('pyformex',
              includedir=['gui','menus','plugins','opengl',
                           'fe','appsdir'],   # DO NOT ADD scripts HERE
-             includefile=['.*\.py$','pyformex(rc)?$','pyformex.conf$'],
+             includefile=['.*\\.py$','pyformex(rc)?$','pyformex.conf$'],
              excludefile=[],
              ) + \
     listTree('pyformex/freetype',
              includedir=['ft_enums'],
-             includefile=['.*\.py$'],
+             includefile=['.*\\.py$'],
              ) + \
     listTree('pyformex/icons', ftypes='f',
-             includefile=['README','.*\.xpm$','.*\.png$','.*\.gif$']
+             includefile=['README','.*\\.xpm$','.*\\.png$','.*\\.gif$']
              ) + \
     listTree('pyformex/lib',
-             includefile=['.*\.c$','.*\.py$','.*\.pyx$']
+             includefile=['.*\\.c$','.*\\.py$','.*\\.pyx$']
              ) + \
     listTree('pyformex/bin',
              excludefile=['.*~$'],
              ) + \
     listTree('pyformex/examples',
              excludedir=['Demos'],
-             excludefile=['.*\.pyc','.*~$',
+             excludefile=['.*\\.pyc','.*~$',
                            ],
-             includefile=['[_A-Z].*\.py$','apps.cat','README']
+             includefile=['[_A-Z].*\\.py$','apps.cat','README']
              ) + \
     DATA_FILES + \
     DOC_FILES + \
