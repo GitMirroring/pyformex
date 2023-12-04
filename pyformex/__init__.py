@@ -476,6 +476,11 @@ def debugon(topics):
         This is effectively the bool value of the binary AND of
         topics and options.debuglevel.
 
+    Note
+    ----
+    If you need to test that multiple flags are in options.debuglevel,
+    use ``debugon(flag1) & debugon(flag2)``
+
     Examples
     --------
     >>> options.debuglevel = DEBUG.INFO | DEBUG.OPENGL | DEBUG.GUI | DEBUG.MENU
@@ -485,32 +490,37 @@ def debugon(topics):
     False
     >>> debugon(DEBUG.WARNING & DEBUG.OPENGL | DEBUG.GUI)
     True
+    >>> debugon(DEBUG.OPENGL) & debugon(DEBUG.GUI)
+    True
+    >>> debugon(DEBUG.ALL)
+    True
     >>> options.debuglevel = DEBUG.NONE
+    >>> debugon(DEBUG.ALL)
+    False
     """
     return bool(options.debuglevel & topics)
 
 
+# Deprecated 2023-12-04
 def debug(s, level=DEBUG.ALL):
     """Print a debug message
 
-    Parameters
-    ----------
-    s: str
-        The message to be printed
-    level: DEBUG
-        The DEBUG level in which to print this message. Messages of a certain
-        level are only printed if the global variable pf.options.debuglevel
-        has the specified DEBUG flag set.
+    The use of::
+
+        pf.debug(message, debugflag)
+
+    is deprecated. Instead use::
+
+        if pf.debugon(debugflag):
+            print(message)
     """
+    from pyformex import utils
+    utils.warn(depr_debug, stacklevel=3)
     if debugon(level):
         print(f"{level}: {s}")
 
 
-def debugt(s, level):
-    """Print a debug message with timer"""
-    import time
-    debug(f"{time.time()}: {s}")
-
+depr_debug = debug.__doc__
 
 def verbosity(verbose):
     """Check that verbosity is equal or higher than given value"""

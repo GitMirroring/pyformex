@@ -314,10 +314,9 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
     pf.scriptName = name
     exitall = False
 
-    if pf.DEBUG.MEM in pf.options.debuglevel:
-        # use a test to avoid evaluation of memUsed
-        memu = utils.memUsed()
-        pf.debug(f"MemUsed = {memu}", pf.DEBUG.MEM)
+    if pf.debugon(pf.DEBUG.MEM):
+        memu0 = utils.memUsed()
+        print(f"MemUsed = {memu0}")
 
     if filename is None:
         filename = '<string>'
@@ -337,8 +336,8 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
             try:
                 atExit()
             except Exception:
-                pf.debug('Error while calling script exit function',
-                         pf.DEBUG.SCRIPT)
+                if pf.debugon(pf.DEBUG.SCRIPT):
+                    print('Error while calling script exit function')
 
         if pf.cfg['autoglobals']:
             if pf.GUI and pf.GUI.console:
@@ -348,13 +347,13 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
         if pf.GUI:
             pf.GUI.stopRun()
 
-    if pf.DEBUG.MEM in pf.options.debuglevel:
-        # use a test to avoid evaluation of memUsed
-        pf.debug(f"MemUsed = {utils.memUsed()}", pf.DEBUG.MEM)
-        pf.debug(f"Diff MemUsed = {utils.memUsed()-memu}; ", pf.DEBUG.MEM)
+    if pf.debugon(pf.DEBUG.MEM):
+        memu1 = utils.memUsed()
+        print(f"MemUsed = {memu1} (diff= {memu1-memu0})")
 
     if exitall:
-        pf.debug("Calling quit() from playScript", pf.DEBUG.SCRIPT)
+        if pf.debugon(pf.DEBUG.SCRIPT):
+            print("Calling quit() from playScript")
         quit()
 
     return 0
@@ -387,7 +386,8 @@ def runScript(fn, argv=[]):
         pf.GUI.console.write(msg+'\n', color='red')
     else:
         print(msg)
-    pf.debug(f"  Executing with arguments: {argv}", pf.DEBUG.SCRIPT)
+    if pf.debugon(pf.DEBUG.SCRIPT):
+        print(f"  Executing with arguments: {argv}")
     encoding = None
 
     with _script_timer:
@@ -397,11 +397,13 @@ def runScript(fn, argv=[]):
         pf.GUI.console.write(msg+'\n', color='red')
     else:
         print(msg)
-    pf.debug(f"  Arguments left after execution: {argv}", pf.DEBUG.SCRIPT)
+    if pf.debugon(pf.DEBUG.SCRIPT):
+        print(f"  Arguments left after execution: {argv}")
     return res
 
 
-def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
+def runApp(appname, argv=[], refresh=False, lock=True,    # noqa: C901
+           check=True, wait=False):
     """Run a pyFormex application.
 
     A pyFormex application is a Python module that can be loaded in
@@ -439,7 +441,8 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
     runScript: run a pyFormex script
     runAny: run a pyFormex script or app
     """
-    pf.debug(f"runApp '{appname}'", pf.DEBUG.APPS)
+    if pf.debugon(pf.DEBUG.APPS):
+        print(f"runApp '{appname}'")
     global exitrequested
     if check:
         while len(pf.scriptlock) > 0:
@@ -501,7 +504,8 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
         pf.GUI.console.write(msg+'\n', color='green')
     else:
         print(msg)
-    pf.debug(f"  Passing arguments: {argv}", pf.DEBUG.SCRIPT)
+    if pf.debugon(pf.DEBUG.SCRIPT):
+        print(f"  Passing arguments: {argv}")
     app._argv_ = argv
     try:
         try:
@@ -523,7 +527,8 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
             scriptRelease('__auto/app__')  # release the lock
         if pf.GUI:
             pf.GUI.stopRun()
-    pf.debug(f"  Arguments left after execution: {argv}", pf.DEBUG.SCRIPT)
+    if pf.debugon(pf.DEBUG.SCRIPT):
+        print(f"  Arguments left after execution: {argv}")
     msg = f"Finished {appname} in {_script_timer.mem:.6f} seconds"
     if pf.GUI:
         pf.GUI.console.write(msg+'\n', color='green')
@@ -631,12 +636,14 @@ def scriptLock(id):
     elif id == '__auto/app__':
         pf.scriptMode = 'app'
 
-    pf.debug(f"Setting script lock {id}", pf.DEBUG.SCRIPT)
+    if pf.debugon(pf.DEBUG.SCRIPT):
+        print(f"Setting script lock {id}")
     pf.scriptlock |= {id}
 
 
 def scriptRelease(id):
-    pf.debug(f"Releasing script lock {id}", pf.DEBUG.SCRIPT)
+    if pf.debugon(pf.DEBUG.SCRIPT):
+        print(f"Releasing script lock {id}")
     pf.scriptlock -= {id}
     pf.scriptMode = None
 
@@ -661,7 +668,8 @@ def breakpt(msg=None):
 
 
 def raiseExit():
-    pf.debug("RAISING SystemExit", pf.DEBUG.SCRIPT)
+    if pf.debugon(pf.DEBUG.SCRIPT):
+        print("RAISING SystemExit")
     if pf.GUI:
         pf.GUI.drawlock.release()
     raise _Exit("EXIT REQUESTED FROM SCRIPT")
@@ -697,7 +705,8 @@ def quit():
     directly, but results from an exit(True) call.
     """
     if pf.app and pf.app_started:  # quit the QT app
-        pf.debug("draw.exit called while no script running", pf.DEBUG.SCRIPT)
+        if pf.debugon(pf.DEBUG.SCRIPT):
+            print("draw.exit called while no script running")
         pf.app.quit()  # closes the GUI and exits pyformex
     else:  # the QT app didn't even start
         sys.exit(0)  # use Python to exit pyformex
@@ -712,7 +721,8 @@ def processArgs(args):
     """
     res = 0
     while len(args) > 0:
-        pf.debug(f"Remaining args: {args}", pf.DEBUG.SCRIPT)
+        if pf.debugon(pf.DEBUG.SCRIPT):
+            print(f"Remaining args: {args}")
         fn = args.pop(0)
         if fn == '-c':
             # next arg is a script
@@ -742,15 +752,17 @@ def setPrefs(res, save=False):
     If save is True, the changes will be stored to the user's
     configuration file.
     """
-    pf.debug(f"Accepted settings:\n{res}", pf.DEBUG.CONFIG)
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print(f"Accepted settings:\n{res}")
     for k in res:
         pf.cfg[k] = res[k]
         if save and pf.prefcfg[k] != pf.cfg[k]:
             pf.prefcfg[k] = pf.cfg[k]
 
-    pf.debug(f"New settings:\n{pf.cfg}", pf.DEBUG.CONFIG)
-    if save:
-        pf.debug(f"New preferences:\n{pf.prefcfg}", pf.DEBUG.CONFIG)
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print(f"New settings:\n{pf.cfg}")
+        if save:
+            print(f"New preferences:\n{pf.prefcfg}")
 
 
 ########################## print information ################################
@@ -892,7 +904,8 @@ def startGui():
     a Python shell.
     """
     if pf.GUI is None:
-        pf.debug("Starting the pyFormex GUI", pf.DEBUG.GUI)
+        if pf.debugon(pf.DEBUG.GUI):
+            print("Starting the pyFormex GUI")
         from pyformex.gui import guimain
         guimain.createGUI()
     if pf.GUI:

@@ -100,34 +100,43 @@ def loadUserConfig():  # noqa: C901
         userprefs = [pf.cfg['userprefs']]
 
     # Use last one to save preferences
-    pf.debug(f"System Preference Files: {sysprefs}", pf.DEBUG.CONFIG)
-    pf.debug(f"User Preference Files: {userprefs}", pf.DEBUG.CONFIG)
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print(f"System Preference Files: {sysprefs}")
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print(f"User Preference Files: {userprefs}")
     pf.preffile = Path.resolve(userprefs.pop())
 
     # Read sysprefs as reference
     for f in sysprefs:
-        pf.debug(f"Reading config file {f}", pf.DEBUG.CONFIG)
+        if pf.debugon(pf.DEBUG.CONFIG):
+            print(f"Reading config file {f}")
         pf.cfg.load(f)
 
     # Set this as reference config
     pf.refcfg = pf.cfg
-    pf.debug("=" * 60, pf.DEBUG.CONFIG)
-    pf.debug(f"RefConfig: {pf.refcfg}", pf.DEBUG.CONFIG)
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print("=" * 60)
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print(f"RefConfig: {pf.refcfg}")
     pf.cfg = Config(default=pf.refcfg)
 
     # Read userprefs as reference
     for f in userprefs:
         if f.exists():
-            pf.debug(f"Reading config file {f}", pf.DEBUG.CONFIG)
+            if pf.debugon(pf.DEBUG.CONFIG):
+                print(f"Reading config file {f}")
             pf.cfg.load(f)
         else:
-            pf.debug(f"Skip non-existing config file {f}", pf.DEBUG.CONFIG)
+            if pf.debugon(pf.DEBUG.CONFIG):
+                print(f"Skip non-existing config file {f}")
     if pf.preffile.exists():
-        pf.debug(f"Reading config file {pf.preffile}", pf.DEBUG.CONFIG)
+        if pf.debugon(pf.DEBUG.CONFIG):
+            print(f"Reading config file {pf.preffile}")
         pf.cfg.load(pf.preffile)
     else:
         # Create the config file
-        pf.debug(f"Creating config file {pf.preffile}", pf.DEBUG.CONFIG)
+        if pf.debugon(pf.DEBUG.CONFIG):
+            print(f"Creating config file {pf.preffile}")
         try:
             Path.mkdir(pf.preffile.parent, parents=True, exist_ok=True)
             pf.preffile.touch()
@@ -139,8 +148,10 @@ def loadUserConfig():  # noqa: C901
 
     # Set this as preferences config
     pf.prefcfg = pf.cfg
-    pf.debug("=" * 60, pf.DEBUG.CONFIG)
-    pf.debug(f"Config: {pf.prefcfg}", pf.DEBUG.CONFIG)
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print("=" * 60)
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print(f"Config: {pf.prefcfg}")
     pf.cfg = Config(default=pf.prefcfg)
 
     # Fix incompatible changes in configuration
@@ -181,7 +192,7 @@ def _sanitize_warnings_filters(c):
     return c
 
 
-def _sanitize_config(cfg):
+def _sanitize_config(cfg):    # noqa: C901
     """Apply incompatible changes in the configuration
 
     cfg is the user configuration that is to be saved.
@@ -191,7 +202,8 @@ def _sanitize_config(cfg):
     # Warning filters
     if 'warnings' in cfg and 'filters' in cfg['warnings']:
         # We need to check if the cfg really owns the setting
-        pf.debug('Sanitizing settings', pf.DEBUG.CONFIG)
+        if pf.debugon(pf.DEBUG.CONFIG):
+            print('Sanitizing settings')
         c = _sanitize_warnings_filters(cfg['warnings/filters'])
         cfg['warnings/filters'] = c
 
@@ -276,7 +288,8 @@ def savePreferences():
     creating that file.
     If ``pyformex.preffile`` is None, preferences are not saved.
     """
-    pf.debug(f"savePreferences to: {pf.preffile}", pf.DEBUG.CONFIG)
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print(f"savePreferences to: {pf.preffile}")
     if pf.preffile is None:
         return
 
@@ -294,17 +307,21 @@ def savePreferences():
     del pf.prefcfg['render/light2']
     del pf.prefcfg['render/light3']
 
-    pf.debug("=" * 60, pf.DEBUG.CONFIG)
-    pf.debug(f"!!!Saving config:\n{pf.prefcfg}", pf.DEBUG.CONFIG)
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print("=" * 60)
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print(f"!!!Saving config:\n{pf.prefcfg}")
 
     try:
-        pf.debug(f"Saving preferences to file {pf.preffile}", pf.DEBUG.CONFIG)
+        if pf.debugon(pf.DEBUG.CONFIG):
+            print(f"Saving preferences to file {pf.preffile}")
         pf.prefcfg.write(pf.preffile)
         res = "Saved"
     except Exception:
         res = "Could not save"
         raise
-    pf.debug(f"{res} preferences to file {pf.preffile}", pf.DEBUG.CONFIG)
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print(f"{res} preferences to file {pf.preffile}")
     return res == "Saved"
 
 
@@ -360,8 +377,9 @@ def override_config(option, setting, delete=True):
     """
     value = getattr(pf.options, option)
     if value is not None and value != pf.cfg[setting]:
-        pf.debug(f"Override config value '{setting}={pf.cfg[setting]}"
-                 f" with value '{value}'", pf.DEBUG.CONFIG)
+        if pf.debugon(pf.DEBUG.CONFIG):
+            print(f"Override config value '{setting}={pf.cfg[setting]}"
+                  f" with value '{value}'")
         pf.cfg[setting] = value
     if delete:
         delattr(pf.options, option)  # avoid abuse
@@ -571,7 +589,8 @@ def run(args=[]):  # noqa: C901
         sys.path.extend(pf.cfg['syspath'])
 
     # Set application paths
-    pf.debug("Loading AppDirs", pf.DEBUG.INFO)
+    if pf.debugon(pf.DEBUG.INFO):
+        print("Loading AppDirs")
     from pyformex import apps
     apps.setAppDirs()
 
@@ -615,9 +634,8 @@ def run(args=[]):  # noqa: C901
         for msg in pf.startup_warnings:
             utils.warn(msg)
 
-        if pf.DEBUG.DETECT in pf.options.debuglevel:
-            # NOTE: inside an if to avoid computing the report when not printed
-            pf.debug(software.reportSoftware(), pf.DEBUG.DETECT)
+        if pf.debugon(pf.DEBUG.DETECT):
+            print(software.reportSoftware())
 
         #
         # Qt may have changed the locale.
@@ -643,7 +661,8 @@ def run(args=[]):  # noqa: C901
         # remaining args are interpreted as scripts/apps and their parameters
         res = 0
         if args:
-            pf.debug(f"Remaining args: {args}", pf.DEBUG.INFO)
+            if pf.debugon(pf.DEBUG.INFO):
+                print(f"Remaining args: {args}")
             from pyformex.script import processArgs
             res = processArgs(args)
 
@@ -661,7 +680,8 @@ def run(args=[]):  # noqa: C901
             pf.GUI = pf.app = None
             # TODO: this should be moved to onExit functions
             # Save the preferences that have changed
-            pf.debug("Saving preferences", pf.DEBUG.INFO)
+            if pf.debugon(pf.DEBUG.INFO):
+                print("Saving preferences")
             if not savePreferences():
                 print("!!! Preferences could not be saved !!!")
 
@@ -675,11 +695,13 @@ def run(args=[]):  # noqa: C901
         shell.interact()
 
     # Exit
-    pf.debug("Running (nongui) exit functions", pf.DEBUG.INFO)
+    if pf.debugon(pf.DEBUG.INFO):
+        print("Running (nongui) exit functions")
     for func in pf.on_exit:
         func()
     # pf.logger.info(f"{pf.fullVersion()} exit with status {res}")
-    pf.debug(f"Exiting main with code {res}", pf.DEBUG.INFO)
+    if pf.debugon(pf.DEBUG.INFO):
+        print(f"Exiting main with code {res}")
     return res
 
 # End

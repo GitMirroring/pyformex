@@ -38,11 +38,18 @@ accelerated = []
 
 
 def checkVersion(module):
-    pf.debug("Succesfully loaded the pyFormex compiled module %s" % module.__name__, pf.DEBUG.LIB)
-    pf.debug("  Module version is %s" % module.__version__, pf.DEBUG.LIB)
+    if pf.debugon(pf.DEBUG.LIB):
+        print("Succesfully loaded the pyFormex compiled module %s" % module.__name__)
+        print("  Module version is %s" % module.__version__)
     if not module.__version__ == pf.__version__:
         target = 'lib3'
-        raise RuntimeError("Incorrect acceleration module version (have %s, required %s)\nIf you are running pyFormex directly from sources, this might mean you have to run 'make %s' in the top directory of your pyFormex source tree.\nElse, this probably means pyFormex was not correctly installed." % (module.__version__, pf.__version__, target))
+        raise RuntimeError(
+            f"Incorrect acceleration module version (have {module.__version__},"
+            f" required {pf.__version__}).\nIf you are running pyFormex"
+            "directly from sources, this might mean you have to run"
+            f" 'make {target}' in the top directory of your pyFormex source"
+            " tree.\nElse, this probably means pyFormex was not correctly"
+            "installed.")
     accelerated.append(module)
 
 
@@ -60,29 +67,35 @@ if accelerate:
         from pyformex.lib import misc_c as misc
         checkVersion(misc)
     except ImportError:
-        pf.debug("Error while loading the pyFormex compiled misc library", pf.DEBUG.LIB)
+        if pf.debugon(pf.DEBUG.LIB):
+            print("Error while loading the pyFormex compiled misc library")
 
     try:
         from pyformex.lib import nurbs_c as nurbs
         checkVersion(nurbs)
     except ImportError:
-        pf.debug("Error while loading the pyFormex compiled nurbs library", pf.DEBUG.LIB)
+        if pf.debugon(pf.DEBUG.LIB):
+            print("Error while loading the pyFormex compiled nurbs library")
 
 # Load Python libraries if acceleration libraries failed
 
 if misc is None:
-    pf.debug("Using the (slower) Python misc functions", pf.DEBUG.LIB)
+    if pf.debugon(pf.DEBUG.LIB):
+        print("Using the (slower) Python misc functions")
     from pyformex.lib import misc_e as misc
 
 if nurbs is None:
-    pf.debug("Using the (slower) Python nurbs functions", pf.DEBUG.LIB)
+    if pf.debugon(pf.DEBUG.LIB):
+        print("Using the (slower) Python nurbs functions")
     from pyformex.lib import nurbs_e as nurbs
 
-pf.debug("Accelerated: %s" % accelerated, pf.DEBUG.LIB|pf.DEBUG.INFO)
-pf.debug(misc, pf.DEBUG.LIB)
-pf.debug(nurbs, pf.DEBUG.LIB)
+if pf.debugon(pf.DEBUG.LIB | pf.DEBUG.INFO):
+    print("Accelerated: %s" % accelerated)
+if pf.debugon(pf.DEBUG.LIB):
+    print(misc)
+    print(nurbs)
 
 # make sure we could at least import one version
-assert(misc is not None)
+assert misc is not None
 
 # End

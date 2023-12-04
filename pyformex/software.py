@@ -296,12 +296,13 @@ class Software():
         reuse. Thus subsequent tests will not try to re-detect.
         """
         if version:
-            pf.debug(f"Congratulations! You have {self.name} ({version})",
-                     pf.DEBUG.DETECT)
+            if pf.debugon(pf.DEBUG.DETECT):
+                print(f"Congratulations! You have {self.name} ({version})")
         else:
             if not fatal:
-                pf.debug(f"ALAS! I could not find {self.__class__.__name__} "
-                         f"'{self.name}' on your system", pf.DEBUG.DETECT)
+                if pf.debugon(pf.DEBUG.DETECT):
+                    print(f"ALAS! I could not find {self.__class__.__name__} "
+                          f"'{self.name}' on your system")
             if fatal:
                 raise pf.RequirementsError(
                     f"""\
@@ -541,14 +542,16 @@ class Module(Software):
         reuse. Thus subsequent tests will not try to re-detect.
         """
         try:
-            pf.debug(self.name, pf.DEBUG.DETECT)
+            if pf.debugon(pf.DEBUG.DETECT):
+                print(f"{self.name=}")
             if self.incompatible:
                 if any([m in sys.modules for m in self.incompatible]):
                     raise ImportError(
                         f"Module {self.name} is incompatible with"
                         f" {self.incompatible}")
             m = importlib.import_module(self.name)
-            pf.debug(m, pf.DEBUG.DETECT)
+            if pf.debugon(pf.DEBUG.DETECT):
+                print(m)
             if isinstance(self.attr, str):
                 # simple attribute in loaded module
                 ver = (self.attr,)
@@ -556,11 +559,13 @@ class Module(Software):
                 # tuple of subsequent attributes, first is module name
                 if self.attr[0]:
                     m = importlib.import_module(self.attr[0])
-                    pf.debug(m, pf.DEBUG.DETECT)
+                    if pf.debugon(pf.DEBUG.DETECT):
+                        print(m)
                 ver = self.attr[1:]
             for a in ver:
                 m = getattr(m, a)
-                pf.debug(m, pf.DEBUG.DETECT)
+                if pf.debugon(pf.DEBUG.DETECT):
+                    print(m)
         except Exception as e:
             # failure: unexisting or unregistered modules
             if fatal:
@@ -595,11 +600,15 @@ Module('pydicom')
 Module('pyopengl', modname='OpenGL')
 Module('pyqt5', modname='PyQt5.QtCore',
        attr='PYQT_VERSION_STR',
-       incompatible=('PySide2',))
+       incompatible=('PyQt6', 'PySide2', 'PySide6'))
 Module('pyqt5gl', modname='PyQt5.QtOpenGL',
        attr=('PyQt5.QtCore', 'PYQT_VERSION_STR'),
-       incompatible=('PySide2',))
-Module('pyside2', modname='PySide2', incompatible=('PyQt5',))
+       incompatible=('PyQt6', 'PySide2', 'PySide6'))
+Module('pyqt6', modname='PyQt6.QtCore',
+       attr='PYQT_VERSION_STR',
+       incompatible=('PyQt5', 'PySide2', 'PySide6'))
+Module('pyside2', modname='PySide2', incompatible=('PyQt5', 'PyQt6', 'PySide6'))
+Module('pyside6', modname='PySide6', incompatible=('PyQt5', 'PyQt6', 'PySide2'))
 Module('scipy')
 Module('sphinx')
 Module('vtk', attr='VTK_VERSION')
@@ -676,11 +685,12 @@ class External(Software):
         As a side effect, the detected version string is stored for later
         reuse. Thus subsequent tests will not try to re-detect.
         """
-        pf.debug(f"Check {self.name}\n{self.command}", pf.DEBUG.DETECT)
+        if pf.debugon(pf.DEBUG.DETECT):
+            print(f"Check {self.name}\n{self.command}")
         P = process.run(self.command)
-        pf.debug(f"returncode: {P.returncode}\n"
-                 f"stdout:\n{P.stdout}\nstderr:\n{P.stderr}",
-                 pf.DEBUG.DETECT)
+        if pf.debugon(pf.DEBUG.DETECT):
+            print(f"returncode: {P.returncode}\n"
+                  f"stdout:\n{P.stdout}\nstderr:\n{P.stderr}")
         version = ''
         # Some programs write their version to stderr, others to stdout
         # So we have to try both

@@ -162,7 +162,8 @@ class GeometryFile():
         if mode not in ['rb', 'wb', 'ab']:
             raise ValueError(f"Invalid file  open mode {mode} ")
 
-        pf.debug(f"Opening PGF file {filename} in {mode} mode", pf.DEBUG.PGF)
+        if pf.debugon(pf.DEBUG.PGF):
+            print(f"Opening PGF file {filename} in {mode} mode")
         self.file = utils.File(filename, mode, compr, level, delete_temp)
         self._autoname = None
 
@@ -702,7 +703,8 @@ class GeometryFile():
         if s is None:
             s = self.readline()
 
-        pf.debug(f"PGF header line: {s}", pf.DEBUG.PGF)
+        if pf.debugon(pf.DEBUG.PGF):
+            print("PGF header line:", s)
         pos = s.rfind(')')
         s = s[pos+1:].strip()
         kargs = self.decode(s)
@@ -731,7 +733,8 @@ class GeometryFile():
 
         If an object was successfully read, it is set in self.geometry
         """
-        pf.debug(f"Reading object of type {objtype}", pf.DEBUG.INFO)
+        if pf.debugon(pf.DEBUG.INFO):
+            print("Reading object of type", objtype)
         self.geometry = None
 
         if objtype == 'Formex':
@@ -985,17 +988,20 @@ class GeometryFile():
 
             try:
                 exec(s[1:].strip())
-                # pf.debug(f"READ COLOR: {str(color)}",pf.DEBUG.INFO)
+                # if pf.debugon(pf.DEBUG.INFO):
+                #     print("READ COLOR:" str(color))
             except Exception:
                 nelems = ncoords = None
 
             if nelems is None and ncoords is None:
                 # For historical reasons, this is a certain way to test
                 # that no geom data block is following
-                pf.debug(f"SKIPPING {s}", pf.DEBUG.LEGACY)
+                if pf.debugon(pf.DEBUG.LEGACY):
+                    print("SKIPPING", s)
                 continue  # not a legal header: skip
 
-            pf.debug(f"Reading object of type {objtype}", pf.DEBUG.INFO)
+            if pf.debugon(pf.DEBUG.INFO):
+                print("Reading object of type", objtype)
 
             # OK, we have a legal header, try to read data
             if objtype == 'Formex':

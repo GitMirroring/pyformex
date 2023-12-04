@@ -92,6 +92,8 @@ class PluginMenu():
 
     def load(self):
         """Load the plugin menu"""
+        if pf.debugon(pf.DEBUG.PLUGIN):
+            print("  Loading plugin menu:", self.fullname)
         importlib.import_module(self.fullname)
         module = self.module = sys.modules.get(self.fullname, None)
         if isinstance(module, ModuleType) and hasattr(module, 'create_menu'):
@@ -117,6 +119,8 @@ class PluginMenu():
 
     def close(self):
         """Close the menu."""
+        if pf.debugon(pf.DEBUG.PLUGIN):
+            print("  Closing plugin menu:", self.name)
         pf.GUI.menu.removeItem(self.name)
 
     def reload(self):
@@ -172,14 +176,14 @@ def loadConfiguredPlugins(ok_plugins=None):
     """
     if ok_plugins is None:
         ok_plugins = pf.cfg['gui/pluginmenus']
-        pf.debug("Configured plugins: %s" % ok_plugins, pf.DEBUG.PLUGIN)
+        if pf.debugon(pf.DEBUG.PLUGIN):
+            print("Configured plugins:", ok_plugins)
     for p in PluginMenu._register_.values():
-        pf.debug(f"Plugin menu: {p.name}", pf.DEBUG.PLUGIN)
+        if pf.debugon(pf.DEBUG.PLUGIN):
+            print("Plugin menu:", p.name)
         if p.name in ok_plugins:
-            pf.debug("  Loading plugin menu: %s" % p, pf.DEBUG.PLUGIN)
             p.load()
         else:
-            pf.debug("  Closing plugin menu: %s" % p, pf.DEBUG.PLUGIN)
             p.close()
 
 

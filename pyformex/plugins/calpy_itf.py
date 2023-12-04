@@ -58,17 +58,20 @@ def detect(trypaths=None):
         P = utils.command('calpy3 --whereami')
         if not P.returncode:
             path = P.stdout.splitlines()[0]
-            pf.debug("I found calpy in %s" % path)
+            if pf.debugon(pf.DEBUG.DETECT):
+                print("I found calpy in", path)
     if not path:
         if trypaths is None:
             trypaths = ['/usr/local/lib', '/usr/local']
         for p in trypaths:
             path = path(p) / 'calpy-%s' % calpy
             if path.exists():
-                pf.debug('path exists: %s' % path)
+                if pf.debugon(pf.DEBUG.DETECT):
+                    print("path exists:", path)
                 break
             else:
-                pf.debug('path does not exist: %s' % path)
+                if pf.debugon(pf.DEBUG.DETECT):
+                    print("path does not exist:", path)
                 path = ''
     if path:
         # path += '/calpy'
@@ -105,7 +108,8 @@ def check(trypaths=None):
 if __name__ == '__main__':
     print(__doc__)
 else:
-    pf.debug("Loading plugin %s" % __file__)
+    if pf.debugon(pf.DEBUG.PLUGIN):
+        print("Loading plugin %s", __file__)
 
     if check():
 

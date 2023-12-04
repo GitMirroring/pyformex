@@ -74,7 +74,8 @@ def configure():
                 hosts.append(res['_addhost_'])
             res['jobs/hosts'] = sorted(hosts)
             res['jobs/host'] = res['_addhost_']
-        pf.debug(res)
+        # if pf.debugon(pf.DEBUG.):
+        #     print(res)
         updateSettings(res)
 
     def acceptAndSave():

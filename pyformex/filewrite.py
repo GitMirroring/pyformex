@@ -111,8 +111,9 @@ def writePGF(filename, objects, sep=' ', mode='w', shortlines=False,
     >>> f.remove()
     """
     from pyformex import geomfile
-    pf.debug(f"WriteGeomFile filename{filename}; sep='{sep}'; "
-             f"shortlines={shortlines}; kargs={kargs}", pf.DEBUG.PGF)
+    if pf.debugon(pf.DEBUG.PGF):
+        print(f"WriteGeomFile filename{filename}; sep='{sep}'; "
+              f"shortlines={shortlines}; kargs={kargs}")
     filename = Path(filename)
     pf.verbose(1, f"Write PGF file {filename.absolute()}")
     f = geomfile.GeometryFile(filename, mode, sep=sep, **kargs)

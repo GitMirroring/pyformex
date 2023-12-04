@@ -86,7 +86,6 @@ geometry = 'All Geometry files (*.gts *.inp *.neu *.obj *.off *.pgf *.ply *.pzf 
 import os
 import re
 import tempfile
-import time
 import random
 import types
 import warnings
@@ -270,8 +269,9 @@ def filterWarning(message, module='', category='U', action='i', save=False):
         message = message + '$'
     c, category = warningCategory(category)
     a, action = warningAction(action)
-    pf.debug(f"Warning filter: {action} {category.__name__} '{message}' "
-             f"from module '{module}'", pf.DEBUG.WARNING)
+    if pf.debugon(pf.DEBUG.WARNING):
+        print(f"Warning filter: {action} {category.__name__} '{message}' "
+              f"from module '{module}'")
     warnings.filterwarnings(action, message, category, module)
 
     if save:
@@ -280,8 +280,8 @@ def filterWarning(message, module='', category='U', action='i', save=False):
         if action != 'i':
             newfilter = (*newfilter, a)
         filters.add(newfilter)
-        pf.debug(f"Saved warning filters: {pf.prefcfg['warnings/filters']}",
-                 pf.DEBUG.WARNING)
+        if pf.debugon(pf.DEBUG.WARNING):
+            print("Saved warning filters:", pf.prefcfg['warnings/filters'])
 
 
 _saved_warnings = None
@@ -294,10 +294,8 @@ def resetWarningFilters():
     """
     if pf.cfg['warnings/reset']:
         warnings.resetwarnings()
-    pf.debug(
-        f"Current warning filters: {pf.cfg['warnings/filters']}",
-        pf.DEBUG.WARNING
-    )
+    if pf.debugon(pf.DEBUG.WARNING):
+        print("Current warning filters:", pf.cfg['warnings/filters'])
     # We always add the refcfg filters, to avoid having to store them
     a = set(pf.prefcfg['warnings/filters'])
     b = set(pf.refcfg['warnings/filters'])
@@ -305,10 +303,8 @@ def resetWarningFilters():
         try:
             filterWarning(*w)
         except Exception:
-            pf.debug(
-                f"Error while processing warning filter: {w}",
-                pf.DEBUG.WARNING
-            )
+            if pf.debugon(pf.DEBUG.WARNING):
+                print("Error while processing warning filter:", w)
 
 
 def warn(message, level=UserWarning, stacklevel=2, uplevel=0, data=None):
@@ -317,10 +313,6 @@ def warn(message, level=UserWarning, stacklevel=2, uplevel=0, data=None):
         from pyformex import messages
         messages._message_data = data
         warnings.warn(message, level, stacklevel+uplevel)
-
-
-def deprec(message, stacklevel=4, data=None):
-    warn(message, level=FutureWarning, stacklevel=stacklevel, data=data)
 
 
 def warning(message, level=UserWarning, stacklevel=3):
@@ -353,9 +345,11 @@ def warning(message, level=UserWarning, stacklevel=3):
 
     return decorator
 
+deprecated = warning
 
-def deprecated(message, stacklevel=4):
-    """Decorator to deprecate a function
+
+def deprecated_in_future(message, stacklevel=4):
+    """Decorator to warn that a function may be deprecated in future.
 
     This is like :func:`warning`, but the level is set to FutureWarning.
     """
@@ -373,16 +367,6 @@ def deprecated_by(old, new, stacklevel=4):
     """
     return deprecated(f"{old} is deprecated: use {new} instead",
                       stacklevel=stacklevel)
-
-
-def deprecated_future():
-    """Decorator to warn that a function may be deprecated in future.
-
-    See also: :func:`deprecated`.
-    """
-    return deprecated("This functionality is deprecated and will probably "
-                      "be removed in future, unless you explain to the "
-                      "developers why they should retain it.")
 
 
 ##########################################################################
@@ -488,7 +472,8 @@ def killProcesses(pids, signal=15):
         try:
             os.kill(pid, signal)
         except Exception:
-            pf.debug(f"Error in killing of process {pid}", pf.DEBUG.INFO)
+            if pf.debugon(pf.DEBUG.INFO):
+                print("Error in killing of process", pid)
 
 
 # NOT USED.

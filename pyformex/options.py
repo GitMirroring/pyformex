@@ -490,8 +490,8 @@ def parseOptions(args):
               "Do pyformex --help for help on options.\n")
         return False
 
-    pf.debug("Done parsing options")
-    pf.debug(f"Options:{pf.options}", pf.DEBUG.ALL)
+    if pf.debugon(pf.DEBUG.ALL):  # if any debug flag on
+        print("Done parsing options:", pf.options)
     return True
 
 

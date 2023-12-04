@@ -416,7 +416,7 @@ class Timings(dict):
         """
         if tags:
             timings = (t for t in (self.get(tag, None) for tag in tags)
-                      if t is not None)
+                       if t is not None)
         else:
             timings = self
         return '\n  '.join(['Timings report'] + [str(self[t]) for t in timings])

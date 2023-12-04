@@ -99,7 +99,8 @@ class AppDir():
             self.name = self.pkg.capitalize()
         else:
             self.name = name
-        pf.debug(f"Created {self}", pf.DEBUG.APPS)
+        if pf.debugon(pf.DEBUG.APPS):
+            print("Created", self)
 
     def __repr__(self):
         return f"AppDir {self.name} at {self.path} ({self.pkg})"
@@ -122,9 +123,11 @@ def setAppDirs():
             pf.appdirs.append(AppDir(p[1], p[0]))
         except Exception:
             # Silently skip invalid paths
-            pf.debug(f"Invalid appdir path: {p}", pf.DEBUG.CONFIG)
+            if pf.debugon(pf.DEBUG.CONFIG):
+                print("Invalid appdir path:", p)
     for p in pf.appdirs:
-        pf.debug(str(p), pf.DEBUG.CONFIG)
+        if pf.debugon(pf.DEBUG.CONFIG):
+            print(p)
 
 
 def checkAppdir(d):
@@ -183,7 +186,8 @@ def load(appname, refresh=False, strict=False):
     global _traceback
     if not appname:
         raise RuntimeError("No appname specified!")
-    pf.debug(f"Loading {appname} with refresh={refresh}", pf.DEBUG.APPS)
+    if pf.debugon(pf.DEBUG.APPS):
+        print(f"Loading {appname} with refresh={refresh}")
     # pf.logger.info(f"Loading application {appname}")
     try:
         _traceback = ''
@@ -229,7 +233,8 @@ def unload(appname):
         app = sys.modules[name]
         refcnt = sys.getrefcount(app)
         if refcnt == 4:
-            pf.debug(f"Unloading {name}", pf.DEBUG.APPS)
+            if pf.debugon(pf.DEBUG.APPS):
+                print("Unloading", name)
             del globals()[appname]
             del sys.modules[name]
             del app
@@ -279,24 +284,26 @@ def detect(appdir):
     >>> 'RunAll' in detect(pf.cfg.appsdir)
     True
     """
-    pf.debug(f"Detect apps in {appdir}", pf.DEBUG.APPS)
+    if pf.debugon(pf.DEBUG.APPS):
+        print("Detect apps in", appdir)
     # Detect, but do not load!!!!
     # because we are using this on import (before some applications can load)
     appdir = Path(appdir)
     appsdirfile = appdir / '.apps.dir'
     if appsdirfile.exists():
-        pf.debug(f"Detect apps: read {appsdirfile}", pf.DEBUG.APPS)
+        if pf.debugon(pf.DEBUG.APPS):
+            print("Detect apps: read", appsdirfile)
         with appsdirfile.open('r') as fil:
             apps = fil.readlines()
             return [a.strip('\n').strip() for a in apps]
     else:
-        pf.debug(f"Detect apps: scan {appdir}", pf.DEBUG.APPS)
-
-        files = appdir.listTree(
-            maxdepth=0, includefile=[r'.*[.]py$'])
+        if pf.debugon(pf.DEBUG.APPS):
+            print("Detect apps: scan", appdir)
+        files = appdir.listTree(maxdepth=0, includefile=[r'.*[.]py$'])
         apps = [f.stem for f in files if f.stem[0] not in '._']
         apps = sorted(apps)
-        pf.debug(f"{apps}", pf.DEBUG.APPS)
+        if pf.debugon(pf.DEBUG.APPS):
+            print(f"{apps=}")
         return apps
 
 

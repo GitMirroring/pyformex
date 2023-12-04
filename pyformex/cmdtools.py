@@ -319,7 +319,8 @@ def run_doctest(modules):
             todo.remove(m)
 
 
-    pf.debug(f"Final list of modules to test: {todo}", pf.DEBUG.DOCTEST)
+    if pf.debugon(pf.DEBUG.DOCTEST):
+        print("Final list of modules to test:", todo)
     # Now perform the tests
     FAILED, failed, attempted = 0, 0, 0
     os.chdir(work_dir)
@@ -369,7 +370,8 @@ def doctest_module(module):
         warnings.filterwarnings("default", category=DeprecationWarning)
         warnings.filterwarnings("default", category=PendingDeprecationWarning)
 
-        pf.debug(f"Running doctests on {mod}", pf.DEBUG.DOCTEST)
+        if pf.debugon(pf.DEBUG.DOCTEST):
+            print("Running doctests on", mod)
         with numpy.printoptions(**printoptions):
             return doctest.testmod(
                 mod, optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)

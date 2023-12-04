@@ -64,21 +64,25 @@ class_relocations = {
 
 def find_class(module, name):
     """Find a class whose name or module has changed"""
-    pf.debug(f"I want to import {name} from {module}", pf.DEBUG.PROJECT)
+    if pf.debugon(pf.DEBUG.PROJECT):
+        print(f"I want to import {name} from {module}")
     clas = f"{module}.{name}"
-    pf.debug(f"Object is {clas}", pf.DEBUG.PROJECT)
+    if pf.debugon(pf.DEBUG.PROJECT):
+        print("Object is", clas)
     if clas in class_relocations:
         module = class_relocations[clas]
         lastdot = module.rfind('.')
         module, name = module[:lastdot], module[lastdot+1:]
-        pf.debug(f"  I will try {name} from module {module} instead",
-                 pf.DEBUG.PROJECT)
+        if pf.debugon(pf.DEBUG.PROJECT):
+            print(f"  I will try {name} from module {module} instead")
     elif module in module_relocations:
         module = module_relocations[module]
-        pf.debug(f"  I will try module {module} instead", pf.DEBUG.PROJECT)
+        if pf.debugon(pf.DEBUG.PROJECT):
+            print(f"  I will try module {module} instead")
     mod = importlib.import_module(module)
     clas = getattr(mod, name)
-    pf.debug(f"Success: Got {clas.__class__.__name__}", pf.DEBUG.PROJECT)
+    if pf.debugon(pf.DEBUG.PROJECT):
+        print("Success: Got", clas.__class__.__name__)
     return clas
 
 
@@ -90,11 +94,13 @@ class Unpickler(pickle.Unpickler):
         pickle.Unpickler.__init__(self, f, encoding='latin1')
         self.try_resolve = try_resolve
         if not try_resolve:
-            pf.debug("NOT TRYING TO RESOLVE RELOCATIONS: "
-                     "YOU MAY GET INTO TROUBLE", pf.DEBUG.PROJECT)
+            if pf.debugon(pf.DEBUG.PROJECT):
+                print("NOT TRYING TO RESOLVE RELOCATIONS: "
+                      "YOU MAY GET INTO TROUBLE")
 
     def find_class(self, module, name):
-        pf.debug(f"FIND MODULE {module} NAME {name}", pf.DEBUG.PROJECT)
+        if pf.debugon(pf.DEBUG.PROJECT):
+            print(f"FIND MODULE {module} NAME {name}")
         clas = pickle.Unpickler.find_class(self, module, name)
         if not clas:
             clas = find_class(module, name)
@@ -258,7 +264,8 @@ class Project(TrackedDict):
         if self.filename and self.access=='w':
             # destroy existing contents
             self.filename.truncate()
-        pf.debug(f"Initial hits = {self.hits}", pf.DEBUG.PROJECT)
+        if pf.debugon(pf.DEBUG.PROJECT):
+            print("Initial hits =", self.hits)
 
 
     def __str__(self):
@@ -289,8 +296,8 @@ Project name: {self.filename}
             raise ValueError(
                 "No filename specified for the Project: can not save it")
         if 'w' not in self.access:
-            pf.debug("Not saving because Project file opened readonly",
-                     pf.DEBUG.PROJECT)
+            if pf.debugon(pf.DEBUG.PROJECT):
+                print("Not saving because Project file opened readonly")
             return
 
         if not quiet:
@@ -326,7 +333,8 @@ Project name: {self.filename}
         self.format = -1
         fpos = f.tell()
         s = f.readline()
-        pf.debug(f"Project Header: {s}", pf.DEBUG.PROJECT)
+        if pf.debugon(pf.DEBUG.PROJECT):
+            print("Project Header:", s)
         # Try subsequent formats
         try:
             # newest format has header in text format

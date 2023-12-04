@@ -375,11 +375,13 @@ class DrawableObjects(Objects):
 
     def draw(self, **kargs):
         gs.clear()
-        pf.debug(f"Drawing SELECTION: {self.names}", pf.DEBUG.DRAW)
+        if pf.debugon(pf.DEBUG.DRAW):
+            print("Drawing SELECTION:", self.names)
         with gs.busyCursor():
             self._actors = gs.draw(self.names, clear=False, wait=False, **kargs)
             for f in self.annotations:
-                pf.debug(f"Drawing ANNOTATION: {f}", pf.DEBUG.DRAW)
+                if pf.debugon(pf.DEBUG.DRAW):
+                    print("Drawing ANNOTATION:", f)
                 self.drawAnnotation(f)
 
 

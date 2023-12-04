@@ -3189,8 +3189,8 @@ Script: %s
 
             if len(pset) > 0:
                 if 'eltype' in p:
-                    pf.debug('Elements of type %s: %s' % (p.eltype, pset),
-                             pf.DEBUG.ABQ)
+                    if pf.debugon(pf.DEBUG.ABQ):
+                        print(f"Elements of type {p.eltype}:", pset)
 
                     setname = esetName(p)
                     gl, gr = self.model.splitElems(pset)

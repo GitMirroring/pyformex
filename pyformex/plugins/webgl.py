@@ -262,9 +262,9 @@ class WebGL:
             o = a.object
             atype = type(a).__name__
             otype = type(o).__name__
-            pf.debug("Actor %s: %s %s Shape=(%s,%s) Color=%s" %
-                     (i, atype, otype, o.nelems(), o.nplex(), a.color),
-                     pf.DEBUG.WEBGL)
+            if pf.debugon(pf.DEBUG.WEBGL):
+                print(f"Actor {i}: {atype} {otype} Shape=({o.nelems()},"
+                      f"{o.nplex()}) Color={a.color}")
             self.addActor(a)
 
         if camera is True:
