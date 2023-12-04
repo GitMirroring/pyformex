@@ -2152,7 +2152,8 @@ def writeSection(fil, prop):
     prop is an element property record with a section and eltype attribute
     """
     utils.warn('warn_fe_abq_write_section')
-    pf.verbose(2, "WRITE SECTION %s" % prop)
+    if pf.verbosity(2):
+        print("WRITE SECTION", prop)
     setname = esetName(prop)
     section = prop.section
     eltype = prop.eltype.upper()
@@ -2162,7 +2163,8 @@ def writeSection(fil, prop):
         # Provide default matname ???
         # if mat.name is None:
         if mat.name not in materialswritten:
-            pf.verbose(2, " Writing material %s" % mat.name)
+            if pf.verbosity(2):
+                print(" Writing material", mat.name)
             fil.write(fmtMaterial(mat))
 
         section.matname = mat.name
@@ -2854,7 +2856,7 @@ class Step(Dict):
     >>> from pyformex.plugins.properties import PropertyDB
     >>> P = PropertyDB()
     >>> step = Step('Dynamic', time=0.3, options=", inc=1000, unsymm=yes")
-    >>> pf.verbosity = 0 # silence output
+    >>> pf.options.verbose = 0 # silence output
     >>> step.write(buf, P)
     >>> print(buf.getvalue())
     *STEP, inc=1000, unsymm=yes
@@ -2999,7 +3001,8 @@ class Step(Dict):
 
         prop = propDB.getProp('n', tag=self.tags, attr=['bound'])
         if prop:
-            pf.verbose(2, "  Writing step boundary conditions")
+            if pf.verbosity(2):
+                print("  Writing step boundary conditions")
             for p in prop:
                 fil.write(fmtBoundary(p))
 
@@ -3007,23 +3010,27 @@ class Step(Dict):
             shorttype = btype[:5]
             prop = propDB.getProp('n', tag=self.tags, attr=[shorttype])
             if prop:
-                pf.verbose(2, "  Writing step prescribed %s" % btype)
+                if pf.verbosity(2):
+                    print("  Writing step prescribed", btype)
                 writeDisplacements(fil, prop, btype)
 
         for kind, attr in [('n', 'cload'), ('e', 'dload'), ('', 'dsload')]:
             prop = propDB.getProp(kind, tag=self.tags, attr=[attr])
             if prop:
-                pf.verbose(2, "  Writing step data: %s" % attr.upper())
+                if pf.verbosity(2):
+                    print("  Writing step data:", attr.upper())
                 for p in prop:
                     fil.write(fmtLoad(attr, p))
 
         prop = propDB.getProp(tag=self.tags, attr=['keyword'])
         if prop:
-            pf.verbose(2, "Writing general keywords")
+            if pf.verbosity(2):
+                print("Writing general keywords")
             for p in prop:
                 fil.write(fmtKeyword(*p))
 
-        pf.verbose(2, "  Writing output")
+        if pf.verbosity(2):
+            print("  Writing output")
         for i in out + self.out:
             fil.write(i.fmt())
 
@@ -3128,7 +3135,8 @@ class AbqData():
         else:
             jobname, filename = abqInputNames(jobname)
             fil = open(filename, 'w')
-            pf.verbose(1, f"Writing Abaqus format input file {filename}")
+            if pf.verbose(1):
+                print("Writing Abaqus format input file", filename)
         fil.write(fmtWatermark())
         if comment is not None:
             fil.write(fmtComment(comment))
@@ -3141,19 +3149,23 @@ Script: %s
 
         fil.write(fmtSectionHeading("NODES"))
         nnod = self.model.nnodes()
-        pf.verbose(2, "Writing %s nodes" % nnod)
+        if pf.verbosity(2):
+            print(f"Writing {nndo} nodes")
         writeNodes(fil, self.model.coords, nofs=self.nofs)
 
-        pf.verbose(2, "Writing node sets")
+        if pf.verbosity(2):
+            print("Writing node sets")
         for p in self.prop.getProp('n', attr=['set']):
-            pf.verbose(2, "NODE SET", p)
+            if pf.verbosity(2):
+                print("NODE SET", p)
             if p.set is not None:
                 # set is directly specified
                 set = p.set
             elif p.prop is not None:
                 # set is specified by nprop nrs
                 if self.nprop is None:
-                    pf.verbose(1, p)
+                    if pf.verbosity(1):
+                        print(p)
                     raise ValueError("nodeProp has a 'prop' field "
                                      "but no 'nprop' was specified")
                 set = np.where(self.nprop == p.prop)[0]
@@ -3164,11 +3176,13 @@ Script: %s
             setname = nsetName(p)
             writeSet(fil, 'NSET', setname, set, ofs=self.nofs)
 
-        pf.verbose(2, "Writing coordinate transforms")
+        if pf.verbosity(2):
+            print("Writing coordinate transforms")
         for p in self.prop.getProp('n', attr=['csys']):
             fil.write(fmtTransform(p.csys, p.name))
 
-        pf.verbose(2, "Writing elements and element sets")
+        if pf.verbosity(2):
+            print("Writing elements and element sets")
         fil.write(fmtSectionHeading("ELEMENTS"))
         telems = self.model.celems[-1]
         nelems = 0
@@ -3179,7 +3193,8 @@ Script: %s
             elif p.prop is not None:
                 # element set is specified by eprop nrs
                 if self.eprop is None:
-                    pf.verbose(2, p)
+                    if pf.verbosity(2):
+                        print(p)
                     raise ValueError("elemProp has a 'prop' field "
                                      "but no 'eprop' was specified")
                 pset = np.where(self.eprop == p.prop)[0]
@@ -3204,16 +3219,19 @@ Script: %s
 
                         if nels > 0:
                             if not (group_by_eset or group_by_group) and not subsets:
-                                pf.verbose(
-                                    2, f"Writing {nels} elements from set {setname}")
+                                if pf.verbosity(2):
+                                    print(f"Writing {nels} elements from set {setname}")
                                 writeElems(fil, els, p.eltype, name=setname,
                                            eid=elnrs, nofs=self.nofs, eofs=self.eofs)
                             else:
                                 grpname = Eset('grp', i)
                                 subsetname = Eset(p.nr, 'grp', i, setname)
-                                pf.verbose(2, "GROUP NAME %s" % grpname)
-                                pf.verbose(2, "SUBSET NAME %s" % subsetname)
-                                pf.verbose(2, f"Writing {nels} elements"
+                                if pf.verbosity(2):
+                                    print("GROUP NAME", grpname)
+                                if pf.verbosity(2):
+                                    print("SUBSET NAME", subsetname)
+                                if pf.verbosity(2):
+                                    print(f"Writing {nels} elements"
                                            f" from group {i}")
                                 writeElems(fil, els, p.eltype, name=subsetname,
                                            eid=elnrs, nofs=self.nofs, eofs=self.eofs)
@@ -3221,15 +3239,17 @@ Script: %s
                                 if group_by_eset:
                                     writeSet(fil, 'ELSET', setname, [subsetname])
                                 if group_by_group:
-                                    pf.verbose(2, "write grpset %s: %s" % (
-                                        grpname, subsetname))
+                                    if pf.verbosity(2):
+                                        print(f"Write grpset {grpname}: {subsetname}")
                                     writeSet(fil, 'ELSET', grpname, [subsetname])
                 else:
                     writeSet(fil, 'ELSET', p.name, p.set, ofs=self.eofs)
 
-        pf.verbose(2, "Total number of elements: %s" % telems)
+        if pf.verbosity(2):
+            print("Total number of elements:", telems)
         if nelems != telems:
-            pf.verbose(2, "!! Number of elements written: %s !!" % nelems)
+            if pf.verbosity(2):
+                print("!! Number of elements written:", nelems)
 
         ## # Now process the sets without eltype
         ## for p in self.prop.getProp('e',noattr=['eltype']):
@@ -3238,11 +3258,13 @@ Script: %s
 
         prop = self.prop.getProp('', attr=['distribution'])
         if prop:
-            pf.verbose(2, "Writing distribution tables")
+            if pf.verbosity(2):
+                print("Writing distribution tables")
             for p in prop:
                 writeDistribution(fil, p)
 
-        pf.verbose(2, "Writing element sections")
+        if pf.verbosity(2):
+            print("Writing element sections")
         fil.write(fmtSectionHeading("SECTIONS"))
         for p in self.prop.getProp('e', attr=['section', 'eltype']):
             writeSection(fil, p)
@@ -3254,89 +3276,107 @@ Script: %s
             fil.write("*END INSTANCE\n")
             fil.write("*END ASSEMBLY\n")
 
-        pf.verbose(2, 'Materials written:\n  ')
-        pf.verbose(2, '\n  '.join(materialswritten)+'\n')
+        if pf.verbosity(2):
+            print('Materials written:\n  ')
+        if pf.verbosity(2):
+            print('\n  '.join(materialswritten)+'\n')
 
-        pf.verbose(2, "Writing global model properties")
+        if pf.verbosity(2):
+            print("Writing global model properties")
 
         prop = self.prop.getProp(attr=['keyword'])
         if prop:
-            pf.verbose(2, "Writing general keywords")
+            if pf.verbosity(2):
+                print("Writing general keywords")
             for p in prop:
                 fil.write(fmtKeyword(**p))
 
         prop = self.prop.getProp('', attr=['mass'])
         if prop:
-            pf.verbose(2, "Writing masses")
+            if pf.verbosity(2):
+                print("Writing masses")
             fil.write(fmtMass(prop))
 
         prop = self.prop.getProp('', attr=['inertia'])
         if prop:
-            pf.verbose(2, "Writing rotary inertia")
+            if pf.verbosity(2):
+                print("Writing rotary inertia")
             fil.write(fmtInertia(prop))
 
         prop = self.prop.getProp('', attr=['amplitude'])
         if prop:
-            pf.verbose(2, "Writing amplitudes")
+            if pf.verbosity(2):
+                print("Writing amplitudes")
             writeAmplitude(fil, prop)
 
         prop = self.prop.getProp('', attr=['orientation'])
         if prop:
-            pf.verbose(2, "Writing orientations")
+            if pf.verbosity(2):
+                print("Writing orientations")
             fil.write(fmtOrientation(prop))
 
         prop = self.prop.getProp('', attr=['ConnectorBehavior'])
         if prop:
-            pf.verbose(2, "Writing Connector Behavior")
+            if pf.verbosity(2):
+                print("Writing Connector Behavior")
             fil.write(fmtConnectorBehavior(prop))
 
         prop = self.prop.getProp('n', attr=['equation'])
         if prop:
-            pf.verbose(2, "Writing constraint equations")
+            if pf.verbosity(2):
+                print("Writing constraint equations")
             for p in prop:
                 fil.write(fmtEquation(p))
 
         prop = self.prop.getProp('', attr=['surftype'])
         if prop:
-            pf.verbose(2, "Writing surfaces")
+            if pf.verbosity(2):
+                print("Writing surfaces")
             for p in prop:
                 fil.write(fmtSurface(p))
 
         prop = self.prop.getProp('', attr=['analyticalsurface'])
         if prop:
-            pf.verbose(2, "Writing analytical surfaces")
+            if pf.verbosity(2):
+                print("Writing analytical surfaces")
             fil.write(fmtAnalyticalSurface(prop))
 
         prop = self.prop.getProp('', attr=['interaction'])
         if prop:
-            pf.verbose(2, "Writing contact pairs")
+            if pf.verbosity(2):
+                print("Writing contact pairs")
             fil.write(fmtContactPair(prop))
 
         prop = self.prop.getProp('', attr=['generalinteraction'])
         if prop:
-            pf.verbose(2, "Writing general contact")
+            if pf.verbosity(2):
+                print("Writing general contact")
             fil.write(fmtGeneralContact(prop))
 
         prop = self.prop.getProp('', attr=['constraint'])
         if prop:
-            pf.verbose(2, "Writing constraints")
+            if pf.verbosity(2):
+                print("Writing constraints")
             fil.write(fmtConstraint(prop))
 
         prop = self.prop.getProp('', attr=['initialcondition'])
         if prop:
-            pf.verbose(2, "Writing initial conditions")
+            if pf.verbosity(2):
+                print("Writing initial conditions")
             fil.write(fmtInitialConditions(prop))
 
         prop = self.prop.getProp('n', tag=self.initial, attr=['bound'])
         if prop:
-            pf.verbose(2, "Writing initial boundary conditions")
+            if pf.verbosity(2):
+                print("Writing initial boundary conditions")
             fil.write(fmtSectionHeading("BOUNDARY CONDITIONS"))
             for p in prop:
                 fil.write(fmtBoundary(p))
 
         fil.write(self.extra)
 
-        pf.verbose(2, "Writing steps")
+        if pf.verbosity(2):
+            print("Writing steps")
         for step in self.steps:
             fil.write(fmtSectionHeading(
                 "STEP" + (" %s" % step.name if step.name else '')))
@@ -3345,7 +3385,8 @@ Script: %s
 
         if filename is not None:
             fil.close()
-        pf.verbose(2, "Wrote Abaqus input file %s" % filename)
+        if pf.verbosity(2):
+            print("Wrote Abaqus input file", filename)
 
 
 ##################################################
@@ -3417,7 +3458,8 @@ def exportMesh(filename, mesh, eltype='ELTYPE', header=''):
             writeElems(fil, m.elems, eltype, name='ESET%s' % im, eofs=eofs,
                        nofs=1, create_Eall=False)
             eofs += m.nelems()
-    pf.verbose(2, "Abaqus file %s written." % filename)
+    if pf.verbosity(2):
+        print(f"Abaqus file {filename} written.")
 
 
 # End

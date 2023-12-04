@@ -94,9 +94,11 @@ def draw2D(mode='point', npoints=-1, zvalue=0., zplane=None, func=None,
         pf.warning("You need to finish the previous drawing operation first!")
         return
     if func is None:
-        func = highlightDrawing
+        func = accept_point
     if preview is None:
         preview = _preview
+    print(f"{preview=}")
+    preview = False   # Currently broken!
     if zplane is None:
         zplane = pf.canvas.project(0., 0., zvalue)[2]
         print('Projected zplane = %s' % zplane)
@@ -139,22 +141,30 @@ def drawnObject(points, mode='point'):
     else:
         return None
 
+temp_draw = []
 
 def highlightDrawing(canvas):
     """Highlight a temporary drawing on the canvas.
 
     pts is an array of points.
     """
+    global temp_draw
     canvas.removeHighlight()
-    PA = draw.draw(canvas.drawing, bbox='last')
-    if PA:
-        PA.setHighlight()
-    obj = drawnObject(canvas.drawing, mode=canvas.mode)
+    PA = draw.draw(canvas.drawing, bbox='last', marksize=6, highlight=True)
+    obj = drawnObject(canvas.drawing, mode=canvas.drawmode)
     if obj is not None:
-        OA = draw.draw(obj, bbox='last')
-        if OA:
-            OA.setHighlight()
+        OA = draw.draw(obj, bbox='last', highlight=True)
+    draw.undraw(temp_draw)
+    temp_draw = [PA, OA] if obj else [PA]
     canvas.update()
+
+
+def accept_point(canvas):
+    """Function to be executed when a new point is clicked"""
+    # add the point to the current drawing
+    canvas.drawing = canvas.drawing.append(canvas.drawn)
+    # highlight the current drawing
+    highlightDrawing(canvas)
 
 
 # def drawPoints2D(mode='point', npoints=-1, zvalue=0., coords=None):

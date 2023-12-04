@@ -1353,8 +1353,7 @@ def create_menu(before='help'):
     m = menu.Menu('Geometry', items=MenuData, parent=pf.GUI.menu, before=before)
 
     ## if not utils.External.has('dxfparser'):
-    ##     I = m.item("Import").item("AutoCAD .dxf")
-    ##     I.setEnabled(False)
+    ##     I = m['Import'].item['AutoCAD .dxf'].setEnabled(False)
 
     # if pf.GUI.modebar and pf.cfg['gui/shrinkbutton']:
     #     from pyformex.gui.toolbar import addButton

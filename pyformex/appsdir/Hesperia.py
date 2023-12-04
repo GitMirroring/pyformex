@@ -29,11 +29,11 @@
 
 """
 
-_status = 'checked'
 _level = 'advanced'
 _topics = ['geometry', 'FEA', 'domes', 'surface']
 _techniques = ['menu', 'dialog', 'persistence', 'color']
 
+import sys
 import time
 from pyformex.gui.draw import *
 
@@ -211,9 +211,10 @@ def assignProperties():
             break
 
         p = res['Property']
-        sel = pickElements()
+        sel = pick('element')
         if 0 in sel:
-            pf.debug("PICKED NUMBERS:%s" % sel)
+            if pf.debugon(pf.DEBUG.INFO):
+                print("PICKED NUMBERS:", sel)
             F.prop[sel[0]] = p
         undraw(FA)
         FA = draw(F, bbox='last')
@@ -295,7 +296,7 @@ def createFrameModel():
     nquadtri = quadtri.shape[0]
     print("%s triangles are part of quadrilateral faces" % nquadtri)
     faces = S.getElemEdges()[quadtri]
-    cnt, ind, xbin = histogram2(faces.reshape(-1), np.arange(faces.max()+1))
+    cnt, ind, xbin = at.histogram2(faces.reshape(-1), np.arange(faces.max()+1))
     rem = np.where(cnt==2)[0]
     print("Total edges %s" % len(S.edges))
     print("Removing %s edges" % len(rem))
@@ -308,7 +309,7 @@ def createFrameModel():
     draw(E)
 
 
-    warning("Beware! This script is currently under revision.")
+    warning("Beware! This application is currently under revision.")
 
     conn = connections(quadtri)
     print(conn)
@@ -931,15 +932,17 @@ def create_menu(before='help'):
 
 def show_menu():
     """Show the menu."""
-    if not pf.GUI.menu.item('Hesperia'):
+    if not pf.GUI.menu['Hesperia']:
         create_menu()
         showInfo("The Hesperia menu is now loaded")
 
 def close_menu():
     """Close the menu."""
-    m = pf.GUI.menu.item('Hesperia')
+    m = pf.GUI.menu['Hesperia']
     if m:
         m.remove()
+    if 'appsdir.Hesperia' in sys.modules:
+        del sys.modules['appsdir.Hesperia']
 
 def reload_menu():
     """Reload the menu."""

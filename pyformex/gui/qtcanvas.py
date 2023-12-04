@@ -694,35 +694,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.drawn = self.unproject(x, y, self.zplane)
             self.interaction_busy = False
 
-    def mouse_draw(self, x, y, action):
-        """Process mouse events during interactive drawing.
-
-        On PRESS, do nothing.
-        On MOVE, do nothing.
-        On RELEASE, compute the unprojected point
-        """
-        if action == PRESS:
-            self.makeCurrent()
-            self.update()
-            if self.trackfunc:
-                print("ENABLE TRACKING")
-                self.camera.setTracking(True)
-
-        elif action == MOVE:
-            if pf.app.hasPendingEvents():
-                return
-            if self.trackfunc:
-                self.trackfunc(x, y, self.zplane)
-            if self.previewfunc:
-                self.swapBuffers()
-                self.drawn = self.unproject(x, y, self.zplane)
-                self.previewfunc(self)
-                self.swapBuffers()
-
-        elif action == RELEASE:
-            self.drawn = self.unproject(x, y, self.zplane)
-            self.interaction_busy = False
-
     def getRectangle(self, yup=True):
         """Let the user pick a rectangle.
 
@@ -1160,10 +1131,40 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
 #################### Interactive drawing ####################################
 
+    def mouse_draw(self, x, y, action):
+        """Process mouse events during interactive drawing.
+
+        On PRESS, do nothing.
+        On MOVE, do nothing.
+        On RELEASE, compute the unprojected point
+        """
+        if action == PRESS:
+            self.makeCurrent()
+            self.update()
+            if self.trackfunc:
+                #print("ENABLE TRACKING")
+                self.camera.setTracking(True)
+
+        elif action == MOVE:
+            print(f"MOUSE MOVE, has events: {pf.app.hasPendingEvents()}")
+            # if pf.app.hasPendingEvents():
+            #     return
+            if self.trackfunc:
+                self.trackfunc(x, y, self.zplane)
+            if self.previewfunc:
+                self.swapBuffers()
+                self.drawn = self.unproject(x, y, self.zplane)
+                self.previewfunc(self)
+                self.swapBuffers()
+
+        elif action == RELEASE:
+            self.drawn = self.unproject(x, y, self.zplane)
+            self.interaction_busy = False
+
 
     def add_point(self):
         from pyformex.gui import draw as gs
-        self.drawing = Coords.concatenate([self.drawing, self.drawn])
+        self.drawing = self.drawing.append(self.drawn)
         self.removeHighlight()
         gs.draw(self.drawing, highlight=True, color=0, marksize=10,
                 ontop=True)
@@ -1205,7 +1206,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         coords: Coords
             An initial set of coordinates to which the newly created
-            points should be added. THis can be used to continue a previous
+            points should be added. This can be used to continue a previous
             idraw operation. If provided, `npoints` also counts these
             initial points.
         preview: bool
@@ -1227,6 +1228,10 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.start_draw(mode, zplane, coords, mouseline)
         if not callable(func):
             func = QtCanvas.add_point
+        if preview:
+            utils.warn("The preview function is currently disabled!")
+            preview = False
+        # TODO: we need previewfunc to be different from func!
         self.previewfunc = func if preview else None
         self.events = []
         try:
@@ -1237,6 +1242,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                     self.update()
                 if npoints > 0 and len(self.drawing) >= npoints:
                     self.accept_draw()
+        except Exception as e:
+            print(e)
         finally:
             self.finish_draw()
         return self.drawing

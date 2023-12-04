@@ -4047,7 +4047,7 @@ class Coords(np.ndarray):
         Notes
         -----
         Unlike Python's list.append, this does not change the object
-        in place, but returns the enlraged object.
+        in place, but returns the enlarged object.
         It is like :func:`numpy.append`, but the result
         is a :class:`Coords` object, the default axis is the first one
         instead of the last, and it is a method rather than a function.

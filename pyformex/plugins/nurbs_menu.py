@@ -29,10 +29,10 @@
 
 """
 from pyformex.gui import menu
-from pyformex.gui.draw import _I
+from pyformex.gui.draw import _I, askItems
 
 from pyformex.plugins.draw2d import *
-from pyformex.plugins.objects import *
+from pyformex.plugins.objects import DrawableObjects
 
 
 # We subclass the DrawableObject to change its toggleAnnotation method
@@ -47,8 +47,7 @@ class NurbsObjects(DrawableObjects):
         updates the geometry_menu when changes are made.
         """
         DrawableObjects.toggleAnnotation(self, i, onoff)
-        geometry_menu = pf.GUI.menu.item("geometry")
-        toggle_menu = geometry_menu.item("toggle annotations")
+        toggle_menu = pf.GUI.menu['geometry']['toggle annotations']
         # This relies on the menu having the same items as the annotation list
         action = toggle_menu.actions()[i]
         action.setChecked(selection.hasAnnotation(i))
