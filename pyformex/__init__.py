@@ -503,33 +503,21 @@ def debugon(topics):
 
 # Deprecated 2023-12-04
 def debug(s, level=DEBUG.ALL):
-    """Print a debug message
-
-    The use of::
-
-        pf.debug(message, debugflag)
-
-    is deprecated. Instead use::
-
-        if pf.debugon(debugflag):
-            print(message)
-    """
     from pyformex import utils
-    utils.warn(depr_debug, stacklevel=3)
+    utils.warn('depr_debug', stacklevel=3)
     if debugon(level):
         print(f"{level}: {s}")
 
-
-depr_debug = debug.__doc__
 
 def verbosity(verbose):
     """Check that verbosity is equal or higher than given value"""
     return options.verbose >= verbose
 
 
+# TODO: deprecate, like debug above
 def verbose(verbose, *args, **kargs):
     """Print a message if the verbosity is high enough"""
-    if options.verbose >= verbose:
+    if verbosity(verbose):
         print(*args, **kargs)
 
 

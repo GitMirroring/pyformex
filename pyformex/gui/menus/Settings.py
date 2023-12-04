@@ -114,7 +114,7 @@ def settings():
     Creates a dialog to change (most of) the pyformex user configuration.
     To change the canvas setttings, use menus.Viewport.canvasSettings.
     """
-    from pyformex.opengl import canvas
+    from pyformex.opengl.canvas_settings import CanvasSettings
     from pyformex.elements import ElementType
 
     dia = None
@@ -280,7 +280,7 @@ def settings():
     ##### DRAWING settings #####
     drawing_settings = [
         _I('draw/rendermode', pf.cfg['draw/rendermode'],
-           choices=list(canvas.CanvasSettings.RenderProfiles)),
+           choices=list(CanvasSettings.RenderProfiles)),
         _I('draw/wait', pf.cfg['draw/wait']),
         _I('draw/picksize', pf.cfg['draw/picksize']),
         _I('draw/disable_depth_test', pf.cfg['draw/disable_depth_test'],
@@ -426,7 +426,7 @@ def setRendering():
     """Interactively change the render parameters.
 
     """
-    from pyformex.opengl import canvas
+    from pyformex.opengl.canvas_settings import Material
 
     vp = pf.GUI.viewports.current
     dia = None
@@ -469,7 +469,7 @@ def setRendering():
             matdata = utils.subDict(dia.results, 'material/')
             # Currently, set both in cfg and Material db
             pf.cfg['material/' + matname] = matdata
-            pf.GUI.materials[matname] = canvas.Material(matname, **matdata)
+            pf.GUI.materials[matname] = Material(matname, **matdata)
 
             for i in range(4):
                 key = f'light/light{i}'
@@ -645,15 +645,14 @@ def setDirs(dircfg):
 
 def setDebug():
     options = [i.name for i in pf.DEBUG]
-    options.remove('ALL')
-    options.remove('NONE')
     items = [_I(o, pf.DEBUG[o] in pf.options.debuglevel) for o in options]
     n = (len(options)+1) // 2
     cols = [_C('col', items[:n]), _C('col', items[n:]), ]
     res = draw.askItems(cols)
     if res:
-        debug = pf.DEBUG.level([o for o in res if res[o]])
-        print(f"Setting debuglevel to {debug}")
+        flags = [o for o in res if res[o]]
+        debug = pf.DEBUG.level(flags) if flags else pf.DEBUG.NONE
+        print("Setting debuglevel to", debug)
         pf.options.debuglevel = debug
 
 

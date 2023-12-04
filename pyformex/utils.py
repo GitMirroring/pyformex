@@ -345,6 +345,7 @@ def warning(message, level=UserWarning, stacklevel=3):
 
     return decorator
 
+
 deprecated = warning
 
 
