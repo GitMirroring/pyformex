@@ -476,8 +476,8 @@ def fmtHeading(text=''):
     **
     *HEADING
     This is the heading
-
     """
+    text = text.rstrip('\n')
     return f"""\
 **
 *HEADING
@@ -3140,17 +3140,17 @@ class AbqData():
         fil.write(fmtWatermark())
         if comment is not None:
             fil.write(fmtComment(comment))
-        fil.write(fmtHeading("""FEModel: %s     Date: %s      Created by pyFormex
-Script: %s
-%s""" % (jobname, datetime.now(), pf.scriptName, header)))
-
+        fil.write(fmtHeading(f"""\
+FEModel: {jobname}     Date: {datetime.now()}      Created by pyFormex
+Script: {pf.scriptName}
+{header}"""))
         if create_part:
             fil.write("*PART, name=Part-0\n")
 
         fil.write(fmtSectionHeading("NODES"))
         nnod = self.model.nnodes()
         if pf.verbosity(2):
-            print(f"Writing {nndo} nodes")
+            print(f"Writing {nnod} nodes")
         writeNodes(fil, self.model.coords, nofs=self.nofs)
 
         if pf.verbosity(2):
