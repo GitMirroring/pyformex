@@ -34,7 +34,7 @@ from pyformex.gui import menu
 from pyformex.gui import draw
 from pyformex.gui.draw import _I
 from . import draw2d
-
+from .nurbs import NurbsCurve
 from .objects import DrawableObjects
 
 
@@ -42,7 +42,7 @@ from .objects import DrawableObjects
 # We subclass the DrawableObject to change its toggleAnnotation method
 class NurbsObjects(DrawableObjects):
     def __init__(self):
-        DrawableObjects.__init__(self, clas=draw.NurbsCurve)
+        DrawableObjects.__init__(self, clas=NurbsCurve)
 
     def toggleAnnotation(self, i=0, onoff=None):
         """Toggle mesh annotations on/off.
@@ -158,7 +158,7 @@ def fromControlPolygon():
         n = selection_PL.names[0]
         C = draw.named(n)
         res = draw.askItems([('degree', 3)])
-        N = draw.NurbsCurve(C.coords, degree=res['degree'])
+        N = NurbsCurve(C.coords, degree=res['degree'])
         createNurbsCurve(N, name=None)
         draw.draw(C)
 
@@ -170,7 +170,7 @@ def fromPolyLine():
     if selection_PL.check(single=True):
         n = selection_PL.names[0]
         C = draw.named(n)
-        N = draw.NurbsCurve(C.coords, degree=1, blended=False)
+        N = NurbsCurve(C.coords, degree=1, blended=False)
         createNurbsCurve(N, name=None)
 
 
