@@ -27,11 +27,11 @@
 """A locking mechanism for the drawing functions.
 
 """
-import pyformex as pf
-import threading
 import time
 
-# TODO: WE SHOULD REIMPLEMENT THIS USING PYTHON threading.Condition?
+import pyformex as pf
+from .timer import Timer
+
 
 class DrawLock():
     """A timed lock to slow down drawing processes"""
@@ -67,15 +67,14 @@ class DrawLock():
                 if pf.debugon(pf.DEBUG.SCRIPT):
                     print('STARTING TIMER')
                 self.locked = True
-                self.timer = threading.Timer(time, self.release)
-                self.timer.start()
+                self.timer = Timer(time, self.release)
 
 
     # ?? SHOULD block and release only be activated if self.allowed ??
     def block(self):
         """Lock the drawing function indefinitely."""
         if self.timer:
-            self.timer.cancel()
+            self.timer.stop()
         self.locked = True
 
 
@@ -86,7 +85,7 @@ class DrawLock():
         """
         self.locked = False
         if self.timer:
-            self.timer.cancel()
+            self.timer.stop()
 
 
     def free(self):
@@ -103,6 +102,7 @@ class DrawLock():
         self.allowed = True
 
 
+# TODO: this should be merged with timer.Timer
 class Repeater():
     """Repeatedly execute a function.
 
@@ -152,11 +152,9 @@ class Repeater():
 
     def start(self, *args, **kargs):
         """Start repeated execution"""
-        timer = None
         self.exitcode = 0
         if self.duration >= 0:
-            timer = threading.Timer(self.duration, self.timeOut)
-            timer.start()
+            self.timer = Timer(self.duration, self.timeOut)
         count = 0
         while self.exitcode == 0:
             if pf.debugon(pf.DEBUG.SCRIPT):

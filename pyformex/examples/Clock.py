@@ -37,7 +37,6 @@ _techniques = ['timer']
 from pyformex.gui.draw import *
 from pyformex import simple
 from datetime import datetime
-from pyformex.gui import QtCore
 from pyformex.opengl.textext import *
 
 class AnalogClock():
@@ -58,6 +57,7 @@ class AnalogClock():
             self.secshand = None
         self.hands = []
         self.timer = None
+        self.actor = None
 
 
     def draw(self):
@@ -75,7 +75,6 @@ class AnalogClock():
         """
         hrot = - hrs*30. - min*0.5
         mrot = - min*6.
-        undraw(self.hands)
         MH = draw(self.mainhand.rot(mrot), bbox=None, color='red', linewidth=self.linewidth)
         HH = draw(self.hourhand.rot(hrot), bbox=None, color='red', linewidth=self.linewidth)
         self.hands = [MH, HH]
@@ -83,6 +82,8 @@ class AnalogClock():
             srot = - sec*6.
             SH = draw(self.secshand.rot(srot), bbox=None, color='orange', linewidth=0.5*self.linewidth)
             self.hands.append(SH)
+        undraw(self.actor)
+        self.actor = self.hands
 
 
     def drawNow(self):
@@ -95,14 +96,9 @@ class AnalogClock():
     def run(self, granularity=1, runtime=100):
         """Run the clock for runtime seconds, updating every granularity."""
         if granularity > 0.0:
-            self.timer = QtCore.QTimer()
-            self.timer.timeout.connect(self.drawNow)
-            self.timer.start(1000*granularity)
+            self.timer = Timer(granularity, self.drawNow, repeat=True)
         if runtime > 0.0:
-            self.timeout = QtCore.QTimer()
-            self.timeout.timeout.connect(self.stop)
-            self.timeout.setSingleShot(True)
-            self.timeout.start(1000*runtime)
+            self.timeout = Timer(runtime, self.stop)
 
 
     def stop(self):
@@ -147,21 +143,15 @@ class DigitalClock():
     def run(self, granularity=1, runtime=100):
         """Run the clock for runtime seconds, updating every granularity."""
         if granularity > 0.0:
-            self.timer = QtCore.QTimer()
-            self.timer.timeout.connect(self.drawNow)
-            self.timer.start(1000*granularity)
+            self.timer = Timer(granularity, self.drawNow, repeat=True)
         if runtime > 0.0:
-            self.timeout = QtCore.QTimer()
-            self.timeout.timeout.connect(self.stop)
-            self.timeout.setSingleShot(True)
-            self.timeout.start(1000*runtime)
+            self.timeout = Timer(runtime, self.stop)
 
     def stop(self):
         """Stop a running clock."""
         print("STOP")
         if self.timer:
             self.timer.stop()
-
 
 
 def run():

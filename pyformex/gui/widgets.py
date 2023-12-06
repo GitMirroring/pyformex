@@ -180,6 +180,7 @@ def addTimeOut(widget, timeout=None, timeoutfunc=None):
     to make the widget accept or reject the input. The timeoutfunc will not
     be called if the widget is destructed before the timer has finished.
     """
+    from .timer import Timer
     if timeout is None:
         timeout = input_timeout
     if timeoutfunc is None and hasattr(widget, 'timeout'):
@@ -189,15 +190,9 @@ def addTimeOut(widget, timeout=None, timeoutfunc=None):
         timeout = float(timeout)
         if timeout >= 0.0:
             # pf.logger.debug(f"Adding timeout {timeout}s: {timeoutfunc}")
-            timer = QtCore.QTimer()
-            timer.timeout.connect(timeoutfunc)
-            timer.setSingleShot(True)
-            timeout = int(1000*timeout)  # time count in milliseconds
-            timer.start(timeout)
-            widget.timer = timer  # make sure this timer stays alive
+            widget.timer = Timer(timeout, timeoutfunc)
     except Exception as e:
         raise e
-        # raise ValueError("Could not start the timeout timer"
 
 
 def setExpanding(w):
