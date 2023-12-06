@@ -659,8 +659,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         """Draw a line during mouse move.
 
         On PRESS, record the mouse position.
-        On MOVE, create a rectangular zoom window.
-        On RELEASE, store the picked rectangle and possibly execute a function
+        On MOVE, draw a line from initial to new position.
+        On RELEASE, store the final point
 
         (self.statex, self.statey) is the start point
         self.state is the current end point
@@ -1141,23 +1141,21 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         if action == PRESS:
             self.makeCurrent()
             self.update()
+            if self.preview_timer:
+                self.preview_timer.start()
+                self.preview_last = self.preview = (x, y)
             if self.trackfunc:
-                #print("ENABLE TRACKING")
                 self.camera.setTracking(True)
 
         elif action == MOVE:
-            print(f"MOUSE MOVE, has events: {pf.app.hasPendingEvents()}")
-            # if pf.app.hasPendingEvents():
-            #     return
             if self.trackfunc:
                 self.trackfunc(x, y, self.zplane)
-            if self.previewfunc:
-                self.swapBuffers()
-                self.drawn = self.unproject(x, y, self.zplane)
-                self.previewfunc(self)
-                self.swapBuffers()
+            if self.preview_timer:
+                self.preview = (x, y)
 
         elif action == RELEASE:
+            if self.preview_timer:
+                self.preview_timer.stop()
             self.drawn = self.unproject(x, y, self.zplane)
             self.interaction_busy = False
 
@@ -1169,9 +1167,15 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         gs.draw(self.drawing, highlight=True, color=0, marksize=10,
                 ontop=True)
 
+    def on_mouse_move(self):
+        if self.preview != self.preview_last:
+            self.drawn = self.unproject(*self.preview, self.zplane)
+            self.previewfunc()
+            self.preview_last = self.preview
 
-    def idraw(self, mode='point', npoints=-1, zplane=0.,
-              func=None, coords=None, preview=False, mouseline=False):
+
+    def idraw(self, mode='point', *, npoints=-1, zplane=0.,
+              func=None, preview=None, coords=None, mouseline=False):
         """Interactively draw on the canvas.
 
         This function allows the user to interactively create points in 2.5D
@@ -1204,15 +1208,17 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                 - canvas.drawing: the accumulated set of points
                 - canvas.drawmode: the current drawing mode
 
+        preview: callable
+            A function that is called during mouse movement with pressed
+            button. Parameters as for ``func``. The canvas.drawn is set to
+            the point currently pointed at. This allows for interactively
+            previewing what will be constructed if the mouse b utton would
+            be released at that point.
         coords: Coords
             An initial set of coordinates to which the newly created
             points should be added. This can be used to continue a previous
             idraw operation. If provided, `npoints` also counts these
             initial points.
-        preview: bool
-            If True, the func will also be called during mouse movement with
-            a depressed button, allowing to preview the result before a point
-            is actually created.
 
         Returns
         -------
@@ -1223,16 +1229,19 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             accepted with a right mouse click or ENTER key;
             it will be False if the ESC button was hit.
         """
+        from .timer import Timer
+        from functools import partial
         self.setFocus()
         self.draw_canceled = False
         self.start_draw(mode, zplane, coords, mouseline)
         if not callable(func):
             func = QtCanvas.add_point
-        if preview:
-            utils.warn("The preview function is currently disabled!")
-            preview = False
-        # TODO: we need previewfunc to be different from func!
-        self.previewfunc = func if preview else None
+        if callable(preview):
+            self.previewfunc = partial(preview, self)
+            self.preview_timer = Timer(
+                0.05, self.on_mouse_move, repeat=True, start=False)
+        else:
+            self.preview_timer = None
         self.events = []
         try:
             while not self.draw_canceled:
@@ -1266,7 +1275,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.signals.CANCEL.connect(self.cancel_draw)
         self.drawmode = mode
         self.zplane = float(zplane)
-        # print(f"START_DRAW {zplane=}")
         self.drawing = Coords(coords)
 
     def finish_draw(self):

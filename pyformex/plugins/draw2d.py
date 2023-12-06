@@ -49,34 +49,19 @@ from pyformex.plugins.geometry_menu import geomList
 from pyformex.gui.draw import _I
 from pyformex.opengl.decors import Grid
 
-draw_mode_2d = ['point', 'polyline', 'curve', 'nurbs', 'circle']
-autoname = {}
-autoname['point'] = utils.autoName('coords')
-autoname['polyline'] = utils.autoName('polyline')
-autoname['curve'] = utils.autoName('bezierspline')
-autoname['nurbs'] = utils.autoName('nurbscurve')
-autoname['circle'] = utils.autoName('circle')
-
-
-_preview = False
-
-def set_preview(onoff=True):
-    global _preview
-    _preview = onoff
-
-
-def toggle_preview(onoff=None):
-    global _preview
-    if onoff is None:
-        try:
-            onoff = pf.GUI.menu.item('draw2d').item('toggle preview').isChecked()
-        except Exception:
-            onoff = not _preview
-    _preview = onoff
+draw_modes = ('point', 'polyline', 'curve', 'nurbs', 'circle')
+autoname = {
+    'point': utils.autoName('coords'),
+    'polyline': utils.autoName('polyline'),
+    'curve': utils.autoName('bezierspline'),
+    'nurbs': utils.autoName('nurbscurve'),
+    'circle': utils.autoName('circle'),
+}
+obj_params = {}
 
 
 def draw2D(mode='point', npoints=-1, zvalue=0., zplane=None, func=None,
-           coords=None, preview=None):
+           preview=False, coords=None, **kargs):
     """Enter interactive drawing mode and return the 2D drawing.
 
     Drawing is done on a plane perpendicular to the camera axis, at a specified
@@ -95,17 +80,13 @@ def draw2D(mode='point', npoints=-1, zvalue=0., zplane=None, func=None,
         return
     if func is None:
         func = accept_point
-    if preview is None:
-        preview = _preview
-    print(f"{preview=}")
-    preview = False   # Currently broken!
+    if preview:
+        preview = preview_drawing
     if zplane is None:
         zplane = pf.canvas.project(0., 0., zvalue)[2]
-        print('Projected zplane = %s' % zplane)
-    return pf.canvas.idraw(mode, npoints, zplane, func, coords, preview)
+    return pf.canvas.idraw(mode=mode, npoints=npoints, zplane=zplane,
+                           func=func, preview=preview, coords=coords)
 
-
-obj_params = {}
 
 def drawnObject(points, mode='point'):
     """Return the geometric object resulting from draw2D points"""
@@ -141,40 +122,48 @@ def drawnObject(points, mode='point'):
     else:
         return None
 
+
 temp_draw = []
 
-def highlightDrawing(canvas):
+def highlight_drawing(canvas, coords, drawmode, numbered=False):
     """Highlight a temporary drawing on the canvas.
 
     pts is an array of points.
     """
     global temp_draw
     canvas.removeHighlight()
-    PA = draw.draw(canvas.drawing, bbox='last', marksize=6, highlight=True)
-    obj = drawnObject(canvas.drawing, mode=canvas.drawmode)
-    if obj is not None:
-        OA = draw.draw(obj, bbox='last', highlight=True)
+    PA = draw.draw(coords, bbox='last', marksize=8, highlight=True)
+    NA = draw.drawNumbers(coords, gravity='ne') if numbered else None
+    obj = drawnObject(coords, mode=drawmode)
+    OA = draw.draw(obj, bbox='last', highlight=True) if obj is not None else None
     draw.undraw(temp_draw)
-    temp_draw = [PA, OA] if obj else [PA]
+    temp_draw = [a for a in (PA, NA, OA) if a]
     canvas.update()
 
 
+# TODO: these two can be merged
+def preview_drawing(canvas):
+    """Function executed during preview
+
+    Adds the point to a temporary drawing and then draws it
+    """
+    temp_drawing = canvas.drawing.append(canvas.drawn)
+    highlight_drawing(canvas, temp_drawing, canvas.drawmode)
+
+
 def accept_point(canvas):
-    """Function to be executed when a new point is clicked"""
-    # add the point to the current drawing
+    """Function to be executed when a new point is clicked
+
+    Adds the point to the accepted drawing and then draws it
+    """
     canvas.drawing = canvas.drawing.append(canvas.drawn)
-    # highlight the current drawing
-    highlightDrawing(canvas)
+    highlight_drawing(canvas, canvas.drawing, canvas.drawmode)
 
 
-# def drawPoints2D(mode='point', npoints=-1, zvalue=0., coords=None):
-#     """Draw points in 2D on the xy-plane with given z-value"""
-#     return draw2D(mode='point', npoints=npoints, zvalue=zvalue, coords=coords)
-
-
-def drawObject2D(mode, npoints=-1, zvalue=0., coords=None):
+def drawObject2D(mode, npoints=-1, zvalue=0., preview=False, coords=None):
     """Draw a 2D opbject in the xy-plane with given z-value"""
-    points = draw2D(mode, npoints=npoints, zvalue=zvalue, coords=coords)
+    points = draw2D(mode, npoints=npoints, zvalue=zvalue, preview=preview,
+                    coords=coords)
     return drawnObject(points, mode=mode)
 
 
@@ -190,17 +179,13 @@ def selectObject(mode=None):
 
 the_zvalue = 0.
 
-def draw_object(mode, npoints=-1, zvalue=the_zvalue):
-    print("z value = %s" % zvalue)
-    points = draw2D(mode, npoints=-1, zvalue=zvalue)
-    if points is None:
-        return
+def draw_object(points, mode):
     # print("POINTS %s" % points)
     obj = drawnObject(points, mode=mode)
     if obj is None:
         pf.canvas.removeHighlight()
         return
-    print("OBJECT IS %s:\n%s" % (mode, obj))
+    # print("OBJECT IS %s:\n%s" % (mode, obj))
     res = draw.askItems([
         _I('name', autoname[mode].peek(), text='Name for storing the object'),
         _I('color', 'blue', 'color', text='Color for the object'),
@@ -218,29 +203,53 @@ def draw_object(mode, npoints=-1, zvalue=the_zvalue):
     if mode != 'point':
         draw.draw(obj, color=color, nolight=True)
     if mode == 'nurbs':
-        print("DRAWING KNOTS")
+        # print("DRAWING KNOTS")
         draw.draw(obj.knotPoints(), color=color, marksize=5)
     return name
 
+def draw2d_dialog(mode, npoints=None, closed=None, curl=None, degree=None,
+                  preview=None):
+    store = obj_params
+    items = []
+    if mode == 'point':
+        items.append(_I('npoints', store.get('npoints', -1)))
+    if mode == 'curve':
+        items.append(_I('curl', store.get('curl', 1/3)))
+    if mode == 'nurbs':
+        items.append(_I('degree', store.get('degree', 3)))
+    if mode in ('polyline', 'curve', 'nurbs'):
+        items.append(_I('closed', store.get('closed', False)))
+    if mode in ('polyline', 'curve', 'nurbs', 'circle'):
+        items.append(_I('preview', store.get('preview', False)))
+    res = draw.askItems(caption='draw2d dialog', items=items)
+    if res:
+        store.update(res)
+        return res
+
+def draw_any(mode, **kargs):
+    obj_params.update(kargs)
+    res = draw2d_dialog(mode)
+    if res:
+        obj_params.update(res)
+        points = draw2D(mode, **obj_params)
+        if points is not None:
+            return draw_object(points, mode)
+
 
 def draw_points(npoints=-1):
-    return draw_object('point', npoints=npoints)
-def draw_polyline():
-    res = draw.askItems([('closed', False)])
-    obj_params.update(res)
-    return draw_object('polyline')
-def draw_curve():
-    global obj_params
-    res = draw.askItems([('curl', 1./3.), ('closed', False)])
-    obj_params.update(res)
-    return draw_object('curve')
-def draw_nurbs():
-    global obj_params
-    res = draw.askItems([('degree', 3), ('closed', False)])
-    obj_params.update(res)
-    return draw_object('nurbs')
-def draw_circle():
-    return draw_object('circle')
+    return draw_any('point', npoints=npoints)
+
+def draw_polyline(closed=False, preview=False):
+    return draw_any('polyline', closed=closed, preview=preview)
+
+def draw_curve(curl=1/3, closed=False, preview=False):
+    return draw_any('curve', curl=curl, closed=closed, preview=preview)
+
+def draw_nurbs(degree=3, closed=False, preview=False):
+    return draw_any('nurbs', degree=degree, closed=closed, preview=preview)
+
+def draw_circle(preview=False):
+    return draw_any('circle', preview=preview)
 
 
 def objectName(actor):

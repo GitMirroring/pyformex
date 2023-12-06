@@ -1,4 +1,4 @@
-# flake8: noqa
+#
 ##
 ##  SPDX-FileCopyrightText: © 2007-2023 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
@@ -32,35 +32,33 @@ While the drawing operations themselves are in 2D, they can be performed
 on a plane with any orientation in space. The constructed geometry always
 has 3D coordinates in the global cartesian coordinate system.
 """
-
+import pyformex as pf
+from pyformex.gui import draw
 from pyformex.gui import menu
-from pyformex.plugins import geometry_menu as gm
-from pyformex.plugins.draw2d import *
+from . import draw2d
 
 ################################## Menu #############################
 
 def create_menu(before='help'):
     """Create the menu."""
     MenuData = [
-        ("&Set grid", create_grid),
-        ("&Remove grid", remove_grid),
+        ("&Set grid", draw2d.create_grid),
+        ("&Remove grid", draw2d.remove_grid),
         ("---", None),
-        ("&Toggle Preview", toggle_preview, {'checkable': True}),
+        ("&Draw Points", draw2d.draw_points),
+        ("&Draw Polyline", draw2d.draw_polyline),
+        ("&Draw Curve", draw2d.draw_curve),
+        ("&Draw Nurbs", draw2d.draw_nurbs),
+        ("&Draw Circle", draw2d.draw_circle),
         ("---", None),
-        ("&Draw Points", draw_points),
-        ("&Draw Polyline", draw_polyline),
-        ("&Draw Curve", draw_curve),
-        ("&Draw Nurbs", draw_nurbs),
-        ("&Draw Circle", draw_circle),
+        ("&Split Curve", draw2d.split_curve),
         ("---", None),
-        ("&Split Curve", split_curve),
-        ("---", None),
-        ]
+    ]
     w = menu.Menu('Draw2d', items=MenuData, parent=pf.GUI.menu, before=before)
     return w
 
 def on_reload():
-    setDrawOptions({'bbox': 'last'})
+    draw.setDrawOptions({'bbox': 'last'})
 
 
 # End

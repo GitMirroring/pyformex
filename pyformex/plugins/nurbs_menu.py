@@ -1,4 +1,4 @@
-# flake8: noqa
+#
 ##
 ##  SPDX-FileCopyrightText: © 2007-2023 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
@@ -28,17 +28,21 @@
 """Nurbs menu
 
 """
+import pyformex as pf
+from pyformex import utils
 from pyformex.gui import menu
-from pyformex.gui.draw import _I, askItems
+from pyformex.gui import draw
+from pyformex.gui.draw import _I
+from . import draw2d
 
-from pyformex.plugins.draw2d import *
-from pyformex.plugins.objects import DrawableObjects
+from .objects import DrawableObjects
+
 
 
 # We subclass the DrawableObject to change its toggleAnnotation method
 class NurbsObjects(DrawableObjects):
     def __init__(self):
-        DrawableObjects.__init__(self, clas=NurbsCurve)
+        DrawableObjects.__init__(self, clas=draw.NurbsCurve)
 
     def toggleAnnotation(self, i=0, onoff=None):
         """Toggle mesh annotations on/off.
@@ -52,10 +56,11 @@ class NurbsObjects(DrawableObjects):
         action = toggle_menu.actions()[i]
         action.setChecked(selection.hasAnnotation(i))
 
+
 selection = NurbsObjects()
 
-selection_PL = objects.DrawableObjects(clas=PolyLine)
-selection_BS = objects.DrawableObjects(clas=BezierSpline)
+selection_PL = DrawableObjects(clas=draw.PolyLine)
+selection_BS = DrawableObjects(clas=draw.BezierSpline)
 
 ntoggles = len(selection.annotations)
 def toggleEdgeNumbers():
@@ -76,25 +81,26 @@ def toggleAvgNormals():
 ##                               ])
 
 class _options():
-    color = 'blue';
-    ctrl = True;
-    ctrl_numbers = False;
-    knots = True;
-    knotsize = 6;
-    knot_numbers = False;
-    knot_values = False;
+    color = 'blue'
+    ctrl = True
+    ctrl_numbers = False
+    knots = True
+    knotsize = 6
+    knot_numbers = False
+    knot_values = False
 
 
 def drawNurbs(N):
-    draw(N, color=_options.color, nolight=True)
+    draw.draw(N, color=_options.color, nolight=True)
     if _options.ctrl:
-        draw(N.coords, nolight=True)
+        draw.draw(N.coords, nolight=True)
         if _options.ctrl_numbers:
-            drawNumbers(N.coords, nolight=True)
+            draw.drawNumbers(N.coords, nolight=True)
     if _options.knots:
-        draw(N.knotPoints(), color=_options.color, marksize=_options.knotsize, nolight=True)
+        draw.draw(N.knotPoints(), color=_options.color,
+                  marksize=_options.knotsize, nolight=True)
         if _options.knot_numbers:
-            drawNumbers(N.knotPoints(), nolight=True)
+            draw.drawNumbers(N.knotPoints(), nolight=True)
 
 
 # Override some functions for nurbs
@@ -111,9 +117,9 @@ def createNurbsCurve(N, name=None):
     drawNurbs(N)
     if name is None:
         name = an.peek()
-        res = askItems([
+        res = draw.askItems([
             _I('name', name, text='Name for storing the object'),
-            ])
+        ])
         if not res:
             return None
 
@@ -122,7 +128,7 @@ def createNurbsCurve(N, name=None):
         next(an)
     print(name)
     print(pf.PF)
-    export({name: N})
+    draw.export({name: N})
     print(pf.PF)
     selection.set([name])
     return name
@@ -130,14 +136,15 @@ def createNurbsCurve(N, name=None):
 
 def createInteractive():
     mode='nurbs'
-    res = askItems([('degree', 3), ('closed', False)])
-    obj_params.update(res)
-    print("z value = %s" % the_zvalue)
-    points = draw2D(mode='point', npoints=-1, zvalue=the_zvalue)
+    res = draw.askItems([('degree', 3), ('closed', False)])
+    draw2d.obj_params.update(res)
+    print("z value = %s" % draw2d.the_zvalue)
+    points = draw2d.draw2D(mode='point', npoints=-1, zvalue=draw2d.the_zvalue,
+                           preview=draw2d.obj_params.get('preview', False))
     if points is None:
         return
     print("POINTS %s" % points)
-    N = drawnObject(points, mode=mode)
+    N = draw2d.drawnObject(points, mode=mode)
     pf.canvas.removeHighlight()
     if N:
         createNurbsCurve(N, name=None)
@@ -149,11 +156,11 @@ def fromControlPolygon():
 
     if selection_PL.check(single=True):
         n = selection_PL.names[0]
-        C = named(n)
-        res = askItems([('degree', 3)])
-        N = NurbsCurve(C.coords, degree=res['degree'])
+        C = draw.named(n)
+        res = draw.askItems([('degree', 3)])
+        N = draw.NurbsCurve(C.coords, degree=res['degree'])
         createNurbsCurve(N, name=None)
-        draw(C)
+        draw.draw(C)
 
 
 def fromPolyLine():
@@ -162,8 +169,8 @@ def fromPolyLine():
 
     if selection_PL.check(single=True):
         n = selection_PL.names[0]
-        C = named(n)
-        N = NurbsCurve(C.coords, degree=1, blended=False)
+        C = draw.named(n)
+        N = draw.NurbsCurve(C.coords, degree=1, blended=False)
         createNurbsCurve(N, name=None)
 
 
@@ -173,19 +180,17 @@ def create_menu(before='help'):
     """Create the menu."""
     MenuData = [
         ("&Select drawable", selection.ask),
-        ("&Set grid", create_grid),
-        ("&Remove grid", remove_grid),
-        ("---", None),
-        ("&Toggle Preview", toggle_preview, {'checkable': True}),
+        ("&Set grid", draw2d.create_grid),
+        ("&Remove grid", draw2d.remove_grid),
         ("---", None),
         ("&Create Nurbs Curve ", [
             ("Interactive", createInteractive),
             ("From Control Polygon", fromControlPolygon),
             ("Convert PolyLine", fromPolyLine),
-#            ("Convert BezierSpline",fromBezierSpline),
-            ]),
+            # ("Convert BezierSpline",fromBezierSpline),
+        ]),
         ("---", None),
-        ]
+    ]
     w = menu.Menu('Nurbs', items=MenuData, parent=pf.GUI.menu, before=before)
     return w
 

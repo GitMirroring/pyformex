@@ -3232,7 +3232,7 @@ Script: {pf.scriptName}
                                     print("SUBSET NAME", subsetname)
                                 if pf.verbosity(2):
                                     print(f"Writing {nels} elements"
-                                           f" from group {i}")
+                                          f" from group {i}")
                                 writeElems(fil, els, p.eltype, name=subsetname,
                                            eid=elnrs, nofs=self.nofs, eofs=self.eofs)
                                 nelems += nels
