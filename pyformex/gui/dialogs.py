@@ -83,12 +83,22 @@ class FileDialog(Dialog):
         A list of :term:`path_like` strings to add to the sidebar of the
         file selection widget. This is typically used to provide shortcuts
         to often used directories.
+    add_to_sidebar: bool
+        If True (default), an extra check option is added to the FileDialog,
+        and if the user checks the option, the selected item directory will be
+        added to the sidebar in future FileDialogs.
+        If False, this option is not presented.
+    chdir: bool
+        If True (default), an extra check option is added to the FileDialog,
+        and if the user checks the option, the selected item directory will be
+        made the current working directory.
+        If False, this option is not presented.
     extra: list
-        A list of input items to be added to the FileDialog. No input item
-        should be named 'filename'.
-    kargs:
-        Other keyword parameters to be passed to the :class:`Dialog` super
-        class.
+        A list with extra input items to be added to the FileDialog. No input
+        item should be named 'filename'.
+    **kargs:
+        The following keyword parameters can also be added and are passed to the
+        :class:`Dialog` parent class: ``enablers``, ``modal``, ``caption``.
 
     Returns
     -------
@@ -116,11 +126,12 @@ class FileDialog(Dialog):
     def __init__(self, path='.', filter='*', *, mode='file',
                  compr=False, auto_suffix=True,
                  sidebar=[], add_to_sidebar=False, chdir=False,
-                 extra=[], enablers=[],
+                 extra=[], enablers=[], modal=False,
                  caption="pyFormex File Dialog",
                  **kargs):
         """Create the dialog."""
-        pf.verbose(3, f"FILEDIALOG mode {mode} kargs {kargs}")
+        if pf.verbosity(3):
+            print(f"FILEDIALOG mode {mode} kargs {kargs}")
         items=[
             _I('filename', path, itemtype='file', filter=filter, mode=mode,
                compr=compr, auto_suffix=auto_suffix, sidebar=sidebar, text=''),
@@ -129,7 +140,7 @@ class FileDialog(Dialog):
         # we have to connect the changing of the auto_suffix value to an
         # auto_suffix setter on the filename item.
 
-        super().__init__(items=items, enablers=enablers, modal=False,
+        super().__init__(items=items, enablers=enablers, modal=modal,
                          caption=caption, parent=pf.GUI,
                          message=FileDialog.message[mode])
 
