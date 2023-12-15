@@ -94,7 +94,8 @@ EOF
 #
 # Define constants and default values for variables
 #
-RELEASE=3.5.dev0
+. RELEASE
+#RELEASE=3.5.dev0
 PYFVER=pyformex-$RELEASE
 PYTHON=${PYTHON:-python3}
 ECHO=
@@ -206,13 +207,26 @@ do_clean() {
 }
 
 do_desktop() {
-    $ECHO install pyformex/icons/pyformex-64x64.png ${PREFIX}/share/icons/hicolor/64x64/apps/
-    $ECHO install pyformex.desktop ${PREFIX}/share/applications/
+    NAME=pyformex-$VERSION
+    [ -f $NAME.desktop -a -f $NAME.png ] || {
+	[ -x "./create_desktop_file" ] && ./create_desktop_file
+    }
+    [ -f $NAME.desktop -a -f $NAME.png ] || {
+	echo "No desktop file or icon found."
+	return 1
+    }
+    if [ "$USER" = "root" ]; then
+	OPTION=-m
+    else
+	OPTION=-a
+    fi
+    $ECHO ./install_desktop_file $OPTION $NAME
 }
 
 do_all() {
     do_build
     do_install
+    do_desktop
 }
 
 ################################
@@ -286,7 +300,7 @@ EOF
 for cmd in "$@"; do
     echo "** $cmd"
     case $cmd in
-	build | clean | install | all) do_$cmd ;;
+	build | install | desktop | all | clean) do_$cmd ;;
 	find ) find_installed ;;
 	* ) echo "No such command: $cmd"; exit 1 ;;
     esac

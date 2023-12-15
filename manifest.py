@@ -36,6 +36,8 @@ from path import Path
 def listTree(path, *args, **kargs):
     return Path(path).listTree(*args, **kargs)
 
+VERSION = '3.5'
+
 # pyFormex documentation files
 DOC_FILES = listTree(
     'pyformex/doc', maxdepth=0, ftypes='f',
@@ -115,11 +117,11 @@ EXTRA_FILES = listTree(
 # Data files to be installed outside the pyformex tree
 # These are tuples (installdir,filelist)
 OTHER_DATA = [
-    ('share/pixmaps', [
-        'pyformex/icons/pyformex-64x64.png',
-        'pyformex/icons/pyformex.xpm',
-        ]),
-    ('share/applications', ['pyformex.desktop']),
+    # ('share/pixmaps', [
+    #     'pyformex/icons/pyformex-64x64.png',
+    #     'pyformex/icons/pyformex.xpm',
+    #     ]),
+    # ('share/applications', ['pyformex.desktop']),
     ('share/man/man1', [
         'pyformex/doc/pyformex.1',
         ]),
@@ -127,11 +129,17 @@ OTHER_DATA = [
     ## ('share/doc/pyformex/html',DOC_FILES),
     ]
 
+PYFVER = 'pyformex-' + VERSION
+
 DIST_FILES = [
     'README.rst',
     'LICENSE',
     'Description',
+    'RELEASE',
     'install.sh',
+    'install_desktop_file',
+    PYFVER+'.desktop',
+    PYFVER+'.png',
     'apt_install_deps',
     'ReleaseNotes',
     'manifest.py',

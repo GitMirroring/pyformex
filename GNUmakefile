@@ -141,6 +141,9 @@ FTPLOCAL= bumps:/var/ftp/pub/pyformex
 # ftp server on Savannah
 FTPPUB= bverheg@dl.sv.nongnu.org:/releases/pyformex/
 
+DESKTOPFILES= pyformex-${VERSION}.desktop pyformex-${VERSION}.png
+
+
 .PHONY: manifest dist sdist signdist cleandist pub clean distclean html latexpdf pubdoc minutes website dist.stamped showversion version tag register bumprelease bumpversion setversion stampall stampstatic stampstaticdirs pubrelease html lib lib3
 
 ##############################
@@ -214,7 +217,10 @@ ${PYFORMEXDIR}/pyformex: RELEASE
 	sed -i "/^REQVER=/s|=.*|=$${REQVER}|" $@
 
 install.sh: RELEASE
-	sed -i "s|RELEASE=.*|RELEASE=${RELEASE}|" $@
+	sed -i "s|^RELEASE=.*|RELEASE=${RELEASE}|" $@
+
+manifest.py: RELEASE
+	sed -i "/^VERSION =/s|=.*|= '${VERSION}'|" $@
 
 setup.py: RELEASE
 	sed -i \
@@ -237,6 +243,11 @@ ${LIBDIR}/%: RELEASE
 
 ${PYFORMEXDIR}/plugins/fe_abq.py: RELEASE
 	sed -i "/.*Abaqus input file created by/s/x .* (/x ${RELEASE} (/" $@
+
+desktop: ${DESKTOPFILES}
+
+${DESKTOPFILES}: RELEASE ./create_desktop_file
+	./create_desktop_file
 
 # Stamp files with the version/release date
 
