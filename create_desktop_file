@@ -24,12 +24,16 @@
 ##
 echo "pyFormex desktop integration"
 . RELEASE
-EXEC=pyformex-$RELEASE      # the executable command
-ANNOT=$VERSION              # the annotation on the icon
+# Options need be in order:  [-a ANNOT] [-x EXEC] OPTIONS
+[[ $1 = -a ]] && { ANNOT=$2; shift 2; }
+[[ $1 = -x ]] && { EXEC=$2; shift 2; }
+EXEC=${EXEC:-pyformex-$RELEASE}      # the executable command
+ANNOT=${ANNOT:-$VERSION}              # the annotation on the icon
 OPTIONS=$@                  # the extra options on the command line
 NAME=pyformex-$ANNOT        # the name of the icon and desktop files
 DESKTOP=$NAME.desktop
 ICON=$NAME.png
+
 
 cat <<EOF
   EXEC=$EXEC
@@ -71,7 +75,7 @@ cat > $DESKTOP <<EOF
 Type=Application
 Exec=$EXEC $OPTIONS
 Icon=$NAME
-Name=pyFormex $VERSION
+Name=pyFormex $ANNOT
 GenericName=pyFormex 3D Geometry Manipulator
 Comment=Python framework to create, transform, manipulate and render 3D geometry
 Categories=Education;Science;Engineering;Development

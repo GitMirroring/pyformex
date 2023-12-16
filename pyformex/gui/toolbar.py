@@ -61,8 +61,7 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
         their points are inside the rectangle.
     filter: str
         The picking filter that is activated on entering the pick mode.
-        It should be one of the Canvas.selection_filters: 'none', 'single',
-        'closest', 'connected'.
+        It should be one of the :attr:`Canvas.selection_filters`.
         The active filter can be changed from a combobox in the statusbar.
         The available filters depend on the picking tool.
     oneshot: bool.
@@ -144,7 +143,7 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
     filters = _tool_filter_choices(tool)
     filter_combo = widgets.InputCombo(
         'Filter:', None, choices=filters, func=_set_selection_filter)
-    if filter is not None and filter in filters:
+    if filter in filters:
         filter_combo.setValue(filter)
     # combobox for tool switching
     pick_tools = {'pix': 'Pixels', 'any': 'Any Point', 'all': 'All Points'}

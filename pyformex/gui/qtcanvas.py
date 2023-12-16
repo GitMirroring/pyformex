@@ -222,7 +222,10 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     """
     _exclude_members_ = ['Communicate']
 
-    selection_filters = ['none', 'single', 'closest', 'conn0', 'conn1', 'conn2']
+    selection_filters = ['none', 'single', 'closest',
+                         'conn0', 'conn1', 'conn2',
+                         'conn0_', 'conn1_', 'conn2_',
+                         ]
 
     # private signal class
     class Communicate(QtCore.QObject):
@@ -494,7 +497,6 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             x1, y1 = max(x1, x0+2), max(y1, y0+2)
             crop = crop[y0+1:y1, x0+1:x1]
         crop = crop.reshape(-1, 4)
-        print
         uniq = at.uniqueRows(crop)
         crop = crop[uniq]
         ids = crop.view(np.uint32).reshape(-1)
@@ -737,13 +739,10 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.signals.DONE.connect(self.accept_selection)
             self.signals.CANCEL.connect(self.cancel_selection)
             self.pickable = pickable
-            self.selection_front = None
+            # self.selection_front = None
         self.pick_tool = tool
-        if filter == 'none':
-            filter = None
-        self.selection_filter = filter
-        if filter is None:
-            self.selection_front = None
+        self.selection_filter = str(filter).lower()
+        self.single_actor = not self.selection_filter.endswith('_')
         self.selection.clear()
         self.selection.obj_type = self.pick_mode
         if pf.debugon(pf.DEBUG.PICK):
@@ -752,7 +751,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
 
     def finish_selection(self):
-        """End an interactive picking mode."""
+        """End interactive picking mode."""
         if pf.debugon(pf.DEBUG.PICK):
             print("Finish selection")
         self.mousehandler.reset(LEFT, NONE)
@@ -802,6 +801,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         if pf.debugon(pf.DEBUG.PICK):
             print(f"PICK_PIXELS {self.pick_mode}")
         # With pick_pixels, pickable can only be set on the actors.
+        # TODO: Can we enforce a pickable list through the filters?
         # if self.pickable is None:
         #     pickable = [a for a in self.actors if a.pickable]
         # else:
@@ -848,8 +848,12 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                     self.picked.add(picked, key=i)
 
 
-    def filter_closest(self, picked):
-        """Narrow a Collection to its single item closest to the camera plane"""
+    def filter_closest(self, picked, single):
+        """Narrow a Collection to item(s) closest to the camera plane
+
+        If single is True, only a single item is kept. Else all the items
+        on the actor with the closest item.
+        """
         if not picked:
             return picked
         imin = -1
@@ -891,34 +895,39 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                     self.camera.eye, -self.camera.axis)
                 j = d.argmin()
                 k = j // X.shape[1]
+                if not single:
+                    picked[i] = v[k:k+1]
                 if imin < 0 or d[j] < dmin:
                     imin, jmin, dmin = i, v[k], d[j]
-            picked.clear()
-            picked.add([jmin], key=imin)
+            if single:
+                picked.clear()
+                picked.add([jmin], key=imin)
             picked.depth = dmin
 
 
     def filter_connected(self, picked, level=1):
         """Narrow a Collection to the items connected to self.selection"""
-        if not picked:
+        if not picked or picked.obj_type != 'element':
             return
         if not self.selection:
-            # set to closest picked item
+            # initialize selection to closest picked item
             self.selection = picked.copy()
-            self.filter_closest(self.selection)
-            print(f"INITIAL SELECTION {self.selection}")
-        if picked.obj_type == 'element':
-            for i in self.selection:
-                if i in picked:
-                    o = self.actors[i].object
-                    if not isinstance(o, Mesh):
-                        del picked[i]
-                    else:
-                        start = self.selection[i]
-                        new = self.picked[i]
-                        test = np.union1d(start, new)
-                        ok = o.connectedElements(start, test, level)
-                        self.picked[i] = np.intersect1d(ok, new)
+            self.filter_closest(self.selection, single=self.single_actor)
+        for i in picked:
+            if i in self.selection:
+                o = self.actors[i].object
+                if isinstance(o, Mesh):
+                    start = self.selection[i]
+                    new = self.picked[i]
+                    # TODO: should connectedElements always add start
+                    # to test and return intersect? would make this simpler
+                    test = np.union1d(start, new)
+                    ok = o.connectedElements(start, test, level)
+                    picked[i] = np.intersect1d(ok, new)
+                else:
+                    del picked[i]
+            else:
+                del picked[i]
 
 
     def modify_selection(self):
@@ -943,7 +952,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         elif self.mod == _PICK_REMOVE:
             self.selection.remove(self.picked)
         if self.selection_filter == 'single':
-            self.filter_closest(self.selection)
+            self.filter_closest(self.selection, single=True)
 
 
     def modify_and_highlight(self):
@@ -988,12 +997,18 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
             - single: keeps only a single item
             - closest: keeps only the item closest to the user.
-            - conn?: keeps only the items connected to the already selected
-              items or to the closest picked item if nothing has been selected
-              yet. The ? can be one of 0, 1 or 2 to define the level of
-              the connectors (point, edge, face). The default is 1 (edge).
-              The conn? filters only work when picking mode is 'element' and
-              for objects of type Mesh.
+            - conn*: these filters only work when picking mode is 'element' and
+              for objects of type Mesh. They keep only the items connected to
+              the already selected items or to the closest picked item if
+              nothing has been selected yet. Any filter name starting with
+              'conn' will activate the connected filter.
+              If 'conn' is followed by a '0', '1' or '2', that number defines
+              the level of the connectors (point, edge, face). The default level
+              is 1 (edge). By default the connected filters restrict the
+              selection to a single actor. Adding a '_' at the end of the
+              filter name allows simultaneous picking of connected elements
+              on multiple actors.
+
         _rect: tuple
             A tuple (x0, y0, x1, y1) speciying the rectangular part on the
             canvas that will be picked. Allows simulated picking.
@@ -1025,20 +1040,19 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             while not self.selection_canceled:
                 self.wait_interaction()  # wait for user to pick a rectangle
                 if not self.selection_canceled:
-                    # if pf.debugon(pf.DEBUG.PICK):
-                    #     print(f"{self.pick_tool=}, {self.rectangle=}")
                     if self.pick_tool == 'pix':
                         self.pick_pixels()  # pick by pixels
                     else:
                         self.pick_parts()  # pick by points
                     if self.selection_filter in ['single', 'closest']:
-                        self.filter_closest(self.picked)
+                        self.filter_closest(self.picked,
+                                            single=self.single_actor)
                     elif str(self.selection_filter)[:4] == 'conn':
                         try:
                             connlevel = int(self.selection_filter[5])
                         except Exception:
                             connlevel = 1
-                        self.filter_connected(self.picked, connlevel)
+                        self.filter_connected(self.picked, level=connlevel)
                     func(self)
                     self.update()
                     if oneshot or (
