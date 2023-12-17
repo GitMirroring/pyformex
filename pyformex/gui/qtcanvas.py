@@ -201,6 +201,8 @@ class MouseHandler():
                 shape = 'default'
             cursor = MouseHandler.cursor_shape[shape]
         self.canvas.setCursor(cursor)
+        if pf.debugon(pf.DEBUG.MOUSE):
+            print(f"{cursor=}")
 
 
 ################# Single Interactive OpenGL Canvas ###############
@@ -222,10 +224,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     """
     _exclude_members_ = ['Communicate']
 
-    selection_filters = ['none', 'single', 'closest',
-                         'conn0', 'conn1', 'conn2',
-                         'conn0_', 'conn1_', 'conn2_',
-                         ]
+    pick_filters = ['none', 'single', 'closest', 'connected', 'connected_',
+                    'conn0', 'conn1', 'conn2', 'conn0_', 'conn1_', 'conn2_']
 
     # private signal class
     class Communicate(QtCore.QObject):
@@ -262,7 +262,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.mod = NONE
         self.dynamouse = True  # dynamic mouse action works on mouse move
         self.dynamic = None    # what action on mouse move
-        self.pick_modes = ['actor', 'element', 'face', 'edge', 'point']
+        self.pick_modes = ['actor', 'element', 'point']
+        # TODO: implement picking of 'face' and 'edge'
         self.pick_tools = ['pix', 'any', 'all']
         self.pick_mode = None
         self.pick_tool = pf.cfg['draw/picktool']
@@ -719,35 +720,45 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 ####################### INTERACTIVE PICKING ############################
 
 
-    def start_selection(self, mode, tool, filter, pickable=None):
+    def start_pick_mode(self, mode):
         """Start an interactive picking mode.
 
         If selection mode was already started, mode is disregarded and
         this can be used to change the tool or filter.
         """
         if pf.debugon(pf.DEBUG.PICK):
-            print(f"PICK: Start selection {mode=}, {tool=}, {filter=}")
-        if self.pick_mode is None:
-            self.pick_mode = mode
-            self.mousehandler.set(LEFT, NONE, self.mouse_rectangle)
-            self.mousehandler.set(LEFT, SHIFT, self.mouse_rectangle)
-            self.mousehandler.set(LEFT, CTRL, self.mouse_rectangle)
-            self.mousehandler.set(RIGHT, NONE, self.emit_done)
-            self.mousehandler.set(RIGHT, SHIFT, self.emit_cancel)
-            self.mousehandler.setCursorShape(
-                'pick' if self.pick_mode == 'point' else 'cross')
-            self.signals.DONE.connect(self.accept_selection)
-            self.signals.CANCEL.connect(self.cancel_selection)
-            self.pickable = pickable
-            # self.selection_front = None
-        self.pick_tool = tool
-        self.selection_filter = str(filter).lower()
-        self.single_actor = not self.selection_filter.endswith('_')
+            print(f"PICK: Start selection {mode=}")
+        self.pick_mode = mode
+        self.mousehandler.set(LEFT, NONE, self.mouse_rectangle)
+        self.mousehandler.set(LEFT, SHIFT, self.mouse_rectangle)
+        self.mousehandler.set(LEFT, CTRL, self.mouse_rectangle)
+        self.mousehandler.set(RIGHT, NONE, self.emit_done)
+        self.mousehandler.set(RIGHT, SHIFT, self.emit_cancel)
+        self.mousehandler.setCursorShape(
+            'pick' if self.pick_mode == 'point' else 'cross')
+        self.signals.DONE.connect(self.accept_selection)
+        self.signals.CANCEL.connect(self.cancel_selection)
         self.selection.clear()
         self.selection.obj_type = self.pick_mode
         if pf.debugon(pf.DEBUG.PICK):
             print(f"PICK started: {self.pick_mode=}, {self.selection}")
         self.removeHighlight()
+
+
+    def set_pick_tools(self, tool, filter, pickable):
+        """Change the picking tools while keeping selection"""
+        if pf.debugon(pf.DEBUG.PICK):
+            print(f"PICK: Set selection tools {tool=}, {filter=}")
+        if tool is not None:
+            self.pick_tool = str(tool)[:3].lower()
+        if filter is not None:
+            filter = str(filter).lower()
+            if filter not in self.pick_filters:
+                raise ValueError(f"Invalid pick filter: '{filter}'")
+            self.pick_filter = filter
+            self.single_actor = not self.pick_filter.endswith('_')
+        if pickable is not None:
+            self.pickable = pickable
 
 
     def finish_selection(self):
@@ -777,7 +788,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         if clear:
             self.selection.clear()
             self.selection_accepted = False
-        self.selection_canceled = True
+        self.pick_canceled = True
         self.interaction_busy = False
 
 
@@ -905,7 +916,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             picked.depth = dmin
 
 
-    def filter_connected(self, picked, level=1):
+    def filter_connected(self, picked, level):
         """Narrow a Collection to the items connected to self.selection"""
         if not picked or picked.obj_type != 'element':
             return
@@ -951,7 +962,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             self.selection.add(self.picked)
         elif self.mod == _PICK_REMOVE:
             self.selection.remove(self.picked)
-        if self.selection_filter == 'single':
+        if self.pick_filter == 'single':
             self.filter_closest(self.selection, single=True)
 
 
@@ -1027,9 +1038,12 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
               In the latter case, the returned Collection is always empty.
               It is also possible to test on the length of the selection.
         """
+        if self.pick_mode is None and mode not in self.pick_modes:
+            raise ValueError(f"Invalid pick mode {mode}")
         self.setFocus()
-        self.selection_canceled = False
-        self.start_selection(mode, tool, filter, pickable)
+        self.pick_canceled = False
+        self.start_pick_mode(mode)
+        self.set_pick_tools(tool, filter, pickable)
         if not callable(func):
             func = QtCanvas.modify_and_highlight
         self.events = []
@@ -1037,22 +1051,22 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             # create events for programmed pick
             self.events.extend(self.mouse_rect_pick_events(_rect))
         try:
-            while not self.selection_canceled:
+            while not self.pick_canceled:
                 self.wait_interaction()  # wait for user to pick a rectangle
-                if not self.selection_canceled:
+                if not self.pick_canceled:
                     if self.pick_tool == 'pix':
                         self.pick_pixels()  # pick by pixels
                     else:
                         self.pick_parts()  # pick by points
-                    if self.selection_filter in ['single', 'closest']:
+                    if self.pick_filter in ['single', 'closest']:
                         self.filter_closest(self.picked,
                                             single=self.single_actor)
-                    elif str(self.selection_filter)[:4] == 'conn':
+                    elif self.pick_filter[:4] == 'conn':
                         try:
-                            connlevel = int(self.selection_filter[5])
+                            connlevel = int(self.pick_filter[4:5])
                         except Exception:
-                            connlevel = 1
-                        self.filter_connected(self.picked, level=connlevel)
+                            connlevel = -1
+                        self.filter_connected(self.picked, connlevel)
                     func(self)
                     self.update()
                     if oneshot or (

@@ -61,7 +61,7 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
         their points are inside the rectangle.
     filter: str
         The picking filter that is activated on entering the pick mode.
-        It should be one of the :attr:`Canvas.selection_filters`.
+        It should be one of the :attr:`Canvas.pick_filters`.
         The active filter can be changed from a combobox in the statusbar.
         The available filters depend on the picking tool.
     oneshot: bool.
@@ -101,27 +101,28 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
     def _tool_filter_choices(tool):
         """Return the possible selection filters for the tool"""
         if mode == 'element':
-            filters = pf.canvas.selection_filters
+            filters = pf.canvas.pick_filters
         else:
-            filters = pf.canvas.selection_filters[:3]
+            filters = pf.canvas.pick_filters[:3]
         return filters
 
-    def _set_selection_filter(item):
+    def _set_pick_filter(item):
         """Set the selection filter mode
 
         This function is used to change the selection filter from the
         selection InputCombo widget.
-        s is one of the strings in selection_filters.
+        s is one of the strings in pick_filters.
         """
-        s = item.value()
-        if pf.canvas.pick_mode is not None and s in pf.canvas.selection_filters:
-            # filter changed during picking: restart
-            pf.canvas.start_selection(None, pf.canvas.pick_tool, s)
+        filtr = item.value()
+        if pf.canvas.pick_mode is not None and filtr in pf.canvas.pick_filters:
+            # change the pick filter, keeping tool and pickable
+            pf.canvas.set_pick_tools(None, filtr, None)
 
     def _set_pick_tool(item):
         """Set the value of the pick tool (first 3 chars)"""
         nonlocal filters, filter_combo, tool
-        pf.canvas.pick_tool = item.value()[:3].lower()
+        # change the pick filter, keeping tool and pickable
+        pf.canvas.set_pick_tools(item.value(), None, None)
         filters = _tool_filter_choices(tool)
         # print("CHANGE FILTERS",tool,filters)
         filter_combo.setChoices(filters)
@@ -142,7 +143,7 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
     # combobox for filter selection
     filters = _tool_filter_choices(tool)
     filter_combo = widgets.InputCombo(
-        'Filter:', None, choices=filters, func=_set_selection_filter)
+        'Filter:', None, choices=filters, func=_set_pick_filter)
     if filter in filters:
         filter_combo.setValue(filter)
     # combobox for tool switching
