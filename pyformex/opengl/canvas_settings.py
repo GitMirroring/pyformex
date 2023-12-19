@@ -208,6 +208,24 @@ class CanvasSettings(Dict):
             'wiremode': -1,
             'avgnormals': False,
         }),
+        'flat': Dict({
+            'smooth': False,
+            'fill': True,
+            'lighting': False,
+            'alphablend': False,
+            'transparency': 0.5,
+            'wiremode': -1,
+            'avgnormals': False,
+        }),
+        'flatwire': Dict({
+            'smooth': False,
+            'fill': True,
+            'lighting': False,
+            'alphablend': False,
+            'transparency': 0.5,
+            'wiremode': 1,
+            'avgnormals': False,
+        }),
         'smooth': Dict({
             'smooth': True,
             'fill': True,
@@ -235,24 +253,6 @@ class CanvasSettings(Dict):
             'wiremode': 1,
             'avgnormals': False,
         }),
-        'flat': Dict({
-            'smooth': False,
-            'fill': True,
-            'lighting': False,
-            'alphablend': False,
-            'transparency': 0.5,
-            'wiremode': -1,
-            'avgnormals': False,
-        }),
-        'flatwire': Dict({
-            'smooth': False,
-            'fill': True,
-            'lighting': False,
-            'alphablend': False,
-            'transparency': 0.5,
-            'wiremode': 1,
-            'avgnormals': False,
-        }),
     }
     bgcolor_modes = ['solid', 'vertical', 'horizontal', 'full']
     edge_modes = ['none', 'feature', 'all']
@@ -261,6 +261,13 @@ class CanvasSettings(Dict):
         """Create a new set of CanvasSettings."""
         Dict.__init__(self)
         self.reset(kargs)
+
+    @property
+    def shading(self):
+        if self.fill:
+            return 'smooth' if self.smooth else 'flat'
+        else:
+            return 'wire'
 
     def reset(self, d={}):
         """Reset the CanvasSettings to its defaults.
@@ -317,9 +324,14 @@ class CanvasSettings(Dict):
                              'flat', 'flatwire']:
                         pass
                     else:
-                        raise
+                        raise ValueError('Invalide rendermode value')
+                elif k == 'shading':
+                    if v in ['wire', 'flat', 'smooth']:
+                        pass
+                    else:
+                        raise ValueError('Invalide shading value')
                 else:
-                    raise
+                    raise ValueError("Invalid key")
                 ok[k] = v
             except Exception:
                 if strict:

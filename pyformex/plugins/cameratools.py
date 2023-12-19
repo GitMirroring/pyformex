@@ -72,6 +72,7 @@ def setNear(fld):
     # print "%s = %s" % (val,res)
     cam.setClip(res, cam.far)
     pf.canvas.update()
+
 def setFar(fld):
     val = fld.value()/100.
     cam = pf.canvas.camera

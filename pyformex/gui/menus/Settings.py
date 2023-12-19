@@ -480,10 +480,7 @@ def setRendering():
         updateSettings(res)
         vp = pf.GUI.viewports.current
         vp.resetLighting()
-        # if pf.cfg['render/mode'] != vp.rendermode:
-        # print("SETMODE", pf.cfg['render/mode'], pf.cfg['render/lighting'])
         vp.setRenderMode(pf.cfg['render/mode'], pf.cfg['render/lighting'])
-        # print(vp.rendermode, vp.settings.lighting)
         vp.update()
         toolbar.updateLightButton()
 

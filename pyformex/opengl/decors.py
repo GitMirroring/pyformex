@@ -233,7 +233,7 @@ class ColorLegend(Actor):
                 print(f"FONT HEIGHT {fh}")
 
             if textcolor is None:
-                textcolor = pf.canvas.settings['fgcolor']
+                textcolor = pf.canvas.settings.fgcolor
 
             if self.lefttext:
                 x = F.coords[0, 0, 0] - self.xgap

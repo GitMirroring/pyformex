@@ -284,10 +284,10 @@ class Canvas():
             lighting = self.settings.lighting
 
         if self.camera:
-            if mode != self.rendermode or lighting != self.settings.lighting:
+            if mode != self.rendermode \
+               or lighting != self.settings.lighting:
                 self.rendermode = mode
                 self.scene.changeMode(self, mode)
-
             self.settings.lighting = lighting
             self.reset()
 
@@ -635,8 +635,9 @@ class Canvas():
         """Reset the rendering engine.
 
         The rendering machine is initialized according to self.settings:
-        - self.rendermode: one of
-        - self.lighting
+
+        - self.rendermode
+        - self.settings.lighting
         """
         self.setDefaults()
         self.setBackground(self.settings.bgcolor, self.settings.bgimage)
@@ -660,39 +661,6 @@ class Canvas():
     def glFinish(self):
         """Flush all OpenGL commands, making sure the display is updated."""
         GL.glFinish()
-
-
-    # TODO: this is here for compatibility reasons
-    # should be removed after complete transition to shaders
-    def draw_sorted_objects(self, objects, alphablend):
-        """Draw a list of sorted objects through the fixed pipeline.
-
-        If alphablend is True, objects are separated in opaque
-        and transparent ones, and the opaque are drawn first.
-        Inside each group, ordering is preserved.
-        Else, the objects are drawn in the order submitted.
-        """
-        if alphablend:
-            opaque = [a for a in objects if a.opak]
-            transp = [a for a in objects if not a.opak]
-            for obj in opaque:
-                self.setDefaults()
-                obj.draw(canvas=self)
-            GL.glEnable(GL.GL_BLEND)
-            GL.glDepthMask(GL.GL_FALSE)
-            if pf.cfg['draw/disable_depth_test']:
-                GL.glDisable(GL.GL_DEPTH_TEST)
-            GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
-            for obj in transp:
-                self.setDefaults()
-                obj.draw(canvas=self)
-            GL.glEnable(GL.GL_DEPTH_TEST)
-            GL.glDepthMask(GL.GL_TRUE)
-            GL.glDisable(GL.GL_BLEND)
-        else:
-            for obj in objects:
-                self.setDefaults()
-                obj.draw(canvas=self)
 
 
     def display(self):

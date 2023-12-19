@@ -799,24 +799,20 @@ class Actor(BaseActor):
         self.drawable = []
         if self.ndim >= 2:
             self._prepareNormals(canvas)
-            if self.mode:
-                rendermode = self.mode
-            else:
-                rendermode = canvas.rendermode
-            if rendermode == 'wireframe':
-                # Draw the colored edges
+            mode = self.mode if self.mode else canvas.rendermode
+            if mode == 'wireframe':
+                # Colored edges
                 if self.edges is not None:
                     self._addLinesPoints(self.edges)
             else:
                 # Draw the colored faces
                 self._addFaces()
                 # Overlay the black edges (or not)
-                if rendermode.endswith('wire') \
-                   or canvas.settings['wiremode'] > 0:
+                if mode.endswith('wire') \
+                   or canvas.settings.wiremode > 0:
                     self._addWires(self.edges)
         else:
             # Lines or points
-            # print("FACES", self.faces)
             self._addLinesPoints(self.faces)
 
         #### CHILDREN ####
