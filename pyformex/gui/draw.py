@@ -2755,6 +2755,7 @@ def renderMode(mode, light=None):
     toolbar.updateNormalsButton()
     toolbar.updateTransparencyButton()
     toolbar.updateLightButton()
+    toolbar.updateWireButton()
     pf.app.processEvents()
 
 

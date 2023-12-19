@@ -267,6 +267,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.pick_tools = ['pix', 'any', 'all']
         self.pick_mode = None
         self.pick_tool = pf.cfg['draw/picktool']
+        self.pick_filter = 'none'
         self.selection = Collection()
         self.trackfunc = None
         self.picked = None

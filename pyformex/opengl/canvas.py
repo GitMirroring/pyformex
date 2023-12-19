@@ -310,6 +310,7 @@ class Canvas():
         If no mode is specified, the current wiremode is used. A negative
         value inverses the state.
         """
+        # print(f"SETWIREMODE {state=}, {mode=}")
         oldstate = self.settings.wiremode
         if state is None and mode is None:
             # just toggle
@@ -355,6 +356,7 @@ class Canvas():
 
     def do_wiremode(self, state, oldstate):
         """Change the wiremode"""
+        # print(f"DO_WIREMODE {state=}, {oldstate=}")
         if state != oldstate and (state>0 or oldstate>0):
             # TODO: switching between two <= modes does not change anything
             self.scene.changeMode(self)

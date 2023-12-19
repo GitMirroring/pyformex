@@ -811,8 +811,8 @@ class Actor(BaseActor):
                 # Draw the colored faces
                 self._addFaces()
                 # Overlay the black edges (or not)
-                if rendermode.endswith('wire'):
-                    # print("ADDWIRES")
+                if rendermode.endswith('wire') \
+                   or canvas.settings['wiremode'] > 0:
                     self._addWires(self.edges)
         else:
             # Lines or points
@@ -1136,6 +1136,7 @@ class Actor(BaseActor):
                 print("FEATURE EDGES NOT YET IMPLEMENTED")
                 elems = None
 
+        # print("THERE IS AN ERROR HERE")
         if elems is not None and elems['indices'].size > 0:
             D = Drawable(self, name=self.name+"_wires",
                          **self.edges,
