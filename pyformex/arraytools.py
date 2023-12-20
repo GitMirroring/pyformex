@@ -5171,7 +5171,8 @@ def nodalSum(val, elems, nnod=-1):
 
     """
     try:
-        from pyformex.lib.misc import nodalsum
+        from pyformex.lib import misc
+        nodalsum = misc.nodalsum
     except ImportError:
         # Could not import nodalsum form pyformex.lib
         # So we define a replacement here
