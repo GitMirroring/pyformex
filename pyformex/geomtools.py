@@ -1841,11 +1841,11 @@ def polygonAvgNormals(coords, elems, weights='angle',
     return normals
 
 
-# TODO: remove after 2022-06; deprecated 2021-12
-@utils.deprecated_by("geomtools.averageNormals", "geomtools.polygonAvgNormals")
-def averageNormals(coords, elems, atNodes=False, treshold=None):
-    return polygonAvgNormals(coords, elems, weights=None,
-                             atnodes=atNodes, treshold=treshold)
+# # TODO: remove after 2022-06; deprecated 2021-12
+# @utils.deprecated_by("geomtools.averageNormals", "geomtools.polygonAvgNormals")
+# def averageNormals(coords, elems, atNodes=False, treshold=None):
+#     return polygonAvgNormals(coords, elems, weights=None,
+#                              atnodes=atNodes, treshold=treshold)
 
 
 # TODO: if there are internal angles ~180, we might split first

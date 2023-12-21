@@ -38,7 +38,8 @@ from pyformex import arraytools as at
 from pyformex import colors
 from pyformex.coords import Coords, bbox
 from pyformex.simple import cuboid2d
-from .canvas_settings import CanvasSettings, Light, LightProfile
+from .canvas_settings import (CanvasSettings, Light, LightProfile,
+                              Rendermode, RenderProfiles)
 from .scene import Scene
 from .renderer import Renderer
 from .actors import Actor
@@ -117,19 +118,7 @@ def drawGrid(x1, y1, x2, y2, nx, ny):
 #############################################################################
 
 
-def print_camera(self):
-    print(self.report())
-
-
-def print_lighting(s):
-    try:
-        settings = pf.GUI.viewports.current.settings
-        print(f"{s}: LIGTHING {settings.lighting} ({id(settings)})")
-    except Exception:
-        print("No settings yet")
-
-
-class Canvas():
+class Canvas:
     """A canvas for OpenGL rendering.
 
     The Canvas is a class holding all global data of an OpenGL scene rendering.
@@ -162,9 +151,10 @@ class Canvas():
         self.camera = None
         self.triade = None
         self.grid = None
+        # self.setRenderMode(pf.cfg['draw/rendermode'])
+        self._rendermode = Rendermode.from_str(pf.prefcfg['draw/rendermode'])
         self.settings = CanvasSettings(**settings)
         self.mode2D = False
-        self.setRenderMode(pf.cfg['draw/rendermode'])
         self.picking = False
         self.resetLighting()
         self._focus = None
@@ -176,13 +166,46 @@ class Canvas():
 
     @property
     def rendermode(self):
-        return self.settings.rendermode
+        return self._rendermode.to_str()
 
     @rendermode.setter
     def rendermode(self, mode):
-        if mode not in CanvasSettings.RenderProfiles:
+        if mode not in RenderProfiles:
             raise ValueError(f"Invalid render mode {mode}")
-        self.settings.rendermode = mode
+        self._rendermode = Rendermode.from_str(mode)
+
+
+    def renderModes():
+        """Return a list of predefined render profiles."""
+        return list(RenderProfiles)
+
+
+    def setRenderMode(self, mode):
+        """Set the rendering mode.
+
+        This sets or changes the rendermode and lighting attributes.
+        If lighting is not specified, it is set depending on the rendermode.
+
+        If the canvas has not been initialized, this merely sets the
+        attributes self.rendermode and self.lighting.
+        If the canvas was already initialized (it has a camera), and one of
+        the specified settings is different from the existing, the new mode
+        is set, the canvas is re-initialized according to the newly set mode,
+        and everything is redrawn with the new mode.
+        """
+        if mode != self.rendermode:
+            self.rendermode = mode
+            if self.camera:
+                self.scene.changeMode(self._rendermode)
+                self.reset()
+
+    @property
+    def lighting(self):
+        return self._rendermode.lighting
+
+    @lighting.setter
+    def lighting(self, onoff):
+        self._rendermode.lighting = bool(onoff)
 
     @property
     def focus(self):
@@ -263,75 +286,33 @@ class Canvas():
         self.drawoptions.update(d)
 
 
-    def setRenderMode(self, mode, lighting=None):
-        """Set the rendering mode.
-
-        This sets or changes the rendermode and lighting attributes.
-        If lighting is not specified, it is set depending on the rendermode.
-
-        If the canvas has not been initialized, this merely sets the
-        attributes self.rendermode and self.settings.lighting.
-        If the canvas was already initialized (it has a camera), and one of
-        the specified settings is different from the existing, the new mode
-        is set, the canvas is re-initialized according to the newly set mode,
-        and everything is redrawn with the new mode.
-        """
-        if mode not in CanvasSettings.RenderProfiles:
-            raise ValueError(f"Invalid render {mode=}")
-
-        self.settings.update(CanvasSettings.RenderProfiles[mode])
-        if lighting is None:
-            lighting = self.settings.lighting
-
-        if self.camera:
-            if mode != self.rendermode \
-               or lighting != self.settings.lighting:
-                self.rendermode = mode
-                self.scene.changeMode(self, mode)
-            self.settings.lighting = lighting
-            self.reset()
-
-        else:
-            if pf.debugon(pf.DEBUG.OPENGL):
-                print("NO camera, but setting rendermode anyways")
-            self.rendermode = mode
-
-
-    def setWireMode(self, state=None, mode=None):
-        """Set the wire mode.
-
-        This toggles the drawing of edges on top of 2D and 3D geometry.
-        State is either True or False, mode is 1, 2 or 3 to switch:
-
-        1: all edges
-        2: feature edges
-        3: border edges
-
-        If no mode is specified, the current wiremode is used. A negative
-        value inverses the state.
-        """
-        # print(f"SETWIREMODE {state=}, {mode=}")
-        oldstate = self.settings.wiremode
-        if state is None and mode is None:
+    def setWireMode(self, mode=None):
+        """Set the wiremode."""
+        oldmode = self._rendermode.wiremode
+        # print(f"SETWIREMODE {mode=}, {oldmode=}")
+        if oldmode is None:
+            return
+        if mode is None:
             # just toggle
-            state = -oldstate
+            mode = 1 if oldmode==0 else -oldmode
         else:
-            if mode is None:
-                mode = abs(oldstate)
-            if state is False:
-                state = -mode
-            else:
-                state = mode
-        self.settings.wiremode = state
-        self.do_wiremode(state, oldstate)
+            if mode < -3 or mode > 3:
+                mode = 0
+        self._rendermode.wiremode = mode
+        # print(f"DO_WIREMODE {mode=}, {oldmode=}")
+        if mode > 0 or oldmode > 0:
+            # both <= 0 : off stays off
+            self.changedMode()
 
 
     def getToggle(self, attr):
         """Get the value of a toggle attribute"""
         if attr == 'perspective':
             return self.camera.perspective
+        elif attr in ['lighting', 'avgnormals']:
+            return getattr(self._rendermode, attr)
         else:
-            return self.settings[attr]
+            return getattr(self.settings, attr)
 
 
     def setToggle(self, attr, state):
@@ -345,6 +326,8 @@ class Canvas():
             state = not oldstate
         if attr == 'perspective':
             self.camera.perspective = state
+        elif attr in ['lighting', 'avgnormals']:
+            setattr(self._rendermode, attr, state)
         else:
             self.settings[attr] = state
         try:
@@ -354,34 +337,28 @@ class Canvas():
             pass
 
 
-    def do_wiremode(self, state, oldstate):
-        """Change the wiremode"""
-        # print(f"DO_WIREMODE {state=}, {oldstate=}")
-        if state != oldstate and (state>0 or oldstate>0):
-            # TODO: switching between two <= modes does not change anything
-            self.scene.changeMode(self)
-            self.display()
+    def changedMode(self):
+        """Redisplay the scene  after a mode change"""
+        self.scene.changeMode(self._rendermode)
+        self.display()
 
 
     def do_alphablend(self, state, oldstate):
         """Toggle alphablend on/off."""
         if state != oldstate:
-            self.scene.changeMode(self)
-            self.display()
+            self.changedMode()
 
 
     def do_lighting(self, state, oldstate):
         """Toggle lights on/off."""
         if state != oldstate:
             self.enable_lighting(state)
-            self.scene.changeMode(self)
-            self.display()
+            self.changedMode()
 
 
     def do_avgnormals(self, state, oldstate):
-        if state!=oldstate and self.settings.lighting:
-            self.scene.changeMode(self)
-            self.display()
+        if state!=oldstate and self.lighting:
+            self.changedMode()
 
 
     def setLineWidth(self, lw):
@@ -627,7 +604,7 @@ class Canvas():
 
     def overrideMode(self, mode):
         """Override some settings"""
-        settings = CanvasSettings.RenderProfiles[mode]
+        settings = RenderProfiles[mode]
         CanvasSettings.glOverride(settings, self.settings)
 
 
@@ -637,7 +614,7 @@ class Canvas():
         The rendering machine is initialized according to self.settings:
 
         - self.rendermode
-        - self.settings.lighting
+        - self.lighting
         """
         self.setDefaults()
         self.setBackground(self.settings.bgcolor, self.settings.bgimage)

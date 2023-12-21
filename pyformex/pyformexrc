@@ -259,19 +259,19 @@ textcolor = 'black'     # default color for text drawing
 colormap = ['darkgrey', 'red', 'green', 'blue', 'cyan', 'magenta', 'yellow', 'white', \
     'black', 'darkred', 'darkgreen', 'darkblue', 'darkcyan', 'darkmagenta', 'darkyellow', 'lightgrey']
 bkcolormap = colormap
-smooth = False              # smooth shading off
-fill = False                # polygon filling off
-lighting = False            # default lights off
+# smooth = False              # smooth shading off
+# fill = False                # polygon filling off
+# lighting = False            # default lights off
 alphablend = False          # alphablend (transparency) off
 culling = False             # culling off
-avgnormals = False
+# avgnormals = False
 transparency = 0.5          # default transparency value
 pointsize = 4.0             # size of points
 linewidth = 1.0             # width of lines
 linestipple = (0, 1)         # line stipple (factor,pattern)
 marksize = 0.4              # size of 3D marks
 marktype = 'sphere'         # type of 3D mark
-wiremode = -1               # which edges to display
+# wiremode = -1               # which edges to display
 
 
 ################# canvasgrid settings ##############

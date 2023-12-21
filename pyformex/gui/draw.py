@@ -2730,26 +2730,17 @@ def colorindex(color):
     return i
 
 
-def renderModes():
-    """Return a list of predefined render profiles."""
-    from pyformex.opengl.canvas import CanvasSettings
-    return list(CanvasSettings.RenderProfiles.keys())
-
-
-def renderMode(mode, light=None):
+def renderMode(mode):
     """Change the rendering profile to a predefined mode.
 
-    Currently the following modes are defined:
-
-    - wireframe
-    - smooth
-    - smoothwire
-    - flat
-    - flatwire
-    - smooth_avg
+    Parameters
+    ----------
+    mode: str
+        The predefined render mode to be set. The available modes can
+        be obtained with ``pf.canvas.renderModes()``.
     """
-    # ERROR The following redraws twice !!!
-    pf.canvas.setRenderMode(mode, light)
+    # TODO: check ERROR The following redraws twice !!!
+    pf.canvas.setRenderMode(mode)
     pf.canvas.update()
     toolbar.updateViewportButtons(pf.canvas)
     toolbar.updateNormalsButton()
@@ -2762,23 +2753,30 @@ def renderMode(mode, light=None):
 def wireMode(mode):
     """Change the wire rendering mode.
 
-    Currently the following modes are defined: 'none', 'border',
-    'feature','all'
+    Change the display of edges on top of 2D and 3D geometry.
+
+    Parameters
+    ----------
+    mode: int | None
+        A value in the range -3..3, or None.
+        A positive value turns on one of the wire modes:
+        1 for all edges, 2 for feature edges, 3 for border edges.
+        Zero and negative values turn off the wire mode.
+        A value None toggles between on and off:
+        if the current value was nonzero, its sign is changed; if it
+        is zero, it becomes 1; if the old mode was None, it is left
+        unchanged.
     """
-    modes = ['all', 'border', 'feature']
-    if mode in modes:
-        state = True
-        mode = 1 + modes.index(mode)
-    elif mode == 'none':
-        state = False
-        mode = None
-    else:
-        return
-    pf.canvas.setWireMode(state, mode)
+    print("WIREMODE")
+    pf.canvas.setWireMode(mode)
     pf.canvas.update()
     pf.app.processEvents()
+    print("WIREMODE DONE")
 
 
+# These rendermode chaning functions are retained for compatiility.
+# New code should use renderMode instead
+# TODO: deprecate or not?
 def wireframe():
     renderMode("wireframe")
 
@@ -2793,9 +2791,6 @@ def flat():
 
 def flatwire():
     renderMode("flatwire")
-
-def smooth_avg():
-    renderMode("smooth_avg")
 
 ## def opacity(alpha):
 ##     """Set the viewports transparency."""

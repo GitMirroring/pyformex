@@ -27,6 +27,8 @@
 """This modules defines the CanvasSettings class
 
 """
+from dataclasses import dataclass, asdict
+
 import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
@@ -147,6 +149,86 @@ class LightProfile():
         return s
 
 
+#####################################
+## Rendermode ##
+
+WIREMODE = {'wire': 1, 'bord': 2, 'feat': 3}
+
+
+@dataclass(slots=True)
+class Rendermode:
+    """Store the rendermode parameters in a single object.
+
+                    fill   smooth   wiremode    avgnormals
+                          lighting
+    wireframe        F       F        None      None
+    flat             T       F         0        None
+    flatwire         T       F         1        None
+    flatbord         T       F         2        None
+    flatfeat         T       F         3        None
+    smooth           T       T         0         F
+    smoothwire       T       T         1         F
+    smoothbord       T       T         2         F
+    smoothfeat       T       T         3         F
+    smoothnorm       T       T         0         T
+    """
+    fill: bool
+    smooth: bool
+    lighting: bool
+    wiremode: int
+    avgnormals: bool
+
+    def __post_init__(self):
+        self.fill = bool(self.fill)
+        self.smooth = bool(self.smooth)
+        self.lighting = bool(self.lighting)
+        if self.wiremode is not None:
+            self.wiremode = int(self.wiremode)
+        if self.avgnormals is not None:
+            self.avgnormals = bool(self.avgnormals)
+
+    @classmethod
+    def from_str(cls, s):
+        fill = not s.startswith('wire')
+        smooth = lighting = s.startswith('smooth')
+        if fill:
+            wiremode = WIREMODE.get(s[-4:], 0)
+            # if not smooth:
+            #     wiremode = -wiremode
+        else:
+            wiremode = 0  # should become None
+        if smooth:
+            avgnormals = s[-4:] == 'norm'
+        else:
+            avgnormals = None
+        return Rendermode(fill, smooth, lighting, wiremode, avgnormals)
+
+    def to_str(self):
+        if not self.fill:
+            return 'wireframe'
+        s = 'smooth' if self.smooth else 'flat'
+        s += ['', 'wire', 'bord', 'feat'][max(self.wiremode, 0)]
+        if s == 'smooth' and self.avgnormals:
+            s += 'norm'
+        return s
+
+    def asdict(self):
+        return asdict(self)
+
+    # __str__ = to_str
+
+
+RenderProfiles = dict((k, Rendermode.from_str(k)) for k in (
+    'wireframe',
+    'flat', 'flatwire', 'flatbord', 'flatfeat',
+    'smooth', 'smoothwire', 'smoothbord', 'smoothfeat',
+    'smoothnorm'))
+
+def list_renderprofiles():
+    for k, v in RenderProfiles.items():
+        print(f"{k} = {v!r} = {v!s}")
+
+
 ##################################################################
 #
 #  The Canvas Settings
@@ -181,12 +263,12 @@ class CanvasSettings(Dict):
     - colormap: the default color map to be used if color is an index
     - bklormap: the default color map to be used if bkcolor is an index
     - textcolor: the default color for text drawing
-    - smooth: boolean (smooth/flat shading)
-    - lighting: boolean (lights on/off)
+    #- smooth: boolean (smooth/flat shading)
+    #- lighting: boolean (lights on/off)
     - culling: boolean
     - transparency: float (0.0..1.0)
-    - avgnormals: boolean
-    - wiremode: integer -3..3
+    #- avgnormals: boolean
+    #- wiremode: integer -3..3
     - pointsize: the default size for drawing points
     - marksize: the default size for drawing markers
     - linewidth: the default width for drawing lines
@@ -195,65 +277,6 @@ class CanvasSettings(Dict):
     All items that are not set, will get their value from the configuration
     file(s).
     """
-
-    # A collection of default rendering profiles.
-    # These contain the values different from the overall defaults
-    RenderProfiles = {
-        'wireframe': Dict({
-            'smooth': False,
-            'fill': False,
-            'lighting': False,
-            'alphablend': False,
-            'transparency': 1.0,
-            'wiremode': -1,
-            'avgnormals': False,
-        }),
-        'flat': Dict({
-            'smooth': False,
-            'fill': True,
-            'lighting': False,
-            'alphablend': False,
-            'transparency': 0.5,
-            'wiremode': -1,
-            'avgnormals': False,
-        }),
-        'flatwire': Dict({
-            'smooth': False,
-            'fill': True,
-            'lighting': False,
-            'alphablend': False,
-            'transparency': 0.5,
-            'wiremode': 1,
-            'avgnormals': False,
-        }),
-        'smooth': Dict({
-            'smooth': True,
-            'fill': True,
-            'lighting': True,
-            'alphablend': False,
-            'transparency': 0.5,
-            'wiremode': -1,
-            'avgnormals': False,
-        }),
-        'smooth_avg': Dict({
-            'smooth': True,
-            'fill': True,
-            'lighting': True,
-            'alphablend': False,
-            'transparency': 0.5,
-            'wiremode': -1,
-            'avgnormals': True,
-        }),
-        'smoothwire': Dict({
-            'smooth': True,
-            'fill': True,
-            'lighting': True,
-            'alphablend': False,
-            'transparency': 0.5,
-            'wiremode': 1,
-            'avgnormals': False,
-        }),
-    }
     bgcolor_modes = ['solid', 'vertical', 'horizontal', 'full']
     edge_modes = ['none', 'feature', 'all']
 
@@ -262,13 +285,6 @@ class CanvasSettings(Dict):
         Dict.__init__(self)
         self.reset(kargs)
 
-    @property
-    def shading(self):
-        if self.fill:
-            return 'smooth' if self.smooth else 'flat'
-        else:
-            return 'wire'
-
     def reset(self, d={}):
         """Reset the CanvasSettings to its defaults.
 
@@ -276,7 +292,6 @@ class CanvasSettings(Dict):
         An optional dictionary may be specified to override (some of) these defaults.
         """
         self.update(pf.refcfg['canvas'])
-        self.update(self.RenderProfiles[pf.prefcfg['draw/rendermode']])
         self.update(pf.prefcfg['canvas'])
         self.update(pf.cfg['canvas'])
         if d:
@@ -302,8 +317,7 @@ class CanvasSettings(Dict):
                         v = saneColor(v)
                 elif k in ('bgimage',):
                     v = str(v)
-                elif k in ('smooth', 'fill', 'lighting', 'culling',
-                           'alphablend', 'avgnormals'):
+                elif k in ('culling', 'alphablend'):
                     v = bool(v)
                 elif k in ['linewidth', 'pointsize', 'marksize']:
                     v = float(v)
@@ -319,12 +333,6 @@ class CanvasSettings(Dict):
                         raise ValueError(f"Invalid background color mode {v}")
                 elif k == 'marktype':
                     pass
-                elif k == 'rendermode':
-                    if v in ['wireframe', 'smooth', 'smoothwire',
-                             'flat', 'flatwire']:
-                        pass
-                    else:
-                        raise ValueError('Invalide rendermode value')
                 elif k == 'shading':
                     if v in ['wire', 'flat', 'smooth']:
                         pass

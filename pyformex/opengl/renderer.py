@@ -101,7 +101,7 @@ class Renderer():
         #   self.shader.loadUniforms(self.canvas.settings)
         #
         self.shader.uniformInt('highlight', False)
-        self.shader.uniformFloat('lighting', self.canvas.settings.lighting)
+        self.shader.uniformFloat('lighting', self.canvas.lighting)
         self.shader.uniformInt('useObjectColor', 1)
         self.shader.uniformInt('rgbamode', False)
         self.shader.uniformVec3('objectColor', self.canvas.settings.fgcolor)

@@ -332,7 +332,7 @@ class WebGL:
 
             # add missing attributes
             if attrib.lighting is None:
-                attrib.lighting = pf.canvas.settings.lighting
+                attrib.lighting = pf.canvas.lighting
             if attrib.useObjectColor is None:
                 attrib.useObjectColor = 1
                 attrib.color = pf.canvas.settings.fgcolor

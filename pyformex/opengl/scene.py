@@ -208,14 +208,14 @@ class Scene():
         self._bbox = sane_bbox(coords.bbox(bb))
 
 
-    def changeMode(self, canvas, mode=None):
+    def changeMode(self, rendermode):
         """This function is called when the rendering mode is changed
 
         This method should be called to update the actors on a rendering
         mode change.
         """
         for a in self.actors:
-            a.changeMode(canvas)
+            a.changeMode(rendermode)
 
 
     def addAny(self, actor):
@@ -231,7 +231,7 @@ class Scene():
             if actor.rendertype == 0:
                 self._bbox = None
             actor.prepare(self.canvas)
-            actor.changeMode(self.canvas)
+            actor.changeMode(self.canvas._rendermode)
         elif isinstance(actor, (tuple, list)):
             [self.addAny(a) for a in actor]
 

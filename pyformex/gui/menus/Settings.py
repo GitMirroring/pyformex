@@ -114,7 +114,7 @@ def settings():
     Creates a dialog to change (most of) the pyformex user configuration.
     To change the canvas setttings, use menus.Viewport.canvasSettings.
     """
-    from pyformex.opengl.canvas_settings import CanvasSettings
+    from pyformex.opengl.canvas_settings import RenderProfiles
     from pyformex.elements import ElementType
 
     dia = None
@@ -280,7 +280,7 @@ def settings():
     ##### DRAWING settings #####
     drawing_settings = [
         _I('draw/rendermode', pf.cfg['draw/rendermode'],
-           choices=list(CanvasSettings.RenderProfiles)),
+           choices=list(RenderProfiles)),
         _I('draw/wait', pf.cfg['draw/wait']),
         _I('draw/picksize', pf.cfg['draw/picksize']),
         _I('draw/disable_depth_test', pf.cfg['draw/disable_depth_test'],
@@ -480,7 +480,7 @@ def setRendering():
         updateSettings(res)
         vp = pf.GUI.viewports.current
         vp.resetLighting()
-        vp.setRenderMode(pf.cfg['render/mode'], pf.cfg['render/lighting'])
+        vp.setRenderMode(pf.cfg['render/mode'])
         vp.update()
         toolbar.updateLightButton()
 
@@ -494,7 +494,7 @@ def setRendering():
     def createDialog():
         matnames = list(pf.GUI.materials.keys())
         mat = vp.material
-        # print("createDialog:", vp.settings.lighting)
+        # print("createDialog:", vp.lighting)
         light_items = []
         for i in range(4):
             name = f'light{i}'
@@ -515,7 +515,7 @@ def setRendering():
         items = [
             _I('render/mode', vp.rendermode, text='Rendering Mode',
                 choices=draw.renderModes()),  # ,func=enableLightParams),
-            _I('render/lighting', vp.settings.lighting, text='Use Lighting'),
+            _I('render/lighting', vp.lighting, text='Use Lighting'),
             _I('render/ambient', vp.lightprof.ambient, itemtype='slider',
                 min=0, max=100, scale=0.01, func=set_render_value,
                text='Global Ambient Lighting'),

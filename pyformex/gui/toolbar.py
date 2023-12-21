@@ -510,7 +510,7 @@ def addWireButton(toolbar):
 
     def wire_button_getstate():
         vp = toolbar.parent().viewports.current
-        return False if vp is None else vp.settings.wiremode > 0
+        return False if vp is None else vp._rendermode.wiremode > 0
 
     wire_button = widgets.ToggleToolButton(
         toolbar, icons=('wirenone', 'wireall'),

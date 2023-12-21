@@ -41,9 +41,11 @@ from pyformex.formex import Formex
 from pyformex.mesh import Mesh
 from pyformex.polygons import Polygons
 from pyformex.attributes import Attributes
+from pyformex.timing import Timing
 from pyformex.elements import ElementType
 from .sanitize import saneFloat, saneLineStipple, saneColor, saneColorSet
 from .texture import Texture
+from .canvas_settings import Rendermode
 
 
 ### Drawable Objects ###############################################
@@ -171,7 +173,7 @@ class Drawable(Attributes):
             self.lighting = False
 
         self.prepareColor()
-        # self.prepareNormals()  # The normals are currently always vertex
+        # self.prepareNormals()  # Not now: may change depending on rendermode
         self.prepareIndex()
         if self.texture is not None:
             self.prepareTexture()
@@ -706,8 +708,6 @@ class Actor(BaseActor):
             return self.object.vnormals
         if self._normals is None:
             self._normals = gt.polygonNormals(self.fcoords.astype(float32))
-            # print(f"COMPUTED NORMALS for {self.name}: {self._normals.shape}")
-            # print(self._normals)
         return self._normals
 
 
@@ -718,11 +718,11 @@ class Actor(BaseActor):
             return self.object.fanormals
         if self._avgnormals is None:
             tol = pf.cfg['render/avgnormaltreshold']
-            self._avgnormals = gt.polygonAvgNormals(
-                self.coords, self.elems,
-                atnodes=False, treshold=tol).astype(float32)
-            # print(f"COMPUTED AVGNORMALS for {self.name}: {self._avgnormals.shape}")
-            # print(self._avgnormals)
+            with Timing('b_avgnormals', auto=True):
+                self._avgnormals = gt.polygonAvgNormals(
+                    self.coords, self.elems,
+                    atnodes=False, treshold=tol,
+                    weights='angle').astype(float32)
         return self._avgnormals
 
 
@@ -794,49 +794,51 @@ class Actor(BaseActor):
             child.prepare(canvas)
 
 
-    def changeMode(self, canvas):
-        """Modify the actor according to the specified mode"""
+    def changeMode(self, rendermode):
+        """Modify the actor according to the specified rendermode"""
+        if pf.debugon(pf.DEBUG.DRAW):
+            print(f"Actor change mode to {rendermode}")
         self.drawable = []
         if self.ndim >= 2:
-            self._prepareNormals(canvas)
-            mode = self.mode if self.mode else canvas.rendermode
-            if mode == 'wireframe':
-                # Colored edges
-                if self.edges is not None:
-                    self._addLinesPoints(self.edges)
-            else:
+            self._prepareNormals(rendermode)
+            if self.mode is not None:
+                # Actor has a fixed mode
+                rendermode = self.mode
+            # Allow rendermode to be a string or Rendermode
+            if isinstance(rendermode, str):
+                rendermode = Rendermode.from_str(rendermode)
+            if rendermode.fill:
                 # Draw the colored faces
                 self._addFaces()
-                # Overlay the black edges (or not)
-                if mode.endswith('wire') \
-                   or canvas.settings.wiremode > 0:
+                if rendermode.wiremode > 0:
+                    # Overlay black edges
                     self._addWires(self.edges)
+            else:
+                # Just draw colored edges
+                if self.edges is not None:
+                    self._addLinesPoints(self.edges)
         else:
             # Lines or points
             self._addLinesPoints(self.faces)
-
-        #### CHILDREN ####
         for child in self.children:
-            child.changeMode(canvas)
-
+            # Draw children
+            child.changeMode(rendermode)
         if pf.debugon(pf.DEBUG.DRAW):
-            print(f"GEOMACTOR.changeMode create {len(self.drawable)} drawables")
+            print(f"Actor.changeMode created {len(self.drawable)} drawables")
 
 
-    def _prepareNormals(self, canvas):
+    def _prepareNormals(self, rendermode):
         """Prepare the normals buffer object for the actor.
 
         The normals buffer object depends on the renderer settings:
         lighting, avgnormals
         """
-        # if renderer.canvas.settings.lighting:
-        if True:
-            if canvas.settings.avgnormals:
-                normals = self.b_avgnormals
-            else:
-                normals = self.b_normals
-            # Normals are always full fcoords size
-            self.nbo = VBO(normals)
+        if rendermode.avgnormals:
+            normals = self.b_avgnormals
+        else:
+            normals = self.b_normals
+        # Normals are always full fcoords size
+        self.nbo = VBO(normals)
 
 
     def fullElems(self):
@@ -1116,24 +1118,28 @@ class Actor(BaseActor):
 
     def _addWires(self, elems):
         """Add or remove the edges depending on rendering mode"""
-        wiremode = pf.canvas.settings.wiremode
+        wiremode = pf.canvas._rendermode.wiremode
         if wiremode > 0 and self.edges is not None:
             if wiremode == 1:
                 # all edges:
+                # print(f"{self.edges=}")
                 pass
             elif wiremode == 2:
+                # feature edges
+                print("FEATURE EDGES NOT YET IMPLEMENTED")
+                elems = None
+            elif wiremode == 3:
                 # border edges
                 inv = at.inverseIndex(self.elems.reshape(-1, 1))[:, -1]
                 M = Mesh(self.coords, self.elems)
                 elems = M.getFreeEntities(level=1)
                 elems = inv[elems]
-            elif wiremode == 3:
-                # feature edges
-                print("FEATURE EDGES NOT YET IMPLEMENTED")
+                # print("border edges = ", elems)
+                print("BORDER EDGES NOT YET IMPLEMENTED")
                 elems = None
 
-        # print("THERE IS AN ERROR HERE")
-        if elems is not None and elems['indices'].size > 0:
+        if elems is not None and 'indices' in elems \
+           and elems['indices'].size > 0:
             D = Drawable(self, name=self.name+"_wires",
                          **self.edges,
                          lighting=False, color=saneColor(colors.black),

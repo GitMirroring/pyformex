@@ -3868,8 +3868,10 @@ class ToggleToolButton:
         self.update_status()
 
     def update_status(self):
-        self.button.setChecked(self.status())
-        pf.app.processEvents()
+        status = self.status()
+        if status is not None:
+            self.button.setChecked(status)
+            pf.app.processEvents()
 
 
 ############################# Coords box ###########################
