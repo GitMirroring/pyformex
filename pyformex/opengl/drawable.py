@@ -39,6 +39,7 @@ from pyformex import geomtools as gt
 from pyformex import arraytools as at
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh
+from pyformex.trisurface import TriSurface
 from pyformex.polygons import Polygons
 from pyformex.attributes import Attributes
 from pyformex.timing import Timing
@@ -812,7 +813,7 @@ class Actor(BaseActor):
                 self._addFaces()
                 if rendermode.wiremode > 0:
                     # Overlay black edges
-                    self._addWires(self.edges)
+                    self._addWires(rendermode.wiremode)
             else:
                 # Just draw colored edges
                 if self.edges is not None:
@@ -1116,37 +1117,43 @@ class Actor(BaseActor):
             self.drawable.append(D)
 
 
-    def _addWires(self, elems):
+    def _addWires(self, wiremode):
         """Add or remove the edges depending on rendering mode"""
-        wiremode = pf.canvas._rendermode.wiremode
         if wiremode > 0 and self.edges is not None:
+            opts = dict(name=self.name+"_wires", lighting=False,
+                        color=saneColor(colors.black), opak=True)
+            D = None
             if wiremode == 1:
                 # all edges:
-                # print(f"{self.edges=}")
-                pass
-            elif wiremode == 2:
-                # feature edges
-                print("FEATURE EDGES NOT YET IMPLEMENTED")
-                elems = None
-            elif wiremode == 3:
-                # border edges
-                inv = at.inverseIndex(self.elems.reshape(-1, 1))[:, -1]
-                M = Mesh(self.coords, self.elems)
-                elems = M.getFreeEntities(level=1)
-                elems = inv[elems]
-                # print("border edges = ", elems)
-                print("BORDER EDGES NOT YET IMPLEMENTED")
-                elems = None
-
-        if elems is not None and 'indices' in elems \
-           and elems['indices'].size > 0:
-            D = Drawable(self, name=self.name+"_wires",
-                         **self.edges,
-                         lighting=False, color=saneColor(colors.black),
-                         opak=True)
+                # TODO: some are double here!
+                if self.edges is not None and 'indices' in self.edges \
+                   and self.edges['indices'].size > 0:
+                    D = Drawable(self, **self.edges, **opts)
+            else:
+                M = self.object
+                if isinstance(M, Formex):
+                    M = M.toMesh()
+                if not isinstance(M, Mesh):
+                    return
+                vbo = VBO(M.coords)
+                if wiremode == 2:
+                    # feature edges
+                    if not isinstance(M, TriSurface):
+                        print("Feature edges are currently only available for"
+                              " TriSurface")
+                        return
+                    edges = M.edges[M.featureEdges()]
+                elif wiremode == 3:
+                    # We could use self.vbo if we translate the edges' nodes
+                    # to fcoords numbering. May be overkill here, as border
+                    # and feature nodes will be much less numerous that fcoords
+                    edges = M.border()
+                D = Drawable(self, vbo=vbo, indices=edges,
+                             glmode=GL.GL_LINES, **opts)
             # Put at the front to make visible
             # ontop will not help, because we only sort actors
-            self.drawable.insert(0, D)
+            if D is not None:
+                self.drawable.insert(0, D)
 
 
     def highlighted(self):
