@@ -214,7 +214,8 @@ class Coords4(np.ndarray):
         >>> Coords4([2, 3, 4, 2]).toCoords()
         Coords([1. , 1.5, 2. ])
         """
-        return Coords(self[..., :3] / self[..., 3:])
+        with np.errstate(divide='ignore'):
+            return Coords(self[..., :3] / self[..., 3:])
 
 
     def npoints(self):
