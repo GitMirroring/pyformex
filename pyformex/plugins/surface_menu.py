@@ -103,7 +103,7 @@ def createPointsOnSurface():
 def showBorder():
     S = selection.check(single=True)
     if S:
-        border = S.border()
+        border = S.borderMeshes()
         if border:
             print("The border consists of %s parts" % len(border))
             print("The sorted border edges are: ")

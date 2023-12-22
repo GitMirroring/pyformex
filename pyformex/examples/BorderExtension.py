@@ -48,7 +48,7 @@ def run():
     draw(S)
     # Get the center point and the border curves
     CS = S.center()
-    border = S.border()
+    border = S.borderMeshes()
 
     # B0 = border[0]
     # clear()

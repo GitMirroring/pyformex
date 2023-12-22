@@ -1273,8 +1273,8 @@ class Mesh(Geometry):
         -------
         :class:`~elements.Elems`
             A connectivity table with the border entities of the
-            specified level of the Mesh. Free entities are entities
-            that are only connected to a single element.
+            specified level of the Mesh. Border entities are entities
+            of one level lower that are only connected to a single element.
 
         See Also
         --------

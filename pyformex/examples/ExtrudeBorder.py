@@ -45,7 +45,7 @@ def cutBorderClose(S, P, N):
     Return the border line and the closed surface.
     """
     S = S.cutWithPlane(P, N, side='-')
-    B = S.border()[0]
+    B = S.borderMeshes()[0]
     return B, S.close()
 
 

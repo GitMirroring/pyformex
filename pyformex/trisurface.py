@@ -1258,7 +1258,7 @@ class TriSurface(Mesh):
             return []
 
 
-    def border(self, compact=True):
+    def borderMeshes(self, compact=True):
         """Return the border meshes of a TriSurface.
 
         Parameters
@@ -1319,7 +1319,7 @@ class TriSurface(Mesh):
         else:
             mprop = self.prop.max()+1
         return [fillBorder(b, method, dir).setProp(mprop+i)
-                for i, b in enumerate(self.border(compact=compact))]
+                for i, b in enumerate(self.borderMeshes(compact=compact))]
 
 
     def close(self, method='radial', dir=None):
