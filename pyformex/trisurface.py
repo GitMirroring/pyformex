@@ -1441,7 +1441,7 @@ class TriSurface(Mesh):
             return sangles
 
 
-    def featureEdges(self, angle=60., minangle=None):
+    def featureEdges(self, angle=30., minangle=None, border=True):
         """Return the feature edges of the surface.
 
         Feature edges are edges that are prominent features of the geometry.
@@ -1459,6 +1459,9 @@ class TriSurface(Mesh):
             The maximum negative edge angle value for concave edges to be
             considered feature edges. If not specified, this is set equal
             to -angle.
+        border: bool
+            If True (default), border edges are also included in the feature
+            edge. Set False to exclude them.
 
         Returns
         -------
@@ -1480,7 +1483,9 @@ class TriSurface(Mesh):
         if minangle is None:
             minangle = -angle
         angles = self.edgeAngles()
-        return (angles < minangle) | (angles > angle)
+        feat = (angles < minangle) | (angles > angle)
+        if border: feat |= (self.nEdgeConnected() <= 1)
+        return feat
 
 
     # TODO: store these data in Fields
