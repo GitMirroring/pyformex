@@ -70,6 +70,21 @@ def icon_wireborder():
     zoomIn()
 
 
+def icon_wirefeature():
+    global B
+    view('front')
+    F = rectangle(2, 2)
+    draw(F, color=red)
+    B = F.toMesh().getBorderMesh(compact=False)
+    B1 = Mesh(B.coords, [[4, 5]], eltype=B.eltype)
+    B = Mesh.concatenate([B, B1])
+    draw(B, color=black, linewidth=2, ontop=True, opak=True, nolight=True)
+    smooth()
+    zoomAll()
+    zoomIn()
+    zoomIn()
+
+
 def icon_wireall():
     view('front')
     F = rectangle(2, 2)
@@ -156,7 +171,7 @@ def run():
 
 
     res = askItems([
-        _I('icon', text='Icon Name', choices=_avail_icons),
+        _I('icon', 'wirefeature', text='Icon Name', choices=_avail_icons),
         _I('save', False, text='Save Icon'),
         ])
 

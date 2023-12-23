@@ -3874,6 +3874,56 @@ class ToggleToolButton:
             pf.app.processEvents()
 
 
+class MultistateToolButton:
+    """A toolbar button that toggles between multiple states.
+
+    icons: tuple of nstates icon names
+    func: function that toggles the external state
+    state: initial state
+    tooltip:
+    toolbar: the toolbar where the button is added
+    """
+    def __init__(self, toolbar, icons, func, state=0, tooltip=''):
+        #self.signals = QtCore.QObject()
+        #self.signals.RIGHTCLICKED = QtCore.Signal()
+        nstates = len(icons)
+        iconset = []
+        for i in range(nstates):
+            icon = QtGui.QIcon()
+            pm = QPixmap(utils.findIcon(icons[i]))
+            icon.addPixmap(pm, QtGui.QIcon.Normal, QtGui.QIcon.Off)
+            iconset.append(icon)
+        a = toolbar.addAction(iconset[0], tooltip, self.next_state)
+        a.setEnabled(True)
+        b = toolbar.widgetForAction(a)
+        b.setToolTip(tooltip)
+        self.nstates = nstates
+        self.state = max(0, min(state, nstates-1))
+        self.iconset = iconset
+        self.action = a
+        self.button = b
+        self.func = func if callable(func) else None
+        self.update_status()
+
+    def next_state(self):
+        self.state = (self.state + 1) % self.nstates
+        print(f"next_state: {self.state=}")
+        if self.func:
+            self.func(self)
+        self.update_status()
+
+    # def previous_state(self):
+    #     self.state = (self.state + nstates - 1) % self.nstates
+    #     self.update_status()
+
+    def update_status(self, state=None):
+        if state in range(self.nstates):
+            self.state = state
+        print(f"update_status: {self.state=}")
+        self.action.setIcon(self.iconset[self.state])
+        pf.app.processEvents()
+
+
 ############################# Coords box ###########################
 
 # TODO: this should be merged into InputPoint

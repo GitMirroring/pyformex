@@ -185,6 +185,7 @@ all_actionbuttons = ['play', 'rerun', 'continue', 'stop', 'edit', 'query', 'pick
 actionbuttons = ['play', 'rerun', 'continue', 'edit', 'query', 'pick']
 
 wirebutton = True    # add wire button to toolbar
+wirebuttonmodes = 4  # how many wiremodes to cycle (2, 3 or 4)
 transbutton = True   # add transparency button to toolbar
 normalsbutton = True  # add normals button to toolbar
 lightbutton = True    # add light button to toolbar

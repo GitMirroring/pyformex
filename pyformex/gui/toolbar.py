@@ -505,30 +505,56 @@ def updateViewportButtons(vp):
 
 wire_button = None  # the toggle wire button
 
+# def addWireButton(toolbar):
+#     global wire_button
+
+#     def wire_button_getstate():
+#         vp = toolbar.parent().viewports.current
+#         return False if vp is None else vp._rendermode.wiremode > 0
+
+#     wire_button = widgets.ToggleToolButton(
+#         toolbar, icons=('wirenone', 'wireall'),
+#         func=wire_button_setstate, status=wire_button_getstate,
+#         checked=False, tooltip='Toggle Wire Mode')
+
+
+# def wire_button_setstate():
+#     vp = pf.GUI.viewports.current
+#     wiremode = (vp._rendermode.wiremode + 1) % 4
+#     vp.setWireMode(wiremode)
+#     vp.update()
+#     pf.app.processEvents()
+
+
+# def updateWireButton():
+#     """Update the wire button to correct state."""
+#     if wire_button:   # This button is optional!
+#         wire_button.update_status()
+
 def addWireButton(toolbar):
     global wire_button
 
-    def wire_button_getstate():
-        vp = toolbar.parent().viewports.current
-        return False if vp is None else vp._rendermode.wiremode > 0
+    def set_wiremode(self):
+        # Set current wiremode from wire_button.state
+        print(f"wire_button_setstate: {self.state=}")
+        vp = pf.GUI.viewports.current
+        vp.setWireMode(self.state)
+        vp.update()
+        pf.app.processEvents()
 
-    wire_button = widgets.ToggleToolButton(
-        toolbar, icons=('wirenone', 'wireall'),
-        func=wire_button_setstate, status=wire_button_getstate,
-        checked=False, tooltip='Toggle Wire Mode')
+    wire_button = widgets.MultistateToolButton(
+        toolbar, icons=('wirenone', 'wireall', 'wirefeature', 'wireborder'),
+        func=set_wiremode, tooltip='Cycle wiremode')
 
+    wire_button.nstates = pf.cfg['gui/wirebuttonmodes']
 
-def wire_button_setstate():
-    vp = pf.GUI.viewports.current
-    vp.setWireMode()
-    vp.update()
-    pf.app.processEvents()
-
-
-def updateWireButton():
+def updateWireButton(nstates=None):
     """Update the wire button to correct state."""
     if wire_button:   # This button is optional!
-        wire_button.update_status()
+        if nstates in range(2, 5):
+            wire_button.nstates = nstates
+        state = pf.GUI.viewports.current._rendermode.wiremode
+        wire_button.update_status(state)
 
 
 ################# Transparency Button ###############
