@@ -95,11 +95,13 @@ def writeMesh(fn, M):
     if cell_type is None:
         raise ValueError(
             f"Can not write Mesh with eltype {eltype} to file {fn}")
-    pf.verbose(1, f"Write Mesh to file {fn}")
+    if pf.verbosity(1):
+        print(f"Write Mesh to file {fn}")
     points = M.coords
     cells = {cell_type: M.elems}
     meshio.write_points_cells(fn, points, cells)
-    pf.verbose(2, f"File size: {fn.size} bytes")
+    if pf.verbosity(2):
+        print(f"File size: {fn.size} bytes")
 
 
 # End

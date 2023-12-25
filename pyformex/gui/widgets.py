@@ -3884,8 +3884,6 @@ class MultistateToolButton:
     toolbar: the toolbar where the button is added
     """
     def __init__(self, toolbar, icons, func, state=0, tooltip=''):
-        #self.signals = QtCore.QObject()
-        #self.signals.RIGHTCLICKED = QtCore.Signal()
         nstates = len(icons)
         iconset = []
         for i in range(nstates):

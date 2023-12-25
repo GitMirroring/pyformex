@@ -415,7 +415,8 @@ class TriSurface(Mesh):
             S = poly.toSurface(method)
             if poly.elems.maxwidth > 3 and not convert:
                 nskip = (poly.elems.maxwidth > 3).sum()
-                pf.verbose(1, f"Skipping {nskip} elements of plexitude > 3")
+                if pf.verbosity(1):
+                    print(f"Skipping {nskip} elements of plexitude > 3")
             return S
         # The following do not support compression yet
         elif ftype == 'smesh' and not compr:
@@ -1484,7 +1485,8 @@ class TriSurface(Mesh):
             minangle = -angle
         angles = self.edgeAngles()
         feat = (angles < minangle) | (angles > angle)
-        if border: feat |= (self.nEdgeConnected() <= 1)
+        if border:
+            feat |= (self.nEdgeConnected() <= 1)
         return feat
 
 
@@ -2621,11 +2623,14 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         with utils.TempDir() as tmpdir:
             tmp = tmpdir / 'surface.stl'
             tmp1 = tmpdir / 'surface.off'
-            pf.verbose(2, f"Writing temp file {tmp}")
+            if pf.verbosity(2):
+                print(f"Writing temp file {tmp}")
             self.write(tmp, 'stl')
-            pf.verbose(2, f"Fixing surface by converting to OFF format {tmp1}")
+            if pf.verbosity(2):
+                print(f"Fixing surface by converting to OFF format {tmp1}")
             fileread.stlConvert(tmp, tmp1)
-            pf.verbose(2, f"Reading result from {tmp1}")
+            if pf.verbosity(2):
+                print(f"Reading result from {tmp1}")
             S = TriSurface.read(tmp1)
         S.setProp(self.prop)
         return S

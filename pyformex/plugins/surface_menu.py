@@ -1012,7 +1012,8 @@ def remesh():
     #   4      4       quality quad4
 
     if res:
-        pf.verbose(2, f"Remeshing {name}")
+        if pf.verbosity(2):
+            print(f"Remeshing {name}")
         qname = res['name']
         res.pop('name', None)
         for k in ['scale', 'faces', 'vertices']:
@@ -1022,13 +1023,16 @@ def remesh():
         with Timing('Remeshing') as t:
             mesh = S.remesh(**res)
         if mesh:
-            pf.verbose(2, f"Converted {name} to {mesh.elName()} Mesh named {qname} in {t.mem:.6f} sec.")
-            pf.verbose(2, mesh)
+            if pf.verbosity(2):
+                print(f"Converted {name} to {mesh.elName()} Mesh"
+                      f"named {qname} in {t.mem:.6f} sec.")
+                print(mesh)
             export({qname:mesh})
             pf.GUI.selection['geometry'].set([qname])
             pf.GUI.selection['geometry'].draw()
         else:
-            pf.verbose(2, "Conversion failed")
+            if pf.verbosity(2):
+                print("Conversion failed")
 
 
 def tri2quad_auto(suffix='_quad4'):

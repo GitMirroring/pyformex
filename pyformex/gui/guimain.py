@@ -164,7 +164,8 @@ class FileWatcher(QtCore.QFileSystemWatcher):
         print(f"FileWatcher: file {path} has changed")
         f = self.filesWatched.get(path, None)
         if f:
-            pf.verbose(2, f"FileWatcher: calling {f.__name__}({path})")
+            if pf.verbosity(2):
+                print(f"FileWatcher: calling {f.__name__}({path})")
             f(path)
 
 
@@ -966,7 +967,8 @@ class Gui(QtWidgets.QMainWindow):
         if pf.debugon(pf.DEBUG.INFO):
             print("Start main loop")
         now = datetime.datetime.now()
-        pf.verbose(3, f"GUI startup time = {now - pf.start_time}")
+        if pf.verbosity(3):
+            print(f"GUI startup time = {now - pf.start_time}")
         res = pf.app.exec_()
         if pf.debugon(pf.DEBUG.INFO):
             print(f"Exit main loop with value {res}")

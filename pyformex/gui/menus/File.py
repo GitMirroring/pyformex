@@ -490,7 +490,8 @@ def saveImage(multi=False):
     res = dia.getResults()
 
     if res:
-        pf.verbose(3, res)
+        if pf.verbosity(3):
+            print(res)
         del res['set_size']
         if pf.debugon(pf.DEBUG.IMAGE):
             print(res)

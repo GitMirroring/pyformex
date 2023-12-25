@@ -132,6 +132,17 @@ is deprecated. Instead use::
   if pf.debugon(debugflag):
       print(message)
 """
+depr_verbose = """Print a message only in verbosity modes
+
+The use of::
+
+  pf.verbose(verbose, message)
+
+is deprecated. Instead use::
+
+  if pf.verbosity(verbose):
+      print(message)
+"""
 depr_filemode = "The 'exist' and 'multi' parameters of askFilename are deprecated. Use the 'mode' parameter instead."
 depr_mesh_getedges = "The Mesh methods getEdges, getElemEdges, getFacesand  getCells are deprecated. You can directly use the Mesh properties edges, elem_edges, faces (and the new elem_faces) and cells instead. They are computed when first time used and stored for later reuse."
 depr_naturalspline = "NaturalSpline is deprecated. For a closed curve or an open curve with endzerocurv=True, BezierSpline gives a good approximation. For an open curve with endzerocurv=False, a NurbsCurve obtained with nurbs.globalInterpolationCurve will do fine."

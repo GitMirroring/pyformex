@@ -3135,7 +3135,7 @@ class AbqData():
         else:
             jobname, filename = abqInputNames(jobname)
             fil = open(filename, 'w')
-            if pf.verbose(1):
+            if pf.verbosity(1):
                 print("Writing Abaqus format input file", filename)
         fil.write(fmtWatermark())
         if comment is not None:

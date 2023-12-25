@@ -4390,7 +4390,7 @@ class Coords(np.ndarray):
 #########################
 
 def otherAxes(i):
-    # TODO: this can be removed
+    # TODO: this can be removed (or moved to coordsys)
     """Return all global axes except the specified one
 
     Parameters

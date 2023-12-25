@@ -81,14 +81,16 @@ def readPGF(filename, count=-1):
     """
     from pyformex import geomfile
     filename = Path(filename)
-    pf.verbose(1, f"Read PGF file {filename.absolute()}")
+    if pf.verbosity(1):
+        print(f"Read PGF file {filename.absolute()}")
     f = geomfile.GeometryFile(filename, 'r')
     objects = f.read(count)
-    pf.verbose(2, f"Got {len(objects)} objects")
+    if pf.verbosity(2):
+        print(f"Got {len(objects)} objects")
     return objects
 
 
-def readOFF(filename):
+def readOFF(filename):    # noqa: C901
     """Read polygon meshes from an OFF file.
 
     Parameters
@@ -133,7 +135,8 @@ def readOFF(filename):
     """
     from pyformex.polygons import Polygons
     filename = Path(filename)
-    pf.verbose(1, f"Read OFF file {filename.absolute()}")
+    if pf.verbosity(1):
+        print(f"Read OFF file {filename.absolute()}")
 
     class STAGE():
         INIT, HEADER, COORDS, ELEMS, EDGES = range(5)
@@ -165,7 +168,8 @@ def readOFF(filename):
                     continue
             if stage == STAGE.HEADER:
                 nnodes, nelems, nedges = [int(i) for i in line.split()]
-                pf.verbose(2, f"  {nnodes} vertices, {nelems} faces, {nedges} edges")
+                if pf.verbosity(2):
+                    print(f"  {nnodes} vertices, {nelems} faces, {nedges} edges")
                 stage += 1
                 # Prepare for reading nodes
                 coords = np.empty((nnodes, 3), dtype=at.Float)
@@ -186,7 +190,8 @@ def readOFF(filename):
                     stage += 1
                     i = 0
             elif stage == STAGE.EDGES:
-                pf.verbose(2, "Reading of edges is not yet implemented")
+                if pf.verbosity(2):
+                    print("Reading of edges is not yet implemented")
 
     if coords is None or not faces:
         raise ValueError("Could not read any vertices and/or faces")
@@ -194,7 +199,8 @@ def readOFF(filename):
     poly = Polygons(Coords(coords), faces)
     if name:
         poly.attrib(name=name)
-    pf.verbose(2, f"Got {poly}")
+    if pf.verbosity(2):
+        print(f"Got {poly}")
     return poly
 
 
@@ -252,7 +258,8 @@ def readOBJ(filename):
         return vid, tid, nid
 
     filename = Path(filename)
-    pf.verbose(1, f"Read OBJ file {filename.absolute()}")
+    if pf.verbosity(1):
+        print(f"Read OBJ file {filename.absolute()}")
     # storage for coords, normals, texture coords
     coords = {'': [], 'n': [], 't': []}
     # storage for faces and edges
@@ -287,7 +294,8 @@ def readOBJ(filename):
             poly._memory['tex_coords'] = texture
     if name:
         poly.attrib(name=name)
-    pf.verbose(2, f"Got {poly}")
+    if pf.verbosity(2):
+        print(f"Got {poly}")
     return poly
 
 
@@ -355,7 +363,8 @@ def readPLY(filename, check=True):
     from pyformex.plugins.plyfile import PlyData
 
     filename = Path(filename)
-    pf.verbose(1, f"Read PLY file {filename.absolute()}")
+    if pf.verbosity(1):
+        print(f"Read PLY file {filename.absolute()}")
     with utils.File(filename, 'rb') as fil:
         ply_data = PlyData.read(fil)
     name = None
@@ -376,7 +385,8 @@ def readPLY(filename, check=True):
     poly = Polygons(coords, vertex_indices, check=check)
     if name:
         poly.attrib(name=name)
-    pf.verbose(2, f"Got {poly}")
+    if pf.verbosity(2):
+        print(f"Got {poly}")
     return poly
 
 
@@ -422,7 +432,8 @@ def readGTS(filename):
      [4 2 1]]
     """
     filename = Path(filename)
-    pf.verbose(1, f"Read GTS file {filename.absolute()}")
+    if pf.verbosity(1):
+        print(f"Read GTS file {filename.absolute()}")
     with utils.File(filename, 'r') as fil:
         header = fil.readline().split()
         ncoords, nedges, nfaces = [int(i) for i in header[:3]]
@@ -444,11 +455,13 @@ def readGTS(filename):
         faces = np.fromfile(
             fil, dtype=np.int32, count=3 * nfaces, sep=' '
         ).reshape(-1, 3) - 1
-    pf.verbose(2, f"Got {ncoords} coords, {nedges} edges, {nfaces} faces")
+    if pf.verbosity(2):
+        print(f"Got {ncoords} coords, {nedges} edges, {nfaces} faces")
     if coords.shape[0] != ncoords or \
        edges.shape[0] != nedges or \
        faces.shape[0] != nfaces:
-        pf.verbose(1, "Error reading GTS file! Result may be incomplete.")
+        if pf.verbosity(1):
+            print("Error reading GTS file! Result may be incomplete.")
     return coords, edges, faces
 
 
@@ -512,18 +525,21 @@ def readSTL(filename):
      [0.  0.  1.]]
     """
     filename = Path(filename)
-    pf.verbose(1, f"Read STL file {filename.absolute()}")
+    if pf.verbosity(1):
+        print(f"Read STL file {filename.absolute()}")
     with utils.File(filename, 'rb') as fil:
         head = fil.read(5)
         asc = head[:5] == b'solid'
         fil.seek(0)
-        pf.verbose(2, f"Reading {'ascii' if asc else 'binary'} STL file")
+        if pf.verbosity(2):
+            print(f"Reading {'ascii' if asc else 'binary'} STL file")
         if asc:
             coords, normals = read_stl_asc(fil)
             color = None
         else:
             coords, normals, color = read_stl_bin(fil)
-    pf.verbose(2, f"Got {coords.shape[0]} triangles")
+    if pf.verbosity(2):
+        print(f"Got {coords.shape[0]} triangles")
     return coords, normals, color
 
 
@@ -1005,7 +1021,8 @@ def readNEU(filename, return_numbering=False):    # noqa: C901
         return matnr, np.array(values, dtype=at.Int)
 
     filename = Path(filename)
-    pf.verbose(1, f"Read NEU file {filename.absolute()}")
+    if pf.verbosity(1):
+        print(f"Read NEU file {filename.absolute()}")
     with utils.File(filename, 'r') as fil:
         if find_line(fil, ['NUMNP']):
             # read the parameters

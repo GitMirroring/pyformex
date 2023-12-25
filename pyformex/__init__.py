@@ -514,9 +514,11 @@ def verbosity(verbose):
     return options.verbose >= verbose
 
 
-# TODO: deprecate, like debug above
+# Deprecated 2023-12-04
 def verbose(verbose, *args, **kargs):
     """Print a message if the verbosity is high enough"""
+    from pyformex import utils
+    utils.warn('depr_verbose', stacklevel=3)
     if verbosity(verbose):
         print(*args, **kargs)
 

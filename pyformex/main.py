@@ -647,7 +647,8 @@ def run(args=[]):  # noqa: C901
 
         # Startup done
         pf.started = True
-        pf.verbose(2, f"pyFormex started from {pf.executable}")
+        if pf.verbosity(2):
+            print(f"pyFormex started from {pf.executable}")
 
         # Prepend the inline script
         if pf.options.script:

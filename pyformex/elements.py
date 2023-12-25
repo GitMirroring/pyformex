@@ -498,13 +498,15 @@ class ElementType():
 
         # other args are added as-is
         if kargs:
-            pf.verbose(3, f"REMAINING KARGS: {list(kargs.keys())}")
+            if pf.verbosity(3):
+                print(f"REMAINING KARGS: {list(kargs.keys())}")
             self.__dict__.update(kargs)
 
         # register the element
         if register:
             ElementType.register[name.lower()] = self
-            pf.verbose(3, f"Registered element {self}")
+            if pf.verbosity(3):
+                print(f"Registered element {self}")
 
         # check the element
         self.check()
@@ -713,7 +715,8 @@ class ElementType():
             H = self.H(self.rst)
             E = np.eye(self.nplex)
             ok = H.shape == E.shape and np.allclose(H, E)
-            pf.verbose(3, f"Element {self} is {'not ' if not ok else ''}ok")
+            if pf.verbosity(3):
+                print(f"Element {self} is {'not ' if not ok else ''}ok")
             if not ok:
                 print(self.rst)
                 print(H)

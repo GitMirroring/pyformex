@@ -275,7 +275,8 @@ def convert_files_1_0(tmpdir):
 
 def load_object(clas, kargs):
     """Restore an object from the kargs read from file"""
-    pf.verbose(3, f"Loading {clas}")
+    if pf.verbosity(3):
+        print(f"Loading {clas}")
     # if clas == 'dict':
     #     return kargs.get('dict', {})
     Clas = _register.get(clas, None)
@@ -283,7 +284,8 @@ def load_object(clas, kargs):
         raise ClassNotRegistered(f"Objects of class '{clas}' can not be loaded")
     # Get the positional arguments
     args = [kargs.pop(arg) for arg in getattr(Clas, 'pzf_args', [])]
-    pf.verbose(3, f"Got {len(args)} args, kargs: {list(kargs.keys())})")
+    if pf.verbosity(3):
+        print(f"Got {len(args)} args, kargs: {list(kargs.keys())})")
     if hasattr(Clas, 'pzf_load'):
         O = Clas.pzf_load(*args, **kargs)
     else:
@@ -506,8 +508,9 @@ class PzfFile:
         See also example SaveLoad.
 
         """
-        pf.verbose(1, f"Write {'compressed ' if _compress else ''}"
-                   f"PZF file {self.filename.absolute()}")
+        if pf.verbosity(1):
+            print(f"Write {'compressed ' if _compress else ''}"
+                  f"PZF file {self.filename.absolute()}")
         savedict = {}
         if _camera:
             kargs['_camera'] = pf.canvas.camera
@@ -533,13 +536,14 @@ class PzfFile:
                     d = obj.pzf_dict()
                 except Exception as e:
                     print(e)
-                    pf.verbose(
-                        1, f"!! Object {name} of type {type(obj)} can not (yet) "
-                        f"be written to PZF file: skipping it.")
+                    if pf.verbosity(1):
+                        print(f"!! Skipping object {name} of type {type(obj)} "
+                              "can not (yet) be written to PZF file.")
                     continue
             obj = f"{name}{self._sep1}{clas}"
             savedict[obj] = d
-            pf.verbose(2, f"Saving {len(d)} file(s) for object {obj}")
+            if pf.verbosity(2):
+                print(f"Saving {len(d)} file(s) for object {obj}")
         self.write_files(savedict,
                          compress=_compress, mode='a' if _append else 'w')
 
@@ -561,7 +565,8 @@ class PzfFile:
         info = {}
         for f in zipf.namelist():
             if f.startswith('__FORMAT'):
-                pf.verbose(3, f"Reading file format: {f}")
+                if pf.verbosity(3):
+                    print(f"Reading file format: {f}")
                 s = f.split('__')
                 if len(s) > 3:
                     info = {
@@ -597,7 +602,7 @@ class PzfFile:
         return meta
 
 
-    def read_files(self, files=None):
+    def read_files(self, files=None):    # noqa: C901
         """Read files from a ZipFile
 
         Parameters
@@ -623,7 +628,8 @@ class PzfFile:
         --------
         load: read files and convert the contents to pyFormex objects.
         """
-        pf.verbose(2, f"Reading PZF file {self.filename}")
+        if pf.verbosity(2):
+            print(f"Reading PZF file {self.filename}")
         d = {}
         with zipfile.ZipFile(self.filename, 'r') as zipf:
             try:
@@ -644,14 +650,17 @@ class PzfFile:
                 files = [f for f in allfiles if
                          any([fnmatch.fnmatch(f, pattern) for pattern in files])]
             for f in files:
+                if f.startswith('__'):
+                    # skip system file
+                    continue
                 m = self.RE_filename.match(f)
                 if not m:
-                    # skip system files and unrecognized files
-                    if not f.startswith('__'):
-                        pf.verbose(2, f"Skipping unrecognized {f}")
+                    if pf.verbosity(2):
+                        print(f"Skipping unrecognized {f}")
                     continue
-                pf.verbose(3, f"Reading PZF item {f}")
-                pf.verbose(3, f"Groups {m.groups()}")
+                if pf.verbosity(3):
+                    print(f"Reading PZF item {f}")
+                    print(f"Groups {m.groups()}")
                 name, clas, key, suffix = m.groups()
                 if suffix == '.npy':
                     # numpy array in npy format
@@ -677,8 +686,9 @@ class PzfFile:
                     elif fmt in str_decode:
                         # val in filename
                         val = str_decode[fmt](s[1])
-                pf.verbose(3, f"{name} {type(val)} "
-                           f" ({len(val) if hasattr(val, '__len__') else val})")
+                if pf.verbosity(3):
+                    print(f"{name} {type(val)} "
+                          f" ({len(val) if hasattr(val, '__len__') else val})")
                 if name not in d:
                     d[name] = {'class': clas}
                 od = d[name]
@@ -883,7 +893,8 @@ class PzfFile:
         PZF file of the same version.
         """
         if self.metadata()['version'] == _pzf_version:
-            pf.verbose(1, f"{self.filename} is already version {_pzf_version}")
+            if pf.verbosity(1):
+                print(f"{self.filename} is already version {_pzf_version}")
             return
         with utils.TempDir() as tmpdir:
             self.extract(tmpdir)

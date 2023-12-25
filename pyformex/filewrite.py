@@ -115,7 +115,8 @@ def writePGF(filename, objects, sep=' ', mode='w', shortlines=False,
         print(f"WriteGeomFile filename{filename}; sep='{sep}'; "
               f"shortlines={shortlines}; kargs={kargs}")
     filename = Path(filename)
-    pf.verbose(1, f"Write PGF file {filename.absolute()}")
+    if pf.verbosity(1):
+        print(f"Write PGF file {filename.absolute()}")
     f = geomfile.GeometryFile(filename, mode, sep=sep, **kargs)
     # TODO: this option could goto into GeometryFile
     if shortlines:
@@ -227,7 +228,8 @@ def writeOFF(fn, coords, faces=None, *, name=None,
     coords, faces, ncoords, nfaces = _check_coords_faces(coords, faces)
     nedges = 0  # This is currently not used
     fn = Path(fn)
-    pf.verbose(1, f"Write OFF file {fn}")
+    if pf.verbosity(1):
+        print(f"Write OFF file {fn}")
     now = datetime.datetime.now().isoformat()
     with utils.File(fn, 'wb') as fil:
         writeText(fil, "OFF\n")
@@ -238,9 +240,11 @@ def writeOFF(fn, coords, faces=None, *, name=None,
         if name is not None:
             writeText(fil, f"# name={name}\n")
         writeText(fil, f"{ncoords} {nfaces} {nedges}\n")
-        pf.verbose(2, f"Writing {ncoords} vertices")
+        if pf.verbosity(2):
+            print(f"Writing {ncoords} vertices")
         writeData(fil, coords, fmt='%s', sep=' ')
-        pf.verbose(2, f"Writing {nfaces} faces")
+        if pf.verbosity(2):
+            print(f"Writing {nfaces} faces")
         if isinstance(faces, Varray):
             for row in faces:
                 elemdata = np.concatenate([[len(row)], row]).astype(at.Int)
@@ -250,7 +254,8 @@ def writeOFF(fn, coords, faces=None, *, name=None,
                 elemdata = np.pad(fplex, ((0, 0), (1, 0)),
                                   constant_values=fplex.shape[1])
                 writeData(fil, elemdata, fmt='%i', sep=' ')
-    pf.verbose(2, f"File size: {fn.size} bytes")
+    if pf.verbosity(2):
+        print(f"File size: {fn.size} bytes")
 
 
 def writeOBJ(fn, coords, faces=None, *, edges=None, points=None,
@@ -344,7 +349,8 @@ def writeOBJ(fn, coords, faces=None, *, edges=None, points=None,
 
     coords, faces, ncoords, nfaces = _check_coords_faces(coords, faces)
     fn = Path(fn)
-    pf.verbose(1, f"Write OBJ file {fn.absolute()}")
+    if pf.verbosity(1):
+        print(f"Write OBJ file {fn.absolute()}")
     now = datetime.datetime.now().isoformat()
     with utils.File(fn, 'w') as fil:
         fil.write(f"# OBJ file written by {pf.Version()} on {now}"+'\n')
@@ -352,17 +358,20 @@ def writeOBJ(fn, coords, faces=None, *, edges=None, points=None,
             fil.write(f"# {comment}\n")
         if name is not None:
             fil.write(f"o {name}\n")
-        pf.verbose(2, f"Writing {ncoords} vertices")
+        if pf.verbosity(2):
+            print(f"Writing {ncoords} vertices")
         for v in coords:
             fil.write("v %s %s %s\n" % tuple(v))
-        pf.verbose(2, f"Writing {nfaces} faces")
+        if pf.verbosity(2):
+            print(f"Writing {nfaces} faces")
         if isinstance(faces, Varray):
             faces = [faces]
         for fplex in faces:
             for e in fplex:
                 fil.write(_format(len(e)) % tuple(e+1))  # OBJ format starts at 1
         fil.write('# End\n')
-    pf.verbose(2, f"File size: {fn.size} bytes")
+    if pf.verbosity(2):
+        print(f"File size: {fn.size} bytes")
 
 
 def writePLY(fn, coords, faces=None, *, edges=None,
@@ -463,7 +472,8 @@ def writePLY(fn, coords, faces=None, *, edges=None,
 
     coords, faces, ncoords, nfaces = _check_coords_faces(coords, faces)
     fn = Path(fn)
-    pf.verbose(1, f"Write PLY file {fn.absolute()}")
+    if pf.verbosity(1):
+        print(f"Write PLY file {fn.absolute()}")
     now = datetime.datetime.now().isoformat()
     if binary:
         fmt = f"binary_{sys.byteorder}_endian 1.0"
@@ -506,12 +516,14 @@ def writePLY(fn, coords, faces=None, *, edges=None,
     header = '\n'.join(header)
     with utils.File(fn, 'wb') as fil:
         fil.write(header.encode('utf-8'))
-        pf.verbose(2, f"Writing {ncoords} vertices")
+        if pf.verbosity(2):
+            print(f"Writing {ncoords} vertices")
         if binary:
             fil.write(coords.tobytes())
         else:
             writeData(fil, coords, fmt='%s', sep=' ')
-        pf.verbose(2, f"Writing {nfaces} faces")
+        if pf.verbosity(2):
+            print(f"Writing {nfaces} faces")
         if isinstance(faces, Varray):
             for row in faces:
                 elemdata = np.concatenate([[len(row)], row])
@@ -531,7 +543,8 @@ def writePLY(fn, coords, faces=None, *, edges=None,
                     fil.write(elemdata.tobytes())
                 else:
                     writeData(fil, elemdata, fmt='%i', sep=' ')
-    pf.verbose(2, f"File size: {fn.size} bytes")
+    if pf.verbosity(2):
+        print(f"File size: {fn.size} bytes")
 
 
 # Output of surface file formats
@@ -575,7 +588,8 @@ def writeGTS(fn, surf):
     from pyformex.trisurface import TriSurface
     if not isinstance(surf, TriSurface):
         raise ValueError("Expected TriSurface as second argument'")
-    pf.verbose(1, f"Write GTS file {fn.absolute()}")
+    if pf.verbosity(1):
+        print(f"Write GTS file {fn.absolute()}")
     coords = surf.coords
     edges = surf.edges
     faces = surf.elem_edges
@@ -586,7 +600,8 @@ def writeGTS(fn, surf):
         writeData(fil, edges+1, fmt='%i', sep=' ')
         writeData(fil, faces+1, fmt='%i', sep=' ')
         writeText(fil, f"#GTS file written by {pf.Version()}\n")
-    pf.verbose(2, f"File size: {fn.size} bytes")
+    if pf.verbosity(2):
+        print(f"File size: {fn.size} bytes")
 
 
 def writeSTL(fn, x, n=None, binary=False, color=None):
@@ -663,23 +678,26 @@ def writeSTL(fn, x, n=None, binary=False, color=None):
         raise ValueError(f"Expected an (ntri,3,3) array, got {x.shape}")
 
     stltype = 'binary' if binary else 'ascii'
-    pf.verbose(1, f"Write {stltype} STL file {fn.absolute()}")
+    if pf.verbosity(1):
+        print(f"Write {stltype} STL file {fn.absolute()}")
     if n is None:
         from pyformex import geomtools
         a, n = geomtools.areaNormals(x)
         ndegen = geomtools.degenerate(a, n).shape[0]
-        if ndegen > 0:
-            pf.verbose(2, f"The model contains {ndegen} degenerate triangles")
+        if ndegen > 0 and pf.verbosity(2):
+            print(f"The model contains {ndegen} degenerate triangles")
     x = np.column_stack([n.reshape(-1, 1, 3), x])
     x = at.checkArray(x, shape=(-1, 4, 3), kind='f')
-    pf.verbose(2, f"Writing {x.shape[0]} triangles")
+    if pf.verbosity(2):
+        print(f"Writing {x.shape[0]} triangles")
     mode = 'wb' if binary else 'w'
     with utils.File(fn, mode) as fil:
         if binary:
             write_stl_bin(fil, x, color)
         else:
             write_stl_asc(fil, x)
-    pf.verbose(2, f"File size: {fn.size} bytes")
+    if pf.verbosity(2):
+        print(f"File size: {fn.size} bytes")
 
 
 def write_stl_bin(fil, x, color=None):
@@ -737,7 +755,8 @@ def write_stl_bin(fil, x, color=None):
         color = b''
     else:
         color = b" COLOR=%c%c%c%c" % tuple(color)
-        pf.verbose(2, f"Adding {color} to the header")
+        if pf.verbosity(2):
+            print(f"Adding {color} to the header")
 
     head = b"%-50s %-29s" % (ver, color)
     fil.write(head)
