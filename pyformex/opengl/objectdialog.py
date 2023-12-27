@@ -52,7 +52,7 @@ def objectDialog(obj=None, unlike='object_', **kargs):
         key = field.text()
         val = field.value()
         if key in ['objectColor', 'objectBkColor']:
-            val = colors.GLcolor(val)
+            val = colors.Color(val)
         print(f"{actor.name}: {key} = {val}")
         setattr(actor, key, val)
         pf.canvas.update()

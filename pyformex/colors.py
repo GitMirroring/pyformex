@@ -3,7 +3,7 @@
 ##  SPDX-FileCopyrightText: © 2007-2023 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
 ##
-##  This file is part of pyFormex 3.4  (Thu Nov 16 18:07:39 CET 2023)
+##  This file is part of pyFormex 3.3  (Sun Mar 26 20:16:15 CEST 2023)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: https://pyformex.org
@@ -26,38 +26,59 @@
 ##
 """Playing with colors.
 
-This module defines some colors and color conversion functions.
-It also defines a default palette of colors.
+This module defines the Color class, which holds all the basic functionality
+for working with colors in pyFormex. It is intended to replace the older
+:module:`colors` module, which holds a myriad os separate functions.
+The new Color class combines all that functionality in an object oriented
+design. By importing the single class, you have access to all that, and even
+to predefined color sets and palettes.
+
+The legacy colors module is retained for backwards compatibility, but its
+use is discouraged and may be deprecated in future.
 
 The following table shows the built-in colors, with their name,
 RGB values in 0..1 range and luminance.
 
->>> for k,v in PF_colors.items():
-...     print(f"{k:15s} = {v} -> {luminance(v):.3f}")
-                red = (1.0, 0.0, 0.0) -> 0.213
-              green = (0.0, 1.0, 0.0) -> 0.715
-               blue = (0.0, 0.0, 1.0) -> 0.072
-               cyan = (0.0, 1.0, 1.0) -> 0.787
-            magenta = (1.0, 0.0, 1.0) -> 0.285
-             yellow = (1.0, 1.0, 0.0) -> 0.928
-            darkred = (0.5, 0.0, 0.0) -> 0.046
-          darkgreen = (0.0, 0.5, 0.0) -> 0.153
-           darkblue = (0.0, 0.0, 0.5) -> 0.015
-           darkcyan = (0.0, 0.5, 0.5) -> 0.169
-        darkmagenta = (0.5, 0.0, 0.5) -> 0.061
-         darkyellow = (0.5, 0.5, 0.0) -> 0.199
-      pyformex_pink = (1.0, 0.2, 0.4) -> 0.246
-              black = (0.0, 0.0, 0.0) -> 0.000
-           darkgrey = (0.4, 0.4, 0.4) -> 0.133
-         mediumgrey = (0.6, 0.6, 0.6) -> 0.319
-          lightgrey = (0.8, 0.8, 0.8) -> 0.604
-     lightlightgrey = (0.9, 0.9, 0.9) -> 0.787
-              white = (1.0, 1.0, 1.0) -> 1.000
+>>> with floatformat('.1f'):
+...     for k,v in PF_COLORS.items():
+...         print(f"{k:>15s} = {v} -> {v.luminance():.3f} ({v.lightness():.3f})")
+            red = (1.0, 0.0, 0.0) -> 0.213 (0.532)
+          green = (0.0, 1.0, 0.0) -> 0.715 (0.877)
+           blue = (0.0, 0.0, 1.0) -> 0.072 (0.323)
+           cyan = (0.0, 1.0, 1.0) -> 0.787 (0.911)
+        magenta = (1.0, 0.0, 1.0) -> 0.285 (0.603)
+         yellow = (1.0, 1.0, 0.0) -> 0.928 (0.971)
+        darkred = (0.5, 0.0, 0.0) -> 0.046 (0.254)
+      darkgreen = (0.0, 0.5, 0.0) -> 0.153 (0.461)
+       darkblue = (0.0, 0.0, 0.5) -> 0.015 (0.129)
+       darkcyan = (0.0, 0.5, 0.5) -> 0.169 (0.481)
+    darkmagenta = (0.5, 0.0, 0.5) -> 0.061 (0.297)
+     darkyellow = (0.5, 0.5, 0.0) -> 0.199 (0.517)
+  pyformex_pink = (1.0, 0.2, 0.4) -> 0.246 (0.567)
+          black = (0.0, 0.0, 0.0) -> 0.000 (0.000)
+       darkgrey = (0.4, 0.4, 0.4) -> 0.133 (0.432)
+     mediumgrey = (0.6, 0.6, 0.6) -> 0.319 (0.632)
+      lightgrey = (0.8, 0.8, 0.8) -> 0.604 (0.820)
+ lightlightgrey = (0.9, 0.9, 0.9) -> 0.787 (0.911)
+          white = (1.0, 1.0, 1.0) -> 1.000 (1.000)
 """
-
+from functools import partial
 import numpy as np
 
-import pyformex.arraytools as at
+import pyformex as pf
+from pyformex import utils
+from pyformex import arraytools as at
+from pyformex.globalformat import floatformat, intformat
+
+
+class InvalidColor(ValueError):
+    pass
+
+
+carray = partial(np.array, dtype=np.float32)
+
+def uarray(a):
+    return np.array(a).round().astype(np.uint8)
 
 
 def normalize_color_name(col):
@@ -74,57 +95,57 @@ def normalize_color_name(col):
     >>> normalize_color_name(' dark gray')
     'darkgrey'
     """
-    return col.replace(' ', '').lower().replace('gray', 'grey')
+    col = ''.join(c for c in col if c.isalnum())
+    return col.lower().replace('gray', 'grey')
 
 
-# TODO: this should be lazyloaded !
-X11_colors = {}
+def clipit(value, minvalue=None, maxvalue=None):
+    """Clip a float value
 
-def loadX11Colors(filename):
-    """Load the X11 colors"""
-    with open(filename) as f:
-        for line in f:
-            s = line.strip().split()
-            name = normalize_color_name(''.join(s[3:]))
-            try:
-                X11_colors[name] = tuple(int(i) for i in s[:3])
-            except Exception:
-                pass
-
-
-loadX11Colors("/etc/X11/rgb.txt")
+    >>> clipit(1.7)
+    1.7
+    >>> clipit(1.7, minvalue=2.0)
+    2.0
+    """
+    if minvalue is not None:
+        value = max(value, minvalue)
+    if maxvalue is not None:
+        value = min(value, maxvalue)
+    return value
 
 
-# TODO: This should become a Color class
+# TODO: Color & Color4 classes??
 
-def GLcolor(color):
-    """Convert a color to an OpenGL RGB color.
+class Color(tuple):
+    """A class representing a color.
+
+    The Color class represents a single color, with or without transparency.
+    The color is internally stored as a tuple of 3 (RGB) or 4 (RGBA) components.
+    Each component is a float value in the range 0.0 to 1.0. Color instances
+    can be initialized from a variety of inputs.
 
     Parameters
     ----------
-    color: :term:`color_like`
-        Data specifying an RGB color. This can be any of the following:
+    *color:
+        One, three or four arguments specifying the color. If three or four
+        arguments are given, they are handled as if a single argument
+        tuple(*colors) was provided. If only one argument,
+        it must be one of the following:
 
-        - a single int: returns the palette color with that index (modulo
-          the palette length
-        - a float: returns the grey color with that value
-        - a string with the name of one of the built-in PF_colors
-        - a string specifying the X11 name of the color
-        - a hex string '#RGB' with 1 to 4 hexadecimal digits per color
-        - a tuple or list of 3 integer values in the range 0..255
-        - a tuple or list of 3 float values in the range 0.0..1.0
-        - a QColor or any data that can be used to create a QColor
+        - an int: an index into the Color.palette (modulo the palette length)
+        - a float: a grey color with the given intensity
+        - a string with the name of one of the built-in Color.PF_colors
+        - a string specifying the X11 name of a color
+        - a hex string '#rgb' or '#rrggbb' with 1 or 2 hexadecimal digits
+          per color
+        - a tuple or list of 3 or 4 integer values in the range 0..255
+        - a tuple or list of 3 or 4 float values in the range 0.0..1.0
 
-    Returns
-    -------
-    tuple | ndarray
-        A tuple of three RGB float values, normally in the range 0.0..1.0.
-
-    Warning
-    -------
-    There is currently no check that the result is in the range 0.0..1.0,
-    because OpenGL allows to make clever use of values exceeding these
-    limits. The values will be clipped at render time.
+    clip: bool
+        If True, the final values will be clipped to the range 0.0..1.0.
+        If False (default), values outside that range are allowed:
+        OpenGL can make clever use of such values and clip them at
+        render time.
 
     Raises
     ------
@@ -132,266 +153,372 @@ def GLcolor(color):
 
     Examples
     --------
-    >>> GLcolor(2)
-    (0.0, 1.0, 0.0)
-    >>> GLcolor('red')
-    (1.0, 0.0, 0.0)
-    >>> GLcolor('indianred')
-    (0.8039..., 0.3607..., 0.3607...)
-    >>> GLcolor('grey90')
-    (0.8980...,  0.8980...,  0.8980...)
-    >>> print(GLcolor('#ff0000'))
-    (1.0, 0.0, 0.0)
-    >>> GLcolor("zorro")
-    (0.0, 0.0, 0.0)
-    >>> GLcolor(red)
-    (1.0, 0.0, 0.0)
-    >>> GLcolor([200,200,255])
-    (0.7843..., 0.7843..., 1.0)
-    >>> GLcolor(np.array([200,200,255], dtype=np.uint8))
-    (0.7843..., 0.7843..., 1.0)
-    >>> GLcolor([1.,1.,1.])
-    (1.0, 1.0, 1.0)
-    >>> GLcolor(0.6)
-    (0.6, 0.6, 0.6)
-    >>> at.mapArray(GLcolor, ['red'])
-    array([[1.,  0.,  0.]])
-    >>> at.mapArray(GLcolor, ['red', 'green'])
+    >>> Color(1.0, 1.0, 0.0) == Color([1.0, 1.0, 0.0])
+    True
+    >>> c = Color(1.0, 0.5, 0.2)
+    >>> c
+    Color(1.0, 0.5, 0.2)
+    >>> c.alpha
+    >>> c.rgb
+    (1.0, 0.5, 0.2)
+    >>> c.rgba
+    (1.0, 0.5, 0.2, 0.5)
+    >>> c.RGB
+    (255, 128, 51)
+    >>> c.RGBA
+    (255, 128, 51, 128)
+    >>> c.web
+    '#ff8033'
+    >>> c.gl
+    array([1. , 0.5, 0.2])
+    >>> c.gl4
+    array([1. , 0.5, 0.2, 0.5])
+    >>> c.name
+    'chocolate1'
+    >>> c.namediff()
+    ('chocolate1', 0.03398...)
+    >>> c.luminance()
+    0.3681...
+    >>> Color(2)
+    Color(0.0, 1.0, 0.0)
+    >>> Color('red')
+    Color(1.0, 0.0, 0.0)
+    >>> Color('indianred')
+    Color(0.8039..., 0.3607..., 0.3607...)
+    >>> Color('grey90')
+    Color(0.8980...,  0.8980...,  0.8980...)
+    >>> Color('#ff0000')
+    Color(1.0, 0.0, 0.0)
+    >>> Color("zorro")
+    Traceback (most recent call last):
+    ...
+    pyformex.colors.InvalidColor: No color named 'zorro'
+    >>> red
+    Color(1.0, 0.0, 0.0)
+    >>> Color([200,200,255])
+    Color(0.7843..., 0.7843..., 1.0)
+    >>> Color(np.array([200,200,255], dtype=np.uint8))
+    Color(0.7843..., 0.7843..., 1.0)
+    >>> Color([1.,1.,1.])
+    Color(1.0, 1.0, 1.0)
+    >>> Color(0.6)
+    Color(0.6, 0.6, 0.6)
+    """
+    DEFAULT_ALPHA = 0.5  # default alpha value
+    palette = [(0.0, 0.0, 0.0)]
+
+    def __new__(clas, *color):
+        """Initialize a Color from a variaty of inputs."""
+        if len(color) == 1:
+            color = color[0]
+        if isinstance(color, Color):
+            # a Color: make a shallow copy
+            pass
+        elif at.isInt(color):
+            # single int value: convert to current palette color
+            color = tuple(Color.palette[color % len(Color.palette)])
+        elif at.isFloat(color):
+            # single float value: convert to a grey value
+            color = Color.grey(color)
+        elif isinstance(color, (tuple, list)) and len(color) in (3, 4) \
+                and all(isinstance(c, (int, float)) for c in color):
+            # tuple of 3 ints or floats
+            color = tuple(color)
+        elif isinstance(color, np.ndarray) and len(color) in (3, 4) \
+                and color.dtype.kind in ('i', 'u', 'f'):
+            # tuple of 3 ints or floats
+            color = tuple(color)
+        elif isinstance(color, str):
+            if color[:1] != '#':
+                scolor = color
+                color = named_color(normalize_color_name(color))
+                if color is None:
+                    raise InvalidColor(f"No color named {scolor!r}")
+            else:
+                color = web_RGB(color)
+        else:
+            raise InvalidColor(f"Can not make a Color from {color!r}")
+
+        # Here, color is a tuple
+        assert isinstance(color, tuple)
+        assert len(color) in (3, 4)
+        if at.isInt(color[0]):
+            color = RGB_rgb(color)
+        # Now, color is a tuple of three floats
+        # if clip:
+        #     color = tuple(clipit(c, 0.0, 1.0) for c in color)
+        return super().__new__(clas, color)
+
+    def clip(self, min=0.0, max=1.0):
+        """Clip the value to the specified range"""
+        super.__init__(clipit(c, min, max) for c in self)
+
+    @property
+    def r(self):
+        return self[0]
+
+    @property
+    def g(self):
+        return self[1]
+
+    @property
+    def b(self):
+        return self[2]
+
+    @property
+    def alpha(self):
+        if len(self) > 3:
+            return self[3]
+
+    @property
+    def rgb(self):
+        """Return the red, green and blue component as a tuple"""
+        return self[:3]
+
+    @property
+    def rgba(self):
+        """Return a tuple (r,g,b,a)"""
+        if len(self) == 4:
+            return self
+        else:
+            return self + (Color.DEFAULT_ALPHA,)
+
+    @property
+    def RGB(self):
+        """Return red, green and blue values as int values"""
+        return rgb_RGB(self.rgb)
+
+    @property
+    def RGBA(self):
+        """Return RGBA int values"""
+        return rgb_RGB(self.rgba)
+
+    @property
+    def gl(self):
+        """Return the red, green and blue components as a float array"""
+        return carray(self.rgb)
+
+    @property
+    def gl4(self):
+        return carray(self.rgba)
+
+    # @property
+    # def yiq(self):
+    #     """Convert rgb color to yiq system"""
+    #     import colorsys
+    #     return colorsys.rgb_to_yiq(*self)
+
+    # @property
+    # def hls(self):
+    #     """Convert rgb color to yiq system"""
+    #     import colorsys
+    #     return colorsys.rgb_to_hls(*self)
+
+    # @property
+    # def hsv(self):
+    #     """Convert rgb color to yiq system"""
+    #     import colorsys
+    #     return colorsys.rgb_to_hsv(*self)
+
+    @property
+    def web(self):
+        """Convert a Color to hex RGB string (webcolor)"""
+        return RGB_web(*self.RGB)
+
+    @property
+    def name(self):
+        """Return a human name for the color"""
+        return self.namediff()[0]
+
+    def luminance(self, gamma=True):
+        """Compute the luminance of a color.
+
+        Returns
+        -------
+        float
+            A value in the range 0.0 (black) to 1.0 (white). The higher the
+            luminance, the brighter the color appears to the human eye. The
+            result is not linear for the human perception though: a luminance
+            twice as high does not mean twice as light. Use :method:`lightness`
+            if you need a linear response.
+
+        Examples
+        --------
+        >>> print([f"{Color(c).luminance():0.2f}"
+        ...     for c in ['black','red','green','blue']])
+        ['0.00', '0.21', '0.72', '0.07']
+        """
+        if gamma:
+            r, g, b = (inv_gamma(c) for c in self)
+        else:
+            r, g, b = self
+        return 0.212655 * r + 0.715158 * g + 0.072187 * b
+
+    def lightness(self):
+        """Compute the perceived lightness of a color.
+
+        Returns
+        -------
+        float
+            A float in the range 0.0 (black) to 1.0 (white). A higher lightness
+            means that the color appears brighter to the human eye.
+            This can for example be used to derive a good contrasting
+            foreground color to display text on a colored background.
+            Values lower than 0.5 contrast well with white, larger value
+            contrast better with black.
+            The response is linear: a color with lightness twice as high,
+            will appear twice as bright.
+
+        Notes
+        -----
+        Traditionally, lightness is often returned on a scale of 0 to 100.
+        We use 0 to 1, as it is more in line with the other color values.
+        """
+        return lightness(self.luminance())
+
+
+    def __repr__(self):
+        return "Color" + str(self)
+
+    def __str__(self):
+        return tuple.__repr__(self)
+
+    def report(self, mode='GRWN'):
+        with floatformat('.4f'), intformat('3'):
+            items = []
+            for c in mode.upper():
+                if c == 'G':
+                    items.append(f"{self!r}")
+                elif c == 'R':
+                    items.append(f"RGB={tuple(self.RGB)}")
+                elif c == 'W':
+                    items.append(f"web='{self.web}'")
+                elif c == 'N':
+                    items.append(f"name='{self.name}'")
+            return ', '.join(items)
+
+
+    def rms_diff(self, color):
+        """Compute a scalar difference between two colors"""
+        d = self.gl - color.gl
+        return np.sqrt((d*d).mean())
+
+    def closest_from(self, cset):
+        """Find the closest color from a colorset"""
+        name = None
+        diff = np.inf
+        for n, c in cset.items():
+            d = self.rms_diff(c)
+            if d < diff:
+                name, diff = n, d
+            if d == 0.:
+                return name, diff  # match: return immediately
+        return name, diff
+
+    def namediff(self, colorsets=('pf', 'x11')):
+        """Find the closest color from all colorsets"""
+        name, diff = None, np.inf
+        for cset in colorsets:
+            name1, diff1 = self.closest_from(colorset(cset))
+            if diff1 < diff:
+                name, diff = name1, diff1
+            if diff == 0.:
+                break  # match: return
+        return name, diff
+
+    @classmethod
+    def grey(clas, f):
+        """Return a grey color"""
+        return clas((f, f, f))
+
+    @classmethod
+    def setPalette(clas, colors):
+        """Set the palette with a list of colors"""
+        if isinstance(colors, str):
+            colors = Palette[colors]
+        clas.palette = colorArray([Color(c) for c in colors])
+
+
+def colorArray(colors):
+    """Create an array of colors.
+
+    When working with large collections of colors, colorArray provides
+    important performance benefits over the use of individual Color instances.
+
+    Parameters
+    ----------
+    colors: float or str :term:`array_like`
+        One or more colors defined by float tuples rgb or rgba
+        (this includes Color instances) or by common color names.
+
+    Returns
+    -------
+    float ndarray:
+        A float ndarray of shape (..., 3) or (..., 4), depending on the
+        input.
+
+    Examples
+    --------
+    >>> colorArray('red')
+    array([1., 0., 0.])
+    >>> colorArray('grey90')
+    array([0.898, 0.898, 0.898])
+    >>> colorArray(['red', 'green', 'blue'])
     array([[1.,  0.,  0.],
-           [0.,  1.,  0.]])
-    >>> at.mapArray(GLcolor, [['red', 'green'], ['cyan','magenta']])
+           [0.,  1.,  0.],
+           [0.,  0.,  1.]])
+    >>> colorArray([['red', 'green', 'blue'], ['cyan', 'magenta', 'yellow']])
     array([[[1.,  0.,  0.],
-            [0.,  1.,  0.]],
+            [0.,  1.,  0.],
+            [0.,  0.,  1.]],
            [[0.,  1.,  1.],
-            [1.,  0.,  1.]]])
+            [1.,  0.,  1.],
+            [1.,  1.,  0.]]])
+    >>> colorArray((255, 128, 64))
+    Traceback (most recent call last):
+    ...
+    pyformex.colors.InvalidColor: colorArray does not accept integer input
     """
-    from pyformex.gui import QtGui
-
-    col = color
-
-    if at.isInt(col):
-        # single int value: convert to current palette color
-        return palette[col % len(palette)]
-    elif at.isFloat(col):
-        # single float value: convert to a grey value
-        return grey(col)
-    elif isinstance(col, str):
-        col = normalize_color_name(col)
-        if col in PF_colors:
-            return PF_colors[col]
-        elif col in X11_colors:
-            col = X11_colors[col]
-        else:
-            # Try conversion to QColor
-            col = QtGui.QColor(col)
-
-    # Convert QColor to (r,g,b) tuple (0..255)
-    if isinstance(col, QtGui.QColor):
-        col = (col.red(), col.green(), col.blue())
-
-    # Convert to an array and check type
-    col = np.atleast_1d(col)
-    if col.dtype.kind in 'ui':
-        col = col / 255
-        # print(f"{col=}\n{col.dtype=}")
-    if col.dtype.kind == 'f' and col.size == 3:
-        return tuple(col)
-    else:
-        raise ValueError(f"GLcolor: invalid input {color} (type {type(color)})")
+    color = np.asarray(colors)
+    if color.dtype.kind in 'iu':
+        raise InvalidColor("colorArray does not accept integer input")
+    if color.dtype.kind != 'f':
+        try:
+            color = at.mapArray(Color, color)  # Convert items to Color
+        except Exception as e:
+            raise InvalidColor(e)
+    if color.shape[-1] not in (3, 4):
+        raise InvalidColor(f"Invalid color array shape: {color.shape}")
+    return color.astype(np.float32)
 
 
-def GLcolor4(color, alpha=0.5):
-    """Like GLcolor with alpha.
-
-    Returns tuple of shape (4,)
-    If color does not contain alpha, adds 0.5
-    """
-    try:
-        color = GLcolor(color)
-        return *color, alpha
-    except Exception as e:
-        # probably a 4 component color?
-        color = np.asarray(color)
-        if color.dtype.kind in 'ui':
-            color = color / 255
-        if len(color) == 4:
-            return tuple(color)
-        else:
-            raise e
-
-
-def QTcolor(color):
-    from pyformex.gui import QtGui
-    return QtGui.QColor.fromRgbF(*GLcolor(color))
-
-
-def RGBcolor(color):
-    """Return an RGB (0-255) tuple for a color
-
-    color can be anything that is accepted by GLcolor.
-
-    Returns the corresponding RGB colors as a numpy array of type uint8
-    and shape (..,3).
-
-    Example:
-
-      >>> RGBcolor(red)
-      array([255,   0,   0], dtype=uint8)
-    """
-    col = np.array(GLcolor(color))*255
-    return col.round().astype(np.uint8)
-
-
-def RGBAcolor(color, alpha=0.5):
-    """Return an RGBA (0-255) tuple for a color and alpha value.
-
-    color can be anything that is accepted by GLcolor.
-
-    Returns the corresponding RGBA colors as a numpy array of type uint8
-    and shape (..., 4).
-
-    Examples
-    --------
-    >>> RGBAcolor(yellow)
-    array([255, 255,   0, 128], dtype=uint8)
-    >>> RGBAcolor('yellow')
-    array([255, 255,   0, 128], dtype=uint8)
-    >>> RGBAcolor((1., 1., 0.))
-    array([255, 255,   0, 128], dtype=uint8)
-    >>> RGBAcolor((1., 1., 0., 0.5))
-    array([255, 255,   0, 128], dtype=uint8)
-    >>> RGBAcolor((255, 255, 0))
-    array([255, 255,   0, 128], dtype=uint8)
-    >>> RGBAcolor((255, 255, 0, 128))
-    array([255, 255,   0, 128], dtype=uint8)
-    >>> RGBAcolor(yellow, 1.0)
-    array([255, 255,   0, 255], dtype=uint8)
-    >>> RGBAcolor((255, 255, 255, 255))
-    array([255, 255, 255, 255], dtype=uint8)
-    """
-    col = np.array(GLcolor4(color, alpha))*255
-    return col.round().astype(np.uint8)
-
-
-def WEBcolor(color):
-    """Return an RGB hex string for a color
-
-    color can be anything that is accepted by GLcolor.
-    Returns the corresponding WEB color, which is a hexadecimal string
-    representation of the RGB components.
-
-    Example:
-
-      >>> WEBcolor(red)
-      '#ff0000'
-    """
-    col = RGBcolor(color)
-    return "#%02x%02x%02x" % tuple(col)
-
-
-def colorName(color):
-    """Return a string designation for the color.
-
-    color can be anything that is accepted by GLcolor.
-    In the current implementation, the returned color name is the
-    WEBcolor (hexadecimal string).
-
-    Example:
-
-      >>> colorName('red')
-      '#ff0000'
-      >>> colorName('#ffddff')
-      '#ffddff'
-      >>> colorName([1.,0.,0.5])
-      '#ff0080'
-    """
-    return WEBcolor(color)
-
-
-def luminance(color, gamma=True):
-    """Compute the luminance of a color.
-
-    Returns a floating point value in the range 0..1 representing the
-    luminance of the color. The higher the value, the brighter the color
-    appears to the human eye.
-
-    This can for example be used to derive a good contrasting
-    foreground color to display text on a colored background.
-    Values lower than 0.5 contrast well with white, larger value
-    contrast better with black.
-
-    Examples
-    --------
-    >>> print([f"{luminance(c):0.2f}" for c in ['black','red','green','blue']])
-    ['0.00', '0.21', '0.72', '0.07']
-    >>> print(luminance(np.array([black,red,green,blue])))
-    [0.     0.2126 0.7152 0.0722]
-    """
-    if not isinstance(color, np.ndarray):
-        color = np.array(GLcolor(color))
-    if color.dtype.kind in 'ui' :
-        color = color / 255
-    color = color.astype(np.float32)
-
-    if gamma:
-        color = np.where(color > 0.04045,
-                         ((color+0.055)/1.055) ** 2.4, color/12.92)
-
-    R, G, B = color[..., 0], color[..., 1], color[..., 2]
-    return 0.2126 * R + 0.7152 * G + 0.0722 * B
-
-
-def closestColorName(color):
-    """Return the closest color name."""
-    pass
-
-
-def RGBA(rgb, alpha=1.0):
-    """Adds an alpha channel to an RGB color"""
-    return GLcolor(rgb)+(alpha,)
-
-
-def GREY(val, alpha=1.0):
-    """Returns a grey OpenGL color of given intensity (0..1)"""
-    return (val, val, val, 1.0)
-
-def grey(i):
-    return (i, i, i)
-
-
-PF_colors = {
-    'red'            : (1.0, 0.0, 0.0),
-    'green'          : (0.0, 1.0, 0.0),
-    'blue'           : (0.0, 0.0, 1.0),
-    'cyan'           : (0.0, 1.0, 1.0),
-    'magenta'        : (1.0, 0.0, 1.0),
-    'yellow'         : (1.0, 1.0, 0.0),
-    'darkred'        : (0.5, 0.0, 0.0),
-    'darkgreen'      : (0.0, 0.5, 0.0),
-    'darkblue'       : (0.0, 0.0, 0.5),
-    'darkcyan'       : (0.0, 0.5, 0.5),
-    'darkmagenta'    : (0.5, 0.0, 0.5),
-    'darkyellow'     : (0.5, 0.5, 0.0),
-    'pyformex_pink'  : (1.0, 0.2, 0.4),
-    'black'          : grey(0.0),
-    'darkgrey'       : grey(0.4),
-    'mediumgrey'     : grey(0.6),
-    'lightgrey'      : grey(0.8),
-    'lightlightgrey' : grey(0.9),
-    'white'          : grey(1.0),
+# predefined pyFormex colors
+PF_COLORS = {
+    'red'            : Color(1.0, 0.0, 0.0),
+    'green'          : Color(0.0, 1.0, 0.0),
+    'blue'           : Color(0.0, 0.0, 1.0),
+    'cyan'           : Color(0.0, 1.0, 1.0),
+    'magenta'        : Color(1.0, 0.0, 1.0),
+    'yellow'         : Color(1.0, 1.0, 0.0),
+    'darkred'        : Color(0.5, 0.0, 0.0),
+    'darkgreen'      : Color(0.0, 0.5, 0.0),
+    'darkblue'       : Color(0.0, 0.0, 0.5),
+    'darkcyan'       : Color(0.0, 0.5, 0.5),
+    'darkmagenta'    : Color(0.5, 0.0, 0.5),
+    'darkyellow'     : Color(0.5, 0.5, 0.0),
+    'pyformex_pink'  : Color(1.0, 0.2, 0.4),
+    'black'          : Color.grey(0.0),
+    'darkgrey'       : Color.grey(0.4),
+    'mediumgrey'     : Color.grey(0.6),
+    'lightgrey'      : Color.grey(0.8),
+    'lightlightgrey' : Color.grey(0.9),
+    'white'          : Color.grey(1.0),
 }
 
-def setPalette(colors):
-    # Change the palette with a list of colors
-    global palette
-    palette = dict([(k, GLcolor(k)) for k in colors])
-
-
 # make the PF-colors available as names
-globals().update(PF_colors)
-
-# Set default palette
-palette = [PF_colors[k] for k in (
+globals().update(PF_COLORS)  # in the module
+# set the default palette
+default_palette = (
     'darkgrey',     #  0
     'red',          #  1
     'green',        #  2
@@ -408,13 +535,550 @@ palette = [PF_colors[k] for k in (
     'darkmagenta',  # 13
     'darkyellow',   # 14
     'lightgrey',    # 15
-)]
+)
 
 Palette = {
-    'default': palette,
-    'dark': [c for c in palette if luminance(c) < 0.5],
-    'light': [c for c in palette if luminance(c) > 0.5],
+    'default': default_palette,
+    'dark': (c for c in default_palette if Color(c).lightness() < 0.5),
+    'light': (c for c in default_palette if Color(c).lightness() >= 0.5)
 }
 
+# Set the default Color.palette
+# do not use Color.setPalette not colorArray
+Color.palette = colorArray([PF_COLORS[k] for k in default_palette])
+
+
+################################
+## color conversion functions ##
+
+
+def gamma(c):
+    """Apply gamma correction to an rgb channel
+
+    Computes the sRGB from a linearized RGB value
+
+    See Also
+    --------
+    https://en.wikipedia.org/wiki/SRGB
+    """
+    return c*12.92 if c <= 0.04045/12.92 else 1.055 * c **(1.0/2.4) - 0.055
+
+def inv_gamma(c):
+    """Apply inverse gamma correction to an rgb channel
+
+    This is also known as linearizing (or gamma-expanding)  the channel
+
+    See Also
+    --------
+    https://en.wikipedia.org/wiki/SRGB
+    """
+    return c/12.92 if c <= 0.04045 else ((c+0.055)/1.055) ** 2.4
+
+def srgb_rgb(srgb):
+    """Compute linear rgb from srgb"""
+    return tuple(inv_gamma(c) for c in color)
+
+def rgb_srgb(rgb):
+    """Compute srgb from linear rgb"""
+    return tuple(gamma(c) for c in color)
+
+def rgb_xyz(rgb):
+    """Convert RGB to CIEXYZ
+
+    The rgb values are the linearized rgb values
+
+    See Also
+    --------
+    https://en.wikipedia.org/wiki/SRGB
+    """
+    # these numbers are correct on 4 decimals!
+    M = np.array(((0.4124, 0.3576, 0.1805),
+                  (0.2126, 0.7152, 0.0722),
+                  (0.0193, 0.1192, 0.9505),))
+    return tuple(M @ rgb)
+
+def xyz_rgb(xyz):
+    """Convert CIEXYZ to linear RGB
+
+    Notes
+    -----
+    Y is the luminance
+
+    See Also
+    --------
+    https://en.wikipedia.org/wiki/SRGB
+    """
+    M = np.array(((+3.2406255, -1.5372080, -0.4986286),
+                  (-0.9689307, +1.8757561, +0.0415175),
+                  (+0.0557101, -0.2040211, +1.0569959),))
+    return tuple(M * np.array(xyz))
+
+def xyz_lab(xyz):
+    """Convert CIEXYZ to CIELAB
+
+    Notes
+    -----
+    Lstar is the perceived lightness
+
+    See Also
+    --------
+    https://en.wikipedia.org/wiki/CIELAB_color_space
+    """
+    def f(t):
+        return t ** (1/3) if t > 216/24389 else t / (108/841) + 4/29
+
+    X, Y, Z = xyz
+    Lstar = 116 * f(Y) - 16
+    astar = 550 * (f(X) - f(Y))
+    bstar = 200 * (f(Y) - f(Z))
+    return (Lstar, astar, bstar)
+
+
+def luminance(color, gamma=True):
+    """Compute the luminance of a color.
+
+    Returns
+    -------
+   float | float array
+        A value in the range 0.0 (black) to 1.0 (white). The higher the
+        luminance, the brighter the color appears to the human eye. The
+        result is not linear for the human perception though: a luminance
+        twice as high does not mean twice as light. Use :func:`lightness`
+        to map luminance to perceived lightness.
+
+    Examples
+    --------
+    >>> luminance(red)
+    0.2126
+    >>> luminance(['black','red','green','blue'])
+    array([0.    , 0.2126, 0.7152, 0.0722])
+    >>> luminance([black, mediumgrey, lightgrey, white])
+    array([0.    , 0.3185, 0.6038, 1.    ])
+    """
+    color = colorArray(color)
+    if gamma:
+        color = np.where(color > 0.04045,
+                         ((color+0.055)/1.055) ** 2.4, color/12.92)
+
+    R, G, B = color[..., 0], color[..., 1], color[..., 2]
+    return 0.2126 * R + 0.7152 * G + 0.0722 * B
+
+
+def lightness(Y):
+    """Compute perceived lightness L* from linear luminance between 0.0 and 1.0
+
+    Returns
+    -------
+    float
+        A float in the range 0.0 (black) to 1.0 (white).
+
+    Examples
+    --------
+    >>> lightness(luminance(red))
+    array(0.5323)
+    >>> lightness(luminance(['black','red','green','blue']))
+    array([0.    , 0.5323, 0.8774, 0.323 ])
+    >>> lightness(luminance([black,red,green,blue]))
+    array([0.    , 0.5323, 0.8774, 0.323 ])
+    """
+    return np.where(Y <= 216/24389, Y * (243.89/27), Y ** (1/3) * 1.16 - 0.16)
+
+def rgb_RGB(rgb):
+    """Convert float rgb values to int255"""
+    return tuple(int(round(c * 255)) for c in rgb)
+
+def RGB_rgb(RGB):
+    """Convert int255 rgb values to float"""
+    return tuple(c / 255 for c in RGB)
+
+def web_RGB(color):
+    """Convert a webcolor '#RRGGBB' or '#RGB' to (R,G,B) tuple
+
+    Examples
+    --------
+    >>> web_RGB('#ff6633')
+    (255, 102, 51)
+    >>> web_RGB('#af3')
+    (170, 255, 51)
+    """
+    if len(color) == 7:
+        return tuple(int(color[i:i+2], 16) for i in range(1, 6, 2))
+    elif len(color) == 4:
+        return tuple(int(color[i:i+1] * 2, 16) for i in range(1, 4))
+    else:
+        raise InvalidColor(
+            "Webcolor should have format #RGB or #RRGGBB")
+
+
+def RGB_web(R, G, B):
+    """Convert a tuple(R,G,B) to hex RGB string (webcolor)
+
+    Examples
+    --------
+    >>> RGB_web(255, 128, 64)
+    '#ff8040'
+    """
+    return "#%02x%02x%02x" % (R, G, B)
+
+###############################
+## Sets of named colors ##
+
+def read_webcolors(filename):
+    """Read a webcolors file
+
+    A webcolors file is a text file where each line contains two
+    strings: a webcolor string in the format #RRGGBB, and a common
+    name for the color. Lines not starting with a '#' are ignored.
+
+    Returns
+    -------
+    dict
+        A dict with the color names as keys and the webcolors
+        as values.
+    """
+    colordict = {}
+    with open(filename) as fil:
+        for line in fil:
+            if line[0] == '#':
+                webcolor, name = line.split()
+                colordict[name] = Color(webcolor)
+    return colordict
+
+
+_COLORSETS_ = {
+    'pf': PF_COLORS,
+    'x11': 'x11',
+    'xkcd': 'xkcd',
+}
+
+def _color_file(cset):
+    """Return the filename for a colorname colorset"""
+    return pf.cfg['datadir'] / cset + '_webcolors.txt'
+
+def colorsets():
+    """Return names of available colorsets
+
+    >>> colorsets()
+    ('pf', 'x11', 'xkcd')
+    """
+    return tuple(_COLORSETS_.keys())
+
+def colorset(cset):
+    """Return a colorset
+
+    This provides lazy loading of the colorsets.
+    They are only loaded when used.
+
+    >>> d = colorset('x11')
+    >>> type(_COLORSETS_['x11'])
+    <class 'dict'>
+    """
+    if not isinstance(cset, str):
+        raise ValueError(f"No such colorset: {cset}")
+    cset = _COLORSETS_[cset]
+    if isinstance(cset, str):
+        # lazy load the colorset
+        colors = read_webcolors(_color_file(cset))
+        _COLORSETS_[cset] = cset = colors
+    return cset
+
+def colornames(cset=None):
+    """Return a list of color names in specified colorset(s).
+
+    If cset is str: return pure names
+    If cset is list of str: return prefixed names
+    If cset is None: cset = [all colorsets]
+
+    >>> colornames('x11')[0]
+    'aliceblue'
+    >>> colornames('pf')[0]
+    'red'
+    >>> colornames(['pf', 'x11'])[0]
+    'pf:red'
+    """
+    if isinstance(cset, str):
+        names = _COLORSETS_.get(cset, {}).keys()
+    else:
+        if cset is None:
+            cset = _COLORSETS_.keys()
+        names = (f"{c}:{name}" for c in cset for name in _COLORSETS_.get(c, {}))
+    return list(names)
+
+def named_color(name):
+    """Find the webcolor value for the named color
+
+    Parameters
+    ----------
+    name: str
+        The common name for the color, e.g. 'darkgreen'.
+        The name may be prefixed by the colorset where the name
+        is to be found. Known colorsets are 'pf', 'x11', 'xkcd'.
+        A colorset string part must be followed by a ':'. Thus,
+        'x11:darkgreen' is the dark green from the x11 colorset.
+        Multiple colorsets can be specified, like 'xkcd:x11:darkgreen',
+        and will be looked up in that order until the first match.
+        No prefix is equivalent to 'pf:x11:xkcd:'.
+
+    Returns
+    -------
+    str | None
+        A string with the webcolor designation of the named color or
+        None if no color with that name is found.
+
+    Examples
+    --------
+    >>> named_color('darkgreen')
+    Color(0.0, 0.5, 0.0)
+    >>> named_color('pf:darkgreen')
+    Color(0.0, 0.5, 0.0)
+    >>> named_color('x11:darkgreen')
+    Color(0.0, 0.3921..., 0.0)
+    >>> named_color('xkcd:darkgreen')
+    Color(0.01960..., 0.2862..., 0.02745...)
+    >>> named_color('banana')
+    Color(1.0, 1.0, 0.4941...)
+    >>> named_color('x11:banana')   # no such color
+    """
+    *colorsets, name = name.split(':')
+    if not colorsets:
+        colorsets = _COLORSETS_.keys()
+    for cset in colorsets:
+        color = colorset(cset).get(name, None)
+        if color is not None:
+            return color
+
+
+########################################
+## utilities for creating color files ##
+
+def download_file(url, filename=None):
+    """Download a file from a given url"""
+    from urllib.request import urlretrieve
+    filename, headers = urlretrieve(url)
+    return filename
+
+
+def _read_xkcd_colors(filename):
+    """Read the XKCD colors rgb.txt file
+
+    Returns a dict where key is a normalized color name and value is
+    a webcolor string #rrggbb.
+    """
+    colordict = {}
+    with open(filename) as f:
+        for line in f:
+            if line[0] in '!#':
+                continue
+            try:
+                *name, value = line.strip().split()
+                name = normalize_color_name(''.join(name))
+                # if name in colordict:
+                #     continue
+                colordict[name] = value
+            except Exception as e:
+                print(line)
+                print(e)
+    return colordict
+
+def _read_x11_colors(filename):
+    """Read the X11 colors rgb.txt file"""
+    colordict = {}
+    with open(filename) as f:
+        for line in f:
+            if line[0] in '!#':
+                continue
+            try:
+                r, g, b, *name = line.strip().split()
+                name = normalize_color_name(''.join(name))
+                # if name in colordict:
+                #     continue
+                colordict[name] = RGB_web(int(r), int(g), int(b))
+            except Exception as e:
+                print(line)
+                print(e)
+                pass
+    return colordict
+
+def _dump_webcolors(colordict, filename, origin):
+    """Dump a colordict on file in compact format"""
+    with open(filename, 'w') as fout:
+        fout.write(f"! created by pyFormex from {origin}\n")
+        for c in sorted(colordict.items(), key=lambda c: c[0]):
+            fout.write(f"{c[1]} {c[0]}\n")
+    print(f"Saved {len(colordict)} colors to {filename}")
+
+
+def _create_color_files():
+    """Create the x11 and xbbd color files"""
+    # x11
+    filename = '/etc/X11/rgb.txt'
+    colors = _read_x11_colors(filename)
+    _dump_webcolors(colors, _colorname_file('x11'), filename)
+    # xkcd
+    url = 'https://xkcd.com/color/rgb.txt'
+    filename = download_file(url)
+    colors = _read_xkcd_colors(filename)
+    _dump_webcolors(colors, _colorname_file('xkcd'), url)
+
+
+############################
+## deprecated functions ##
+
+def deprecated():
+    import functools
+
+    def decorator(func):
+        def wrapper(*_args, **_kargs):
+            message = (func.__name__ +
+                       " is deprecated. Please use Color instead.")
+            level = UserWarning
+            utils.warn(message, level=level, stacklevel=3)
+            utils.filterWarning(message, category=level)
+            return func(*_args, **_kargs)
+        functools.update_wrapper(wrapper, func)
+        return wrapper
+
+    return decorator
+
+PF_colors = colorset('pf')
+X11_colors = colorset('x11')
+palette = Color.palette
+grey = Color.grey
+globals().update(PF_colors)
+
+@deprecated()
+def GLcolor(color):
+    """Convert color input to a tuple (r,g,b)
+
+    This is like Color(color), but invalid colors return (0., 0., 0.)
+    """
+    try:
+        return Color(color).rgb
+    except InvalidColor:
+        return (0., 0., 0.)
+
+@deprecated()
+def GLcolor4(color, alpha=0.5):
+    """Like GLcolor with alpha.
+
+    """
+    try:
+        color = Color(color)
+        return tuple(color.rgba)
+    except InvalidColor as e:
+        # probably a 4 component color?
+        color = np.asarray(color)
+        if color.dtype.kind in 'ui':
+            color = color / 255
+        if len(color) == 4:
+            return tuple(color)
+        else:
+            raise e
+
+@deprecated()
+def RGBcolor(color):
+    """Return an RGB (0-255) tuple for a color
+
+    >>> RGBcolor(red)
+    array([255,   0,   0], dtype=uint8)
+    """
+    return uarray(Color(color).RGB)
+
+@deprecated()
+def RGBAcolor(color):
+    """Return an RGBA (0-255) tuple for a color.
+
+    >>> RGBAcolor(yellow)
+    array([255, 255,   0, 128], dtype=uint8)
+    """
+    return uarray(Color(color).RGBA)
+
+@deprecated()
+def WEBcolor(color):
+    """
+    >>> WEBcolor(red)
+    '#ff0000'
+    """
+    return Color(color).web
+
+@deprecated()
+def colorName(color):
+    """
+    >>> colorName('red')
+    '#ff0000'
+    >>> colorName('#ffddff')
+    '#ffddff'
+    >>> colorName([1.,0.,0.5])
+    '#ff0080'
+    """
+    return Color(color).web
+
+@deprecated()
+def GREY(val, alpha=1.0):
+    """Returns a grey OpenGL color of given intensity (0..1)"""
+    return Color.grey(val).astuple() + (alpha,)
+
+
+############################
+## when run as a script ##
+
+if __name__ == "__main__":
+    import sys
+
+    def do_doctest():
+        import doctest
+        failures, tests = doctest.testmod(
+            optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
+        print(f"{__file__}: Tests: {tests}; Failures: {failures}")
+
+    def do_colorfiles():
+        pf.cfg['datadir'] = pf.cfg['homedir'] / 'prj' / 'pyformex' / 'pyformex' / 'data'
+        print(pf.cfg['datadir'], pf.cfg['datadir'].exists())
+        _create_color_files()
+
+    tasks = {
+        'doctest': do_doctest,
+        'example': do_example,
+        'colorfiles': do_colorfiles
+    }
+    if len(sys.argv) > 1:
+        sys.argv.pop(0)
+        while sys.argv:
+            task = sys.argv.pop(0)
+            tasks[task]()
+    else:
+        print("Usage: python color2.py [doctest] [examples] [colorfiles]")
+
+if __name__ in ("__main__", '__draw__'):
+    def do_example():
+        # todo: make 2 squares, one with original, one with matched name
+        twosquares = "\u2B1B" * 2 + ' '
+        for c in (
+                0,
+                0.0,
+                0.5,
+                1.2,
+                -0.4,
+                (1.0, 1.0, 0.0),
+                (0.8, 0.4, 0.0),
+                (0.8, 0.4, 0.2, 0.5),
+                (240, 200, 100),
+                '#ffaa44',
+                '#abc',
+                'cyan',
+                'indianred',
+                'pyformex_pink',
+        ):
+            color = Color(c)
+            if color is None:
+                continue
+            if __name__ == '__draw__':
+                from pyformex.gui.draw import printc
+                printc(twosquares, color=color.astuple(), end='')
+            print(f"{c!r:24}: {color.report()}")
+        print(Color.Palette)
+
+if __name__ == '__draw__':
+    do_example()
 
 # End

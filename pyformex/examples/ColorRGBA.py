@@ -30,8 +30,6 @@ This example demonstrates the use of RGBA color model in drawing
 operations.
 
 """
-
-
 _level = 'normal'
 _topics = ['drawing']
 _techniques = ['color', 'rgba', 'transparency']
@@ -45,7 +43,7 @@ def run():
     flat()
     nx, ny = 1, 1
     F = Formex('4:0123').replicm((nx, ny)).centered()
-    G = F.scale((0.99, 0.6, 0))
+    G = F.scale((1.2, 0.6, 0))
     F1 = F.trl(0, 1.2)
     G1 = G.trl(0, 1.2)
     F.attrib(color = [[(1., 0, 0), (0, 1, 0), (0, 0, 1), (1, 0, 1)]])

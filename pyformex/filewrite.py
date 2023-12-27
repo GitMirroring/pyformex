@@ -741,7 +741,7 @@ def write_stl_bin(fil, x, color=None):
     [[0.  0.  1.]
      [0.  0.  1.]]
     >>> print(c)
-    (1.0, 0.0, 0.0)
+    (1.0, 0.0, 0.0, 0.5...)
     >>> f.remove()
 
     """

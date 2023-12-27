@@ -36,30 +36,22 @@ _techniques = ['color', 'colormap', 'pick']
 
 from pyformex.gui.draw import *
 from pyformex import colors
-import math
+from pyformex.globalformat import floatformat, intformat
 
-colornames = list(colors.PF_colors) + list(X11_colors)
-colormap = np.concatenate([
-    np.array(list(colors.PF_colors.values())),
-    np.array(list(colors.X11_colors.values())) / 255.,
-    ])
-maxlen = max(len(color) for color in colornames)
-square = "\u2B1B\u2B1B"
+import math
 
 def print_color(i):
     color = colornames[i]
     if i < len(colors.PF_colors):
-        gl = colors.PF_colors[color]
-        rgb = colors.RGBcolor(gl)
+        c = colors.PF_colors[color]
     else:
-        rgb = colors.X11_colors[color]
-        gl = colors.GLcolor(rgb)
-    rgbstr = f"({rgb[0]:3}, {rgb[1]:3}, {rgb[2]:3})"
-    glstr = f"({gl[0]:.6f}, {gl[1]:.6f}, {gl[2]:.6f})"
-    web = colors.WEBcolor(rgb)
-    printc(square, end='', color=gl)
-    print(f" rgb={rgbstr}, gl={glstr}, {web=}, ", end='')
-    print(f"name={color!r}")
+        c = colors.X11_colors[color]
+    printc(twosquares, end='', color=c.web)
+    with floatformat('.4f'):
+        c1 = f"Color({c.red:.4f}, {c.green:.4f}, {c.blue:.4f})"
+    with intformat('3'):
+        c2 = f"RGB={tuple(c.RGB)}"
+    print(f"{c1}, {c2}, web={c.web!r}, name={color!r}")
 
 def report_color(self):
     try:
@@ -82,6 +74,18 @@ def simulate_pick(rect=None):
 def run():
     clear()
     flatwire()
+    csets = color.colorsets()
+    print(csets)
+    res = askItems([_I('coll', choices=color.colorsets(), itemtype='hradio')])
+    print(res)
+    return
+    colornames = color.colornames
+    colormap = np.concatenate([colorArray(colors.PF_colors.values()),
+                               colorArray(colors.X11_colors.values())])
+    maxlen = max(len(color) for color in colornames)
+    twosquares = "\u2B1B" * 2 + ' '
+
+    return
     npf = len(colors.PF_colors)
     nx11 = len(colors.X11_colors)
     ncolors = len(colornames)

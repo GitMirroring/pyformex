@@ -35,10 +35,10 @@ dialogs very simple, even without any knowledge of Qt.
 import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
-from pyformex import colors
 from pyformex.gui import signals
 
 from pyformex.path import Path
+from pyformex.colors import Color
 from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
 
 class ValidationError(Exception):
@@ -212,7 +212,7 @@ def fileUrls(files):
 
 
 def _rgb(c):
-    return f"rgb({c[0]},{c[1]},{c[2]})"
+    return f"rgb{c.RGB}"
 
 #####################################################################
 ########### General Input Dialog ####################################
@@ -1566,7 +1566,7 @@ class InputColor(InputItem):
         """Initialize the input item."""
         if value is None:
             value = 'black'
-        color = colors.colorName(value)
+        color = Color(value).web
         self.input = QtWidgets.QPushButton(color)
         super().__init__(name, **kargs)
         self.setValue(color)
@@ -1584,24 +1584,17 @@ class InputColor(InputItem):
         self.set_value(self.initial)
 
     def set_value(self, val):
-        color = colors.colorName(val)
-        self.setValue(color)
+        self.setValue(val.name())  # val is a QColor
         if self.func:
             self.func(self)
 
     def setValue(self, value):
         """Change the widget's value."""
-        col = QtGui.QColor(value)
-        col = colors.RGBcolor(col)
-        lc = colors.luminance(col)
-        if lc < 0.40:
-            tcol = colors.white
-        else:
-            tcol = colors.black
-        tcol = colors.RGBcolor(tcol)
-        txt = f"* {{ background-color: {_rgb(col)}; color: {_rgb(tcol)} }}"
+        color = Color(value)
+        tcolor = Color('white') if color.lightness() < 0.5 else Color('black')
+        txt = f"* {{ background-color: {_rgb(color)}; color: {_rgb(tcolor)} }}"
         self.input.setStyleSheet(txt)
-        self.input.setText(str(value))
+        self.input.setText(value)
 
 
 class InputFont(InputItem):
@@ -4022,10 +4015,10 @@ InputDialog = Dialog
 # initialize custom colors in color dialog
 
 def setCustomColors(col):
-    """Set QColorDialog Custom colors.
+    """Set custom colors in the QColorDialog
 
     col is a list of max. 16 color values (any values accepted by
-    colors.RGBcolor
+    color.Color
     """
     custom_colors = col[:16]
     for i, c in enumerate(custom_colors):
@@ -4033,13 +4026,12 @@ def setCustomColors(col):
         # (alternately in the upper and lower row)
         # we convert this to show them from left to right in order
         j = 2*i if i < 8 else 2*(i-8)+1
-        col = QtGui.QColor(*colors.RGBcolor(c))
-        if pf.cfg['gui/bindings'].lower() == 'pyside2':
-            col = col.rgb()
-        QtWidgets.QColorDialog.setCustomColor(j, col)
+        color = Color(c)
+        color = QtGui.QColor(*color.RGB)
+        QtWidgets.QColorDialog.setCustomColor(j, color)
 
 
 # Set the QColorDialog custom colors to the pyFormex palette
-setCustomColors(colors.palette)
+setCustomColors(Color.palette)
 
 # End

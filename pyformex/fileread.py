@@ -37,6 +37,7 @@ import numpy as np
 import pyformex as pf
 import pyformex.arraytools as at
 from pyformex import utils
+from pyformex import colors
 from pyformex.path import Path
 from pyformex.varray import Varray
 from pyformex.connectivity import Connectivity
@@ -509,7 +510,7 @@ def readSTL(filename):
     [[0.  0.  1.]
      [0.  0.  1.]]
     >>> print(color)
-    (1.0, 0.0, 0.0)
+    (1.0, 0.0, 0.0, 0.5...)
     >>> writeSTL(f, M.toFormex().coords, binary=False)
     >>> coords, normals, color = readSTL(f)
     >>> print(coords)
@@ -576,6 +577,7 @@ def read_stl_bin(fil):
     i = head.find(b'COLOR=')
     if i >= 0 and i <= 70:
         color = np.frombuffer(head[i + 6:i + 10], dtype=np.uint8, count=4)
+        color = colors.Color(color)
     else:
         color = None
 
@@ -585,9 +587,6 @@ def read_stl_bin(fil):
     [addTriangle(it) for it in range(ntri)]
     normals = Coords(x[:, 0])
     coords = Coords(x[:, 1:])
-    if color is not None:
-        from pyformex import colors
-        color = colors.GLcolor(color[:3])
     return coords, normals, color
 
 

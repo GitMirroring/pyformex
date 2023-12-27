@@ -35,6 +35,8 @@ _techniques = ['isoline', ]
 
 from pyformex.gui.draw import *
 from pyformex.plugins.isosurface import isoline
+from pyformex.colors import lightness, luminance
+from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
 
 def run():
     global filename  # because we set it before updating globals
@@ -47,7 +49,7 @@ def run():
     res = askItems([
         _I('filename', filename, text='Image file', itemtype='filename', filter='img', mode='exist', preview=viewer),
         viewer,
-        _I('value', None, choices=['luminance', 'intensity', 'red', 'green', 'blue']),
+        _I('value', None, choices=['lightness', 'luminance', 'red', 'green', 'blue']),
         _I('n', 10, text='Number of isocontours'),
         _I('levelmin', 0.0, text='Minimum level value'),
         _I('levelmax', 1.0, text='Maximum level value'),
@@ -61,7 +63,6 @@ def run():
     print(res)
     print(filename)
     # This is picked from pyformex.opengl.draw.drawImage3D
-    from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
     image = resizeImage(filename, 0, 0)
     nx, ny = image.width(), image.height()
     print("Image size: %s x %s" % (nx, ny))
@@ -74,10 +75,10 @@ def run():
     FA = draw(F, color=color, colormap=colortable, nolight=True)
     FA.alpha = 0.5
 
-    if value == 'luminance':
+    if value == 'lightness':
+        data = lightness(luminance(FA.color))
+    elif value == 'luminance':
         data = luminance(FA.color)
-    elif value == 'intensity':
-        data = FA.color.sum(axis=-1) / 3
     elif value == 'red':
         data = FA.color[..., 0]
     elif value == 'green':

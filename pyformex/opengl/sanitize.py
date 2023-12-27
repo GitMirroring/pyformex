@@ -72,74 +72,30 @@ def saneLineStipple(stipple):
     return stipple
 
 
-def saneColor(color=None):
-    """Return a sane color array derived from the input color.
+def saneColor(color):
+    """Return a sane color array or None.
 
-    A sane color is one that will be usable by the draw method.
-    The input value of color can be either of the following:
-
-    - None: indicates that the default color will be used,
-    - a single color value in a format accepted by colors.GLcolor,
-    - a tuple or list of such colors,
-    - a (3,) shaped array of RGB values, ranging from 0.0 to 1.0,
-    - an (n,3) shaped array of RGB values,
-    - a (4,) shaped array of RGBA values, ranging from 0.0 to 1.0,
-    - an (n,4) shaped array of RGBA values,
-    - an (n,) shaped array of integer color indices. TODO: disallow!
-
-    The return value is one of the following:
-    - None, indicating no color (current color will be used),
-    - a float array with shape (3/4,), indicating a single color,
-    - a float array with shape (n,3/4), holding a collection of colors,
-    - an integer array with shape (n,), holding color index values.
-
-    !! Note that a single color can not be specified as integer RGB values.
-    A single list of integers will be interpreted as a color index !
-    Turning the single color into a list with one item will work though.
-    [[0, 0, 255]] will be the same as ['blue'], while
-    [0, 0, 255] would be a color index with 3 values.
+    This is like :func:`pyformex.color.colorArray` but catches the
+    InvalidColor exception and returns None instead.
 
     Examples
     --------
-    >>> print(saneColor('red'))
-    [1.  0.  0.]
-    >>> print(saneColor('grey90'))
-    [0.898 0.898 0.898]
+    >>> saneColor('red')
+    array([1., 0., 0.])
     >>> saneColor(['red', 'green', 'blue'])
-    array([[1.,  0.,  0.],
-           [0.,  1.,  0.],
-           [0.,  0.,  1.]])
-    >>> saneColor([['red', 'green', 'blue'], ['cyan', 'magenta', 'yellow']])
-    array([[[1.,  0.,  0.],
-            [0.,  1.,  0.],
-            [0.,  0.,  1.]],
-           [[0.,  1.,  1.],
-            [1.,  0.,  1.],
-            [1.,  1.,  0.]]])
+    array([[1., 0., 0.],
+           [0., 1., 0.],
+           [0., 0., 1.]])
+    >>> saneColor(None)
+    >>> saneColor(1)
+    >>> saneColor('appelblauwzeegroen')
     """
-    if color is None:
-        # no color: use canvas color
+    try:
+        return colors.colorArray(color)
+    except colors.InvalidColor as e:
+        if pf.verbosity(3):
+            print("saneColor:", e)
         return None
-
-    color = np.asarray(color)
-    if color.dtype.kind in 'iu':
-        raise ValueError("Integer input is ambiguous and not allowed")
-
-    if color.dtype.kind != 'f':
-        # Convert to colors
-        try:
-            color = at.mapArray(colors.GLcolor, color)
-        except Exception:
-            print("Could not convert input to colors:")
-            print(color)
-            return None
-
-    if color.shape[-1] == 3 or color.shape[-1] == 4:
-        # Looks like we have a sane color array
-        return color.astype(np.float32)
-
-    print(f"Invalid color array shape: {color.shape}")
-    return None
 
 
 def saneColorSet(color=None, colormap=None, *, shape=(1,)):

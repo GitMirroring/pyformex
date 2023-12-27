@@ -1684,11 +1684,11 @@ def draw(F, clear=None, **kargs):    # noqa: C901
     could then have shape (ncolors,3), where ncolors would be larger than the
     highest used value in the index. If the colormap is insufficiently large,
     it will again be wrapped around. If no colormap is specified, the current
-    viewport colormap is used. The default contains eight colors: black=0,
+    viewport colormap is used. The default contains eight colors: black=0,d
     red=1, green=2, blue=3, cyan=4, magenta=5, yellow=6, white=7.
 
     A color value can be specified in multiple ways, but should be convertible
-    to a normalized OpenGL color using the :func:`colors.GLcolor` function.
+    to a normalized OpenGL color using the :class:`colors.Color` class.
     The normalized color value is a tuple of three values in the range 0.0..1.0.
     The values are the contributions of the red, green and blue components.
     """

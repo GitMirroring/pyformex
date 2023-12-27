@@ -105,11 +105,11 @@ class Light():
 
     def setValues(self, ambient=None, diffuse=None, specular=None, position=None):
         if ambient is not None:
-            self.ambient = colors.GLcolor(ambient)
+            self.ambient = colors.Color(ambient)
         if diffuse is not None:
-            self.diffuse = colors.GLcolor(diffuse)
+            self.diffuse = colors.Color(diffuse)
         if specular is not None:
-            self.specular = colors.GLcolor(specular)
+            self.specular = colors.Color(specular)
         if position is not None:
             self.position = at.checkArray(position, (3,), 'f')
 
@@ -376,30 +376,7 @@ class CanvasSettings(Dict):
                     print(f"Error in setting {k} with func {func}")
                     raise
 
-    def __str__(self):
-        # atoms = []
-        # for k in self:
-        #     print(k)
-        #     try:
-        #         s = f"{k} = {self[k]!r}"
-        #     except:
-        #         s = f"{k} = FAIL"
-        #     print(s)
-        #     atoms.append(s)
-        # return '\n'.join(atoms)
-
-        return utils.formatDict(self)
-
-
-    ## def setMode(self):
-    ##     """Activate the mode canvas settings in the GL machine."""
-    ##     GL.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT)
-    ##     if self.bgcolor.ndim > 1:
-    ##         color = self.bgcolor[0]
-    ##     else:
-    ##         color = self.bgcolor
-    ##     GL.glClearColor(*colors.RGBA(color))
-
+    __str__ = utils.formatDict
 
 
     @staticmethod

@@ -427,12 +427,12 @@ class Canvas:
 
     def setFgColor(self, color):
         """Set the default foreground color."""
-        self.settings.fgcolor = colors.GLcolor(color)
+        self.settings.fgcolor = colors.Color(color)
 
 
     def setSlColor(self, color):
         """Set the highlight color."""
-        self.settings.slcolor = colors.GLcolor(color)
+        self.settings.slcolor = colors.Color(color)
 
 
     def setTriade(self, pos='lb', siz=100, triade=None):
@@ -574,7 +574,7 @@ class Canvas:
         if color.ndim > 1:
             color = color[0]
         GL.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT)
-        GL.glClearColor(*colors.RGBA(color))
+        GL.glClearColor(*colors.Color(color).rgba)
         self.setDefaults()
 
 
