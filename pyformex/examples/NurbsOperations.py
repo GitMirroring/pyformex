@@ -42,7 +42,6 @@ from pyformex.gui.draw import *
 from pyformex.plugins.nurbs_menu import _options
 from pyformex.examples.NurbsCurveExamples import drawNurbs, nurbs_book_examples, createNurbs
 from pyformex import simple
-from pyformex.lib import nurbs
 
 
 def showCurve(reverse=False):

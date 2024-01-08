@@ -34,7 +34,7 @@ from scipy import sparse
 
 from pyformex import arraytools as at
 from pyformex.trisurface import TriSurface
-from pyformex.lib import clust_c
+from pyformex.lib import clust
 
 
 class Clustering():
@@ -65,7 +65,7 @@ class Clustering():
 
     def cluster(self, nclus, maxiter=100):
         """Cluster points """
-        clusters, ndisc = clust_c.cluster(
+        clusters, ndisc = clust.cluster(
             self._neigh, self._nneigh, self._area, self._wcent,
             self._edges,  nclus, maxiter)
         if clusters.min() < 0:

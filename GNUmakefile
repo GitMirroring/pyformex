@@ -195,8 +195,8 @@ version: ${PYFORMEXDIR}/__init__.py \
          ${PYFORMEXDIR}/pyformex \
 	 install.sh \
 	 setup.py \
+         ${LIBDIR}/version.h \
          ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${SPHINXDIR}/Makefile \
-         ${LIBSOURCE} \
          ${PYFORMEXDIR}/plugins/fe_abq.py
 	make showversion
 
@@ -213,7 +213,7 @@ ${PYFORMEXDIR}/pyformexrc: RELEASE
 	sed -i '/^webdoc =/s/doc-.*"/doc-${DOCVERSION}"/' $@
 
 ${PYFORMEXDIR}/pyformex: RELEASE
-	REQVER=$(shell python3 -c "from pyformex import human_version; print(human_version(${MINVERSION}))"); \
+	REQVER=$(shell python3 -c "from pyformex import human_version; print(human_version(${MINVERSION}))"); echo "Require Python >= $${REQVER}"; \
 	sed -i "/^REQVER=/s|=.*|=$${REQVER}|" $@
 
 install.sh: RELEASE
@@ -228,6 +228,9 @@ setup.py: RELEASE
 	    -e "/^REQVERSION =/s|=.*|= ${MINVERSION}|" \
 	    $@
 
+${LIBDIR}/version.h: RELEASE
+	sed -i 's|".*"|"${RELEASE}"|' $@
+
 ${SPHINXDIR}/Makefile: RELEASE
 	sed -i "s|^DOCVERSION =.*|DOCVERSION = ${DOCVERSION}|" $@
 
@@ -237,9 +240,6 @@ ${SPHINXDIR}/conf.py: RELEASE
 
 ${SPHINXDIR}/defines.inc: RELEASE
 	sed -i "/|latest|/s|:: .*|:: ${VERSION}|;/|year|/s|:: .*|:: $$(date +%Y)|" $@
-
-${LIBDIR}/%: RELEASE
-	sed -i 's|${VERSIONSTRING}|${NEWVERSIONSTRING}|' $@
 
 ${PYFORMEXDIR}/plugins/fe_abq.py: RELEASE
 	sed -i "/.*Abaqus input file created by/s/x .* (/x ${RELEASE} (/" $@

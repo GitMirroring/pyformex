@@ -3226,7 +3226,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         """
         print(f"Before remeshing: {self}")
         if method[:1] == 'a':
-            from pyformex.lib.clust import remesh_acvd
+            from pyformex.plugins.clustering import remesh_acvd
             kargs = utils.selectDict(kargs, ['npoints', 'ndiv'])
             S = remesh_acvd(self, **kargs)
         elif method[:1] == 'i':

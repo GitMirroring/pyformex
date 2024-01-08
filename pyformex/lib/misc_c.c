@@ -35,10 +35,11 @@
 #define PYARRAY_DIMS(p) PyArray_DIMS((PyArrayObject *)p)
 #define PYARRAY_FROM_OTF(p,q,r) (PyArrayObject *) PyArray_FROM_OTF(p,q,r)
 
+#include "version.h"
 
 /****************** LIBRARY VERSION AND DOCSTRING *******************/
 
-static char *__version__ = "3.5.dev2";
+static char *__version__ = VERSION;
 static char *__doc__ = "\
 Miscellaneous accelerated low level functions.\n\
 \n\

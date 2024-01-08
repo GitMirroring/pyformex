@@ -35,12 +35,12 @@
 #define PYARRAY_DIMS(p) PyArray_DIMS((PyArrayObject *)p)
 #define PYARRAY_FROM_OTF(p,q,r) (PyArrayObject *) PyArray_FROM_OTF(p,q,r)
 
-#define print PySys_WriteStderr
-
+#define PRINT PySys_WriteStderr
+#include "version.h"
 
 /****************** LIBRARY VERSION AND DOCSTRING *******************/
 
-static char *__version__ = "3.5.dev2";
+static char *__version__ = VERSION;
 static char *__doc__ = "\
 Accelerated cluster optimization\n\
 \n\
@@ -83,7 +83,7 @@ static void print_clusters(char *s, int *clusters, int npoints)
 
     mi = min(clusters, npoints);
     ma = max(clusters, npoints);
-    print("Clusters @ %s: n=%d, min=%d, max=%d\n", s, npoints, mi, ma);
+    PRINT("Clusters @ %s: n=%d, min=%d, max=%d\n", s, npoints, mi, ma);
     l = 0;
     if (npoints < 100) {
 	width = 3;
@@ -99,13 +99,13 @@ static void print_clusters(char *s, int *clusters, int npoints)
 	l += width;
 	if (l >= total) {
 	    buf[l] = 0;
-	    print("%s\n", buf);
+	    PRINT("%s\n", buf);
 	    l = 0;
 	    buf[l] = 0;
 	}
     }
     if (l > 0)
-	print("%s\n", buf);
+	PRINT("%s\n", buf);
 }
 #endif
 
@@ -283,7 +283,7 @@ static int disconnected(int *clusters, int *neigh, int *nneigh,
         /* restart if end of points reached */
         /* if (i == npoints - 1 || (debug && i == npoints)) { */
 	if (i >= npoints-1) {
-	    /* print("BREAK at i=%d, cnt=%d\n", i, cnt); */
+	    /* PRINT("BREAK at i=%d, cnt=%d\n", i, cnt); */
             break;
 	}
 
@@ -293,7 +293,7 @@ static int disconnected(int *clusters, int *neigh, int *nneigh,
         visited_cluster[cur_clus] = 1;
 
         /* if (debug) { */
-        /*     print("nclus_checked: %d, lst_check: %d, ifound=%d, cur_clus=%d, i=%d, cnt=%d\n", nclus_checked, lst_check, ifound, cur_clus, i, cnt); */
+        /*     PRINT("nclus_checked: %d, lst_check: %d, ifound=%d, cur_clus=%d, i=%d, cnt=%d\n", nclus_checked, lst_check, ifound, cur_clus, i, cnt); */
 	/* } */
         /* perform front expansion */
         i_front_new = 0;
@@ -329,7 +329,7 @@ static int disconnected(int *clusters, int *neigh, int *nneigh,
     ndisc = 0;
     for (i=0; i<npoints; ++i) {
         if (!visited[i]) {
-	    /* print("Isolated point %d: %d\n", ndisc, i); */
+	    /* PRINT("Isolated point %d: %d\n", ndisc, i); */
             clusters[i] = -1;
             ndisc += 1;
 	}
@@ -379,7 +379,7 @@ static void minimize_energy(int *edges, int *clusters, float *area,
     for (i=0; i<nclus; ++i)
 	mod2[i] = 1;
     while (nchange > 0 && niter < maxiter) {
-	/* print("minimize ITERATION %d\n", niter); */
+	/* PRINT("minimize ITERATION %d\n", niter); */
 	/* Reset modification arrays */
         for (i=0; i<nclus; ++i) {
             mod1[i] = mod2[i];
@@ -395,7 +395,7 @@ static void minimize_energy(int *edges, int *clusters, float *area,
 	    /* If edge shares two different clusters and at least one
 	       has been modified since last iteration */
             if (clusA != clusB && (mod1[clusA] == 1 || mod1[clusB] == 1)) {
-		/* print("mod %d: %d, %d, %d, %d\n", */
+		/* PRINT("mod %d: %d, %d, %d, %d\n", */
 		/*       i, face_a, face_b, clusA, clusB); */
                 /* Verify that face can be removed from cluster */
                 if (cluscount[clusA] > 1 && cluscount[clusB] > 1) {
@@ -645,12 +645,12 @@ static int optimize_cluster(int *clusters, int *neigh, int *nneigh,
 
     /* Identify isolated clusters here */
     ndisc = disconnected(clusters, neigh, nneigh, nclus, npoints, maxneigh);
-    /* print("ISOLATED CLUSTERS: %d\n", ndisc); */
+    /* PRINT("ISOLATED CLUSTERS: %d\n", ndisc); */
     /* print_clusters("after disconnected", clusters, npoints); */
 
     int niter = 0;
     while (ndisc && niter < iso_try) {
-	/* print("====== ITERATION %d ======\n", niter); */
+	/* PRINT("====== ITERATION %d ======\n", niter); */
 	grow_null(clusters, edges, nedges);
 	/* print_clusters("grow_null", clusters, npoints); */
 
@@ -666,7 +666,7 @@ static int optimize_cluster(int *clusters, int *neigh, int *nneigh,
 	/* print_clusters("set_null", clusters,npoints); */
 
 	ndisc = disconnected(clusters, neigh, nneigh, nclus, npoints, maxneigh);
-	/* print("new ISOLATED CLUSTERS: %d\n", ndisc); */
+	/* PRINT("new ISOLATED CLUSTERS: %d\n", ndisc); */
 	/* print_clusters("after disconnected", clusters,npoints); */
 	/* goto ret1; */
         niter += 1;
@@ -716,7 +716,7 @@ PyObject * cluster(PyObject *dummy, PyObject *args)
     int ndisc = -1;
     PyObject *ret1 = NULL;
 
-    /* print("============= This is C cluster==============\n"); */
+    /* PRINT("============= This is C cluster==============\n"); */
     if (!PyArg_ParseTuple(args, "OOOOOii", &a1, &a2, &a3, &a4, &a5,
 			  &nclus, &maxiter)) return NULL;
     arr1 = PyArray_FROM_OTF(a1, NPY_INT, NPY_ARRAY_IN_ARRAY);

@@ -29,28 +29,12 @@
 This tries to load the compiled libraries, and replaces those that failed
 to load with the (slower) Python versions, if possible.
 """
-
 import pyformex as pf
-__all__ = ['misc', 'nurbs', 'accelerated']
 
-misc = nurbs = None
+__all__ = ['misc', 'nurbs', 'clust', 'accelerated']
+
+misc = nurbs = clust = None
 accelerated = []
-
-
-def checkVersion(module):
-    if pf.debugon(pf.DEBUG.LIB):
-        print("Succesfully loaded the pyFormex compiled module %s" % module.__name__)
-        print("  Module version is %s" % module.__version__)
-    if not module.__version__ == pf.__version__:
-        target = 'lib3'
-        raise RuntimeError(
-            f"Incorrect acceleration module version (have {module.__version__},"
-            f" required {pf.__version__}).\nIf you are running pyFormex"
-            "directly from sources, this might mean you have to run"
-            f" 'make {target}' in the top directory of your pyFormex source"
-            " tree.\nElse, this probably means pyFormex was not correctly"
-            "installed.")
-    accelerated.append(module)
 
 
 accelerate = gui = False
@@ -62,40 +46,56 @@ if pf.options:
 
 
 if accelerate:
+    import importlib
 
-    try:
-        from pyformex.lib import misc_c as misc
-        checkVersion(misc)
-    except ImportError:
+    def import_accel(name):
+        """Import an accelerated lib module by name"""
+        try:
+            module = importlib.import_module(f"pyformex.lib.{name}_c")
+        except ImportError:
+            if pf.debugon(pf.DEBUG.LIB):
+                print(f"Error while loading pyFormex compiled library {name}_c")
+            return
+        # check the version of the imported module
         if pf.debugon(pf.DEBUG.LIB):
-            print("Error while loading the pyFormex compiled misc library")
+            print("Succesfully loaded pyFormex compiled module"
+                  f" {module.__name__} (version {module.__version__})")
+        if module.__version__ == pf.__version__:
+            accelerated.append(module)
+            return module
+        else:
+            raise RuntimeError(
+                "Incorrect acceleration module version"
+                f" (have {module.__version__}, required {pf.__version__}).\n"
+                "If you are running pyFormex directly from sources,"
+                " you should run 'make lib'"
+                " in the top directory of your pyFormex source tree.\n"
+                "Else, pyFormex was likely not installed correctly.")
 
-    try:
-        from pyformex.lib import nurbs_c as nurbs
-        checkVersion(nurbs)
-    except ImportError:
-        if pf.debugon(pf.DEBUG.LIB):
-            print("Error while loading the pyFormex compiled nurbs library")
+    misc = import_accel('misc')
+    nurbs = import_accel('nurbs')
+    clust = import_accel('clust')
 
 # Load Python libraries if acceleration libraries failed
+def import_emul(name):
+    """Import an emulated lib module by name"""
+    if pf.debugon(pf.DEBUG.LIB):
+        print("Using the (slower) Python{name} functions")
+    return importlib.import_module(f"pyformex.lib.{name}_e")
 
 if misc is None:
-    if pf.debugon(pf.DEBUG.LIB):
-        print("Using the (slower) Python misc functions")
-    from pyformex.lib import misc_e as misc
-
+    misc = import_emul('misc')
 if nurbs is None:
-    if pf.debugon(pf.DEBUG.LIB):
-        print("Using the (slower) Python nurbs functions")
-    from pyformex.lib import nurbs_e as nurbs
+    nurbs = import_emul('nurbs')
 
 if pf.debugon(pf.DEBUG.LIB | pf.DEBUG.INFO):
-    print("Accelerated: %s" % accelerated)
+    print("Accelerated modules:")
+    for m in accelerated:
+        print(f"  {m}")
 if pf.debugon(pf.DEBUG.LIB):
-    print(misc)
-    print(nurbs)
+    print(misc, nurbs, clust)
 
-# make sure we could at least import one version
+# make sure we could at least import one version of misc
 assert misc is not None
 
 # End

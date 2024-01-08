@@ -160,7 +160,7 @@ DIST_FILES = [
              includefile=['README','.*\\.xpm$','.*\\.png$','.*\\.gif$']
              ) + \
     listTree('pyformex/lib',
-             includefile=['.*\\.c$','.*\\.py$','.*\\.pyx$']
+             includefile=['.*\\.h$','.*\\.c$','.*\\.py$','.*\\.pyx$']
              ) + \
     listTree('pyformex/bin',
              excludefile=['.*~$'],
