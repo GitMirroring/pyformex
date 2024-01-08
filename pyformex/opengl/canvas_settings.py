@@ -27,6 +27,8 @@
 """This modules defines the CanvasSettings class
 
 """
+import sys
+from functools import partial
 from dataclasses import dataclass, asdict
 
 import pyformex as pf
@@ -155,7 +157,12 @@ class LightProfile():
 WIREMODE = {'wire': 1, 'bord': 2, 'feat': 3}
 
 
-@dataclass(slots=True)
+if sys.hexversion >= 0x030A0000:
+    my_dataclass = partial(dataclass, slots=True)
+else:
+    my_dataclass = dataclass
+
+@my_dataclass
 class Rendermode:
     """Store the rendermode parameters in a single object.
 
@@ -172,6 +179,8 @@ class Rendermode:
     smoothfeat       T       T         3         F
     smoothnorm       T       T         0         T
     """
+    if sys.hexversion < 0x030A0000:
+        __slots__ = ('fill', 'smooth', 'lighting', 'wiremode', 'avgnormals')
     fill: bool
     smooth: bool
     lighting: bool

@@ -3907,7 +3907,6 @@ class MultistateToolButton:
 
     def next_state(self):
         self.state = (self.state + 1) % self.nstates
-        print(f"next_state: {self.state=}")
         if self.func:
             self.func(self)
         self.update_status()
@@ -3919,7 +3918,6 @@ class MultistateToolButton:
     def update_status(self, state=None):
         if state in range(self.nstates):
             self.state = state
-        print(f"update_status: {self.state=}")
         self.action.setIcon(self.iconset[self.state])
         pf.app.processEvents()
 
