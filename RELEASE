@@ -12,7 +12,7 @@ DOCVERSION=3.0
 # Use 'make bumprelease' to increase .dev? number AFTER creating a .tar.gz.
 # Use 'make bumpversion' to increase VERSION and set a new tail in RELEASE
 # AFTER creating (and tagging) the release.
-RELEASE=${VERSION}.dev1
+RELEASE=${VERSION}.dev2
 
 # Lowest accepted Python version: these two should match
 MINVERSION=0x03080000  # Minimal Python version (3.8)

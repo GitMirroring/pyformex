@@ -293,7 +293,8 @@ cleandist:
 	mkdir -p ${PKGDIR}
 	rm -f ${PKGDIR}/${PKG}
 
-dist: cleandist html manifest sdist clean
+# TODO: ask to also create html???
+dist: cleandist desktop manifest sdist clean
 
 # with distutils, add --no-defaults !!!
 sdist: manpages MANIFEST.in

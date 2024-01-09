@@ -40,7 +40,7 @@
 
 /****************** LIBRARY VERSION AND DOCSTRING *******************/
 
-static char *__version__ = "3.5.dev1";
+static char *__version__ = "3.5.dev2";
 static char *__doc__ = "\
 Accelerated cluster optimization\n\
 \n\

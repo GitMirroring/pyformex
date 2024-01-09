@@ -69,8 +69,8 @@ author = 'Benedict Verhegghe'
 #
 # The short X.Y version.
 version = '3.5'
-# The full version, including alpha/beta/rc tags.
-release = '3.5.dev1'
+# # The full version, including alpha/beta/rc tags.
+# release = '3.5.dev1'
 
 # -- Sphinx version -----------------------------------------------------
 

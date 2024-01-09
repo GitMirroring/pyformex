@@ -164,20 +164,31 @@ else:
 
 @my_dataclass
 class Rendermode:
-    """Store the rendermode parameters in a single object.
+    """Store the rendermode parameters in a single object
 
-                    fill   smooth   wiremode    avgnormals
-                          lighting
-    wireframe        F       F        None      None
-    flat             T       F         0        None
-    flatwire         T       F         1        None
-    flatbord         T       F         2        None
-    flatfeat         T       F         3        None
-    smooth           T       T         0         F
-    smoothwire       T       T         1         F
-    smoothbord       T       T         2         F
-    smoothfeat       T       T         3         F
-    smoothnorm       T       T         0         T
+    Currently this holds the following parameters:
+
+    - fill: boolean
+    - smooth: boolean (smooth/flat shading)
+    - lighting: boolean (lights on/off)
+    - wiremode: int 0..3 | None
+    - avgnormals: boolean | None
+
+    The parameters can be set by a string value::
+
+                        fill   smooth   wiremode    avgnormals
+                              lighting
+        wireframe        F       F        None      None
+        flat             T       F         0        None
+        flatwire         T       F         1        None
+        flatbord         T       F         2        None
+        flatfeat         T       F         3        None
+        smooth           T       T         0         F
+        smoothwire       T       T         1         F
+        smoothbord       T       T         2         F
+        smoothfeat       T       T         3         F
+        smoothnorm       T       T         0         T
+
     """
     if sys.hexversion < 0x030A0000:
         __slots__ = ('fill', 'smooth', 'lighting', 'wiremode', 'avgnormals')
@@ -272,12 +283,8 @@ class CanvasSettings(Dict):
     - colormap: the default color map to be used if color is an index
     - bklormap: the default color map to be used if bkcolor is an index
     - textcolor: the default color for text drawing
-    #- smooth: boolean (smooth/flat shading)
-    #- lighting: boolean (lights on/off)
     - culling: boolean
     - transparency: float (0.0..1.0)
-    #- avgnormals: boolean
-    #- wiremode: integer -3..3
     - pointsize: the default size for drawing points
     - marksize: the default size for drawing markers
     - linewidth: the default width for drawing lines
