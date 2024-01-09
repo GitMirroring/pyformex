@@ -29,6 +29,7 @@
 This tries to load the compiled libraries, and replaces those that failed
 to load with the (slower) Python versions, if possible.
 """
+import importlib
 import pyformex as pf
 
 __all__ = ['misc', 'nurbs', 'clust', 'accelerated']
@@ -46,8 +47,6 @@ if pf.options:
 
 
 if accelerate:
-    import importlib
-
     def import_accel(name):
         """Import an accelerated lib module by name"""
         try:
