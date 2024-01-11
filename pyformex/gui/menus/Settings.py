@@ -514,7 +514,7 @@ def setRendering():
 
         items = [
             _I('render/mode', vp.rendermode, text='Rendering Mode',
-                choices=draw.renderModes()),  # ,func=enableLightParams),
+                choices=vp.renderModes()),  # ,func=enableLightParams),
             _I('render/lighting', vp.lighting, text='Use Lighting'),
             _I('render/ambient', vp.lightprof.ambient, itemtype='slider',
                 min=0, max=100, scale=0.01, func=set_render_value,

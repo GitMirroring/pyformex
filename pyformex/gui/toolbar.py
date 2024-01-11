@@ -536,7 +536,6 @@ def addWireButton(toolbar):
 
     def set_wiremode(self):
         # Set current wiremode from wire_button.state
-        print(f"wire_button_setstate: {self.state=}")
         vp = pf.GUI.viewports.current
         vp.setWireMode(self.state)
         vp.update()

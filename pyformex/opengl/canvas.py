@@ -175,7 +175,7 @@ class Canvas:
         self._rendermode = Rendermode.from_str(mode)
 
 
-    def renderModes():
+    def renderModes(self):
         """Return a list of predefined render profiles."""
         return list(RenderProfiles)
 
