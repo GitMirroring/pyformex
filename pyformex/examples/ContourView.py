@@ -65,7 +65,7 @@ def run():
     pause()
 
     G = pf.canvas.outline(size=[-1, 2000])
-    draw(G, color=red)
+    draw(G, color=red, ontop=True)
     pause()
 
     axis = G.attrib.axis

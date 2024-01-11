@@ -445,7 +445,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         Returns
         -------
         ar: array
-            The current OpenGL rendering as a numpy array of type uint.
+            The current OpenGL rendering as a numpy array of type uint8.
             Its shape is (w,h,3) if remove_alpha is True (default)
             or (w,h,4) if remove_alpha is False.
 
@@ -505,7 +505,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         return self.split_pickids(ids, obj_type=obj_type)
 
 
-    def outline(self, size=(0, 0), profile='luminance', level=0.5, bgcolor=None,
+    def outline(self, size=(0, 0), profile='lightness', level=0.5, bgcolor=None,
                 nproc=None):
         """Return the outline of the current rendering
 
@@ -517,7 +517,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
              automatically from the current canvas size or aspect ratio.
         profile: callable
             The function to be used to translate pixel colors into a single
-            value. The default is to use the luminance of the pixel color.
+            value. The default is to use the lightness of the pixel color.
+            Also available: 'luminance'.
         level: float
             The isolevel at which to construct the outline.
         bgcolor: color_like
@@ -534,23 +535,21 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         """
         from pyformex.plugins.isosurface import isoline
         from pyformex.formex import Formex
-        from pyformex.colors import luminance, RGBcolor
+        from pyformex.colors import luminance, lightness, Color
         self.camera.lock()
         w, h = self.saneSize(*size)
-        data = self.rgb((w, h))
-        shape = data.shape[:2]
-
+        rgb = self.rgb((w, h)) / 255
+        shape = rgb.shape[:2]
+        data = luminance(rgb.reshape(-1, 3)).reshape(shape)
+        if profile == 'lightness':
+            data = lightness(data)
         if bgcolor:
-            bgcolor = RGBcolor(bgcolor)
+            bgcolor = Color(bgcolor).RGB
             print("bgcolor = %s" % (bgcolor,))
-            bg = (data==bgcolor).all(axis=-1)
+            bg = (rgb==bgcolor).all(axis=-1)
             print(bg)
-            data = luminance(data.reshape(-1, 3)).reshape(shape) + 0.5
+            data += 0.5
             data[bg] = -0.5
-
-        else:
-            data = luminance(data.reshape(-1, 3)).reshape(shape)
-
         rng = data.max() - data.min()
         bbox = self.bbox
         ctr = self.camera.project((bbox[0]+bbox[1])*.05)
