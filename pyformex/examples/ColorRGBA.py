@@ -43,15 +43,15 @@ def run():
     flat()
     nx, ny = 1, 1
     F = Formex('4:0123').replicm((nx, ny)).centered()
-    G = F.scale((1.2, 0.6, 0))
+    G = F.scale((1.1, 0.6, 0))
     F1 = F.trl(0, 1.2)
     G1 = G.trl(0, 1.2)
-    F.attrib(color = [[(1., 0, 0), (0, 1, 0), (0, 0, 1), (1, 0, 1)]])
-    F1.attrib(color = [[(1, 0, 0, 0.0), (0, 1, 0, 1.0), (0, 0, 1, 1.0), (1, 0, 1, 0)]])
+    F.attrib(color = [[(1., 0, 0), (1, 0, 0), (0, 0, 1), (0, 0, 1)]])
+    F1.attrib(color = [[(1., 0, 0, 0), (1, 0, 0, 1), (0, 0, 1, 1), (0, 0, 1, 0)]])
     FA = draw(F, ontop=True)
     FB = draw(F1, ontop=True)
-    draw(G)
-    draw(G1)
+    draw(G, color='black', alpha=1.0)
+    draw(G1, color='black', alpha=1.0)
     print("Colors of the left square:")
     print(FA.color)
     print("Colors of the right square:")
@@ -69,9 +69,9 @@ For the right square the value of A was set to 0.0 at the left corners
 and to 1.0 at the right corners, making the transparency
 range horizontally over the square from fully transparent to opaque.
 
-To see the effect, click the 'Toggle Transparent Mode' button.
+To see the effect, click the 'OK' button.
 """, caption='Example info')
-
+    transparent(True)
 
 if __name__ == '__draw__':
     run()

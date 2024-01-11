@@ -209,8 +209,8 @@ def saneColorSet(color=None, colormap=None, *, shape=(1,)):
         # direct color
         color = saneColor(color)
         colormap = None
-        shape += (3,)
         if color.ndim > 1:
+            shape += (color.shape[-1],)
             while color.ndim < len(shape):
                 color = at.addAxis(color, 1)
             color = at.resizeArray(color, shape)
