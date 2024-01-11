@@ -36,22 +36,18 @@ _techniques = ['color', 'colormap', 'pick']
 
 from pyformex.gui.draw import *
 from pyformex import colors
-from pyformex.globalformat import floatformat, intformat
+from pyformex.globalformat import *
 
 import math
 
+twosquares = "\u2B1B" * 2 + ' '
+
 def print_color(i):
-    color = colornames[i]
-    if i < len(colors.PF_colors):
-        c = colors.PF_colors[color]
-    else:
-        c = colors.X11_colors[color]
-    printc(twosquares, end='', color=c.web)
-    with floatformat('.4f'):
-        c1 = f"Color({c.red:.4f}, {c.green:.4f}, {c.blue:.4f})"
-    with intformat('3'):
-        c2 = f"RGB={tuple(c.RGB)}"
-    print(f"{c1}, {c2}, web={c.web!r}, name={color!r}")
+    name = colornames[i]
+    c = Color(colormap[i])
+    printc(twosquares, color=c, end='')
+    print(c.report('GRW'), end='')
+    print(f", {name!r}")
 
 def report_color(self):
     try:
@@ -72,33 +68,28 @@ def simulate_pick(rect=None):
 
 
 def run():
+    global colornames, colormap
     clear()
     flatwire()
-    csets = color.colorsets()
-    print(csets)
-    res = askItems([_I('coll', choices=color.colorsets(), itemtype='hradio')])
-    print(res)
-    return
-    colornames = color.colornames
-    colormap = np.concatenate([colorArray(colors.PF_colors.values()),
-                               colorArray(colors.X11_colors.values())])
+    res = askItems([_I('coll', choices=colors.colorsets(), itemtype='hradio')])
+    if not res:
+        return
+    cset = res['coll']
+    colornames = colors.colornames(cset)
+    colormap = colors.colorArray(list(colors.colorset(cset).values()))
     maxlen = max(len(color) for color in colornames)
-    twosquares = "\u2B1B" * 2 + ' '
-
-    return
-    npf = len(colors.PF_colors)
-    nx11 = len(colors.X11_colors)
     ncolors = len(colornames)
-    ny = math.ceil(math.sqrt(ncolors / pf.canvas.aspect))
-    nx = math.ceil(ncolors / ny)
-    print(f"{npf=}, {nx11=}, {ncolors=}, {nx=}, {ny=}, {nx*ny=}")
-    print(f"{colormap.shape=}")
+    if cset == 'pf':
+        nx = 8
+        ny = math.ceil(ncolors / nx)
+    else:
+        ny = math.ceil(math.sqrt(ncolors / pf.canvas.aspect))
+        nx = math.ceil(ncolors / ny)
     M = Mesh(eltype='quad4').scale(pf.canvas.aspect, 0).subdivide(nx, ny)
+    # Remove the cells > ncolors
+    M = M.cselect(np.arange(ncolors, nx*ny))
     M.setProp('range')
-    print(M.shape)
-    print(M.prop)
     iblack = colornames.index('black')
-    M.prop[M.prop >= ncolors] = iblack
     draw(M, colormap=colormap)
     if pf.GUI.runallmode:
         # Start an autopick function

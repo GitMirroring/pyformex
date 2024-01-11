@@ -42,25 +42,25 @@ RGB values in 0..1 range and luminance.
 >>> with floatformat('.1f'):
 ...     for k,v in PF_COLORS.items():
 ...         print(f"{k:>15s} = {v} -> {v.luminance():.3f} ({v.lightness():.3f})")
+       darkgrey = (0.4, 0.4, 0.4) -> 0.133 (0.432)
             red = (1.0, 0.0, 0.0) -> 0.213 (0.532)
           green = (0.0, 1.0, 0.0) -> 0.715 (0.877)
            blue = (0.0, 0.0, 1.0) -> 0.072 (0.323)
            cyan = (0.0, 1.0, 1.0) -> 0.787 (0.911)
         magenta = (1.0, 0.0, 1.0) -> 0.285 (0.603)
          yellow = (1.0, 1.0, 0.0) -> 0.928 (0.971)
+          white = (1.0, 1.0, 1.0) -> 1.000 (1.000)
+          black = (0.0, 0.0, 0.0) -> 0.000 (0.000)
         darkred = (0.5, 0.0, 0.0) -> 0.046 (0.254)
       darkgreen = (0.0, 0.5, 0.0) -> 0.153 (0.461)
        darkblue = (0.0, 0.0, 0.5) -> 0.015 (0.129)
        darkcyan = (0.0, 0.5, 0.5) -> 0.169 (0.481)
     darkmagenta = (0.5, 0.0, 0.5) -> 0.061 (0.297)
      darkyellow = (0.5, 0.5, 0.0) -> 0.199 (0.517)
-  pyformex_pink = (1.0, 0.2, 0.4) -> 0.246 (0.567)
-          black = (0.0, 0.0, 0.0) -> 0.000 (0.000)
-       darkgrey = (0.4, 0.4, 0.4) -> 0.133 (0.432)
-     mediumgrey = (0.6, 0.6, 0.6) -> 0.319 (0.632)
       lightgrey = (0.8, 0.8, 0.8) -> 0.604 (0.820)
+     mediumgrey = (0.6, 0.6, 0.6) -> 0.319 (0.632)
+  pyformex_pink = (1.0, 0.2, 0.4) -> 0.246 (0.567)
  lightlightgrey = (0.9, 0.9, 0.9) -> 0.787 (0.911)
-          white = (1.0, 1.0, 1.0) -> 1.000 (1.000)
 """
 from functools import partial
 import numpy as np
@@ -381,7 +381,7 @@ class Color(tuple):
         return "Color" + str(self)
 
     def __str__(self):
-        return tuple.__repr__(self)
+        return '(' + ', '.join(repr(i) for i in self) + ')'
 
     def report(self, mode='GRWN'):
         with floatformat('.4f'), intformat('3'):
@@ -390,11 +390,11 @@ class Color(tuple):
                 if c == 'G':
                     items.append(f"{self!r}")
                 elif c == 'R':
-                    items.append(f"RGB={tuple(self.RGB)}")
+                    items.append(f"RGB={self.RGB!r}")
                 elif c == 'W':
-                    items.append(f"web='{self.web}'")
+                    items.append(f"web={self.web!r}")
                 elif c == 'N':
-                    items.append(f"name='{self.name}'")
+                    items.append(f"name={self.name!r}")
             return ', '.join(items)
 
 
@@ -494,25 +494,25 @@ def colorArray(colors):
 
 # predefined pyFormex colors
 PF_COLORS = {
+    'darkgrey'       : Color.grey(0.4),
     'red'            : Color(1.0, 0.0, 0.0),
     'green'          : Color(0.0, 1.0, 0.0),
     'blue'           : Color(0.0, 0.0, 1.0),
     'cyan'           : Color(0.0, 1.0, 1.0),
     'magenta'        : Color(1.0, 0.0, 1.0),
     'yellow'         : Color(1.0, 1.0, 0.0),
+    'white'          : Color.grey(1.0),
+    'black'          : Color.grey(0.0),
     'darkred'        : Color(0.5, 0.0, 0.0),
     'darkgreen'      : Color(0.0, 0.5, 0.0),
     'darkblue'       : Color(0.0, 0.0, 0.5),
     'darkcyan'       : Color(0.0, 0.5, 0.5),
     'darkmagenta'    : Color(0.5, 0.0, 0.5),
     'darkyellow'     : Color(0.5, 0.5, 0.0),
-    'pyformex_pink'  : Color(1.0, 0.2, 0.4),
-    'black'          : Color.grey(0.0),
-    'darkgrey'       : Color.grey(0.4),
-    'mediumgrey'     : Color.grey(0.6),
     'lightgrey'      : Color.grey(0.8),
+    'mediumgrey'     : Color.grey(0.6),
+    'pyformex_pink'  : Color(1.0, 0.2, 0.4),
     'lightlightgrey' : Color.grey(0.9),
-    'white'          : Color.grey(1.0),
 }
 
 # make the PF-colors available as names
@@ -792,9 +792,9 @@ def colornames(cset=None):
     >>> colornames('x11')[0]
     'aliceblue'
     >>> colornames('pf')[0]
-    'red'
+    'darkgrey'
     >>> colornames(['pf', 'x11'])[0]
-    'pf:red'
+    'pf:darkgrey'
     """
     if isinstance(cset, str):
         names = _COLORSETS_.get(cset, {}).keys()

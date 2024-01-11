@@ -111,7 +111,7 @@ import ctypes
 from functools import wraps
 
 __all__ = ('override_dunder', 'revert_dunder', 'setfloatformat', 'floatformat',
-           'setintformat', 'intformat')
+           'setintformat', 'intformat', 'float_repr')
 
 
 Py_ssize_t = ctypes.c_int64 if ctypes.sizeof(ctypes.c_void_p) == 8 else ctypes.c_int32
@@ -259,7 +259,7 @@ _float_format = ''
 def float_repr(f):
     return f"{f:{_float_format}}"
 
-def setfloatformat(fmt):
+def setfloatformat(fmt, npy=True):
     """Set global default format for float
 
     Parameters
@@ -271,13 +271,22 @@ def setfloatformat(fmt):
         Exception.
     """
     global _float_format
+    if npy:
+        import numpy as np
     if fmt:
         f"{1.5:{fmt}}"   # force an exception on invalid format
         _float_format = fmt
         override_dunder(float, '__repr__', float_repr)
+        if npy:
+            override_dunder(np.float32, '__repr__', float_repr)
+            override_dunder(np.float64, '__repr__', float_repr)
     else:
         _float_format = ''
         revert_dunder(float, '__repr__')
+        if npy:
+            revert_dunder(np.float32, '__repr__')
+            revert_dunder(np.float64, '__repr__')
+
 
 class floatformat:
     """Context manager to temporarily change the global float format.

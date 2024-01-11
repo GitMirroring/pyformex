@@ -1032,7 +1032,7 @@ class InputRadio(InputItem):
 class InputPush(InputItem):
     """A push buttons InputItem.
 
-    Use push buttons to select of a value from a list of choices.
+    Use push buttons to select a value from a list of choices.
     The choices are presented to the user as a box with mutually
     exclusive push buttons. The buttons can display a text, an icon
     or both.
