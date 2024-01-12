@@ -1673,7 +1673,9 @@ class InputFilename(InputButton):
     def changeFilename(self):
         """Pop up a FileDialog to change the filename"""
         from pyformex.gui.draw import askFilename
-        fn = askFilename(self.value(), filter=self._filter, mode=self._mode)
+        # ! Set parent to avoid block if containing dialog is modal
+        fn = askFilename(self.value(), filter=self._filter, mode=self._mode,
+                         parent=self)
         if fn:
             self.setValue(fn)
             if self._preview:

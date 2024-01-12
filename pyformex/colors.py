@@ -26,15 +26,17 @@
 ##
 """Playing with colors.
 
-This module defines the Color class, which holds all the basic functionality
-for working with colors in pyFormex. It is intended to replace the older
-:module:`colors` module, which holds a myriad os separate functions.
-The new Color class combines all that functionality in an object oriented
-design. By importing the single class, you have access to all that, and even
-to predefined color sets and palettes.
+This module holds the basic functionality for working with colors in pyFormex.
+The :class:`Color` class represents a single color. It allows creation of
+a color from different inputs and conversion to many outputs.
+For working with large sets of colors, there is the :class:`colorArray`,
+which collects many colors in a :class:`numpy.ndarray`, allowing highly
+performant computation.
+There are functions to handle named colors, convert between color systems,
+compute lightness.
 
-The legacy colors module is retained for backwards compatibility, but its
-use is discouraged and may be deprecated in future.
+A number of legacy functions ar deprecated, as their functionlity can be
+achieved by using the Color class.
 
 The following table shows the built-in colors, with their name,
 RGB values in 0..1 range and luminance.

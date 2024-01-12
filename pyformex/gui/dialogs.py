@@ -97,8 +97,9 @@ class FileDialog(Dialog):
         A list with extra input items to be added to the FileDialog. No input
         item should be named 'filename'.
     **kargs:
-        The following keyword parameters can also be added and are passed to the
-        :class:`Dialog` parent class: ``enablers``, ``modal``, ``caption``.
+        Other keyword parameters are passed to the :class:`Dialog` constructor.
+        Some of them have another default value: ``modal=False``,
+        ``caption='"pyFormex File Dialog'``, ``parent=pf.GUI``.
 
     Returns
     -------
@@ -127,7 +128,7 @@ class FileDialog(Dialog):
                  compr=False, auto_suffix=True,
                  sidebar=[], add_to_sidebar=False, chdir=False,
                  extra=[], enablers=[], modal=False,
-                 caption="pyFormex File Dialog",
+                 caption="pyFormex File Dialog", parent=pf.GUI,
                  **kargs):
         """Create the dialog."""
         if pf.verbosity(3):
@@ -139,10 +140,9 @@ class FileDialog(Dialog):
         # TODO: if we want to make the auto_suffix a dialog item,
         # we have to connect the changing of the auto_suffix value to an
         # auto_suffix setter on the filename item.
-
         super().__init__(items=items, enablers=enablers, modal=modal,
-                         caption=caption, parent=pf.GUI,
-                         message=FileDialog.message[mode])
+                         caption=caption, parent=parent,
+                         message=FileDialog.message[mode], **kargs)
 
         layout = self['filename'].input.layout()
         if add_to_sidebar is not None:
