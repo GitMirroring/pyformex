@@ -623,14 +623,15 @@ def writeSTL(fn, x, n=None, binary=False, color=None):
     binary: bool
         If True, the output file format  will be a binary STL.
         The default is an ascii STL.
-    color: array
+    color: int :term:`array_like`
+        Only used if ``binary`` is True.
         An int of float array with the color to be added to the header of
         a binary STL (in Magics format).
         If float, values are in the range 0..1.
         If int, values are in the range 0..255. Either 3 (RGB) or 4 (RGBA)
         components should be given. If only 3, an alpha value will be added:
-        pf.canvas.transparency if float, or 128 in int type was used.
-        Float values are converted to int using :func:`colors.RGBAcolors`.
+        pf.canvas.transparency if float, or 128 if int type was used.
+        Float values are converted to int using :func:`colors.Color(color).RGBA`.
         Note that color can only be used with a binary STL format, and
         is not recognized by all STL processing software.
 
@@ -746,8 +747,8 @@ def write_stl_bin(fil, x, color=None):
 
     """
     if color is not None:
-        from pyformex.colors import RGBAcolor
-        color = RGBAcolor(color)
+        from pyformex.colors import Color
+        color = Color(color).RGBA
     ver = pf.fullVersion().encode('latin1')
     if len(ver) > 50:
         ver = ver[:50]

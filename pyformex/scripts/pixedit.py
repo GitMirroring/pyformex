@@ -150,7 +150,7 @@ class PixelEditor:
                         self.colormap = at.growAxis(self.colormap, 1, 1, 255)
                         self.colormap[col] = 0
                 else:
-                    self.colormap[col, :3] = colors.RGBcolor(colorname)
+                    self.colormap[col, :3] = colors.Color(colorname).RGB
                 col += 1
                 if col == self.ncolors:
                     break
@@ -182,7 +182,7 @@ class PixelEditor:
                 col = ()
             else:
                 col = tuple(col[:3])
-                name = colors.colorName(col)
+                name = colors.Color(col).name
             xpm.append(f'"{c} c {name}",')
         itrl = dict((self.trl[k], k) for k in self.trl)
         for row in self.color:
@@ -222,7 +222,7 @@ PixelEditor: {self.filename=}
                 col = ()
             else:
                 col = tuple(col[:3])
-                name = colors.colorName(col)
+                name = colors.Color(col).name
             s += f"    {i}: {c} c {name} {col}\n"
         return s
 

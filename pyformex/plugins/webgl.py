@@ -690,7 +690,7 @@ def createWebglHtml(name, scripts=[], bgcolor='white', body='',
 %s
 </body>
 </html>
-""" % (colors.WEBcolor(bgcolor), body)
+""" % (colors.Color(bgcolor).web, body)
 
     htmlfile = Path(name)
     htmlfile.write_text(s)

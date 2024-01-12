@@ -143,6 +143,13 @@ class Color(tuple):
         - a tuple or list of 3 or 4 integer values in the range 0..255
         - a tuple or list of 3 or 4 float values in the range 0.0..1.0
 
+    alpha: float, optional
+        A float in the range 0.0 to 1.0.
+        If provided, forces the creation of a 4-channel color, adding the
+        provided value as the alpha channel if ``*color`` only contained 3
+        components. This will not overwrite the alpha channel if ``*color``
+        already contains 4 components. Overwriting alpha can be achieved
+        with ``Color(*color[:3], alpha=value)``.
     clip: bool
         If True, the final values will be clipped to the range 0.0..1.0.
         If False (default), values outside that range are allowed:
@@ -205,11 +212,19 @@ class Color(tuple):
     Color(1.0, 1.0, 1.0)
     >>> Color(0.6)
     Color(0.6, 0.6, 0.6)
+    >>> Color(0.6, alpha=0.8)
+    Color(0.6, 0.6, 0.6, 0.8)
+    >>> Color(200, 200, 255, 128)
+    Color(0.7843..., 0.7843..., 1.0, 0.5...)
+    >>> Color(200, 200, 255, alpha=0.5)
+    Color(0.7843..., 0.7843..., 1.0, 0.5)
+    >>> Color(200, 200, 255, 255, alpha=0.5)
+    Color(0.7843..., 0.7843..., 1.0, 1.0)
     """
     DEFAULT_ALPHA = 0.5  # default alpha value
     palette = [(0.0, 0.0, 0.0)]
 
-    def __new__(clas, *color):
+    def __new__(clas, *color, alpha=None, clip=False):
         """Initialize a Color from a variaty of inputs."""
         if len(color) == 1:
             color = color[0]
@@ -246,9 +261,11 @@ class Color(tuple):
         assert len(color) in (3, 4)
         if at.isInt(color[0]):
             color = RGB_rgb(color)
-        # Now, color is a tuple of three floats
-        # if clip:
-        #     color = tuple(clipit(c, 0.0, 1.0) for c in color)
+        # Now, color is a tuple of three or 4 floats
+        if alpha is not None and len(color) == 3:
+            color = color + (alpha,)
+        if clip:
+            color = tuple(clipit(c, 0.0, 1.0) for c in color)
         return super().__new__(clas, color)
 
     def clip(self, min=0.0, max=1.0):
@@ -979,41 +996,20 @@ def GLcolor4(color, alpha=0.5):
 
 @deprecated()
 def RGBcolor(color):
-    """Return an RGB (0-255) tuple for a color
-
-    >>> RGBcolor(red)
-    array([255,   0,   0], dtype=uint8)
-    """
+    """Return an RGB (0-255) array for a color"""
     return uarray(Color(color).RGB)
 
 @deprecated()
 def RGBAcolor(color):
-    """Return an RGBA (0-255) tuple for a color.
-
-    >>> RGBAcolor(yellow)
-    array([255, 255,   0, 128], dtype=uint8)
-    """
+    """Return an RGBA (0-255) array for a color."""
     return uarray(Color(color).RGBA)
 
 @deprecated()
 def WEBcolor(color):
-    """
-    >>> WEBcolor(red)
-    '#ff0000'
-    """
+    """Return the web color name for a color"""
     return Color(color).web
 
-@deprecated()
-def colorName(color):
-    """
-    >>> colorName('red')
-    '#ff0000'
-    >>> colorName('#ffddff')
-    '#ffddff'
-    >>> colorName([1.,0.,0.5])
-    '#ff0080'
-    """
-    return Color(color).web
+colorName = WEBcolor
 
 @deprecated()
 def GREY(val, alpha=1.0):

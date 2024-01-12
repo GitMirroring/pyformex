@@ -275,9 +275,8 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
 
     elif ftype == 'stl':
         if kargs['binary']:
-            from pyformex import colors
             ftype = 'stlb'
-            color = colors.RGBAcolor(kargs['color'], kargs['alpha'])
+            color = kargs['color']
             print(f"Also saving color {color}")
         else:
             color = None
