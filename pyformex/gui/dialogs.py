@@ -62,6 +62,18 @@ class FileDialog(Dialog):
         The initial path displayed in the file selector widget.
     filter: list of str
         The filters for the files selectable in the file selector widget.
+    path: :term:`path_like`
+        The initial path displayed in the selector widget. It can be a
+        directory or a file. All the files in the provided directory (or the
+        file's parent) that match the ``filter`` will be initially presented
+        to the user.
+    filter: str or list of str
+        Specifies a (set of) filter(s) to be applied on the files in the
+        selection directory. Only the selectable files will be presented in
+        the selector widget. The ``filter`` argument is passed
+        through the :func:`utils.fileDescription` function to create the
+        actual filter set. If multiple filters are included, the user can
+        switch between them in the dialog.
     mode: str
         Determines what can be selected. One of:
 

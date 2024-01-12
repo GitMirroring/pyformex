@@ -686,7 +686,7 @@ def surface2abq():
     S = selection.check(single=True)
     if S:
         types = ["Abaqus INP files (*.inp)"]
-        fn = askNewFilename(pf.cfg['workdir'], types)
+        fn = askFilename(pf.cfg['workdir'], types)
         if fn:
             print("Exporting surface model to %s" % fn)
             updateGUI()
@@ -697,7 +697,7 @@ def volume2abq():
     if PF['volume'] is None:
         return
     types = ["Abaqus INP files (*.inp)"]
-    fn = askNewFilename(pf.cfg['workdir'], types)
+    fn = askFilename(pf.cfg['workdir'], types)
     if fn:
         print("Exporting volume model to %s" % fn)
         updateGUI()

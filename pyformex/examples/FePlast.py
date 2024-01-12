@@ -245,7 +245,7 @@ def run():
     tmpdir = pf.cfg['workdir']
     if not tmpdir.is_writable_dir():
         tmpdir = pf.cfg['tmpdir']
-    fn = askNewFilename(tmpdir / 'feplast1.inp', filter='inp')
+    fn = askFilename(tmpdir / 'feplast1.inp', filter='inp')
 
     if fn:
         cmd = None

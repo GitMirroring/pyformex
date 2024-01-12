@@ -163,7 +163,7 @@ def save():
     global savefile
     show()
     if savefile is None:
-        filename = askNewFilename(filter="Text files (*.txt)")
+        filename = askFilename(filter="Text files (*.txt)")
         if filename:
             savefile = open(filename, 'a')
     if savefile:
@@ -183,7 +183,7 @@ def replay():
         savefile.close()
     else:
         filename = getcfg('datadir') / 'supershape.txt'
-        filename = askFilename(cur=filename, filter="Text files (*.txt)")
+        filename = askFilename(filename, filter="Text files (*.txt)")
     if filename:
         savefile = open(filename, 'r')
         for line in savefile:

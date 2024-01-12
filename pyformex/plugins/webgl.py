@@ -713,12 +713,12 @@ def surface2webgl(S, name, caption=None):
 
 def createMultiWebGL():
     """Creates a multimodel WebGL from single WebGL models"""
-    from pyformex.gui.draw import askFilename, askNewFilename, ack, showHtml
+    from pyformex.gui.draw import askFilename, ack, showHtml
     models = askFilename(filter=['html', 'js'], mode='multi')
     if not models:
         return
-    combined = askNewFilename(filter=['html', 'js'],
-                              caption="Enter name of the combined model")
+    combined = askFilename(filter=['html', 'js'],
+                           caption="Enter name of the combined model")
     if not combined:
         return
 

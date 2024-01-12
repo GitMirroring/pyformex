@@ -429,7 +429,7 @@ def exportGeometry(ftype, single=False, compr=True, allowed=None, **kargs):
                buttons=[('Change selection', changeSelection)]))
 
     cur = pf.cfg['workdir']
-    res = askFile(cur=cur, filter=ftype, compr=compr, **kargs)
+    res = askFile(cur, filter=ftype, compr=compr, **kargs)
     if res:
 
         # convert widget data to writeGeometry parameters
@@ -501,7 +501,7 @@ def exportMesh():
 def exportWebgl():
     F = selection.check(single=True)
     if F:
-        fn = askNewFilename(pf.cfg['workdir'], 'stl')
+        fn = askFilename(pf.cfg['workdir'], 'stl')
         if fn:
             print("Exporting surface model to %s" % fn)
             with busyCursor():
@@ -511,7 +511,7 @@ def exportWebgl():
 def convertGeometryFile():
     """Convert pyFormex geometry file to latest format."""
     cur = pf.cfg['workdir']
-    fn = askFilename(cur=cur, filter=['pgf', 'all'])
+    fn = askFilename(cur, filter=['pgf', 'all'])
     if fn:
         from pyformex.geomfile import GeometryFile
         print("Converting geometry file %s to version %s" % (fn, GeometryFile._version_))
@@ -1123,7 +1123,7 @@ def partitionSelection():
     print("Subsequent cutting planes: %s" % cuts)
     if gs.ack('Save cutting plane data?'):
         types = ['Text Files (*.txt)', 'All Files (*)']
-        fn = gs.askNewFilename(pf.cfg['workdir'], types)
+        fn = gs.askFilename(pf.cfg['workdir'], types)
         if fn:
             gs.chdir(fn)
             fil = open(fn, 'w')
@@ -1148,7 +1148,7 @@ def sectionizeSelection():
     # print("Diameters: %s" % diam)
     if ack('Save section data?'):
         types = ['Text Files (*.txt)', 'All Files (*)']
-        fn = askNewFilename(pf.cfg['workdir'], types)
+        fn = askFilename(pf.cfg['workdir'], types)
         if fn:
             chdir(fn)
             fil = open(fn, 'w')

@@ -241,7 +241,7 @@ class Objects():
         conform, lets the user change it.
         """
         sel = self.check(allowed=allowed, single=single, warn=False)
-        print(f"AFTER CHECK: {sel}")
+        # print(f"AFTER CHECK: {sel}")
         if sel is None:
             res = self.ask(single=single, allowed=allowed)
             if res is not None:

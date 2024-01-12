@@ -697,7 +697,7 @@ def writeMeshFile():
     n, E = cfd.coords, cfd.elems
     cfdmesh = Mesh(n, concatenate(E)).reverse()  # all elements had negative volume!
     types = ['pgf', 'neu', 'inp']
-    fn = askNewFilename(pf.cfg['workdir'], types)
+    fn = askFilename(pf.cfg['workdir'], types)
     if fn:
         ftype = fn.ftype
         print("Exporting surface model to %s (%s)" % (fn, ftype))

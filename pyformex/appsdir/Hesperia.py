@@ -242,7 +242,7 @@ def selectProperties():
 def saveProperties(fn = None):
     """Save the current properties."""
     if not fn:
-        fn = askNewFilename(dirname, filter="Property files (*.prop)")
+        fn = askFilename(dirname, filter="Property files (*.prop)")
     if fn:
         F.prop.tofile(fn, sep=',')
 

@@ -516,7 +516,7 @@ def saveIcon():
     asking for an icon file name. Then save the current rendering to that file.
     """
     ## We should create a specialized input dialog, asking also for the size
-    fn = draw.askNewFilename(filter='icon')
+    fn = draw.askFilename(filter='icon')
     if fn:
         image.saveIcon(fn, size=32)
 
@@ -575,7 +575,7 @@ def createMovieInteractive():
 # def exportPGF():
 #     """Export the current scene to PGF"""
 #     from pyformex.plugins.webgl import WebGL
-#     fn = draw.askNewFilename(pf.cfg['workdir'], ['pgf', 'all'])
+#     fn = draw.askFilename(pf.cfg['workdir'], ['pgf', 'all'])
 #     if fn:
 #         with draw.busyCursor():
 #             print("Exporting current scene to", fn)
@@ -596,7 +596,7 @@ def exportWebGL():
     """
     global last_exported_webgl
     last_exported_webgl = None
-    fn = draw.askNewFilename(pf.cfg['workdir'], 'html')
+    fn = draw.askFilename(pf.cfg['workdir'], 'html')
     if fn:
         last_exported_webgl = draw.exportWebGL(fn)
 
@@ -615,7 +615,7 @@ def multiWebGL():
         print("CURRENTLY EXPORTED:", draw.the_multiWebGL.scenes)
 
     if draw.the_multiWebGL is None:
-        fn = draw.askNewFilename(pf.cfg['workdir'], 'html')
+        fn = draw.askFilename(pf.cfg['workdir'], 'html')
         if fn:
             print("Exporting multiscene WebGL to", fn)
             draw.multiWebGL(fn=fn)

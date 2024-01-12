@@ -94,7 +94,7 @@ model to.
     else:
         tmpdir = utils.TempDir()
         indir = tmpdir.path
-    fn = askNewFilename(indir / 'saveload.pzf', 'pzf')
+    fn = askFilename(indir / 'saveload_1.pzf', 'pzf')
     if not fn:
         return
 

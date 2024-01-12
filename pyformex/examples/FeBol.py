@@ -219,7 +219,7 @@ def run():
     data = AbqData(FEM, prop=PDB, steps=[step1], res=res, initial=['init'])
 
     if ack('Export this model in ABAQUS input format?', default='No'):
-        fn = askNewFilename(filter='inp')
+        fn = askFilename(filter='inp')
         if fn:
             data.write(jobname=fn, group_by_group=True)
 

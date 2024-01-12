@@ -467,7 +467,8 @@ def selectItems(choices, caption='Select from list', default=[], single=False,
 
 
 def askFile(path=None, filter='all', *, mode='file', compr=False,
-            timeout=None, caption=None, sidebar=None, extra=[], **kargs):
+            timeout=None, caption=None, sidebar=None, extra=[],
+            **kargs):
     """Ask for one or more files using a customized file dialog.
 
     Shows a modal :class:`FileDialog` and allows the user to select file(s)
@@ -500,81 +501,41 @@ def askFile(path=None, filter='all', *, mode='file', compr=False,
     return res
 
 
-def askFilename(*args, **kargs):
+def askFilename(*args, mode='file', **kargs):
     """Ask for a file name or multiple file names using a file dialog.
+
+    This is like :func:`askFile` but returns the file name(s) instead
+    of the Dialog results. See :class:`FileDialog` for all parameters
+    but mode.
 
     Parameters
     ----------
-    cur: :term:`path_like`
-        Path of the starting point of the selection dialog. It can be a
-        directory or a file. All the files in the provided directory (or the
-        file's parent) that match the ``filter`` will be initially presented
-        to the user. If ``cur`` is a file, it will be set as the initial
-        selection.
-    filter: str or list of str
-        Specifies a (set of) filter(s) to be applied on the files in the
-        selected directory. This allows to narrow down the selection
-        possibilities. The ``filter`` argument is passed
-        through the :func:`utils.fileDescription` function to create the
-        actual filter set. If multiple filters are included, the user can
-        switch between them in the dialog.
     mode: str
-        Determines what can be selected. One of:
-
-        - 'file': select a file (existing or not). This is the default.
-        - 'exist': select an existing file
-        - 'dir': select an existing directory (widget allows to create a new)
-        - 'any': select a file (existing or not) or a directory
-        - 'multi': select multiple existing paths from the same directory
-    compr: bool
-        If True, the specified filter pattern will be extended with
-        the corresponding compressed file types. For example, a filter
-        for '.pgf' files will also allow to pick '.pgf.gz' or '.pgf.bz2'
-        files.
-    change: bool
-        If True (default), the current working directory will be changed to
-        the parent directory of the selection.
-    caption: str
-        A string to be displayed as the dialog title instead of the
-        default one.
-    timeout: float
-        If provided, the dialog will timeout after the specified number
-        of seconds.
-    sidebar: list of path_like.
-        If provided, these will be added to the sidebar (in addition to
-        the configured paths).
-    kargs: keyword arguments
-        More arguments to be passed to the FileDialog.
+        The file selection mode. One of 'file', 'exist' or 'multi'.
+        The default 'file' allows to select a single file, existing or not.
+        With 'exist', the file has to exist. With 'multi', multiple
+        existing files can be selected.
 
     Returns
     -------
     Path | list of Paths | None
-        The selected file Path(s) if the user accepted the dialog, or None
-        if the user canceled the dialog.
+        The selected file Path(s) if the user accepted the dialog, depending on
+        the mode:
+
+          - 'file': a single file Path, exisiting or not
+          - 'exist': a single, existing file Path
+          - 'multi': a list of zero or more existing file Paths
+
+        None if the user cancels the dialog.
     """
-    for key in ['exist', 'multi']:
-        if key in kargs:
-            utils.warn('depr_filemode')
-            if kargs[key]:
-                kargs['mode'] = key
-            del kargs[key]
-    res = askFile(*args, **kargs)
+    res = askFile(*args, mode=mode, **kargs)
     if res:
         return res['filename']
-    else:
-        return None
 
 
-def askNewFilename(cur=None, filter="All files (*.*)", compr=False,
-                   timeout=None, caption=None, sidebar=None, **kargs):
-    """Ask a single new filename.
-
-    This is a convenience function for calling askFilename with the
-    argument exist=False.
-    """
-    return askFilename(cur=cur, filter=filter, mode='file',
-                       compr=compr, timeout=timeout, caption=caption,
-                       sidebar=sidebar, **kargs)
+@utils.deprecated("The use of askNewFilename is deprecated. Use askFilename instead. It will allow to pick existing as well as creating new files.")
+def askNewFilename(*args, **kargs):
+    return askFilename(*args, **kargs)
 
 
 def askDirname(path=None, change=True, byfile=False, **kargs):
@@ -972,7 +933,7 @@ def unlockCamera():
 
 def saveCamera(fn=None):
     if fn is None:
-        fn = askNewFilename(pf.cfg['workdir'], 'pzf')
+        fn = askFilename(pf.cfg['workdir'], 'pzf')
     if fn:
         PzfFile(fn).save(_camera=True),
         print(f"Saved Camera Settings to '{fn}'")
@@ -2900,7 +2861,7 @@ def redraw():
 
 def saveCanvas(fn=None):
     if fn is None:
-        fn = askNewFilename(pf.cfg['workdir'], 'all')
+        fn = askFilename(pf.cfg['workdir'], 'all')
     if fn:
         PzfFile(fn).save(_canvas=True)
         print(f"Saved Canvas Settings to '{fn}'")

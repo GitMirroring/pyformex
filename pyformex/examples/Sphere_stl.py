@@ -98,7 +98,7 @@ def run():
         draw(T)
 
         if ack('Export this model in STL format?', default='No'):
-            fn = askNewFilename(getcfg('workdir'), "Stl files (*.stl)")
+            fn = askFilename(getcfg('workdir'), "Stl files (*.stl)")
             if fn:
                 from pyformex.filewrite import writeSTL
                 writeSTL(fn, T.coords)

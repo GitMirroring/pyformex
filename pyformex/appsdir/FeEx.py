@@ -450,7 +450,7 @@ def createAbaqusInput():
     """Write the Abaqus input file."""
 
     # ask job name from user
-    fn = askNewFilename(filter='inp')
+    fn = askFilename(filter='inp')
     if not fn:
         return
 
