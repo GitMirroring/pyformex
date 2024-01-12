@@ -595,11 +595,11 @@ def inv_gamma(c):
 
 def srgb_rgb(srgb):
     """Compute linear rgb from srgb"""
-    return tuple(inv_gamma(c) for c in color)
+    return tuple(inv_gamma(c) for c in srgb)
 
 def rgb_srgb(rgb):
     """Compute srgb from linear rgb"""
-    return tuple(gamma(c) for c in color)
+    return tuple(gamma(c) for c in rgb)
 
 def rgb_xyz(rgb):
     """Convert RGB to CIEXYZ
@@ -932,12 +932,12 @@ def _create_color_files():
     # x11
     filename = '/etc/X11/rgb.txt'
     colors = _read_x11_colors(filename)
-    _dump_webcolors(colors, _colorname_file('x11'), filename)
+    _dump_webcolors(colors, _color_file('x11'), filename)
     # xkcd
     url = 'https://xkcd.com/color/rgb.txt'
     filename = download_file(url)
     colors = _read_xkcd_colors(filename)
-    _dump_webcolors(colors, _colorname_file('xkcd'), url)
+    _dump_webcolors(colors, _color_file('xkcd'), url)
 
 
 ############################
@@ -958,6 +958,7 @@ def deprecated():
         return wrapper
 
     return decorator
+
 
 PF_colors = colorset('pf')
 X11_colors = colorset('x11')
@@ -1009,6 +1010,7 @@ def WEBcolor(color):
     """Return the web color name for a color"""
     return Color(color).web
 
+
 colorName = WEBcolor
 
 @deprecated()
@@ -1016,67 +1018,5 @@ def GREY(val, alpha=1.0):
     """Returns a grey OpenGL color of given intensity (0..1)"""
     return Color.grey(val).astuple() + (alpha,)
 
-
-############################
-## when run as a script ##
-
-if __name__ == "__main__":
-    import sys
-
-    def do_doctest():
-        import doctest
-        failures, tests = doctest.testmod(
-            optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
-        print(f"{__file__}: Tests: {tests}; Failures: {failures}")
-
-    def do_colorfiles():
-        pf.cfg['datadir'] = pf.cfg['homedir'] / 'prj' / 'pyformex' / 'pyformex' / 'data'
-        print(pf.cfg['datadir'], pf.cfg['datadir'].exists())
-        _create_color_files()
-
-    tasks = {
-        'doctest': do_doctest,
-        'example': do_example,
-        'colorfiles': do_colorfiles
-    }
-    if len(sys.argv) > 1:
-        sys.argv.pop(0)
-        while sys.argv:
-            task = sys.argv.pop(0)
-            tasks[task]()
-    else:
-        print("Usage: python color2.py [doctest] [examples] [colorfiles]")
-
-if __name__ in ("__main__", '__draw__'):
-    def do_example():
-        # todo: make 2 squares, one with original, one with matched name
-        twosquares = "\u2B1B" * 2 + ' '
-        for c in (
-                0,
-                0.0,
-                0.5,
-                1.2,
-                -0.4,
-                (1.0, 1.0, 0.0),
-                (0.8, 0.4, 0.0),
-                (0.8, 0.4, 0.2, 0.5),
-                (240, 200, 100),
-                '#ffaa44',
-                '#abc',
-                'cyan',
-                'indianred',
-                'pyformex_pink',
-        ):
-            color = Color(c)
-            if color is None:
-                continue
-            if __name__ == '__draw__':
-                from pyformex.gui.draw import printc
-                printc(twosquares, color=color.astuple(), end='')
-            print(f"{c!r:24}: {color.report()}")
-        print(Color.Palette)
-
-if __name__ == '__draw__':
-    do_example()
 
 # End

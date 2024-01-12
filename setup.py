@@ -36,7 +36,7 @@ import numpy as np
 from setuptools import setup, Extension
 
 # pyFormex release
-RELEASE = '3.5.dev2'
+RELEASE = '3.5.dev3'
 
 
 def major(v):

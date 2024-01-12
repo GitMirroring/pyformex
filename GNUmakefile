@@ -196,17 +196,16 @@ version: ${PYFORMEXDIR}/__init__.py \
 	 install.sh \
 	 setup.py \
          ${LIBDIR}/version.h \
-         ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${SPHINXDIR}/Makefile \
-         ${PYFORMEXDIR}/plugins/fe_abq.py
+         ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${SPHINXDIR}/Makefile
 	make showversion
 
 ${PYFORMEXDIR}/__init__.py: RELEASE
 	sed -i \
 	    -e 's|${VERSIONSTRING}|${NEWVERSIONSTRING}|' \
 	    -e "/^Copyright/s|2004-....|2004-$$(date +%Y)|" \
-	    -e "/^_minimal_version =/s|=.*|= ${MINVERSION}|" \
-	    -e "/^_target_version =/s|=.*|= ${TGTVERSION}|" \
-	    -e "/^_numpy_version =/s|=.*|= ${NUMPYVERSION}|" \
+	    -e "/^_minimal_version =/s|=.*|= $(strip ${MINVERSION})|" \
+	    -e "/^_target_version =/s|=.*|= $(strip ${TGTVERSION})|" \
+	    -e "/^_numpy_version =/s|=.*|= $(strip ${NUMPYVERSION})|" \
 	    $@
 
 ${PYFORMEXDIR}/pyformexrc: RELEASE
@@ -240,9 +239,6 @@ ${SPHINXDIR}/conf.py: RELEASE
 
 ${SPHINXDIR}/defines.inc: RELEASE
 	sed -i "/|latest|/s|:: .*|:: ${VERSION}|;/|year|/s|:: .*|:: $$(date +%Y)|" $@
-
-${PYFORMEXDIR}/plugins/fe_abq.py: RELEASE
-	sed -i "/.*Abaqus input file created by/s/x .* (/x ${RELEASE} (/" $@
 
 desktop: ${DESKTOPFILES}
 

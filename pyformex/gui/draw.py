@@ -533,7 +533,9 @@ def askFilename(*args, mode='file', **kargs):
         return res['filename']
 
 
-@utils.deprecated("The use of askNewFilename is deprecated. Use askFilename instead. It will allow to pick existing as well as creating new files.")
+@utils.deprecated(
+    "The use of askNewFilename is deprecated. Use askFilename instead."
+    " It will allow to pick existing as well as creating new files.")
 def askNewFilename(*args, **kargs):
     return askFilename(*args, **kargs)
 

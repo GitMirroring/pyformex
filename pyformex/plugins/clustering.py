@@ -67,7 +67,7 @@ class Clustering():
         """Cluster points """
         clusters, ndisc = clust.cluster(
             self._neigh, self._nneigh, self._area, self._wcent,
-            self._edges,  nclus, maxiter)
+            self._edges, nclus, maxiter)
         if clusters.min() < 0:
             raise ValueError("Cluster optimization failed: {ndisc} isolated clusters")
         clusters = at.renumberClusters(clusters)
@@ -180,7 +180,7 @@ def create_mesh(S, area, clusters, cnorm, flipnorm=True):
         mask = agg < 0.0
         f[mask] = f[mask, ::-1]
 
-    return TriSurface(points,f)
+    return TriSurface(points, f)
 
 
 def unique_row_indices(a):
@@ -232,7 +232,7 @@ def neighbors_from_mesh(S):
         Number of neighbors for each node.
     """
     adj = S.adjacency(kind='n')
-    adj = np.require(adj[:,::-1], dtype=np.int32, requirements='C')
+    adj = np.require(adj[:, ::-1], dtype=np.int32, requirements='C')
     nadj = (adj>=0).sum(-1)
     nadj = np.require(nadj, dtype=np.int32, requirements='C')
     return adj, nadj
