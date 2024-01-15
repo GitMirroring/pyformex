@@ -40,8 +40,6 @@ build:
     - make ci_install PKGDIR=_install
     - ls -l
     - ls -l _install
-    - ls -l pyformex/dist
-#    - make ci_test
   artifacts:
     paths:
       - _install/pyformex-*.tar.gz
