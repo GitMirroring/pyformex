@@ -350,7 +350,7 @@ ${PKGDIR}/${LATEST}: ${PKGDIR}/${PKG}
 ${PKGDIR}/${LATESTDEV}: ${PKGDIR}/${PKG}
 	ln -sfn ${PKG} ${PKGDIR}/${LATESTDEV}
 
-${PKGDIR}/${PKG}: RELEASE MANIFEST
+${PKGDIR}/${PKG}: RELEASE MANIFEST.in
 	@echo "Creating ${PKGDIR}/${PKG}"
 	( ${PYTHON} setup.py sdist --no-defaults --dist-dir ${PKGDIR} ) \
 	| tee makedist.log
