@@ -20,11 +20,17 @@ test_debian_11:
   extends: test
   image: debian:11
   when: manual
+  only:
+    refs:
+      - master
 
 test_ubuntu_22_04:
   extends: test
   image: ubuntu:22.04
   when: manual
+  only:
+    refs:
+      - master
 
 build:
   stage: build
@@ -34,17 +40,20 @@ build:
     - make ci_install PKGDIR=_install
     - ls -l
     - ls -l _install
+    - ls -l pyformex/dist
 #    - make ci_test
   artifacts:
     paths:
-      - _install/pyformex-$(cat release.txt).tar.gz
-      - _install/pyformex-$(cat release.txt).lst
+      - _install/pyformex-*.tar.gz
     expire_in: 1 week
 
 build_debian_11:
   extends: build
   image: debian:11
   when: manual
+  only:
+    refs:
+      - master
 
 pages:
   stage: deploy
