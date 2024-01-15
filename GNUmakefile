@@ -317,6 +317,14 @@ signdist: ${PKGDIR}/${PKG}.sig
 latest: ${PKGDIR}/${LATEST}
 
 # For CI pipeline
+ci_test: /usr/local/bin/pyformex
+	cd; pwd; mkdir -p _test; cd _test; pwd ; \
+	which pyformex; \
+	pyformex --version; \
+	pyformex --whereami; \
+	pyformex --detect; \
+	pyformex --doctest
+
 ci_build: cleandist manpages lib3 html manifest sdist clean
 	./manifest.py manifest
 	git status
@@ -329,15 +337,8 @@ ci_install: ${PKGDIR}/${PKG}
 	tar xvzf ${PKGDIR}/${PKG} ;\
 	cd ${PKGVER} ;\
 	./install.sh build ;\
-	./install.sh install
-
-ci_test: /usr/local/bin/pyformex
-	cd; pwd; mkdir -p _test; cd _test; pwd ; \
-	which pyformex; \
-	pyformex --version; \
-	pyformex --whereami; \
-	pyformex --detect; \
-	pyformex --doctest
+	./install.sh install;\
+	cd ..; pwd; ls -l
 
 # Note that 'pyformex --pytest' does not work on installed pyformex
 # because the test directory is not distributed

@@ -30,9 +30,10 @@ build:
   stage: build
   script:
     - bash apt_install_deps
-    - source RELEASE
     - make ci_build PKGDIR=_install
     - make ci_install PKGDIR=_install
+    - ls -l
+    - ls -l _install
 #    - make ci_test
   artifacts:
     paths:
