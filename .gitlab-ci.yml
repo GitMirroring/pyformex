@@ -41,9 +41,6 @@ build:
     - ls -l
     - ls -l _install
   artifacts:
-    only:
-      refs:
-        - master
     paths:
       - _install/pyformex-*.tar.gz
     expire_in: 1 week
