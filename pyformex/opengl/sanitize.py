@@ -76,7 +76,7 @@ def saneColor(color):
     """Return a sane color array or None.
 
     This is like :func:`pyformex.color.colorArray` but catches the
-    InvalidColor exception and returns None instead.
+    InvalidColor exception and returns the deafult color black  instead.
 
     Examples
     --------
@@ -87,15 +87,18 @@ def saneColor(color):
            [0., 1., 0.],
            [0., 0., 1.]])
     >>> saneColor(None)
+    array([0., 0., 0.])
     >>> saneColor(1)
+    array([0., 0., 0.])
     >>> saneColor('appelblauwzeegroen')
+    array([0., 0., 0.])
     """
     try:
         return colors.colorArray(color)
     except colors.InvalidColor as e:
         if pf.verbosity(3):
             print("saneColor:", e)
-        return None
+        return colors.colorArray(colors.black)
 
 
 def saneColorSet(color=None, colormap=None, *, shape=(1,)):

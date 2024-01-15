@@ -38,6 +38,7 @@ turtle
 The turtle plugin allows the creation of line drawings through Turtle
 graphics.
 """
+_name = 'Lima'
 _level = 'normal'
 _topics = ['illustration']
 _techniques = ['dialog', 'lima']
@@ -162,27 +163,16 @@ def run():
     keys = list(limas.keys())
     choices = ['__all__', '__custom__'] + keys
 
-    defaults = {
-        'rule': None,
-        'ngen': -1,
-        'colors': True,
-        'clearing': True,
-        'viewports': False
-        }
-
-    defaults = pf.PF.get('__Lima__data', defaults)
-
-    res = askItems([
+    res = askItems(caption=_name, store=_name+'_data', items=[
         _I('rule', text='Production rule',
            choices=choices, func=setDefaultGenerations),
-        _I('ngen', text='Number of generations (-1 = default)'),
-        _I('colors', text='Use different colors per generation'),
-        _I('clearing', text='Clear screen between generations'),
-        _I('viewports', text='Use a separate viewport for each generation'),
-        ], store=defaults)
+        _I('ngen', -1, text='Number of generations (-1 = default)'),
+        _I('colors', True, text='Use different colors per generation'),
+        _I('clearing', True, text='Clear screen between generations'),
+        _I('viewports', False, text='Use a separate viewport for each generation'),
+        ])
 
     if res:
-        pf.PF['__Lima__data'] = res.copy()
         rule = res['rule']
         if rule == '__custom__':
             pass
