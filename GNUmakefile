@@ -326,8 +326,7 @@ ci_build: cleandist manpages lib3 html manifest sdist clean
 	./manifest.py manifest
 	git status
 	git status --porcelain -b -uno
-	CICD=1; ${PYTHON} manifest_check.py
-	( echo 'prune *'; sed s'/^/include /' MANIFEST ) > MANIFEST.in
+	CICD=1; ./manifest_check.py
 
 ci_install: ${PKGDIR}/${PKG}
 	ls ${PKGDIR}
