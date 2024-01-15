@@ -299,16 +299,13 @@ sdist: manpages MANIFEST.in
 	ln -sfn ${PKG} ${PKGDIR}/${LATESTDEV} ) \
 	| tee makedist.log
 
-manifest: MANIFEST
-
-MANIFEST: manifest.py manifest_check.py
-	./manifest.py manifest
+manifest: MANIFEST.in manifest_check.py
 	git status
 	git status --porcelain -b -uno
-	${PYTHON} manifest_check.py
+	./manifest_check.py
 
-MANIFEST.in: MANIFEST
-	( echo 'prune *'; sed s'/^/include /' MANIFEST ) > MANIFEST.in
+MANIFEST.in: manifest.py
+	./manifest.py manifest
 
 pkglist: ${PKGDIR}/${PKGLST}
 

@@ -31,6 +31,9 @@ is also included in the distribution, while this scipt is not.
 """
 import os, sys
 
+from manifest import TRACKED_FILES
+
+
 def gitRepo(path='.'):
     import git
     return git.Repo(path)
@@ -48,9 +51,6 @@ def gitFileStatus(repo,files=None):
             status[st] = []
         status[st].append(fn)
     return status
-
-def get_manifest_files():
-    return [ f.strip('\n') for f in open('MANIFEST').readlines() if not f.startswith('#')]
 
 
 def printfiles(files):
@@ -101,7 +101,7 @@ if __name__ == '__main__':
         sys.exit()
 
     # get the manifest file list
-    files = get_manifest_files()
+    files = TRACKED_FILES
     print("Checking %s manifest files" % len(files))
 
     while checkFileStatus(repo, files):
@@ -116,8 +116,10 @@ if __name__ == '__main__':
             repo.git.commit(all=True, amend=True, no_edit=True)
         elif ans == 'c':
             print("Creating new commit")
+            repo.git.commit(all=True)
         elif ans == 's':
             print("Stashing changes")
+            repo.git.stash()
         else:
             print("Exiting")
             sys.exit(1)

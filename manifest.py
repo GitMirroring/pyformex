@@ -81,7 +81,7 @@ DATA_FILES = listTree(
         'world\\.jpg',
         'xtk_xdat\\.gui\\.js',
         ],
-) + listTree('pyformex/scripts',
+) + listTree('pyformex/scripts', includefile=['README', '.*\\.py',],
 ) + listTree('pyformex/glsl', ftypes='f', includefile=['.*\\.c',],
 ) + listTree('pyformex/fonts', includefile=['.*\\.png',],
 )
@@ -97,7 +97,7 @@ EXTRA_FILES = listTree(
         'postabq',
         'pygl2ps',
         ],
-    excludefile=['.*~$'],
+    excludefile=['.*~$', 'example.post.py'],
     includefile=[
         'README',
         'Makefile',
@@ -114,32 +114,21 @@ EXTRA_FILES = listTree(
         ],
     )
 
-# Data files to be installed outside the pyformex tree
-# These are tuples (installdir,filelist)
-OTHER_DATA = [
-    # ('share/pixmaps', [
-    #     'pyformex/icons/pyformex-64x64.png',
-    #     'pyformex/icons/pyformex.xpm',
-    #     ]),
-    # ('share/applications', ['pyformex.desktop']),
-    ('share/man/man1', [
-        'pyformex/doc/pyformex.1',
-        ]),
-    # the full html documentation
-    ## ('share/doc/pyformex/html',DOC_FILES),
-    ]
-
 PYFVER = 'pyformex-' + VERSION
 
-DIST_FILES = [
+UNTRACKED_FILES = [
+    PYFVER+'.desktop',
+    PYFVER+'.png',
+    'pyformex/doc/pyformex.1',
+]
+
+TRACKED_FILES = [
     'README.rst',
     'LICENSE',
     'Description',
     'RELEASE',
     'install.sh',
     'install_desktop_file',
-    PYFVER+'.desktop',
-    PYFVER+'.png',
     'apt_install_deps',
     'ReleaseNotes',
     'manifest.py',
@@ -175,10 +164,7 @@ DIST_FILES = [
     DOC_FILES + \
     EXTRA_FILES
 
-
-for i in OTHER_DATA:
-    DIST_FILES += i[1]
-
+DIST_FILES = TRACKED_FILES + UNTRACKED_FILES
 
 if __name__ == '__main__':
     import sys
@@ -202,15 +188,19 @@ if __name__ == '__main__':
             print("=========DIST_FILES========")
             print('\n'.join(DIST_FILES))
         elif a == 'manifest':
-            with open('MANIFEST', 'wt') as fil:
-                fil.write('\n'.join(DIST_FILES))
+            with open('MANIFEST.in', 'w') as fil:
+                fil.write('\ninclude '.join(['prune *'] + DIST_FILES))
                 fil.write('\n')
-            print("Created new MANIFEST")
+            print("Created new MANIFEST.in")
         else:
             print("""\
 Usage: manifest.py CMD [...]
-where CMD is one of:
-doc data other dist manifest
+where CMD is on of:
+  doc: list the doc files
+  data: list the data files
+  other: list the other files
+  dist: list ALL files to go in the dist (tar.gz)
+  manifest: write the MANIFEST.in file
 """)
 
 

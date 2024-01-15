@@ -13,7 +13,7 @@
 *.so
 *.py[oc]
 *.1
-MANIFEST
+MANIFEST*
 pyformex-[A-Z]*
 HOWTO-dev.pdf
 pyformex/extra/gts/gts[^.]*
