@@ -78,7 +78,7 @@ def structuredHexMeshGrid(dx, dy, dz, isophex='hex64'):
 
 
 def findBisectrixUsingPlanes(cpx, centx):
-    """it returns a bisectrix-points at each point of a Polygon (unit vector of the bisectrix). All the bisectrix-points are on the side of centx (inside the Polygon), regardless to the concavity or convexity of the angle, thus avoiding the problem of collinear or concave segments. The points will point towards the centx if the centx is offplane. It uses the lines from intersection of 2 planes."""
+    """it returns a bisectrix-points at each point of a Polygon (unit vector of the bisectrix). All the bisectrix-points are on the side of centx (inside the Polygon), regardless to the concavity or convexity of the angle, thus avoiding the problem of collinear or concave segments. The points will point toward the centx if the centx is offplane. It uses the lines from intersection of 2 planes."""
     cx = np.concatenate([cpx, [cpx[0]]], axis=0)
     cx = np.concatenate([cx[:-1], cx[1:]], axis=-1).reshape(-1, 2, 3)
 #    draw(Formex(cx))

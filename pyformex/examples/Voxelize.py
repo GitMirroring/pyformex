@@ -76,7 +76,7 @@ def saveGreyImage(a, f, flip=True):
     - `f`: filename
     - `flip`: by default, the vertical axis is flipped, so that images are
       stored starting at the top. If your data already have the vertical axis
-      downwards, use flip=False.
+      downward, use flip=False.
 
     """
     a = at.checkArray(a, ndim=2, kind='u', allow='i').astype(np.uint8)

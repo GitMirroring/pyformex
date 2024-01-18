@@ -28,7 +28,7 @@
 
 This example contains a script that was created to commemmorate the 5 years
 existence of the pyFormex project. It was actually included first as an
-easter egg, running when the pyFormex GUI started up. Afterwards it was
+easter egg, running when the pyFormex GUI started up. Afterward it was
 included as an example.
 
 It uses one of the rulesets of the Lima example to grow a plant, with

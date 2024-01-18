@@ -251,7 +251,7 @@ class Camera():
     # DEVELOPERS:
     #    The camera class assumes that matrixmode is always Modelview on entry.
     #    For operations in other modes, an explicit switch before the operations
-    #    and afterwards back to Modelview should be performed.
+    #    and afterward back to Modelview should be performed.
 
     # With a traditional camera, there were two ways to zoom in (move the object
     # closer to the viewer):
@@ -496,7 +496,7 @@ class Camera():
     def axis(self):
         """Return a unit vector along the camera axis.
 
-        The camera axis points from the focus towards the camera.
+        The camera axis points from the focus toward the camera.
         """
         # this is the same as: at.normalize(self.eye-self.focus)
         return self.modelview.rot[:, 2].reshape((3,))

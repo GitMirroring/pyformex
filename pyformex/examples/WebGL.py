@@ -108,7 +108,7 @@ def createGeometry():
 
     # Style 2: alternately, you can directly set the values as attributes
     # on the created attrib. This style is mostly used to modify or add
-    # some attribute afterwards.
+    # some attribute afterward.
     T.attrib.alpha = 0.6
 
     return List([S, T, C, D])

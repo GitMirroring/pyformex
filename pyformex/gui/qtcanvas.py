@@ -701,7 +701,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         """Let the user pick a rectangle.
 
         Returns: x0, y0, x1, y1 where x0<x1, y0<y1
-        If yup is False, y values are downwards
+        If yup is False, y values are downward
         """
         self.start_rectangle()
         self.wait_interaction()
@@ -873,7 +873,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         if picked.obj_type == 'actor':
             for i in picked[-1]:
                 o = self.actors[i].object
-                # we use normal towards objects to have positive distances
+                # we use normal toward objects to have positive distances
                 d = o.points().distanceFromPlane(
                     self.camera.eye, -self.camera.axis)
                 d = d.min()
@@ -1465,7 +1465,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     # their values.
     # On a mouse button RELEASE, self.button is cleared, to avoid further
     # move actions.
-    # ATTENTION! The y argument is positive upwards, as in normal OpenGL
+    # ATTENTION! The y argument is positive upward, as in normal OpenGL
     # operations!
 
 

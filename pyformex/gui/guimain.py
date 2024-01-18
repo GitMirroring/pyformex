@@ -425,7 +425,7 @@ class Gui(QtWidgets.QMainWindow):
 
         If the module defines an attribute MenuData, it is
         inserted in the MenuBar. If it defines a function
-        menu_enabler, it is called afterwards.
+        menu_enabler, it is called afterward.
 
         """
         if pf.debugon(pf.DEBUG.GUI):

@@ -105,7 +105,7 @@ class Drawable(Attributes):
          Used in: :class:`Actor`.
 
       1: A 2D object (often a text or an image) inserted at a 3D position.
-         The 2D object always keeps its orientation towards the camera.
+         The 2D object always keeps its orientation toward the camera.
          When the camera changes, the object can change its position on
          the viewport, but the oject itself looks the same.
          This can be used to add annotations to (parts of) a 3D object.
@@ -994,7 +994,7 @@ class Actor(BaseActor):
         """Convert Mesh node numbers back to Formex point numbers
 
         During pixel point picking, we draw the fused Formex points.
-        Afterwards, this function is called to translate the picked
+        Afterward, this function is called to translate the picked
         point numbers back to Formex point numbers.
         """
         nitems = self.coords.shape[0]

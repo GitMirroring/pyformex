@@ -379,7 +379,7 @@ def labelPoints(labels=None, gentext=None, edit=False):
     edit: bool, optional
         If True (default), every generated label will immediately show
         an edit Dialog to change its attributes. If False, generated
-        labels can not be changed, but may be edited afterwards.
+        labels can not be changed, but may be edited afterward.
 
     Returns
     -------
@@ -521,7 +521,7 @@ def labelPoints2D(query='point', *,
     zvalue: float, optional
         The depth value of a plane perpendicular on the camera axis on which
         the points will be created. It is measured from the focus
-        point towards the camera eye. Only used if no surface was provided.
+        point toward the camera eye. Only used if no surface was provided.
         If not provided (and neither is surface), a plane through
         the camera focus is used.
     npoints: int, optional

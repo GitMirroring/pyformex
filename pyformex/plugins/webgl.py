@@ -409,7 +409,7 @@ class WebGL:
           This should be set to a proper distance from the scene to get
           a decent result on first display.
         - `upvector=`: specify a list of 3 components of a vector indicating
-          the upwards direction of the camera. The default is [0.,1.,0.].
+          the upward direction of the camera. The default is [0.,1.,0.].
         """
         self._camera = Dict(kargs)
 

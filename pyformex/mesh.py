@@ -2357,7 +2357,7 @@ class Mesh(Geometry):
             or if the plexitude of the specified element does not match
             the constructed plexitude, a temporary 'plex..' element type
             is set. The user then has to set the correct element type
-            afterwards.
+            afterward.
 
         Returns
         -------
@@ -3944,7 +3944,7 @@ class Mesh(Geometry):
         iteration method. In the first (smoothing) step, the new nodal values
         are set to a weighted interpolation of the old values and the weighted
         mean values at the neighboring nodes. The relaxation factor lambda
-        determines how far the value moves towards the local centroid.
+        determines how far the value moves toward the local centroid.
         As this smoothing causes shrinkage of the model, it is followed
         by a compensating scaling (expansion) step, governed by the value mu.
         The more iterations the smoother the result will be, possibly at the

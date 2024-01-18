@@ -441,7 +441,7 @@ class Coords(np.ndarray):
         """
         res = np.ndarray.__repr__(self)
         if self.dtype == at.Float:
-            res = res.replace(', dtype=float32','')
+            res = res.replace(', dtype=float32', '')
         return res
 
 
@@ -2407,7 +2407,7 @@ class Coords(np.ndarray):
             specify the angles in radians.
         colat: bool
             If True, the second coordinate is the colatitude instead. The
-            colatitude is the angle measured from the north pole towards
+            colatitude is the angle measured from the north pole toward
             the south. In degrees, it is equal to ``90 - latitude`` and
             ranges from 0 to 180.
             Applications that deal with regions around the pole may
@@ -2498,7 +2498,7 @@ class Coords(np.ndarray):
             specify the angles in radians.
         colat: bool
             If True, the second coordinate is the colatitude instead. The
-            colatitude is the angle measured from the north pole towards
+            colatitude is the angle measured from the north pole toward
             the south. In degrees, it is equal to ``90 - latitude`` and
             ranges from 0 to 180.
             Applications that deal with regions around the pole may

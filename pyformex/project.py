@@ -125,7 +125,7 @@ class Project(TrackedDict):
     created with another pyFormex version. Problems may occur if the
     project contains data of a class whose implementation has changed,
     or whose definition has been relocated. Our policy is to provide
-    backwards compatibility: newer versions of pyFormex will normally
+    backward compatibility: newer versions of pyFormex will normally
     read the older project formats. Saving is always done in the
     newest format, and these can generally not be read back by older
     program versions (unless you are prepared to do some hacking).

@@ -174,7 +174,7 @@ def qimage2numpy(image, resize=(0, 0), order='RGBA', flip=True, indexed=None):
     flip: bool
         If True, the image scanlines are flipped upside down.
         This is practical because image files are usually stored in top down
-        order, while OpenGL uses an upwards positive direction, requiring a
+        order, while OpenGL uses an upward positive direction, requiring a
         flip to show the image upright.
     indexed: bool or None.
         If True, the result will be an indexed image where each pixel color
@@ -311,7 +311,7 @@ def numpy2qimage(array, flip=False):
     flip: bool
         If True, the image scanlines are flipped upside down.
         This is practical because image files are usually stored in top down
-        order, while OpenGL uses an upwards positive direction, requiring a
+        order, while OpenGL uses an upward positive direction, requiring a
         flip to show the image upright.
 
     Notes
@@ -419,7 +419,7 @@ def qimage2glcolor(image, resize=(0, 0), order='RGB'):
         Array of float values in the range 0.0 to 1.0,
         containing the OpenGL colors corresponding to the image RGB colors.
         By default the image is flipped upside-down because the vertical
-        OpenGL axis points upwards, while bitmap images are stored downwards.
+        OpenGL axis points upward, while bitmap images are stored downward.
     """
     c = qimage2numpy(image, resize=resize, order=order, flip=True, indexed=False)
     c = c.reshape(-1, len(order))
@@ -459,7 +459,7 @@ def saveGreyImage(a, f, flip=True):
     flip: bool
         If True (default), the vertical axis is flipped, so that images are
         stored starting at the top. If your data already have the vertical axis
-        downwards, use flip=False.
+        downward, use flip=False.
 
     Note
     ----

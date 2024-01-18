@@ -67,7 +67,7 @@ def run():
         # Find outbound direction of extension
         CB = B.center()
         p = np.sign(at.projection((CB-CS), d))
-        # Flatten the border curve and translate it outwards
+        # Flatten the border curve and translate it outward
         B1 = B.projectOnPlane(d, CB).trl(d, s*8*p)
         draw(B1, color=green)
         # create a surface between border curve and translated flat curve

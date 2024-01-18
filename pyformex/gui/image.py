@@ -1145,11 +1145,11 @@ def stopRecording():
 #     filename: :term:`path_like`
 #         The name of the file on which to save the image. This should by
 #         preference be a .mp4 file. If you want another format, one can
-#         always convert afterwards.
+#         always convert afterward.
 #     size: tuple of int
 #         A tuple (w,h) specifying the width and height of the rectangle to grab.
 #         It is also the size of the output video. If you need another output
-#         size, convert the video afterwards.
+#         size, convert the video afterward.
 #     pos: tuple of int
 #         A tuple (x,y) with the position of the top left corner of the rectangle
 #         to grab. The values are relative to the primary screen origin.

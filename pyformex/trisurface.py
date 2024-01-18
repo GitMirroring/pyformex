@@ -2474,8 +2474,8 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         return jaccard, dice, overlap
 
 
-    def fixNormals(self, method=None, *, outwards=True, return_parts=False,
-                   inplace=True):
+    def fixNormals(self, method=None, *, outward=True, return_parts=False,
+                   inplace=True, **kargs):
         """Fix the orientation of the normals.
 
         Some surface operations may result in improperly oriented normals,
@@ -2497,10 +2497,10 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
             do a fuse and compaction, so if the surface was not fused and
             compacted before the call, the result may have different node
             and/or element numberings.
-        outwards: bool
+        outward: bool
             If True (default), a test is done whether the surface is a closed
             manifold, or a set of closed manifolds, and if so, the normals are
-            oriented outwards. Setting this value to False may result in a
+            outward oriented. Setting this value to False may result in a
             closed surfaces with all normals pointing inside.
         return_parts: bool
             If True, also returns an index identifying to which connected part
@@ -2512,6 +2512,10 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         ValueError: if the surface is not a manifold. Such a surface is not
             orientable.
         """
+        if 'outwards' in kargs:
+            utils.warn("The 'outward' parameter of TriSurface.fixNormals"
+                       " has been renamed to 'outwards'.")
+            outward = kargs.pop('outwards')
         if self.nelems() == 0:
             # Allow for empty surfaces
             if return_parts:
@@ -2529,9 +2533,9 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
             parts = None
         elif method == 'internal':
             S, parts = self.fixNormals_internal()
-        if (outwards or return_parts) and (parts is None):
+        if (outward or return_parts) and (parts is None):
             parts = S.partitionByConnection()
-        if outwards and stype[0] and stype[2]:
+        if outward and stype[0] and stype[2]:
             parts = at.sortSubsets(parts)
             for p in np.unique(parts):
                 w = parts==p
@@ -3343,7 +3347,7 @@ def fillBorder(border, method='radial', dir=None):
           segments with the center to create triangles.
         - 'border': this method creates subsequent triangles by connecting the
           endpoints of two consecutive border segments and thus works its way
-          inwards until the hole is closed. Triangles are created at the line
+          inward until the hole is closed. Triangles are created at the line
           segments that form the smallest angle.
         - 'planar': this method projects the border on a plane, fills the
           border in 2D, then maps that back to the original border.
