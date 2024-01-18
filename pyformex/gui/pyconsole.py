@@ -55,6 +55,8 @@ Special Keys:
 - DOWN: go down in history
 - CTRL-UP: go to first line in history
 - CTRl-DOWN: go to last line in history
+- PAGEUP: search backward in history
+- PAGEDOWN: search forward in history
 - TAB: if cursor is at start or after a space: increase indent to next
   multiple of 4; else: start completion of the text before the cursor
 - BACKTAB (SHIFT-TAB): if cursor is after a space: reduce indent to previous
@@ -197,6 +199,18 @@ class LineEdit(QtWidgets.QLineEdit):
                     self.recall(len(self.history) - 1)
                 return True
 
+            elif ev.key() == Qt.Key_PageUp:
+                pos = self.cursorPosition()
+                text = self.text()[:pos]
+                self.searchup(text)
+                return True
+
+            elif ev.key() == Qt.Key_PageDown:
+                pos = self.cursorPosition()
+                text = self.text()[:pos]
+                self.searchdown(text)
+                return True
+
             elif ev.key() == Qt.Key_Tab:
                 self.tabindent(True)
                 return True
@@ -276,6 +290,28 @@ class LineEdit(QtWidgets.QLineEdit):
         if len(self.history) == 0 or line != self.history[-1]:
             self.history.append(line)
         self.historyindex = len(self.history)
+
+    def searchup(self, text, direction=-1):
+        """Search a text upward in history"""
+        index = self.historyindex - 1
+        while index >= 0:
+            if self.history[index].startswith(text):
+                self.setText(self.history[index])
+                self.setCursorPosition(len(text))
+                self.historyindex = index
+                return
+            index -= 1
+
+    def searchdown(self, text, direction=+1):
+        """Search a text downward in history"""
+        index = self.historyindex + 1
+        while index < len(self.history):
+            if self.history[index].startswith(text):
+                self.setText(self.history[index])
+                self.setCursorPosition(len(text))
+                self.historyindex = index
+                return
+            index += 1
 
     def printhistory(self):
         """Print the history to stdout"""
