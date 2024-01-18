@@ -37,7 +37,7 @@ from pyformex.formex import Formex
 from pyformex import colors
 from .drawable import Actor
 from .textext import FontTexture
-from .sanitize import saneLineWidth
+from .sanitize import saneFloat
 
 
 __all__ = ('BboxActor', 'Rectangle', 'Line', 'Lines', 'Grid2D', 'ColorLegend',
@@ -194,7 +194,7 @@ class ColorLegend(Actor):
             self.ngrid = ncolors
             if self.ngrid > 50:
                 self.ngrid = 0
-        self.linewidth = saneLineWidth(linewidth)
+        self.linewidth = saneFloat(linewidth)
         self.nlabel = int(nlabel)
         if self.nlabel < 0:
             if self.ngrid > 0:

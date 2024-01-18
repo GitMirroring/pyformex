@@ -841,86 +841,79 @@ def reportCamera():
 
 #################### camera ##################################
 
-def zoom_factor(factor=None):
-    if factor is None:
-        factor = pf.cfg['gui/zoomfactor']
-    return float(factor)
+def get_factor(factor):
+    if isinstance(factor, str):
+        factor = pf.cfg['gui/' + factor]
+    else:
+        factor = float(factor)
+    return factor
 
-def pan_factor(factor=None):
-    if factor is None:
-        factor = pf.cfg['gui/panfactor']
-    return float(factor)
-
-def rot_factor(factor=None):
-    if factor is None:
-        factor = pf.cfg['gui/rotfactor']
-    return float(factor)
-
-def zoomIn(factor=None):
-    pf.canvas.camera.zoomArea(1./zoom_factor(factor))
+# Digital zoom
+def zoomIn(factor='zoomfactor'):
+    pf.canvas.camera.zoomArea(1./get_factor(factor))
     pf.canvas.update()
-def zoomOut(factor=None):
-    pf.canvas.camera.zoomArea(zoom_factor(factor))
+def zoomOut(factor='zoomfactor'):
+    pf.canvas.camera.zoomArea(get_factor(factor))
     pf.canvas.update()
 
-def panRight(factor=None):
-    pf.canvas.camera.transArea(-pan_factor(factor), 0.)
+# Digital pan/tilt
+def panRight(factor='panfactor'):
+    pf.canvas.camera.transArea(-get_factor(factor), 0.)
     pf.canvas.update()
-def panLeft(factor=None):
-    pf.canvas.camera.transArea(pan_factor(factor), 0.)
-    pf.canvas.update()
-def panUp(factor=None):
-    pf.canvas.camera.transArea(0., -pan_factor(factor))
-    pf.canvas.update()
-def panDown(factor=None):
-    pf.canvas.camera.transArea(0., pan_factor(factor))
+def panLeft(factor='panfactor'):
+    pf.canvas.camera.transArea(get_factor(factor), 0.)
     pf.canvas.update()
 
-def rotRight(factor=None):
-    pf.canvas.camera.rotate(rot_factor(factor), 0, 1, 0)
+def panUp(factor='panfactor'):
+    pf.canvas.camera.transArea(0., -get_factor(factor))
     pf.canvas.update()
-def rotLeft(factor=None):
-    pf.canvas.camera.rotate(-rot_factor(factor), 0, 1, 0)
+def panDown(factor='panfactor'):
+    pf.canvas.camera.transArea(0., get_factor(factor))
     pf.canvas.update()
-def rotUp(factor=None):
-    pf.canvas.camera.rotate(-rot_factor(factor), 1, 0, 0)
+
+# Rotate around focus
+def rotRight(factor='rotfactor'):
+    pf.canvas.camera.rotate(get_factor(factor), 0, 1, 0)
     pf.canvas.update()
-def rotDown(factor=None):
-    pf.canvas.camera.rotate(rot_factor(factor), 1, 0, 0)
+def rotLeft(factor='rotfactor'):
+    pf.canvas.camera.rotate(-get_factor(factor), 0, 1, 0)
     pf.canvas.update()
-def twistLeft(factor=None):
-    pf.canvas.camera.rotate(rot_factor(factor), 0, 0, 1)
+
+def rotUp(factor='rotfactor'):
+    pf.canvas.camera.rotate(-get_factor(factor), 1, 0, 0)
     pf.canvas.update()
-def twistRight(factor=None):
-    pf.canvas.camera.rotate(-rot_factor(factor), 0, 0, 1)
+def rotDown(factor='rotfactor'):
+    pf.canvas.camera.rotate(get_factor(factor), 1, 0, 0)
     pf.canvas.update()
+
+def twistLeft(factor='rotfactor'):
+    pf.canvas.camera.rotate(get_factor(factor), 0, 0, 1)
+    pf.canvas.update()
+def twistRight(factor='rotfactor'):
+    pf.canvas.camera.rotate(-get_factor(factor), 0, 0, 1)
+    pf.canvas.update()
+
 def barrelRoll(n=36):
     d = 360./n
     t = 2./n
     for i in range(n):
         twistRight(d)
         sleep(t)
-def transLeft(factor=None):
-    val = pan_factor(factor) * pf.canvas.camera.dist
-    pf.canvas.camera.translate(-val, 0, 0, pf.cfg['draw/localaxes'])
+
+# Physical camera movements
+def dollyOut(factor='zoomfactor'):
+    pf.canvas.camera.dolly(get_factor(factor))
     pf.canvas.update()
-def transRight(factor=None):
-    val = pan_factor(factor) * pf.canvas.camera.dist
-    pf.canvas.camera.translate(+val, 0, 0, pf.cfg['draw/localaxes'])
+def dollyIn(factor='zoomfactor'):
+    pf.canvas.camera.dolly(1./get_factor(factor))
     pf.canvas.update()
-def transDown(factor=None):
-    val = pan_factor(factor) * pf.canvas.camera.dist
-    pf.canvas.camera.translate(0, -val, 0, pf.cfg['draw/localaxes'])
+
+def truck(right=0., up=0., out=0.):
+    """Move the camera in the direction of its axes"""
+    pf.canvas.camera.truck(right=right, up=up, out=out)
     pf.canvas.update()
-def transUp(factor=None):
-    val = pan_factor(factor) * pf.canvas.camera.dist
-    pf.canvas.camera.translate(0, +val, 0, pf.cfg['draw/localaxes'])
-    pf.canvas.update()
-def dollyIn(factor=None):
-    pf.canvas.camera.dolly(1./zoom_factor(factor))
-    pf.canvas.update()
-def dollyOut(factor=None):
-    pf.canvas.camera.dolly(zoom_factor(factor))
+def rotcam(angle, axis=0):
+    pf.canvas.camera.rotcam(angle, axis)
     pf.canvas.update()
 
 def lockCamera():
@@ -1310,12 +1303,6 @@ def multiWebGL(name=None, fn=None, title=None, description=None, keywords=None,
 
 
 ################################
-
-def setLocalAxes(mode=True):
-    pf.cfg['draw/localaxes'] = mode
-def setGlobalAxes(mode=True):
-    setLocalAxes(not mode)
-
 
 def resetGUI():
     """Reset the GUI to its default operating mode.

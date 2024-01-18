@@ -388,7 +388,11 @@ class CoordSys():
 
         Examples
         --------
-        >>> print(CoordSys().reverse(0,1))
+        >>> cs = CoordSys().reverse(0,1)
+        >>> cs
+        CoordSys(rot=[(-1.0, -0.0, -0.0), (-0.0, -1.0, -0.0), (0.0, 0.0, 1.0)],\
+            trl=(0.0, 0.0, 0.0))
+        >>> print(cs)
         CoordSys: trl=[0.  0.  0.]; rot=[[-1. -0. -0.]
                                          [-0. -1. -0.]
                                          [ 0.  0.  1.]]
@@ -397,6 +401,12 @@ class CoordSys():
         for axis in axes:
             self.rot[axis] *= -1.0
         return self
+
+
+    def __repr__(self):
+        """User friendly string representation"""
+        return (f"CoordSys(rot={[tuple(i) for i in self.rot]},"
+                f" trl={tuple(self.trl)})")
 
 
     def __str__(self):

@@ -1313,26 +1313,14 @@ class Actor(BaseActor):
             self.texmode = texmode
 
 
-    ## def setLineWidth(self, linewidth):
-    ##     """Set the linewidth of the Drawable."""
-    ##     self.linewidth = saneLineWidth(linewidth)
-
-
-    ## def setLineStipple(self, linestipple):
-    ##     """Set the linewidth of the Drawable."""
-    ##     self.linestipple = saneLineStipple(linestipple)
-
-
     def render(self, renderer):
         """Render the geometry of this object"""
-
-        ## if self.modified:
-        ##     print("LOAD GEOMACTOR uniforms")
-        ##     renderer.shader.loadUniforms(self)
-        ##     self.modified = False
-
         if self.invisible:
             return
+        # if self.modified:
+        #     print("LOAD GEOMACTOR uniforms")
+        #     renderer.shader.loadUniforms(self)
+        #     self.modified = False
         for obj in self.drawable:
             renderer.setDefaults()
             renderer.shader.loadUniforms(self)

@@ -115,7 +115,7 @@ def denormalize(x, w):
 
 
 def perspective_matrix(left, right, bottom, top, near, far):
-    """Create a perspective Projection matrix.
+    """Create a perspective projection matrix.
 
     """
     m = Matrix4()
@@ -131,7 +131,7 @@ def perspective_matrix(left, right, bottom, top, near, far):
 
 
 def orthogonal_matrix(left, right, bottom, top, near, far):
-    """Create an orthogonal Projection matrix.
+    """Create an orthogonal projection matrix.
 
     """
     m = Matrix4()
@@ -145,7 +145,7 @@ def orthogonal_matrix(left, right, bottom, top, near, far):
 
 
 def pick_matrix(x, y, w, h, viewport):
-    """Create a pick Projection matrix
+    """Create a pick projection matrix
 
     """
     m = Matrix4()
@@ -198,10 +198,10 @@ class Camera():
         matrix, rather than as three angles. Therefore we store the camera
         position and orientation as follows:
 
-        - `ctr`: `[ x,y,z ]` : the reference point of the camera:
+        - `focus`: `[ x,y,z ]` : the reference point of the camera:
           this is always a point on the viewing axis. Usually, it is set to
           the center of the scene you are looking at.
-        - `dist`: distance of the camera to the reference point.
+        - `dist`: distance of the camera to the focus point.
         - `rot`: a 3x3 rotation matrix, rotating the global coordinate system
           thus that the z-direction is oriented from center to camera.
 
@@ -241,7 +241,6 @@ class Camera():
     the camera distance.
 
 
-
     Properties:
 
     - `modelview`: Matrix4: the OpenGL Modelview transformation matrix
@@ -273,7 +272,7 @@ class Camera():
     # These functions do not change the image, only the part that is shown
     # to the user.
 
-    # When I implemented the *Area functions, I found that I found that the
+    # When I implemented the *Area functions, I found that the
     # digital zoom and pan is precisely what one wants in most cases.
     # I use zoom in/out mostly to enlarge the image or to fit more on the
     # viewport. And I pan usually to move (some part of) the image more
@@ -417,7 +416,7 @@ class Camera():
 
         """
         if not self.lockedview:
-            self._focus = at.checkArray(vector, (3,), 'f')
+            self._focus = Coords(at.checkArray(vector, (3,), 'f'))
             self.viewChanged = True
 
 
@@ -589,59 +588,132 @@ class Camera():
   Near/Far Clip: {self.near}, {self.far}
 """
 
+#################################
+## Camera movement ##
 
-    def dolly(self, val):
-        """Move the camera eye towards/away from the scene center.
+    def truck(self, right=0., up=0., out=0.):
+        """Translate the camera along one or more of its axes.
 
-        This has the effect of zooming. A value > 1 zooms out,
-        a value < 1 zooms in. The resulting enlargement of the view
-        will approximately be 1/val.
-        A zero value will move the camera to the center of the scene.
-        The front and back clipping planes may need adjustment after
-        a dolly operation.
+        Parameters
+        ----------
+        right: float
+            The distance to move the camera to the right
+        up: float
+            The distance to move the camera up
+        out: float
+            The distance to move the camera away from the focus point
+
+        Notes
+        -----
+        - Moving the camera has the effect of moving the scene in the opposite
+          direction on the screen.
+        - Moving the camera out has the effect of zooming out. A
+          negative out value will zoom in. If the camera distance from the
+          focus point would become negative, the move is ignored.
+
+        See also
+        --------
+        dolly: move the camera out but with a relative value
         """
         if not self.lockedview:
-            self.dist *= val
+            self.focus = Coords((right, up, 0.)).fromCS(self.coordsys())
+            self.dist += out
             self.viewChanged = True
 
 
-    # TODO: This is broken!
-    def pan(self, val, axis=0):
+    def dolly(self, factor):
+        """Move the camera eye away from (or closer to) the focus point.
+
+        Parameters
+        ----------
+        factor: float
+            A (positive) factor to be applied as multiplicator on the
+            camera distance. This has the effect of zooming. A value > 1
+            zooms out, a value < 1 zooms in.
+        The resulting enlargement of the view will approximately be 1/val.
+        A zero value will move the camera to the center of the scene.
+        The front and back clipping planes may need adjustment after
+        a dolly operation.
+
+        See also
+        --------
+        truck: move the camera over a fixed distance
+        """
+        if not self.lockedview:
+            self.dist *= factor
+            self.viewChanged = True
+
+
+    def rotcam(self, angle, axis=0):
         """Rotate the camera around axis through its eye.
 
         The camera is rotated around an axis through the eye point.
         For axes 0 and 1, this will move the focus, creating a panning
-        effect. The default axis is parallel to the y-axis, resulting in
-        horizontal panning. For vertical panning (axis=1) a convenience
-        alias tilt is created.
-        For axis = 2 the operation is equivalent to the rotate operation.
+        or tilting effect. For axis 2, it is equivalent to twist or
+        rotate around the camera viewing axis.
+
+        Parameters
+        ----------
+        angle: float
+            The angle in degrees over which to rotate.
+        axis: int
+            The axis around which to rotate: 0 for the right axis (tilt),
+            1 for the up axis (pan) and 2 for the out axis (twist).
+
+        See also
+        --------
+        rotate: rotate around axes through the focus point but parallel
+            to the camera axes
+
         """
         if not self.lockedview:
-            if axis==0 or axis ==1:
-                pos = self.eye
-                # eye -> spherical
-                self.eye[axis] = (self.eye[axis] + val) % 360
-                print(self.report())
-                self.focus = pos - self.eye.toCartesian()
-                print(self.report())
-            elif axis==2:
-                print(self.report())
-                self.twist = (self.twist + val) % 360
-            self.viewChanged = True
+            args = [0., 0., 0.]
+            args[axis] = 1.
+            eye = self.eye
+            self.rotate(angle, *args)
+            self.focus += eye - self.eye
 
 
-    # TODO: THis depends on the broken pan!
-    def tilt(self, val):
-        """Rotate the camera up/down around its own horizontal axis.
+    def pan(self, angle):
+        """Rotate the camera around its  vertical axis.
 
-        The camera is rotated around and perpendicular to the plane of the
-        y-axis and the viewing axis. This has the effect of a vertical pan.
-        A positive value tilts the camera up, shifting the scene down.
-        The value is specified in degrees.
+        Parameters
+        ----------
+        angle: float
+            The angle in degrees over which to turn the camera.
+            A positive value rotates the camera to the left, shifting
+            the image to the right.
         """
-        if not self.lockedview:
-            self.pan(val, 1)
-            self.viewChanged = True
+        self.rotcam(angle, 1)
+
+
+    def tilt(self, angle):
+        """Rotate the camera up/down around its horizontal axis.
+
+        This has the effect of a vertical pan.
+
+        Parameters
+        ----------
+        angle: float
+            The angle in degrees over which to turn the camera.
+            A positive value tilts the camera up, shifting the scene down.
+        """
+        self.rotcam(angle, 0)
+
+
+    def twist(self, angle):
+        """Rotate the camera around its viewing axis.
+
+        This has the effect of a twist.
+
+        Parameters
+        ----------
+        angle: float
+            The angle in degrees over which to turn the camera.
+            A positive value twists the camera anti-clockwise, turning
+            the image clockwise.
+        """
+        self.rotcam(angle, 2)
 
 
     def move(self, dx, dy, dz):
@@ -651,39 +723,11 @@ class Camera():
         vector. This has the effect of moving the scene in opposite direction.
         """
         if not self.lockedview:
-            # x, y, z = self.ctr
-            print(f"MOVING CAMERA OVER {dx}, {dy}, {dz}")
             self.focus += [dx, dy, dz]
             self.viewChanged = True
 
-    # def truck(self,dx,dy,dz):
-    #     """Move the camera translation vector in local coordinates.
-
-    #     This has the effect of moving the scene in opposite direction.
-    #     Positive coordinates mean:
-
-    #     - first  coordinate : truck right,
-    #     - second coordinate : pedestal up,
-    #     - third  coordinate : dolly out.
-    #     """
-    #     #pos = self.eye
-    #     ang = self.getAngles()
-    #     tr = [dx,dy,dz]
-    #     for i in [1,0,2]:
-    #         r = rotationMatrix(i,ang[i])
-    #         tr = multiply(tr, r)
-    #     self.move(*tr)
-    #     self.viewChanged = True
-
-
-    # TODO
-    def translate(self, vx, vy, vz, local=True):
-        if not self.lockedview:
-            print(f"TRANSLATE CAMERA OVER {vx}, {vy}, {vz}")
-            if local:
-                vx, vy, vz = self.toWorld([vx, vy, vz])
-            self.move(-vx, -vy, -vz)
-
+#################################
+## Change lens settings ##
 
     def setLens(self, fovy=None, aspect=None):
         """Set the field of view of the camera.
@@ -831,6 +875,27 @@ class Camera():
 ##  Operations on modelview matrix  ##
 
 
+    def frustum(self):
+        """Return the frustum of the camera
+
+        The frustum is the volume that is visible by the OpenGL camera.
+
+        Returns
+        -------
+        tuple:
+            A tuple of six floats (left, right, bottom, top, near far)
+            defining the border planes of the frustum captured by camera.
+        """
+        fv = at.tand(self.fovy*0.5)
+        if self._perspective:
+            fv *= self.near
+        else:
+            fv *= self.dist
+        fh = fv * self.aspect
+        x0, x1 = 2*self.area - 1.0
+        return (fh*x0[0], fh*x1[0], fv*x0[1], fv*x1[1], self.near, self.far)
+
+
     def setProjection(self):
         """Set the projection matrix.
 
@@ -849,14 +914,7 @@ class Camera():
         if self.lockedlens:
             return
 
-        fv = at.tand(self.fovy*0.5)
-        if self._perspective:
-            fv *= self.near
-        else:
-            fv *= self.dist
-        fh = fv * self.aspect
-        x0, x1 = 2*self.area - 1.0
-        frustum = (fh*x0[0], fh*x1[0], fv*x0[1], fv*x1[1], self.near, self.far)
+        frustum = self.frustum()
         if self._perspective:
             func = perspective_matrix
         else:
@@ -971,7 +1029,7 @@ class Camera():
 
 
     def rotate(self, val, vx, vy, vz):
-        """Rotate the camera around current camera axes."""
+        """Rotate the camera around current camera axes through focus"""
         if not self.lockedview:
             rot = self._modelview.rot
             m = Matrix4()
@@ -1070,7 +1128,7 @@ class Camera():
         here in an optimized way.
         """
         x = at.checkArray(x, (3,), 'f') + [0., 0., self.dist]
-        return x @ self.rot.T + self.focus
+        return Coords(x @ self.rot.T + self.focus)
 
 
 #################################################################

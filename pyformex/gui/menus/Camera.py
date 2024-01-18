@@ -27,10 +27,7 @@
 """Camera handling menu.
 
 """
-# from pyformex.gui.draw import setLocalAxes, setGlobalAxes
-# from pyformex.gui.toolbar import setProjection, setPerspective
 from pyformex.gui.guifunc import viewport_func
-# from pyformex.plugins.cameratools import showCameraTool
 
 
 def getfunc(name):
@@ -52,8 +49,6 @@ def cameraAction(action):
 
 
 MenuData = ('Camera', [
-    ('LocalAxes', 'setLocalAxes'),
-    ('GlobalAxes', 'setGlobalAxes'),
     ('Projection', 'setProjection'),
     ('Perspective', 'setPerspective'),
     ('Zoom Rectangle', 'zoomRectangle'),

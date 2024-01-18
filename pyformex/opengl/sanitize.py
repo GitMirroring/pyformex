@@ -32,7 +32,7 @@ rendering attributes in a simple, user-friendly, sometimes even sloppy way.
 This module contains some functions to sanitize the user input into the more
 strict attributes required by the OpenGl rendering engine.
 
-These functions are generally not intended for direct used by the user, but
+These functions are generally not intended for direct use by the user, but
 for use in the opengl rendering functions.
 """
 import numpy as np
@@ -53,9 +53,6 @@ def saneFloat(value):
     except Exception:
         value = None
     return value
-
-
-saneLineWidth = saneFloat
 
 
 def saneLineStipple(stipple):

@@ -431,19 +431,18 @@ class Coords(np.ndarray):
     ################ end property methods ##########
 
 
-    # def __repr__(self):
-    #     """String representation of a Coords
+    def __repr__(self):
+        """String representation of a Coords
 
-    #     Examples
-    #     --------
-    #     >>> Coords([1.0,2.0,3.0])
-    #     Coords([1., 2., 3.])
-
-    #     """
-    #     res = np.ndarray.__repr__(self)
-    #     if self.dtype == at.Float:
-    #         res = res.replace(', dtype=float32','')
-    #     return res
+        Examples
+        --------
+        >>> Coords([1.0,2.0,3.0])
+        Coords([1., 2., 3.])
+        """
+        res = np.ndarray.__repr__(self)
+        if self.dtype == at.Float:
+            res = res.replace(', dtype=float32','')
+        return res
 
 
     def fprint(self, fmt="%10.3e %10.3e %10.3e"):
@@ -457,7 +456,7 @@ class Coords(np.ndarray):
         fmt: string
             Format to be used to print a single point.
             The supplied format should contain exactly 3 formatting
-            sequences, ome for each of the three coordinates.
+            sequences, one for each of the three coordinates.
 
         Examples
         --------
@@ -2710,7 +2709,7 @@ class Coords(np.ndarray):
         pyFormex versions. The default value of `dist` makes it work like
         `bump2`. Specifyin a single axis for `dist` makes it work like `bump1`.
 
-        See also examples BaumKuchen, Circle, Clip, Novation
+        See also examples Baumkuchen, Circle, Clip, Novation
 
         Examples
         --------
