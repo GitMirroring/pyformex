@@ -214,7 +214,8 @@ if installtype == 'R':
 
 ########## special global flags ##############
 
-# Are we running doctests?
+# Are we running tests?
+pytest = 'pytest' in sys.modules
 doctest = False
 # Are we importing from Sphinx doc generator?
 sphinx = 'sphinx' in sys.modules
@@ -242,7 +243,7 @@ if installtype == 'G':
         return P.returncode, out, err
 
     # Clean the source tree
-    source_clean = pyformexdir / 'source_clean'
+    source_clean = pyformexdir.parent / 'source_clean'
     if source_clean.exists():
         try:
             suffix = importlib.machinery.EXTENSION_SUFFIXES[0]
