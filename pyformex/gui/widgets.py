@@ -2614,11 +2614,7 @@ class Dialog(QtWidgets.QDialog):
         # Create the InputItem
         itemtype = item['itemtype']  # Make sure we have the final value
         if itemtype == 'list':
-            utils.warn("""..
-
-- itemtype='list' is deprecated and has been replaced with itemtype='select'
-- the old itemtype='select' widget is now obtained with itemtype='combo'
-""")
+            utils.warn('warn_widget_itemtype')
             itemtype = 'select'
         i = InputItems[itemtype] if itemtype in InputItems else InputString
         field = i(**item)

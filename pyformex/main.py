@@ -172,24 +172,29 @@ You can specify one with the --tmpdir option of the pyformex command.
 """)
 
 
-def _sanitize_warnings_filters(c):
+def _sanitize_warnings_filters(filters):
     """Sanitize the 'warnings/filters' setting.
 
-    The setting should be a set (to avoid doubles) and not contain
-    DeprecationWarnings.
+    The setting should be a set (to avoid doubles), have tuples of length 4,
+    not contain 'D' categories and category should be 'P' for pyFormex
+    messages.
+
     Returns the corrected setting, possibly None.
     """
-    if isinstance(c, set):
-        # Accept as is
-        pass
-    elif isinstance(c, list):
-        # Remove the obsolete filters
-        c = set(f for f in c if isinstance(f, tuple) and
-                not (len(f) > 2 and f[2] == 'D'))
-    else:
-        # Remove the setting
-        c = None
-    return c
+    from .messages import _messages
+    if not isinstance(filters, (set, list)):
+        return None
+    okfilters = set()
+    for f in filters:
+        if isinstance(f, tuple) and len(f) == 4 and f[2] != 'D':
+            message, module, c, a = f
+            message = message.rstrip('$')
+            if message in _messages:
+                c = 'P'
+            okfilters.add((message, module, c, a))
+    if pf.debugon(pf.DEBUG.WARNING):
+        print("Sanitized warnings filters configuration:", okfilters)
+    return okfilters
 
 
 def _sanitize_config(cfg):    # noqa: C901
@@ -325,39 +330,6 @@ def savePreferences():
     return res == "Saved"
 
 
-def activateWarningFilters():
-    """Activate the warning filters
-
-    First time activation of the warning filters and customized
-    warning formatting.
-    """
-    from pyformex import utils
-    utils.resetWarningFilters()
-
-    def _format_warning(message, category, filename, lineno, line=None):
-        """Replace the default warnings.formatwarning
-
-        This allows the warnings being called using a simple mnemonic
-        string. The full message is then found from the message module.
-        """
-        from pyformex import messages
-        message = messages.getMessage(message)
-        message = f"""..
-
-pyFormex Warning
-================
-{message}
-
-{category.__name__} called from: {filename} line: {lineno}
-"""
-        if line:
-            message += f"{line}\n"
-        return message
-
-    if pf.cfg['warnings/nice']:
-        warnings.formatwarning = _format_warning
-
-
 def override_config(option, setting, delete=True):
     """Override a config setting with a command line option
 
@@ -383,6 +355,17 @@ def override_config(option, setting, delete=True):
         pf.cfg[setting] = value
     if delete:
         delattr(pf.options, option)  # avoid abuse
+
+
+def split_args(args):
+    opts = [a for a in args if a.startswith('-')]
+    args = [a for a in args if a not in opts]
+    extended = '-a' in opts
+    if extended:
+        opts.remove('-a')
+    return opts, args, extended
+
+
 
 ###########################  main  ################################
 
@@ -515,24 +498,20 @@ def run(args=[]):  # noqa: C901
     ## Load the user configuration ##
     loadUserConfig()
 
+    # When we get here, we only have loaded: pyformex, pyformex.config,
+    #   pyformex.main, pyformex.mydict, pyformex.options, pyformex.path
+    from pyformex import utils
+
     ## Process special options which do not start pyFormex
     ## but depend on the user configuration
     if pf.options.search or pf.options.listfiles:
-        from pyformex.utils import sourceFiles
-        args = pf.options.args
-        extended = False
-        if len(args) > 0:
-            opts = [a for a in args if a.startswith('-')]
-            args = [a for a in args if a not in opts]
-            if '-a' in opts:
-                opts.remove('-a')
-                extended = True
+        opts, args, extended = split_args(pf.options.args)
         if pf.options.search:
             search = args.pop(0)
         if len(args) > 0:
             files = args
         else:
-            files = sourceFiles(relative=True, extended=extended)
+            files = utils.sourceFiles(relative=True, extended=extended)
         if pf.options.listfiles:
             print('\n'.join(files))
         else:
@@ -548,7 +527,7 @@ def run(args=[]):  # noqa: C901
     ## If we get here, we want to start pyFormex
     ## Process options that override the config ##
 
-    from pyformex import software, utils
+    from pyformex import software
 
     # Config settings that are overridden by the matching option
     for option, setting in (
@@ -578,7 +557,9 @@ def run(args=[]):  # noqa: C901
     from pyformex import lib  # noqa: F401
 
     ## Activate the warning filters
-    activateWarningFilters()
+    utils.resetWarningFilters()
+    if pf.cfg['warnings/nice']:
+        warnings.formatwarning = utils.format_warning
 
     # Make sure pf.PF is a Project
     from pyformex.project import Project

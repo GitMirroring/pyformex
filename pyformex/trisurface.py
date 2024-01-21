@@ -1381,7 +1381,7 @@ class TriSurface(Mesh):
         return at.length(edg[:, 1]-edg[:, 0])
 
 
-    @utils.warning("trisurface_edgeangles")
+    @utils.warning('trisurface_edgeangles')
     def edgeAngles(self, return_mask=False):
         """Return the signed angles over all edges.
 
@@ -2513,8 +2513,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
             orientable.
         """
         if 'outwards' in kargs:
-            utils.warn("The 'outward' parameter of TriSurface.fixNormals"
-                       " has been renamed to 'outwards'.")
+            utils.warn('depr_trisurface_fixnormals')  # 2024-01
             outward = kargs.pop('outwards')
         if self.nelems() == 0:
             # Allow for empty surfaces
@@ -2526,7 +2525,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         if not stype[0]:
             raise ValueError("The surface is not a manifold")
         if method is None:
-            utils.warn("fixnormals_default", uplevel=1)
+            utils.warn("warn_fixnormals_default", uplevel=1)
             method = 'internal'
         if method == 'admesh':
             S = self.fixNormals_admesh()

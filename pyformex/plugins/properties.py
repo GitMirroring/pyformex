@@ -609,8 +609,7 @@ class PropertyDB():
         if tag is not None:
             d.tag = str(tag)
         if name is None and 'setname' in kargs:
-            # allow for backward compatibility
-            pf.utils.warn("warn_properties_setname")
+            # for backward compatibility
             name = kargs['setname']
         if name is None and isinstance(set, str):
             ### convenience to allow set='name' as alias for name='name'

@@ -865,7 +865,7 @@ def growCollection(K, **kargs):
             if hasattr(o, 'growSelection'):
                 K[k] = o.growSelection(K[k], **kargs)
             else:
-                utils.warn(f"Can not grow selection on type {type(o)}")
+                pf.warning(f"Can not grow selection on type {type(o)}")
 
 
 def partitionCollection(K):

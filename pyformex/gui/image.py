@@ -547,7 +547,7 @@ def save_window(filename, format, quality=-1, windowname=None, crop=None):
     pf.app.processEvents()
     # Deprecated value 'canvas'
     if crop == 'canvas':
-        utils.warn("crop='canvas' is deprecated. Use crop='all' instead")
+        utils.warn('depr_saveimage')
         crop = 'all'
     if crop in ['all', 'vp']:
         windowname = pf.GUI.windowTitle()

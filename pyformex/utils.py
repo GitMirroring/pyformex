@@ -89,7 +89,7 @@ import tempfile
 import random
 import types
 import warnings
-from functools import wraps
+import functools
 
 import pyformex as pf
 from pyformex import process
@@ -175,7 +175,7 @@ def memoize(func):
     >>> print(c._memory)
     {'random_ints': [...]}
     """
-    @wraps(func)
+    @functools.wraps(func)
     def wrapper(self, *args, **kargs):
         key = func.__name__
         if args:
@@ -195,6 +195,54 @@ def memoize(func):
 
 
 ######### WARNINGS ##############
+
+class PyformexWarning(UserWarning):
+    name = 'pyFormex Warning'
+class PyformexRuntimeWarning(UserWarning):
+    name = 'pyFormex Runtime Warning'
+
+
+def format_warning(message, category, filename, lineno, line=None):
+    """Format a warning message.
+
+    This acts as a replacement for :func:`warnings.formatwarning.
+    Its parameters have the same meaning, with the special cases
+    mentioned below.
+
+    Parameters
+    ----------
+    message: str
+        The message to be shown. If ``category`` is PyformexWarning,
+        the message is a simple mnemonic string and is looked up
+        with :func:`messages.getMessage` to get the complete message.
+        If the resulting message does not start with '..', it is
+        decorated to create an ReST format message with a proper header.
+
+    string. The full message is then found from the message module.
+
+    Examples
+    --------
+    >>> print(format_warning('test_message', PyformexWarning, 'unknown', 33))
+    ..
+    <BLANKLINE>
+    pyFormex Warning
+    ----------------
+    This is a warning shown to the user
+    <BLANKLINE>
+    pyFormex Warning called from: unknown, line: 33
+    <BLANKLINE>
+    """
+    from pyformex import messages
+    if issubclass(category, PyformexWarning):
+        message = messages.getMessage(message)
+    name = getattr(category, 'name', category.__name__)
+    message += f"\n\n{name} called from: {filename}, line: {lineno}\n"
+    if line:
+        message += f"{line}\n"
+    if not message.startswith('..'):
+        message = forceReST(name) + '\n' + message
+    return message
+
 
 def rev_lookup(dictionary, value, default=None):
     """Reverse lookup in a dict
@@ -229,7 +277,13 @@ def warningCategory(category):
     (alias, category).
     Invalid values return the default category ('W', Warning).
     """
-    _warn_category = {'W': Warning, 'U': UserWarning, 'F': FutureWarning}
+    _warn_category = {
+        'P': PyformexWarning,
+        'R': PyformexRuntimeWarning,
+        'W': Warning,
+        'U': UserWarning,
+        'F': FutureWarning,
+    }
     if category in _warn_category:
         alias = category
     else:
@@ -244,8 +298,13 @@ def warningAction(action):
     (alias, action).
     Invalid values return the default action ('i', 'ignore').
     """
-    _warn_action = {'d': 'default', 'i': 'ignore', 'a': 'always',
-                    'o': 'once', 'e': 'error'}
+    _warn_action = {
+        'd': 'default',
+        'i': 'ignore',
+        'a': 'always',
+        'o': 'once',
+        'e': 'error',
+    }
     if action in _warn_action:
         alias = action
     else:
@@ -253,7 +312,7 @@ def warningAction(action):
     return alias, _warn_action[alias]
 
 
-def filterWarning(message, module='', category='U', action='i', save=False):
+def filterWarning(message, module='', category='P', action='i', save=False):
     """Add a warning message to the warnings filter.
 
     category can be a Warning subclass or a key in the _warn_category dict
@@ -262,29 +321,23 @@ def filterWarning(message, module='', category='U', action='i', save=False):
     sessions.
     """
     message = str(message)
+    c, category = warningCategory(category)
+    a, action = warningAction(action)
+    if save:
+        filters = pf.prefcfg['warnings/filters']
+        filters.add((message, '', c, a))
+        if pf.debugon(pf.DEBUG.WARNING):
+            print("Saved warnings filters:", pf.prefcfg['warnings/filters'])
+    if pf.debugon(pf.DEBUG.WARNING):
+        print(f"Add warnings filter: {action} {category.__name__} '{message}' "
+              f"from module '{module}'")
     if message.isidentifier() or len(message) < 40:
         # Avoid short messages hiding longer ones starting with
         # the same string. This is because Python filters test whether
         # the message starts with the given re.
-        message = message + '$'
-    c, category = warningCategory(category)
-    a, action = warningAction(action)
-    if pf.debugon(pf.DEBUG.WARNING):
-        print(f"Warning filter: {action} {category.__name__} '{message}' "
-              f"from module '{module}'")
+        message += '$'
     warnings.filterwarnings(action, message, category, module)
 
-    if save:
-        filters = pf.prefcfg['warnings/filters']
-        newfilter = (message, '', c)
-        if action != 'i':
-            newfilter = (*newfilter, a)
-        filters.add(newfilter)
-        if pf.debugon(pf.DEBUG.WARNING):
-            print("Saved warning filters:", pf.prefcfg['warnings/filters'])
-
-
-_saved_warnings = None
 
 def resetWarningFilters():
     """Reset the warning filters
@@ -295,7 +348,7 @@ def resetWarningFilters():
     if pf.cfg['warnings/reset']:
         warnings.resetwarnings()
     if pf.debugon(pf.DEBUG.WARNING):
-        print("Current warning filters:", pf.cfg['warnings/filters'])
+        print("Configured warning filters:", pf.cfg['warnings/filters'])
     # We always add the refcfg filters, to avoid having to store them
     a = set(pf.prefcfg['warnings/filters'])
     b = set(pf.refcfg['warnings/filters'])
@@ -307,10 +360,16 @@ def resetWarningFilters():
                 print("Error while processing warning filter:", w)
 
 
-def warn(message, level=UserWarning, stacklevel=2, uplevel=0, data=None):
+def warn(message, level=PyformexWarning, stacklevel=2, uplevel=0, replace=[]):
+    """Create a warning through Python's warnings system.
+
+    Examples
+    --------
+    >>> warn('test_message')
+    """
     if not pf.pytest:
         from pyformex import messages
-        messages._message_data = data
+        messages._message_replace = replace
         warnings.warn(message, level, stacklevel+uplevel)
 
 
@@ -322,15 +381,12 @@ def warning(message, level=UserWarning, stacklevel=3):
     the first time in a session.
     An option is provided to switch off this warning in future sessions.
 
-    Decorating a function is done as follows::
+    This can be used as follows::
 
-      @utils.warning('This is the message shown to the user')
-      def function(args):
-          ...
-
+        @utils.warning('test_message')
+        def func():
+            ...
     """
-    import functools
-
     def decorator(func):
         def wrapper(*_args, **_kargs):
             warn(message, level=level, stacklevel=stacklevel)
@@ -345,17 +401,6 @@ def warning(message, level=UserWarning, stacklevel=3):
     return decorator
 
 
-deprecated = warning
-
-
-def deprecated_in_future(message, stacklevel=4):
-    """Decorator to warn that a function may be deprecated in future.
-
-    This is like :func:`warning`, but the level is set to FutureWarning.
-    """
-    return warning(message, level=FutureWarning, stacklevel=stacklevel)
-
-
 def deprecated_by(old, new, stacklevel=4):
     """Decorator to deprecate a function by another one.
 
@@ -365,8 +410,23 @@ def deprecated_by(old, new, stacklevel=4):
 
     See also: :func:`deprecated`.
     """
-    return deprecated(f"{old} is deprecated: use {new} instead",
-                      stacklevel=stacklevel)
+    return warning(f"{old} is deprecated: use {new} instead",
+                   stacklevel=stacklevel)
+
+
+def deprecated_func(replace):
+
+    def decorator(func):
+        def wrapper(*_args, **_kargs):
+            message = f"{func.__name__} is deprecated. Use {replace} instead."
+            level = UserWarning
+            warn(message, level=level, stacklevel=3)
+            filterWarning(message, category=level)
+            return func(*_args, **_kargs)
+        functools.update_wrapper(wrapper, func)
+        return wrapper
+
+    return decorator
 
 
 ##########################################################################
@@ -1347,7 +1407,7 @@ def convertText(text, format=''):
     return text, format
 
 
-def forceReST(text, underline=False):
+def forceReST(text, underline=True):
     """Convert a text string to have it recognized as reStructuredText.
 
     Parameters
@@ -1356,7 +1416,7 @@ def forceReST(text, underline=False):
         A multiline string with some text that is formated as
         reStructuredText.
     underline: bool
-        If True, the first line of the text will be underlined to make
+        If True (default), the first line of the text will be underlined to make
         it a header in the reStructuredText.
 
     Returns
@@ -1410,6 +1470,35 @@ def underlineHeader(s, c='-'):
     if i < 0:
         i = len(s)
     return s[:i] + '\n' + c*i + s[i:]
+
+
+# def force_rest(text):
+#     """Force a text to ReST format.
+
+#     This adds a ReST marker in front of the text
+
+#     Examples
+#     --------
+#     >>> force_rest('Some text')
+#     '..\n\nSome text'
+#     """
+#     return "..\n\n" + text
+
+
+# def underline(s, c='-'):
+#     """Underline a string
+
+#     The string is intended not to contain newlines.
+#     Returns a twoline string.
+
+#     Examples
+#     --------
+#     >>> print(underline("Hello World"))
+#     Hello World
+#     -----------
+#     <BLANKLINE>
+#     """
+#     return f"{s}\n{c*len(s)}\n"
 
 
 def sameLength(lines, length=-1, adjust='l'):
@@ -1999,7 +2088,7 @@ def totalMemSize(o, handlers={}, verbose=False):
 
     Adapted from http://code.activestate.com/recipes/577504/
     """
-    from sys import getsizeof, stderr
+    import sys
     from itertools import chain
     from collections import deque
     try:
@@ -2020,16 +2109,16 @@ def totalMemSize(o, handlers={}, verbose=False):
     }
     all_handlers.update(handlers)     # user handlers take precedence
     seen = set()                      # track which object id's have already been seen
-    default_size = getsizeof(0)       # estimate sizeof object without __sizeof__
+    default_size = sys.getsizeof(0)       # estimate sizeof object without __sizeof__
 
     def sizeof(o):
         if id(o) in seen:       # do not double count the same object
             return 0
         seen.add(id(o))
-        s = getsizeof(o, default_size)
+        s = sys.getsizeof(o, default_size)
 
         if verbose:
-            print(s, type(o), repr(o), file=stderr)
+            print(s, type(o), repr(o), file=sys.stderr)
 
         for typ in all_handlers:
             if isinstance(o, typ):

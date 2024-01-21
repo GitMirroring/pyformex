@@ -936,8 +936,6 @@ class Coords(np.ndarray):
 
     # Inertia
 
-
-    @utils.warning("warn_inertia_changed")
     def inertia(self, mass=None):
         """Return inertia related quantities of the :class:`Coords`.
 

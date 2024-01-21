@@ -2151,7 +2151,6 @@ def writeSection(fil, prop):
 
     prop is an element property record with a section and eltype attribute
     """
-    utils.warn('warn_fe_abq_write_section')
     if pf.verbosity(2):
         print("WRITE SECTION", prop)
     setname = esetName(prop)
@@ -2679,13 +2678,11 @@ class Output(Dict):
       <BLANKLINE>
 
     """
-
     def __init__(self, kind='', vars='PRESELECT', set=None, typeset=None,
                  type='FIELD', options='', extra='', variable=None, keys=None,
                  *args, **kargs):
         """ Create a new output request."""
         if keys is not None or variable is not None:
-            utils.warn('warn_Output_changed')
             if keys is not None:
                 vars = keys
             if variable is not None:

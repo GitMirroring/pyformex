@@ -533,9 +533,7 @@ def askFilename(*args, mode='file', **kargs):
         return res['filename']
 
 
-@utils.deprecated(
-    "The use of askNewFilename is deprecated. Use askFilename instead."
-    " It will allow to pick existing as well as creating new files.")
+@utils.warning('depr_asknewfilename')  # 2024-01
 def askNewFilename(*args, **kargs):
     return askFilename(*args, **kargs)
 
@@ -2272,7 +2270,6 @@ def drawImage(image, w=0, h=0, x=-1, y=-1, color='white', ontop=False):
     The :func:`bgcolor` function can be used to draw an image that completely
     fills the background.
     """
-    utils.warn("warn_drawImage_changed")
     from pyformex.plugins.imagearray import qimage2numpy
     from pyformex.opengl.decors import Rectangle
 
@@ -2430,7 +2427,7 @@ def view(v, wait=True):
     if v != 'last':
         angles, orient = views.getAngles(v)
         if not angles:
-            utils.warn(f"A view named '{v}' has not been created yet")
+            pf.warning(f"A view named '{v}' has not been created yet")
             return
         pf.canvas.setCamera(None, angles, orient)
     setView(v)

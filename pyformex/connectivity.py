@@ -676,7 +676,7 @@ class Connectivity(np.ndarray):
         Varray([])
         """
         if expand is None:
-            utils.warn("warn_Connectivity_inverse", uplevel=1)
+            utils.warn('warn_Connectivity_inverse', uplevel=1)
             expand = False
 
         if self.inv is None or self.flags.writeable:
@@ -1783,12 +1783,9 @@ def _elem_adj_multi(inv, els, nproc=-1):
 ######################################
 # Deprecated
 
-
-@utils.deprecated("depr_connectedLineElems")
 def connectedLineElems(elems, *args, **kargs):
     raise NotImplementedError(
         "connectedLineElems has been removed. "
         "You should use Connectivity.chained or Connectivity.chain instead.")
-
 
 # End

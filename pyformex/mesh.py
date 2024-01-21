@@ -413,13 +413,13 @@ class Mesh(Geometry):
             raise e
 
 
-    @utils.deprecated('mesh_eltype')  # 2021-12
+    @utils.warning('warn_mesh_eltype')  # 2021-12
     def setEltype(self, eltype=None):
         """Set the eltype of the Mesh."""
         self.eltype = eltype
         return self
 
-    @utils.deprecated('mesh_eltype')  # 2021-12
+    @utils.warning('warn_mesh_eltype')  # 2021-12
     def elType(self):
         """Return the element type of the Mesh."""
         return self.elems.eltype
@@ -1104,19 +1104,19 @@ class Mesh(Geometry):
         return self.elems.insertLevel(3)[1]
 
 
-    @utils.deprecated('depr_mesh_getedges')
+    @utils.warning('depr_mesh_getedges')
     def getElemEdges(self):
         return self.elem_edges
 
-    @utils.deprecated('depr_mesh_getedges')
+    @utils.warning('depr_mesh_getedges')
     def getEdges(self):
         return self.edges
 
-    @utils.deprecated('depr_mesh_getedges')
+    @utils.warning('depr_mesh_getedges')
     def getFaces(self):
         return self.faces
 
-    @utils.deprecated('depr_mesh_getedges')
+    @utils.warning('depr_mesh_getedges')
     def getCells(self):
         return self.cells
 
@@ -1388,7 +1388,6 @@ class Mesh(Geometry):
         return self.cselect(brd)
 
 
-    @utils.warning("mesh_connectedTo")
     def connectedTo(self, entities, level=0):
         # TODO: the level parameter here seems useless: how does one know
         # the indices of the lower level entities??
@@ -1802,8 +1801,6 @@ class Mesh(Geometry):
     #       with storing conn and econn
     #
 
-
-    # @utils.warn("Mesh.nodeConnections now returns a Varray")
     def nodeConnections(self):
         """Find and store the elems connected to nodes.
 
@@ -2312,7 +2309,6 @@ class Mesh(Geometry):
         """
         if reverse is None:
             reverse = True
-            utils.warn("warn_mesh_reflect")
 
         M = Geometry.reflect(self, dir=dir, pos=pos)
         if reverse:
@@ -2712,7 +2708,7 @@ class Mesh(Geometry):
         return M
 
 
-    @utils.warning('mesh_reduce_degenerate')
+    @utils.warning('warn_mesh_reduce_degenerate')
     def reduceDegenerate(self, *arg, **kargs):
         return self.splitDegenerate(**kargs)
 
@@ -4036,8 +4032,7 @@ class Mesh(Geometry):
 
         if kargs:
             # Probably using old API?
-            utils.warn("The Mesh.smooth and TrisSurface.smooth methods have"
-                       " changed. Consult the docs for the new API")
+            utils.warn('warn_mesh_smooth')
 
         if mu is None:
             k = 0.1

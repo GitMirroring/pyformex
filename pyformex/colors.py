@@ -940,31 +940,17 @@ def _create_color_files():
     _dump_webcolors(colors, _color_file('xkcd'), url)
 
 
+# TODO: can we remove some of these?
+PF_colors = colorset('pf')
+palette = Color.palette
+grey = Color.grey
+globals().update(colorset('pf'))
+
 ############################
 ## deprecated functions ##
 
-def deprecated():
-    import functools
-
-    def decorator(func):
-        def wrapper(*_args, **_kargs):
-            message = (func.__name__ +
-                       " is deprecated. Please use Color instead.")
-            level = UserWarning
-            utils.warn(message, level=level, stacklevel=3)
-            utils.filterWarning(message, category=level)
-            return func(*_args, **_kargs)
-        functools.update_wrapper(wrapper, func)
-        return wrapper
-
-    return decorator
-
-
-PF_colors = colorset('pf')
-X11_colors = colorset('x11')
-palette = Color.palette
-grey = Color.grey
-globals().update(PF_colors)
+import functools
+deprecated = functools.partial(utils.deprecated_func, replace='Color')
 
 @deprecated()
 def GLcolor(color):

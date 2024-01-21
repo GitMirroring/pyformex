@@ -75,7 +75,7 @@ def run():
     draw(B, color='blue', bbox=bb)
     cam = pf.canvas.camera
     while True:
-        method = ask("Pan method?", ['Cancel', 'Digital', 'Truck', 'Pan'])
+        method = ask("Pan method?", ['Digital', 'Truck', 'Pan', 'Cancel'])
         nsteps = 200
         if method == 'Digital':
             printc("Digital: move the camera image over the viewport", color='darkgreen')

@@ -376,8 +376,7 @@ def exportDxf(filename, coll):
         elif isinstance(ent, curve.PolyLine):
             dxf.polyline(ent.coords)
         else:
-            utils.warn('warn_dxf_export', data=type(ent))
-
+            pf.warning(f"{type(ent)} objects can not yet be exported to DXF file")
     dxf.endSection()
     dxf.close()
 

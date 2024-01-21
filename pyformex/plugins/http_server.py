@@ -151,7 +151,7 @@ class HttpServer:
                          wait=False)
             print(f"HttpServer on port {self.port} showing url {url}")
         else:
-            utils.warn("The HttpServer has stopped")
+            pf.warning("The HttpServer has stopped")
 
 
 def get_free_socket():

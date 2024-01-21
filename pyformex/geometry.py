@@ -958,7 +958,6 @@ class Geometry(ABC):
         clip: Like select, but with compact=True as default.
 
         """
-        utils.warn("warn_select_changed")
         return self._select(sel, compact=compact)
 
 
@@ -995,7 +994,6 @@ class Geometry(ABC):
         cclip: Like cselect, but with compact=True as default.
 
         """
-        utils.warn("warn_select_changed")
         return self._select(at.complement(sel, self.nelems()), compact=compact)
 
 

@@ -925,8 +925,8 @@ def listFonts(pattern='', include=None, exclude=None):
     cmd += " | sort"
     P = utils.system(cmd, shell=True)
     if P.returncode:
-        utils.warning("fc-list could not find your font files.\n"
-                      "Maybe you do not have fontconfig installed?")
+        pf.warning("fc-list could not find your font files.\n"
+                   "Maybe you do not have fontconfig installed?")
         fonts = []
     else:
         fonts = [Path(f) for f in P.stdout.split('\n') if f]

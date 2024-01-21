@@ -155,7 +155,7 @@ class FileWatcher(QtCore.QFileSystemWatcher):
         path: :term:`path_like`
             The path of the file to be watched.
         """
-        if path in self.fileWatched:
+        if path in self.filesWatched:
             self.removePath(path)
             del self.filesWatched[path]
 
@@ -1473,11 +1473,11 @@ You should seriously consider to bail out now!!!
         res, check = draw.showMessage(
             full_message, level='warning',
             check="Do not show this warning anymore in this and future sessions")
+        print("RETURN", res, check)
         utils.filterWarning(message, category=category, save=check[0])
 
     if pf.cfg['warnings/popup']:
         warnings.showwarning = show_warning
-
 
     pf.warning = draw.showWarning
     pf.error = draw.showError
@@ -1575,7 +1575,7 @@ You should seriously consider to bail out now!!!
 
     # display startup warning
     if pf.cfg['gui/startup_warning']:
-        utils.warn(pf.cfg['gui/startup_warning'])
+        pf.warning(pf.cfg['gui/startup_warning'])
 
     # Enable the toolbars
     pf.GUI.enableToolbars()

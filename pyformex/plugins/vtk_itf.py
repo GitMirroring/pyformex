@@ -431,7 +431,7 @@ def convertFromVPD(vpd, samePlex=True):    # noqa: C901
     if vtkdtype not in [4]:
         # this list need to be updated according to the data type
         if vpd.GetStrips().GetData().GetNumberOfTuples():
-            utils.warn("VTK_strips")
+            pf.warning("Strips in the VTK object are converted to triangles.")
             vpd = convertVPD2Triangles(vpd)
 
     # getting polygons
@@ -530,14 +530,18 @@ def writeVTP(fn, mesh, fielddata={}, celldata={}, pointdata={}, checkMesh=True,
     - Mesh of type: point,line2,tri3,quad4,tet4,hex8
 
     """
+    def warn_writevtp_shape(a, b):
+        return f"The number of array {a} should be equal to the number of {b}"
+
     fn = Path(fn)
     if checkMesh:
         if not checkClean(mesh):
-            utils.warn("warn_writevtp_notclean")
+            pf.warning("Mesh is not clean: vtk will alter the nodes."
+                       " To clean: mesh.fuse().compact().renumber()")
         dupl = mesh.elems.listDuplicate()
         if len(dupl)>0:
-            utils.warn("warn_writevtp_duplicates",
-                       data=(np.array2string(dupl, separator=',')))
+            pf.warning("Mesh contains duplicate elements. This may give"
+                       f" problems in VTK / ParaView.\nDuplicates: {dupl}")
 
     ftype = fn.lsuffix
     if writernm is None:
@@ -566,14 +570,14 @@ def writeVTP(fn, mesh, fielddata={}, celldata={}, pointdata={}, checkMesh=True,
         vtype = vtk.vtkDoubleArray().GetDataType()
         if fielddata[k].shape[0]!=mesh.nelems():
             print((fielddata[k].shape,))
-            utils.warn("warn_writevtp_shape")
+            pf.warning(warn_writevtp_shape('cells', 'elements'))
         vtkdata = array2VTK(fielddata[k], vtype)
         vtkdata.SetName(k)
         lvtk.GetFieldData().AddArray(vtkdata)
     for k in celldata.keys():  # same numbering of mesh.elems
         vtype = vtk.vtkDoubleArray().GetDataType()
         if celldata[k].shape[0]!=mesh.nelems():
-            utils.warn("warn_writevtp_shape")
+            pf.warning(warn_writevtp_shape('cells', 'elements'))
         vtkdata = array2VTK(celldata[k], vtype)
         vtkdata.SetName(k)
         lvtk.GetCellData().AddArray(vtkdata)
@@ -581,7 +585,7 @@ def writeVTP(fn, mesh, fielddata={}, celldata={}, pointdata={}, checkMesh=True,
         vtype = vtk.vtkDoubleArray().GetDataType()
         if pointdata[k].shape[0]!=mesh.ncoords():  # mesh should be clean!!
             print((pointdata[k].shape, mesh.ncoords()))
-            utils.warn("warn_writevtp_shape2")
+            pf.warning(warn_writevtp_shape('points', 'points'))
         vtkdata = array2VTK(pointdata[k], vtype)
         vtkdata.SetName(k)
         lvtk.GetPointData().AddArray(vtkdata)
@@ -662,16 +666,15 @@ def readVTKObject(fn, samePlex=True, readernm=None):
     reader.SetFileName(fn)
     reader = Update(reader)
     if reader.GetErrorCode()!=0:
-        utils.warn(
-            f"the default vtk reader {readernm} raised an error, "
+        pf.warning(
+            f"The default vtk reader {readernm} raised an error, "
             f"please specify an alternative reader: {allreadernames}")
     vpd = reader.GetOutput()  # vtk object
     if vpd is None:
-        utils.warn('vpd is undefined (None),  please check vtk filename and vtk reader')
+        pf.warning('vpd is undefined (None),  please check vtk filename and vtk reader')
     if pf.debugon(pf.DEBUG.VTK):
         print('file %s read with vtk reader: %s' % (fn, readernm),)
     return convertFromVPD(vpd, samePlex=samePlex)
-
 
 
 def pointInsideObject(S, P, tol=0., check_surface=True):
@@ -1182,7 +1185,6 @@ def vtkCut(self, implicitdata, method=None):
     #     box = implicitdata
     #     return _vtkCutter(self, _vtkBoxPlanes(box))
     # elif method=='boxplanes':
-    #     utils.warn('warn_vtkboxplanes_removed')
     #     raise ValueError('method boxplanes has been removed, use surface')
     #     # TODO this has to be removed
     elif method=='surface':
@@ -1242,7 +1244,6 @@ def vtkClip(self, implicitdata, method=None, insideout=False):
     #     box = implicitdata
     #     return _vtkClipper(self, _vtkBox(box), insideout)
     elif method=='boxplanes':
-        utils.warn('warn_vtkboxplanes_removed')
         # TODO this has to be removed
         raise ValueError('method boxplanes has been removed, use surface')
     elif method=='planes':

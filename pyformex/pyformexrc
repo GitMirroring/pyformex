@@ -111,7 +111,7 @@ reset = False   # Reset warning filters to Python defaults before loading ours
 # Warnings to be filtered out: a set of tuples (message,module,category,action)
 # category and action are 1 character strings (see utils)
 # module, category and action have defaults
-# Example: filters = {('warn_viewport_switching',)}
+# Example: filters = {('warn_viewport_linking',)}
 # The message should match the START of the message. Add a $ for full string.
 # Warnings from upstream packages can be filtered out here
 # Beware! continuation characters are required if multiline
