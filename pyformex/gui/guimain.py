@@ -257,8 +257,13 @@ class Gui(QtWidgets.QMainWindow):
         self.splitter.addWidget(self.central)
 
         # Create the console
-        self.console = pyconsole.PyConsole(context=pf.interpreter, parent=self)
-        histfile = pf.cfg['gui/consolehistfile']
+        histfile = pf.cfg['console/histfile']
+        histmax = pf.cfg['console/histmax']
+        linenumbers = pf.cfg['console/linenumbers']
+        self.console = pyconsole.PyConsole(
+            context=pf.interpreter, parent=self,
+            historysize=histmax, linenumbers=linenumbers
+        )
         if histfile.exists():
             self.console.editline.loadhistory(histfile)
         self.splitter.addWidget(self.console)
@@ -457,7 +462,7 @@ class Gui(QtWidgets.QMainWindow):
         if pf.debugon(pf.DEBUG.GUI):
             print("Save console history")
         self.console.editline.savehistory(
-            pf.cfg['gui/consolehistfile'], pf.cfg['gui/consolehistmax'])
+            pf.cfg['console/histfile'], pf.cfg['console/histmax'])
 
 
     def close_doc_dialog(self):

@@ -149,9 +149,6 @@ scripthistory = []
 apphistory = []
 history_max = 20       # max apps/scripts in history
 
-consolehistfile = userconfdir / 'pyconsole.hist'
-consolehistmax = 1000  # max console lines in history
-
 # icondirs: list of paths to search for icons, first match wins
 icondirs = [icondir/'64x64', icondir]
 # icontypes: list of icon types, first match wins
@@ -223,7 +220,7 @@ mouse_mod_remove = 'CTRL'
 buttonsattop = True
 allow_old_dialog_items = False
 showfocus = True
-#easter_egg = True
+easter_egg = True      # whether allowing easter eggs
 startup_warning = ''
 
 layout = 1
@@ -241,6 +238,12 @@ sidebardirs = [ pyformexdir ]
     # examplesdir, \
     # '/', \
     # ]
+
+############### settings for the PyConsole ########
+[console]
+histfile = userconfdir / 'pyconsole.hist'
+histmax = 1000  # max console lines in history
+linenumbers = False
 
 ################# OpenGL settings ##############
 [opengl]

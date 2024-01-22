@@ -211,6 +211,10 @@ def settings():
     splashviewer = widgets.ImageView(cur, maxheight=200)
     bindings_choices = ('any',) + gui.BINDINGS
     bindings_current = pf.cfg['gui/bindings'].lower()
+    console_options = [
+        _I(f:=f'console/{t}', pf.cfg[f])
+        for t in ('histfile', 'histmax', 'linenumbers')
+    ]
     startup_settings = [
         _I('_info_01_', 'The settings on this page will only become active '
            'after restarting pyFormex', itemtype='info'),
@@ -219,6 +223,7 @@ def settings():
         _I('gui/splash', text='Splash image', itemtype='filename', filter='img',
            mode='exist', preview=splashviewer),
         splashviewer,
+        _G('Console', console_options),
     ]
     ##### GUI settings #####
     gui_appearance = [
@@ -241,15 +246,13 @@ def settings():
            text=t.capitalize()+" Button")
         for t in _actionbuttons
     ]
-    gui_options1 = [
+    gui_options = [
         _I('gui/redirect', pf.cfg['gui/redirect'],
            choices=['oe', 'o', 'e', '']),
         _I('gui/coordsbox'),
         _I('gui/shrinkbutton', pf.cfg['gui/shrinkbutton']),
         _I('gui/timeoutbutton', pf.cfg['gui/timeoutbutton']),
         _I('gui/timeoutvalue', pf.cfg['gui/timeoutvalue']),
-    ]
-    gui_options2 = [
         _I('gui/buttonsattop', pf.cfg['gui/buttonsattop']),
         _I('gui/smart_placement', pf.cfg['gui/showfocus']),
         _I('gui/allow_old_dialog_items', pf.cfg['gui/allow_old_dialog_items']),
@@ -259,11 +262,13 @@ def settings():
         _G('Appearance', gui_appearance),
         _G('Components', [
             _C('col1', gui_components,),
-            _C('col2', gui_buttons, spacer='l'),
+            _C('col2', gui_buttons[:4], spacer='l'),
+            _C('col3', gui_buttons[4:], spacer='l'),
         ]),
         _G('Options', [
-            _C('col1', gui_options1,),
-            _C('col2', gui_options2, spacer='l'),
+            _C('col1', gui_options[:4],),
+            _C('col2', gui_options[4:5], spacer='l'),
+            _C('col2', gui_options[5:], spacer='l'),
         ]),
     ]
 

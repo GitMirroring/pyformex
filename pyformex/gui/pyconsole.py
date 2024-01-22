@@ -367,6 +367,8 @@ class PyConsole(QtWidgets.QWidget):
         The context where the source will be executed. If an interpreter,
         it is used as is. If a dict, a new interpreter will be created with
         the specified dict as its locals.
+    historyfile: path
+        If provided and the file exists, it is read as existing history.
     historysize: int
         Maximum number of lines in the history buffer. If 0, the history
         buffer is unlimited.
@@ -391,8 +393,10 @@ class PyConsole(QtWidgets.QWidget):
     PROMPT_2 = '... '    # continuation line prompt
 
     def __init__(self, parent=None, context=dict(),
-                 historysize=0, blockcount=0,
+                 historysize=0,
+                 blockcount=0,
                  font="DejaVu Sans Mono", fontsize=10,
+                 linenumbers=False,
                  exit_on_ctrl_d=False):
         super().__init__(parent=parent)
         self.buffer = []
@@ -424,15 +428,19 @@ class PyConsole(QtWidgets.QWidget):
         self.content.addWidget(self.editline, 1, 1)
 
         self.lastline = ''   # buffer for last line
+        self.linenumbers = linenumbers
+        self.linenumber = 0
 
         self.setfont(QtGui.QFont(font, fontsize))
-        self.setprompt(PyConsole.PROMPT_1)
+        self.setprompt(0)
 
         # Set context
         self.setcontext(context)
 
     def ctrld(self):
-        sys.exit()
+        """Close the PyConsole"""
+        #self.parent().close()
+        self.topLevelWidget().close()  # alternatively
 
     def setFocus(self):
         self.editline.setFocus()
@@ -450,9 +458,21 @@ class PyConsole(QtWidgets.QWidget):
         """Reset the input buffer."""
         self.buffer = []
 
-    def setprompt(self, text: str):
-        self.prompt = text
-        self.promptdisp.setText(text)
+    def promptwidth(self):
+        """The width of the current prompt"""
+        return self.promptdisp.fontMetrics().boundingRect(self.prompt).width()
+
+    def setprompt(self, level):
+        if self.linenumbers:
+            if level == 0:
+                self.prompt = f"[{self.linenumber}] "
+            else:
+                self.prompt = ' '*(len(str(self.linenumber))-1) + '... '
+            w = self.promptwidth()
+            self.promptdisp.setFixedWidth(w+16)
+        else:
+            self.prompt = PyConsole.PROMPT_1 if level == 0 else PyConsole.PROMPT_2
+        self.promptdisp.setText(self.prompt)
 
     def clear(self):
         self.outdisplay.clear()
@@ -467,6 +487,10 @@ class PyConsole(QtWidgets.QWidget):
     def savehistory(self, filename):
         """Save history to a file"""
         self.editline.savehistory(filename)
+
+    def loadhistory(self, filename):
+        """Load a history file"""
+        self.editline.loadhistory(filename)
 
     def saveoutput(self, filename, contents='all'):
         """Save the console output to a file
@@ -506,13 +530,14 @@ class PyConsole(QtWidgets.QWidget):
             self.writecolor('\n', PyConsole.COLOR_INPUT)
         for line in lines:
             self.writecolor(self.prompt + line + '\n', PyConsole.COLOR_INPUT)
-            self.setprompt(PyConsole.PROMPT_2)
+            self.setprompt(1)
             self.buffer.append(line)
         # Built a command string from lines in the buffer
         source = '\n'.join(self.buffer)
         more = self.interpreter.runsource(source, '<PyConsole>')
         if not more:
-            self.setprompt(PyConsole.PROMPT_1)
+            self.linenumber += 1
+            self.setprompt(0)
             self.resetbuffer()
 
     def setfont(self, font: QtGui.QFont):
@@ -560,6 +585,7 @@ class PyConsole(QtWidgets.QWidget):
             sys.exit()
 
 class ConsoleErrorProxy:
+
     def __init__(self, console):
         self.console = console
     def write(self, s):
@@ -567,16 +593,44 @@ class ConsoleErrorProxy:
 
 
 if __name__ == '__main__':
+
+    class MainWindow(QtWidgets.QMainWindow):
+        def __init__(self, *args, confirm_exit=False, **kargs):
+            super().__init__(*args, **kargs)
+            self.confirm_exit = bool(confirm_exit)
+
+        def closeEvent(self, event):
+            """My very own closeEvent"""
+            if (not confirm_exit or
+                    QtWidgets.QMessageBox.question(
+                        self, 'About to quit', 'Do you really want to exit?') ==
+                    QtWidgets.QMessageBox.StandardButton.Yes):
+                event.accept()
+            else:
+                event.ignore()
+
+    import os
     import contextlib
+    kargs = {}
+    for opt in ('--linenumbers', ):
+        if opt in sys.argv:
+            sys.argv.remove(opt)
+            kargs[opt[2:]] = True
+    # print(f"{kargs=}")
+    histfile = 'pyconsole.hist'
     app = QtWidgets.QApplication(sys.argv)
-    window = QtWidgets.QMainWindow()
+    # window = QtWidgets.QMainWindow()
+    window = MainWindow()
     if '--qwindowgeometry' not in sys.argv[1:]:
         window.move(600, 0)
         window.resize(800, 600)
     window.setWindowTitle('Python Console')
+
     _central = QtWidgets.QWidget(window)
     _layout = QtWidgets.QGridLayout(_central)
-    console = PyConsole(context=locals(), exit_on_ctrl_d=True)
+    console = PyConsole(context=locals(), exit_on_ctrl_d=True, **kargs)
+    if os.path.exists(histfile):
+        console.loadhistory(histfile)
     _layout.addWidget(console, 0, 0, 1, 1)
     window.setCentralWidget(_central)
     window.show()
@@ -586,7 +640,10 @@ if __name__ == '__main__':
     console.writecolor("** Welcome to the Python Console **\n"
                        "** (c) 2022 Benedict Verhegghe ** GPLv3 **", 'red')
     with (contextlib.redirect_stdout(console),
-          contextlib.redirect_stderr(console.errorproxy)):
-        sys.exit(app.exec_())
+          contextlib.redirect_stderr(console.errorproxy),
+          ):
+        res = app.exec_()
+    console.savehistory(histfile)
+    sys.exit(res)
 
 # End
