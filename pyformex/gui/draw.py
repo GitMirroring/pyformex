@@ -56,10 +56,11 @@ from pyformex.core import chdir, named, runAny, PzfFile, Coords, Varray
 # Extra things that we want in the scripting language
 from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
 from pyformex.gui import views
+from pyformex.gui.toolbar import pick
+from pyformex.gui.timer import Timer
+# TODO: undesired * imports: move to gui/__init__.py?
 from pyformex.core import *    # noqa: F403, F401
 from pyformex.colors import *     # noqa: F403, F401
-from pyformex.gui.toolbar import pick     # noqa: F403, F401
-from pyformex.gui.timer import Timer     # noqa: F401
 
 #################### Interacting with the user ###############################
 
@@ -117,8 +118,8 @@ def closeDialog(name):
     pf.GUI.closeDialog(name)
 
 
-def showMessage(text, actions=['OK'], level='info', modal=True, align='00',
-                **kargs):
+def showMessage(text, actions=['OK'], level='info', align='00',
+                nice=False, **kargs):
     """Show a short message widget and wait for user acknowledgement.
 
     There are three levels of messages: 'info', 'warning' and 'error'.
@@ -127,32 +128,30 @@ def showMessage(text, actions=['OK'], level='info', modal=True, align='00',
     The dialog is closed if the user clicks a button.
     The return value is the button text.
     """
-    w = widgets.MessageBox(text, level=level, actions=actions, **kargs)
-    if align == '--':
-        w.move(100, 100)
-    if modal:
-        return w.getResults()
+    if nice and not text.startswith('..'):
+        text = utils.forceRest(f'pyformex {level}\n' + text)
+    return pf.GUI.popupMessage(text, level=level, actions=actions, **kargs)
 
 
 def showInfo(text, actions=['OK'], modal=True, **kargs):
     """Show an informational message and wait for user acknowledgement."""
     return showMessage(text, actions, 'info', modal, **kargs)
 
+# TODO: deprecate
 def showWarning(text, actions=['OK'], **kargs):
     """Show a warning message and wait for user acknowledgement."""
     return showMessage(text, actions, 'warning', **kargs)
 
+# TODO: deprecate
 def showError(text, actions=['OK'], **kargs):
     """Show an error message and wait for user acknowledgement."""
     return showMessage(text, actions, 'error', **kargs)
 
-# @utils.deprecated_by('draw.warning', 'draw.showWarning')
-def warning(*args, **kargs):
-    showWarning(*args, **kargs)
-
-# @utils.deprecated_by('draw.error', 'draw.showError')
-def error(*args, **kargs):
-    showError(*args, **kargs)
+# TODO: deprecate these
+def warning(mesg):
+    pf.warning(mesg)
+def error(mesg):
+    pf.error(mesg)
 
 
 def ask(question, choices=None, **kargs):
@@ -256,11 +255,6 @@ def showURL(url):
     return ok
 
 
-utils.deprecated_by('showHTML', 'showHtml')  # release 3.1
-def showHTML(fn=None):
-    return showHtml(fn, server=False)
-
-
 def showHtml(path=None, http=True):
     """Show a local html file in the browser.
 
@@ -330,7 +324,7 @@ def showDoc(obj=None, rst=True, modal=False):
     if text is None:
         raise ValueError(f"No documentation found for object {obj}")
 
-    text = utils.forceReST(text, underline=True)
+    text = utils.forceRest(text, underline=True)
     if pf.GUI.doc_dialog is None:
         if modal:
             actions=[('OK', None)]
@@ -533,7 +527,7 @@ def askFilename(*args, mode='file', **kargs):
         return res['filename']
 
 
-@utils.warning('depr_asknewfilename')  # 2024-01
+@utils.with_warning('depr_asknewfilename')  # 2024-01
 def askNewFilename(*args, **kargs):
     return askFilename(*args, **kargs)
 
@@ -619,17 +613,15 @@ def printc(*args, color=None, sep=' ', end='\n'):
     end: str
         The separator added at the end of each call.
     """
-    if isinstance(color, int):
-        colormap = pf.canvas.settings.colormap
-        color = tuple(colormap[color % len(colormap)])
+    if color is not None:
+        color = Color(color)
     pf.GUI.console.writecolor(sep.join(str(a) for a in args) + end, color=color)
     pf.GUI.update()
     pf.app.processEvents()
 
 
-# For compatibility
+# TODO: deprecate or remove? For compatibility
 printMessage = printc
-
 
 def delay(s=None):
     """Get/Set the draw delay time.
@@ -2884,9 +2876,12 @@ __all__ = [n for n in list(globals().keys()) if not n.startswith('_')] + [
 #######################################################
 ## deprecated ##
 
-@utils.deprecated_by("drawText3D", "drawText")
+@utils.deprecated_by("drawText")
 def drawText3D(*args, **kargs):
     return drawText(*args, **kargs)
 
+@utils.deprecated_by('showHtml')  # release 3.1
+def showHTML(fn=None):
+    return showHtml(fn, server=False)
 
 ## End

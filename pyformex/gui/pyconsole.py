@@ -547,18 +547,18 @@ class PyConsole(QtWidgets.QWidget):
         self.editline.setFont(font)
 
     def write(self, line, color=None):
-        """Capture stdout and display in outdisplay"""
+        """Write normal output to outdisplay"""
         if color is None:
             color = PyConsole.COLOR_OUTPUT
         self.writecolor(line, color)
 
     def writeerror(self, line: str):
-        """Capture stderr and display in outdisplay"""
+        """Write error output to outdisplay"""
         self.writecolor(line, PyConsole.COLOR_ERROR)
 
     # This should be the only method to write to the outdisplay
     def writecolor(self, text, color=None):
-        """Color can be anything accepted by QColor"""
+        """Write colored texr. Color can be anything accepted by QColor"""
         self.movetoend()
         if color is not None:
             fmt = self.outdisplay.currentCharFormat()

@@ -368,16 +368,18 @@ scriptName = None
 scriptlock = set()
 scriptMode = None
 
-# define default of warning and error
+# print function allowing a (nonfunctional) 'color' argument
+def _print_col(*args, color='black', **kargs):
+    print(*args, **kargs)
 
-def print_err(*args, **kargs):
-    """Print to stderr"""
+# Error printing in nongui mode
+def _print_err(*args, **kargs):
     file = kargs.pop('file', sys.stderr)
     print(*args, **kargs, file=file)
 
-
-warning = print_err
-error = print_err
+printc = _print_col
+warning = _print_err
+error = _print_err
 
 
 def _busy(state=True):

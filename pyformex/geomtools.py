@@ -1841,13 +1841,6 @@ def polygonAvgNormals(coords, elems, weights='angle',
     return normals
 
 
-# # TODO: remove after 2022-06; deprecated 2021-12
-# @utils.deprecated_by("geomtools.averageNormals", "geomtools.polygonAvgNormals")
-# def averageNormals(coords, elems, atNodes=False, treshold=None):
-#     return polygonAvgNormals(coords, elems, weights=None,
-#                              atnodes=atNodes, treshold=treshold)
-
-
 # TODO: if there are internal angles ~180, we might split first
 # at these vertices. Though we could use fillBorder for those cases.
 def split_polygon(coords, faces):
@@ -2084,7 +2077,7 @@ def triangleObtuse(x):
             + (vv[:, 2] > vv[:, 0]+vv[:, 1]))
 
 
-@utils.deprecated_by('geomtools.lineIntersection', 'geomtools.intersectLineWithLine')
+@utils.deprecated_by('geomtools.intersectLineWithLine')
 def lineIntersection(P0, N0, P1, N1):
     """Find the intersection of 2 (sets of) lines.
 

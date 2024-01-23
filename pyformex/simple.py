@@ -132,7 +132,7 @@ def regularGrid(x0, x1, nx, swapaxes=None):
             [1.    , 1.    ]]])
     """
     if swapaxes is None:
-        # We do not use a decorator utils.warning, because
+        # We do not use a decorator utils.with_warning, because
         # this function gets called during startup (initialization of elements)
         utils.warn("warn_regular_grid")
         swapaxes = False
@@ -587,7 +587,7 @@ def sphere2(nx, ny, r=1, bot=-90, top=90):
     return grid.translate([0, bot / s, 1]).spherical(scale=[360. / nx, s, r])
 
 
-@utils.deprecated_by('simple.connectCurves', 'Mesh.connect')
+@utils.deprecated_by('Mesh.connect')
 def connectCurves(curve1, curve2, n):
     """Connect two curves to form a surface.
 

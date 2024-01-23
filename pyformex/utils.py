@@ -199,49 +199,12 @@ def memoize(func):
 class PyformexWarning(UserWarning):
     name = 'pyFormex Warning'
 class PyformexRuntimeWarning(UserWarning):
-    name = 'pyFormex Runtime Warning'
+    name = 'Runtime Warning'
+class PyformexRuntimeError(UserWarning):
+    name = 'Runtime Error'
 
-
-def format_warning(message, category, filename, lineno, line=None):
-    """Format a warning message.
-
-    This acts as a replacement for :func:`warnings.formatwarning.
-    Its parameters have the same meaning, with the special cases
-    mentioned below.
-
-    Parameters
-    ----------
-    message: str
-        The message to be shown. If ``category`` is PyformexWarning,
-        the message is a simple mnemonic string and is looked up
-        with :func:`messages.getMessage` to get the complete message.
-        If the resulting message does not start with '..', it is
-        decorated to create an ReST format message with a proper header.
-
-    string. The full message is then found from the message module.
-
-    Examples
-    --------
-    >>> print(format_warning('test_message', PyformexWarning, 'unknown', 33))
-    ..
-    <BLANKLINE>
-    pyFormex Warning
-    ----------------
-    This is a warning shown to the user
-    <BLANKLINE>
-    pyFormex Warning called from: unknown, line: 33
-    <BLANKLINE>
-    """
-    from pyformex import messages
-    if issubclass(category, PyformexWarning):
-        message = messages.getMessage(message)
-    name = getattr(category, 'name', category.__name__)
-    message += f"\n\n{name} called from: {filename}, line: {lineno}\n"
-    if line:
-        message += f"{line}\n"
-    if not message.startswith('..'):
-        message = forceReST(name) + '\n' + message
-    return message
+def is_pyformex_warning(exc):
+    return exc.__name__.startswith('Pyformex')
 
 
 def rev_lookup(dictionary, value, default=None):
@@ -298,12 +261,13 @@ def warningAction(action):
     (alias, action).
     Invalid values return the default action ('i', 'ignore').
     """
-    _warn_action = {
-        'd': 'default',
-        'i': 'ignore',
-        'a': 'always',
-        'o': 'once',
-        'e': 'error',
+    _warn_action = {     # ordered from less to more verbosity
+        'i': 'ignore',      # never
+        'o': 'once',        # once per session
+        'm': 'module',      # once for each module
+        'd': 'default',     # once for each position
+        'a': 'always',      # always
+        'e': 'error',       # rais exception
     }
     if action in _warn_action:
         alias = action
@@ -312,31 +276,47 @@ def warningAction(action):
     return alias, _warn_action[alias]
 
 
-def filterWarning(message, module='', category='P', action='i', save=False):
-    """Add a warning message to the warnings filter.
+def filter_warning(action, message, category, module, save=''):
+    """Add a warnings filter.
 
-    category can be a Warning subclass or a key in the _warn_category dict
-
-    If save is True, the filter is saved in the user settings for future
-    sessions.
+    Parameters
+    ----------
+    action:
+        The warning filter action or alias.
+    message: str | Warning | None
+        The text of the message to be filtered.
+    category:
+        The warning category or alias.
+    module: str
+        The module in which the warning is to be filtered. '' for all.
+    save: str
+        The action for future sessions. If not empty, the filter is saved
+        in the user settings.
     """
-    message = str(message)
+    if isinstance(message, Warning):  # Important
+        category = message.__class__
+        message = str(message)
     c, category = warningCategory(category)
-    a, action = warningAction(action)
+    module = module if module else ''  # Allows for module being None
     if save:
-        filters = pf.prefcfg['warnings/filters']
-        filters.add((message, '', c, a))
+        # Add filter for future sessions
+        pf.prefcfg['warnings/filters'].add((save, message, c, module))
         if pf.debugon(pf.DEBUG.WARNING):
+            print("Add future warnings filter: "
+                  f"({save!r}, {message!r}, {c!r}, {module!r})")
             print("Saved warnings filters:", pf.prefcfg['warnings/filters'])
-    if pf.debugon(pf.DEBUG.WARNING):
-        print(f"Add warnings filter: {action} {category.__name__} '{message}' "
-              f"from module '{module}'")
-    if message.isidentifier() or len(message) < 40:
-        # Avoid short messages hiding longer ones starting with
-        # the same string. This is because Python filters test whether
-        # the message starts with the given re.
-        message += '$'
-    warnings.filterwarnings(action, message, category, module)
+    if action:
+        # Add filter for current session
+        a, action = warningAction(action)
+        if pf.debugon(pf.DEBUG.WARNING):
+            print("Add current warnings filter: "
+                  f"({action!r}, {message!r}, {category!r}, {module!r})")
+        if message.isidentifier() or len(message) < 40:
+            # Avoid short messages hiding longer ones starting with
+            # the same string. Python filters test whether
+            # the message starts with the given re.
+            message += '$'
+        warnings.filterwarnings(action, message, category, module)
 
 
 def resetWarningFilters():
@@ -345,23 +325,137 @@ def resetWarningFilters():
     Reset the warning filters to the Python defaults plus the ones
     listed in the 'warnings/filters' configuration variable.
     """
-    if pf.cfg['warnings/reset']:
-        warnings.resetwarnings()
+    # Remove all pyFormex warnings
+    warnings.filters = [f for f in warnings.filters
+                        if not is_pyformex_warning(f[2])]
+    warnings.simplefilter('default', PyformexWarning)
+    warnings.simplefilter('always', PyformexRuntimeWarning)
+    warnings.simplefilter('always', PyformexRuntimeError)
     if pf.debugon(pf.DEBUG.WARNING):
         print("Configured warning filters:", pf.cfg['warnings/filters'])
     # We always add the refcfg filters, to avoid having to store them
-    a = set(pf.prefcfg['warnings/filters'])
-    b = set(pf.refcfg['warnings/filters'])
+    # in the user's settings
+    a = set(pf.refcfg['warnings/filters'])
+    b = set(pf.prefcfg['warnings/filters'])
     for w in a | b:
         try:
-            filterWarning(*w)
+            filter_warning(*w)
         except Exception:
             if pf.debugon(pf.DEBUG.WARNING):
                 print("Error while processing warning filter:", w)
+    if pf.debugon(pf.DEBUG.WARNING):
+        print(f"Current {warnings.filters=}")
 
 
-def warn(message, level=PyformexWarning, stacklevel=2, uplevel=0, replace=[]):
+def printWarningFilters():
+    """Print the current warning filters."""
+    for f in warnings.filters:
+        color = 'red' if f[2].__name__.startswith('Pyformex') else 'black'
+        pf.print(f, color=color)
+
+
+def format_warning(message, category, filename, lineno, line=None):
+    """Format a warning message.
+
+    This acts as a replacement for :func:`warnings.formatwarning.
+    Its parameters have the same meaning, with the special cases
+    mentioned below.
+
+    Parameters
+    ----------
+    message: str | Warning
+        The message to be shown. If ``category`` is PyformexWarning,
+        the message is a simple mnemonic string and is looked up
+        with :func:`messages.getMessage` to get the complete message.
+        If the resulting message does not start with '..', it is
+        decorated to create an ReST format message with a proper header.
+
+    string. The full message is then found from the message module.
+
+    Examples
+    --------
+    >>> print(format_warning('test_message', PyformexWarning, 'unknown', 33))
+    ..
+    <BLANKLINE>
+    pyFormex Warning
+    ----------------
+    **This is a warning shown to the user**
+    <BLANKLINE>
+    PyformexWarning called from: unknown, line: 33
+    <BLANKLINE>
+    """
+    from pyformex import messages
+    if isinstance(message, Warning):
+        category = message.__class__
+        message = str(message)
+    if is_pyformex_warning(category):
+        message = '**' + messages.getMessage(message) + '**'
+    name = getattr(category, 'name', category.__name__)
+    message += f"\n\n{category.__name__} called from: {filename}, line: {lineno}"
+    if line is None:
+        try:
+            import linecache
+            line = linecache.getline(filename, lineno)
+        except Exception:
+            line = None
+            linecache = None
+    if line:
+        message += f"::\n\n {line}"
+    message += '\n'
+    if not message.startswith('..'):
+        message = forceRest(name) + '\n' + message
+    return message
+
+
+def show_warning(message, category, filename, lineno, file=None, line=None):
+    """Replace the default warnings.showwarning
+
+    We display the warnings using our interactive warning widget.
+    This feature can be turned off by setting
+    cfg['warnings/popup'] = False
+    """
+    # expand the message with text from messages.py
+    full_message = warnings.formatwarning(message, category, filename, lineno, line)
+    if pf.GUI:
+        if category == PyformexWarning:
+            check = "Do not show this warning anymore in this and future sessions"
+            action = 'ignore'
+            save = 'i'
+        elif category == PyformexRuntimeWarning:
+            check = "Do not show this warning anymore during this session"
+            action = 'ignore'
+            save = ''
+        else:
+            check = None
+            action = None
+            save = ''
+        level = 'error' if category == PyformexRuntimeError else 'warning'
+        res = pf.GUI.popupMessage(full_message, level=level, check=check)
+        if check:
+            res, check = res
+        if res == 'OK' and check is not None:
+            if check[0]:
+                utils.filter_warning(action, message, category,
+                                     module='', save=save)
+    else:
+        print(full_message)
+
+orig_formatwarning = warnings.formatwarning
+orig_showwarning = warnings.showwarning
+
+def set_warnings(nice=True, popup=True):
+    """Sets how to show warnings"""
+    warnings.formatwarning = format_warning if nice else orig_formatwarning
+    warnings.showwarning = show_warning if popup else orig_showwarning
+
+reset_warnings = functools.partial(set_warnings, nice=False, popup=False)
+
+def warn(message, category=PyformexWarning, stacklevel=2, uplevel=0):
+    #  , replace=[]):
     """Create a warning through Python's warnings system.
+
+    This is like warnings.warn, but allows for text replacement in the message
+    and it has an uplevel that is added to stacklevel.
 
     Examples
     --------
@@ -369,11 +463,20 @@ def warn(message, level=PyformexWarning, stacklevel=2, uplevel=0, replace=[]):
     """
     if not pf.pytest:
         from pyformex import messages
-        messages._message_replace = replace
-        warnings.warn(message, level, stacklevel+uplevel)
+        # messages._message_replace = replace
+        warnings.warn(message, category=category, stacklevel=stacklevel+uplevel)
+
+# Specialized versions to set for user access
+def warning(message, uplevel=0):
+    """Create a pyFormex run time warning."""
+    warn(message, category=PyformexRuntimeWarning, uplevel=uplevel+1)
+
+def error(message, uplevel=0):
+    """Create a pyFormex run time error."""
+    warn(message, category=PyformexRuntimeError, uplevel=uplevel+1)
 
 
-def warning(message, level=UserWarning, stacklevel=3):
+def with_warning(message, category=PyformexWarning, uplevel=0):
     """Decorator to add a warning to a function.
 
     Adding this decorator to a function will warn the user with the
@@ -383,49 +486,35 @@ def warning(message, level=UserWarning, stacklevel=3):
 
     This can be used as follows::
 
-        @utils.warning('test_message')
+        @utils.with_warning('test_message')
         def func():
             ...
     """
     def decorator(func):
         def wrapper(*_args, **_kargs):
-            warn(message, level=level, stacklevel=stacklevel)
-            # For some reason these messages are not auto-appended to
-            # the filters for the currently running program
-            # Therefore we do it here explicitely
-            filterWarning(message, category=level)
+            warn(message, category=category, uplevel=uplevel+1)
             return func(*_args, **_kargs)
         functools.update_wrapper(wrapper, func)
         return wrapper
-
     return decorator
 
 
-def deprecated_by(old, new, stacklevel=4):
+def deprecated_by(replace=None, *, uplevel=0):
     """Decorator to deprecate a function by another one.
 
     Adding this decorator to a function will warn the user with a
     message that the `old` function is deprecated in favor of `new`,
     at the first execution of `old`.
-
-    See also: :func:`deprecated`.
     """
-    return warning(f"{old} is deprecated: use {new} instead",
-                   stacklevel=stacklevel)
-
-
-def deprecated_func(replace):
-
     def decorator(func):
         def wrapper(*_args, **_kargs):
-            message = f"{func.__name__} is deprecated. Use {replace} instead."
-            level = UserWarning
-            warn(message, level=level, stacklevel=3)
-            filterWarning(message, category=level)
+            message = f"{func.__qualname__} is deprecated."
+            if replace:
+                message += f" Use {replace} instead."
+            warn(message, category=PyformexWarning, uplevel=1)
             return func(*_args, **_kargs)
         functools.update_wrapper(wrapper, func)
         return wrapper
-
     return decorator
 
 
@@ -899,6 +988,7 @@ def setFiletypeFromFilter(filename, fdesc):
     if not ('' in okext or filename.filetype() in okext):
         filename = filename.with_suffix('.'+okext[0])
     return filename
+
 
 
 def okURL(url):
@@ -1407,7 +1497,7 @@ def convertText(text, format=''):
     return text, format
 
 
-def forceReST(text, underline=True):
+def forceRest(text, underline=True):
     """Convert a text string to have it recognized as reStructuredText.
 
     Parameters
@@ -1432,7 +1522,7 @@ def forceReST(text, underline=True):
 
     Examples
     --------
-    >>> print(forceReST('Header\\nBody', underline=True))
+    >>> print(forceRest('Header\\nBody', underline=True))
     ..
     <BLANKLINE>
     Header
@@ -2142,53 +2232,53 @@ def memUsed():
 is_pyFormex = is_script
 
 
-@deprecated_by('utils.globFiles', 'Path.glob')
+@deprecated_by('Path.glob')
 def globFiles(pattern, sort=hsorted):    # noqa: F405
     return Path.glob(pattern)
 
-@deprecated_by('utils.listAllFonts', 'utils.listFonts')
+@deprecated_by('utils.listFonts')
 def listAllFonts():
     return listFonts()    # noqa: F405
 
-@deprecated_by('utils.runCommand', 'utils.command')
+@deprecated_by('utils.command')
 def runCommand(cmd, timeout=None, shell=True, **kargs):
     P = command(cmd, timeout=timeout, shell=shell, **kargs)
     return P.returncode, P.stdout.rstrip('\n')
 
-@deprecated_by('utils.removeTree', 'Path.removeTree')
+@deprecated_by('Path.removeTree')
 def removeTree(path, top=True):
     Path(path).removeTree(top)
 
-@deprecated_by('utils.removeFile', 'Path.remove')
+@deprecated_by('Path.remove')
 def removeFile(filename):
     Path(filename).remove()
 
-@deprecated_by('utils.mtime', 'Path.mtime')
+@deprecated_by('Path.mtime')
 def mtime(fn):
     return os.stat(fn).st_mtime
 
-@deprecated_by('utils.listDirs', 'Path.dirs')
+@deprecated_by('Path.dirs')
 def listDirs(path):
     return Path(path).dirnames()
 
-@deprecated_by('utils.listFiles', 'Path.files')
+@deprecated_by('Path.files')
 def listFiles(path):
     return Path(path).filenames()
 
-@deprecated_by('utils.splitFilename', 'Path')
+@deprecated_by('Path')
 def splitFilename(path, *args, **kargs):
     p = Path(path)
     return p.parent, p.stem, p.suffix
 
-@deprecated_by('utils.listTree', 'Path.listTree')
+@deprecated_by('Path.listTree')
 def listTree(path, *args, **kargs):
     return Path(path).listTree(*args, **kargs)
 
-@deprecated_by('utils.tempName', 'Path.TempFile')
+@deprecated_by('Path.TempFile')
 def tempName(*args, **kargs):
     return tempfile.mkstemp(*args, **kargs)[1]
 
-@deprecated_by('utils.changeExt', 'Path.with_suffix')
+@deprecated_by('Path.with_suffix')
 def changeExt(path, ext, accept_ext=None, reject_ext=None):
     p = Path(path)
     oldext = p.suffix
@@ -2198,19 +2288,19 @@ def changeExt(path, ext, accept_ext=None, reject_ext=None):
     else:
         return str(p.with_suffix(ext))
 
-@deprecated_by('utils.normalizeFileType', 'Path.ftype')
+@deprecated_by('Path.ftype')
 def normalizeFileType(ftype):
     return ftype.lower().lstrip('.')
 
-@deprecated_by('utils.fileTypeFromExt', 'Path.ftype or Path.filetype')
+@deprecated_by('Path.ftype or Path.filetype')
 def fileTypeFromExt(fname):
     return Path(fname).filetype()
 
-@deprecated_by('utils.fileTypeComprFromExt', 'Path.ftype_compr')
+@deprecated_by('Path.ftype_compr')
 def fileTypeComprFromExt(fname):
     return Path(fname).ftype_compr()
 
-@deprecated_by('utils.fileSize', 'Path.size')
+@deprecated_by('Path.size')
 def fileSize(fn):
     return Path(fn).size
 

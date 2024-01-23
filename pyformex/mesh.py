@@ -413,13 +413,13 @@ class Mesh(Geometry):
             raise e
 
 
-    @utils.warning('warn_mesh_eltype')  # 2021-12
+    @utils.deprecated_by('Mesh.eltype = eltype')  # 2021-12
     def setEltype(self, eltype=None):
         """Set the eltype of the Mesh."""
         self.eltype = eltype
         return self
 
-    @utils.warning('warn_mesh_eltype')  # 2021-12
+    @utils.deprecated_by('Mesh.eltype attribute')  # 2021-12
     def elType(self):
         """Return the element type of the Mesh."""
         return self.elems.eltype
@@ -1104,19 +1104,19 @@ class Mesh(Geometry):
         return self.elems.insertLevel(3)[1]
 
 
-    @utils.warning('depr_mesh_getedges')
+    @utils.with_warning('depr_mesh_getedges')
     def getElemEdges(self):
         return self.elem_edges
 
-    @utils.warning('depr_mesh_getedges')
+    @utils.with_warning('depr_mesh_getedges')
     def getEdges(self):
         return self.edges
 
-    @utils.warning('depr_mesh_getedges')
+    @utils.with_warning('depr_mesh_getedges')
     def getFaces(self):
         return self.faces
 
-    @utils.warning('depr_mesh_getedges')
+    @utils.with_warning('depr_mesh_getedges')
     def getCells(self):
         return self.cells
 
@@ -2207,15 +2207,15 @@ class Mesh(Geometry):
         return Mesh(self.coords, elems, prop=prop, eltype=eltype)
 
 
-    @utils.deprecated_by('Mesh.withProp', 'Mesh.selectProp')
+    @utils.deprecated_by('Mesh.selectProp')
     def withProp(self, val):
         return self.selectProp(val, compact=False)
 
-    @utils.deprecated_by('Mesh.withoutProp', 'Mesh.cselectProp')
+    @utils.deprecated_by('Mesh.cselectProp')
     def withoutProp(self, val):
         return self.cselectProp(val, compact=False)
 
-    @utils.deprecated_by('Mesh.hits', 'Mesh.elems.hits')
+    @utils.deprecated_by('Mesh.elems.hits')
     def hits(self, entities, level=0):
         """Count the lower entities from a list connected to the elements.
 
@@ -2708,7 +2708,7 @@ class Mesh(Geometry):
         return M
 
 
-    @utils.warning('warn_mesh_reduce_degenerate')
+    @utils.with_warning('warn_mesh_reduce_degenerate')
     def reduceDegenerate(self, *arg, **kargs):
         return self.splitDegenerate(**kargs)
 
@@ -4086,12 +4086,12 @@ class Mesh(Geometry):
     ## Deprecated ##
 
 
-    @utils.deprecated_by('Mesh.nodalToElement', 'Field.convert')
+    @utils.deprecated_by('Field.convert')
     def nodalToElement(self, val):
         return val[self.elems].mean(axis=1)
 
 
-    @utils.deprecated_by('Mesh.getLowerEntitiesSelector', 'Element.getEntities')
+    @utils.deprecated_by('Element.getEntities')
     def getLowerEntitiesSelector(self, level=-1):
         return self.eltype.getEntities(level)
 

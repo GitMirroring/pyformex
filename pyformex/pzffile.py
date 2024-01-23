@@ -943,13 +943,13 @@ class PzfFile:
                 return ''
 
 
-# Not yet deprecated
+# TODO: Not yet deprecated; should we keep?
 
-# @utils.deprecated_by('savePZF(filename, kargs)', 'PzfFile(filename).save(kargs)')
+# @utils.deprecated_by('PzfFile(filename).save(kargs)')
 def savePZF(filename, **kargs):
     PzfFile(filename).save(**kargs)
 
-# @utils.deprecated_by('loadPZF(filename)', 'PzfFile(filename).load()')
+# @utils.deprecated_by('PzfFile(filename).load()')
 def loadPZF(filename):
     return PzfFile(filename).load()
 

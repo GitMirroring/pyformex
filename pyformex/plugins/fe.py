@@ -316,15 +316,6 @@ class FEModel():
         return oldnew, newold
 
 
-@utils.deprecated_by('fe.mergedModel', 'fe.FEModel')
-def mergedModel(meshes, **kargs):
-    """Returns the fe Model obtained from merging individual meshes.
-
-    The input arguments are (coords,elems) tuples.
-    The return value is a merged fe Model.
-    """
-    return FEModel(meshes, **kargs)
-
 
 def Model(coords, elems, prop=None, fuse=False, **kargs):
     """Create an FEModel from a single Coords and multiple Elems.
@@ -358,6 +349,18 @@ def Model(coords, elems, prop=None, fuse=False, **kargs):
         meshes = [m.setProp(p) for m, p in zip(meshes, prop)]
     return FEModel(meshes, fuse=fuse, **kargs)
 
+
+#######################################
+## deprecated ##
+
+@utils.deprecated_by('fe.FEModel')
+def mergedModel(meshes, **kargs):
+    """Returns the fe Model obtained from merging individual meshes.
+
+    The input arguments are (coords,elems) tuples.
+    The return value is a merged fe Model.
+    """
+    return FEModel(meshes, **kargs)
 
 
 # End

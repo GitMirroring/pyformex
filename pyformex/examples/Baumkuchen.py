@@ -103,6 +103,7 @@ def run():
     draw(a2, view='xz', color='red')
     draw(a3, view='xz', color='green')
     draw(a4, view='xz', color='blue')
+    delay(0)
 
 if __name__ == '__draw__':
     run()

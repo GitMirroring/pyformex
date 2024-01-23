@@ -32,19 +32,13 @@
 _message_replace = []
 
 _messages = {
-    'PolyLine_distanceOfPoints': "PolyLine.distanceOfPoints is deprecated",
-    'PolyLine_distanceOfPolyline': "PolyLine.distanceOfPolyline is deprecated",
     'camera_save': "The old format of saving the camera/canvas is deprecated. Use the menus or gui.draw.saveCamera and gui.draw.saveCanvas to save the camera/canvas in the new PZF format. The old format can still be loaded with gui.draw.loadCamera or gui.draw.loadCanvas, but it is recommended to immediately save it again in the new format.",
     'depr_asknewfilename': "The use of askNewFilename is deprecated. Use askFilename instead. It allows picking existing files as well as creating new files.",
     'depr_bezierspline_deriv': "The 'deriv' parameter of BezierSpline is deprecated. Use 'tangents' instead",
     'depr_cardinalspline': "CardinalSpline is deprecated. Use BezierSpline with ``curl=(1.-tension)/3.``",
-    'depr_connectedLineElems': "connectivity.connectedLineElems is deprecated. You should use Connectivity.chained or Connectivity.chain instead. Please read the docstring: the arguments and return values are different!",
-    'depr_connectionSteps1': "connectionSteps is deprecated and has been removed. Use frontWalk instead. See the FrontWalk example: walk 3 gives an equivalent result, though you might prefer the simpler solution of walk 2.",
     'depr_debug': "The use of ``pf.debug(message, debugflag)`` is deprecated. Instead use ``if pf.debugon(debugflag): print(message)``",
-    'depr_filemode': "The 'exist' and 'multi' parameters of askFilename are deprecated. Use the 'mode' parameter instead.",
     'depr_mesh_getedges': "The Mesh methods getEdges, getElemEdges, getFaces and  getCells are deprecated. You can directly use the Mesh properties edges, elem_edges, faces (and the new elem_faces) and cells instead. They are computed when first time used and stored for later reuse.",
     'depr_naturalspline': "NaturalSpline is deprecated. For a closed curve or an open curve with endzerocurv=True, BezierSpline gives a good approximation. For an open curve with endzerocurv=False, a NurbsCurve obtained with nurbs.globalInterpolationCurve will do fine.",
-    'depr_pathextension': "patchextension is deprecated. Use border().extrude() instead.",
     'depr_saveimage': "crop='canvas' is deprecated. Use crop='all' instead",
     'depr_trisurface_fixnormals': "The 'outward' parameter of TriSurface.fixNormals has been renamed to 'outwards'.",
     'depr_verbose': "The use of ``pf.verbose(verbose, message)`` is deprecated. Instead use ``if pf.verbosity(verbose): print(message)``",
@@ -60,7 +54,6 @@ _messages = {
     'warn_fixnormals_default': "The default method of fixNormals has been changed from 'admesh' to 'internal'. This method does not include fuse/compact and guarantees that the node/element numbering is retained. You may want to do a fuse/compact prior to calling fixNormals. The 'admesh' method impies it.",
     'warn_formex_eltype': "Formex eltype currently needs to be a string!",
     'warn_inputcombo_onselect': "InputCombo: the use of onselect is deprecated. Use 'func' instead. It receives the InputItem as parameter.",
-    'warn_mesh_eltype': "Mesh.setEltype and Mesh.elType are deprecated. You can directly get and set the Mesh.eltype attribute.",
     'warn_mesh_extrude': "Mesh.extrude parameters have changed. The signature is now  extrude(div,dir,length) where length is the total extrusion length.",
     'warn_mesh_reduce_degenerate': "Mesh.reduceDegenerate has changed. It is now an alias for Mesh.splitDegenerate. See the docs.",
     'warn_mesh_smooth': "The Mesh.smooth and TrisSurface.smooth methods have changed. Consult the docs for the new API",

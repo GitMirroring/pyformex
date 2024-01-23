@@ -33,7 +33,6 @@ import sys
 import os
 import importlib
 import datetime
-import warnings
 
 import pyformex as pf
 from pyformex import Path
@@ -1021,6 +1020,24 @@ class Gui(QtWidgets.QMainWindow):
             tb.setEnabled(enable)
 
 
+    def popupMessage(self, text, actions=['OK'], level='info', modal=True,
+                     align='00', **kargs):
+        """Show a short message widget and wait for user acknowledgement.
+
+        There are three levels of messages: 'info', 'warning' and 'error'.
+        They differ only in the icon that is shown next to the test.
+        By default, the message widget has a single button with the text 'OK'.
+        The dialog is closed if the user clicks a button.
+        The return value is the button text.
+        """
+        w = widgets.MessageBox(parent=self, text=text, level=level,
+                               actions=actions, modal=modal, **kargs)
+        #if align == '--':
+        #    w.move(100, 100)
+        if modal:
+            return w.getResults()
+
+
 def exitDialog():
     """Show the exit dialog to the user.
 
@@ -1463,29 +1480,13 @@ You should seriously consider to bail out now!!!
 
     # Set interaction functions
 
-    def show_warning(message, category, filename, lineno, file=None, line=None):
-        """Replace the default warnings.showwarning
-
-        We display the warnings using our interactive warning widget.
-        This feature can be turned off by setting
-        cfg['warnings/popup'] = False
-        """
-        message = str(message)
-        # NOTE: the following will expand our short message identifier
-        # with the expanded message text from messages.py
-        full_message = warnings.formatwarning(message, category, filename, lineno, line)
-        print(full_message)
-        res, check = draw.showMessage(
-            full_message, level='warning',
-            check="Do not show this warning anymore in this and future sessions")
-        print("RETURN", res, check)
-        utils.filterWarning(message, category=category, save=check[0])
-
     if pf.cfg['warnings/popup']:
-        warnings.showwarning = show_warning
+        utils.set_warnings(nice=True, popup=True)
+        pf.GUI.onExit(utils.reset_warnings)
 
-    pf.warning = draw.showWarning
-    pf.error = draw.showError
+    pf.print = draw.printc
+    pf.warning = utils.warning
+    pf.error = utils.error
 
 
     # setup the canvas

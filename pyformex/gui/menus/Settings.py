@@ -661,9 +661,8 @@ def setDebug():
 def resetWarnings():
     """Reset the warning filters to the default."""
     if draw.showWarning(
-            'This will remove all your warning filters and return them to '
-            'factory defaults. This may only become effective in your next '
-            'session.', actions=['Cancel', 'OK']) == 'OK':
+            'This will remove all your configured warning filters and return'
+            ' them to factory defaults.', actions=['Cancel', 'OK']) == 'OK':
         del pf.prefcfg['warnings/filters']
         # There should never be such a value, but just in case:
         del pf.cfg['warnings/filters']

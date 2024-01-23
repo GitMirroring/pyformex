@@ -1479,7 +1479,7 @@ def delaunay2D(object, alpha=0.0, tol=0.001, offset=1.25, bound_tri=False,
     return meshes
 
 
-@utils.deprecated_by('convexHull', 'delaunay3D')
+@utils.deprecated_by('delaunay3D')
 def convexHull(object):
     pass
 

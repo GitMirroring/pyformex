@@ -1776,7 +1776,7 @@ class Formex(Geometry):
 
     # TODO:  deprecate replic, but beware: it is used a lot!!!!
     # so maybe keep for compatibility reasons.
-    # @utils.deprecated_by('Formex.replic','Formex.replicate')
+    # @utils.deprecated_by('Formex.replicate')
     def replic(self, n, step=1.0, dir=0):
         """Return a Formex with n replications in direction dir with step.
 
@@ -1840,7 +1840,7 @@ class Formex(Geometry):
 
     # TODO:  deprecate replicm, but beware: it is used a lot!!!!
     # so maybe keep for compatibility reasons.
-    # @utils.deprecated_by('Formex.replicm','Formex.repm')
+    # @utils.deprecated_by('Formex.repm')
     def replicm(self, n, step=(1.0, 1.0, 1.0), dir=(0, 1, 2)):
         """Replicate in multiple global axis directions.
 
@@ -2445,15 +2445,15 @@ class Formex(Geometry):
     #
     nnodes = npoints
 
-    @utils.deprecated_by('Formex.divide', 'Formex.subdivide')
+    @utils.deprecated_by('Formex.subdivide')
     def divide(self, div):
         return self.subdivide(div)
 
-    @utils.deprecated_by('Formex.withProp', 'Formex.selectProp')
+    @utils.deprecated_by('Formex.selectProp')
     def withProp(self, val):
         return self.selectProp(val)
 
-    @utils.deprecated_by('Formex.elbbox', 'Formex.bboxes')
+    @utils.deprecated_by('Formex.bboxes')
     def elbbox(self):
         return Formex(self.bboxes())
 

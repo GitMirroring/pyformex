@@ -870,55 +870,6 @@ def saveImage(filename=None,    # noqa: C901
                 print("Error while saving image", filename)
 
 
-# REMOVED 2023-01
-# @utils.deprecated_by('image.save', 'image.saveImage')
-# def save(filename=None,
-#          grab=False, window=False, border=False,
-#          format=None, quality=-1, size=None, alpha=True,
-#          multi=False, hotkey=True, autosave=False,
-#          verbose=False):
-#     """Save the pyFormex rendering to an image file.
-
-#     This is a wrapper around :func:`saveImage`, using a slightly
-#     different (but deprecated) interface with reduced functionality.
-#     We describe here only the parameters that are different.
-#     The ``extent`` and ``tool`` parameters are missing and are
-#     replaced with ``window``, ``border`` and ``grab``.
-
-#     Parameters
-#     ----------
-#     window: bool
-#         If True, the full pyFormex window is saved. The default (False)
-#         only saves the central widget with the OpenGL rendering. If there
-#         are multiple viewports, only the current viewport is saved.
-#     border: bool
-#         If True, and also ``window`` is True, the image will also contain
-#         the window border decorations.
-#     grab: bool
-#         If True, the external 'import' program is used to grab the
-#         window from the screen buffers. This mode is also forced by
-#         the ``window=True`` option. The default (False) saves the
-#         image directly using the Qt GUI libraries.
-
-#     """
-#     if grab:
-#         tool = 'magick'
-#         if window:
-#             if border:
-#                 extent = 'bordered'
-#             else:
-#                 extent = 'window'
-#         else:
-#             extent = 'current viewport'
-#     else:
-#         tool = 'qt'
-#         extent = 'current viewport'
-#     saveImage(filename=filename, extent=extent, tool=tool,
-#               format=format, quality=quality, size=size, alpha=alpha,
-#               multi=multi, hotkey=hotkey, autosave=autosave,
-#               verbose=verbose)
-
-
 def saveNext():
     """In multisave mode, save the next image.
 

@@ -220,8 +220,7 @@ class Dict(defaultdict):
         return None
 
     def __init__(self, default_factory=None, *args, **kargs):
-        """Create a new Dict instance.
-        """
+        """Create a new Dict instance."""
         if default_factory is None or callable(default_factory):
             pass
         elif len(args) == 0:

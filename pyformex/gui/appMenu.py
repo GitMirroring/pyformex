@@ -199,7 +199,7 @@ class AppMenu(menu.Menu):
 
     Apps are simply Python modules that have a 'run' function.
     Only these modules will be added to the menu.
-    Only files that are recognized by :func:`utils.is_pyFormex()` as being
+    Only files that are recognized by :func:`utils.is_script()` as being
     pyFormex scripts will be added to the menu.
 
     The constructor takes the following arguments:
@@ -210,7 +210,7 @@ class AppMenu(menu.Menu):
       '.' or '_', will be considered for inclusion in the menu.
       If mode=='app', they will only be included if
       they can be loaded as a module. If mode=='script', they will only be
-      included if they are considered a pyFormex script by utils.is_pyFormex.
+      included if they are considered a pyFormex script by utils.is_script.
       If `files` is specified, `dir` will just be prepended to each file in
       the list.
     - `files`: an explicit list of file names of pyFormex scripts.
@@ -363,7 +363,7 @@ class AppMenu(menu.Menu):
 
     def filterFiles(self, files):
         """Filter a list of scripts"""
-        files = [f for f in files if utils.is_pyFormex(self.fileName(f))]
+        files = [f for f in files if utils.is_script(self.fileName(f))]
         if self.max > 0 and len(files) > self.max:
             files = files[:self.max]
         return files
@@ -589,7 +589,7 @@ class AppMenu(menu.Menu):
                     print("%s is not a pyFormex app!" % appname)
                     return
             else:
-                if not utils.is_pyFormex(name):
+                if not utils.is_script(name):
                     return
                 if skipconfig:
                     # This is here to skip the startup script

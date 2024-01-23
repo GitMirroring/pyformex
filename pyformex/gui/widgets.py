@@ -1535,7 +1535,7 @@ class InputButton(InputItem):
 
     """
     # Revived from deprecation
-    # @utils.deprecated_by('InputButton', 'InputPush')
+    # @utils.deprecated_by('InputPush')
     def __init__(self, name, value, **kargs):
         """Initialize the input item."""
         value = str(value)
@@ -3670,6 +3670,9 @@ class MessageBox(QtWidgets.QMessageBox):
         For each string a pushbutton will be created which can be used
         to exit the dialog and remove the message.
         By default there is a single button labeled 'OK'.
+    check: str | list of str
+        One or more strings that will be shown as check options in the
+        dialog
 
     Notes
     -----
@@ -3746,6 +3749,8 @@ class MessageBox(QtWidgets.QMessageBox):
         user has to click a button (or hit the ESC key) before he can continue.
         Returns the text of the button that was clicked or
         an empty string if ESC was hit.
+
+        If the Dialog has check options, they are returned as a second item.
         """
         self.show(modal=True)
         self.exec_()

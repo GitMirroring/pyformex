@@ -1381,7 +1381,7 @@ class TriSurface(Mesh):
         return at.length(edg[:, 1]-edg[:, 0])
 
 
-    @utils.warning('trisurface_edgeangles')
+    @utils.with_warning('trisurface_edgeangles')
     def edgeAngles(self, return_mask=False):
         """Return the signed angles over all edges.
 
@@ -1798,7 +1798,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         return TriSurface(coordsNew, self.elems, prop=self.prop)
 
 
-    @utils.warning('warn_dualMesh')
+    @utils.with_warning('warn_dualMesh')
     def dualMesh(self, method='median'):
         """Return the dual mesh of a compacted triangulated surface.
 
@@ -3305,7 +3305,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
     webgl = surface2webgl
 
 
-    @utils.deprecated_by('TriSurface.facetArea', 'TriSurface.areas')
+    @utils.deprecated_by('TriSurface.areas')
     def facetArea(self):
         return self.areas()
 
@@ -3701,11 +3701,6 @@ def _adjacency_arrays(elems, nsteps=1):
         adj.append(nodes)
         step += 1
     return adj
-
-
-
-##########################################################################
-####### Deprecated functions #######################
 
 
 # End

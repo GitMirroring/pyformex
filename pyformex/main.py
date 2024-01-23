@@ -186,12 +186,19 @@ def _sanitize_warnings_filters(filters):
         return None
     okfilters = set()
     for f in filters:
-        if isinstance(f, tuple) and len(f) == 4 and f[2] != 'D':
+        if not isinstance(f, tuple) or len(f) != 4:
+            continue
+        if f[1] == '':
+            # Old format
             message, module, c, a = f
+            if c == 'D':
+                continue
+        else:
+            a, message, c, module = f
             message = message.rstrip('$')
             if message in _messages:
                 c = 'P'
-            okfilters.add((message, module, c, a))
+        okfilters.add((a, message, c, module if module else ''))
     if pf.debugon(pf.DEBUG.WARNING):
         print("Sanitized warnings filters configuration:", okfilters)
     return okfilters
@@ -203,12 +210,10 @@ def _sanitize_config(cfg):    # noqa: C901
     cfg is the user configuration that is to be saved.
     """
     from pyformex import Path
-    # Safety checks
-    # Warning filters
-    if 'warnings' in cfg and 'filters' in cfg['warnings']:
-        # We need to check if the cfg really owns the setting
-        if pf.debugon(pf.DEBUG.CONFIG):
-            print('Sanitizing settings')
+    if pf.debugon(pf.DEBUG.CONFIG):
+        print('Sanitizing settings')
+    if pf.debugon(pf.DEBUG.WARNING):
+        print('Sanitizing warning filters')
         c = _sanitize_warnings_filters(cfg['warnings/filters'])
         cfg['warnings/filters'] = c
 
@@ -559,7 +564,7 @@ def run(args=[]):  # noqa: C901
     ## Activate the warning filters
     utils.resetWarningFilters()
     if pf.cfg['warnings/nice']:
-        warnings.formatwarning = utils.format_warning
+        utils.set_warnings(nice=True, popup=False)
 
     # Make sure pf.PF is a Project
     from pyformex.project import Project

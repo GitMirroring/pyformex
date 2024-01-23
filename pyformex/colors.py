@@ -950,7 +950,7 @@ globals().update(colorset('pf'))
 ## deprecated functions ##
 
 import functools
-deprecated = functools.partial(utils.deprecated_func, replace='Color')
+deprecated = functools.partial(utils.deprecated_by, replace='Color')
 
 @deprecated()
 def GLcolor(color):

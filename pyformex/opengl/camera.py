@@ -1284,7 +1284,7 @@ class Camera():
 
     # Deprecated old camera saving format   2023-01
     # TODO: remove after 2023-08
-    @utils.warning('camera_save')
+    @utils.with_warning('camera_save')
     def save(self, filename):
         """Save the camera settings to file"""
         from pyformex.pzffile import dict2str
@@ -1293,7 +1293,7 @@ class Camera():
                       dict2str(self.settings(), 'c') + "\n#End\n")
 
 
-    @utils.warning('camera_save')
+    @utils.with_warning('camera_save')
     def load(self, filename):
         """Load the camera settings from file"""
         from pyformex.pzffile import str2dict

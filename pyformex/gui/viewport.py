@@ -384,14 +384,14 @@ Viewport {i};  Current:{v == self.current};  Settings:
     # TODO: remove after 2023-08
 
 
-    @utils.warning('camera_save')
+    @utils.with_warning('camera_save')
     def save(self, filename):
         """Save the canvas settings to file"""
         d = self.settings()
         open(filename, 'w').write(f"{d!r}\n")
 
 
-    @utils.warning('camera_save')
+    @utils.with_warning('camera_save')
     def load(self, filename):
         """Load the canvas settings from file"""
         f = open(filename, 'r')
