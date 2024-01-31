@@ -82,13 +82,20 @@ def listDuplicates(files):
 
 def deduplicate(files):
     for eqfiles in identical_files(files):
-        res = askItems(#caption="FileDedup",
-                       message="Uncheck the files that you want to delete",
-                       items=[_I(n, True) for n in eqfiles])
+        ok = False
+        while not ok:
+            res = askItems(caption="FileDedup", size=None,
+                           message="Check the files that you want to delete",
+                           items=[_I(n, False) for n in eqfiles])
+            ok = (
+                not res  # canceled
+                or any(not i for i in res.values())  # kept at least one file
+                or ack("Do you really want to delete ALL the duplicate files?")
+                )
         if not res:
-            break
+            break  # a cancel stops everything
         for k in res:
-            if not res[k]:
+            if res[k]:
                 print(f"Deleting '{k}'")
                 Path(k).remove()
     print("Done")

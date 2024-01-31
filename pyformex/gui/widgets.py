@@ -2190,9 +2190,11 @@ class Dialog(QtWidgets.QDialog):
     buttonsattop: bool, optional
         If True, the action buttons are put above the input form. If False,
         they are at the bottom. The default is configured in the user settings.
-    size: tuple (int, int)
-        Initial size of the window (width, height) in pixels. The default
-        is automatically defined by the size policies.
+    size: tuple (int, int) | 'smart'
+        Initial size of the window (width, height) in pixels. If 'smart' and
+        smart placement is configured and the geometry of a window with the
+        same caption was already stored, that window geometry will be restored.
+        Any other provided value will set the window size by the size policies.
 
     Attributes
     ----------
@@ -2233,7 +2235,7 @@ class Dialog(QtWidgets.QDialog):
                  store=None, save=None,
                  prefix='', autoprefix=False, flat=None,
                  scroll=False, buttonsattop=pf.cfg['gui/buttonsattop'],
-                 size=None,  # align_right=False,
+                 size='smart',  # align_right=False,
                  ):
         """Create a dialog window to let the user input some values."""
         if parent is None:
@@ -2265,7 +2267,7 @@ class Dialog(QtWidgets.QDialog):
         if modal is not None:
             self.setModal(modal)
 
-        if size:
+        if isinstance(size, tuple):
             w, h = size
             if isinstance(w, float):
                 w = int(w*pf.GUI.maxsize[0])
@@ -2392,11 +2394,11 @@ class Dialog(QtWidgets.QDialog):
         self.setLayout(self._layout)
 
         # smart placement keeps pos/size for dialogs with same caption
-        if pf.cfg['gui/smart_placement']:
+        if pf.cfg['gui/smart_placement'] and size=='smart':
             saved_geom = pf.cfg['gui/saved_geom'].get(caption, None)
             if saved_geom:
                 # do not set size for windows with default caption:
-                # there may be a very wide range os sizes
+                # there may be a very wide range of sizes
                 if caption != Dialog.default_caption:
                     self.resize(*saved_geom[2:])
                 self.move(*saved_geom[:2])
