@@ -646,7 +646,7 @@ def setDirs(dircfg):
 
 
 def setDebug():
-    options = [i.name for i in pf.DEBUG]
+    options = sorted([i.name for i in pf.DEBUG])
     items = [_I(o, pf.DEBUG[o] in pf.options.debuglevel) for o in options]
     n = (len(options)+1) // 2
     cols = [_C('col', items[:n]), _C('col', items[n:]), ]

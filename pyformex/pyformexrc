@@ -144,7 +144,8 @@ redirect = 'oe'  # redirect both stdOut and stdErr
 history = []
 scripthistory = []
 apphistory = []
-history_max = 20       # max apps/scripts in history
+scripts_max = 100      # max apps/scripts in menu
+history_max = 50       # max apps/scripts in history
 
 # icondirs: list of paths to search for icons, first match wins
 icondirs = [icondir/'64x64', icondir]

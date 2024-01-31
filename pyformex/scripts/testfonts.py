@@ -34,8 +34,6 @@ The save option should probably be refined (overwrite existing?)
 and put into the dialog.
 
 """
-
-
 from pyformex.gui.draw import *
 from pyformex.opengl.actors import *
 from pyformex.opengl.textext import *

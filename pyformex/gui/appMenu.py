@@ -273,7 +273,7 @@ class AppMenu(menu.Menu):
 
     def __init__(self, title, dir=None, files=None, mode='app', ext=None,
                  recursive=None, max=0, autoplay=False, toplevel=True,
-                 parent=None, before=None):
+                 parent=None, before=None, maxsize=0):
         """Create a menu with pyFormex apps/scripts to play."""
         if pf.debugon(pf.DEBUG.APPS):
             print(f"New AppMenu {title}: {dir=}; {files=}")
@@ -303,6 +303,8 @@ class AppMenu(menu.Menu):
         else:
             self.pkg = None
         self.load()
+        # if maxsize > 0:
+        #     self.split(maxsize)
 
 
     def loadCatalog(self):
@@ -348,7 +350,7 @@ class AppMenu(menu.Menu):
             if d[0] not in '._':  # skip hidden and private dirs
                 _ = AppMenu(d, self.dir / d, mode=self.mode, ext=self.ext,
                             autoplay=self.autoplay, recursive=self.recursive,
-                            parent=self)
+                            parent=self, maxsize=pf.cfg['gui/scripts_max'])
 
 
     def getFiles(self):
@@ -647,7 +649,7 @@ def unloadCurrentApp():
     apps.unload(appname)
 
 
-def createAppMenu(mode='app', parent=None, before=None):
+def createAppMenu(mode='app', parent=None, before=None, maxsize=0):
     """Create the menu(s) with pyFormex apps
 
     This creates a menu with all examples distributed with pyFormex.
@@ -680,7 +682,9 @@ def createAppMenu(mode='app', parent=None, before=None):
     for name, path in appdirs:
         if pf.debugon(pf.DEBUG.APPS | pf.DEBUG.MENU):
             print("Loading menu %s from %s" % (name, path))
-        _ = AppMenu(name, path, mode=mode, autoplay=True, parent=appmenu)
+        _m = AppMenu(name, path, mode=mode, autoplay=True, parent=appmenu,
+                     maxsize=pf.cfg['gui/scripts_max'])
+        _m.split(pf.cfg['gui/scripts_max'])
 
     setattr(pf.GUI, f"{mode}history", history)
 

@@ -382,13 +382,17 @@ class Menu(QtWidgets.QMenu, BaseMenu):
     tearoff: bool
         If True, the Menu can be teared of from its parent and used as
         a standalone popup menu.
+    insert: bool, optional
+        If True (default), insert the Menu in its parent (if provided).
+        The default is True, so that a Menu is automatically inserted
+        in its parent Menu. It can be set to False to avoid it and likely
+        inserted it later manually.
     """
 
     def __init__(self, title='Menu', parent=None, before=None,
-                 items=None, func=None, tearoff=False):
+                 items=None, func=None, tearoff=False, insert=True):
         """Initialize the Menu."""
         super().__init__(title, parent)
-        BaseMenu.__init__(self, parent, before=before, items=items, func=func)
         if parent is None:
             self.setWindowFlags(QtCore.Qt.Dialog)
             self.setWindowTitle(title)
@@ -396,6 +400,8 @@ class Menu(QtWidgets.QMenu, BaseMenu):
             if tearoff:
                 print("TEAR OFF menus are experimental")
             self.setTearOffEnabled(tearoff)
+        BaseMenu.__init__(self, parent if insert else None,
+                          before=before, items=items, func=func)
         self.done = False
 
     def remove(self):
@@ -403,6 +409,29 @@ class Menu(QtWidgets.QMenu, BaseMenu):
         self.close()
         if self.parent:
             self.parent.removeItem(self.title())
+
+    def split(self, maxsize):
+        """Split a menu in multiple submenus of maximum size
+
+        If Menu contains more than maxsize actions, it is split
+        in a number of smaller submenus, named after the menu
+        title and adding '-1', '-2', etc.
+        """
+        if maxsize <= 5:
+            return
+        nactions = len(self.actions())
+        if nactions <= maxsize:
+            return
+        nsubmenus = (nactions - 1) // maxsize + 1
+        submenus = []
+        for i in range(nsubmenus):
+            m = Menu(f'{self.title()}-{i+1}', parent=self, insert=False)
+            m.addActions(self.actions()[:maxsize])
+            for a in m.actions():
+                self.removeAction(a)
+            submenus.append(m)
+        for m in submenus:
+            self.addMenu(m)
 
 
     # def toolbar(self, name):
