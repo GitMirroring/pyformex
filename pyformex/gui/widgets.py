@@ -4037,4 +4037,14 @@ def setCustomColors(col):
 # Set the QColorDialog custom colors to the pyFormex palette
 setCustomColors(Color.palette)
 
+
+def listInputItems():
+    for k in globals():
+        if k.startswith('_'):
+            continue
+        v = globals()[k]
+        if isinstance(v, type) and issubclass(v, InputItem):
+            print(f"{v.__name__}:", v.__doc__.split('\n')[0])
+
+
 # End
