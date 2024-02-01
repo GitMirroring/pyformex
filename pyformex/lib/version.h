@@ -1,1 +1,1 @@
-#define VERSION "3.5.dev3"
+#define VERSION "3.6.dev4"

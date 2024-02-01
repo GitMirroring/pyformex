@@ -36,7 +36,7 @@ import sys
 import datetime
 start_time = datetime.datetime.now()
 __prog__ = "pyformex"
-__version__ = "3.5.dev3"
+__version__ = "3.6.dev4"
 __revision__ = __version__
 __branch__ = "master"
 Copyright = 'Copyright (C) 2004-2024 Benedict Verhegghe'
@@ -233,6 +233,7 @@ if installtype == 'G':
     def run_cmd(cmd):
         """Run command"""
         import subprocess
+        # print(f"{cmd=}")
         P = subprocess.Popen(
             str(cmd), stdout=subprocess.PIPE, shell=True, universal_newlines=True
         )
@@ -265,12 +266,10 @@ if installtype == 'G':
             ext = '.so'
         msg = ''
         for lib in libraries:
-            if lib.startswith('_'):
-                src = libdir / lib + '.pyx'
-            else:
-                src = libdir / lib + '.c'
+            ver = libdir / 'version.h'
+            src = libdir / lib + '.c'
             obj = libdir / lib + ext
-            if not obj.exists() or obj.mtime < src.mtime:
+            if not obj.exists() or obj.mtime < src.mtime or obj.mtime < ver.mtime:
                 msg += f"\nThe compiled library '{lib}' is not up to date!"
         return msg
 
