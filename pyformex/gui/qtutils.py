@@ -91,5 +91,30 @@ def printpos(w, t=''):
 def sizeReport(w, t=''):
     return f"{t} {w.width()} x {w.height()}"
 
+def findChild(widget, clas=None, text=None, start=0):
+    """Find a child widget.
+
+    Parameters
+    ----------
+    widget:
+        The parent widget
+    clas:
+        The QWidget class of the child to find. Default is any.
+    text:
+        The text of the child widget. Default is any.
+
+    Returns
+    -------
+    widget | None
+        The first widget matching the specifications.
+    """
+    for w in widget.children()[start:]:
+        if clas and not isinstance(w, clas):
+            continue
+        if text and (not hasattr(w, 'text') or w.text() != text):
+            continue
+        return w
+
+
 
 #### End

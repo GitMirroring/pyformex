@@ -35,12 +35,10 @@ from abc import ABC, abstractmethod
 import numpy as np
 
 import pyformex as pf
-from pyformex import utils
-import pyformex.arraytools as at
+from pyformex import arraytools as at
 from pyformex.coords import Coords
 from pyformex.attributes import Attributes
 from pyformex.olist import List
-
 
 #####################
 # Decorators

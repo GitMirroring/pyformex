@@ -42,6 +42,7 @@ from pyformex import process
 from pyformex import utils
 from pyformex import coords
 from pyformex import Path
+from pyformex.colors import Color
 from pyformex.attributes import Attributes
 from pyformex.formex import Formex, connect
 from pyformex.gui import dialogs
@@ -56,8 +57,8 @@ from pyformex.core import chdir, named, runAny, PzfFile, Coords, Varray
 # Extra things that we want in the scripting language
 from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
 from pyformex.gui import views
-from pyformex.gui.toolbar import pick
-from pyformex.gui.timer import Timer
+from pyformex.gui.toolbar import pick  # noqa: F401
+from pyformex.gui.timer import Timer   # noqa: F401
 # TODO: undesired * imports: move to gui/__init__.py?
 from pyformex.core import *    # noqa: F403, F401
 from pyformex.colors import *     # noqa: F403, F401
@@ -892,9 +893,13 @@ def barrelRoll(n=36):
 
 # Physical camera movements
 def dollyOut(factor='zoomfactor'):
+    if not pf.canvas.camera.perspective:
+        utils.warn('warn_dolly_zoom_projection')
     pf.canvas.camera.dolly(get_factor(factor))
     pf.canvas.update()
 def dollyIn(factor='zoomfactor'):
+    if not pf.canvas.camera.perspective:
+        utils.warn('warn_dolly_zoom_projection')
     pf.canvas.camera.dolly(1./get_factor(factor))
     pf.canvas.update()
 

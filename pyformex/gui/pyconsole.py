@@ -439,7 +439,7 @@ class PyConsole(QtWidgets.QWidget):
 
     def ctrld(self):
         """Close the PyConsole"""
-        #self.parent().close()
+        # self.parent().close()
         self.topLevelWidget().close()  # alternatively
 
     def setFocus(self):
@@ -601,7 +601,7 @@ if __name__ == '__main__':
 
         def closeEvent(self, event):
             """My very own closeEvent"""
-            if (not confirm_exit or
+            if (not self.confirm_exit or
                     QtWidgets.QMessageBox.question(
                         self, 'About to quit', 'Do you really want to exit?') ==
                     QtWidgets.QMessageBox.StandardButton.Yes):

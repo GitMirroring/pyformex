@@ -30,8 +30,9 @@ This module defines the functions for creating the pyFormex window toolbars.
 """
 import pyformex as pf
 from pyformex import utils
-from pyformex.gui import QtGui, QPixmap
+from pyformex.gui import QtGui, QtWidgets, QPixmap
 from pyformex.gui import widgets
+from pyformex.gui import qtutils
 
 
 ############################## functions for the pick button ############
@@ -423,6 +424,8 @@ def addCameraButtons(toolbar):
     # optional:
     #  3 : REPEAT  (default True)
     from pyformex.gui.menus import Camera
+    zoom = pf.cfg['gui/buttonzoom']
+    Zoom = zoom.capitalize()
     buttons = [
         ("Rotate left", "rotleft", Camera.getfunc('rotLeft')),
         ("Rotate right", "rotright", Camera.getfunc('rotRight')),
@@ -434,8 +437,8 @@ def addCameraButtons(toolbar):
         ("Translate right", "right", Camera.getfunc('panRight')),
         ("Translate down", "down", Camera.getfunc('panDown')),
         ("Translate up", "up", Camera.getfunc('panUp')),
-        ("Zoom In", "zoomin", Camera.getfunc('dollyIn')),
-        ("Zoom Out", "zoomout", Camera.getfunc('dollyOut')),
+        (Zoom+" In", "zoomin", Camera.getfunc(zoom+'In')),
+        (Zoom+" Out", "zoomout", Camera.getfunc(zoom+'Out')),
         ("Zoom All", "zoomall", Camera.getfunc('zoomAll'), False),
         ("Zoom Rectangle", "zoomrect", Camera.getfunc('zoomRectangle'), False),
     ]
@@ -456,6 +459,14 @@ def addCameraButtons(toolbar):
             # b.released.connect(a.toggle)
         b.setToolTip(but[0])
 
+
+def enable_zoom_buttons(state):
+    cb = pf.GUI.camerabar
+    if cb:
+        for text in ('Zoom In', 'Zoom Out'):
+            b = qtutils.findChild(cb, text=text, clas=QtWidgets.QToolButton)
+            if b:
+                b.setEnabled(state)
 
 #######################################################################
 # Canvas Toggle buttons #
@@ -614,6 +625,10 @@ def addPerspectiveButton(toolbar):
 def updatePerspectiveButton():
     """Update the perspective button to correct state."""
     perspective_button.update_status()
+    # print(pf.cfg['gui/disableprojdolly'], pf.cfg['gui/buttonzoom'])
+    # if pf.cfg['gui/disableprojdolly'] and pf.cfg['gui/buttonzoom'] == 'dolly':
+    #     print(perspective_button.getstate())
+    #     enable_zoom_buttons(perspective_button.getstate())
 
 def setPerspective():
     perspective_button.setstate(True)

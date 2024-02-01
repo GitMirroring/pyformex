@@ -419,26 +419,30 @@ def show_warning(message, category, filename, lineno, file=None, line=None):
     if pf.GUI:
         if category == PyformexWarning:
             check = "Do not show this warning anymore in this and future sessions"
-            action = 'ignore'
-            save = 'i'
         elif category == PyformexRuntimeWarning:
             check = "Do not show this warning anymore during this session"
-            action = 'ignore'
-            save = ''
         else:
             check = None
-            action = None
-            save = ''
         level = 'error' if category == PyformexRuntimeError else 'warning'
         res = pf.GUI.popupMessage(full_message, level=level, check=check)
         if check:
             res, check = res
-        if res == 'OK' and check is not None:
-            if check[0]:
-                utils.filter_warning(action, message, category,
-                                     module='', save=save)
+        save = check is not None and check[0]
+        if category == PyformexWarning:
+            action = 'ignore' if save else ''
+            save = 'i' if save else ''
+        elif category == PyformexRuntimeWarning:
+            action = 'ignore' if save else ''
+            save = ''
+        else:
+            action = ''
+            save = ''
+        print(f"{action=}, {save=}")
+        if action or save:
+            filter_warning(action, message, category, module='', save=save)
     else:
         print(full_message)
+
 
 orig_formatwarning = warnings.formatwarning
 orig_showwarning = warnings.showwarning
@@ -447,6 +451,7 @@ def set_warnings(nice=True, popup=True):
     """Sets how to show warnings"""
     warnings.formatwarning = format_warning if nice else orig_formatwarning
     warnings.showwarning = show_warning if popup else orig_showwarning
+
 
 reset_warnings = functools.partial(set_warnings, nice=False, popup=False)
 
@@ -462,7 +467,7 @@ def warn(message, category=PyformexWarning, stacklevel=2, uplevel=0):
     >>> warn('test_message')
     """
     if not pf.pytest:
-        from pyformex import messages
+        # from pyformex import messages
         # messages._message_replace = replace
         warnings.warn(message, category=category, stacklevel=stacklevel+uplevel)
 

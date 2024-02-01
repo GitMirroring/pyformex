@@ -1032,7 +1032,7 @@ class Gui(QtWidgets.QMainWindow):
         """
         w = widgets.MessageBox(parent=self, text=text, level=level,
                                actions=actions, modal=modal, **kargs)
-        #if align == '--':
+        # if align == '--':
         #    w.move(100, 100)
         if modal:
             return w.getResults()

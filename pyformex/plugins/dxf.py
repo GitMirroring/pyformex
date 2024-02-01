@@ -29,6 +29,7 @@
 This module allows to import and export some simple geometrical items
 in DXF format.
 """
+import pyformex as pf
 from pyformex import curve
 from pyformex import utils
 from pyformex.core import Formex

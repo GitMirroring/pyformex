@@ -377,6 +377,7 @@ def _print_err(*args, **kargs):
     file = kargs.pop('file', sys.stderr)
     print(*args, **kargs, file=file)
 
+
 printc = _print_col
 warning = _print_err
 error = _print_err

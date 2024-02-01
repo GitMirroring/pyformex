@@ -388,7 +388,10 @@ Project name: {self.filename}
 
 Old project format
 ------------------
-This is an old format project file. Unless you need to read this project file from an older pyFormex version, we strongly advise you to convert the project file to the latest format. Otherwise future versions of pyFormex might not be able to read it back.
+This is an old format project file. Unless you need to read this project file
+from an older pyFormex version, we strongly advise you to convert the project
+file to the latest format. Otherwise future versions of pyFormex might not be
+able to read it back.
 """)
             pos = f.tell()
             if self.gzip > 0:

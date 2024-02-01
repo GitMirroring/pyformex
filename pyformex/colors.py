@@ -949,7 +949,7 @@ globals().update(colorset('pf'))
 ############################
 ## deprecated functions ##
 
-import functools
+import functools   # noqa: E402
 deprecated = functools.partial(utils.deprecated_by, replace='Color')
 
 @deprecated()

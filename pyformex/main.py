@@ -32,7 +32,6 @@ startup script.
 """
 import sys
 import os
-import warnings
 from inspect import cleandoc as dedent
 from contextlib import redirect_stdout, redirect_stderr
 
@@ -148,9 +147,14 @@ def loadUserConfig():  # noqa: C901
 
     # Set this as preferences config
     pf.prefcfg = pf.cfg
+
+    # TODO: FIX THIS CONCEPTUALLY
+    # Make sure that we have separate warnings filters
+    if id(pf.prefcfg['warnings/filters']) == id(pf.refcfg['warnings/filters']):
+        pf.prefcfg['warnings/filters'] = set()
+
     if pf.debugon(pf.DEBUG.CONFIG):
         print("=" * 60)
-    if pf.debugon(pf.DEBUG.CONFIG):
         print(f"Config: {pf.prefcfg}")
     pf.cfg = Config(default=pf.prefcfg)
 
@@ -181,6 +185,8 @@ def _sanitize_warnings_filters(filters):
 
     Returns the corrected setting, possibly None.
     """
+    if pf.debugon(pf.DEBUG.WARNING):
+        print('Sanitizing warning filters', filters)
     from .messages import _messages
     if not isinstance(filters, (set, list)):
         return None
@@ -196,7 +202,7 @@ def _sanitize_warnings_filters(filters):
         else:
             a, message, c, module = f
             message = message.rstrip('$')
-            if message in _messages:
+            if c == 'U' and message in _messages:
                 c = 'P'
         okfilters.add((a, message, c, module if module else ''))
     if pf.debugon(pf.DEBUG.WARNING):
@@ -213,7 +219,6 @@ def _sanitize_config(cfg):    # noqa: C901
     if pf.debugon(pf.DEBUG.CONFIG):
         print('Sanitizing settings')
     if pf.debugon(pf.DEBUG.WARNING):
-        print('Sanitizing warning filters')
         c = _sanitize_warnings_filters(cfg['warnings/filters'])
         cfg['warnings/filters'] = c
 
@@ -307,9 +312,7 @@ def savePreferences():
     pf.preffile.parent.mkdir(parents=True, exist_ok=True)
 
     # Do not store the refcfg warning filters: we add them on startup
-    a = set(pf.prefcfg['warnings/filters'])
-    b = set(pf.refcfg['warnings/filters'])
-    pf.prefcfg['warnings/filters'] = a-b
+    pf.prefcfg['warnings/filters'] -= pf.refcfg['warnings/filters']
 
     # Currently erroroneously processed, therefore not saved
     del pf.prefcfg['render/light0']

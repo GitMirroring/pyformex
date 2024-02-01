@@ -203,6 +203,8 @@ autozoomfactor = 1.732  # enlargement factor for the autozoom (sqrt(3))
 wheelzoomfactor = -0.25  # enlargement factor for the wheelzoom
 dynazoom = ['area', 'dolly']     # preferred zoom technique ('area', 'dolly', 'lens' or 'none')
 wheelzoom = 'area'    # action performed by the wheel ('area', 'dolly', 'lens')
+buttonzoom = 'dolly'  # action performed by the zoom buttons
+disableprojdolly = False # Set True to disable dolly in/out in projective mode
 
 # Which modifier keys are to be used during picking to
 # - move (pan, rotate, zoom)

@@ -216,14 +216,16 @@ def settings():
         for t in ('histfile', 'histmax', 'linenumbers')
     ]
     startup_settings = [
-        _I('_info_01_', 'The settings on this page will only become active '
-           'after restarting pyFormex', itemtype='info'),
+        _I('_info_01_',
+           '..\n\n**The settings on this page will only become active '
+           'after restarting pyFormex**', itemtype='label', text="",),
         _I('gui/bindings', bindings_current, choices=bindings_choices,
            tooltip="The Python bindings for the Qt libraries"),
         _I('gui/splash', text='Splash image', itemtype='filename', filter='img',
            mode='exist', preview=splashviewer),
         splashviewer,
         _G('Console', console_options),
+        _I('gui/buttonzoom', choices=['dolly', 'zoom']),
     ]
     ##### GUI settings #####
     gui_appearance = [
@@ -663,7 +665,8 @@ def resetWarnings():
     if draw.showWarning(
             'This will remove all your configured warning filters and return'
             ' them to factory defaults.', actions=['Cancel', 'OK']) == 'OK':
-        del pf.prefcfg['warnings/filters']
+        # DO NOT del pf.prefcfg['warnings/filters'] !!
+        pf.prefcfg['warnings/filters'] = set()
         # There should never be such a value, but just in case:
         del pf.cfg['warnings/filters']
         # Reload the filters here to activate the new setting
