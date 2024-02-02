@@ -40,7 +40,8 @@ COREMODULES= adjacency apps attributes \
     candy cmdtools collection config connectivity coords coordsys curve \
     database elements field fileread filetools filewrite flatkeydb \
     geometry geomfile geomtools globalformat inertia \
-    main multi mydict olist options path polygons process project pzffile \
+    main multi mydict messages olist options \
+    path polygons process project pzffile \
     script simple software \
     timing track trisurface utils varray
 # sendmail currently fails
@@ -48,7 +49,7 @@ COREMODULES= adjacency apps attributes \
 GUIMODULES= $(addprefix gui., \
     appMenu colorscale dialogs drawlock guifunc guimain \
     image menu pyconsole qtcanvas qtgl qtutils signals\
-    toolbar viewport views widgets \
+    timer toolbar viewport views widgets \
     )
 OPENGLMODULES= $(addprefix opengl., \
     actors camera canvas canvas_settings decors drawable  \
@@ -57,7 +58,7 @@ OPENGLMODULES= $(addprefix opengl., \
     )
 PLUGINMODULES= $(addprefix plugins., \
     bifmesh \
-    cameratools ccxdat ccxinp datareader dicomstack dxf \
+    cameratools ccxdat ccxinp clustering datareader dicomstack dxf \
     fe fe_abq fe_post flavia gts_itf http_server \
     imagearray isopar isosurface lima mesh_io neu_exp nurbs objects \
     partition plot2d polygon polynomial \
@@ -65,7 +66,7 @@ PLUGINMODULES= $(addprefix plugins., \
     tetgen tools turtle units web webgl \
     )
 LIBMODULES= $(addprefix lib., \
-    misc_c nurbs_c clust_c misc_e nurbs_e clust \
+    misc_c nurbs_c clust_c misc_e nurbs_e \
     )
 
 AUTOREF= $(AUTOMODULES) $(COREMODULES) $(GUIMODULES) $(OPENGLMODULES) $(PLUGINMODULES) $(LIBMODULES)
@@ -89,6 +90,19 @@ all: ${AUTOSRC}
 
 clean:
 	rm -f ${AUTOSRC}
+
+
+
+pyformex.rst: ${PYFORMEXDIR}/__init__.py
+	@echo "====== $* ======="
+	${PYFORMEX} --docmodule __init__ && \
+	sed 's|__init__|pyformex|' __init__.rst > pyformex.rst && \
+        rm __init__.rst
+
+plugins.rst: ${PYFORMEXDIR}/plugins/__init__.py
+	@echo "====== plugins.$* ======="
+	${PYFORMEX} --docmodule plugins
+
 
 %.rst: ${PYFORMEXDIR}/%.py
 	@echo "====== $* ======="

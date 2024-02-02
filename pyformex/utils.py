@@ -24,16 +24,13 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""A collection of miscellaneous utility functions.
+"""A collection of miscellaneous utility functions
 
 The pyformex.utils module contains a wide variety of utilitary functions.
 Because there are so many and they are so widely used, the utils module
 is imported in the environment where scripts and apps are executed, so
 that users can always call the utils functions without explicitely
 importing the module.
-
-Module attributes
-~~~~~~~~~~~~~~~~~
 
 Attributes
 ----------
@@ -44,44 +41,45 @@ FileTypes: dict
     pyFormex.  But users can add their own definitions too, just by creating
     an instance of :class:`FileType`.
 
-Examples
---------
->>> for k,v in FileTypes.items(): print(f"{k} = '{v}'")
-all = 'All files (*)'
-ccx = 'CalCuliX files (*.dat *.inp)'
-dcm = 'DICOM images (*.dcm)'
-dxf = 'AutoCAD DXF files (*.dxf)'
-dxftext = 'Converted AutoCAD files (*.dxftext)'
-flavia = 'flavia results (*.flavia.msh *.flavia.res)'
-gts = 'GTS files (*.gts)'
-gz = 'Compressed files (*.gz *.bz2)'
-html = 'Web pages (*.html)'
-icon = 'Icons (*.xpm)'
-img = 'Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)'
-inp = 'Abaqus or CalCuliX input files (*.inp)'
-neu = 'Gambit Neutral files (*.neu)'
-obj = 'Wavefront OBJ files (*.obj)'
-off = 'Geomview object files (*.off)'
-pgf = 'pyFormex geometry files (*.pgf)'
-ply = 'Stanford Polygon File Format files (*.ply)'
-png = 'PNG images (*.png)'
-poly = 'Polygon files (*.off *.obj *.ply)'
-postproc = 'Postproc scripts (*.post.py)'
-pyformex = 'pyFormex scripts (*.py)'
-pyf = 'pyFormex projects (*.pyf)'
-python = 'Python files (*.py)'
-pzf = 'pyFormex zip files (*.pzf)'
-smesh = 'Tetgen surface mesh files (*.smesh)'
-stl = 'STL files (*.stl)'
-stlb = 'Binary STL files (*.stl)'
-surface = 'Surface models (*.gts *.stl *.off *.obj *.ply)'
-tetsurf = 'Tetgen surface (*.smesh)'
-tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
-video = 'Video (*.mp4)'
-vtk = 'VTK types (*.vtk *.vtp)'
-vtp = 'vtkPolyData file (*.vtp)'
-geometry = 'All Geometry files (*.gts *.inp *.neu *.obj *.off *.pgf *.ply *.pzf *.stl *.vtk *.vtp)'
-"""  # noqa: E501
+"""
+# Examples
+# --------
+# >>> for k,v in FileTypes.items(): print(f"{k} = '{v}'")
+# all = 'All files (*)'
+# ccx = 'CalCuliX files (*.dat *.inp)'
+# dcm = 'DICOM images (*.dcm)'
+# dxf = 'AutoCAD DXF files (*.dxf)'
+# dxftext = 'Converted AutoCAD files (*.dxftext)'
+# flavia = 'flavia results (*.flavia.msh *.flavia.res)'
+# gts = 'GTS files (*.gts)'
+# gz = 'Compressed files (*.gz *.bz2)'
+# html = 'Web pages (*.html)'
+# icon = 'Icons (*.xpm)'
+# img = 'Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)'
+# inp = 'Abaqus or CalCuliX input files (*.inp)'
+# neu = 'Gambit Neutral files (*.neu)'
+# obj = 'Wavefront OBJ files (*.obj)'
+# off = 'Geomview object files (*.off)'
+# pgf = 'pyFormex geometry files (*.pgf)'
+# ply = 'Stanford Polygon File Format files (*.ply)'
+# png = 'PNG images (*.png)'
+# poly = 'Polygon files (*.off *.obj *.ply)'
+# postproc = 'Postproc scripts (*.post.py)'
+# pyformex = 'pyFormex scripts (*.py)'
+# pyf = 'pyFormex projects (*.pyf)'
+# python = 'Python files (*.py)'
+# pzf = 'pyFormex zip files (*.pzf)'
+# smesh = 'Tetgen surface mesh files (*.smesh)'
+# stl = 'STL files (*.stl)'
+# stlb = 'Binary STL files (*.stl)'
+# surface = 'Surface models (*.gts *.stl *.off *.obj *.ply)'
+# tetsurf = 'Tetgen surface (*.smesh)'
+# tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
+# video = 'Video (*.mp4)'
+# vtk = 'VTK types (*.vtk *.vtp)'
+# vtp = 'vtkPolyData file (*.vtp)'
+# geometry = 'All Geometry files (*.gts *.inp *.neu *.obj *.off *.pgf *.ply *.pzf *.stl *.vtk *.vtp)'
+# """  # noqa: E501
 
 import os
 import re
@@ -100,6 +98,14 @@ from pyformex.filetools import *    # noqa: F403
 from pyformex.software import Module, External    # noqa: F401
 from pyformex.mydict import formatDict            # noqa: F401
 
+
+shuffle = random.shuffle
+# _exclude_members_ = [
+#     'is_pyformex_warning', 'filter_warning', 'printWarningFilters'
+#     'show_warning', 'set_warnings', 'warning', 'utils', 'is_pyFormex',
+#     ]
+
+
 def pzf_register(clas):
     """Class decorator to allow load from PZF format.
 
@@ -111,8 +117,6 @@ def pzf_register(clas):
     pzffile.register(clas)
     return clas
 
-
-shuffle = random.shuffle
 
 
 ### Decorators ###
@@ -139,6 +143,7 @@ def memoize(func):
     We create a class with a single method, returning a list of 10
     random ints in the range from 0 to 20. The method's result is
     memoized.
+
     >>> class C:
     ...     @memoize
     ...     def random_ints(self):
@@ -197,13 +202,34 @@ def memoize(func):
 ######### WARNINGS ##############
 
 class PyformexWarning(UserWarning):
+    """Warning category for announcing changes in pyFormex code
+
+    This is used to warn the user about changes and deprecations
+    in pyFormex. The messages from this category are normally stored
+    in the messages module. The user can filter the messages out for
+    the current and future sessions.
+    """
     name = 'pyFormex Warning'
+
 class PyformexRuntimeWarning(UserWarning):
+    """Warning category for run time warnings
+
+    Run time warnings are warnings to the end user that can only be filtered
+    out for the current session.
+    """
     name = 'Runtime Warning'
+
 class PyformexRuntimeError(UserWarning):
+    """Warning category for run time errors
+
+    Run time error are obvious errors that should always be notified to
+    the user. They can not be filtered out.
+    """
     name = 'Runtime Error'
 
+
 def is_pyformex_warning(exc):
+    """Check that an exception is one of the Pyformex Warnings"""
     return exc.__name__.startswith('Pyformex')
 
 
@@ -224,8 +250,8 @@ def rev_lookup(dictionary, value, default=None):
     Returns
     -------
     key: anything
-        The first key in the dict whose value matches the given ``value``,
-        or ``default`` if no match was found.
+        The first key in the dict whose value matches the given *value*,
+        or *default* if no match was found.
     """
     for key, val in dictionary.items():
         if val==value:
@@ -357,20 +383,18 @@ def printWarningFilters():
 def format_warning(message, category, filename, lineno, line=None):
     """Format a warning message.
 
-    This acts as a replacement for :func:`warnings.formatwarning.
+    This acts as a replacement for :func:`warnings.formatwarning`.
     Its parameters have the same meaning, with the special cases
     mentioned below.
 
     Parameters
     ----------
     message: str | Warning
-        The message to be shown. If ``category`` is PyformexWarning,
+        The message to be shown. If *category* is PyformexWarning,
         the message is a simple mnemonic string and is looked up
         with :func:`messages.getMessage` to get the complete message.
         If the resulting message does not start with '..', it is
         decorated to create an ReST format message with a proper header.
-
-    string. The full message is then found from the message module.
 
     Examples
     --------
@@ -412,7 +436,7 @@ def show_warning(message, category, filename, lineno, file=None, line=None):
 
     We display the warnings using our interactive warning widget.
     This feature can be turned off by setting
-    cfg['warnings/popup'] = False
+    ``cfg['warnings/popup'] = False``
     """
     # expand the message with text from messages.py
     full_message = warnings.formatwarning(message, category, filename, lineno, line)
@@ -456,28 +480,33 @@ def set_warnings(nice=True, popup=True):
 reset_warnings = functools.partial(set_warnings, nice=False, popup=False)
 
 def warn(message, category=PyformexWarning, stacklevel=2, uplevel=0):
-    #  , replace=[]):
     """Create a warning through Python's warnings system.
 
-    This is like warnings.warn, but allows for text replacement in the message
-    and it has an uplevel that is added to stacklevel.
+    This is like :func:`warnings.warn`, but the default category is
+    :class:`PyformexWarning` and it takes an extra uplevel argument
+    whose value is added to the stacklevel (because it is easier to
+    specify a relative level).
 
     Examples
     --------
     >>> warn('test_message')
     """
     if not pf.pytest:
-        # from pyformex import messages
-        # messages._message_replace = replace
         warnings.warn(message, category=category, stacklevel=stacklevel+uplevel)
 
 # Specialized versions to set for user access
 def warning(message, uplevel=0):
-    """Create a pyFormex run time warning."""
+    """Create a pyFormex run time warning.
+
+    This calls :func:`warn` with category :class:`PyformexRuntimeWarning`.
+    """
     warn(message, category=PyformexRuntimeWarning, uplevel=uplevel+1)
 
 def error(message, uplevel=0):
-    """Create a pyFormex run time error."""
+    """Create a pyFormex run time warning.
+
+    This calls :func:`warn` with category :class:`PyformexRuntimeError`.
+    """
     warn(message, category=PyformexRuntimeError, uplevel=uplevel+1)
 
 
@@ -508,8 +537,8 @@ def deprecated_by(replace=None, *, uplevel=0):
     """Decorator to deprecate a function by another one.
 
     Adding this decorator to a function will warn the user with a
-    message that the `old` function is deprecated in favor of `new`,
-    at the first execution of `old`.
+    message that the function is deprecated and should be replaced
+    with  *replace*.
     """
     def decorator(func):
         def wrapper(*_args, **_kargs):
@@ -535,7 +564,7 @@ def system(args, *, verbose=False, wait=True, **kargs):
 
     This is a wrapper around the :func:`process.run` function,
     aimed particularly at the pyFormex GUI user. It has one extra parameter:
-    `verbose`. See :func:`process.run` for the other parameters.
+    *verbose*. See :func:`process.run` for the other parameters.
 
     Parameters
     ----------
@@ -1557,6 +1586,8 @@ def underlineHeader(s, c='-'):
         inserted below the first line. The new line has the same length
         as the first, but all characters are equal to the specified char.
 
+    Examples
+    --------
     >>> print(underlineHeader("Hello World"))
     Hello World
     -----------
@@ -2176,7 +2207,7 @@ def totalMemSize(o, handlers={}, verbose=False):
 
     Automatically finds the contents of the following builtin containers and
     their subclasses:  tuple, list, deque, dict, set and frozenset.
-    To search other containers, add handlers to iterate over their contents:
+    To search other containers, add handlers to iterate over their contents::
 
         handlers = {SomeContainerClass: iter,
                     OtherContainerClass: OtherContainerClass.get_elements}
@@ -2232,82 +2263,82 @@ def memUsed():
 ###########################################################################
 ####  Deprecated  #####
 
-# TODO: remove in 3.4
+# #TODO: to be removed in 3.5 (unless --deprecated is given)
 
-is_pyFormex = is_script
+if True:      #pf.options.deprecated and not pf.sphinx:
+    is_pyFormex = is_script
 
+    @deprecated_by('Path.glob')
+    def globFiles(pattern, sort=hsorted):    # noqa: F405
+        return Path.glob(pattern)
 
-@deprecated_by('Path.glob')
-def globFiles(pattern, sort=hsorted):    # noqa: F405
-    return Path.glob(pattern)
+    @deprecated_by('utils.listFonts')
+    def listAllFonts():
+        return listFonts()    # noqa: F405
 
-@deprecated_by('utils.listFonts')
-def listAllFonts():
-    return listFonts()    # noqa: F405
+    @deprecated_by('utils.command')
+    def runCommand(cmd, timeout=None, shell=True, **kargs):
+        P = command(cmd, timeout=timeout, shell=shell, **kargs)
+        return P.returncode, P.stdout.rstrip('\n')
 
-@deprecated_by('utils.command')
-def runCommand(cmd, timeout=None, shell=True, **kargs):
-    P = command(cmd, timeout=timeout, shell=shell, **kargs)
-    return P.returncode, P.stdout.rstrip('\n')
+    @deprecated_by('Path.removeTree')
+    def removeTree(path, top=True):
+        Path(path).removeTree(top)
 
-@deprecated_by('Path.removeTree')
-def removeTree(path, top=True):
-    Path(path).removeTree(top)
+    @deprecated_by('Path.remove')
+    def removeFile(filename):
+        Path(filename).remove()
 
-@deprecated_by('Path.remove')
-def removeFile(filename):
-    Path(filename).remove()
+    @deprecated_by('Path.mtime')
+    def mtime(fn):
+        return os.stat(fn).st_mtime
 
-@deprecated_by('Path.mtime')
-def mtime(fn):
-    return os.stat(fn).st_mtime
+    @deprecated_by('Path.dirs')
+    def listDirs(path):
+        return Path(path).dirnames()
 
-@deprecated_by('Path.dirs')
-def listDirs(path):
-    return Path(path).dirnames()
+    @deprecated_by('Path.files')
+    def listFiles(path):
+        return Path(path).filenames()
 
-@deprecated_by('Path.files')
-def listFiles(path):
-    return Path(path).filenames()
+    @deprecated_by('Path')
+    def splitFilename(path, *args, **kargs):
+        p = Path(path)
+        return p.parent, p.stem, p.suffix
 
-@deprecated_by('Path')
-def splitFilename(path, *args, **kargs):
-    p = Path(path)
-    return p.parent, p.stem, p.suffix
+    @deprecated_by('Path.listTree')
+    def listTree(path, *args, **kargs):
+        return Path(path).listTree(*args, **kargs)
 
-@deprecated_by('Path.listTree')
-def listTree(path, *args, **kargs):
-    return Path(path).listTree(*args, **kargs)
+    @deprecated_by('Path.TempFile')
+    def tempName(*args, **kargs):
+        return tempfile.mkstemp(*args, **kargs)[1]
 
-@deprecated_by('Path.TempFile')
-def tempName(*args, **kargs):
-    return tempfile.mkstemp(*args, **kargs)[1]
+    @deprecated_by('Path.with_suffix')
+    def changeExt(path, ext, accept_ext=None, reject_ext=None):
+        p = Path(path)
+        oldext = p.suffix
+        if ((accept_ext and oldext not in accept_ext)
+                or (reject_ext and oldext in reject_ext)):
+            return str(p) + ext
+        else:
+            return str(p.with_suffix(ext))
 
-@deprecated_by('Path.with_suffix')
-def changeExt(path, ext, accept_ext=None, reject_ext=None):
-    p = Path(path)
-    oldext = p.suffix
-    if ((accept_ext and oldext not in accept_ext)
-            or (reject_ext and oldext in reject_ext)):
-        return str(p) + ext
-    else:
-        return str(p.with_suffix(ext))
+    @deprecated_by('Path.ftype')
+    def normalizeFileType(ftype):
+        return ftype.lower().lstrip('.')
 
-@deprecated_by('Path.ftype')
-def normalizeFileType(ftype):
-    return ftype.lower().lstrip('.')
+    @deprecated_by('Path.ftype or Path.filetype')
+    def fileTypeFromExt(fname):
+        return Path(fname).filetype()
 
-@deprecated_by('Path.ftype or Path.filetype')
-def fileTypeFromExt(fname):
-    return Path(fname).filetype()
+    @deprecated_by('Path.ftype_compr')
+    def fileTypeComprFromExt(fname):
+        return Path(fname).ftype_compr()
 
-@deprecated_by('Path.ftype_compr')
-def fileTypeComprFromExt(fname):
-    return Path(fname).ftype_compr()
-
-@deprecated_by('Path.size')
-def fileSize(fn):
-    return Path(fn).size
+    @deprecated_by('Path.size')
+    def fileSize(fn):
+        return Path(fn).size
 
 ####  Removed  ####
 

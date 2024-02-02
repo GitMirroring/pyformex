@@ -8,11 +8,11 @@ class Timer(QtCore.QTimer):
     Parameters
     ----------
     sec: float
-        Time in seconds to wait before running ``func``.
+        Time in seconds to wait before running *func*.
     func: callable
-        Function to execute after ``sec seconds.
+        Function to execute after *sec* seconds.
     repeat: bool
-        If True, the execution of ``func`` will be repeated every ``sec``
+        If True, the execution of *func* will be repeated every *sec*
         seconds. The default is to execute only once.
     start: bool
         If True (default), the Timer is started immediately when created.

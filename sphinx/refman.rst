@@ -129,6 +129,7 @@ main pyformex path are considered to belong to the pyformex core functionality.
    ref/globalformat
    ref/inertia
    ref/main
+   ref/messages
    ref/multi
    ref/mydict
    ref/olist
@@ -137,6 +138,7 @@ main pyformex path are considered to belong to the pyformex core functionality.
    ref/polygons
    ref/process
    ref/project
+   ref/pyformex
    ref/pzffile
    ref/simple
    ref/software
@@ -177,6 +179,7 @@ These modules create the components of the pyFormex GUI. They are located under 
    ref/gui.qtgl
    ref/gui.qtutils
    ref/gui.signals
+   ref/gui.timer
    ref/gui.toolbar
    ref/gui.viewport
    ref/gui.views
@@ -197,8 +200,10 @@ path, these modules are in no way different from other pyFormex modules.
    :numbered:
    :numberedfrom: -1
 
+   ref/plugins
    ref/plugins.bifmesh
    ref/plugins.cameratools
+   ref/plugins.clustering
    ref/plugins.ccxdat
    ref/plugins.ccxinp
    ref/plugins.datareader
@@ -334,6 +339,5 @@ The initialization code will have loaded the appropriate version already.
    ref/lib.nurbs_c
    ref/lib.nurbs_e
    ref/lib.clust_c
-   ref/lib.clust
 
 .. End

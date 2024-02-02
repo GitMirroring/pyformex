@@ -420,6 +420,42 @@ class DEBUG(Flag):
     Debug items can be combined with & (AND), | (OR) and ^ (XOR).
     Two extra values are defined: NONE switches off all debugging, ALL
     activates all debug items.
+
+    Examples
+    --------
+    List all existing debug items:
+
+    >>> for v in DEBUG: print(v)
+    DEBUG.INFO
+    DEBUG.WARNING
+    DEBUG.CONFIG
+    DEBUG.DETECT
+    DEBUG.HELP
+    DEBUG.MEM
+    DEBUG.SCRIPT
+    DEBUG.GUI
+    DEBUG.MENU
+    DEBUG.DRAW
+    DEBUG.CANVAS
+    DEBUG.OPENGL
+    DEBUG.LIB
+    DEBUG.MOUSE
+    DEBUG.APPS
+    DEBUG.IMAGE
+    DEBUG.PICK
+    DEBUG.MISC
+    DEBUG.ABQ
+    DEBUG.WIDGET
+    DEBUG.PROJECT
+    DEBUG.WEBGL
+    DEBUG.MULTI
+    DEBUG.LEGACY
+    DEBUG.PLUGIN
+    DEBUG.UNICODE
+    DEBUG.FONT
+    DEBUG.PGF
+    DEBUG.VTK
+    DEBUG.DOCTEST
     """
     NONE = 0
     (INFO, WARNING, CONFIG, DETECT, HELP, MEM, SCRIPT, GUI, MENU, DRAW,

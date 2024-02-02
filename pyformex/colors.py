@@ -128,10 +128,10 @@ class Color(tuple):
 
     Parameters
     ----------
-    *color:
+    color:
         One, three or four arguments specifying the color. If three or four
         arguments are given, they are handled as if a single argument
-        tuple(*colors) was provided. If only one argument,
+        ``tuple(*colors)`` was provided. If only one argument,
         it must be one of the following:
 
         - an int: an index into the Color.palette (modulo the palette length)
@@ -358,7 +358,7 @@ class Color(tuple):
             A value in the range 0.0 (black) to 1.0 (white). The higher the
             luminance, the brighter the color appears to the human eye. The
             result is not linear for the human perception though: a luminance
-            twice as high does not mean twice as light. Use :method:`lightness`
+            twice as high does not mean twice as light. Use :meth:`lightness`
             if you need a linear response.
 
         Examples
@@ -658,7 +658,7 @@ def luminance(color, gamma=True):
 
     Returns
     -------
-   float | float array
+    float | float array
         A value in the range 0.0 (black) to 1.0 (white). The higher the
         luminance, the brighter the color appears to the human eye. The
         result is not linear for the human perception though: a luminance

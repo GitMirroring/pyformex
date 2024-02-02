@@ -29,9 +29,6 @@
 # This script installs pyFormex. Run ./install.sh --help for usage.
 #
 
-#TODO: implement the desktop target
-#  desktop: install a desktop link to start pyFormex from the GUI menu
-
 usage() {
     cat<<EOF
 

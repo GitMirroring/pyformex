@@ -44,7 +44,7 @@ _messages = {
     'depr_verbose': "The use of ``pf.verbose(verbose, message)`` is deprecated. Instead use ``if pf.verbosity(verbose): print(message)``",
     'dialog_store_save': "The 'store' facility of a Dialog is now read/write by default: accepted values are written back to the store. This provides for automatic persistence of data between invocations. If you prefer a read-only store, add the 'save=False' parameter",
     'error_widgets_enableitem': "Error in a dialog item enabler. This should not happen! Please file a bug report.",
-    'test_message': "This is a warning shown to the user",
+    'test_message': "This is the warning shown to the user",
     'warn_Connectivity_inverse': "The default behavior of Connectivity.inverse has changed. It now returns a Varray by default. To get the old return value (a -1 padded array), you can either add the 'expand=True' parameter or (preferably) explicitely convert the returned Varray:  conn.inverse().toArray().",
     'warn_Interaction_changed': "Class fe_abq.Interaction has been changed, only allowed parameters are name, friction, surfacebehavior, surfaceinteraction, extra (see doc).",
     'warn_coords_match_changed': "The Coords.match function has changed. The argument 'clean' has been removed. The behavior with clean=True can be obtained with the hasMatch method",
@@ -68,9 +68,25 @@ _messages = {
 
 
 def getMessage(msg):
-    """Return the real message corresponding with the specified mnemonic.
+    """Return the real message corresponding with a given mnemonic.
 
-    If no matching message was defined, the original is returned.
+    Parameters
+    ----------
+    msg: str
+        A short mnemonic string pointing to a message in this module.
+
+    Returns
+    -------
+    str
+        The full message matching the *msg*, or *msg* itself if no such
+        message was defined.
+
+    Example
+    -------
+    >>> getMessage('test_message')
+    'This is the warning shown to the user'
+    >>> getMessage('another_message')
+    'another_message'
     """
     msg = str(msg)  # allows for msg being a Warning
     msg = _messages.get(msg, msg)

@@ -589,7 +589,7 @@ def run(args=[]):  # noqa: C901
         #   False if -c script option used or
         #   first remaining argument is a pyFormex script.
         pf.options.gui = not (pf.options.script or (
-            len(args) > 0 and utils.is_pyFormex(args[0])))
+            len(args) > 0 and utils.is_script(args[0])))
 
     # Create the interpreter
     import code
