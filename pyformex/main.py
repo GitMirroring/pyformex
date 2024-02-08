@@ -639,6 +639,9 @@ def run(args=[]):  # noqa: C901
         if pf.verbosity(2):
             print(f"pyFormex started from {pf.executable}")
 
+        if pf.options.workdir:
+            os.chdir(pf.options.workdir)
+
         # Prepend the inline script
         if pf.options.script:
             args[0:0] = ['-c', pf.options.script]

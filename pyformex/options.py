@@ -150,6 +150,15 @@ Example: pyformex -v -- -v0 will pass -v to Python and -v0 to pyFormex.
         "only be used in conjunction with the --config option.",
     )
     MO(
+        "--workdir",
+        action="store",
+        default=None,
+        help="Use WORKDIR as the current working directory. "
+        "If specified, pyformex will change into this directory on startup, "
+        "no matter what the configuration has saved and before any script "
+        "configured as startup or provided on the command line are executed.",
+    )
+    MO(
         "--geometry",
         action="store",
         default=None,

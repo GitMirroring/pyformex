@@ -951,9 +951,12 @@ class Gui(QtWidgets.QMainWindow):
         """Go into interactive mode until the user exits"""
         try:
             # Make the workdir the current dir
-            os.chdir(pf.cfg['workdir'])
+            workdir = pf.options.workdir
+            if workdir is None:
+                workdir = pf.cfg['workdir']
+            os.chdir(workdir)
             if pf.debugon(pf.DEBUG.INFO):
-                print(f"Setting workdir to {pf.cfg['workdir']}")
+                print(f"Setting workdir to {workdir}")
         except Exception:
             # Save the current dir as workdir
             Settings.updateSettings({'workdir': Path.cwd(), '_save_': True})
