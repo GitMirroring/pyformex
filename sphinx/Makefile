@@ -49,7 +49,7 @@ THE_PDF= $(BUILDDIR)/latex/pyformex.pdf
 .PHONY: default help clean html README pdf linkcheck prereq ref fixfix pub
 
 # where to search for source files
-vpath %.py $(addprefix ${SOURCEDIR}, / /gui/ /plugins/)
+vpath %.py $(addprefix ${SOURCEDIR}, / /gui/ /plugins/ /appsdir/ )
 
 default: html
 

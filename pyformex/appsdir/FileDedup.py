@@ -24,69 +24,316 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""Find duplicate files
+"""Find duplicate files.
 
-Using an algorithm from
+This pyFormex app finds duplicate files on your file system(s). When running
+the app, it shows a FileDialog to let you select a directory path. The it
+finds all the duplicate files under that directory tree. The sets of identical
+files are then presented with the option to delete one or more of the duplicate
+files.
+
+The functions in the app's module can be used separately to present other
+use cases. This can conveniently be done as follows::
+
+    from pyformex.appsdir.FileDedup import identical_files
+    for resolved, size, files in identical_files(dir1, dir2, dir3):
+        if resolved:
+            do_something_with_duplicate_files(files)
+
+
+This module uses some ideas from
 https://discuss.python.org/t/identifying-duplicate-files-where-speed-is-a-concern/44534/15
 """
+
 import os
+import hashlib
 from collections import defaultdict
 from pyformex.path import Path
-from pyformex.gui.draw import *
+from pyformex import timing
+from pyformex.gui.draw import askItems, askDirname, ack
 
-# Some examples:
-#   ~/prj/pyformex: 12000 files, 600M     1s
-#   ~/apps: 9000 files, 6G   2.5 s
-#   ~/pics: 5000 files, 46G   60s
 
-# Generate lists of filenames with the same keyfunc(fn).
-# Singleton lists (only one file has this keyfunc value)
-# are suppressed.
-def refine(filenames, keyfunc):
+def classify_by_size(files):
+    """Classify files by their size
+
+    Parameters
+    ----------
+    files: list of :term:`path_like`
+        The list of file paths to be classified
+
+    Returns
+    -------
+    dict
+        A dict with file size as key and a list of files with that
+        size as value.
+    """
     e = defaultdict(list)
-    for fn in filenames:
-        e[keyfunc(fn)].append(fn)
-    for cands in e.values():
+    for fn in files:
+        e[os.path.getsize(fn)].append(fn)
+    return e
+
+
+CHUNKSIZE = 1 << 6
+def refine_chunk3(size, files):
+    """Refine lists of equal sized files by comparing small chunks
+
+    Generate subsets of files that are candidates for being identical.
+
+    Parameters
+    ----------
+    size: int
+        The size in bytes of all the **files**
+    files: list of :term:`path_like`
+        A list of file paths all having the same **size**.
+
+    Returns
+    -------
+    resolved: bool
+        If True, the returned files are definitely identical.
+    size: int
+        The file size
+    files: list of :term:`path_like`
+        A subset of the input files. All files in the subset have the exact
+        same bytes at some small chunks. These files are thus candidates for
+        being identical.
+
+    Notes
+    -----
+    This is a generator function. It can be iterated until all input files
+    have been processed.
+
+    The current implementation reads three chunks of maximum CHUNKSIZE
+    bytes at the start, middle and end of the file. Files with a size
+    not larger than three times the CHUNKSIZE are thus necessarily
+    identical.
+    """
+    e = defaultdict(list)
+    if size <= 3 * CHUNKSIZE:
+        chunksize = size
+        resolved = True
+    else:
+        chunksize = CHUNKSIZE
+        resolved = False
+        start1 = max(0, (size-CHUNKSIZE) // 2)
+        start2 = size - CHUNKSIZE
+    for fn in files:
+        with open(fn, "rb") as f:
+            if resolved:
+                chunk = f.read()
+            else:
+                chunk0 = f.read(CHUNKSIZE)
+                f.seek(start1)
+                chunk1 = f.read(CHUNKSIZE)
+                f.seek(start2)
+                chunk2 = f.read(CHUNKSIZE)
+                chunk = chunk0 + chunk1 + chunk2
+            e[chunk].append(fn)
+    for chunk, cands in e.items():
         if len(cands) > 1:
-            yield cands
+            yield resolved, size, cands
 
 
-def identical_files(fns):
-    """Generate identical files"""
-    classes = list(refine(fns, os.path.getsize))
-    CHUNKSIZE = 4096
-    start = 0
-    while classes:
-        newclasses = []
-        for eqsofar in classes:
-            if os.path.getsize(eqsofar[0]) <= start:
-                yield eqsofar
-                continue
+DIGEST = 'sha256'
+def refine_hash(size, files, digest=DIGEST):
+    """Generate subsets of equally sized files that are identical.
 
-            def keyfunc(fn, start=start, CHUNKSIZE=CHUNKSIZE):
-                with open(fn, "rb") as f:
-                    f.seek(start)
-                    return f.read(CHUNKSIZE)
+    Parameters
+    ----------
+    size: int
+        The size in bytes of all the **files**
+    files: list of :term:`path_like`
+        A list of file paths all having the same **size**.
 
-            newclasses.extend(refine(eqsofar, keyfunc))
+    Returns
+    -------
+    resolved: bool
+        Always True.
+    size: int
+        The file size
+    files: list of :term:`path_like`
+        A subset of the input files that have the same hash for their full
+        contents, and can safely be considered identical.
 
-        classes = newclasses
-        start += CHUNKSIZE
-        CHUNKSIZE = min(2 * CHUNKSIZE, 1 << 20)
+    Notes
+    -----
+    This is a generator function. It can be iterated until all input files
+    have been processed.
+
+    The current implementation uses the 'SHA256' hash, which has practically
+    zero chance of collisions. The number of diferent hashes is 2**256 or more
+    than 10**77. Having two files with the same hash is, while theoretically
+    possible, extremely improbable.
+    """
+    e = defaultdict(list)
+    for fn in files:
+        with open(fn, 'rb') as f:
+            hash = hashlib.file_digest(f, digest).digest()  # requires 3.11 ?
+        e[hash].append(fn)
+    for chunk, cands in e.items():
+        resolved = True
+        if len(cands) > 1:
+            yield resolved, size, cands
+
+
+def print_classes(classes):
+    nclass = len(classes)
+    nfiles = sum([len(c[1]) for c in classes])
+    print("  leaves ", nfiles, "files in", nclass, "classes")
+
+
+def identical_files(files, quick=False, verbose=False):
+    """Generate lists of identical files
+
+    Parameters
+    ----------
+    files: list of :term:`path_like`
+        The list of files to search for identical ones.
+    quick: bool
+        If True, skip the hash refinement. This will run a lot faster
+        but not all results will be confirmed as identical. Many may
+        just be candidates for being identical files. The default (False)
+        resolves all identical files.
+
+    Returns
+    -------
+    resolved: bool
+        If True, the returned files are definitely identical.
+    size: int
+        The file size
+    files: list of :term:`path_like`
+        A subset of the input files. All files in the subset have the exact
+        same bytes at some small chunks. These files are thus candidates for
+        being identical.
+
+    Notes
+    -----
+    This is a generator function. It can be iterated until all input files
+    have been processed.
+    """
+    times = timing.Timings()
+    nfiles = len(files)
+    files = classify_by_size(files)
+    nclass = len(files)
+    nbytes = sum([k * len(v) for k, v in files.items()])
+    if verbose:
+        print(f"Starting with {nfiles} files in {nclass} classes for "
+              f"{round(nbytes / (1<<30), 3)} GiB")
+
+    with timing.Timing("Classify by size", reg=times):
+        classes = []
+        for size, cands in files.items():
+            if len(cands) > 1:
+                if size == 0 and len(cands) > 1:
+                    # these files are identical
+                    yield True, size, cands
+                else:
+                    # unresolved
+                    classes.append((size, cands))
+    if verbose:
+        print("refine_size")
+        print_classes(classes)
+
+    if quick:
+        refines = (refine_chunk3,)
+    else:
+        refines = (refine_chunk3, refine_hash)
+
+    for refine in refines:
+        if verbose:
+            print(refine.__name__)
+        with timing.Timing(refine.__name__, reg=times):
+            resolved = True
+            newclasses = []
+            for size, cands in classes:
+                for resolved, size, files in refine(size, cands):
+                    if resolved:
+                        yield resolved, size, files
+                    else:
+                        newclasses.append((size,files))
+            classes = newclasses
+        if verbose:
+            print_classes(classes)
+
+        if not classes:
+            break
+    if quick:
+        for size, files in classes:
+            yield False, size, files
+    else:
+        assert not classes  # everything should be resolved
+    if verbose:
+        print(times)
 
 
 def listDuplicates(files):
-    for eqfiles in identical_files(files):
-        print(len(eqfiles), eqfiles)
+    """Print the sets of identical files to stdout
+
+    Parameters
+    ----------
+    files: list of :term:`path_like`
+        The list of file paths to be classified
+    """
+    for resolved, size, eqfiles in identical_files(files):
+        print(len(eqfiles), [str(f) for f in eqfiles])
 
 
-def deduplicate(files):
-    for eqfiles in identical_files(files):
+def collectFiles(*paths):
+    """Collect all the files along the provided paths.
+
+    Parameters
+    ----------
+    paths: list of :term:`path_like`
+        One or more paths to collect files for deduplication. If path is
+        a directory, all files below it are added to the list of files.
+        In no path is provided, the current directory is used.
+
+    Returns
+    -------
+    list of :class:`~path.Path`
+        A list of all files under the provided **paths**.
+
+    """
+    if len(paths) == 0:
+        paths = ['.']
+    files = []
+    for p in paths:
+        if isinstance(p, str):
+            p = Path(p)
+        if not isinstance(p, Path):
+            raise ValueError(f"Expected str or Path, got {type(p)}")
+        if p.is_dir():
+            files.extend(p.listTree())
+        else:
+            files.append(p)
+    return files
+
+
+def deduplicate(*paths, quick=False):
+    """Deduplicate indentical files.
+
+    Search for identical files and offers an option to delete duplicates.
+
+    Parameters
+    ----------
+    paths: list of :term:`path_like`
+        One or more paths to collect files for deduplication. If path is
+        a directory, all files below it are added to the list of files.
+        If it is a file, it is added as such. Symlinks are not followed.
+    """
+    files = collectFiles(*paths)
+    for resolved, size, eqfiles in identical_files(files, quick=quick):
+        items = [_I(n, False) for n in eqfiles]
+        info = (f"Number of files: {len(eqfiles)}; "
+                f"File size: {size}; "
+                f"Identical: {'Yes' if resolved else 'Maybe'}")
+        items.append(_I('_info_', info, itemtype='label', text=''))
         ok = False
         while not ok:
-            res = askItems(caption="FileDedup", size=None,
-                           message="Check the files that you want to delete",
-                           items=[_I(n, False) for n in eqfiles])
+            res = askItems(
+                items=items,
+                caption="FileDedup", size=None,
+                message="Check the files that you want to delete",
+                )
             ok = (
                 not res  # canceled
                 or any(not i for i in res.values())  # kept at least one file
@@ -104,7 +351,8 @@ def deduplicate(files):
 def run():
     parent = askDirname()
     if parent:
-        deduplicate(parent.listTree())
+        quick = False
+        deduplicate(parent, quick=quick)
 
 
 if __name__ == '__draw__':
@@ -112,12 +360,7 @@ if __name__ == '__draw__':
 
 elif __name__ == '__main__':
     import sys
-    if len(sys.argv) > 1:
-        files = sys.argv[1:]
-    else:
-        files = Path('.').listTree()
-        listDuplicates(files)
-
+    listDuplicates(collectFiles(*sys.argv[1:]))
 
 
 # End

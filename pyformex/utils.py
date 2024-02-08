@@ -41,45 +41,44 @@ FileTypes: dict
     pyFormex.  But users can add their own definitions too, just by creating
     an instance of :class:`FileType`.
 
-"""
-# Examples
-# --------
-# >>> for k,v in FileTypes.items(): print(f"{k} = '{v}'")
-# all = 'All files (*)'
-# ccx = 'CalCuliX files (*.dat *.inp)'
-# dcm = 'DICOM images (*.dcm)'
-# dxf = 'AutoCAD DXF files (*.dxf)'
-# dxftext = 'Converted AutoCAD files (*.dxftext)'
-# flavia = 'flavia results (*.flavia.msh *.flavia.res)'
-# gts = 'GTS files (*.gts)'
-# gz = 'Compressed files (*.gz *.bz2)'
-# html = 'Web pages (*.html)'
-# icon = 'Icons (*.xpm)'
-# img = 'Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)'
-# inp = 'Abaqus or CalCuliX input files (*.inp)'
-# neu = 'Gambit Neutral files (*.neu)'
-# obj = 'Wavefront OBJ files (*.obj)'
-# off = 'Geomview object files (*.off)'
-# pgf = 'pyFormex geometry files (*.pgf)'
-# ply = 'Stanford Polygon File Format files (*.ply)'
-# png = 'PNG images (*.png)'
-# poly = 'Polygon files (*.off *.obj *.ply)'
-# postproc = 'Postproc scripts (*.post.py)'
-# pyformex = 'pyFormex scripts (*.py)'
-# pyf = 'pyFormex projects (*.pyf)'
-# python = 'Python files (*.py)'
-# pzf = 'pyFormex zip files (*.pzf)'
-# smesh = 'Tetgen surface mesh files (*.smesh)'
-# stl = 'STL files (*.stl)'
-# stlb = 'Binary STL files (*.stl)'
-# surface = 'Surface models (*.gts *.stl *.off *.obj *.ply)'
-# tetsurf = 'Tetgen surface (*.smesh)'
-# tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
-# video = 'Video (*.mp4)'
-# vtk = 'VTK types (*.vtk *.vtp)'
-# vtp = 'vtkPolyData file (*.vtp)'
-# geometry = 'All Geometry files (*.gts *.inp *.neu *.obj *.off *.pgf *.ply *.pzf *.stl *.vtk *.vtp)'
-# """  # noqa: E501
+Examples
+--------
+>>> for k,v in FileTypes.items(): print(f"{k} = '{v}'")
+all = 'All files (*)'
+ccx = 'CalCuliX files (*.dat *.inp)'
+dcm = 'DICOM images (*.dcm)'
+dxf = 'AutoCAD DXF files (*.dxf)'
+dxftext = 'Converted AutoCAD files (*.dxftext)'
+flavia = 'flavia results (*.flavia.msh *.flavia.res)'
+gts = 'GTS files (*.gts)'
+gz = 'Compressed files (*.gz *.bz2)'
+html = 'Web pages (*.html)'
+icon = 'Icons (*.xpm)'
+img = 'Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)'
+inp = 'Abaqus or CalCuliX input files (*.inp)'
+neu = 'Gambit Neutral files (*.neu)'
+obj = 'Wavefront OBJ files (*.obj)'
+off = 'Geomview object files (*.off)'
+pgf = 'pyFormex geometry files (*.pgf)'
+ply = 'Stanford Polygon File Format files (*.ply)'
+png = 'PNG images (*.png)'
+poly = 'Polygon files (*.off *.obj *.ply)'
+postproc = 'Postproc scripts (*.post.py)'
+pyformex = 'pyFormex scripts (*.py)'
+pyf = 'pyFormex projects (*.pyf)'
+python = 'Python files (*.py)'
+pzf = 'pyFormex zip files (*.pzf)'
+smesh = 'Tetgen surface mesh files (*.smesh)'
+stl = 'STL files (*.stl)'
+stlb = 'Binary STL files (*.stl)'
+surface = 'Surface models (*.gts *.stl *.off *.obj *.ply)'
+tetsurf = 'Tetgen surface (*.smesh)'
+tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
+video = 'Video (*.mp4)'
+vtk = 'VTK types (*.vtk *.vtp)'
+vtp = 'vtkPolyData file (*.vtp)'
+geometry = 'All Geometry files (*.gts *.inp *.neu *.obj *.off *.pgf *.ply *.pzf *.stl *.vtk *.vtp)'
+"""  # noqa: E501
 
 import os
 import re
@@ -98,12 +97,7 @@ from pyformex.filetools import *    # noqa: F403
 from pyformex.software import Module, External    # noqa: F401
 from pyformex.mydict import formatDict            # noqa: F401
 
-
 shuffle = random.shuffle
-# _exclude_members_ = [
-#     'is_pyformex_warning', 'filter_warning', 'printWarningFilters'
-#     'show_warning', 'set_warnings', 'warning', 'utils', 'is_pyFormex',
-#     ]
 
 
 def pzf_register(clas):
@@ -403,7 +397,7 @@ def format_warning(message, category, filename, lineno, line=None):
     <BLANKLINE>
     pyFormex Warning
     ----------------
-    **This is a warning shown to the user**
+    **This is the warning shown to the user**
     <BLANKLINE>
     PyformexWarning called from: unknown, line: 33
     <BLANKLINE>
@@ -2233,9 +2227,9 @@ def totalMemSize(o, handlers={}, verbose=False):
         set: iter,
         frozenset: iter,
     }
-    all_handlers.update(handlers)     # user handlers take precedence
-    seen = set()                      # track which object id's have already been seen
-    default_size = sys.getsizeof(0)       # estimate sizeof object without __sizeof__
+    all_handlers.update(handlers)  # user handlers take precedence
+    seen = set()                # track which object id's have already been seen
+    default_size = sys.getsizeof(0)  # estimate sizeof object without __sizeof__
 
     def sizeof(o):
         if id(o) in seen:       # do not double count the same object
@@ -2260,12 +2254,47 @@ def memUsed():
     return memory_report()['MemUsed']
 
 
+def disk_usage(paths):
+    """Estimate the amount of disk space used by files
+
+    Parameters
+    ----------
+    paths: list of :term:`path_like`
+        A list of file or directory paths. Tilde expand is applied on the
+        path names.
+
+    Returns
+    -------
+    dict
+        A dict where each key is a path name and the value is the estimate
+        disk space used by it. For a directory path, the result is the total
+        recursive size for the directory.
+        Inaccessible paths are silently ignored, so the number of results can
+        be smaller than the **paths** list.
+        Symbolic links are not followed, except those specified in **paths**.
+
+    Examples
+    --------
+    >>> print(disk_usage([pf.cfg['pyformexdir'], '/etc/hosts']))
+    {'.../pyformex': ..., '/etc/hosts': ...}
+    """
+    if not isinstance(paths, list):
+        paths = [paths]
+    cmd = ['du', '-B1', '-s', '-D'] + [os.path.expanduser(p) for p in paths]
+    P = system(cmd)
+    out = {}
+    for line in P.stdout.split('\n'):
+        s = line.split('\t')
+        if len(s) == 2:
+            out[s[1]] = int(s[0])
+    return out
+
 ###########################################################################
 ####  Deprecated  #####
 
-# #TODO: to be removed in 3.5 (unless --deprecated is given)
+# #TODO: remove after 3.5 is released
 
-if True:      #pf.options.deprecated and not pf.sphinx:
+if not pf.sphinx and not pf.options.future:
     is_pyFormex = is_script
 
     @deprecated_by('Path.glob')

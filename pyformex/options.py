@@ -235,11 +235,10 @@ Example: pyformex -v -- -v0 will pass -v to Python and -v0 to pyFormex.
         "work if you use this.",
     )
     MO(
-        "--deprecated",
+        "--future",
         action="store_true",
         default=False,
-        help="Keep some deprecate featured."
-        "Note: this is for emergencies only. You should fix your code.",
+        help="Run in future mode. This may e.g. remove some deprecate features.",
     )
     MO(
         "--mgl",

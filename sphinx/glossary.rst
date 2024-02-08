@@ -1,9 +1,9 @@
 ..   -*- rst -*-
-  
+
 ..
   SPDX-FileCopyrightText: © 2007-2023 Benedict Verhegghe <bverheg@gmail.com>
   SPDX-License-Identifier: GPL-3.0-or-later
-  
+
   This file is part of pyFormex 3.4  (Thu Nov 16 18:07:39 CET 2023)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
@@ -11,21 +11,21 @@
   Project page: https://savannah.nongnu.org/projects/pyformex/
   Development: https://gitlab.com/bverheg/pyformex
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 .. pyFormex documentation reference manual master file
 
 .. include:: defines.inc
@@ -55,8 +55,7 @@ Glossary
         nested lists, tuples, scalars and existing arrays.
 
     color_like
-        Any object that is acceptable as input to the :func:`colors.GLcolor`
-	function. This includes  GLcolor
+        Any acceptable input to create a :func:`colors.Color` instance.
 
     coords_like
         Either a Coords or data that can be used to initialize a Coords.
@@ -69,7 +68,7 @@ Glossary
         in binary write mode.
 
     file_type
-        A string that is the key of one of the defined :class:`FileType`
+        A string that is the key of one of the defined :class:`~utils.FileType`
         instances. It often is the file name suffix in lower case and
 	without leading dot, though it can also be an alias for multiple
         file types.
@@ -88,7 +87,8 @@ Glossary
         are level 0.
 
     line_like
-        An object that can be used to initialize a :class:`Lines` instance.
+        An object that can be used to initialize a :class:`~geomtools.Lines`
+	instance.
         This includes a (...,2,3) shaped array containing two points on the
         lines, or a tuple of (...,3) shaped arrays containing one point and
         a direction vector.
@@ -96,7 +96,7 @@ Glossary
     mapping
         A container object that supports arbitrary key lookups. Examples
 	include Python's dict, defaultdict, OrderedDict and pyFormex's
-	:class:`Dict` and :class:`CDict`.
+	:class:`~mydict.Dict` and :class:`~mydict.CDict`.
 
     mesh
         A geometric model where entities are represented by a combination
@@ -108,7 +108,7 @@ Glossary
 
     path_like
         An object that holds the path name of a file or directory.
-	It can be a pure `str` or a :class:`Path`.
+	It can be a pure `str` or a :class:`~path.Path`.
 
     plexitude
         The number of points used to describe a basic geometric entity.

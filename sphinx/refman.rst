@@ -248,6 +248,26 @@ path, these modules are in no way different from other pyFormex modules.
 ..   ref/plugins.surface_abq  still relevant?
 ..   ref/plugins.wrl    gives errors on py2rst
 
+
+.. _sec:applications:
+
+pyFormex applications
+=====================
+pyFormex is an application building framework. It contains a large set of
+examples that show some of its possibilities. But it comes also with some
+simple functional applications that can readily be used for some useful
+purpose. They are found under the App->Apps and Script->Scripts menus.
+Some of them contain functions that have a broader use than just that
+application.
+
+.. mytoctree::
+   :maxdepth: 1
+   :numbered:
+   :numberedfrom: -1
+
+   ref/appsdir.FileDedup.rst
+
+
 .. _sec:opengl-modules:
 
 pyFormex OpenGL modules
@@ -339,5 +359,7 @@ The initialization code will have loaded the appropriate version already.
    ref/lib.nurbs_c
    ref/lib.nurbs_e
    ref/lib.clust_c
+
+
 
 .. End
