@@ -46,11 +46,38 @@ https://discuss.python.org/t/identifying-duplicate-files-where-speed-is-a-concer
 """
 
 import os
+import sys
 import hashlib
 from collections import defaultdict
 from pyformex.path import Path
 from pyformex import timing
-from pyformex.gui.draw import askItems, askDirname, ack
+from pyformex.gui.draw import askItems, askDirname, ack, _I
+
+
+if sys.hexversion < 0x030B0000:
+    def file_digest(file_path, hash_algorithm='sha256', chunk_size=65536):
+        """
+        Calculate the digest of a file using the specified hash algorithm.
+
+        Args:
+            file_path (str): Path to the file.
+            hash_algorithm (str): Hash algorithm to use, default is 'sha256'.
+            chunk_size (int): Size of chunks to read from the file, default is 64KB.
+
+        Returns:
+            str: Hexadecimal digest of the file.
+        """
+        hash_func = hashlib.new(hash_algorithm)
+        with open(file_path, 'rb') as f:
+            while True:
+                chunk = f.read(chunk_size)
+                if not chunk:
+                    break
+                hash_func.update(chunk)
+        return hash_func.hexdigest()
+
+else:
+    file_digest = hashlib.file_digest
 
 
 def classify_by_size(files):
@@ -167,7 +194,7 @@ def refine_hash(size, files, digest=DIGEST):
     e = defaultdict(list)
     for fn in files:
         with open(fn, 'rb') as f:
-            hash = hashlib.file_digest(f, digest).digest()  # requires 3.11 ?
+            hash = file_digest(f, digest).digest()  # requires 3.11 ?
         e[hash].append(fn)
     for chunk, cands in e.items():
         resolved = True
