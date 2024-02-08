@@ -208,8 +208,9 @@ Start by making an official release number::
   - SpaceTrussRoof_abq
   - WebGL
 
-.. The above can be automated with
-   pyformex examples.FePlast ++ examples.SpaceTrussRoof_abq ++ examples.WebGL
+- The above can be automated with::
+    cd pyformex/data
+    pyformex examples.FePlast ++ examples.SpaceTrussRoof_abq ++ examples.WebGL
 
 - Rebuild the html documentation ::
 
@@ -229,8 +230,7 @@ Start by making an official release number::
   - stashing them away (the changes will then NOT be in the tarball)
   - quit the procedure (not creating a tarball)
 
-- Create an entry in Release --all
-  Notes with the most important changes.
+- Create an entry in ReleaseNotes with the most important changes.
 
 - Commit the changes to the branch, push the branch::
 
