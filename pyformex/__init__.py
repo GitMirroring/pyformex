@@ -412,6 +412,8 @@ def onExit(func):
 
 from enum import Flag  # noqa: E402
 
+
+# TODO: test fails for Python 3.9: also shows NONE and ALL
 class DEBUG(Flag):
     """A class with debug items.
 
@@ -425,7 +427,9 @@ class DEBUG(Flag):
     --------
     List all existing debug items:
 
-    >>> for v in DEBUG: print(v)
+    >>> for v in DEBUG:
+    ...     if v not in (DEBUG.NONE, DEBUG.ALL):
+    ...         print(v)
     DEBUG.INFO
     DEBUG.WARNING
     DEBUG.CONFIG

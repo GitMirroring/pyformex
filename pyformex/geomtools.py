@@ -1207,8 +1207,8 @@ def distanceFromLine(X, lines, mode='all'):
     """
     lines = Lines(lines)
     if mode == 'all':
-        return np.column_stack(X.distanceFromLine(p, n)
-                               for p, n in zip(lines.p, lines.n))
+        return np.column_stack([X.distanceFromLine(p, n)
+                                for p, n in zip(lines.p, lines.n)])
     else:
         Y = projectPointOnLine(X, lines.p, lines.n, mode)
         return at.length(Y-X)

@@ -73,7 +73,7 @@ The solution would be to override float.__repr__, but Python won't let you:
 >>> float.__repr__ = lambda f: f"{f:.4f}"
 Traceback (most recent call last):
 ...
-TypeError: cannot set '__repr__' attribute of immutable type 'float'
+TypeError: can...t set...attribute... of ...type 'float'
 
 But since this is Python, there must be some way to overcome this hurdle.
 And I finally found one: the forbiddenfruit module

@@ -311,7 +311,7 @@ class Curve(Geometry):
             One or more global parameter values, usually in the range
             0..nparts.
         disc: bool
-            If True, values input values which are (very nearly) integers
+            If True, input values which are (very nearly) integers
             will be reported twice: once in the previous part with local
             parameter value 1., and once with the next part with local
             parameter 0. This allows processing of discontinuities at
@@ -709,8 +709,10 @@ class Curve(Geometry):
             u1 = self.nparts
         if u1 < u0:
             return 0.
-        i, r = self.localParam(u0)
+        i, r = self.localParam(u0)    # returns arrays
+        i, r = i[0], r[0]             # take first element
         j, s = self.localParam(u1)
+        j, s = j[0], s[0]
         l0 = self.lengths(t=(r, 1.), j=i)
         l1 = self.lengths(j=np.arange(i+1, j))
         l2 = self.lengths(t=(0., s), j=j)
