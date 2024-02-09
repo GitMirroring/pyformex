@@ -134,12 +134,13 @@ PKGDIR= dist
 PUBDIR= dist
 LATEST= ${PKGNAME}-latest.tar.gz
 LATESTDEV= ${PKGNAME}-dev.tar.gz
-PUBFILES= ${addprefix ${PUBDIR}/, ${PKG} ${PKG}.sig ${LATEST}}
+#PUBFILES= ${addprefix ${PUBDIR}/, ${PKG} ${PKG}.sig
+PUBFILES= ${addprefix ${PUBDIR}/, ${PKG}{,.sig}}
 
-# our local ftp server
-FTPLOCAL= bumps:/var/ftp/pub/pyformex
 # ftp server on Savannah
-FTPPUB= bverheg@dl.sv.nongnu.org:/releases/pyformex/
+SAV_ACCOUNT= bverheg@dl.sv.nongnu.org
+SAV_LOC= /releases/pyformex
+SAV_PUB= ${SAV_ACCOUNT}:${SAV_LOC}/
 
 DESKTOPFILES= pyformex-${VERSION}.desktop pyformex-${VERSION}.png
 
@@ -379,20 +380,20 @@ manpages:
 pubtest:
 	echo ${PKGDIR} ${PUBDIR}
 
-publocal: ${PUBFILES}
-	rsync -ltv ${PUBFILES} ${FTPLOCAL}
-
 # Publish the distribution to Savannah
 #
-
+# !!! Savannah doesn't allow anymore to rsync symlinks
+#     The solution is to create the symlink separately (or forget about it)
+#
 pubn: ${PUBDIR}/${PKG}.sig
 	echo "DRY RUN PUBLICATION!!!"
-	rsync -ltvn ${PUBFILES} ${FTPPUB}
-	rsync -ltvn ${PUBDIR}/doc/* ${FTPPUB}/doc
+	rsync -tvn ${PUBFILES} ${SAV_PUB}
+#	rsync -tvn ${PUBDIR}/doc/* ${SAV_PUB}/doc
 
 pub: ${PUBDIR}/${PKG}.sig
-	rsync -ltv ${PUBFILES} ${FTPPUB}
-	rsync -ltv ${PUBDIR}/doc/* ${FTPPUB}/doc
+	rsync -tv ${PUBFILES} ${SAV_PUB}
+#	rsync -tv ${PUBDIR}/doc/* ${SAV_PUB}/doc
+#       ssh ${SAV_ACCOUNT} ln -s ${PKG} ${SAV_LOC}/${LATEST}
 
 # Register with the python package index
 register:
