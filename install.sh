@@ -167,6 +167,11 @@ remove_installed() {
     echo "Removing existing installations"
     for pyfver in $INSTALLED; do
 	echo "Removing $pyfver"
+	if [ -f "$pyfver/installation" ]; then
+	    echo "Getting installation details from $pyfver/installation"
+	    . $pyfver/installation
+	    $ECHO rm -f $BINDIR/$PYFORMEX_VERSION
+	fi
 	rm -rf "$pyfver"
     done
 }
@@ -197,6 +202,10 @@ do_install() {
 	$ECHO ln -sfn $PYFVER/pyformex $INSTALLDIR/pyformex
     }
     $ECHO make -C pyformex/extra install prefix=$PREFIX
+    echo "Record installation"
+    echo "Copy installation to $INSTALLDIR/$PYFVER"
+    $ECHO install installation $INSTALLDIR/$PYFVER
+    cat $INSTALLDIR/$PYFVER/installation
 }
 
 do_clean() {
@@ -271,20 +280,18 @@ fi
     exit 1
 }
 
-cat <<EOF
-
-Installing pyFormex with the following configuration:
-
-$($PYTHON --version)
-user: $USER
-dry-run: $(is_defined $ECHO)
-single-version: $(is_defined $SINGLE)
-default: $(is_defined $DEFAULT)
-scheme: $SCHEME
-installdir: $INSTALLDIR
-bindir: $BINDIR
-dist format: $BDIST
-
+# Installation parameters: this should be valid SHELL and PYTHON
+cat <<EOF | tee installation
+# pyFormex installation details
+PYFORMEX_VERSION='$PYFVER'
+PYTHON_VERSION='$($PYTHON --version)'
+USER='$USER'
+SINGLE_VERSION='$(is_defined $SINGLE)'
+IS_DEFAULT='$(is_defined $DEFAULT)'
+SCHEME='$SCHEME'
+INSTALLDIR='$INSTALLDIR'
+BINDIR='$BINDIR'
+DIST_FORMAT='$BDIST'
 EOF
 
 # Check that we have targets

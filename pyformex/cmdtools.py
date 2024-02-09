@@ -119,18 +119,26 @@ executed from outside the source.
         print("Version doesn't match installdir")
         return
 
-    if pf.installtype == 'U':
-        # installed in user space
-        homedir = Path.home()
-        bindir = homedir / 'bin'
-    elif pf.installtype == 'R':
-        # installed in root space
-        homedir = Path.home()
-        bindir = Path('/usr/local/bin')
-    else:
-        raise pf.ImplementationError("This should not happen")
     otherfiles = []
-    script = bindir / pyfver
+    installationfile = installdir / 'installation'
+    print(installationfile)
+    if installationfile.exists():
+        g = {}
+        exec(installationfile.read_text(), g)
+        bindir = Path(g['BINDIR'])
+        script = bindir / g['PYFORMEX_VERSION']
+    else:
+        if pf.installtype == 'U':
+            # installed in user space
+            homedir = Path.home()
+            bindir = homedir / 'bin'
+        elif pf.installtype == 'R':
+            # installed in root space
+            homedir = Path.home()
+            bindir = Path('/usr/local/bin')
+        else:
+            raise pf.ImplementationError("This should not happen")
+        script = bindir / pyfver
     if script.exists():
         otherfiles.append(script)
     script1 = bindir / 'pyformex'
@@ -141,9 +149,9 @@ executed from outside the source.
     print('#'*72)
     print(f"""\
 Beware: this procedure will:
-- remove the complete pyFormex installation from:
+- remove the complete pyFormex installation at:
   {installdir}
-- remove the pyFormex executable located at {script}\
+- remove the pyFormex executable {script}\
 """)
     if is_default:
         print(f"- remove the default pyFormex executable {script1}")
