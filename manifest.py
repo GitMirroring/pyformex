@@ -79,6 +79,8 @@ DATA_FILES = listTree(
         'teapot1\\.off',
         'template.py',
         'world\\.jpg',
+        'x11_webcolors.txt',
+        'xkcd_webcolors.txt',
         'xtk_xdat\\.gui\\.js',
         ],
 ) + listTree('pyformex/scripts', includefile=['README', '.*\\.py',],
