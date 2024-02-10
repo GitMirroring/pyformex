@@ -315,14 +315,27 @@ class Software():
 
 
     @classmethod
-    def detect_all(clas):
-        """Detect all registered softwares.
+    def detect_all(clas, req=None):
+        """Detect all registered or required softwares.
 
-        Usually, the detection is only performed when needed.
-        Calling this method will perform the detection for all
-        registered softwares.
+        Parameters
+        ----------
+        clas: class
+            The :class:`Software` subclass for which to do detection.
+        req: list of str
+            The list of names of registered software components of type
+            **clas** that need to be detected. If not provided, all the
+            registered components of that class are detected.
+
+        Notes
+        -----
+        Usually, detection is only performed when needed. This method can
+        however be used to detect a list of requirements or to report
+        a full detection report on all registered softwares.
         """
-        for name in clas.register:
+        if req is None:
+            req = clas.register
+        for name in req:
             clas.register[name].detect()
 
 
@@ -338,7 +351,7 @@ class Software():
 
     @classmethod
     def detected(clas, all=False):
-        """Return the successfully detected softwares and their version
+        """Return the already detected softwares and their version.
 
         Returns
         -------
@@ -346,8 +359,8 @@ class Software():
             A dict with the software name as key and the detected version
             as value.
         """
-        return dict([(k, clas.register[k].version) for k in
-                     clas.register if all or clas.register[k].version])
+        return dict([(k, clas.register[k]._version) for k in
+                     clas.register if all or clas.register[k]._version])
 
 
     @classmethod
@@ -583,7 +596,7 @@ class Module(Software):
         return self.version
 
 
-Module('pyformex')
+Module('pyformex').version = pf.__version__  # avoid detection
 Module('calpy')
 Module('docutils')
 Module('fontforge')
@@ -758,7 +771,7 @@ def listShaders():
     return sorted(shaders)
 
 
-def detectedSoftware(comp='SME'):
+def detectedSoftware(comp='SME', detect=False):
     """Return a dict with detected software.
 
     Parameters
@@ -802,25 +815,43 @@ def detectedSoftware(comp='SME'):
             System['Qt bindings'] = pf.gui.bindings
         soft['System'] = System
     if 'M' in comp:
-        Module.detect_all()
+        if detect:
+            Module.detect_all()
         soft['Modules'] = Module.detected(all=True)
     if 'E' in comp:
-        External.detect_all()
+        if detect:
+            External.detect_all()
         soft['Externals'] = External.detected(all=True)
     return soft
 
 
-def reportSoftware(soft=None, header=None, sort=False):
+def reportSoftware(soft='probe', header=None, sort=False):
+    """Create a report about a software collection
+
+    Parameters
+    ----------
+    soft: dict | 'detected' | 'probe'
+        The software collection to be reported. This is either a
+        dict as returned by detectedSoftware, or 'detected' to report
+        the already detected software or 'probe' to probe all registered
+        software.
+    """
     from pyformex import utils
-    notfound = '** Not Found **'
+    notprobed = '-- Not probed --'
+    notfound = '** Not found **'
 
     def format_dict(d, sort):
         keys = sorted(d.keys()) if sort else d
-        items = [f"  {k} ({d[k] if d[k] else notfound})" for k in keys]
+        items = [
+            f"  {k} ({d[k] if d[k] else notfound if d[k]=='' else notprobed})"
+            for k in keys
+        ]
         return '\n'.join(items)
 
-    if soft is None:
-        soft = detectedSoftware()
+    if isinstance(soft, str):
+        detect = soft=='probe'
+        print(f"{detect=}")
+        soft = detectedSoftware(detect=detect)
     s = ""
     if header:
         header = str(header)
@@ -910,7 +941,6 @@ def checkSoftware(req, report=False):
     Returns True or False.
     If report=True, also returns a string with a full report.
     """
-    from pyformex import utils
     soft = detectedSoftware()
     comp = []
     for k in req:
@@ -918,6 +948,7 @@ def checkSoftware(req, report=False):
     result = all([s[3] == 'OK' for s in comp])
     fmt = "%30s %15s %15s %10s\n"
     if report:
+        from pyformex import utils
         s = utils.underlineHeader(fmt % ("Item", "Found", "Required", "OK?"))
         for item in comp:
             s += fmt % item
@@ -988,12 +1019,12 @@ def readSoftware(fn):
 
 #### execute as pyFormex script for testing ########
 
-if __name__ in ["_draw__", "__script__"]:
+if __name__ in ["__draw__", "__script__"]:
 
     Required = {
         'System': {
             'pyFormex_installtype': 'R',
-            'Python_version': '>= 3.7.0',
+            'Python_version': '>= 3.8.0',
         },
         'Modules': {
             'pyformex': '>= 2.7',
@@ -1005,26 +1036,27 @@ if __name__ in ["_draw__", "__script__"]:
         },
     }
 
-    soft = detectedSoftware()
-    print((reportSoftware(header="Detected Software")))
-    print('\n ')
-    print((reportSoftware(Required, header="Required Software")))
-    print('\n ')
+    with busyCursor():
+        soft = detectedSoftware()
+        print((reportSoftware(header="Detected Software")))
+        print('\n ')
+        print((reportSoftware(Required, header="Required Software")))
+        print('\n ')
 
-    print('CHECK')
-    ok, report = checkSoftware(Required, True)
-    print(report)
+        print('CHECK')
+        ok, report = checkSoftware(Required, True)
+        print(report)
 
-    reg = registerSoftware(Required)
-    print("REGISTER")
-    print(formatDict(reg))
+        reg = registerSoftware(Required)
+        print("REGISTER")
+        print(formatDict(reg))
 
-    storeSoftware(reg, 'checksoft.json')
-    req = readSoftware('checksoft.json')
-    print('CHECK REGISTERED')
-    print(formatDict(req))
+        storeSoftware(reg, 'checksoft.json')
+        req = readSoftware('checksoft.json')
+        print('CHECK REGISTERED')
+        print(formatDict(req))
 
-    ok, report = checkSoftware(req, True)
-    print(report)
+        ok, report = checkSoftware(req, True)
+        print(report)
 
 # End
