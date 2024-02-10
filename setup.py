@@ -52,7 +52,7 @@ def human_version(v):
     return f"{major(v)}.{minor(v)}"
 
 # Required Python version
-REQVERSION = 0x03080000  
+REQVERSION = 0x03080000
 if sys.hexversion < REQVERSION:
     ver = human_version(sys.hexversion)
     reqver = human_version(REQVERSION)
@@ -151,7 +151,6 @@ def run_setup(options):
         ],
         include_package_data=True,
         classifiers=[
-            'Development Status :: 4 - Beta',
             'Development Status :: 5 - Production/Stable',
             'Environment :: Console',
             'Environment :: X11 Applications :: Qt',
