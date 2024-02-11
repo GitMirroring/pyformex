@@ -2376,13 +2376,17 @@ class Dialog(QtWidgets.QDialog):
                 'cancel': self.reject,
                 'close': self.close
             }
-            for i, a in enumerate(actions):
+            newactions = []
+            for a in actions:
                 if len(a) < 2 or a[1] is None:
                     # Fill in default functions
-                    actions[i] = (a[0], default_funcs.get(a[0].lower()))
+                    f = default_funcs.get(a[0].lower())
+                    newactions.append((a[0], f))
+                else:
+                    newactions.append(a)
             self.actions = ButtonBox(
                 name=message, value=default, parent=self, spacer='l',
-                actions=actions)
+                actions=newactions)
 
         # add a layout to hold the input form and action buttons
         self._layout = QtWidgets.QVBoxLayout(self)
