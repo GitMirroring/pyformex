@@ -27,12 +27,11 @@
 """Wire stent analysis
 
 """
-
-
 _level = 'advanced'
 _topics = ['FEA']
 _techniques = ['color']
 
+import math
 from pyformex.gui.draw import *
 
 ############################
