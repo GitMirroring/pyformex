@@ -34,9 +34,9 @@ It is the very first thing that is loaded when starting pyFormex.
 import os
 import sys
 import datetime
+
 start_time = datetime.datetime.now()
-__prog__ = "pyformex"
-__version__ = "3.5"
+__version__ = "3.6.dev0"
 __revision__ = __version__
 __branch__ = "master"
 Copyright = 'Copyright (C) 2004-2024 Benedict Verhegghe'

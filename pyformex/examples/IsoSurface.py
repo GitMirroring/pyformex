@@ -39,6 +39,7 @@ from pyformex.gui.draw import *
 from pyformex import elements
 from pyformex.plugins import isosurface as sf
 from pyformex.plugins import imagearray as ia
+from pyformex.plugins.dicomstack import dicom2numpy
 
 
 def loadImage(file, grey=True):
@@ -95,7 +96,7 @@ def run():
                 data = loadImages(files)
                 scale = ones(3)
             else:
-                data, scale = ia.dicom2numpy(files)
+                data, scale = dicom2numpy(files)
                 print(f"Spacing: {scale}")
                 # normalize
                 dmin, dmax = data.min(), data.max()

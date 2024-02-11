@@ -189,13 +189,18 @@ def opengl():
     s += qtgl.OpenGLFormat(pf.canvas.format())
     draw.showText(s, mono=True)
 
-def detected():
+
+def detected(detect):
     """Display the detected software components."""
     from pyformex.main import whereami
-    draw.showText(whereami() +
-                  '\n\n' +
-                  software.reportSoftware(header="Detected Software"),
-                  mono=True)
+    header = "Detected Software"
+    print(f"{detect=}")
+    if detect != 'probed':
+        header = "Already " + header
+    draw.showText(
+        whereami() + '\n\n' +
+        software.reportSoftware(detect, header=header),
+        mono=True)
 
 def about():
     """Display short information about pyFormex."""
@@ -368,7 +373,10 @@ MenuData = ('Help', [
     ('Readme', (_F, docdir / 'README.rst')),
     ('ReleaseNotes', (_F, docdir / 'ReleaseNotes')),
     ('License', (_F, docdir / 'LICENSE')),
-    ('Detected Software', detected),
+    ('Detected Software', [
+        ('Detected so far', detected, {'data': 'detected'}),
+        ('Probe all', detected, {'data': 'probe'}),
+    ]),
     ('OpenGL Format', opengl),
     ('Settings', [
         ('Session settings', (_C, 'S')),

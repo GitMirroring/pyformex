@@ -27,7 +27,8 @@
 """Text rendering on the OpenGL canvas.
 
 This module uses textures on quads to render text on an OpenGL canvas.
-It is dependent on freetype and the Python bindings freetype-py.
+It is dependent on freetype and the Python bindings freetype-py. These
+bindings come included with pyFormex.
 """
 from itertools import cycle
 

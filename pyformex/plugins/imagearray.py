@@ -473,7 +473,4 @@ def saveGreyImage(a, f, flip=True):
     im.save(f)
 
 
-if utils.Module.has('pydicom') or pf.sphinx:
-    from .dicomstack import DicomStack, dicom2numpy   # noqa: F401
-
 # End

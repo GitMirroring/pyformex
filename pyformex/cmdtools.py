@@ -77,14 +77,6 @@ The --remove option can only be used from the pyformex command.
 Use the command: pyformex --remove.
 """)
 
-    if os.getcwd() == pyformexdir.parent:
-        raise UninstallError(f"""
-pyFormex was loaded from: {pyformexdir}
-Your current working directory is: {os.getcwd()}
-The --remove option can not be used from inside the pyformex
-package directory. Go to another working directory first.
-""")
-
     if pf.installtype == 'D':
         raise UninstallError("""
 It looks like this version of pyFormex was installed from a
@@ -100,6 +92,14 @@ I will not remove it. If you have enough privileges, you can
 just remove the whole source tree from the file system.
 """)
 
+    if os.getcwd() == pyformexdir.parent:
+        raise UninstallError(f"""
+pyFormex was loaded from: {pyformexdir}
+Your current working directory is: {os.getcwd()}
+The --remove option can not be used from inside the pyformex
+package directory. Go to another working directory first.
+""")
+
     if not pyformexdir.is_absolute():
         raise UninstallError("""
 The pyFormex installation path is not an absolute path.
@@ -111,7 +111,7 @@ executed from outside the source.
     # If we get here, this is likely an install from tarball release
     # Remove the installation
     installdir = pyformexdir.parent
-    pyfver = f"{pf.__prog__}-{pf.__version__}"
+    pyfver = f"{pf.__name__}-{pf.__version__}"
 
     if installdir.name != pyfver:
         print(f"INSTALLDIR = {installdir}")

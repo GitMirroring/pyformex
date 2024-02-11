@@ -130,7 +130,7 @@ class BaseMenu():
                 `data`, its value will be passed as the single argument.
                 Else, no argument is passed.
               - anything else will be stored as data in the action. This is
-                useful in combination with a menuwide function `func`.
+                useful in combination with a menu-wide function `func`.
 
             - options: optional dictionary with following recognized keys:
 

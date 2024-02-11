@@ -61,7 +61,7 @@ Python interpreter. --, -h or -c force the start of pyFormex options.
 Example: pyformex -v -- -v0 will pass -v to Python and -v0 to pyFormex.
 """
     parser = argparse.ArgumentParser(
-        prog=pf.__prog__,
+        prog=pf.__name__,
         # usage = "%(prog)s [<options>] [ [ scriptname [scriptargs] ] ...]",
         description=description,
         epilog=epilog,

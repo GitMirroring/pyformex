@@ -623,8 +623,9 @@ def run(args=[]):  # noqa: C901
         for msg in pf.startup_warnings:
             utils.warn(msg)
 
-        if pf.debugon(pf.DEBUG.DETECT):
-            print(software.reportSoftware())
+        # not needed: one can do pyfofmex --detect instead
+        # if pf.debugon(pf.DEBUG.DETECT):
+        #     print(software.reportSoftware())
 
         #
         # Qt may have changed the locale.

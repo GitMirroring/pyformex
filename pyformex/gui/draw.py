@@ -170,7 +170,7 @@ def ack(question, **kargs):
 
 
 def showText(text, itemtype='text', actions=[('OK',)], modal=True,
-             mono=False):
+             mono=False, caption='pyFormex Text Display'):
     """Display a text in a dialog window.
 
     Creates a dialog window displaying some text. The dialog can be modal
@@ -204,7 +204,7 @@ def showText(text, itemtype='text', actions=[('OK',)], modal=True,
     If modal is False, return the open dialog window.
     """
     font = "DejaVu Sans Mono" if mono else "DejaVu Sans"
-    w = Dialog(caption='pyFormex Text Display', size=(0.75, 0.75), items=[
+    w = Dialog(caption=caption, size=(0.75, 0.75), items=[
         _I('text', text, itemtype=itemtype, text='', font=font, size=(-1, -1)),
     ], modal=modal, actions=actions)
     if modal:
