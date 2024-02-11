@@ -36,7 +36,7 @@ from path import Path
 def listTree(path, *args, **kargs):
     return Path(path).listTree(*args, **kargs)
 
-VERSION = '3.5'
+VERSION = '3.5.1'
 
 # pyFormex documentation files
 DOC_FILES = listTree(
