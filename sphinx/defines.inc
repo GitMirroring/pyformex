@@ -30,4 +30,4 @@
 
 .. |pyformex| replace:: pyFormex
 .. |year| replace:: 2024
-.. |latest| replace:: 3.5
+.. |latest| replace:: 3.5.1
