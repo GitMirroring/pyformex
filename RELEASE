@@ -1,5 +1,5 @@
 # pyFormex release version
-VERSION=3.5
+VERSION=3.5.1
 
 # version for public documentation directory
 # TODO: this should become ${VERSION} when we have the infrastructure changes
