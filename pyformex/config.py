@@ -50,10 +50,68 @@ What
    Config dictionary. The current version is limited to one level of
    sectioning.
 """
-
-from pyformex.mydict import Dict
+from collections import defaultdict
+#from pyformex.mydict import Dict
 from pyformex import Path
 
+
+class Dict(defaultdict):
+
+    @staticmethod
+    def returnNone(*args, **kargs):
+        """Always returns None."""
+        return None
+
+    def __init__(self, default_factory=None, *args, **kargs):
+        """Create a new Dict instance."""
+        if default_factory is None or callable(default_factory):
+            pass
+        elif len(args) == 0:
+            args = [default_factory]
+            default_factory = None
+        defaultdict.__init__(self, default_factory, *args, **kargs)
+
+    def __missing__(self, key):
+        """What to do on a missing key
+
+        If the Dict has a default_factory, that is called with the key
+        as argument and the result returned.
+        Else, a KeyError for the given key is raised.
+        """
+        if self.default_factory is None:
+            raise KeyError(key)
+        else:
+            return self.default_factory(key)
+
+    def __repr__(self):
+        """Format the Dict as a string.
+
+        We use the format Dict({}), so that the string is a valid Python
+        representation of the Dict.
+        """
+        return f"{self.__class__.__name__}({dict.__repr__(self)})"
+
+    def __str__(self):
+        """Nicely format the Dict as a string.
+
+        Formats the dict in a human readable way.
+        """
+        return formatDict(self)
+
+    def __call__(self, key):
+        """Make the dict callable
+
+        This makes a Dict usable as default_factory in another Dict.
+        """
+        return self[key]
+
+    def update(self, data={}, **kargs):
+        """Add a dictionary to the Dict object.
+
+        The data can be a dict or Dict type object.
+        """
+        dict.update(self, data)
+        dict.update(self, kargs)
 
 def formatDict(d):
     """Format a Config in Python source representation.
@@ -271,11 +329,7 @@ class Config(Dict):
     >>> del D['cc']
     >>> D.keys()
     ['dd']
-
     """
-
-    _filename = None
-
     def __init__(self, data={}, default=Dict.returnNone):
         """Creates a new Config instance.
 
@@ -289,7 +343,7 @@ class Config(Dict):
             self.update(data)
         elif data:
             self.read(data)
-        Config._filename = None
+        self._filename = None
 
 
     def update(self, data={}, name=None, removeLocals=False):
@@ -324,7 +378,7 @@ class Config(Dict):
 
     def _read_error(self, lineno, line):
         if self._filename:
-            where = f"config file {Config._filename}"
+            where = f"config file {self._filename}"
         else:
             where = ''
         raise RuntimeError(f"Error in {where} line {lineno}:\n{line}")
@@ -344,10 +398,10 @@ class Config(Dict):
             Returns the Config self, updated with the settings read from
             the specified file.
         """
-        Config._filename = Path(filename)
-        with Config._filename.open('r') as fil:
+        self._filename = Path(filename)
+        with self._filename.open('r') as fil:
             self.read(fil, debug=debug)
-        Config._filename = None
+        self._filename = None
         return self
 
 
@@ -371,7 +425,7 @@ class Config(Dict):
         if isinstance(txt, str) and '\n' in txt:
             # It is a multiline string: config text
             # Convert to list of strings
-            Config._filename = None
+            self._filename = None
             txt = txt.split('\n')
         else:
             # It is an open file or list of strings

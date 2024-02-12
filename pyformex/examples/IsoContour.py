@@ -89,7 +89,7 @@ def run():
 
     levels = levelmin + np.arange(1, n) * (levelmax-levelmin) / n  # change levels to adjust number and position of contours
     #print(levels)
-    pf.canvas.settings.colormap = pf.refcfg.canvas.colormap[:npalette]
+    pf.canvas.settings.colormap = pf.refcfg['canvas/colormap'][:npalette]
     transparent()
     for col, level in enumerate(levels):
         seg = isoline(data, level, nproc=-1)
