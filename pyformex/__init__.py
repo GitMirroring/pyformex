@@ -31,12 +31,12 @@ This module initializes the pyFormex global variables and
 defines a few essential functions.
 It is the very first thing that is loaded when starting pyFormex.
 """
-import os
 import sys
+import os
 import datetime
 
 start_time = datetime.datetime.now()
-__version__ = "3.6.dev0"
+__version__ = "4.0.dev0"
 __revision__ = __version__
 __branch__ = "master"
 Copyright = 'Copyright (C) 2004-2024 Benedict Verhegghe'
@@ -44,6 +44,8 @@ Url = 'http://pyformex.org'
 Description = ("pyFormex is a tool for generating, manipulating and "
                "transforming large geometrical models of 3D structures "
                "by sequences of mathematical transformations.")
+startup_warnings = []
+started = False
 
 
 def Version():
@@ -59,8 +61,6 @@ def fullVersion():
         return f"{Version()} ({__revision__}) DEVELOPMENT VERSION"
 
 
-startup_warnings = []
-started = False
 
 # Fatal errors
 class FatalError(Exception):
@@ -101,7 +101,7 @@ def minor(v):
 
 def human_version(v):
     """Return the human readable string for version"""
-    return f"{major(v)}.{minor(v)}"
+    return f"{v>>24}.{(v & 0x00FF0000) >> 16}"
 
 
 if sys.hexversion < _minimal_version:
@@ -544,43 +544,11 @@ def debugon(topics):
     return bool(options.debuglevel & topics)
 
 
-# Deprecated 2023-12-04
-def debug(s, level=DEBUG.ALL):
-    from pyformex import utils
-    utils.warn('depr_debug', stacklevel=3)
-    if debugon(level):
-        print(f"{level}: {s}")
-
-
 def verbosity(verbose):
     """Check that verbosity is equal or higher than given value"""
     return options.verbose >= verbose
 
-
-# Deprecated 2023-12-04
-def verbose(verbose, *args, **kargs):
-    """Print a message if the verbosity is high enough"""
-    from pyformex import utils
-    utils.warn('depr_verbose', stacklevel=3)
-    if verbosity(verbose):
-        print(*args, **kargs)
-
-
-def run(args):
-    """Run pyFormex from a Python shell
-
-    Parameters
-    ----------
-    args: str
-        The arguments for pyformex like thy would be entered on the pyformex
-        command line in a shell.
-    """
-    import shlex
-    from pyformex import main
-    # We do not return a value here: it is only used when pyformex is
-    # imported in a Python shell
-    main.run(shlex.split(args))
-
+from .main import run
 
 ####################################################################
 ###  Load factory configuration
@@ -599,5 +567,9 @@ cfg['userprefs'] = cfg['userconfdir'] / 'pyformex.conf'
 prefcfg = None  # the preferenced configuration
 refcfg = None  # the reference configuration
 preffile = None  # the file where the preferenced configuration will be saved
+
+
+# Remove symbols inpoorted for local use
+del os, sys, datetime
 
 # End

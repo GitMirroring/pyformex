@@ -36,7 +36,7 @@ import numpy as np
 from setuptools import setup, Extension
 
 # pyFormex release
-RELEASE = '3.6.dev0'
+RELEASE = '4.0.dev0'
 
 
 def major(v):
@@ -52,7 +52,7 @@ def human_version(v):
     return f"{major(v)}.{minor(v)}"
 
 # Required Python version
-REQVERSION = 0x03080000
+REQVERSION = 0x03080000  
 if sys.hexversion < REQVERSION:
     ver = human_version(sys.hexversion)
     reqver = human_version(REQVERSION)

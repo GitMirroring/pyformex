@@ -352,7 +352,7 @@ transp_nocull = False
 ################# help settings ##############
 [help]
 website = "http://pyformex.org"
-webdoc = website+"/doc-3.0"
+webdoc = website+"/doc-4.0"
 
 
 [keys]

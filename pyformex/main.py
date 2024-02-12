@@ -414,8 +414,10 @@ def run(args=[]):  # noqa: C901
 
     """
     if isinstance(args, (str, bytes)):
-        args = args.split()
+        import shlex
+        args = shlex.split(args)
     elif not isinstance(args, list):
+        raise pf.ImplementationError(f"invalid args {args=}")
         args = sys.argv[1:]
 
     # if not pf.executable.stem == 'pyformex':

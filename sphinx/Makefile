@@ -33,7 +33,7 @@ SPHINXBUILD = sphinx-build
 PAPER =
 SOURCEDIR = ../pyformex
 BUILDDIR = ../pyformex/doc
-DOCVERSION = 3.0
+DOCVERSION = 4.0
 PUBDIR = ../www/doc-${DOCVERSION}
 
 # Internal variables.

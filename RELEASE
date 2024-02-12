@@ -1,10 +1,10 @@
 # pyFormex release version
-VERSION=3.6
+VERSION=4.0
 
 # version for public documentation directory
 # TODO: this should become ${VERSION} when we have the infrastructure changes
 # for more doc versions
-DOCVERSION=3.0
+DOCVERSION=4.0
 
 # For an official release, the RELEASE should be equal to VERSION
 # During development RELEASE should be equal to VERSION plus a tail
