@@ -213,7 +213,7 @@ ${PYFORMEXDIR}/pyformexrc: RELEASE
 	sed -i '/^webdoc =/s/doc-.*"/doc-${DOCVERSION}"/' $@
 
 ${PYFORMEXDIR}/pyformex: RELEASE
-	REQVER=$(shell python3 -c "from pyformex import human_version; print(human_version(${MINVERSION}))"); echo "Require Python >= $${REQVER}"; \
+	REQVER=$(shell python3 -c "v=${MINVERSION}; print(f'{v>>24}.{(v & 0x00FF0000) >> 16}')"); echo "Require Python >= $${REQVER}"; \
 	sed -i "/^REQVER=/s|=.*|=$${REQVER}|" $@
 
 install.sh: RELEASE
