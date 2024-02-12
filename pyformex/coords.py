@@ -225,7 +225,7 @@ class Coords(np.ndarray):
     _exclude_members_ = ['actor', 'swapaxes']
 
     #
-    # TODO
+    # TODO: set proper class name on computations involving Coords
     # Because the Coords class is sticky, results that are not conforming
     # to the requirements of being a Coords array, should be converted to
     # the general array class:   e.g.   return asarray(T)
@@ -4515,7 +4515,7 @@ def bboxIntersection(A, B):
 
 
 def origin():
-    """ReturnCreate a Coords holding the origin of the global coordinate system.
+    """Return a Coords holding the origin of the global coordinate system.
 
     Returns
     -------
