@@ -32,7 +32,7 @@ select different gl engines.
 """
 import pyformex as pf
 
-if not pf.sphinx and pf.options.gl3:
+if not pf._sphinx and pf.options.gl3:
     from pyformex.opengl3.GL import GL, GLU
 else:
     from OpenGL import GL, GLU     # noqa: F401

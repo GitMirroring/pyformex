@@ -53,6 +53,25 @@ class _Exit(Exception):
 
 _script_timer = Timing('_script_')
 
+# TODO: move this to script.py
+scriptName = None
+scriptlock = set()
+scriptMode = None
+
+# print function allowing a (nonfunctional) 'color' argument
+def _print_col(*args, color='black', **kargs):
+    print(*args, **kargs)
+
+# Error printing in nongui mode
+def _print_err(*args, **kargs):
+    file = kargs.pop('file', sys.stderr)
+    print(*args, **kargs, file=file)
+
+
+printc = _print_col
+warning = _print_err
+error = _print_err
+
 ############################# Globals for scripts ############################
 
 
@@ -247,6 +266,21 @@ def warning(message):
 
 def showInfo(message):
     print("pyFormex Info: "+message)
+
+
+
+def _busy(state=True):
+    """Flag a busy state to the user"""
+    if state:
+        print("This may take some time...")
+
+
+def busy(state=True):
+    """Flag a busy state to the user"""
+    if GUI:
+        GUI.setBusy(state)
+    else:
+        _busy(state)
 
 
 ########################### PLAYING SCRIPTS ##############################

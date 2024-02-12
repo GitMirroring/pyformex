@@ -69,6 +69,7 @@ tmpdir = workdir
 userconfdir = homedir / '.config' / 'pyformex'
 downloaddir = homedir / 'Downloads'
 siteprefs = Path('/etc/pyformex.conf')
+userprefs = userconfdir / 'pyformex.conf'
 localprefs = Path('pyformex.conf')
 autorun = userconfdir / 'startup.py'
 scripttemplate = datadir / 'template.py'

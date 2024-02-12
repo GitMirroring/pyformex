@@ -39,19 +39,17 @@ Currently, the pyFormex GUI is only guaranteed on X11.
 For other systems, a warning will be printed that some things may not work.
 """
 import pyformex as pf
-from pyformex import Path
-from pyformex import software
 
 BINDINGS = ('pyside2', 'pyqt5', 'pyside6', 'pyqt6')
 bindings = pf.cfg['gui/bindings'].lower()
 
 if bindings in BINDINGS:
-    software.Module.require(bindings)
+    pf.Module.require(bindings)
 else:
     # Try using any existing bindings
     bindings = ''
     for b in BINDINGS:
-        if software.Module.has(b):
+        if pf.Module.has(b):
             bindings = b
             break
 
@@ -88,25 +86,25 @@ if bindings == 'pyside2':
 # Check for OpenGL and PIL
 try:
     if 'mgl' in pf.options and pf.options.mgl:
-        software.Module.has('moderngl', fatal=True)
+        pf.Module.has('moderngl', fatal=True)
     elif 'gl3' in pf.options and not pf.options.gl3:
-        software.Module.has('pyopengl', fatal=True)
+        pf.Module.has('pyopengl', fatal=True)
 except Exception as e:
     print(e)
-software.Module.has('pil', fatal=True)
+pf.Module.has('pil', fatal=True)
 
 # Some Qt wrappers
 
 class QPixmap(QtGui.QPixmap):
     def __init__(self, *args):
-        if isinstance(args[0], Path):
+        if isinstance(args[0], pf.Path):
             args = (str(args[0]),) + args[1:]
         QtGui.QPixmap.__init__(self, *args)
 
 
 class QImage(QtGui.QImage):
     def __init__(self, *args):
-        if isinstance(args[0], Path):
+        if isinstance(args[0], pf.Path):
             args = (str(args[0]),) + args[1:]
         QtGui.QImage.__init__(self, *args)
 

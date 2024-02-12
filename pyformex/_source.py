@@ -27,20 +27,17 @@
 
 """pyFormex git source utilities.
 
-This module defines specil operations only needed/available when running
-from the pyFormex git sources
+This module defines special operations only needed/available when running
+from the pyFormex git sources.
 """
-
-########## acceleration libraries ##############
-
-# We are running from a source tree (Git)
 import importlib.machinery
 import sys
+
+import pyformex as pf
 
 def run_cmd(cmd):
     """Run command"""
     import subprocess
-    # print(f"{cmd=}")
     P = subprocess.Popen(
         str(cmd), stdout=subprocess.PIPE, shell=True, universal_newlines=True
     )
@@ -50,9 +47,9 @@ def run_cmd(cmd):
         print(err)
     return P.returncode, out, err
 
-def clean_source(pyformexdir):
-    print(f"Clean the source tree {pyformexdir}")
-    source_clean = pyformexdir.parent / 'source_clean'
+def clean_source():
+    print(f"Clean the source tree {pf.pyformexdir}")
+    source_clean = pf.pyformexdir.parent / 'source_clean'
     if source_clean.exists():
         try:
             suffix = importlib.machinery.EXTENSION_SUFFIXES[0]
@@ -99,7 +96,7 @@ def checkRebuilLibraries(pyformexdir, libraries):
 
 # Set the proper revision number when running from git sources
 
-def set_revision(pf):
+def set_revision():
     msg = ''
     cmd = f"cd {pf.pyformexdir} && git describe --always"
     sta, out, err = run_cmd(cmd)
@@ -109,21 +106,21 @@ def set_revision(pf):
     else:
         return "Could not set revision"
 
-def set_branch(pf):
-    cmd = f"cd {pf.pyformexdir} && git rev-parse --abbrev-ref HEAD"
+def set_branch():
+    cmd = f"cd {pyformexdir} && git rev-parse --abbrev-ref HEAD"
     sta, out, err = run_cmd(cmd)
     if sta == 0:
-        pf.__branch__ = out.split('\n')[0]
+        pf._startup.__branch__ = out.split('\n')[0]
         return ''
     else:
         return "Could not set branch name"
 
 def do_all():
-    import pyformex as pf
-    clean_source(pf.pyformexdir)
+    clean_source()
     msg = checkRebuilLibraries(pf.pyformexdir, ['misc_c', 'nurbs_c', 'clust_c'])
-    msg += set_revision(pf)
-    msg += set_branch(pf)
-    return msg
+    msg += set_revision()
+    msg += set_branch()
+    if msg:
+        pf._startup.messages.append(msg)
 
 # End

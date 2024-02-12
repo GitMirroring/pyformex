@@ -401,7 +401,7 @@ class Software():
         error is raised.
 
         """
-        if pf.sphinx:
+        if pf._sphinx:
             # Do not check when building docs
             return
 
@@ -416,7 +416,7 @@ class Software():
     However, the {clas.__name__} '{realname}' could not be found.
     Probably it is not installed on your system.
     """
-            pf.error(errmsg)
+            pf.error(errmsg, uplevel=1)
             raise RequirementError(
                 f"Required {clas.__name__} '{name}' ({realname}) not found")
 
@@ -431,7 +431,7 @@ class Software():
 You activated some functionality requiring {clas.__name__} '{realname}'.
 However, the required version for that software could not be found.
 """
-                    pf.error(errmsg)
+                    pf.error(errmsg, uplevel=1)
                     raise RequirementError(
                         f"Required version ({version}) of {clas.__name__} "
                         f"'{name}' ({realname}) not found")
@@ -799,7 +799,7 @@ def detectedSoftware(comp='SME', detect=False):
         system, host, release, version, arch = os.uname()
         System = {
             'pyFormex_version': pf.__version__.split()[0],
-            'pyFormex_installtype': pf.installtype,
+            'pyFormex_installtype': pf._installtype,
             'pyFormex_fullversion': pf.fullVersion(),
             'pyFormex_libraries': ', '.join(listLibraries()),
             'pyFormex_shaders': ', '.join(listShaders()),

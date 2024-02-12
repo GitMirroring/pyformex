@@ -45,6 +45,22 @@ import pyformex as pf
 ## parsing command line options
 ###############################
 
+def Description():
+    """Return a short description of pyFormex."""
+    s = []
+    store = False
+    for line in __doc__[:800].split('\n'):
+        if len(line) == 0:
+            if store:
+                return ' '.join(s)
+            else:
+                store = True
+                continue
+        else:
+            if store:
+                s.append(line)
+
+
 def createParser():
     """Create a parser for the pyFormex command line.
 
@@ -53,7 +69,7 @@ def createParser():
     :class:`argparse.ArgumentParser`
         A parser for the pyFormex command line.
     """
-    description = pf.Description + " More info on http://pyformex.org"
+    description = Description() + " More info on http://pyformex.org"
     epilog = """
 All pyFormex options are available as long options.
 pyFormex options and arguments may be preceded with (short) options for the

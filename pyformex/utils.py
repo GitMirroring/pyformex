@@ -485,7 +485,7 @@ def warn(message, category=PyformexWarning, stacklevel=2, uplevel=0):
     --------
     >>> warn('test_message')
     """
-    if not pf.pytest:
+    if not pf._pytest:
         warnings.warn(message, category=category, stacklevel=stacklevel+uplevel)
 
 # Specialized versions to set for user access
@@ -2289,97 +2289,27 @@ def disk_usage(paths):
             out[s[1]] = int(s[0])
     return out
 
-###########################################################################
-####  Deprecated  #####
+################ Special import mechanisms ##############
 
-# #TODO: remove after 3.5 is released
+def import_lazy(name):
+    import importlib.util
+    spec = importlib.util.find_spec(name)
+    loader = importlib.util.LazyLoader(spec.loader)
+    spec.loader = loader
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    loader.exec_module(module)
+    return module
 
-if not pf.sphinx and not pf.pytest and not pf.options.future:
-    is_pyFormex = is_script
-
-    @deprecated_by('Path.glob')
-    def globFiles(pattern, sort=hsorted):    # noqa: F405
-        return Path.glob(pattern)
-
-    @deprecated_by('utils.listFonts')
-    def listAllFonts():
-        return listFonts()    # noqa: F405
-
-    @deprecated_by('utils.command')
-    def runCommand(cmd, timeout=None, shell=True, **kargs):
-        P = command(cmd, timeout=timeout, shell=shell, **kargs)
-        return P.returncode, P.stdout.rstrip('\n')
-
-    @deprecated_by('Path.removeTree')
-    def removeTree(path, top=True):
-        Path(path).removeTree(top)
-
-    @deprecated_by('Path.remove')
-    def removeFile(filename):
-        Path(filename).remove()
-
-    @deprecated_by('Path.mtime')
-    def mtime(fn):
-        return os.stat(fn).st_mtime
-
-    @deprecated_by('Path.dirs')
-    def listDirs(path):
-        return Path(path).dirnames()
-
-    @deprecated_by('Path.files')
-    def listFiles(path):
-        return Path(path).filenames()
-
-    @deprecated_by('Path')
-    def splitFilename(path, *args, **kargs):
-        p = Path(path)
-        return p.parent, p.stem, p.suffix
-
-    @deprecated_by('Path.listTree')
-    def listTree(path, *args, **kargs):
-        return Path(path).listTree(*args, **kargs)
-
-    @deprecated_by('Path.TempFile')
-    def tempName(*args, **kargs):
-        return tempfile.mkstemp(*args, **kargs)[1]
-
-    @deprecated_by('Path.with_suffix')
-    def changeExt(path, ext, accept_ext=None, reject_ext=None):
-        p = Path(path)
-        oldext = p.suffix
-        if ((accept_ext and oldext not in accept_ext)
-                or (reject_ext and oldext in reject_ext)):
-            return str(p) + ext
-        else:
-            return str(p.with_suffix(ext))
-
-    @deprecated_by('Path.ftype')
-    def normalizeFileType(ftype):
-        return ftype.lower().lstrip('.')
-
-    @deprecated_by('Path.ftype or Path.filetype')
-    def fileTypeFromExt(fname):
-        return Path(fname).filetype()
-
-    @deprecated_by('Path.ftype_compr')
-    def fileTypeComprFromExt(fname):
-        return Path(fname).ftype_compr()
-
-    @deprecated_by('Path.size')
-    def fileSize(fn):
-        return Path(fn).size
-
-####  Removed  ####
-
-# tildeExpand = os.path.expanduser
-# splitExt: replaced with fileSuffix
-# listDir: was only used in listDirs & listFiles
-# prefixFiles: use: [prefix / f for f in files]
-# unPrefixFiles: use: [f.relative_to(prefix) for f in files]
-# fileName: use: dir / (name+ext)
-# fileSuffix: use Path.filetype
-# currentScript
-# dictStr: use repr(dict)
-# procInfo, vmSize, memory_used: not useful
+def import_direct(file):
+    import importlib.util
+    import tokenize
+    file_path = tokenize.__file__
+    module_name = tokenize.__name__
+    spec = importlib.util.spec_from_file_location(module_name, file_path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = module
+    spec.loader.exec_module(module)
+    return module
 
 ### End

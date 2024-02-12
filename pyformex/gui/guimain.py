@@ -1257,7 +1257,13 @@ class Application(QtWidgets.QApplication):
         locale.setNumberOptions(QtCore.QLocale.RejectGroupSeparator)
         QtCore.QLocale.setDefault(locale)
         # Initialize the QApplication
+        qapp = QtWidgets.QApplication.instance()
+        if qapp is not None:
+            del qapp
         super().__init__(args)
+        qapp = QtWidgets.QApplication.instance()
+        print(qapp)
+        self.qapp = qapp
         if pf.debugon(pf.DEBUG.INFO):
             print(f"Arguments left after starting QApplication: {args}")
         # Set application attributes"
@@ -1424,6 +1430,9 @@ If you trust me enough, you can also have me kill this processes for you.
 """
             actions[2:2] = ['Kill the running processes']
 
+        #TODO: draw.ask ...
+        # should be reset when shutting down the gui, so we can
+        # up/down the GUI multiple times.
         if dri:
             answer = draw.ask(warning, actions)
         else:

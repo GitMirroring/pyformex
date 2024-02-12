@@ -281,7 +281,7 @@ def detect(appdir):
 
     Examples
     --------
-    >>> 'RunAll' in detect(pf.cfg.appsdir)
+    >>> 'RunAll' in detect(pf.cfg['appsdir'])
     True
     """
     if pf.debugon(pf.DEBUG.APPS):

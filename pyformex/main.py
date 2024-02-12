@@ -38,12 +38,22 @@ from contextlib import redirect_stdout, redirect_stderr
 import pyformex as pf
 
 
+on_exit = []  # functions to run on exit
+
+def onExit(func):
+    """Register a function to be called on exit from pyFormex"""
+    if callable(func):
+        on_exit.append(func)
+    else:
+        raise ValueError("Expected a callable")
+
+
 def whereami():
     """Report where pyFormex is installed"""
     return dedent(
         f"""{pf.fullVersion()}
-        pyFormex executable: {pf.executable}
-        pyFormex installation ({pf.installtype}): {pf.pyformexdir}
+        pyFormex executable: {pf._executable}
+        pyFormex installation ({pf._installtype}): {pf.pyformexdir}
         Python sys.path: {sys.path}
         """)
 
@@ -140,7 +150,7 @@ def loadUserConfig():  # noqa: C901
             Path.mkdir(pf.preffile.parent, parents=True, exist_ok=True)
             pf.preffile.touch()
         except Exception:
-            pf.startup_warnings.append(
+            pf.startup_messages.append(
                 f"Could not create the user configuration file {pf.preffile}.\n"
                 "User preferences will not be saved.\n")
             pf.preffile = None
@@ -303,8 +313,8 @@ def savePreferences():
     creating that file.
     If ``pyformex.preffile`` is None, preferences are not saved.
     """
-    if pf.debugon(pf.DEBUG.CONFIG):
-        print(f"savePreferences to: {pf.preffile}")
+    if pf.debugon(pf.DEBUG.CONFIG|pf.DEBUG.INFO):
+        print(f"Saving preferences to: {pf.preffile}")
     if pf.preffile is None:
         return
 
@@ -324,18 +334,13 @@ def savePreferences():
         print("=" * 60)
     if pf.debugon(pf.DEBUG.CONFIG):
         print(f"!!!Saving config:\n{pf.prefcfg}")
-
     try:
-        if pf.debugon(pf.DEBUG.CONFIG):
-            print(f"Saving preferences to file {pf.preffile}")
         pf.prefcfg.write(pf.preffile)
-        res = "Saved"
-    except Exception:
-        res = "Could not save"
-        raise
-    if pf.debugon(pf.DEBUG.CONFIG):
-        print(f"{res} preferences to file {pf.preffile}")
-    return res == "Saved"
+        if pf.debugon(pf.DEBUG.CONFIG):
+            print(f"Saved preferences to file {pf.preffile}")
+    except Exception as e:
+        print(e)
+        print("!!! The user preferences were not saved!!!")
 
 
 def override_config(option, setting, delete=True):
@@ -381,6 +386,26 @@ def split_args(args):
 def run(args=[]):  # noqa: C901
     """The pyFormex main function.
 
+    This function is normally executed by the ``pyformex`` launcher
+    script, but it can also be run from a Python interpreter where
+    the pyformex module has been imported.
+
+    Parameters
+    ----------
+    args: list | str
+        The list of pyformex command line options to be used. Run the
+        command ``pyformex --help`` to get the full list.
+
+    Returns
+    -------
+    int:
+        The returncode. The value depends on what operations the run
+        function executed and how it ended. Usually a value 0 is returned,
+        meaning that the operation terminated normally. The pyFormex
+        launcher script returns with this value to the operating system.
+
+    Notes
+    -----
     After pyFormex launcher script has correctly set up the Python import
     paths, this function is executed. It is responsible for reading the
     configuration file(s), processing the command line options and starting
@@ -420,10 +445,6 @@ def run(args=[]):  # noqa: C901
         raise pf.ImplementationError(f"invalid args {args=}")
         args = sys.argv[1:]
 
-    # if not pf.executable.stem == 'pyformex':
-    #     # We did not do options parsing yet: do it now
-    #     if not parseOptions(args):
-    #         return 1
     # Parse the command line options
     from pyformex.options import parseOptions
     parseOptions(args)
@@ -443,7 +464,7 @@ def run(args=[]):  # noqa: C901
         return 0
 
     if pf.options.docmodule is not None:
-        pf.sphinx = True
+        pf._sphinx = True
         for a in pf.options.docmodule:
             run_docmodule(a)
         # This is an all_exclusive option !!
@@ -492,7 +513,7 @@ def run(args=[]):  # noqa: C901
     if pf.options.remove:
         from pyformex.cmdtools import remove_pyFormex
         print(whereami())
-        remove_pyFormex(pf.pyformexdir, pf.executable)
+        remove_pyFormex(pf.pyformexdir, pf._executable)
         # After this option, we can not continue,
         # so this should be the last option processed
         ret = True
@@ -552,7 +573,7 @@ def run(args=[]):  # noqa: C901
     ## Check required modules ##
     software.Module.has('numpy', fatal=True)
     # minimal supported numpy version
-    software.Module.require('numpy', pf._numpy_version)
+    software.Module.require('numpy', pf._startup.numpy_version)
     import numpy
     numpy.set_printoptions(**pf.cfg['numpy/printoptions'])
 
@@ -598,6 +619,9 @@ def run(args=[]):  # noqa: C901
     from pyformex import script
     pf.interpreter = code.InteractiveInterpreter(script.Globals())
 
+    onExit(savePreferences)
+
+
     stdout = sys.stdout
     stderr = sys.stderr
     # Start the GUI if needed (should be done after the config is set)
@@ -622,12 +646,8 @@ def run(args=[]):  # noqa: C901
     with redirect_stdout(stdout), redirect_stderr(stderr):
 
         # Display the startup warnings
-        for msg in pf.startup_warnings:
+        for msg in pf._startup.messages:
             utils.warn(msg)
-
-        # not needed: one can do pyfofmex --detect instead
-        # if pf.debugon(pf.DEBUG.DETECT):
-        #     print(software.reportSoftware())
 
         #
         # Qt may have changed the locale.
@@ -640,7 +660,7 @@ def run(args=[]):  # noqa: C901
         # Startup done
         pf.started = True
         if pf.verbosity(2):
-            print(f"pyFormex started from {pf.executable}")
+            print(f"pyFormex started from {pf._executable}")
 
         if pf.options.workdir:
             os.chdir(pf.options.workdir)
@@ -676,10 +696,10 @@ def run(args=[]):  # noqa: C901
             pf.GUI = pf.app = None
             # TODO: this should be moved to onExit functions
             # Save the preferences that have changed
-            if pf.debugon(pf.DEBUG.INFO):
-                print("Saving preferences")
-            if not savePreferences():
-                print("!!! Preferences could not be saved !!!")
+            # if pf.debugon(pf.DEBUG.INFO):
+            #     print("Saving preferences")
+            # if not savePreferences():
+            #     print("!!! Preferences could not be saved !!!")
 
     if pf.options.interactive:
         # Go into console interactive mode
@@ -693,7 +713,7 @@ def run(args=[]):  # noqa: C901
     # Exit
     if pf.debugon(pf.DEBUG.INFO):
         print("Running (nongui) exit functions")
-    for func in pf.on_exit:
+    for func in on_exit:
         func()
     # pf.logger.info(f"{pf.fullVersion()} exit with status {res}")
     if pf.debugon(pf.DEBUG.INFO):

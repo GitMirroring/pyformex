@@ -400,7 +400,7 @@ def save_qt(filename, format, quality=-1, canvas=None, size=None,
 
 
 # if we have gl2ps, or when building docs
-if gl2ps or pf.sphinx:
+if gl2ps or pf._sphinx:
 
     def save_gl2ps(filename, format=None, canvas=None, title='', producer=''):
         """ Export the OpenGL rendering to PostScript/PDF/TeX format.

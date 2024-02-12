@@ -109,7 +109,7 @@ def buildHtmlDocs(builddir=None):
     print(f"BUILDDIR {builddir} ({type(builddir)})")
     if builddir is None:
         # set default build dir
-        if pf.installtype in 'GU':
+        if pf._installtype in 'GU':
             builddir = pf.cfg['docdir']
         else:
             builddir = Path.home() / '.local' / 'share' / 'pyformex' / 'doc'
@@ -327,7 +327,7 @@ def showHelp(action):
 
 ##### extra help items when running from source directory ########
 
-if pf.installtype in 'UG':
+if pf._installtype in 'UG':
     # extra help items for developer version
     devdir = pf.cfg['pyformexdir'] / '..'
     dev_installs = [

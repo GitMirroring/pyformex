@@ -31,7 +31,7 @@ This module defines all OpenGL Actors that are directly available to the users.
 """
 import pyformex as pf
 
-if not pf.sphinx and pf.options.gl3:
+if not pf._sphinx and pf.options.gl3:
     from pyformex.opengl3.drawable import Actor
 else:
     from .drawable import Actor

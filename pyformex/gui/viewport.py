@@ -36,7 +36,7 @@ from pyformex.gui import QtWidgets
 from . import qtutils
 from . import toolbar
 
-# if not pf.sphinx:
+# if not pf._sphinx:
 #     if pf.options.mgl:
 #         from opengl3 import mglcanvas as mgl
 #     else:

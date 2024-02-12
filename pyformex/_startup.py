@@ -1,0 +1,245 @@
+#
+##
+##  SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
+##  SPDX-License-Identifier: GPL-3.0-or-later
+##
+##  This file is part of pyFormex 3.5  (Thu Feb  8 19:11:13 CET 2024)
+##  pyFormex is a tool for generating, manipulating and transforming 3D
+##  geometrical models by sequences of mathematical operations.
+##  Home page: https://pyformex.org
+##  Project page: https://savannah.nongnu.org/projects/pyformex/
+##  Development: https://gitlab.com/bverheg/pyformex
+##  Distributed under the GNU General Public License version 3 or later.
+##
+##  This program is free software: you can redistribute it and/or modify
+##  it under the terms of the GNU General Public License as published by
+##  the Free Software Foundation, either version 3 of the License, or
+##  (at your option) any later version.
+##
+##  This program is distributed in the hope that it will be useful,
+##  but WITHOUT ANY WARRANTY; without even the implied warranty of
+##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+##  GNU General Public License for more details.
+##
+##  You should have received a copy of the GNU General Public License
+##  along with this program.  If not, see http://www.gnu.org/licenses/.
+##
+
+"""pyFormex startup utilities
+
+This module contains functionality needed during pyFormex startup.
+"""
+import sys
+import os
+import datetime
+import importlib.machinery
+
+from .path import Path
+
+_start_time = datetime.datetime.now()
+
+__all__ = ['_start_time', '__version__', 'Version', 'fullVersion',
+           'FatalError', 'RequirementsError', 'ImplementationError',
+           'pyformexdir', '_installtype',
+           ]
+
+__version__ = "4.0.dev0"
+__revision__ = __version__
+__branch__ = "master"
+Copyright = 'Copyright (C) 2004-2024 Benedict Verhegghe'
+URL = 'http://pyformex.org'
+
+# Intended Python and NumPy versions
+# We support 3.8+ only, because we use self documenting f-strings
+minimal_version = 0x03080000
+target_version = 0x030B0000
+numpy_version = '>=1.16'
+
+messages = []
+
+def Version():
+    """Return a string with the pyFormex name and version"""
+    return f"pyFormex {__version__}"
+
+
+def fullVersion():
+    """Return a string with the pyFormex name, version and revision"""
+    if __revision__ == __version__:
+        return Version()
+    else:
+        return f"{Version()} ({__revision__}) DEVELOPMENT VERSION"
+
+
+# Fatal errors
+class FatalError(Exception):
+    """Raised on fatal or grave errors"""
+    def __init__(self, msg):
+        from inspect import cleandoc as dedent
+        s = '\n' + '#' * 72
+        s = '\n##  '.join([s] + dedent(msg).split('\n')) + s
+        Exception.__init__(self, s)
+
+
+class RequirementsError(FatalError):
+    """Raised on missing or invalid requirements"""
+    pass
+
+class ImplementationError(FatalError):
+    """Raised on clear implementation errors"""
+    pass
+
+
+#########  Check Python version #############
+
+def major(v):
+    """Return the major component of version"""
+    return v >> 24
+
+
+def minor(v):
+    """Return the minor component of version"""
+    return (v & 0x00FF0000) >> 16
+
+
+def human_version(v):
+    """Return the human readable string for version"""
+    return f"{v>>24}.{(v & 0x00FF0000) >> 16}"
+
+
+if sys.hexversion < minimal_version:
+    # Older than minimal
+    y = human_version(sys.hexversion)
+    m = human_version(minimal_version)
+    raise RequirementsError(f"""
+Your Python version is {y}, but pyFormex requires Python >= {m}.
+We advice you to upgrade your Python version.
+""")
+
+if sys.hexversion & 0xFFFF0000 > target_version:
+    # Major,minor newer than target:
+    y = human_version(sys.hexversion)
+    t = human_version(target_version)
+    messages.append(f"""
+Your Python version is {y}, but {Version()} has only been tested
+with Python <= {t}. We expect {Version()} to run correctly with
+your Python version, but if you encounter problems, please
+contact the developers at http://pyformex.org.
+""")
+
+# TODO: the source tree stuff could be moved to a separate module
+
+
+def run_cmd(cmd):
+    """Run command"""
+    import subprocess
+    P = subprocess.Popen(
+        str(cmd), stdout=subprocess.PIPE, shell=True, universal_newlines=True
+    )
+    out, err = P.communicate()
+    if P.returncode:
+        print(out)
+        print(err)
+    return P.returncode, out, err
+
+def clean_source(pyformexdir):
+    global messages
+    print(f"Clean the source tree {pyformexdir}")
+    source_clean = pyformexdir.parent / 'source_clean'
+    if source_clean.exists():
+        try:
+            suffix = importlib.machinery.EXTENSION_SUFFIXES[0]
+            cmd = f"{source_clean} --keep_modules '*{suffix}'"
+            run_cmd(cmd)
+        except Exception as e:
+            messages.append(
+                str(e) + f"\nError while executing {source_clean} was ignored")
+
+def checkLibraries(libdir, libraries):
+    print("Check compiled libraries (.so)")
+    import sysconfig
+    ext = sysconfig.get_config_var('EXT_SUFFIX')
+    if ext is None:
+        ext = '.so'
+    nok = []
+    for lib in libraries:
+        ver = libdir / 'version.h'
+        src = libdir / lib + '.c'
+        obj = libdir / lib + ext
+        if not obj.exists() or obj.mtime < src.mtime or obj.mtime < ver.mtime:
+            nok.append(lib)
+    return nok
+
+def checkRebuildLibraries(pyformexdir, libraries):
+    global messages
+    print("Make sure the compiled libraries are up-to-date")
+    libdir = pyformexdir / 'lib'
+    nok = checkLibraries(libdir, libraries)
+    if nok:
+        print("Libraries needing recompile:", nok)
+        print("Rebuilding pyFormex libraries, please wait")
+        cmd = f"cd {pyformexdir.parent}; PYTHON={sys.executable} make lib"
+        run_cmd(cmd)
+        nok = checkLibraries(libdir, libraries)
+    if nok:
+        # No success
+        messages.append(
+            f"Even after an attempt to recompile there remained some"
+            f"out of date libraries in {libdir}: {nok}."
+            "\nYou should probably exit pyFormex, fix the problem and "
+            "then restart pyFormex.")
+
+
+# Set the proper revision/branch when running from git sources
+def set_revision_branch(pyformexdir):
+    global messages, __revision__, __branch__
+    print("Set git branch and revision")
+    cmd = f"cd {pyformexdir} && git describe --always"
+    sta, out, err = run_cmd(cmd)
+    if sta == 0:
+        __revision__ = out.split('\n')[0].strip()
+    else:
+        messages.append("Could not set revision")
+    cmd = f"cd {pyformexdir} && git rev-parse --abbrev-ref HEAD"
+    sta, out, err = run_cmd(cmd)
+    if sta == 0:
+        __branch__ = out.split('\n')[0]
+    else:
+        messages.append("Could not set branch name")
+
+def detect_installtype():
+    #### Detect install type ########
+
+    # Install type.
+    # This can have the following values:
+    #     'U' : normal installation as user (from source or tarball)
+    #           The builtin pyFormex removal is activated.
+    #     'R' : normal installation as root (from source or tarball)
+    #           The builtin pyFormex removal is activated.
+    #     'G' : unreleased version running from GIT sources: no installation
+    #           required. This is set if the directory containing the
+    #           pyformex start script is a git repository. The builtin pyFormex
+    #           removal is deactivated.
+    #     'D' : Distribution package of a released version, official or not
+    #           (e.g. Debian package). The distribution package tools should
+    #           be used to install/uninstall. The builtin pyFormex removal is
+    #           deactivated.
+    #
+    installtype = 'R'
+    pyformexdir = Path(__file__).parent
+    if (pyformexdir.parent / '.git').exists():
+        installtype = 'G'
+        clean_source(pyformexdir)
+        checkRebuildLibraries(pyformexdir, ['misc_c', 'nurbs_c', 'clust_c'])
+        set_revision_branch(pyformexdir)
+    else:
+        if os.getuid() != 0 and (pf.pyformexdir / 'doc').is_writable_dir():
+            installtype = 'U'
+    return pyformexdir, installtype
+
+pyformexdir, _installtype = detect_installtype()
+print("Startup messages:")
+print(messages)
+messages = []
+
+
+# # End

@@ -42,7 +42,7 @@ from .matrix import Matrix4
 from .camera import orthogonal_matrix
 from .gl import GL
 
-if not pf.sphinx and pf.options.gl3:
+if not pf._sphinx and pf.options.gl3:
     from opengl3.shader import Shader
 else:
     from .shader import Shader

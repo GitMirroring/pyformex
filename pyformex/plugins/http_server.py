@@ -197,7 +197,7 @@ def showHtml(path):
     HttpServer(path).connect(name)
 
 
-if not pf.sphinx:
+if not pf._sphinx:
     # Make sure we stop all servers on exit
     pf.onExit(HttpServer.stop_all)
 

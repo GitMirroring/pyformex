@@ -28,14 +28,13 @@
 
 """
 import pyformex as pf
-from pyformex import Path
-from pyformex import apps
-from pyformex import utils
-from pyformex import olist
-from pyformex import script
-from pyformex.gui import menu
-from pyformex.gui import draw
-from pyformex.gui.menus import Settings
+from .. import apps
+from .. import utils
+from .. import olist
+from .. import script
+from . import menu
+from . import draw
+from .menus import Settings
 
 
 catname = 'apps.cat'
@@ -281,7 +280,7 @@ class AppMenu(menu.Menu):
         if dir is None and files is None:
             raise ValueError("At least one of 'dir' or 'files' must be set.")
         if dir is not None:
-            dir = Path(dir)
+            dir = pf.Path(dir)
         self.dir = dir
         self.files = files
         self.my_actions = []
@@ -423,7 +422,7 @@ class AppMenu(menu.Menu):
 
     def fileName(self, script):
         """Return the full pathname for a script."""
-        fn = Path(script)
+        fn = pf.Path(script)
         if self.ext:
             fn = fn.with_suffix(self.ext)
         if self.dir:
@@ -595,7 +594,7 @@ class AppMenu(menu.Menu):
                     return
                 if skipconfig:
                     # This is here to skip the startup script
-                    if Path(name).resolve().parent == pf.cfg['userconfdir']:
+                    if pf.Path(name).resolve().parent == pf.cfg['userconfdir']:
                         return
 
         files = self.files

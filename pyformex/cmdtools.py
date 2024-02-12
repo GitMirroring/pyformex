@@ -77,14 +77,14 @@ The --remove option can only be used from the pyformex command.
 Use the command: pyformex --remove.
 """)
 
-    if pf.installtype == 'D':
+    if pf._installtype == 'D':
         raise UninstallError("""
 It looks like this version of pyFormex was installed from a
 distribution .deb package. You should use your distribution's
 package tools to remove this pyFormex installation.
 """)
 
-    if pf.installtype == 'G':
+    if pf._installtype == 'G':
         raise UninstallError(f"""
 It looks like you are running pyFormex directly from a source
 tree at {pyformexdir}.
@@ -128,11 +128,11 @@ executed from outside the source.
         bindir = Path(g['BINDIR'])
         script = bindir / g['PYFORMEX_VERSION']
     else:
-        if pf.installtype == 'U':
+        if pf._installtype == 'U':
             # installed in user space
             homedir = Path.home()
             bindir = homedir / 'bin'
-        elif pf.installtype == 'R':
+        elif pf._installtype == 'R':
             # installed in root space
             homedir = Path.home()
             bindir = Path('/usr/local/bin')
@@ -287,7 +287,7 @@ def run_doctest(modules):
     numpy.set_printoptions(precision=4, suppress=True)
     from pyformex import arraytools
     numpy.set_string_function(arraytools.array2str)
-    pf.doctest = True
+    pf._doctest = True
     pf.error = print
     # safe_verbosityset verbosity to 0
     # pf.options.verbose = 0

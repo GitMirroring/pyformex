@@ -318,7 +318,7 @@ def settings():
         #        "https:///fewgl-0.2.js",
         #        (pf.cfg['datadir'] / 'fewgl.js').as_uri(),
     ]
-    if pf.installtype == 'G':
+    if pf._installtype == 'G':
         fewgl_dir = pf.pyformexdir.parent / "fewgl"
         if fewgl_dir.exists():
             scripts += [

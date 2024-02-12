@@ -129,7 +129,7 @@ if [ "$LOWEST" = "$PYVER" ]; then
     exit 1
 fi
 
-MAIN=$PYFORMEX_PATH/pyformex/__main__.py
+MAIN=$PYFORMEX_PATH/pyformex/_main.py
 if [ -f "$MAIN" ]; then
     $ECHO "Running pyFormex from $PYFORMEX_PATH"
     set exec $PYTHON $PYOPTS $MAIN "$script" "$@"

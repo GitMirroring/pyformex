@@ -51,8 +51,7 @@ What
    sectioning.
 """
 from collections import defaultdict
-#from pyformex.mydict import Dict
-from pyformex import Path
+from .path import Path
 
 
 class Dict(defaultdict):
@@ -129,20 +128,23 @@ def formatDict(d):
 
     Examples
     --------
-    >>> print(formatDict({'str':'abc', 'path':Path(), 'int':4}))
+    >>> d = {'str':'abc', 'path':Path(), 'int':4, 'list':[1,2]}
+    >>> print(formatDict(d))
     str = 'abc'
     path = Path('.')
     int = 4
+    list = [1, 2]
     """
     s = ""
     if isinstance(d, dict):
         for k, v in d.items():
-            if isinstance(v, (str, bytes)):
-                s += f"{k} = {v!r}\n"
-            elif isinstance(v, Path):
-                s += f"{k} = Path(v!r)\n"
-            else:
-                s += f"{k} = {v}\n"
+            s += f"{k} = {v!r}\n"
+            # if isinstance(v, (str, bytes, )):
+            #     s += f"{k} = {v!r}\n"
+            # # elif isinstance(v, Path):
+            # #     s += f"{k} = Path(v!r)\n"
+            # else:
+            #     s += f"{k} = {v}\n"
     return s
 
 
@@ -167,6 +169,11 @@ class Section(Dict):
     #     raise ValueError("Can not change Section")
     pass
 
+
+# TODO:
+#  - derive from normal dict
+#  - replace default function with a missing_proxy, which is a
+#     MappingProxyType of the upper dict
 
 class Config(Dict):
     """A configuration class allowing Python expressions in the input.
@@ -330,20 +337,37 @@ class Config(Dict):
     >>> D.keys()
     ['dd']
     """
-    def __init__(self, data={}, default=Dict.returnNone):
-        """Creates a new Config instance.
-
-        The configuration can be initialized with a dictionary, or
-        with a variable that can be passed to the read() function.
-        The latter includes the name of a config file, or a multiline string
-        holding the contents of a configuration file.
-        """
-        super().__init__(default_factory=default)
+    def __init__(self, data={}, default=None):
+        """Creates a new Config instance."""
+        super().__init__()
+        self._default = default
         if isinstance(data, dict):
-            self.update(data)
-        elif data:
-            self.read(data)
-        self._filename = None
+            self.update(data)  # allows to use __repr__ output
+        elif isinstance(data, str):
+            if '\n' in data:
+                self.fromtext(data)  # it is Config file text
+            else:
+                self.load(data)  # it is a Config filename
+
+
+    def __missing__(self, key):
+        """What to do on a missing key
+
+        If the Dict has a default_factory, that is called with the key
+        as argument and the result returned.
+        Else, a KeyError for the given key is raised.
+        """
+        if self._default:
+            return self._default[key]
+        else:
+            raise KeyError(key)
+
+    def __str__(self):
+        """Nicely format the Dict as a string.
+
+        Formats the dict in a human readable way.
+        """
+        return formatDict(self)
 
 
     def update(self, data={}, name=None, removeLocals=False):
@@ -376,14 +400,6 @@ class Config(Dict):
             super().update(data)
 
 
-    def _read_error(self, lineno, line):
-        if self._filename:
-            where = f"config file {self._filename}"
-        else:
-            where = ''
-        raise RuntimeError(f"Error in {where} line {lineno}:\n{line}")
-
-
     def load(self, filename, debug=False):
         """Read a configuration from a file in Config format.
 
@@ -398,38 +414,33 @@ class Config(Dict):
             Returns the Config self, updated with the settings read from
             the specified file.
         """
-        self._filename = Path(filename)
-        with self._filename.open('r') as fil:
-            self.read(fil, debug=debug)
-        self._filename = None
+        with open(filename, 'r') as fil:
+            self.fromtext(fil, filename=filename, debug=debug)
         return self
 
 
-    def read(self, txt, debug=False):  # noqa: C901
-        """Read a configuration from a file or text
+    def fromtext(self, txt, filename=None, debug=False):
+        """Update a Config from a text in Config file format.
 
-        `txt` is a sequence of strings. Any type that allows a loop like
-        ``for line in txt:``
-        to iterate over its text lines will do. This could be an open file, or
-        a multiline text after splitting on '\\n'.
-
-        The function will try to react intelligently if a string is passed as
-        argument. If the string contains at least one '\\n', it will be
-        interpreted as a multiline string and be splitted on '\\n'.
-        Else, the string will be considered and a file with that name will
-        be opened. It is an error if the file does not exist or can not be
-        opened.
-
-        The function returns self, so that you can write: cfg = Config().
+        Parameters
+        ----------
+        txt: str|iterable(str)
+            A multiline string or an iterable of strings. This could be any
+            object that allows iteratation over its lines, such as an
+            open text file. If it is a string, it will first be splitted on
+            newlines.
+        filename: str
+            The filename to be shown in read error messages.
         """
-        if isinstance(txt, str) and '\n' in txt:
-            # It is a multiline string: config text
-            # Convert to list of strings
-            self._filename = None
+        def _read_error(self, lineno, line):
+            if filename:
+                where = f" file {filename}"
+            else:
+                where = ''
+            raise RuntimeError(f"Error in config{where} line {lineno}:\n{line}")
+
+        if isinstance(txt, str):
             txt = txt.split('\n')
-        else:
-            # It is an open file or list of strings
-            pass
 
         globals().update(self)
         section = None
