@@ -406,7 +406,7 @@ def format_warning(message, category, filename, lineno, line=None):
     if isinstance(message, Warning):
         category = message.__class__
         message = str(message)
-    if is_pyformex_warning(category):
+    if is_pyformex_warning(category) and not message.startswith('..'):
         message = '**' + messages.getMessage(message) + '**'
     name = getattr(category, 'name', category.__name__)
     message += f"\n\n{category.__name__} called from: {filename}, line: {lineno}"
