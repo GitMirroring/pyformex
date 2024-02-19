@@ -276,7 +276,7 @@ def settings():
 
     ##### CANVAS settings #####
     canvas_settings = [
-        _I('gui/frontview', pf.cfg['gui/defviews'], itemtype='hradio',
+        _I('gui/frontview', pf.cfg['gui/frontview'], itemtype='hradio',
            choices=['xy', 'xz'], tooltip="Axes defining the front view"),
         _I('gui/showfocus', pf.cfg['gui/showfocus']),
         _I('_not_active_',
