@@ -26,12 +26,9 @@
 ##
 """A general yet simple configuration class.
 
-| (C) 2005, 2021 Benedict Verhegghe
-| Distributed under the GNU GPL version 3 or later
-
 Why
    I wrote this simple class because I wanted to use Python
-   expressions in my configuration files. This is so much more fun
+   expressions in my configuration files. This is much more fun
    than using .INI style config files.  While there are some other
    Python config modules available on the web, I couldn't find one
    that suited my needs and my taste: either they are intended for
@@ -39,90 +36,39 @@ Why
    with the simple Python syntax I expected.
 
 What
-   Our Config class is just a normal Python dictionary which can hold
-   anything.  Fields can be accessed either as dictionary lookup
-   (config['foo']) or as object attributes (config.foo).  The class
-   provides a function for reading the dictionary from a flat text
-   (multiline string or file). I will always use the word 'file'
-   hereafter, because that is what you usually will read the
-   configuration from.  Your configuration file can have named
-   sections. Sections are stored as other Python dicts inside the top
-   Config dictionary. The current version is limited to one level of
-   sectioning.
+   Our :class:`Config` is Python dictionary which can hold any values.
+   The keys however should be strings and be valid Python
+   identifiers not starting with an underscore.
+   Values are usually simple types, but can also be
+   containers likes lists and dicts. A special dict subclass
+   :class:`Section` can be used to define sections inside the Config.
+   Again, all the keys in a Section must be valid Python identifiers
+   not starting with a an underscore. Sections provide a shortcut key
+   access: instead of ``cfg['section']['key']`` one can simply use the
+   combined section/key: ``cfg[``section/key]``. This works for getting
+   as well as for setting values. See Examples. (Actually, the shortkey
+   lookup also works for items in a plain dict, except for directly
+   setting values within non-existent dict: the created dict will always
+   be a Section.
+
+Config files
+   The most important feature of a configuration class is to be able to
+   store the values in a file and load it back from there. To make the
+   file easily readable and editable, Config files use a very Python-like
+   syntax.
 """
-from collections import defaultdict
-from .path import Path
-
-
-class Dict(defaultdict):
-
-    @staticmethod
-    def returnNone(*args, **kargs):
-        """Always returns None."""
-        return None
-
-    def __init__(self, default_factory=None, *args, **kargs):
-        """Create a new Dict instance."""
-        if default_factory is None or callable(default_factory):
-            pass
-        elif len(args) == 0:
-            args = [default_factory]
-            default_factory = None
-        defaultdict.__init__(self, default_factory, *args, **kargs)
-
-    def __missing__(self, key):
-        """What to do on a missing key
-
-        If the Dict has a default_factory, that is called with the key
-        as argument and the result returned.
-        Else, a KeyError for the given key is raised.
-        """
-        if self.default_factory is None:
-            raise KeyError(key)
-        else:
-            return self.default_factory(key)
-
-    def __repr__(self):
-        """Format the Dict as a string.
-
-        We use the format Dict({}), so that the string is a valid Python
-        representation of the Dict.
-        """
-        return f"{self.__class__.__name__}({dict.__repr__(self)})"
-
-    def __str__(self):
-        """Nicely format the Dict as a string.
-
-        Formats the dict in a human readable way.
-        """
-        return formatDict(self)
-
-    def __call__(self, key):
-        """Make the dict callable
-
-        This makes a Dict usable as default_factory in another Dict.
-        """
-        return self[key]
-
-    def update(self, data={}, **kargs):
-        """Add a dictionary to the Dict object.
-
-        The data can be a dict or Dict type object.
-        """
-        dict.update(self, data)
-        dict.update(self, kargs)
+from pyformex.path import Path
 
 def formatDict(d):
-    """Format a Config in Python source representation.
+    """Format a dict in Python source representation.
 
     Each (key,value) pair is formatted on a line of the form::
 
        key = value
 
-    If all the keys are strings containing only characters that are
-    allowed in Python variable names, the resulting text is a legal
-    Python script to define the items in the dict. It can be stored
-    on a file and executed.
+    If all the keys are strings and valid Python identifiers, the
+    resulting text is a legal Python script to define the items
+    in the dict. It can be stored on a file and executed.
 
     This format is the storage format of the Config class.
 
@@ -139,69 +85,32 @@ def formatDict(d):
     if isinstance(d, dict):
         for k, v in d.items():
             s += f"{k} = {v!r}\n"
-            # if isinstance(v, (str, bytes, )):
-            #     s += f"{k} = {v!r}\n"
-            # # elif isinstance(v, Path):
-            # #     s += f"{k} = Path(v!r)\n"
-            # else:
-            #     s += f"{k} = {v}\n"
     return s
 
 
-# TODO: Sections should have a read-only feature to avoid updating
-#       a default. Suppose a Config C1 has a section 'S',
-#       and an Config C2 has C1 as default, then
-#       C1['S/K'] = V       will update section S in C1
-#       C2['S']['K'] = V    will also update section S in C1  !! UNWANTED
-#       C2['S/K'] = V       will update section S in C2
-
-class Section(Dict):
+class Section(dict):
     """A class for storing a section in a :class:`Config`.
 
     This is an empty class definition. It only exists to give the
     sections another name.
     """
-    # TODO: this is work in progress
-    # def __setitem__(self, key, val):
-    #     """Allows items to be set as self[section/key] = val.
+    def __repr__(self):
+        """Format the Dict as a string.
 
-    #     """
-    #     raise ValueError("Can not change Section")
-    pass
+        We use the format Dict({}), so that the string is a valid Python
+        representation of the Dict.
+        """
+        return f"{self.__class__.__name__}({dict.__repr__(self)})"
 
 
-# TODO:
-#  - derive from normal dict
-#  - replace default function with a missing_proxy, which is a
-#     MappingProxyType of the upper dict
+class Config(Section):
+    """A Python-style configuration class.
 
-class Config(Dict):
-    """A configuration class allowing Python expressions in the input.
 
-    The Config class is a subclass of the :class:`Dict` mapping, which
-    provides access to items by either dict-style key lookup
-    ``config['foo']``, attribute syntax ``config.foo`` or call syntax
-    ``config('foo')``. Furthermore, the Dict class allows a default_factory
-    function to lookup in another Dict. This allows a chain of Config
-    objects: session_prefs -> user_prefs -> factory_defaults.
-
-    The Config class is different from its parent Dict class in two ways:
-
-    - Keys should only be strings that are valid Python variable names,
-      except that they can also contain a '/' character.
-      The '/' splits up the key in two parts: the first part becomes a
-      key in the Config, and its value is a :class:`Section` dict where
-      the values are stored with the second part of the key.
-      This allows for creating sections in the configuration. Currently
-      only one level of sectioning is allowed (keys can only have a single
-      '/' character.
-
-    - A Config instance can be initialized or updated with a text in
-      Python source style. This provides an easy way to store
-      configurations in files with Python style. The Config class also
-      provides a way to export its contents to such a Python source text:
-      updated configurations can thus be written back to a configuration
-      file. See Notes below for details.
+    The configuration can be initialized with a dictionary, or
+    with a variable that can be passed to the read() function.
+    The latter includes the name of a config file, or a multiline string
+    holding the contents of a configuration file.
 
     Parameters
     ----------
@@ -406,7 +315,7 @@ class Config(Dict):
         Parameters
         ----------
         filename: :term:`path_like`
-            Path of a text file in Config format.
+            The path of a text file in Config format.
 
         Returns
         -------
@@ -442,7 +351,6 @@ class Config(Dict):
         if isinstance(txt, str):
             txt = txt.split('\n')
 
-        globals().update(self)
         section = None
         contents = {}
         lineno = 0
@@ -491,10 +399,12 @@ class Config(Dict):
                 key = s[:i].strip()
                 if len(key) == 0:
                     self.read_error(lineno, line)
-                contents[key] = eval(s[i+1:].strip())
-                globals().update(contents)
+                contents[key] = eval(s[i+1:].strip(), globals()|self, contents)
             else:
-                exec(s)
+                if debug:
+                    print("EXEC: "+s)
+                # this is to allow imports in the config file
+                exec(s, globals(), contents)
         if contents:
             self.update(name=section, data=contents, removeLocals=True)
         return self
@@ -598,13 +508,10 @@ class Config(Dict):
         Python statements (or comments) and that they contain the needed
         line separators, if you want to be able to read it back.
         """
-        filename = Path(filename)
-        with filename.open('w') as fil:
+        with open(filename, 'w') as fil:
             fil.write(header)
             fil.write(f"{self}")
             fil.write(trailer)
-
-        return filename
 
 
     def keys(self, descend=True):
@@ -635,6 +542,7 @@ class Config(Dict):
 if __name__ == '__main__':
 
     import doctest
-    print(doctest.testmod())
+    print(doctest.testmod(
+        optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS))
 
 # End

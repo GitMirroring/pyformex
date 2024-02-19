@@ -224,7 +224,7 @@ def settings():
         _I('gui/splash', text='Splash image', itemtype='filename', filter='img',
            mode='exist', preview=splashviewer),
         splashviewer,
-        _G('Console', console_options),
+        _G('_console', text='Console', items=console_options),
         _I('gui/buttonzoom', choices=['dolly', 'zoom']),
     ]
     ##### GUI settings #####
@@ -261,13 +261,16 @@ def settings():
         _I('gui/easter_egg', pf.cfg['gui/easter_egg']),
     ]
     gui_settings = [
-        _G('Appearance', gui_appearance),
-        _G('Components', [
+        # TODO: Remove the leading '_' in the dialog text.
+        #       either by changing the Group input item (recommended) or by
+        #       adding an explicit text= option (as in some other places)
+        _G('_Appearance', gui_appearance),
+        _G('_Components', [
             _C('col1', gui_components,),
             _C('col2', gui_buttons[:4], spacer='l'),
             _C('col3', gui_buttons[4:], spacer='l'),
         ]),
-        _G('Options', [
+        _G('_Options', [
             _C('col1', gui_options[:4],),
             _C('col2', gui_options[4:5], spacer='l'),
             _C('col2', gui_options[5:], spacer='l'),
@@ -358,8 +361,8 @@ def settings():
         _I('mail/server', pf.cfg['mail/server'], text="Outgoing mail server")
     ]
     environment_settings = [
-        _G('Mail', mail_settings),
-        # _G('Jobs',jobs_settings),
+        _G('_Mail', mail_settings),
+        # _G('_Jobs',jobs_settings),
     ]
     dia = widgets.Dialog(
         caption='pyFormex Settings',

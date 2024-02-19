@@ -238,11 +238,6 @@ def _sanitize_config(cfg):    # noqa: C901
             cfg[p] = Path(p)
 
     # Adhoc changes
-    if cfg['gui/plugins'] is not None:
-        cfg['gui/pluginmenus'] = [
-            p.split('_')[0].capitalize() for p in cfg['gui/plugins']]
-        del cfg['gui/plugins']
-
     if not isinstance(cfg.get('gui/redirect', ''), str):
         del cfg['gui/redirect']
 
@@ -285,6 +280,7 @@ def _sanitize_config(cfg):    # noqa: C901
             'gui/console',
             'gui/interpreter',
             'gui/bdsize',
+            'gui/plugins',
             'input/timeout',
             'filterwarnings',
             'render/ambient',
