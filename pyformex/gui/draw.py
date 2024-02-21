@@ -52,7 +52,8 @@ from pyformex.gui import toolbar
 from pyformex.gui import image
 from pyformex.gui import drawlock
 from pyformex.opengl import actors, decors, camera
-from pyformex.core import chdir, named, runAny, PzfFile, Coords, Varray
+from pyformex.script import chdir, named, runAny
+from pyformex.core import PzfFile, Coords, Varray
 
 # Extra things that we want in the scripting language
 from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
@@ -664,7 +665,7 @@ def play(refresh=False):
     """Start the current script or if already running, continue it.
 
     """
-    if len(pf.scriptlock) > 0:
+    if len(pf.script.scriptlock) > 0:
         # An application is running
         if pf.GUI.drawlock.locked:
             pf.GUI.drawlock.release()

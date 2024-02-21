@@ -36,20 +36,20 @@ and can be loaded very early in the startup procedure.
 This allows options to be used to influence the further startup process
 and the modules that are imported.
 """
-
 import argparse
 
-import pyformex as pf
+from .debug import DEBUG
 
 ###########################################################################
 ## parsing command line options
 ###############################
 
-def Description():
-    """Return a short description of pyFormex."""
+def description():
+    """Return a short description of pyFormex"""
+    import pyformex as pf
     s = []
     store = False
-    for line in __doc__[:800].split('\n'):
+    for line in pf.__doc__[:800].split('\n'):
         if len(line) == 0:
             if store:
                 return ' '.join(s)
@@ -69,7 +69,8 @@ def createParser():
     :class:`argparse.ArgumentParser`
         A parser for the pyFormex command line.
     """
-    description = Description() + " More info on http://pyformex.org"
+    import pyformex as pf
+    desc = description() + " More info on http://pyformex.org"
     epilog = """
 All pyFormex options are available as long options.
 pyFormex options and arguments may be preceded with (short) options for the
@@ -79,7 +80,7 @@ Example: pyformex -v -- -v0 will pass -v to Python and -v0 to pyFormex.
     parser = argparse.ArgumentParser(
         prog=pf.__name__,
         # usage = "%(prog)s [<options>] [ [ scriptname [scriptargs] ] ...]",
-        description=description,
+        description=desc,
         epilog=epilog,
         # formatter_class=argparse.ArgumentDefaultsHelpFormatter,
         add_help=False,  # Because we do not want to exit here on help!
@@ -455,6 +456,13 @@ Example: pyformex -v -- -v0 will pass -v to Python and -v0 to pyFormex.
         show_default=False,
     )
     MO(
+        "--description",
+        action='store_true',
+        default=False,
+        help="Show short pyFormex description and exit",
+        show_default=False,
+    )
+    MO(
         "--help", '-h',
         action="store_true",
         default=False,
@@ -501,29 +509,49 @@ def parseOptions(args):
     bool
         True if the parsing was successful.
     """
-    # pf.logger.info("Parse the command line options")
-    pf.parser = createParser()
+    import pyformex as pf
+    parser = createParser()
 
     # Parse the arguments: set options; options.args contains remaining arguments
-    pf.options = pf.parser.parse_args(args)
+    options = parser.parse_args(args)
 
     # Set debug level
-    if pf.options.verbose >= 5:
-        pf.options.debuglevel = pf.DEBUG.ALL
-    if pf.options.debug and not pf.options.debuglevel:
-        pf.options.debuglevel = pf.DEBUG.level(pf.options.debug.split(','))
+    if options.verbose >= 5:
+        options.debuglevel = DEBUG.ALL
+    if options.debug and not options.debuglevel:
+        options.debuglevel = DEBUG.level(options.debug.split(','))
     else:
-        pf.options.debuglevel = pf.DEBUG(pf.options.debuglevel)
+        options.debuglevel = DEBUG(options.debuglevel)
+    if options.debuglevel & DEBUG.ALL:  # if any debug flag on
+        print("Done parsing options:", options)
+
+    # Process final options that only return ready info
+    if options.help:
+        parser.print_help()
+        return
+
+    if options.usage:
+        parser.print_usage()
+        return
+
+    if options.version:
+        print(pf.fullVersion())
+        return
+
+    if options.description:
+        print(description())
+        return
+
+    if options.debugitems:
+        print([i.name for i in DEBUG])
+        return
 
     # Check for invalid options
-    if pf.options.nodefaultconfig and not pf.options.config:
+    if options.nodefaultconfig and not options.config:
         print("\nInvalid options: --nodefaultconfig but no --config option\n"
               "Do pyformex --help for help on options.\n")
-        return False
+        return
 
-    if pf.debugon(pf.DEBUG.ALL):  # if any debug flag on
-        print("Done parsing options:", pf.options)
-    return True
-
+    return options
 
 # End

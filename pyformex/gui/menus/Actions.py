@@ -31,8 +31,7 @@ the pyFormex GUI menu system.
 """
 import pyformex as pf
 from pyformex import utils
-from pyformex import core
-# from pyformex.gui import QtGui, QtCore, Signal
+from pyformex import script
 from pyformex.gui import toolbar
 from pyformex.gui import draw
 
@@ -115,7 +114,7 @@ MenuData = ('Actions', [
     ('Rerun', draw.replay),
     ## ('Step',draw.step),
     ('Continue', draw.fforward),
-    ('Stop', core.raiseExit),
+    ('Stop', script.raiseExit),
     ("---", None),
     ('Console', [
         ('Save Output', saveBoard),
@@ -126,9 +125,9 @@ MenuData = ('Actions', [
     ("---", None),
     ('Open Log File', openLogFile),
     ('Close Log File', closeLogFile),
-    ('Print Config', core.printConfig),
+    ('Print Config', script.printConfig),
     ('Print Last Command', printLastCommand),
-    ('Print Loaded Apps', core.printLoadedApps),
+    ('Print Loaded Apps', script.printLoadedApps),
     ('Print sys.path', printSysPath),
     ('Print loaded modules', printModules),
     ('Print Bbox', draw.printbbox),

@@ -89,8 +89,8 @@ import warnings
 import functools
 
 import pyformex as pf
-from pyformex import process
-from pyformex.path import Path
+from . import process
+from .path import Path
 
 # These are here to re-export them as utils functions
 from pyformex.filetools import *    # noqa: F403

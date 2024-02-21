@@ -152,7 +152,7 @@ def fmtHeadingMesh(text=''):
 Code Aster mail file created by %s (%s)
 %s
 FINSF
-""" % (pf.Version(), pf.Url, text)
+""" % (pf.Version(), pf.startup.URL, text)
     return out
 
 
@@ -161,7 +161,7 @@ def fmtHeadingComm(text=''):
     out = """#
 # Code Aster command file created by %s (%s)
 # %s
-""" % (pf.Version(), pf.Url, text)
+""" % (pf.Version(), pf.startup.URL, text)
     return out
 
 
@@ -414,7 +414,7 @@ class AstData():
 Model: %s     Date: %s      Created by pyFormex
 Script: %s
 %s
-""" % (jobname, datetime.now(), pf.scriptName, header)))
+""" % (jobname, datetime.now(), pf.scriptName(), header)))
 
         # write coords
         nnod = self.model.nnodes()
@@ -527,7 +527,7 @@ Script: %s
 # Script: %s
 # %s
 #
-""" % (jobname, datetime.now(), pf.scriptName, header)))
+""" % (jobname, datetime.now(), pf.scriptName(), header)))
 
         fil.write('DEBUT();\n\n')
         fil.write('Mesh=LIRE_MAILLAGE(INFO=2,);\n\n')

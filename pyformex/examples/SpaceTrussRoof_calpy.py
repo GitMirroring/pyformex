@@ -187,7 +187,7 @@ def run():
         with outfile.open('w') as fil:
             sys.stdout = fil
             print("# File created by pyFormex on %s" % time.ctime())
-            print("# Script name: %s" % pf.scriptName)
+            print("# Script name: %s" % pf.scriptName())
             displ, frc = truss3d.static(M.coords, bcon, mats, matnod, loads, Echo=True)
             print("# Analysis finished on %s" % time.ctime())
     except:

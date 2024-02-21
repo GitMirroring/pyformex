@@ -40,8 +40,8 @@ COREMODULES= adjacency apps attributes \
     candy cmdtools collection config connectivity coords coordsys curve \
     database elements field fileread filetools filewrite flatkeydb \
     geometry geomfile geomtools globalformat inertia \
-    main multi mydict messages olist options \
-    path polygons process project pzffile \
+    main multi mydict messages olist \
+    parser path polygons process project pzffile \
     script simple software \
     timing track trisurface utils varray
 # sendmail currently fails

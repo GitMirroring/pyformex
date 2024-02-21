@@ -385,7 +385,7 @@ querymenudata = {
 
 def addActionButtons(toolbar):
     """Add the script action buttons to the toolbar."""
-    from pyformex import core
+    from pyformex import script
     from pyformex.gui import draw
     from pyformex.gui.menus import File
     action = {}
@@ -394,7 +394,7 @@ def addActionButtons(toolbar):
         ("ReRun", "rerun", draw.replay, False),
         # ( "Step", "nextstop", draw.step, False ),
         ("Continue", "ff", draw.fforward, False),
-        ("Stop", "stop", core.raiseExit, False),
+        ("Stop", "stop", script.raiseExit, False),
         ("Edit", "pencil", File.editApp, False),
         # ("Info", "info", draw.showDoc, False),
         ("Query", "query", querymenudata, True),

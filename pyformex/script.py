@@ -43,6 +43,9 @@ from pyformex.timing import Timing
 from pyformex.geometry import Geometry
 
 
+__all__ = ('chdir', 'named', 'runAny', 'scriptName', 'scriptLock',
+           'scriptRelease', 'listAll')
+
 ######################### Exceptions #########################################
 
 
@@ -51,12 +54,13 @@ class _Exit(Exception):
     pass
 
 
-_script_timer = Timing('_script_')
+scripttimer = Timing('_script_')  # timing the script execution
+scriptname = None                 # name of running script/app
+scriptmode = None                 # running script mode: script/app
+scriptlock = set()                # script locks
 
-# TODO: move this to script.py
-scriptName = None
-scriptlock = set()
-scriptMode = None
+def scriptName():
+    return scriptname
 
 # print function allowing a (nonfunctional) 'color' argument
 def _print_col(*args, color='black', **kargs):
@@ -64,8 +68,8 @@ def _print_col(*args, color='black', **kargs):
 
 # Error printing in nongui mode
 def _print_err(*args, **kargs):
-    file = kargs.pop('file', sys.stderr)
-    print(*args, **kargs, file=file)
+    kargs.setdefault('file', sys.stderr)
+    print(*args, **kargs)
 
 
 printc = _print_col
@@ -302,7 +306,7 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
         at the same time. This implies that pyFormex scripts can not
         start another script.
     name: str, optional
-        If specified, this name is set in the global variable pf.scriptName
+        If specified, this name is set in the global variable scriptname
         to identify the currently running script.
     filename: :term:`path_like`, optional
         If specified, this filename is set into the global variable __file__
@@ -320,9 +324,9 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
     global exitrequested
 
     # Scripts are not reentrant, so we only allow one running at a time!
-    if len(pf.scriptlock) > 0:
+    if len(scriptlock) > 0:
         print("!!Not executing because a script lock has been set: "
-              f"{pf.scriptlock}")
+              f"{scriptlock}")
         return 1
 
     scriptLock('__auto/script__')
@@ -345,7 +349,7 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
         scr = scr.decode('utf-8')
 
     # Now we can execute the script using these collected globals
-    pf.scriptName = name
+    scriptname = name
     exitall = False
 
     if pf.debugon(pf.DEBUG.MEM):
@@ -424,9 +428,9 @@ def runScript(fn, argv=[]):
         print(f"  Executing with arguments: {argv}")
     encoding = None
 
-    with _script_timer:
+    with scripttimer:
         res = playScript(fn.read_text(), fn, fn, argv, encoding)
-    msg = f"Finished script {fn} in {_script_timer.mem:.6f} seconds"
+    msg = f"Finished script {fn} in {scripttimer.mem:.6f} seconds"
     if pf.GUI:
         pf.GUI.console.write(msg+'\n', color='red')
     else:
@@ -479,13 +483,13 @@ def runApp(appname, argv=[], refresh=False, lock=True,    # noqa: C901
         print(f"runApp '{appname}'")
     global exitrequested
     if check:
-        while len(pf.scriptlock) > 0:
+        while len(scriptlock) > 0:
             if wait:
-                print(f"!!Waiting for lock {pf.scriptlock} to be released")
+                print(f"!!Waiting for lock {scriptlock} to be released")
                 time.sleep(5)
             else:
                 print("!!Not executing because a script lock has been set: "
-                      f"{pf.scriptlock}")
+                      f"{scriptlock}")
                 return
 
     from pyformex import apps
@@ -531,7 +535,7 @@ def runApp(appname, argv=[], refresh=False, lock=True,    # noqa: C901
     if lock:
         scriptLock('__auto/app__')
     msg = f"Running application '{appname}' from {app.__file__}"
-    pf.scriptName = appname
+    scriptname = appname
     if pf.GUI:
         pf.GUI.startRun()
         pf.GUI.apphistory.add(appname)
@@ -543,7 +547,7 @@ def runApp(appname, argv=[], refresh=False, lock=True,    # noqa: C901
     app._argv_ = argv
     try:
         try:
-            with _script_timer:
+            with scripttimer:
                 res = app.run()
         except SystemExit:
             print("EXIT FROM APP")
@@ -563,7 +567,7 @@ def runApp(appname, argv=[], refresh=False, lock=True,    # noqa: C901
             pf.GUI.stopRun()
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Arguments left after execution: {argv}")
-    msg = f"Finished {appname} in {_script_timer.mem:.6f} seconds"
+    msg = f"Finished {appname} in {scripttimer.mem:.6f} seconds"
     if pf.GUI:
         pf.GUI.console.write(msg+'\n', color='green')
     else:
@@ -664,26 +668,27 @@ def autoExport(g):
 
 
 def scriptLock(id):
-    global _run_mode
+    global scriptlock, scriptmode
     if id == '__auto/script__':
-        pf.scriptMode = 'script'
+        scriptmode = 'script'
     elif id == '__auto/app__':
-        pf.scriptMode = 'app'
+        scriptmode = 'app'
 
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"Setting script lock {id}")
-    pf.scriptlock |= {id}
+    scriptlock |= {id}
 
 
 def scriptRelease(id):
+    global scriptlock
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"Releasing script lock {id}")
-    pf.scriptlock -= {id}
-    pf.scriptMode = None
+    scriptlock -= {id}
+    scriptmode = None
 
 
 def force_finish():
-    pf.scriptlock = set()  # release all script locks (in case of an error)
+    scriptlock = set()  # release all script locks (in case of an error)
 
 
 def breakpt(msg=None):
@@ -722,7 +727,7 @@ def stopatbreakpt():
 
 def exit(all=False):
     """Exit from the current script or from pyformex if no script running."""
-    if len(pf.scriptlock) > 0:
+    if len(scriptlock) > 0:
         if all:
             utils.warn("warn_exit_all")
             pass
@@ -928,7 +933,7 @@ def mkdir(path, clear=False, new=False):
 
 def runtime():
     """Return the time elapsed since start of execution of the script."""
-    return _script_timer.value()
+    return scripttimer.value()
 
 
 def startGui():

@@ -70,11 +70,11 @@ exec_version() {
 
 ECHO=":"   # do nothing command (implements -D option)
 PYTHON=${PYTHON:-python3}     # Python interpreter to use
-PYOPTS=    # Python interpreter options
+PYOPTS=-O    # Python interpreter options
 VERSION=   # A specified pyFormex version
 
 # Undocumented PRE-pyformex options
-# -D    debug this script
+# -D    debug this script and remove -O options (should be given as first)
 # -V    show installed pyformex versions
 # -Vver:  use pyFormex version ver
 # anything but --*, -h, -c, -m: PYTHON options
@@ -85,7 +85,7 @@ while [ "${1::1}" = "-" ]; do
     case $1 in
 	-- ) shift; break ;;
 	--* | -h | -c | -m ) break ;;
-	-D ) ECHO="echo" ;;
+	-D ) ECHO="echo"; PYOPTS= ;;
 	-V* ) VERSION="${1:2}"
 	      [ -z "$VERSION" ] && VERSION='?'
 	      ;;

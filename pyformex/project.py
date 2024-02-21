@@ -38,6 +38,8 @@ from pyformex import utils
 
 from pyformex.track import TrackedDict
 
+__all__ = ['Project']
+
 _signature_ = pf.fullVersion()
 default_protocol = pickle.DEFAULT_PROTOCOL
 

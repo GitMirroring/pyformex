@@ -435,7 +435,7 @@ def fmtWatermark():
 
     """
     return f"""\
-** Abaqus input file created by {pf.Version()} ({pf.Url})
+** Abaqus input file created by {pf.Version()} ({pf.startup.URL})
 ** {pf.fullVersion()}
 """
 
@@ -3139,7 +3139,7 @@ class AbqData():
             fil.write(fmtComment(comment))
         fil.write(fmtHeading(f"""\
 FEModel: {jobname}     Date: {datetime.now()}      Created by pyFormex
-Script: {pf.scriptName}
+Script: {pf.scriptName()}
 {header}"""))
         if create_part:
             fil.write("*PART, name=Part-0\n")

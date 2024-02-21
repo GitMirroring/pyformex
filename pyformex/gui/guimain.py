@@ -38,7 +38,6 @@ import pyformex as pf
 from pyformex import Path
 from pyformex import process
 from pyformex import utils
-from pyformex import core
 
 from pyformex.gui import (QtCore, QtGui, QtWidgets, QPixmap)
 from pyformex.gui import signals
@@ -1378,6 +1377,8 @@ def createGUI():    # noqa: C901
     A (possibly empty) list of command line options should be provided.
     Qt wil remove the recognized Qt and X11 options.
     """
+    from pyformex import script
+
     pf.app = Application()
     pf.X11 = pf.app.platformName() in ('xcb', )
 
@@ -1479,7 +1480,7 @@ You should seriously consider to bail out now!!!
     pf.GUI = Gui(windowname, size, pos, splitsize)
 
     # update interpreter locals
-    pf.interpreter.locals.update(core.Globals())
+    pf.interpreter.locals.update(script.Globals())
 
     # setup the console
     pf.GUI.console.clear()

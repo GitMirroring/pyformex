@@ -143,7 +143,8 @@ def run_cmd(cmd):
 
 def clean_source(pyformexdir):
     global messages
-    print(f"Clean the source tree {pyformexdir}")
+    if __debug__:
+        print(f"Clean the source tree {pyformexdir}")
     source_clean = pyformexdir.parent / 'source_clean'
     if source_clean.exists():
         try:
@@ -155,7 +156,8 @@ def clean_source(pyformexdir):
                 str(e) + f"\nError while executing {source_clean} was ignored")
 
 def checkLibraries(libdir, libraries):
-    print("Check compiled libraries (.so)")
+    if __debug__:
+        print("Check compiled libraries (.so)")
     import sysconfig
     ext = sysconfig.get_config_var('EXT_SUFFIX')
     if ext is None:
@@ -171,7 +173,8 @@ def checkLibraries(libdir, libraries):
 
 def checkRebuildLibraries(pyformexdir, libraries):
     global messages
-    print("Make sure the compiled libraries are up-to-date")
+    if __debug__:
+        print("Make sure the compiled libraries are up-to-date")
     libdir = pyformexdir / 'lib'
     nok = checkLibraries(libdir, libraries)
     if nok:
@@ -192,7 +195,8 @@ def checkRebuildLibraries(pyformexdir, libraries):
 # Set the proper revision/branch when running from git sources
 def set_revision_branch(pyformexdir):
     global messages, __revision__, __branch__
-    print("Set git branch and revision")
+    if __debug__:
+        print("Set git branch and revision")
     cmd = f"cd {pyformexdir} && git describe --always"
     sta, out, err = run_cmd(cmd)
     if sta == 0:
@@ -237,8 +241,9 @@ def detect_installtype():
     return pyformexdir, installtype
 
 pyformexdir, _installtype = detect_installtype()
-print("Startup messages:")
-print(messages)
+if messages:
+    print("Startup messages:")
+    print(messages)
 messages = []
 
 

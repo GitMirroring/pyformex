@@ -42,7 +42,8 @@ from pyformex.gui import draw
 
 # from pyformex.coords import bbox
 from pyformex.geomtools import triangleCircumCircle
-from pyformex.core import PolyLine, BezierSpline, export, named
+from pyformex.core import PolyLine, BezierSpline
+from pyformex.script import export, named
 from pyformex.plugins.nurbs import NurbsCurve
 from pyformex.simple import circle
 from pyformex.plugins.geometry_menu import geomList

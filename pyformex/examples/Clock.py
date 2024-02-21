@@ -171,7 +171,6 @@ def run():
         C.run()
         sleep(res['runtime'])
         C.stop()
-        print(pf.scriptlock)
 
 if __name__ == '__draw__':
     run()

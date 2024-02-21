@@ -146,7 +146,7 @@ def close():
         dialog.close()
         dialog = None
     #print("# Release script lock")
-    scriptRelease(__file__)
+    script.scriptRelease(__file__)
 
 
 def timeOut():
@@ -175,7 +175,7 @@ def run():
     dialog.show(timeoutfunc=timeOut)
 
     # Block other scripts
-    scriptLock(__file__)
+    script.scriptLock(__file__)
 
 if __name__ == '__draw__':
     run()

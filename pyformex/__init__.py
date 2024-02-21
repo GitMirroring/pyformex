@@ -52,48 +52,20 @@ version 3 or later.
 import sys
 import os
 
-from ._startup import *
+from .startup import *
 from .path import Path
 
 # Placeholder for excutable, if pyformex: filled in by startup.py
 _executable = Path(sys.executable)
-print(f"INIT: {_executable=}")
-print(f"{__name__=}")
+if __debug__:
+    print(f"INIT: {_executable=}")
+    print(f"{__name__=}")
 
 # Are we running tests?
 _pytest = 'pytest' in sys.modules
 _doctest = False
 # Are we importing from Sphinx doc generator?
 _sphinx = 'sphinx' in sys.modules
-
-# #### Detect install type ########
-
-# # Install type.
-# # This can have the following values:
-# #     'U' : normal installation as user (from source or tarball)
-# #           The builtin pyFormex removal is activated.
-# #     'R' : normal installation as root (from source or tarball)
-# #           The builtin pyFormex removal is activated.
-# #     'G' : unreleased version running from GIT sources: no installation
-# #           required. This is set if the directory containing the
-# #           pyformex start script is a git repository. The builtin pyFormex
-# #           removal is deactivated.
-# #     'D' : Distribution package of a released version, official or not
-# #           (e.g. Debian package). The distribution package tools should
-# #           be used to install/uninstall. The builtin pyFormex removal is
-# #           deactivated.
-# #
-# _installtype = 'R'
-
-# pyformexdir = Path(__file__).parent
-# if (pyformexdir.parent / '.git').exists():
-#     _installtype = 'G'
-#     from ._source import do_all
-#     do_all()
-#     del do_all
-# else:
-#     if os.getuid() != 0 and (pyformexdir / 'doc').is_writable_dir():
-#         _installtype = 'U'
 
 
 ################ pyFormex global variables and functions ###############
@@ -118,42 +90,7 @@ console = None  # alternate Python console
 PF = {}  # explicitely exported globals
 GS = None  # only set in gui mode
 
-# TODO: move this to script.py
-
-scriptName = None
-scriptlock = set()
-scriptMode = None
-
-# print function allowing a (nonfunctional) 'color' argument
-def _print_col(*args, color='black', **kargs):
-    print(*args, **kargs)
-
-# Error printing in nongui mode
-def _print_err(*args, **kargs):
-    file = kargs.pop('file', sys.stderr)
-    print(*args, **kargs, file=file)
-
-
-printc = _print_col
-warning = _print_err
-error = _print_err
-
-
-def _busy(state=True):
-    """Flag a busy state to the user"""
-    if state:
-        print("This may take some time...")
-
-
-def busy(state=True):
-    """Flag a busy state to the user"""
-    if GUI:
-        GUI.setBusy(state)
-    else:
-        _busy(state)
-
-
-from ._debug import *
+from .debug import *
 
 ####################################################################
 ##  Configuration ##
@@ -176,11 +113,18 @@ from .software import Module, External
 def publicKeys(skip='_'):
     return sorted([k for k in globals().keys() if not k.startswith(skip)])
 
-print("pyFormex global definitions:", publicKeys('__'))
-print("pyFormex public definitions:", publicKeys())
+if __debug__:
+    print("pyFormex global definitions:", publicKeys('__'))
+    print("pyFormex public definitions:", publicKeys())
 
 
 # Import the remaining pyFormex core functionality
+
+#from .script import *
+#from .core import *
+
+
+
 
 from .main import run, onExit
 

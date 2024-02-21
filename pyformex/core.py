@@ -54,12 +54,12 @@ from pyformex import simple
 from pyformex import fileread
 from pyformex import filewrite
 from pyformex import colors
+from pyformex import script
 
-from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
 from pyformex.script import *
 from pyformex.coords import *
 from pyformex.coordsys import *
-from pyformex.curve import PolyLine, BezierSpline
+from pyformex.curve import *
 from pyformex.elements import Elems
 from pyformex.field import Field
 from pyformex.formex import *

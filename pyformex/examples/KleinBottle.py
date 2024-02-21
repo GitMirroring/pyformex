@@ -87,8 +87,8 @@ def KleinBottle(nu=128, nv=64, ru=(0.,1.), rv=(0.,1.)):
     will say 'not an orientable manifold'.
 
     """
-    u = np.linspace(ru[0]*pi, ru[1]*pi, nu+1)
-    v = np.linspace(rv[0]*2*pi, rv[1]*2*pi, nv+1)
+    u = np.linspace(ru[0]*np.pi, ru[1]*np.pi, nu+1)
+    v = np.linspace(rv[0]*2*np.pi, rv[1]*2*np.pi, nv+1)
 
     x = np.sum(
         [np.outer(a * np.cos(u) ** i * np.sin(u) ** j, np.cos(v) ** k
