@@ -54,7 +54,7 @@ class Objects():
     >>> M1 = Mesh(eltype='tri3')
     >>> S = M1.toSurface()
     >>> F = S.toFormex()
-    >>> gs.export({'a':2, 'M':M, 'S':S, 'F':F, 'M1':M1})
+    >>> pf.PF.update({'a':2, 'M':M, 'S':S, 'F':F, 'M1':M1})
     >>> Objects(clas=Mesh).listAll()
     ['M', 'S', 'M1']
     >>> Objects(clas=Mesh,
@@ -109,7 +109,7 @@ class Objects():
         if value is None:
             value = gs.named(name)
         else:
-            gs.export({name: value})
+            pf.PF.update({name: value})
         self._values.append(value)
 
 
@@ -338,7 +338,7 @@ class Objects():
     def readFromFile(self, filename):
         """Read objects from a geometry file."""
         res = fileread.readPGF(filename)
-        gs.export(res)
+        pf.PF.update(res)
         self.set(res.keys())
 
 

@@ -52,7 +52,7 @@ def run():
     view('front')
 
     # default image
-    fn = getcfg('datadir') / 'world.jpg'
+    fn = pf.cfg['datadir'] / 'world.jpg'
 
     res = askItems([
         _I('fn', fn, itemtype='file', filter='img', mode='exist', text=''),

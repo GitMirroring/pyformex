@@ -237,7 +237,7 @@ class FeResult():
             self.step = None
             self.inc = None
             self.R = None
-        export({self.name: self, self._name_: self})
+        pf.PF.update({self.name: self, self._name_: self})
         print("Read %d nodes, %d elements" % (self.nnodes, self.nelems))
         if self.res is None:
             print("No results")

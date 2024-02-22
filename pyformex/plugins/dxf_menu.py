@@ -115,7 +115,7 @@ def importDxfText(text=None):
         coll = dxf.collectByType(parts)
         parts = [p for p in parts if not isinstance(p, types.FunctionType)]
         print("Kept %s entities of type Arc, Line, PolyLine" % len(parts))
-    export({'_dxf_import_': parts, '_dxf_sel_': parts})
+    pf.PF.update({'_dxf_import_': parts, '_dxf_sel_': parts})
     wireframe()
     drawDxf(zoom=True)
     return parts
@@ -130,7 +130,7 @@ def pickParts(filter=None):
     # print selection
     try:
         selection = selection[-1]
-        export({'_last_selection_': selection})
+        pf.PF.update({'_last_selection_': selection})
         print("Selected entities: %s" % selection)
         return selection
     except Exception:
@@ -149,7 +149,7 @@ def pickSelection():
         if selection is None:
             break
         parts = olist.select(parts, selection)
-        export({'_dxf_sel_': parts})
+        pf.PF.update({'_dxf_sel_': parts})
     drawDxf(zoom=True)
 
 
@@ -366,7 +366,7 @@ def convertToFormex():
         print(coll)
         lines = dxf.toLines(coll, chordal=chordal, arcdiv=ndiv)
         print("Number of lines: %s" % lines.nelems())
-        export({'_dxf_lines_': lines})
+        pf.PF.update({'_dxf_lines_': lines})
 
         clear()
         draw(lines)

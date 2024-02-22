@@ -45,7 +45,7 @@ def run():
     smoothwire()
 
     print('Draw something')
-    F = Formex.read(getcfg('datadir') / 'horse.pgf').scale(10)
+    F = Formex.read(pf.cfg['datadir'] / 'horse.pgf').scale(10)
     draw(F)
     pause()
 

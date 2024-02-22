@@ -422,6 +422,8 @@ def run(args=[]):  # noqa: C901
     # When we get here, we only have loaded: pyformex, pyformex.config,
     #   pyformex.main, pyformex.mydict, pyformex.options, pyformex.path
     from pyformex import utils
+    pf.warning = utils.warning
+    pf.error = utils.error
 
     # Process the cmdtools options (depend upon pf.options being set)
     from .cmdtools import processOptions

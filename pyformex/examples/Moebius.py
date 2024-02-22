@@ -78,13 +78,13 @@ def run():
     nsteps = 80
     step = 360./nsteps
     for i in np.arange(1, nsteps+1):
-        ring = torded.trl(2, l*nsteps/pi/i).scale([i*step/l, 1., 1.]).trl(0, -90).cylindrical(dir=[2, 0, 1])
+        ring = torded.trl(2, l*nsteps/np.pi/i).scale([i*step/l, 1., 1.]).trl(0, -90).cylindrical(dir=[2, 0, 1])
         TB = draw(ring, color='orange', bkcolor='red', texture=ft, texcoords=tc, texmode=2)
         undraw(TA)
         TA = TB
 
     if tosurface:
-        export({'Möbius':ring.toSurface()})
+        pf.PF.update({'Möbius':ring.toSurface()})
 
     sleep(1)
     nsteps = 80

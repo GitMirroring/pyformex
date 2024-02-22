@@ -41,7 +41,7 @@ def run():
     wireframe()
 
     a = 5  # verdeelparameter
-    x = -((1-sqrt(5))/2)  # gulden getal
+    x = -((1-np.sqrt(5))/2)  # gulden getal
     s = 30.  # overspanning
     m = 5; b = 360./m  # pentacap (script nog vervolledigen zodat m andere waarden kan aannemen)
     k1 = 0.035  # steilte

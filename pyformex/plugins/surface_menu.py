@@ -94,7 +94,7 @@ def createPointsOnSurface():
                 name = res['name']
                 if name == pname:
                     next(utils.autoName('coords'))
-                export({name: P})
+                pf.PF.update({name: P})
             return P
 
 #
@@ -113,7 +113,7 @@ def showBorder():
             for i, b in enumerate(coloredB):
                 c = np.roll(pf.canvas.settings.colormap, i+1, axis=0)
                 drawText(str(i), b.center(), color=c, size=18)  # ontop=True)
-            export({'border': coloredB})
+            pf.PF.update({'border': coloredB})
         else:
             warning("The surface %s does not have a border" % selection[0])
             forget('border')
@@ -151,11 +151,11 @@ def fillBorders():
                 S = named(name)
                 for f in fills:
                     S += f
-                export({name: S})
+                pf.PF.update({name: S})
                 selection.draw()
             else:
                 draw(fills)
-                export(dict([('fill-%s'%i, f) for i, f in enumerate(fills)]))
+                pf.PF.update(dict([('fill-%s'%i, f) for i, f in enumerate(fills)]))
 
 
 def deleteTriangles():
@@ -173,7 +173,7 @@ def deleteTriangles():
                 name = selection.names[0]
                 # print name
                 # print S.nelems()
-                export({name: S})
+                pf.PF.update({name: S})
                 selection.draw()
 
 
@@ -468,7 +468,7 @@ def clipAtPlane():
             func = TriSurface.cclip
         FL = [func(F, F.test(nodes=nodes, dir=N, min=P, atol=atol)) for F in FL]
         FL = [F.setProp(prop) for F in FL]
-        export(dict([('%s/clip' % n, F) for n, F in zip(selection, FL)]))
+        pf.PF.update(dict([('%s/clip' % n, F) for n, F in zip(selection, FL)]))
         selection.set(['%s/clip' % n for n in selection])
         selection.draw()
 
@@ -502,8 +502,8 @@ def cutWithPlane():
             for F in G:
                 G_pos.append(TriSurface(F[0]))
                 G_neg.append(TriSurface(F[1]))
-            export(dict([('%s/pos' % n, g) for n, g in zip(selection, G_pos)]))
-            export(dict([('%s/neg' % n, g) for n, g in zip(selection, G_neg)]))
+            pf.PF.update(dict([('%s/pos' % n, g) for n, g in zip(selection, G_pos)]))
+            pf.PF.update(dict([('%s/neg' % n, g) for n, g in zip(selection, G_neg)]))
             selection.set(['%s/pos' % n for n in selection] + ['%s/neg' % n for n in selection])
             selection.draw()
         else:
@@ -566,8 +566,8 @@ def cutSelectionByPlanes():
             else:
                 Sneg = None
             name = selection.names[0]
-            export({name+"/pos": Spos})
-            export({name+"/neg": Sneg})
+            pf.PF.update({name+"/pos": Spos})
+            pf.PF.update({name+"/neg": Sneg})
             selection.set([name+"/pos", name+"/neg"]+res1)
             selection.draw()
 
@@ -587,7 +587,7 @@ def intersectWithPlane():
         N = res['Normal']
         M = [S.intersectionWithPlane(P, N) for S in FL]
         draw(M, color='red')
-        export(dict([('%s/%s' % (n, suffix), m) for (n, m) in zip(selection, M)]))
+        pf.PF.update(dict([('%s/%s' % (n, suffix), m) for (n, m) in zip(selection, M)]))
 
 
 def slicer():
@@ -607,7 +607,7 @@ def slicer():
         print([s.nelems() for s in slices])
         draw([s for s in slices if s.nelems() > 0], color='red',
              bbox='last', view=None)
-        export({'%s/slices' % selection[0]: slices})
+        pf.PF.update({'%s/slices' % selection[0]: slices})
 
 
 def spliner():
@@ -634,11 +634,11 @@ def spliner():
         print(hasnan)
         print(sum(hasnan))
         # print [s.closed for s in split]
-        export({'%s/split' % selection[0]: split})
+        pf.PF.update({'%s/split' % selection[0]: split})
         draw(split, color='blue', bbox='last', view=None)
         splines = [BezierSpline(s.coords[s.elems[:, 0]], closed=True) for s in split]
         draw(splines, color='red', bbox='last', view=None)
-        export({'%s/splines' % selection[0]: splines})
+        pf.PF.update({'%s/splines' % selection[0]: splines})
 
 
 def refine():
@@ -676,7 +676,7 @@ def create_volume():
     S = selection.check(single=True)
     if S:
         M = S.tetgen(quality=True)
-        export({'tetmesh': M})
+        pf.PF.update({'tetmesh': M})
         selection.set([])
         gm.selection.set(['tetmesh'])
         print("Created and selected tetraeder mesh 'tetmesh'")
@@ -881,7 +881,7 @@ def boolean():
         SC = SA.boolean(SB, op=res['operation'].strip()[0],
                         check=res['check self intersection'],
                         verbose=res['verbose'])
-        export({'__auto__': SC})
+        pf.PF.update({'__auto__': SC})
         selection.set('__auto__')
         selection.draw()
 
@@ -903,7 +903,7 @@ def intersection():
         SB = pf.PF[res['surface 2']]
         SC = SA.intersection(SB, check=res['check self intersection'],
                              verbose=res['verbose'])
-        export({'__intersection_curve__': SC})
+        pf.PF.update({'__intersection_curve__': SC})
         draw(SC, color=red, linewidth=3)
 
 
@@ -1027,7 +1027,7 @@ def remesh():
                 print(f"Converted {name} to {mesh.elName()} Mesh"
                       f"named {qname} in {t.mem:.6f} sec.")
                 print(mesh)
-            export({qname:mesh})
+            pf.PF.update({qname:mesh})
             pf.GUI.selection['geometry'].set([qname])
             pf.GUI.selection['geometry'].draw()
         else:
@@ -1058,7 +1058,7 @@ def tri2quad_auto(suffix='_quad4'):
     meshes = dict([(n, o) for n, o in zip(names, meshes) if o is not None])
     names = list(meshes.keys())
     print(f"Converted {names} to quad4")
-    export(meshes)
+    pf.PF.update(meshes)
 
     pf.GUI.selection['geometry'].set(names)
     pf.GUI.selection['geometry'].draw()

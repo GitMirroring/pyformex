@@ -126,7 +126,7 @@ def run():
     objects = createGeometry()
 
     # make them available in the GUI
-    export([(obj.attrib.name, obj) for obj in objects])
+    pf.PF.update([(obj.attrib.name, obj) for obj in objects])
 
     # draw the objects
     draw(objects)
@@ -138,7 +138,7 @@ def run():
     if not checkWorkdir():
         # Use the user's home as a last resort for a writable directory.
         chdir(Path.home())
-    pwdir()
+    print(Path.cwd())
     fn = exportWebGL('Scene1',
                      title='Two spheres and a cone',
                      jsheader='// Created by pyFormex WebGL example',

@@ -141,7 +141,7 @@ def main():
     clear()
     draw(S)
     print("Total surface area: %s" % S.area())
-    export({'surface-1': S})
+    pf.PF.update({'surface-1': S})
     setDrawOptions({'bbox': 'auto'})
 
 

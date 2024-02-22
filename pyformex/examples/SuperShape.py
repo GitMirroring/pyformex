@@ -76,7 +76,7 @@ def createGrid():
         B = B.clip(B.test('any', dir=0, min=x_clip[0]+tol*b, max=x_clip[1]-tol*b))
     if y_clip:
         B = B.clip(B.test('any', dir=1, min=y_clip[0]+tol*h, max=y_clip[1]-tol*h))
-    export({grid_name: B})
+    pf.PF.update({grid_name: B})
 
 
 def createSuperShape():
@@ -91,7 +91,7 @@ def createSuperShape():
     if post:
         print("Post transformation")
         F = eval(post)
-    export({name: F})
+    pf.PF.update({name: F})
 
 
 def drawGrid():
@@ -182,7 +182,7 @@ def replay():
         filename = savefile.name
         savefile.close()
     else:
-        filename = getcfg('datadir') / 'supershape.txt'
+        filename = pf.cfg['datadir'] / 'supershape.txt'
         filename = askFilename(filename, filter="Text files (*.txt)")
     if filename:
         savefile = open(filename, 'r')

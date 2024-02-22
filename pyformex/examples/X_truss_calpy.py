@@ -139,7 +139,6 @@ def run():
         tmpdir = utils.TempDir()
         wrkdir = tmpdir.path
         print(f"Created tempdir {wrkdir}")
-    pwdir()
     # USe a filename with same name as script
     outfile = (wrkdir / Path(__file__).name).with_suffix('.out')
     print(f"outfile is {outfile}")
@@ -149,7 +148,7 @@ def run():
         with outfile.open('w') as fil:
             sys.stdout = fil
             print("# File created by pyFormex on %s" % time.ctime())
-            print("# Script name: %s" % pf.scriptName())
+            print("# Script name: %s" % pf.script.scriptName())
             displ, frc = static(coords, bcon, mats, matnod, loads, Echo=True)
             print("# Analysis finished on %s" % time.ctime())
     except:

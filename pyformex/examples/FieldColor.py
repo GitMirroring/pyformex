@@ -65,7 +65,7 @@ def run():
     view('front')
 
     # read an image from pyFormex data
-    filename = getcfg('datadir') / 'butterfly'
+    filename = pf.cfg['datadir'] / 'butterfly'
     print(filename)
     im = QImage(filename)
     if im.isNull():

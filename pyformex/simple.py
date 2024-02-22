@@ -468,10 +468,10 @@ def sphere(ndiv=6, base='icosa', radius=1.0, equiv='R'):
 
     >>> for ndiv in range(1,9):
     ...     S = sphere(ndiv)
-    ...     A = S.area() / (4*at.pi)
-    ...     V = S.volume() / (4/3*at.pi)
-    ...     np, nf = S.ncoords(), S.nelems()
-    ...     print(f"ndiv: {ndiv}; npoints: {np:3}; nfaces: {nf:4}; "
+    ...     A = S.area() / (4*np.pi)
+    ...     V = S.volume() / (4/3*np.pi)
+    ...     npt, nf = S.ncoords(), S.nelems()
+    ...     print(f"ndiv: {ndiv}; npoints: {npt:3}; nfaces: {nf:4}; "
     ...           f"area: {A:.4f}; volume: {V:.4f}")
     ndiv: 1; npoints:  12; nfaces:   20; area: 0.7619; volume: 0.6055
     ndiv: 2; npoints:  42; nfaces:   80; area: 0.9283; volume: 0.8735
@@ -488,8 +488,8 @@ def sphere(ndiv=6, base='icosa', radius=1.0, equiv='R'):
     >>> for equiv in ['R', 'A', 'V']:
     ...     S = sphere(4, equiv=equiv)
     ...     R = S.coords.distanceFromPoint([0.,0.,0.]).mean()
-    ...     A = S.area() / (4*at.pi)
-    ...     V = S.volume() / (4/3*at.pi)
+    ...     A = S.area() / (4*np.pi)
+    ...     V = S.volume() / (4/3*np.pi)
     ...     print(f"radius: {R:.4f}; area: {A:.4f}; volume: {V:.4f}")
     radius: 1.0000; area: 0.9811; volume: 0.9662
     radius: 1.0096; area: 1.0000; volume: 0.9942
@@ -504,9 +504,9 @@ def sphere(ndiv=6, base='icosa', radius=1.0, equiv='R'):
         S = S.subdivide(ndiv).fuse()
     S = S.projectOnSphere()
     if equiv == 'A':
-        radius /= (S.area() / (4*at.pi)) ** 0.5
+        radius /= (S.area() / (4*np.pi)) ** 0.5
     elif equiv == 'V':
-        radius /= (S.volume() / (4/3*at.pi)) ** (1/3)
+        radius /= (S.volume() / (4/3*np.pi)) ** (1/3)
     if radius != 1.0:
         S = S.scale(radius)
     return S
@@ -539,7 +539,7 @@ def MoebiusRing(nturns=1, nw=2, nl=30):
     strip = cell.replicm((nl, nw)).translate(1, -0.5*nw)
     a = nturns*180./nl
     torded = strip.map(lambda x, y, z: [x, y*at.cosd(x*a), y*at.sind(x*a)])
-    ring = torded.trl(2, nl/at.pi)\
+    ring = torded.trl(2, nl/np.pi)\
                  .scale([360./nl, 1., 1.])\
                  .trl(0, -90)\
                  .cylindrical(dir=[2, 0, 1])

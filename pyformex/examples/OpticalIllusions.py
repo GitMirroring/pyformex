@@ -104,7 +104,7 @@ def SquaresAndCircles():
     resetview([0.6, 0.6, 0.6])
     B, H = 16, 16
     F = Formex('4:0123').replicm((B, H), (1.2, 1.2))
-    R = 0.2/sqrt(2.)
+    R = 0.2/np.sqrt(2.)
     G = simple.sector(R, 360., 1, 16).translate([1.1, 1.1, 0]).replicm((B-1, H-1), (1.2, 1.2))
     G.setProp(7)
     draw(F, color=np.random.rand(3)/2)
@@ -211,9 +211,9 @@ def AlignedLines():
     """
     resetview()
     a = 60.
-    lines = Formex('l:1').scale([20, 1, 0]).rotate(a).translate([-20.*cos(a*pi/180.), 0, 0]).rep(32, step=1)
+    lines = Formex('l:1').scale([20, 1, 0]).rotate(a).translate([-20.*np.cos(a*np.pi/180.), 0, 0]).rep(32, step=1)
     lines = lines.cutWithPlane([-1, 0, 0], [1, 0, 0], side='+').cutWithPlane([22, 0, 0], [1, 0, 0], side='-')
-    mask = Formex('4:0123').scale([1, 20.*sin(a*pi/180.), 1]).rep(11, step=2)
+    mask = Formex('4:0123').scale([1, 20.*np.sin(a*np.pi/180.), 1]).rep(11, step=2)
     mask.setProp(6)
     savedelay = pf.GUI.drawwait
     draw(mask, color=np.random.rand(3))
@@ -330,10 +330,10 @@ def SineWave():
     res = askItems([('Amplitude', 3.5), ('Periods', 3), ('Spacing between lines', 0.1)])
     if not res: return
     shift, per, amp = res['Spacing between lines'], res['Periods'], res['Amplitude']
-    n = int(2*pi/shift*per)
+    n = int(2*np.pi/shift*per)
     F = Formex('l:2').rep(n, step=shift)
     for i in F:
-        i[0, 1] = amp*sin(i[0, 0])
+        i[0, 1] = amp*np.sin(i[0, 0])
         i[1, 1] = i[0, 1] + 1
     draw(F)
 
@@ -348,7 +348,7 @@ def CirclesAndLines():
     """
     resetview()
     n, m, nc = 5, 5, 8
-    size = nc*sqrt(2)
+    size = nc*np.sqrt(2)
     lines = Formex('l:1234').translate([-0.5, -0.5, 0]).rotate(45).scale(size)
     c = simple.circle(a1=5)
     C = c

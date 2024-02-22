@@ -60,7 +60,7 @@ def run():
 
     draw(barrel, color=red, bkcolor=blue)
 
-    export({'Barrel': barrel})
+    pf.PF.update({'Barrel': barrel})
 
 if __name__ == '__draw__':
     run()

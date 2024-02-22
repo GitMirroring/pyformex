@@ -43,7 +43,7 @@ nstars = 200  # number of stars
 minpoints = 5  # minimum number of points in the stars
 maxpoints = 15  # maximum number of points in the stars
 noise = 0.2  # relative amplitude of noise in the shape of the star
-displ = sqrt(nstars)*3.0  # relative displacement of the stars
+displ = np.sqrt(nstars)*3.0  # relative displacement of the stars
 maxrot = 70.  # maximum rotation angle (in degrees)
 
 def star(n, noise=0., prop=0):

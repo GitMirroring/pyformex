@@ -90,7 +90,7 @@ class AnalogClock():
         """Draw the hands showing the current time."""
         now = datetime.now()
         self.drawTime(now.hour, now.minute, now.second)
-        breakpt("The clock has been stopped!")
+        pf.script.breakpt("The clock has been stopped!")
 
 
     def run(self, granularity=1, runtime=100):
@@ -136,7 +136,7 @@ class DigitalClock():
         """Draw the hands showing the current time."""
         now = datetime.now()
         self.drawTime(now.hour, now.minute, now.second)
-        breakpt("The clock has been stopped!")
+        pf.script.breakpt("The clock has been stopped!")
 
     draw = drawNow
 

@@ -48,7 +48,7 @@ def pentagonMann():
 
     """
     # lengths of the sides
-    lengths = np.array([1., 0.5, 1./sqrt(2.)/(sqrt(3.)-1), 0.5, 0.5])
+    lengths = np.array([1., 0.5, 1./np.sqrt(2.)/(np.sqrt(3.)-1), 0.5, 0.5])
     # inner angles of the pentagons
     angles = np.array([60., 135., 105., 90., 150.])
     lengths = np.roll(lengths, nroll)

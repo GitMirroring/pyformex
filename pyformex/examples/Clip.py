@@ -92,7 +92,7 @@ def run():
 
     draw(F)
 
-    color = getcfg('canvas/colormap')
+    color = pf.cfg['canvas/colormap']
     prop = np.zeros(F.nelems(), dtype=at.Int)
     i = 0
     for s, t in zip(sel, txt):

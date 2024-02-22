@@ -74,10 +74,10 @@ def run():
     print("Bounding box: %s" % F.bbox())
     V, M, C, I = inertia.tetrahedral_inertia(F.coords)
     # Analytical
-    Va = 4*pi/3
+    Va = 4*np.pi/3
     Ma = Va
     Ca = [0., 0., 0.]
-    ia = 8*pi/15
+    ia = 8*np.pi/15
     Ia = [ia, ia, ia, 0., 0., 0.]
     print("Volume = %s (corr. %s)" % (V, Va))
     print("Mass = %s (corr. %s)" % (M, Ma))

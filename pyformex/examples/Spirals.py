@@ -39,10 +39,10 @@ from pyformex.gui.draw import *
 
 def createLine(nseg, turns):
     """Create a line along x-as with nseg segments and length nturns*360"""
-    return PolyLine(simple.grid1(nseg+1).scale(turns*2*pi/nseg))
+    return PolyLine(simple.grid1(nseg+1).scale(turns*2*np.pi/nseg))
 
 def createSpiral(nseg=100, turns=1., phi=30., alpha=70., c=0.):
-    X = simple.grid1(nseg+1).scale(turns*2*pi/nseg)
+    X = simple.grid1(nseg+1).scale(turns*2*np.pi/nseg)
     a = at.tand(phi)
     b = at.tand(phi) / at.tand(alpha)
     zf = lambda x: c * np.exp(b*x)

@@ -185,7 +185,7 @@ def draw_normals(n, avg=False):
         N = S.normals()
     siz = pf.cfg['draw/normalsize']
     if siz == 'area' and not avg:
-        siz = sqrt(S.areas()).reshape(-1, 1)
+        siz = np.sqrt(S.areas()).reshape(-1, 1)
     else:
         try:
             siz = float(siz)
@@ -296,7 +296,7 @@ def importGeometry(ftype=None, compr=False, multi=False, target=None,
             print(f"Reading geometry file {path}")
             with busyCursor():
                 obj = readGeometry(filename=path, **res, target=target)
-                export(obj)
+                pf.PF.update(obj)
             print("Items read: " + ', '.join([
                 f"{k}:{obj[k].__class__.__name__}" for k in obj]))
             all_obj.update(obj)
@@ -374,7 +374,7 @@ def importModel(*filenames):
             fn = Path(f)
             d = fileread.readMeshFile(fn)
             modelname = fn.stem
-            export({modelname: d})
+            pf.PF.update({modelname: d})
             M = fileread.extractMeshes(d)
             names = ["%s-%d"%(modelname, i) for i in range(len(M))]
             export2(names, M)
@@ -599,7 +599,7 @@ def toMesh(suffix=''):
     print("CONVERTING %s" % names)
     meshes =  dict([(n, o.toMesh()) for n, o in zip(names, objects) if hasattr(o, 'toMesh')])
     print("Converted %s" % list(meshes.keys()))
-    export(meshes)
+    pf.PF.update(meshes)
 
     selection.set(list(meshes.keys()))
 
@@ -632,7 +632,7 @@ def toSurface(suffix=''):
     print("CONVERTING %s" % names)
     surfaces =  dict([(n, TriSurface(o)) for n, o in zip(names, objects)])
     print("Converted %s" % list(surfaces.keys()))
-    export(surfaces)
+    pf.PF.update(surfaces)
 
     selection.set(list(surfaces.keys()))
 
@@ -803,8 +803,8 @@ def cutSelection():
             draw(G[0])
             G_pos = [g[0] for g in G]
             G_neg = [g[1] for g in G]
-            export(dict([('%s/pos' % n, g) for n, g in zip(selection, G_pos)]))
-            export(dict([('%s/neg' % n, g) for n, g in zip(selection, G_neg)]))
+            pf.PF.update(dict([('%s/pos' % n, g) for n, g in zip(selection, G_pos)]))
+            pf.PF.update(dict([('%s/neg' % n, g) for n, g in zip(selection, G_neg)]))
             selection.set(['%s/pos' % n for n in selection] + ['%s/neg' % n for n in selection])
             selection.draw()
         else:
@@ -834,7 +834,7 @@ def splitProp():
 def exportSelectDraw(name, obj):
     if name == '__auto__':
         name = next(utils.autoName(obj.__class__.__name__))
-    export({name: obj})
+    pf.PF.update({name: obj})
     selection.set([name])
     selection.draw()
 
@@ -1041,7 +1041,7 @@ def showPrincipal():
     size = F.dsize()
     gs.drawAxes(CS, size=size, psize=0.1*size)
     data = (I, Iprin, Iaxes)
-    gs.export({'_principal_data': data})
+    pf.PF.update({'_principal_data': data})
     return data
 
 
@@ -1090,7 +1090,7 @@ def concatenateSelection():
             ])
         if res:
             name = res['name']
-            gs.export({name: Formex.concatenate(FL)})
+            pf.PF.update({name: Formex.concatenate(FL)})
             selection.set(name)
             selection.draw()
     else:
@@ -1106,7 +1106,7 @@ def merge():
 
     S = TriSurface.concatenate(SL)
     name = '--merged-surface--'
-    export({name: S})
+    pf.PF.update({name: S})
     selection.set(name)
     selection.draw()
 
@@ -1164,7 +1164,7 @@ def sectionizeSelection():
         circles.setProp(3)
         ctrline.setProp(1)
         draw(ctrline, color='red')
-        export({'circles': circles, 'ctrline': ctrline, 'flypath': ctrline})
+        pf.PF.update({'circles': circles, 'ctrline': ctrline, 'flypath': ctrline})
         if ack('Fly through the Formex ?'):
             flyAlong(ctrline)
 ##        if ack('Fly through in smooth mode ?'):
@@ -1201,7 +1201,7 @@ def addOutline():
               flat=-True, ontop=True)
     if OA:
         OA = OA.object
-        export({'_outline_': OA})
+        pf.PF.update({'_outline_': OA})
 
 
 ################### menu #################

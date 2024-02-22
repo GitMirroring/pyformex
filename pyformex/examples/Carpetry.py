@@ -99,7 +99,7 @@ def run():
         func = V[key][0]
         S = TriSurface(M)
         val = func(S)
-        export({'surface': S})
+        pf.PF.update({'surface': S})
         surface_menu.selection.set(['surface'])
         surface_menu.showSurfaceValue(S, str(conversions), val, False)
         for a in pf.canvas.scene.decorations+pf.canvas.scene.annotations:

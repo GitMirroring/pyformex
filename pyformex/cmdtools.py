@@ -179,7 +179,7 @@ def run_doctest(modules):
     from pyformex import arraytools
     numpy.set_string_function(arraytools.array2str)
     pf._doctest = True
-    pf.error = print
+    #pf.error = print
     # safe_verbosityset verbosity to 0
     # pf.options.verbose = 0
     # This has to be run from parentdir

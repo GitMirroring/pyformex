@@ -75,7 +75,7 @@ def showCube(base, color):
     else:
         cube = cube_quad(color)
     draw(cube, clear=True)
-    export({f'Cube_{base}_{color}': cube})
+    pf.PF.update({f'Cube_{base}_{color}': cube})
 #    zoomAll()
 
 

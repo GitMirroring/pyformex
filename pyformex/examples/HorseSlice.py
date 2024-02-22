@@ -49,7 +49,7 @@ def run():
     smooth()
     lights(True)
 
-    S = TriSurface.read(getcfg('datadir') / 'horse.off')
+    S = TriSurface.read(pf.cfg['datadir'] / 'horse.off')
     SA = draw(S)
 
     res = askItems([
@@ -69,7 +69,7 @@ def run():
     slices = S.slice(dir=d, nplanes=n)
     linewidth(2)
     draw(slices, color=c, view=None, bbox='last', nolight=True, ontop=res['ontop'])
-    export({'_HorseSlice_slices': slices})
+    pf.PF.update({'_HorseSlice_slices': slices})
 
     if res['remove surface']:
         undraw(SA)

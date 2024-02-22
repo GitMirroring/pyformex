@@ -111,16 +111,6 @@ def Globals():
     return g
 
 
-def export(dic):
-    """Export the variables in the given dictionary."""
-    pf.PF.update(dic)
-
-
-def export2(names, values):
-    """Export a list of names and values."""
-    export(list(zip(names, values)))
-
-
 def forget(names):
     """Remove the global variables specified in list."""
     g = pf.PF
@@ -209,15 +199,6 @@ def named(name):
     else:
         raise NameError(f"Name {name} is not in pyformex.PF")
     return dic[name]
-
-
-# TODO: can we do this with a returnNone default_factory in pf.refcfg?
-def getcfg(name, default=None):
-    """Return a value from the configuration or None if nonexistent."""
-    try:
-        return pf.cfg[name]
-    except KeyError:
-        return default
 
 
 #################### Interacting with the user ###############################
@@ -864,16 +845,9 @@ def chdir(path, create=False):
         setPrefs({'workdir': path}, save=True)
     except Exception:
         pass
-    pwdir()
+    print("Current directory is", Path.cwd())
     if pf.GUI:
         pf.GUI.setcurdir()
-
-
-def pwdir():
-    """Print the current working directory.
-
-    """
-    print(f"Current workdir is {Path.cwd()}")
 
 
 def mkdir(path, clear=False, new=False):
@@ -953,5 +927,33 @@ def startGui():
     del pf.app
     pf.GUI = pf.app = None
 
+
+
+#####################################################
+## deprecated 2024-02-22
+
+@utils.deprecated_by('print(Path.cwd())')
+def pwdir():
+    print(f"Current workdir is {Path.cwd()}")
+
+@utils.deprecated_by('pf.cfg[] or pf.cfg.get')
+def getcfg(name, default=None):
+    """Return a value from the configuration or None if nonexistent."""
+    try:
+        return pf.cfg[name]
+    except KeyError:
+        return default
+
+@utils.deprecated_by('pf.PF.update')
+def export(dic):
+    """Export the variables in the given dictionary."""
+    pf.PF.update(dic)
+
+# Not yet deprecated, but changed implementation
+# TODO: make this a Project method? with other name!
+#@utils.deprecated_by('pf.PF.update(zip(names, values))')
+def export2(names, values):
+    """Update the project with a list of names and values."""
+    pf.PF.update(zip(names, values))
 
 #### End

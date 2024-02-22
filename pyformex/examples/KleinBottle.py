@@ -60,7 +60,7 @@ def KleinBottle(nu=128, nv=64, ru=(0.,1.), rv=(0.,1.)):
         covers the full range [0., pi].
     rv: tuple of floats
         The relative range of the circumferential parameter. The default
-        covers the full range [0., 2*pi].
+        covers the full range [0., 2*np.pi].
 
     Returns
     -------
@@ -141,7 +141,7 @@ def run():
             rv = (0.0, 1.0) if res['bottle'].startswith('full') else (0.5, 1.0),
         )
         draw(M, color=res['color'], bkcolor=res['bkcolor'])
-        export({_name:M})
+        pf.PF.update({_name:M})
 
 
 if __name__ == '__draw__':

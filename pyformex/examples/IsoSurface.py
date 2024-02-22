@@ -126,9 +126,9 @@ def run():
         #draw(F,mode='wireframe')
 
         # function to generate data: the distance from the origin
-        dist = lambda x, y, z: sqrt(x*x+y*y+z*z)
+        dist = lambda x, y, z: np.sqrt(x*x+y*y+z*z)
         # a bit more spectacular:
-        dist = lambda x, y, z: sin(sqrt(x*y*z)/20)
+        dist = lambda x, y, z: np.sin(np.sqrt(x*y*z)/20)
         data = np.fromfunction(dist, (nz+1, ny+1, nx+1))
         scale = np.ones(3)
 
@@ -151,7 +151,7 @@ def run():
         if ntri > 0:
             S = TriSurface(tri).scale(scale[::-1])
             draw(S, color=blue, bkcolor=red)
-            export({'isosurf': S})
+            pf.PF.update({'isosurf': S})
 
 
 # The following is to make it work as a script

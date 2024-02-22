@@ -115,7 +115,7 @@ def run():
         with t.newtag("Drawing"):
             clear()
             draw(Beam.getBorderMesh(), name='Beam', color='red', linewidth=2)
-        export({f'Beam_{method}': Beam})
+        pf.PF.update({f'Beam_{method}': Beam})
 
 
 if __name__ == '__draw__':

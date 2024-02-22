@@ -49,7 +49,7 @@ def run():
     lights(True)
 
     surf=True
-    F = Formex.read(getcfg('datadir') / 'horse.pgf')
+    F = Formex.read(pf.cfg['datadir'] / 'horse.pgf')
     F = F.translate(-F.center())
     xmin, xmax = F.bbox()
 
@@ -63,7 +63,7 @@ def run():
     F.setProp(1)
     for i in range(n+1):
         a = i*da
-        torse = lambda x, y, z: [x, cos(a*x)*y-sin(a*x)*z, cos(a*x)*z+sin(a*x)*y]
+        torse = lambda x, y, z: [x, np.cos(a*x)*y-np.sin(a*x)*z, np.cos(a*x)*z+np.sin(a*x)*y]
         G = F.map(torse)
         GA = drawSurf(G, surf)
         undraw(FA)

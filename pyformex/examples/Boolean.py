@@ -90,7 +90,7 @@ def run():
     F = TriSurface(F).close(method='planar').fuse().compact().fixNormals('internal')
     F = F.setProp(2)
     G = F.rotate(90., 0).trl(0, 1.).setProp(1)
-    export({'F': F, 'G': G})
+    pf.PF.update({'F': F, 'G': G})
     draw([F, G])
     _items =\
         [_I('op', text='Operation', choices=[

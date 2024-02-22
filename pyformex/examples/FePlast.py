@@ -281,7 +281,7 @@ def run():
                 ccxdat.readResults(fn, DB, DB.nnodes, DB.nelems, ngp)
                 DB.printSteps()
                 name = 'FeResult-%s'%job
-                export({name: DB})
+                pf.PF.update({name: DB})
                 postproc_menu.setDB(DB)
                 if showInfo(f"""\
 The results have been exported as {name}

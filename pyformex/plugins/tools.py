@@ -914,9 +914,9 @@ def exportObjects(obj, name, single=False):
     """
     from pyformex.script import export
     if single and isinstance(obj, list):
-        export(dict([(f"name-{i}", v) for i, v in enumerate(obj)]))
+        pf.PF.update(dict([(f"name-{i}", v) for i, v in enumerate(obj)]))
     else:
-        export({name: obj})
+        pf.PF.update({name: obj})
 
 
 def actorDialog(actorids):

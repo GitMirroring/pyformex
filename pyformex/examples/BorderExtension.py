@@ -43,7 +43,7 @@ def run():
     reset()
     clear()
     # read and draw the surface
-    chdir(getcfg('datadir'))
+    chdir(pf.cfg['datadir'])
     S = TriSurface.read('bifurcation.off.gz').smooth()
     draw(S)
     # Get the center point and the border curves
@@ -83,12 +83,12 @@ def run():
 
         clear()
         draw(BL, color=yellow, bkcolor=green)
-        export(dict((f'BE-{i}', B) for i, B in enumerate(BL)))
+        pf.PF.update(dict((f'BE-{i}', B) for i, B in enumerate(BL)))
 
         T = TriSurface.concatenate([S]+BL).fuse().compact().fixNormals('internal')
         clear()
         draw(T)
-        export({'T': T})
+        pf.PF.update({'T': T})
 
 
 if __name__ == '__draw__':

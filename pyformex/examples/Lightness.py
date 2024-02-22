@@ -55,7 +55,7 @@ def run():
     flat()
     clear()
     # Set default image filename
-    filename = getcfg('datadir') / 'butterfly.png'
+    filename = pf.cfg['datadir'] / 'butterfly.png'
     # Give user a change to change it
     viewer = widgets.ImageView(filename, maxheight=200)
     res = askItems([

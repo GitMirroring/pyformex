@@ -73,7 +73,7 @@ def loadImage(fn):
 
     maxsiz = 40000.
     if w*h > maxsiz:
-        scale = sqrt(maxsiz/w/h)
+        scale = np.sqrt(maxsiz/w/h)
         w = int(w*scale)
         h = int(h*scale)
     return w, h
@@ -87,7 +87,7 @@ def run():
     view('front')
 
     # default image file
-    filename = getcfg('datadir') / 'butterfly.png'
+    filename = pf.cfg['datadir'] / 'butterfly.png'
     image = None
     scaled_image = None
     w, h = 200, 200
@@ -134,7 +134,7 @@ def run():
 
     # Create a 2D grid of nx*ny elements
     print("Creating grid")
-    R = float(nx)/pi
+    R = float(nx)/np.pi
     L = float(ny)
     F = Formex('4:0123').replicm((nx, ny)).centered()
     F = F.translate(2, R)

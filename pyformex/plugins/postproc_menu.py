@@ -622,7 +622,7 @@ def importCalculix(fn=None):
         ccxdat.readResults(resfile, DB, DB.nnodes, DB.nelems, ngp)
         DB.printSteps()
         name = 'FeResult-%s' % meshfile[:-4]
-        export({name: DB})
+        pf.PF.update({name: DB})
         selection.set([name])
         selectDB(DB)
 
@@ -661,7 +661,7 @@ def importFlavia(fn=None):
 
         ### ok: export and select the DB
         name = fn.with_suffix('.flavia')
-        export({name: db})
+        pf.PF.update({name: db})
         db.printSteps()
         print(db.R)
         print(db.datasize)

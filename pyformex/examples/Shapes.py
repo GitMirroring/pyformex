@@ -54,7 +54,7 @@ def circle(n=60):
     return Polygon(X)
 
 def triangle():
-    return Polygon([[0., 0., 0.], [1., 0., 0.], [0.5, 0.5*sqrt(3.), 0.]])
+    return Polygon([[0., 0., 0.], [1., 0., 0.], [0.5, 0.5*np.sqrt(3.), 0.]])
 
 def square():
     return Polygon(Coords('0123'))
@@ -126,7 +126,7 @@ def run():
     with busyCursor():
         sun.hide()
         for y in range(n):
-            sun.move(0, sqrt(0.4*(n-y)/n))
+            sun.move(0, np.sqrt(0.4*(n-y)/n))
             sun.move(1, -100./n)
             sun.redraw()
 

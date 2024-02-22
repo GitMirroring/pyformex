@@ -91,7 +91,7 @@ def run():
         draw(N, color=c)
         drawThePoints(N, 16, color=c)
 
-    for w, c in zip([sqrt(2.), sqrt(2.)/2., 0.25, 0.], [blue, cyan, magenta, white]):
+    for w, c in zip([np.sqrt(2.), np.sqrt(2.)/2., 0.25, 0.], [blue, cyan, magenta, white]):
         wts = np.array([1., w] * 4).reshape(8, 1)
         pts4 = Coords4(pts)
         pts4.deNormalize(wts)

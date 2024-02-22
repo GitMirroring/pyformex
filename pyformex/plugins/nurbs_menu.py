@@ -128,7 +128,7 @@ def createNurbsCurve(N, name=None):
         next(an)
     print(name)
     print(pf.PF)
-    draw.export({name: N})
+    pf.PF.update({name: N})
     print(pf.PF)
     selection.set([name])
     return name

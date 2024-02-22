@@ -63,7 +63,7 @@ _surface = None
 def importGeometry():
     gm.importSurface()
     if len(gm.selection.names) > 0:
-        export({'surface': named(gm.selection.names[0])})
+        pf.PF.update({'surface': named(gm.selection.names[0])})
 
 
 def positionGeometry():
@@ -80,7 +80,7 @@ def inputCentralPoint():
     obj = d2.drawObject2D('point', npoints=1, zvalue=0.)
     obj.specular = 0.
     if obj is not None:
-        export({'central_point': obj})
+        pf.PF.update({'central_point': obj})
         drawCentralPoint()
 
 
@@ -327,8 +327,8 @@ def sliceIt():
                 h[ibr][sbr][0].coords[0]=t0
                 h[ibr][sbr][0].coords[-1]=t1
 
-        export({'cross_sections': olist.flatten(h)})
-        export({'cross_sections_backup': olist.flatten(h)})  # to recover from overwriting when creating the outer cross sections
+        pf.PF.update({'cross_sections': olist.flatten(h)})
+        pf.PF.update({'cross_sections_backup': olist.flatten(h)})  # to recover from overwriting when creating the outer cross sections
         clear()
         drawCenterLines()
         drawCrossSections()
@@ -353,7 +353,7 @@ def splineIt():
 
     # cross splines
     spc = [[ci.approx(nseg=niso) for ci in c] for c in cs]
-    export({'cross_splines': spc})
+    pf.PF.update({'cross_splines': spc})
     clear()
     drawCrossSplines()
 
@@ -361,7 +361,7 @@ def splineIt():
     [hi0,  hi1, hi2, hi3, hi4, hi5]=[array([h.coords for h in hi]) for hi in spc]
     clv=[PolyLine((hi[:, 0]+hi[:, -1])*0.5) for hi in [hi0, hi2, hi4]]
     axis = [BezierSpline(c.coords, curl=1./3.).approx(nseg=nsl) for c, nsl in zip(clv, nslice)]
-    export({'axis_splines': axis})
+    pf.PF.update({'axis_splines': axis})
     drawAxisSplines()
 
     # longitudinal splines
@@ -388,7 +388,7 @@ def splineIt():
             spl.append(smspl)
     else:  # without continuity
         spl = [[BezierSpline([ci.coords[j] for ci in c], curl=1./3.) for j in range(niso+1)] for c in spc]
-    export({'long_splines': spl})
+    pf.PF.update({'long_splines': spl})
     drawLongSplines()
 
 
@@ -468,7 +468,7 @@ def inputLongitudinalSeeds():
         """Accept the current seeds"""
         sat = show()
         if sat:
-            export({'sat': [concatenate(ati) for ati in sat]})
+            pf.PF.update({'sat': [concatenate(ati) for ati in sat]})
         dialog.accept()
 
     def help():
@@ -585,7 +585,7 @@ def seedLongitudinalSplines():
         return
 
     seededBif = seedLongSplines(named('long_splines'), seeds,  curvedSection=curvedsecs, nPushedSections=numpushed, napproxlong=splineapprox, napproxcut=splineapprox)
-    export({'seededBif': seededBif})
+    pf.PF.update({'seededBif': seededBif})
     [drawSeededBranch(seededBif[i][0], seededBif[i][1], propbranch=i+1) for i in range(3)]
 
 
@@ -644,7 +644,7 @@ def inputMeshingParameters():
         )
     res = dialog.getResults()
     if res:
-        export({'mesh_block_params': res})
+        pf.PF.update({'mesh_block_params': res})
 
 
 def sweepingMesher():
@@ -681,13 +681,13 @@ def sweepingMesher():
         ## [ m.extend(i) for i in Vmesh ]
         ## n, e=mergeMeshes(m)
         M = FEModel(Vmesh)
-        export({'CFD_lumen_model': M})
-        export({'inner_surface_mesh': Smesh})
+        pf.PF.update({'CFD_lumen_model': M})
+        pf.PF.update({'inner_surface_mesh': Smesh})
         clear()
         drawLumenMesh()
 
     if domain == 'Wall':
-        export({'outer_surface_mesh': Smesh})
+        pf.PF.update({'outer_surface_mesh': Smesh})
         clear()
         [draw(Formex(smesh), linewidth=3, color='red') for smesh in named('outer_surface_mesh')]
 
@@ -717,7 +717,7 @@ def surfMesh():
     Fspc = [[ci.toFormex() for ci in c] for c in spc]
     surf = [[connect([Fi, Fi, Fj, Fj], nodid=[0, 1, 1, 0]) for Fi, Fj in zip(f[:-1], f[1:])] for f in Fspc]
     draw(surf)
-    export({'surface_mesh': surf})
+    pf.PF.update({'surface_mesh': surf})
 
 
 ################## Create center line ##########################
@@ -734,7 +734,7 @@ def divideControlLines():
     npcent = slice_data['nslice']
     cl = [br[i].approx(nseg=npcent[i//2]) for i in range(len(br))]
 
-    export({'control_lines': cl})
+    pf.PF.update({'control_lines': cl})
     if drawOption('visual'):
         drawControlLines()
 
@@ -790,7 +790,7 @@ def centerlines():
         cl = [centerline2D(S, hl[2*i], hl[2*i+1]) for i in range(3)]
         cl = [extendedCenterline(cl[i], hl[2*i], hl[2*i+1], cp) for i in range(3)]
 
-    export({'center_lines': cl})
+    pf.PF.update({'center_lines': cl})
     #if drawOption('visual'):
     drawCenterLines()
 
@@ -810,7 +810,7 @@ def inputDrawOptions():
     res = askItems(list(_draw_options.items()))
     if res:
         _draw_options.update(res)
-        export({_draw_options_name: res})
+        pf.PF.update({_draw_options_name: res})
 
 
 _slice_data = {
@@ -826,7 +826,7 @@ def inputSlicingParameters():
     res = askItems(list(_slice_data.items()))
     if res:
         _slice_data.update(res)
-        export({_slice_data_name: res})
+        pf.PF.update({_slice_data_name: res})
 
 
 def createBranches(branch):
@@ -842,7 +842,7 @@ def createBranches(branch):
     for i in range(6):
         print(" %s, %s" % divmod(i, 2))
         print(branch[i].coords)
-    export({'branch': branch})
+    pf.PF.update({'branch': branch})
     drawHelperLines()
 
 
@@ -1007,15 +1007,15 @@ def example():
     if not nextStep("This example guides you through the subsequent steps to create a hexahedral mesh in a bifurcation. At each step you can opt to execute a single step, continue the whole procedure, or quit the example.\n\n1. Input the bifurcation surface model"):
         return
 
-    examplefile = getcfg('datadir') / 'bifurcation.off.gz'
+    examplefile = pf.cfg['datadir'] / 'bifurcation.off.gz'
     print(examplefile)
-    export({'surface': TriSurface.read(examplefile)})
+    pf.PF.update({'surface': TriSurface.read(examplefile)})
     drawSurface()
 
     if not nextStep('2. Create the central point of the bifurcation'):
         return
     cp = Coords([-1.92753589,  0.94010758, -0.1379855])
-    export({'central_point': cp})
+    pf.PF.update({'central_point': cp})
     smooth()
     transparent(True)
     drawCentralPoint()

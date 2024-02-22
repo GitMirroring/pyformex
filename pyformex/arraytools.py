@@ -40,14 +40,6 @@ Note
 """
 import numpy as np
 
-# NOTE: this overrides the Python builtin function abs. This is no
-# problem because np.abs works just like abs on a simple values and arrays.
-# But do not be tempted to override Python's sum with np.sum, because
-# these work very differently on multidimensional arrays and have other
-# optional arguments.
-from numpy import (pi, sin, cos, tan, arcsin, arccos, arctan,  # noqa: F401
-                   arctan2, sqrt, abs, inf, nan)
-
 def numpy_version():
     """Return the numpy version as a tuple of ints.
 
@@ -78,7 +70,7 @@ DEG = np.pi/180.
 RAD = 1.
 """float: multiplier to transform radians to radians"""
 
-golden_ratio = 0.5 * (1.0 + sqrt(5.))
+golden_ratio = 0.5 * (1.0 + np.sqrt(5.))
 """golden ratio is defined as  0.5 * (1.0 + sqrt(5.))"""
 
 #
@@ -1417,7 +1409,7 @@ def sind(arg, angle_spec=DEG):
 
     Examples
     --------
-    >>> print(f"{sind(30):.4f}, {sind(pi/6,RAD):.4f}")
+    >>> print(f"{sind(30):.4f}, {sind(np.pi/6,RAD):.4f}")
     0.5000, 0.5000
     >>> sind(np.array([0.,30.,45.,60.,90.]))
     array([0.    , 0.5   , 0.7071, 0.866 , 1.    ])
@@ -1455,7 +1447,7 @@ def cosd(arg, angle_spec=DEG):
 
     Examples
     --------
-    >>> print(f"{cosd(60):.4f}, {cosd(pi/3,RAD):.4f}")
+    >>> print(f"{cosd(60):.4f}, {cosd(np.pi/3,RAD):.4f}")
     0.5000, 0.5000
     """
     return np.cos(arg*angle_spec)
@@ -1491,7 +1483,7 @@ def tand(arg, angle_spec=DEG):
 
     Examples
     --------
-    >>> print(f"{tand(45):.4f}, {tand(pi/4,RAD):.4f}")
+    >>> print(f"{tand(45):.4f}, {tand(np.pi/4,RAD):.4f}")
     1.0000, 1.0000
     """
     return np.tan(arg*angle_spec)
@@ -1655,14 +1647,14 @@ def arctand2(sin, cos, angle_spec=DEG):
     Examples
     --------
     >>> print(f"{arctand2(0.0,-1.0):.1f} "
-    ...       f"{arctand2(-sqrt(0.5),-sqrt(0.5),RAD):.4f}")
+    ...       f"{arctand2(-np.sqrt(0.5),-np.sqrt(0.5),RAD):.4f}")
     180.0 -2.3562
     >>> arctand2(np.array([0., 1., 0., -1.]), np.array([1., 0., -1., 0.]))
     array([  0.,  90., 180., -90.])
     >>> arctand2(2.,2.)
     45.0
     """
-    return arctan2(sin, cos)/angle_spec
+    return np.arctan2(sin, cos)/angle_spec
 
 
 def niceLogSize(f):
@@ -1696,7 +1688,7 @@ def niceLogSize(f):
     >>> print([niceLogSize(a) for a in [1.3, 35679.23, 0.4, 0.0004567, -1.3] ])
     [1, 5, 0, -3, 1]
     """
-    return int(np.ceil(np.log10(abs(f))))
+    return int(np.ceil(np.log10(np.abs(f))))
 
 
 def niceNumber(f, round=np.ceil):
@@ -1731,7 +1723,7 @@ def niceNumber(f, round=np.ceil):
     >>> [str(niceNumber(f,round=np.round)) for f in numbers ]
     ['0.08', '0.9', '8.0', '80.0', '90.0']
     """
-    fa = abs(f)
+    fa = np.abs(f)
     s = f"{fa:.1e}"
     m, n = s.split('e')
     m = int(round(float(m)))
@@ -1846,7 +1838,7 @@ def length(A, axis=-1):
 
     """
     A = np.asarray(A)
-    return sqrt((A*A).sum(axis))
+    return np.sqrt((A*A).sum(axis))
 
 
 def normalize(A, axis=-1, on_zeros='n', return_length=False, ignore_zeros=False):
@@ -2167,8 +2159,8 @@ def rotationMatrix(angle, axis=None, angle_spec=DEG):
            [ 0.5   , -0.5   ,  0.7071]])
     """
     a = angle*angle_spec
-    c = cos(a)
-    s = sin(a)
+    c = np.cos(a)
+    s = np.sin(a)
     if axis is None:
         f = [[c, s], [-s, c]]
     elif np.array(axis).size == 1:
@@ -2301,22 +2293,22 @@ def cardanAngles(R, angle_spec=DEG):
         0.00    -90.00     50.00
 
     """
-    if abs(R[0, 2]) < 1.:
-        theta = -arcsin(R[0, 2])
-        if theta < -pi/2:
-            theta = pi - theta
-        c = cos(theta)
-        psi = arctan2(R[1, 2]/c, R[2, 2]/c)
-        phi = arctan2(R[0, 1]/c, R[0, 0]/c)
+    if np.abs(R[0, 2]) < 1.:
+        theta = -np.arcsin(R[0, 2])
+        if theta < -np.pi/2:
+            theta = np.pi - theta
+        c = np.cos(theta)
+        psi = np.arctan2(R[1, 2]/c, R[2, 2]/c)
+        phi = np.arctan2(R[0, 1]/c, R[0, 0]/c)
 
     else:
         psi = 0.
         if R[0, 2] < 0.:
-            theta = pi/2
-            phi = psi - arctan2(R[1, 0], R[2, 0])
+            theta = np.pi/2
+            phi = psi - np.arctan2(R[1, 0], R[2, 0])
         else:
-            theta = -pi/2
-            phi = psi + arctan2(-R[1, 0], -R[2, 0])
+            theta = -np.pi/2
+            phi = psi + np.arctan2(-R[1, 0], -R[2, 0])
 
     return psi/DEG, theta/DEG, phi/DEG
 
@@ -2981,12 +2973,12 @@ def cubicEquation(a, b, c, d):
     t = d/a
 
     # scale variable
-    sc = max(abs(r), sqrt(abs(s)), abs(t)**e3)
+    sc = max(np.abs(r), np.sqrt(np.abs(s)), np.abs(t)**e3)
     sc = 10**(int(np.log10(sc)))
     r = r/sc
     s = s/sc/sc
     t = t/sc/sc/sc
-    gc = max(abs(r), abs(s), abs(t)) * 1.e-8
+    gc = max(np.abs(r), np.abs(s), np.abs(t)) * 1.e-8
 
     rx = r*e3
     p3 = (s-r*rx)*e3
@@ -2996,15 +2988,15 @@ def cubicEquation(a, b, c, d):
     p3c = p3**3
     som = q2s+p3c
 
-    if abs(som) < gc:
+    if np.abs(som) < gc:
         # two equal real roots
         ic = 1
         u = -q2
-        r1 = np.sign(u) * abs(u)**e3
+        r1 = np.sign(u) * np.abs(u)**e3
         r2 = -r1-rx
         r3 = r2
         r1 = r1+r1-rx
-        if abs(r1-r2) < gc:
+        if np.abs(r1-r2) < gc:
             ic = 3
         if r1 > r2:
             ic = 2
@@ -3014,12 +3006,12 @@ def cubicEquation(a, b, c, d):
     elif som < 0.0:
         # 3 different roots
         ic = 0
-        rt = sqrt(-p3c)
+        rt = np.sqrt(-p3c)
         roots = np.array([-rx] * 3)
-        if abs(rt) > gc:
-            phi = arccos(-q2/rt)*e3
-            rt = 2.*sqrt(-p3)
-            roots += rt*cos(phi + np.array([0., +pie, -pie]))
+        if np.abs(rt) > gc:
+            phi = np.arccos(-q2/rt)*e3
+            rt = 2.*np.sqrt(-p3)
+            roots += rt*np.cos(phi + np.array([0., +pie, -pie]))
 
         # sort the 3 roots
 
@@ -3032,14 +3024,14 @@ def cubicEquation(a, b, c, d):
     else:  # som > 0.0
         #  1 real and 2 complex conjugate roots
         ic = 4
-        som = sqrt(som)
+        som = np.sqrt(som)
         u = -q2+som
-        u = np.sign(u) * abs(u)**e3
+        u = np.sign(u) * np.abs(u)**e3
         v = -q2-som
-        v = np.sign(v) * abs(v)**e3
+        v = np.sign(v) * np.abs(v)**e3
         r1 = u+v
         r2 = -r1/2-rx
-        r3 = (u-v)*sqrt(3.)/2.
+        r3 = (u-v)*np.sqrt(3.)/2.
         r1 = r1-rx
         roots = np.array([r1, r2, r3])
 
@@ -4255,7 +4247,7 @@ def vectorPairCosAngle(vec1, vec2):
     """
     vec1 = np.asarray(vec1)
     vec2 = np.asarray(vec2)
-    cos = dotpr(vec1, vec2) / sqrt(dotpr(vec1, vec1)*dotpr(vec2, vec2))
+    cos = dotpr(vec1, vec2) / np.sqrt(dotpr(vec1, vec1)*dotpr(vec2, vec2))
     # clip to [-1.,1.] in case of rounding errors
     return cos.clip(min=-1., max=1.)
 

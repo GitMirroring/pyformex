@@ -60,7 +60,7 @@ def run():
     objects = createGeometry()
 
     # make them available in the GUI
-    export([(obj.attrib.name, obj) for obj in objects])
+    pf.PF.update([(obj.attrib.name, obj) for obj in objects])
 
     # draw the objects
     drawn_objects = draw(objects)

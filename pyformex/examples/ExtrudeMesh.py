@@ -115,7 +115,7 @@ def run():
     d.prop[a] = 1
     clear()
     draw(d.getBorderMesh())
-    export({'ExtrudeMesh': d})
+    pf.PF.update({'ExtrudeMesh': d})
 
 if __name__ == '__draw__':
     run()

@@ -48,7 +48,7 @@ def run():
     M = rectangleWithHole(10, 10, 3, 6, 3)
     M += M.reflect(0)
     M += M.reflect(1)
-    T = TriSurface.read(getcfg('datadir') / 'man.off')
+    T = TriSurface.read(pf.cfg['datadir'] / 'man.off')
     T = T.scale(4).align('00-', [0., 0., 0.])
     PL = createSpiral(nseg=100, turns=1.8, phi=30., alpha=70., c=0.8)
     PL.attrib(linewidth=3)

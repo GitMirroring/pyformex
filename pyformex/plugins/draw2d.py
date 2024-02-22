@@ -198,7 +198,7 @@ def draw_object(points, mode):
     color = res['color']
     if name == autoname[mode].peek():
         next(autoname[mode])
-    export({name: obj})
+    pf.PF.update({name: obj})
     pf.canvas.removeHighlight()
     draw.draw(points, color='black', nolight=True)
     if mode != 'point':

@@ -242,7 +242,7 @@ def readSplines():
 
     The geometry file splines.pgf is provided with the pyFormex distribution.
     """
-    fn = getcfg('datadir') / 'splines.pgf'
+    fn = pf.cfg['datadir'] / 'splines.pgf'
     obj = readGeometry(fn)
     T = obj.values()
     print("Number of curves: %s" % len(T))
@@ -343,14 +343,14 @@ def run():
             #return
 
     draw(CL)
-    export({'splines': CL})
+    pf.PF.update({'splines': CL})
     print("Number of points in the curves:", [Ci.coords.shape[0] for Ci in CL])
 
     PL = [Ci.approx(ndiv=1) for Ci in CL]
 
     createPL = False
     if createPL:
-        export({'polylines': PL})
+        pf.PF.update({'polylines': PL})
         draw(PL, color=red)
         print("Number of points in the PolyLines:", [Ci.coords.shape[0] for Ci in PL])
 
@@ -359,7 +359,7 @@ def run():
     M = gridToMesh(S.grid, closed = S.uclosed)
     M.attrib(name='quadsurface', color=yellow, bkcolor='steelblue')
     draw(M)
-    export({'quadsurface': M})
+    pf.PF.update({'quadsurface': M})
 
     if refine:
         clear()
@@ -367,7 +367,7 @@ def run():
         S = SplineSurface(S.vCurves(), nv)
         N = gridToMesh(S.grid, closed = S.uclosed)
         draw(N, color=magenta, bkcolor='olive')
-        export({'quadsurface-1': N})
+        pf.PF.update({'quadsurface-1': N})
 
     zoomAll()
 

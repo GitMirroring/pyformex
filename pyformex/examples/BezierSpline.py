@@ -94,7 +94,7 @@ def run():
         pts = pts.trl(0, 2.5)  # [:-1]
 
     zoomAll()
-    export(collection)
+    pf.PF.update(collection)
 
 
 if __name__ == '__draw__':

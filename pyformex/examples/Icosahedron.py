@@ -51,8 +51,8 @@ def run():
     clear()
 
     from pyformex.arraytools import golden_ratio as phi
-    s = sqrt(1.+phi*phi)
-    a = sqrt(3.)/6.*(3.+sqrt(5.))
+    s = np.sqrt(1.+phi*phi)
+    a = np.sqrt(3.)/6.*(3.+np.sqrt(5.))
 
     I = Mesh(eltype='icosa').getBorderMesh()
     M = I.subdivide(10)

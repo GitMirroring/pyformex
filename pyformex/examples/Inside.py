@@ -36,7 +36,7 @@ _techniques = ['inside', 'timer', 'multitask']
 
 from pyformex.gui.draw import *
 
-filename = getcfg('datadir') / 'horse.off'
+filename = pf.cfg['datadir'] / 'horse.off'
 
 
 def getData():

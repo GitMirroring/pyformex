@@ -77,7 +77,7 @@ def Viviani(t):
 
     t ranges between 0 and 360
     """
-    return [(1+cos(t))/2, sin(t)/2, sin(t/2)]
+    return [(1+np.cos(t))/2, np.sin(t)/2, np.sin(t/2)]
 
 
 def Lemniscate(t):
@@ -85,32 +85,32 @@ def Lemniscate(t):
 
     t ranges between 0 and 360
     """
-    return [cos(t/2), sin(t)/2, 0*t]
+    return [np.cos(t/2), np.sin(t)/2, 0*t]
 
 def Tschirnhausen(t):
     return [1-3*t**2, t*(3-t**2), 0*t]
 
 
 def Lissajous(t, a, d):
-    return [sin(a*t+d), sin(t), 0*t]
+    return [np.sin(a*t+d), np.sin(t), 0*t]
 
 
 
 def Hypocycloid(t, k):
-    return [(k-1)*cos(t) + cos((k-1)*t),
-             (k-1)*sin(t) - sin((k-1)*t),
+    return [(k-1)*np.cos(t) + np.cos((k-1)*t),
+             (k-1)*np.sin(t) - np.sin((k-1)*t),
              0*t]
 
 
 
 def Epicycloid(t, k):
-    return [(k+1)*cos(t) - cos((k+1)*t),
-             (k+1)*sin(t) - sin((k+1)*t),
+    return [(k+1)*np.cos(t) - np.cos((k+1)*t),
+             (k+1)*np.sin(t) - np.sin((k+1)*t),
              0*t]
 
 
 def Trochoid(t, l):
-    return [t-l*sin(t), 1-l*cos(t), 0*t]
+    return [t-l*np.sin(t), 1-l*np.cos(t), 0*t]
 
 
 def Cycloid(t):
@@ -118,8 +118,8 @@ def Cycloid(t):
 
 
 def Spirograph(t, k, l):
-    return [(1-k)*cos(t) + k*l*cos((1-k)/k*t),
-             (1-k)*sin(t) - k*l*sin((1-k)/k*t),
+    return [(1-k)*np.cos(t) + k*l*np.cos((1-k)/k*t),
+             (1-k)*np.sin(t) - k*l*np.sin((1-k)/k*t),
              0*t]
 
 
@@ -153,9 +153,9 @@ def run():
     delay(1)
     y0=80
     draw(Curve(Tschirnhausen, (-3., 3.), (), False, 3, 10), view='front', clear=True)
-    draw(Curve(Viviani, (0, 4*pi), (), True, 4, 10), view='right', clear=True)
-    draw(Curve(Lemniscate, (-pi, 3*pi), (), True, 4, 10), view='front', clear=True)
-    draw(Curve(Lemniscate, (-pi, 3*pi), (), True, 4, 12), view='front', color=red)
+    draw(Curve(Viviani, (0, 4*np.pi), (), True, 4, 10), view='right', clear=True)
+    draw(Curve(Lemniscate, (-np.pi, 3*np.pi), (), True, 4, 10), view='front', clear=True)
+    draw(Curve(Lemniscate, (-np.pi, 3*np.pi), (), True, 4, 12), view='front', color=red)
 
     NB = None
     n = 100 if not pf.GUI.runallmode else 10
@@ -163,26 +163,26 @@ def run():
     clear()
     for a in np.arange(n+1)/float(n):
         print(a)
-        NA = draw(Curve(Lissajous, (0, 12*pi), (a, 0), True, 4, 120), color=red)
+        NA = draw(Curve(Lissajous, (0, 12*np.pi), (a, 0), True, 4, 120), color=red)
         if NB:
             undraw(NB)
         NB = NA
-        breakpt()
+        pf.script.breakpt()
 
     delay(1)
     wait()
-    draw(Curve(Spirograph, (0, 40*pi), (2*0.12345678, 0.5), True, 4, 800), clear=True)
-    drawCurve(Spirograph, (0, 40*pi), (2*0.12345678, 1.0), True, 4, 800, clear=True)
+    draw(Curve(Spirograph, (0, 40*np.pi), (2*0.12345678, 0.5), True, 4, 800), clear=True)
+    drawCurve(Spirograph, (0, 40*np.pi), (2*0.12345678, 1.0), True, 4, 800, clear=True)
     y0 = 60
-    drawCurve(Hypocycloid, (0, 40*pi), (300/99.,), True, 4, 800, color=blue, clear=True)
+    drawCurve(Hypocycloid, (0, 40*np.pi), (300/99.,), True, 4, 800, color=blue, clear=True)
     y0 = 40
-    drawCurve(Epicycloid, (0, 40*pi), (300/99.,), True, 4, 800, color=red)
+    drawCurve(Epicycloid, (0, 40*np.pi), (300/99.,), True, 4, 800, color=red)
 
 
     # extrude curve
     clear()
     y0=80
-    C = Curve(Cycloid, (0, 2*pi), (), True, 4, 20)
+    C = Curve(Cycloid, (0, 2*np.pi), (), True, 4, 20)
     M = C.approx(ndiv=20).toMesh().extrude(10, dir=2, length=1.0)
     smoothwire()
     draw(M, color=red)

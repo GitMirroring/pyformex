@@ -59,7 +59,7 @@ def eigen(K, M, neig, method='subspace'):
     solver = globals()[method]
     header(' '+method+' ')
     e, x = solver(K, M, neig)
-    f = sqrt(e)/2/pi
+    f = np.sqrt(e)/2/np.pi
     print("eigenvectors")
     print(x)
     print("eigenvalues")

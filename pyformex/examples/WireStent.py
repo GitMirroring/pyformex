@@ -73,7 +73,7 @@ class DoubleHelixStent():
         D = De - 2*d - ds
         r = 0.5*D
         dz = 0.5*(ds+d)
-        p = pi*D*at.tand(be)
+        p = np.pi*D*at.tand(be)
         nx = int(nx)
         ny = int(round(nx*L/p))  # The actual length may differ a bit from L
         # a single bumped strut, oriented along the x-axis

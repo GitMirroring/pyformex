@@ -132,7 +132,7 @@ def show():
     globals().update(res)
     if not UseMaxlen:
         Maxlen = None
-    export({'_Curves_data_': res})
+    pf.PF.update({'_Curves_data_': res})
     if Clear:
         clear()
     setDrawOptions({'bbox': 'auto'})

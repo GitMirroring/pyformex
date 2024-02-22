@@ -52,7 +52,7 @@ def IndexedFaceSet(coords, faces=None):
     F = Formex(coords, _prop_)
     print(F.prop)
     draw(F)
-    export({"%s-%s" % (_name_, 'coords'): F})
+    pf.PF.update({"%s-%s" % (_name_, 'coords'): F})
     if faces is None:
         return
 
@@ -62,11 +62,11 @@ def IndexedLineSet(coords, lines):
     print(coords.shape)
     F = Formex(coords, _prop_)
     draw(F)
-    export({"%s-%s" % (_name_, 'coords'): F})
+    pf.PF.update({"%s-%s" % (_name_, 'coords'): F})
     lines = np.column_stack([lines[:-1], lines[1:]])
     print(lines.shape)
     G = Formex(coords[lines], _prop_)
-    export({_name_: G})
+    pf.PF.update({_name_: G})
     draw(G)
 
 

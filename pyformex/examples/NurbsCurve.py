@@ -146,13 +146,13 @@ def close():
 def show():
     if dialog.validate():
         res = dialog.results
-        export({'_Nurbs_data_': res})
+        pf.PF.update({'_Nurbs_data_': res})
         drawNurbs(**res)
 
 def showAll():
     if dialog.validate():
         res = dialog.results
-        export({'_Nurbs_data_': res})
+        pf.PF.update({'_Nurbs_data_': res})
         for points in predefined:
             print(res)
             res['points'] = points

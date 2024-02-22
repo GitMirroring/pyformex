@@ -84,7 +84,7 @@ def run():
         TB = drawText(T[t[i]], a[i], font=fonts[f[i]], size=size[i],
                       color=list(colors[i]), rotate=rot[i])
         sleep(0.4)
-        breakpt()
+        pf.script.breakpt()
         if i < n//2:
             undecorate(TA)
         TA = TB

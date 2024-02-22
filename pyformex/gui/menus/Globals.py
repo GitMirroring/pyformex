@@ -120,7 +120,7 @@ def create():
         if name in database:
             pf.warning(f"{name=} already exists!")
         else:
-            export({name: '__initial__'})
+            pf.PF.update({name: '__initial__'})
 
 
 def edit():
@@ -149,7 +149,7 @@ def rename_():
         res = askItems([('Name', oldname)], caption='Rename variable')
         if res:
             name = res['Name']
-            export({name: F})
+            pf.PF.update({name: F})
             database.forget()
             database.set(name)
 

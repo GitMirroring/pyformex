@@ -443,7 +443,7 @@ def selectImage(extra_items=[]):
     from pyformex.plugins.imagearray import resizeImage
 
     # some default values
-    filename = getcfg('datadir') / 'butterfly.png'
+    filename = pf.cfg['datadir'] / 'butterfly.png'
     w, h = 200, 200
     image = None  # the loaded image
     diag = None  # the image dialog
@@ -476,7 +476,7 @@ def selectImage(extra_items=[]):
 
         maxsiz = 40000.
         if w*h > maxsiz:
-            scale = sqrt(maxsiz/w/h)
+            scale = np.sqrt(maxsiz/w/h)
             w = int(w*scale)
             h = int(h*scale)
         return w, h

@@ -176,7 +176,7 @@ def charCurves(fontfile, character):
     l = charContours(fontfile, character)
     c = [contourCurve(li) for li in l]
     fontname = utils.projectName(fontfile)
-    export({'%s-%s'%(fontname, character): c})
+    pf.PF.update({'%s-%s'%(fontname, character): c})
     return c
 
 

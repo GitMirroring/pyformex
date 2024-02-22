@@ -123,7 +123,7 @@ def createSpiralCurve(turns, nseg):
         'linear (Archimedes)':        lambda x: a + b*x,
         'quadratic':                  lambda x: a + b*x + c*x*x,
         'exponential (equi-angular)': lambda x: a + b * np.exp(c*x),
-#        'custom' :                    lambda x: a + b * sqrt(c*x),
+#        'custom' :                    lambda x: a + b * np.sqrt(c*x),
     }
     rf = rfunc_defs[rfunc]
     if spiral3d:
@@ -131,7 +131,7 @@ def createSpiralCurve(turns, nseg):
     else:
         zf = lambda x: 0.0
 
-    X = simple.grid1(nseg+1).scale(turns*2*pi/nseg)
+    X = simple.grid1(nseg+1).scale(turns*2*np.pi/nseg)
     Y = X.spiral((1,0,2), rfunc=rf, zfunc=zf, angle_spec=at.RAD)
     return PolyLine(Y)
 

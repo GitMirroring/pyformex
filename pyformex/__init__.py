@@ -50,9 +50,8 @@ the original author. It is distributed under the GNU General Public License
 version 3 or later.
 """
 import sys
-import os
 
-from .startup import *
+from .startup import *  # noqa: F403
 from .path import Path
 
 # Placeholder for excutable, if pyformex: filled in by startup.py
@@ -90,7 +89,7 @@ console = None  # alternate Python console
 PF = {}  # explicitely exported globals
 GS = None  # only set in gui mode
 
-from .debug import *
+from .debug import *  # noqa: F403, E402
 
 ####################################################################
 ##  Configuration ##
@@ -106,12 +105,12 @@ prefcfg = None  # the preferenced configuration
 refcfg = None  # the reference configuration
 preffile = None  # the file where the preferenced configuration will be saved
 
-from . import software
-from .software import Module, External
+from .software import Module, External  # noqa: E402, F401
 
 
 def publicKeys(skip='_'):
     return sorted([k for k in globals().keys() if not k.startswith(skip)])
+
 
 if __debug__:
     print("pyFormex global definitions:", publicKeys('__'))
@@ -119,14 +118,10 @@ if __debug__:
 
 
 # Import the remaining pyFormex core functionality
+# from .script import *
+# from .core import *
 
-#from .script import *
-#from .core import *
-
-
-
-
-from .main import run, onExit
+from .main import run, onExit  # noqa: E402, F401
 
 
 # Remove symbols that were imported for local use

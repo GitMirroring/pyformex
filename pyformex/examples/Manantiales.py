@@ -178,7 +178,7 @@ def run():
         return
 
     # Save data for next execution
-    export({'_Manantiales_data': res})
+    pf.PF.update({'_Manantiales_data': res})
     do_manant(**res)
 
 

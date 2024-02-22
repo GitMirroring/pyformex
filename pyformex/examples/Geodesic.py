@@ -53,7 +53,7 @@ def run():
     n = res['n']
     f = res['f']
 
-    v=0.5*sqrt(3.)
+    v=0.5*np.sqrt(3.)
     a = Formex([[[0, 0], [1, 0], [0.5, v]]], 1)
     aa = Formex([[[1, 0], [1.5, v], [0.5, v]]], 2)
     draw(a+aa)
@@ -69,7 +69,7 @@ def run():
     draw(e)
     sleep(1)
 
-    g = e.mapd(2, lambda d: f*sqrt((m+1)**2-d**2), e.center(), [0, 1])
+    g = e.mapd(2, lambda d: f*np.sqrt((m+1)**2-d**2), e.center(), [0, 1])
     clear()
     draw(g)
 

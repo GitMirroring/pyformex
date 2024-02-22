@@ -64,7 +64,7 @@ def show3ds(fn):
     name = fn.stem
     geom = import3ds(fn)
     draw(geom)
-    export({name: geom})
+    pf.PF.update({name: geom})
 
 
 def show3dzip(fn):

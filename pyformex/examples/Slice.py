@@ -66,7 +66,7 @@ def run():
     lights(True)
     transparent(False)
     setView('horse', [20, 20, 0])
-    S = TriSurface.read(getcfg('datadir') / 'horse.off')
+    S = TriSurface.read(pf.cfg['datadir'] / 'horse.off')
     bb = S.bbox()
 
     t = -0.3
