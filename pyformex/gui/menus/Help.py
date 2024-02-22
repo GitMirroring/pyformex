@@ -212,7 +212,7 @@ def about():
 
 A tool for generating, manipulating and transforming 3D geometrical models by sequences of mathematical operations.
 
-{pf.Copyright}
+{pf._copyright}
 
 Distributed under the GNU GPL version 3 or later
 """)  # noqa: E501

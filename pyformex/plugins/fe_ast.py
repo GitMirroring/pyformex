@@ -152,7 +152,7 @@ def fmtHeadingMesh(text=''):
 Code Aster mail file created by %s (%s)
 %s
 FINSF
-""" % (pf.Version(), pf.startup.URL, text)
+""" % (pf.Version(), pf._url, text)
     return out
 
 
@@ -161,7 +161,7 @@ def fmtHeadingComm(text=''):
     out = """#
 # Code Aster command file created by %s (%s)
 # %s
-""" % (pf.Version(), pf.startup.URL, text)
+""" % (pf.Version(), pf._url, text)
     return out
 
 

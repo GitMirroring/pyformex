@@ -31,23 +31,17 @@ This module contains functionality needed during pyFormex startup.
 """
 import sys
 import os
-import datetime
 import importlib.machinery
 
-from .path import Path
+import pyformex as pf
 
-_start_time = datetime.datetime.now()
-
-__all__ = ['_start_time', '__version__', 'Version', 'fullVersion',
+__all__ = ['Version', 'fullVersion',
            'FatalError', 'RequirementsError', 'ImplementationError',
            'pyformexdir', '_installtype',
            ]
 
-__version__ = "4.0.dev0"
-__revision__ = __version__
+__revision__ = pf.__version__
 __branch__ = "master"
-Copyright = 'Copyright (C) 2004-2024 Benedict Verhegghe'
-URL = 'http://pyformex.org'
 
 # Intended Python and NumPy versions
 # We support 3.8+ only, because we use self documenting f-strings
@@ -59,12 +53,12 @@ messages = []
 
 def Version():
     """Return a string with the pyFormex name and version"""
-    return f"pyFormex {__version__}"
+    return f"pyFormex {pf.__version__}"
 
 
 def fullVersion():
     """Return a string with the pyFormex name, version and revision"""
-    if __revision__ == __version__:
+    if __revision__ == pf.__version__:
         return Version()
     else:
         return f"{Version()} ({__revision__}) DEVELOPMENT VERSION"
@@ -229,7 +223,7 @@ def detect_installtype():
     #           deactivated.
     #
     installtype = 'R'
-    pyformexdir = Path(__file__).parent
+    pyformexdir = pf.Path(__file__).parent
     if (pyformexdir.parent / '.git').exists():
         installtype = 'G'
         clean_source(pyformexdir)

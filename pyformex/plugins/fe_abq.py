@@ -435,7 +435,7 @@ def fmtWatermark():
 
     """
     return f"""\
-** Abaqus input file created by {pf.Version()} ({pf.startup.URL})
+** Abaqus input file created by {pf.Version()} ({pf._url})
 ** {pf.fullVersion()}
 """
 

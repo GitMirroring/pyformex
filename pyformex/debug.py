@@ -91,7 +91,7 @@ class DEBUG(Flag):
     (INFO, WARNING, CONFIG, DETECT, HELP, MEM, SCRIPT, GUI, MENU, DRAW,
      CANVAS, OPENGL, LIB, MOUSE, APPS, IMAGE, PICK, MISC, ABQ, WIDGET, PROJECT,
      WEBGL, MULTI, LEGACY, PLUGIN, UNICODE, FONT, PGF, VTK, DOCTEST,
-     ) = [2**i for i in range(30)]
+     ) = (2**i for i in range(30))
     ALL = -1
 
     @classmethod

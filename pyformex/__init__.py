@@ -49,10 +49,17 @@ pyFormex has been under development since 2004 and is still maintained by
 the original author. It is distributed under the GNU General Public License
 version 3 or later.
 """
+import datetime
+_start_time = datetime.datetime.now()
+del datetime
 import sys
 
-from .startup import *  # noqa: F403
+__version__ = "4.0.dev0"
+_copyright = 'Copyright (C) 2004-2024 Benedict Verhegghe'
+_url = 'http://pyformex.org'
+
 from .path import Path
+from .startup import *  # noqa: F403
 
 # Placeholder for excutable, if pyformex: filled in by startup.py
 _executable = Path(sys.executable)
@@ -89,12 +96,12 @@ console = None  # alternate Python console
 PF = {}  # explicitely exported globals
 GS = None  # only set in gui mode
 
-from .debug import *  # noqa: F403, E402
+from .debug import *  # noqa: F403
 
 ####################################################################
 ##  Configuration ##
 
-from .config import Config  # noqa: E402
+from .config import Config
 # Create a config instance
 cfg = Config({'pyformexdir': pyformexdir})
 # load the factory defaults
@@ -105,7 +112,7 @@ prefcfg = None  # the preferenced configuration
 refcfg = None  # the reference configuration
 preffile = None  # the file where the preferenced configuration will be saved
 
-from .software import Module, External  # noqa: E402, F401
+from .software import Module, External
 
 
 def publicKeys(skip='_'):
@@ -121,7 +128,7 @@ if __debug__:
 # from .script import *
 # from .core import *
 
-from .main import run, onExit  # noqa: E402, F401
+from .main import run, onExit
 
 
 # Remove symbols that were imported for local use
