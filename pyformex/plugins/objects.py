@@ -38,7 +38,6 @@ from pyformex import filewrite
 from pyformex.gui import draw as gs
 from pyformex.gui.draw import _I
 
-
 class Objects():
     """A selection of objects from the pyFormex Globals().
 
@@ -96,7 +95,7 @@ class Objects():
         if isinstance(names, str):
             names = [names]
         self.names = [s for s in names if isinstance(s, str)]
-        self._values = [gs.named(s) for s in self.names]
+        self._values = [pf.PF[s] for s in self.names]
 
 
     def append(self, name, value=None):
@@ -107,7 +106,7 @@ class Objects():
         """
         self.names.append(name)
         if value is None:
-            value = gs.named(name)
+            value = pf.PF[name]
         else:
             pf.PF.update({name: value})
         self._values.append(value)
@@ -133,7 +132,7 @@ class Objects():
             return
         if isinstance(allowed, type):
             allowed = (allowed,)
-        oknames = [n for n in self.names if isinstance(gs.named(n), allowed)]
+        oknames = [n for n in self.names if isinstance(pf.PF[n], allowed)]
         if len(oknames) < len(self.names):
             print(f"Current selection is narrowed to: {oknames}")
         self.set(oknames)
@@ -152,7 +151,7 @@ class Objects():
         """
         if allowed is None:
             allowed = self.clas
-        return gs.listAll(clas=allowed, like=self.like, filtr=self.filter)
+        return pf.PF.contents(clas=allowed, like=self.like, filtr=self.filter)
 
 
     def selectAll(self):
@@ -165,7 +164,7 @@ class Objects():
         If copy==True, the values are copied, so that the variables' current
         values can be changed inplace without affecting the remembered values.
         """
-        self._values = [gs.named(n) for n in self.names]
+        self._values = [pf.PF[n] for n in self.names]
         if copy:
             self._values = [deepcopy(n) for n in self._values]
 
@@ -179,12 +178,12 @@ class Objects():
         be changed inplace!
         """
         self.remember()
-        gs.export2(self.names, newvalues)
+        pf.PF.update2(self.names, newvalues)
 
 
     def undoChanges(self):
         """Undo the last changes of the values."""
-        gs.export2(self.names, self._values)
+        pf.PF.update2(self.names, self._values)
 
 
     def check(self, *, allowed=None, single=False, warn=True):
@@ -256,7 +255,7 @@ class Objects():
 
     def values(self):
         """Return the values of the currently selected objects."""
-        return [gs.named(n) for n in self.names]
+        return [pf.PF[n] for n in self.names]
 
 
     def odict(self):
@@ -312,20 +311,20 @@ class Objects():
         but returns the object instead of its name.
         """
         if self.ask(single=True):
-            return gs.named(self.names[0])
+            return pf.PF[self.names[0]]
         else:
             return None
 
 
     def forget(self):
         """Remove the selection from the globals."""
-        gs.forget(self.names)
+        pf.PF.forget(self.names)
         self.clear()
 
 
     def keep(self):
         """Remove everything except the selection from the globals."""
-        gs.forget([n for n in self.listAll() if n not in self.names])
+        pf.PF.forget([n for n in self.listAll() if n not in self.names])
 
 
     def writeToFile(self, filename):

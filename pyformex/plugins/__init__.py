@@ -35,7 +35,6 @@ import importlib
 
 import pyformex as pf
 
-
 class PluginMenu():
     """A registered reloadable plugin menu.
 

@@ -123,7 +123,7 @@ def importDxfText(text=None):
 
 def pickParts(filter=None):
     """Interactively pick a list of parts"""
-    parts = named('_dxf_sel_')
+    parts = pf.PF['_dxf_sel_']
     if not parts:
         return
     selection = pick('actor', filter=filter)
@@ -140,7 +140,7 @@ def pickParts(filter=None):
 def pickSelection():
     """Replace the parts by the picked selection"""
     from pyformex import olist
-    parts = named('_dxf_sel_')
+    parts = pf.PF['_dxf_sel_']
     if not parts:
         return
     while True:
@@ -156,7 +156,7 @@ def pickSelection():
 def printSelection():
     """Print the picked selection"""
     from pyformex import olist
-    parts = named('_dxf_sel_')
+    parts = pf.PF['_dxf_sel_']
     if not parts:
         return
     drawParts()
@@ -180,7 +180,7 @@ def renumberDxf():
 
     Part numbers are stored in the prop attribute.
     """
-    parts = named('_dxf_sel_')
+    parts = pf.PF['_dxf_sel_']
     if parts:
         for i, p in enumerate(parts):
             p.setProp(i)
@@ -189,7 +189,7 @@ def renumberDxf():
 
 def exportDxfText():
     """Export the parts as a .dxftext file"""
-    parts = named('_dxf_sel_')
+    parts = pf.PF['_dxf_sel_']
     if parts:
         cur = pf.cfg['workdir']
         fn = askFilename(cur, filter='dxftext')
@@ -204,7 +204,7 @@ def exportDxf():
     Currently, pyFormex exports only Lines in .dxf format.
     Thus all parts will be approximated by Lines first.
     """
-    parts = named('_dxf_sel_')
+    parts = pf.PF['_dxf_sel_']
     if parts:
         cur = pf.cfg['workdir']
         fn = askFilename(cur, filter='dxf')
@@ -214,7 +214,7 @@ def exportDxf():
 
 ## def exportLines():
 ##     """Export the lines as a .dxf file."""
-##     F = named("_lines_")
+##     F = pf.PF["_lines_"]
 ##     if F:
 ##         cur = pf.cfg['workdir']
 ##         fn = askFilename(cur,filter='dxf')
@@ -249,7 +249,7 @@ def editLine(p):
 
 def editParts():
     """Edit the picked selection"""
-    parts = named('_dxf_sel_')
+    parts = pf.PF['_dxf_sel_']
     if not parts:
         return
     drawParts()
@@ -269,7 +269,7 @@ def editParts():
 
 def splitArcs():
     """Split the picked Arcs"""
-    parts = named('_dxf_sel_')
+    parts = pf.PF['_dxf_sel_']
     if not parts:
         return
     while True:
@@ -299,7 +299,7 @@ def splitArcs():
 
 def splitLines():
     """Split the picked Lines"""
-    parts = named('_dxf_sel_')
+    parts = pf.PF['_dxf_sel_']
     if not parts:
         return
     while True:
@@ -342,7 +342,7 @@ def convertToFormex():
     The parameters chordal and arcdiv used to set the precision of the
     Arc approximation are asked from the user..
     """
-    parts = named('_dxf_sel_')
+    parts = pf.PF['_dxf_sel_']
     if not parts:
         return
     res = askItems(
@@ -403,7 +403,7 @@ def toggleBif():
 
 def drawParts(zoom=True, showpoints=None, shownumbers=None, showbif=None):
     """Draw parts"""
-    parts = named('_dxf_sel_')
+    parts = pf.PF['_dxf_sel_']
     if not parts:
         return
     if showpoints is None:
@@ -424,7 +424,7 @@ def drawParts(zoom=True, showpoints=None, shownumbers=None, showbif=None):
         draw(endpoints)
         drawNumbers(endpoints)
     if showbif and 'bifurc' in pf.PF:
-        bif = named('bifurc')
+        bif = pf.PF['bifurc']
         print(bif)
         for b in bif:
             for i in b:
@@ -434,7 +434,7 @@ def drawParts(zoom=True, showpoints=None, shownumbers=None, showbif=None):
 
 def drawDxf():
     """Draw the imported dxf model"""
-    dxf_parts = named('_dxf_import_')
+    dxf_parts = pf.PF['_dxf_import_']
     if dxf_parts:
         draw(dxf_parts, color='black', nolight=True)
 

@@ -55,6 +55,7 @@ _slice_data_name = _name_ + '_slice_data'
 _draw_options_name = _name_ + '_draw_options'
 
 _surface = None
+named = pf.PF.named
 
 
 ##################### Functions ####################################

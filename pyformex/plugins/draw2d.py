@@ -260,8 +260,8 @@ def objectName(actor):
         print("OBJECT", type(obj))
         for name in pf.PF:
             print(name)
-            print(named(name))
-            if named(name) is obj:
+            print(pf.PF[name])
+            if pf.PF[name] is obj:
                 return name
     return None
 

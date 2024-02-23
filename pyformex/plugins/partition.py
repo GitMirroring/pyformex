@@ -100,7 +100,7 @@ def splitProp(G, name):
     split = G.splitProp(compact=True)
     if split:
         names = ['%s-%s' % (name, i) for i in np.unique(G.prop)]
-        ps.export2(names, split)
+        pf.PF.update2(names, split)
         return dict(zip(names, split))
 
 

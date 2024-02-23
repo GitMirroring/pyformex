@@ -130,9 +130,24 @@ if __debug__:
 
 from .main import run, onExit
 
-
 # Remove symbols that were imported for local use
 del Config
 
+
+##################################################
+## Protect the pyformex module attributes
+############################################
+import types
+class Globals(types.ModuleType):
+    def __setattr__(module, name, value):
+        if __debug__:
+            print(f"Setting global {name} ({type(value).__name__})")
+        if name == 'PF':
+            from .project import Project
+            if not isinstance(value, Project):
+                raise ValueError("PF should be a Project")
+        globals()[name] = value
+
+sys.modules[__name__].__class__ = Globals
 
 # End

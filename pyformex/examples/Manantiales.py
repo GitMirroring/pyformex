@@ -29,14 +29,13 @@
 A building with a scallop dome roof, inspired by the shape of
 Los Manantiales by Felix Candela.
 """
-
-
 _level = 'normal'
 _topics = ['geometry', 'surface', 'domes']
 _techniques = ['dialog', 'color', 'boolean']
 
 from pyformex.gui.draw import *
 
+_name = 'Manantiales'
 clear()
 view('front')
 from pyformex import simple
@@ -155,30 +154,23 @@ def run():
         nmod = 8,
         mmod = 8,
         )
-    print(defaults)
-    try:
-        defaults.update(named('_Manantiales_data'))
-    except Exception:
-        pass
-    print(defaults)
 
     nmod = 8      # number of modules in radial direction
     mmod = 8      # number of modules over 1 arcade in tangential direction
 
-    res = askItems([
-        _I('narcs', text='Number of arcades (>=6)'),
-        _I('radius', text='Maximal radius of the dome'),
-        _I('ypowr', text='Power of the elevation curves (1=sharp, 2=smooth)'),
-        _I('celev', text='Elevation at center of dome'),
-        _I('relev', text='Maximum elevation along circumference'),
-        _I('nmod', text='Number of modules in radial direction'),
-        _I('mmod', text='Number of modules over 1 arcade in tangential direction'),
-        ], store=defaults)
+    res = askItems(caption=_name, store=_name+'_data', items=[
+        _I('narcs', 8, text='Number of arcades (>=6)'),
+        _I('radius', 16.0, text='Maximal radius of the dome'),
+        _I('ypowr', 2.0, text='Power of the elevation curves (1=sharp, 2=smooth)'),
+        _I('celev', 5.0, text='Elevation at center of dome'),
+        _I('relev', 8.0, text='Maximum elevation along circumference'),
+        _I('nmod', 8, text='Number of modules in radial direction'),
+        _I('mmod', 8, text='Number of modules over 1 arcade in tangential direction'),
+        ])
     if not res:
         return
 
     # Save data for next execution
-    pf.PF.update({'_Manantiales_data': res})
     do_manant(**res)
 
 

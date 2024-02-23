@@ -34,7 +34,7 @@ import importlib
 
 import pyformex as pf
 from pyformex import Path
-from pyformex import utils
+#from pyformex import utils
 
 from pyformex.track import TrackedDict
 
@@ -222,12 +222,13 @@ class Project(TrackedDict):
     >>> P.update(d)
     >>> print(P)
     Project name: None
-      access: wr    mode: b     gzip: 5
+      access: wr, mode: b, gzip: 5
       signature: pyFormex ...
       contents: ['a', 'b', 'c', 'd', 'e']
     >>> print(repr(P))
     {'a': 1, 'b': 2, 'c': 3, 'd': [1, 2, 3], 'e': ...}
-    >>> with utils.TempFile() as tmp:
+    >>> from .utils import TempFile
+    >>> with TempFile() as tmp:
     ...     P.save(filename=tmp.path, quiet=True)
     ...     P.clear()
     ...     print(repr(P))
@@ -270,19 +271,154 @@ class Project(TrackedDict):
             print("Initial hits =", self.hits)
 
 
+    # def __repr__(self):
+    #     return "Project(data=" + dict.__repr__(self) + ")"
+
+
     def __str__(self):
-        return f"""\
-Project name: {self.filename}
-  access: {self.access}    mode: {self.mode}     gzip: {self.gzip}
-  signature: {self.signature}
-  contents: {self.contents()}
-"""
-
-    def contents(self):
-        return sorted(self.keys())
+        return (f"Project name: {self.filename}\n"
+                f"  access: {self.access}, mode: {self.mode}, gzip: {self.gzip}\n"
+                f"  signature: {self.signature}\n"
+                f"  contents: {self.contents()}\n"
+                )
 
 
-    def header_data(self):
+    def contents(self, *, clas=None, like=None, filtr=None, sort=False):
+        """Return a name list of objects that match the given criteria.
+
+        Parameters
+        ----------
+        clas: class | list of classes
+            If provided, only instances of these class(es) will be returned.
+        like: str
+            If provided, only object names starting with this string
+            will be returned.
+        filtr: func
+            A function taking an object name as parameter and returning True
+            or False. If specified, only object names returning True will be
+            returned.
+        sort: bool
+            If True, the returned list will be sorted.
+
+        Returns
+        -------
+        list
+            The list of keys matching the criteria.
+
+        Examples
+        --------
+        >>> from pyformex.core import Mesh, TriSurface
+        >>> M = Mesh()
+        >>> M1 = Mesh(eltype='tri3')
+        >>> S = M1.toSurface()
+        >>> F = S.toFormex()
+        >>> P = Project(data={'Mint':2, 'M':M, 'S':S, 'F':F, 'M1':M1})
+        >>> P.contents()
+        ['Mint', 'M', 'S', 'F', 'M1']
+        >>> P.contents(clas=Mesh)
+        ['M', 'S', 'M1']
+        >>> P.contents(clas=Mesh, filtr=lambda o: isinstance(P[o], TriSurface))
+        ['S']
+        >>> P.contents(like='M')
+        ['Mint', 'M', 'M1']
+        """
+        # TODO: these could be iterators instead of lists
+        #       can/should we return an iterator instead? and call it keys
+        #       and then let contents return list(keys())
+        names = list(self.keys())
+        if clas is not None:
+            names = [n for n in names if isinstance(self[n], clas)]
+        if like is not None:
+            names = [n for n in names if n.startswith(like)]
+        if filtr is not None:
+            names = [n for n in names if filtr(n)]
+        if sort:
+            names = sorted(names)
+        return names
+
+
+    def rename(self, oldname, newname):
+        """Rename an object.
+
+        Parameters
+        ----------
+        oldname: str
+            The old name of the object. A KeyError is raised if it is not in
+            the Project.
+        newname: str
+            The new name for the object self[newname]. A ValueError is raised
+            if the name already exists.
+
+        Examples
+        --------
+        >>> P = Project(data={'a':0, 'b':1})
+        >>> P.rename('b', 'c')
+        >>> P
+        {'a': 0, 'c': 1}
+        >>> P.rename('b', 'd')
+        Traceback (most recent call last):
+        ...
+        KeyError: "The project does not have an item named 'b'"
+        >>> P.rename('c', 'a')
+        Traceback (most recent call last):
+        ...
+        ValueError: The name 'a' already exists in the Project
+        """
+        if newname in self:
+            raise ValueError(
+                f"The name '{newname}' already exists in the Project")
+        self[newname] = self[oldname]
+        del self[oldname]
+
+
+    def forget(self, *names):
+        """Silently remove named objects from the Project.
+
+        Parameters
+        ----------
+        *names: str
+            One or more names of object to be removed from the project.
+            Removal is silent: non-existing names are silently skipped.
+
+        Examples
+        --------
+        >>> P = Project(data={'a':0, 'b':1})
+        >>> P.forget('b', 'c')
+        >>> P
+        {'a': 0}
+        """
+        for name in names:
+            if name in self:
+                del self[name]
+
+
+    def update2(self, names, values):
+        """Update the Project from a list of names and a list of values
+
+        Parameters
+        ----------
+        names: list of str
+            A list of names to use as keys.
+        values: list of objects
+            A list of objects to store in the project under the provided
+            **names**.
+
+        Notes
+        -----
+        This is syntactical sugar for ``self.update(zip(names, values))``.
+        If the lists have different lengths, the shorter one is used.
+
+        Examples
+        --------
+        >>> P = Project(data={'a':0})
+        >>> P.update2(('b', 'c'), (1, 2))
+        >>> P
+        {'a': 0, 'b': 1, 'c': 2}
+        """
+        self.update(zip(names, values))
+
+
+    def _header_data(self):
         """Construct the data to be saved in the header."""
         store_attr = ['signature', 'gzip', 'mode', 'autofile', '_autoscript_']
         store_vals = [getattr(self, k, None) for k in store_attr]
@@ -310,7 +446,7 @@ Project name: {self.filename}
 
         with self.filename.open('w'+self.mode) as f:
             # write header
-            header = f"{self.header_data()}\n".encode('utf-8')
+            header = f"{self._header_data()}\n".encode('utf-8')
             f.write(header)
             f.flush()
             if self.gzip:
@@ -436,6 +572,7 @@ able to read it back.
         back in uncompressed format. This allows to make conversions
         of the data inside.
         """
+        import utils
         if self.filename is None:
             return
         if verbose:
@@ -453,7 +590,7 @@ able to read it back.
             if self.gzip:
                 fn = self.filename.replace('.pyf', '_uncompressed.pyf')
                 fu = open(fn, 'w'+self.mode)
-                h = self.header_data()
+                h = self._header_data()
                 h['gzip'] = 0
                 fu.write(f"{h}\n")
                 while True:
@@ -475,5 +612,16 @@ able to read it back.
         if self.filename:
             Path(self.filename).remove()
 
+
+    def __getitem__(self, key):
+        """Return the named item."""
+        try:
+            return super().__getitem__(key)
+        except KeyError:
+            raise KeyError(f"The project does not have an item named '{key}'")
+
+
+    # ease conversion of named() function
+    named = __getitem__
 
 # End

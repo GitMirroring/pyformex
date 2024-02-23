@@ -55,7 +55,7 @@ def fixNormals(method):
     SL = selection.check()
     if SL:
         SL = [S.fixNormals(method=method) for S in SL]
-        export2(selection.names, SL)
+        pf.PF.update2(selection.names, SL)
         selection.draw()
 
 
@@ -64,7 +64,7 @@ def reverseNormals():
     SL = selection.check()
     if SL:
         SL = [S.reverse() for S in SL]
-        export2(selection.names, SL)
+        pf.PF.update2(selection.names, SL)
         selection.draw()
 
 
@@ -73,7 +73,7 @@ def removeNonManifold():
     SL = selection.check()
     if SL:
         SL = [S.removeNonManifold() for S in SL]
-        export2(selection.names, SL)
+        pf.PF.update2(selection.names, SL)
         selection.draw()
 
 
@@ -116,7 +116,7 @@ def showBorder():
             pf.PF.update({'border': coloredB})
         else:
             warning("The surface %s does not have a border" % selection[0])
-            forget('border')
+            pf.PF.forget('border')
     return S
 
 
@@ -124,8 +124,8 @@ def fillBorders():
     _data_ = _name_+'fillBorders_data'
     S = showBorder()
     try:
-        B = named('border')
-    except Exception:
+        B = pf.PF['border']
+    except KeyError:
         return
     print("Got Border")
     clear()
@@ -148,7 +148,7 @@ def fillBorders():
             fills = [fillBorder(b, method=res['Filling method']).setProp(i+1) for i, b in enumerate(B)]
             if res['merge']:
                 name = selection.names[0]
-                S = named(name)
+                S = pf.PF[name]
                 for f in fills:
                     S += f
                 pf.PF.update({name: S})
@@ -518,7 +518,7 @@ def cutSelectionByPlanes():
     if not S:
         return
 
-    planes = listAll(clas=Plane)
+    planes = pf.PF.contents(clas=Plane)
     if len(planes) == 0:
         warning("You have to define some planes first.")
         return
@@ -535,7 +535,7 @@ def cutSelectionByPlanes():
                choices=['positive', 'negative', 'both']),
         ], caption = 'Cutting parameters')
         if res2:
-            planes = [named(r) for r in res1]
+            planes = [pf.PF[r] for r in res1]
             p = [plane.P for plane in planes]
             n = [plane.n for plane in planes]
             atol = res2['Tolerance']
@@ -863,7 +863,7 @@ def boolean():
     '-' : difference,
     '*' : interesection
     """
-    surfs = listAll(clas=TriSurface)
+    surfs = pf.PF.contents(clas=TriSurface)
     if len(surfs) == 0:
         warning("You currently have no exported surfaces!")
         return
@@ -888,7 +888,7 @@ def boolean():
 
 def intersection():
     """Intersection curve of two surfaces."""
-    surfs = listAll(clas=TriSurface)
+    surfs = pf.PF.contents(clas=TriSurface)
     if len(surfs) == 0:
         warning("You currently have no exported surfaces!")
         return
@@ -928,7 +928,7 @@ def remesh():
         return
 
     name = selection.names[0]
-    S = named(name)
+    S = pf.PF[name]
 
     # ask parameters
     _name = 'Remesh parameters'
@@ -1049,7 +1049,7 @@ def tri2quad_auto(suffix='_quad4'):
         return
 
     names = selection.names
-    objects = [named(n) for n in names]
+    objects = [pf.PF[n] for n in names]
     if suffix:
         names = [n + suffix for n in names]
 

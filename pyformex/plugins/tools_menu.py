@@ -112,9 +112,9 @@ def labelPoints2DDialog(default='point'):
     Labels from the Tools menu. This function is usually be called from the
     Tools->Query 2D menu.
     """
-    print(f"{default=}")
+    # print(f"{default=}")
     _name = "Label Points 2D"
-    surfaces = ['_merged_'] + gs.listAll(clas=TriSurface)
+    surfaces = ['_merged_'] + pf.PF.contents(clas=TriSurface)
     dia = Dialog(caption=_name, store=_name+'_ data', items=[
         _I('query', default, choices=['point', 'coords', 'dist', 'angle'],
            itemtype='radio'),

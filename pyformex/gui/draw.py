@@ -1369,7 +1369,7 @@ def flatten(objects, recurse=True):
     r = []
     for i in objects:
         if isinstance(i, str):
-            i = named(i)
+            i = pf.PF[i]
         if isinstance(i, list):
             if recurse:
                 r.extend(flatten(i, True))

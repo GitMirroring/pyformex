@@ -546,6 +546,11 @@ def deprecated_by(replace=None, *, uplevel=0):
     return decorator
 
 
+def reset_funcs():
+    pf.print = print
+    pf.warning = warnings.warn
+    pf.error = warnings.warn
+
 ##########################################################################
 ## Running external commands ##
 ###############################

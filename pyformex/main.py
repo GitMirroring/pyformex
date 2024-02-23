@@ -508,7 +508,8 @@ def run(args=[]):  # noqa: C901
 
     args = pf.options.args
     # check if we have batch tasks (inline script or script file)
-    batch = pf.options.script or (len(args)>0 and utils.is_script(args[0]))
+    batch = (pf.options.script is not None or
+             (len(args)>0 and utils.is_script(args[0])))
     if pf.options.gui is None:
         # set nogui if batch, else gui
         pf.options.gui = not batch
@@ -592,15 +593,6 @@ def run(args=[]):  # noqa: C901
         # if we have a gui, go into gui interactive mode
         if pf.GUI:
             res = pf.GUI.run()
-            del pf.GUI
-            del pf.app
-            pf.GUI = pf.app = None
-            # TODO: this should be moved to onExit functions
-            # Save the preferences that have changed
-            # if pf.debugon(pf.DEBUG.INFO):
-            #     print("Saving preferences")
-            # if not savePreferences():
-            #     print("!!! Preferences could not be saved !!!")
 
     if pf.options.interactive:
         # Go into console interactive mode

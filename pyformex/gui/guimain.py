@@ -1500,6 +1500,7 @@ You should seriously consider to bail out now!!!
     pf.print = draw.printc
     pf.warning = utils.warning
     pf.error = utils.error
+    pf.GUI.onExit(utils.reset_funcs)
 
 
     # setup the canvas

@@ -111,96 +111,6 @@ def Globals():
     return g
 
 
-def forget(names):
-    """Remove the global variables specified in list."""
-    g = pf.PF
-    for name in names:
-        if name in g:
-            del g[name]
-
-
-def forgetAll():
-    """Delete all the global variables."""
-    pf.PF = {}
-
-
-def rename(oldnames, newnames):
-    """Rename the global variables in oldnames to newnames."""
-    g = pf.PF
-    for oldname, newname in zip(oldnames, newnames):
-        if oldname in g:
-            g[newname] = g[oldname]
-            del g[oldname]
-
-
-def listAll(clas=None, like=None, filtr=None, dic=None, sort=False):
-    """Return a name list of objects that match the given criteria.
-
-    Parameters
-    ----------
-    clas: class | list of classes
-        If provided, only instances of these class(es) will be returned.
-    like: str
-        If provided, only object names starting with this string
-        will be returned.
-    filtr: func
-        A function taking an object name as parameter and returning True
-        or False. If specified, only object names returning True will be
-        returned.
-    dic: mapping
-        A dictionary with strings as keys. Objects from this dict will
-        be returned. The default is the pyFormex global dict: pf.PF.
-    sort: bool
-        If True, the returned list will be sorted.
-
-    Returns
-    -------
-    list
-        A list of keys from ``dic`` matching the criteria.
-
-    Examples
-    --------
-    >>> from pyformex.core import Mesh, TriSurface
-    >>> pf.PF.clear()
-    >>> M = Mesh()
-    >>> M1 = Mesh(eltype='tri3')
-    >>> S = M1.toSurface()
-    >>> F = S.toFormex()
-    >>> export({'Mint':2, 'M':M, 'S':S, 'F':F, 'M1':M1})
-    >>> listAll()
-    ['Mint', 'M', 'S', 'F', 'M1']
-    >>> listAll(clas=Mesh)
-    ['M', 'S', 'M1']
-    >>> listAll(clas=Mesh, filtr=lambda o: isinstance(pf.PF[o], TriSurface))
-    ['S']
-    >>> listAll(like='M')
-    ['Mint', 'M', 'M1']
-    """
-    if dic is None:
-        dic = pf.PF
-
-    names = list(dic.keys())
-    if clas is not None:
-        names = [n for n in names if isinstance(dic[n], clas)]
-    if like is not None:
-        names = [n for n in names if n.startswith(like)]
-    if filtr is not None:
-        names = [n for n in names if filtr(n)]
-    if sort:
-        names = sorted(names)
-    # TODO: can/should we return an iterator instead?
-    return names
-
-
-def named(name):
-    """Returns the global object named name."""
-    if name in pf.PF:
-        dic = pf.PF
-    else:
-        raise NameError(f"Name {name} is not in pyformex.PF")
-    return dic[name]
-
-
 #################### Interacting with the user ###############################
 
 def ask(question, choices=None, default=''):
@@ -639,7 +549,7 @@ def autoExport(g):
                 an.append(a)
             elif isinstance(a, type):
                 try:
-                    an.extend(listAll(clas=a, dic=g))
+                    an.extend(pf.PF.contents(clas=a, dic=g))
                 except Exception:
                     pass
         if an:
@@ -932,6 +842,42 @@ def startGui():
 #####################################################
 ## deprecated 2024-02-22
 
+@utils.deprecated_by('pf.PF.forget')
+def forget(names):
+    pf.PF.forget(*names)
+
+@utils.deprecated_by('pf.PF.clear')
+def forgetAll():
+    """Delete all the global variables."""
+    pf.PF.clear()
+
+@utils.deprecated_by('pf.PF.rename')
+def rename(oldnames, newnames):
+    for oldname, newname in zip(oldnames, newnames):
+        pf.PF.rename(oldname, newname)
+
+@utils.deprecated_by('pf.PF.contents or Project(data=dic).contents')
+def listAll(clas=None, like=None, filtr=None, dic=None, sort=False):
+    if dic is None:
+        dic = pf.PF
+    else:
+        dic = Project(data=dic)
+    return dic.contents(clas=clas, like=like, filtr=filtr, sort=sort)
+
+@utils.deprecated_by('pf.PF[] or pf.PF.get()')
+def named(name):
+    return pf.PF[name]
+
+@utils.deprecated_by('pf.PF.update')
+def export(dic):
+    """Export the variables in the given dictionary."""
+    pf.PF.update(dic)
+
+@utils.deprecated_by('pf.PF.update2')
+def export2(names, values):
+    """Update the project with a list of names and values."""
+    pf.PF.update(zip(names, values))
+
 @utils.deprecated_by('print(Path.cwd())')
 def pwdir():
     print(f"Current workdir is {Path.cwd()}")
@@ -943,17 +889,5 @@ def getcfg(name, default=None):
         return pf.cfg[name]
     except KeyError:
         return default
-
-@utils.deprecated_by('pf.PF.update')
-def export(dic):
-    """Export the variables in the given dictionary."""
-    pf.PF.update(dic)
-
-# Not yet deprecated, but changed implementation
-# TODO: make this a Project method? with other name!
-#@utils.deprecated_by('pf.PF.update(zip(names, values))')
-def export2(names, values):
-    """Update the project with a list of names and values."""
-    pf.PF.update(zip(names, values))
 
 #### End

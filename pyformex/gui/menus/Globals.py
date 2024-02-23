@@ -30,7 +30,7 @@
 Graphic Tools plugin menu for pyFormex.
 """
 import pyformex as pf
-from pyformex.script import listAll, export, forgetAll
+from pyformex.script import  export, forgetAll
 from pyformex.gui.draw import askItems, ack, _I
 from pyformex.formex import Formex
 
@@ -74,7 +74,7 @@ def _init_(all, draw):
 
 def printall():
     """Print all global variable names."""
-    print(listAll(sort=True))
+    print(pf.PF.contents(sort=True))
 
 
 def printval():
@@ -157,7 +157,7 @@ def rename_():
 def delete_all():
     printall()
     if ack("Are you sure you want to unrecoverably delete all global variables?"):
-        forgetAll()
+        pf.PF.clear()
 
 
 MenuData = ('Globals', [

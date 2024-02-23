@@ -272,6 +272,8 @@ def doctest_module(module):
         if pf.debugon(pf.DEBUG.DOCTEST):
             print("Running doctests on", mod)
         with numpy.printoptions(**printoptions):
+            from .project import Project
+            pf.PF = Project()
             return doctest.testmod(
                 mod, optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
 

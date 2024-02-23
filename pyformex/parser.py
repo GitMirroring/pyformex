@@ -133,8 +133,7 @@ Example: pyformex -v -- -v0 will pass -v to Python and -v0 to pyFormex.
         dest="interactive",
         default=False,
         help="Go into interactive mode after processing the command line "
-        "parameters. This is implied by the --gui option and defaults to "
-        "False with the --nogui option.",
+        "parameters (--nogui mode) or after shutting down the GUI.",
     )
     MO(
         "--uselib",

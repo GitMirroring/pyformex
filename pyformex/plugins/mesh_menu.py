@@ -51,7 +51,7 @@ def doOnSelectedMeshes(method):
         return
 
     meshes = [method(m) for m in meshes]
-    gs.export2(selection.names, meshes)
+    pf.PF.update2(selection.names, meshes)
     gs.clear()
     selection.draw()
 
@@ -100,7 +100,7 @@ def fuseMesh():
     print("Number of points before fusing: %s" % before)
     print("Number of points after fusing: %s" % after)
     names = ["%s_fused" % n for n in selection.names]
-    gs.export2(names, meshes)
+    pf.PF.update2(names, meshes)
     selection.set(names)
     gs.clear()
     selection.draw()
@@ -128,7 +128,7 @@ def smoothMesh():
         return
 
     meshes = [m.smooth(**res) for m in meshes]
-    export2(selection.names, meshes)
+    pf.PF.update2(selection.names, meshes)
     clear()
     selection.draw()
 
@@ -166,7 +166,7 @@ def subdivideMesh():
     elif eltype == 'quad4':
         ndiv = [res['nx'], res['ny']]
     meshes = [m.subdivide(*ndiv) for m in meshes]
-    gs.export2(selection.names, meshes)
+    pf.PF.update2(selection.names, meshes)
     gs.clear()
     selection.draw()
 
@@ -216,7 +216,7 @@ def convertMesh():
                 print("compacting meshes")
                 meshes = [m.compact() for m in meshes]
 
-            gs.export2(names, meshes)
+            pf.PF.update2(names, meshes)
             selection.set(names)
             gs.clear()
             selection.draw()
@@ -231,7 +231,7 @@ def renumberMesh(order='elems'):
         return
 
     meshes = [M.renumber(order) for M in meshes]
-    gs.export2(selection.names, meshes)
+    pf.PF.update2(selection.names, meshes)
     gs.clear()
     selection.draw()
 
@@ -260,7 +260,7 @@ def getBorderMesh():
 
     meshes = [M.getBorderMesh() for M in meshes]
     names = ["%s_border" % n for n in selection.names]
-    gs.export2(names, meshes)
+    pf.PF.update2(names, meshes)
     selection.set(names)
     gs.clear()
     selection.draw()

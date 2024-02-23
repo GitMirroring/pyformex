@@ -441,7 +441,7 @@ def animateScenes(scenes, count=1, sleeptime=None):
 ##         If a name is given, it is displayed on the status bar.
 ##         """
 ##         if isinstance(DB, str):
-##             DB = named(DB)
+##             DB = pf.PF[DB]
 ##         if isinstance(DB,FeResult):
 ##             self.DB = DB
 ##         else:
@@ -887,7 +887,7 @@ def open_dialog():
         )
     # Update the data items from saved values
     # try:
-    #     newdata = named('PostProcMenu_data')
+    #     newdata = pf.PF['PostProcMenu_data']
     # except Exception:
     #     newdata = {}
     #     pass

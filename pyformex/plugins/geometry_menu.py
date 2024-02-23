@@ -62,7 +62,7 @@ def printNames():
 def printInfo(info, allowed=None):
     """Print some info about an object"""
     for name in selection.names:
-        obj = named(name)
+        obj = pf.PF[name]
         s = f"* {name} ({obj.__class__.__name__})"
         if allowed is None or isinstance(obj, allowed):
             s += objectInfo(obj, info)
@@ -115,27 +115,27 @@ def annotation(name):
 @annotation('Object name')
 def draw_object_name(n):
     """Draw the name of an object at its center."""
-    return drawText(n, named(n).center())
+    return drawText(n, pf.PF[n].center())
 
 @annotation('Element numbers')
 def draw_elem_numbers(n):
     """Draw the numbers of an object's elements."""
-    return drawNumbers(named(n), color='red')
+    return drawNumbers(pf.PF[n], color='red')
 
 @annotation('Node marks')
 def draw_nodes(n):
     """Draw the nodes of an object."""
-    return draw(named(n).coords, nolight=True, wait=False)
+    return draw(pf.PF[n].coords, nolight=True, wait=False)
 
 @annotation('Node numbers')
 def draw_node_numbers(n):
     """Draw the numbers of an object's nodes."""
-    return drawNumbers(named(n).coords, color='black')
+    return drawNumbers(pf.PF[n].coords, color='black')
 
 @annotation('Edge numbers')
 def draw_edge_numbers(n):
     """Draw the edge numbers of an object."""
-    O = named(n)
+    O = pf.PF[n]
     if isinstance(O, Mesh):
         E = Formex(O.coords[O.edges])
         return drawNumbers(E, color='blue')
@@ -143,7 +143,7 @@ def draw_edge_numbers(n):
 @annotation('Free edges')
 def draw_free_edges(n):
     """Draw the feature edges of an object."""
-    O = named(n)
+    O = pf.PF[n]
     if isinstance(O, Mesh):
         return drawFreeEdges(O, color='red')
 
@@ -151,14 +151,14 @@ def draw_free_edges(n):
 def draw_bbox(n):
     """Draw the bbox of an object."""
     from pyformex.gui.draw import drawBbox
-    return drawBbox(named(n))
+    return drawBbox(pf.PF[n])
 
 @annotation('Convex hull')
 def draw_convex_hull(n):
     """Draw the convex hull of a Geometry.
 
     """
-    pf.PF['_convex_hull_'] = H = named(n).convexHull()
+    pf.PF['_convex_hull_'] = H = pf.PF[n].convexHull()
     draw(H, color='red')
 
 @annotation('Convex hull 2D')
@@ -166,7 +166,7 @@ def draw_convex_hull2D(n):
     """Draw the 2D convex hulls of a Geometry.
 
     """
-    pf.PF['_convex_hull_2D'] = H = [named(n).convexHull(i) for i in range(3)]
+    pf.PF['_convex_hull_2D'] = H = [pf.PF[n].convexHull(i) for i in range(3)]
     draw(H, color='green')
 
 ####### TriSurface annotation functions ########
@@ -174,7 +174,7 @@ def draw_convex_hull2D(n):
 @annotation('Surface Normals')
 def draw_normals(n, avg=False):
     """Draw the surface normals at centers or averaged normals at the nodes."""
-    S = named(n)
+    S = pf.PF[n]
     if not isinstance(S, TriSurface):
         return
     if avg:
@@ -377,7 +377,7 @@ def importModel(*filenames):
             pf.PF.update({modelname: d})
             M = fileread.extractMeshes(d)
             names = ["%s-%d"%(modelname, i) for i in range(len(M))]
-            export2(names, M)
+            pf.PF.update2(names, M)
 
 
 def readInp(fn=None):
@@ -571,8 +571,8 @@ def toFormex(suffix=''):
     if suffix:
         names = [n + suffix for n in names]
 
-    values = [named(n).toFormex() for n in names]
-    export2(names, values)
+    values = [pf.PF[n].toFormex() for n in names]
+    pf.PF.update2(names, values)
 
     clear()
     selection.draw()
@@ -592,7 +592,7 @@ def toMesh(suffix=''):
         return
 
     names = selection.names
-    objects = [named(n) for n in names]
+    objects = [pf.PF[n] for n in names]
     if suffix:
         names = [n + suffix for n in names]
 
@@ -618,7 +618,7 @@ def toSurface(suffix=''):
         return
 
     names = selection.names
-    objects = [named(n) for n in names]
+    objects = [pf.PF[n] for n in names]
 
     ok = [o.nplex()==3 for o in objects]
     print(ok)
@@ -1048,7 +1048,7 @@ def showPrincipal():
 def rotatePrincipal():
     """Rotate the selection according to the last shown principal axes."""
     try:
-        data = gs.named('_principal_data')
+        data = pf.PF['_principal_data']
     except Exception:
         data = showPrincipal()
     FL = selection.check()
@@ -1064,7 +1064,7 @@ def transformPrincipal():
     This is analog to rotatePrincipal, but positions the object at its center.
     """
     try:
-        data = gs.named('_principal_data')
+        data = pf.PF['_principal_data']
     except Exception:
         data = showPrincipal()
     FL = selection.check()
@@ -1174,7 +1174,7 @@ def sectionizeSelection():
 
 
 def fly():
-    path = named('flypath')
+    path = pf.PF['flypath']
     if path is not None:
         flyAlong(path)
     else:

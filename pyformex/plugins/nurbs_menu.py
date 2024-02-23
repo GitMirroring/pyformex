@@ -156,7 +156,7 @@ def fromControlPolygon():
 
     if selection_PL.check(single=True):
         n = selection_PL.names[0]
-        C = draw.named(n)
+        C = pf.PF[n]
         res = draw.askItems([('degree', 3)])
         N = NurbsCurve(C.coords, degree=res['degree'])
         createNurbsCurve(N, name=None)
@@ -169,7 +169,7 @@ def fromPolyLine():
 
     if selection_PL.check(single=True):
         n = selection_PL.names[0]
-        C = draw.named(n)
+        C = pf.PF[n]
         N = NurbsCurve(C.coords, degree=1, blended=False)
         createNurbsCurve(N, name=None)
 
