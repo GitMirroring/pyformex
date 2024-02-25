@@ -667,7 +667,7 @@ def createAppMenu(mode='app', parent=None, before=None, maxsize=0):
     appmenu = menu.Menu('&'+Mode, parent=parent, before=before)
     appmenu.mode = mode
     if mode == 'app':
-        appdirs = [(d.name, d.path) for d in pf.appdirs]
+        appdirs = [(d.name, d.path) for d in pf.apps._appdirs]
     else:
         appdirs = pf.cfg['scriptdirs']
 
@@ -716,7 +716,7 @@ def reloadMenu(mode='app'):
             print("ITEM BEFORE ", before)
         pf.GUI.menu.removeItem(item)
         if mode == 'app':
-            # reset pf.appdirs, we may have configuration changes
+            # reset appdirs, we may have configuration changes
             from pyformex import apps
             apps.setAppDirs()
         createAppMenu(mode, pf.GUI.menu, before)

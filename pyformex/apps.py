@@ -44,6 +44,8 @@ import pyformex as pf
 from pyformex import utils
 from pyformex import Path
 
+# the active AppDir list
+_appdirs = []
 
 # global variable used for tracing application load errors
 _traceback = ''
@@ -110,22 +112,22 @@ def setAppDirs():
     """Set the configured application directories"""
     # If this is a reset, first remove sys.path components
     if hasattr(pf, 'appdirs'):
-        for p in pf.appdirs:
+        for p in _appdirs:
             if p.added:
                 parent = str(p.path.parent)
                 if parent in sys.path:
                     sys.path.remove(parent)
         print('SYSPATH IS NOW:', sys.path)
 
-    pf.appdirs = []
+    _appdirs.clear()
     for p in pf.cfg['appdirs']:
         try:
-            pf.appdirs.append(AppDir(p[1], p[0]))
+            _appdirs.append(AppDir(p[1], p[0]))
         except Exception:
             # Silently skip invalid paths
             if pf.debugon(pf.DEBUG.CONFIG):
                 print("Invalid appdir path:", p)
-    for p in pf.appdirs:
+    for p in _appdirs:
         if pf.debugon(pf.DEBUG.CONFIG):
             print(p)
 
@@ -169,7 +171,7 @@ directory as a pyFormex application path.
 
 def findAppDir(path):
     """Return the AppDir for a given path"""
-    for p in pf.appdirs:
+    for p in _appdirs:
         if p.path == path:
             return p
 
