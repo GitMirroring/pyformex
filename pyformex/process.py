@@ -24,29 +24,22 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""Executing external commands.
+"""Execute external commands.
 
-This module provides some functions for executing external commands in
+This module provides some functionality for executing external commands in
 a subprocess. They are based on the standard Python :mod:`subprocess`
 module, but provide some practical enhancements.
 
 Contents:
 
-- :class:`DoneProcess` is a class to hold information about a terminated
-  process.
-- :func:`run` runs a command in a subprocess and waits for it to finish.
-  Returns a :class:`DoneProcess` about the outcome.
-- :func:`start` starts a subprocess and does not wait for it.
-  Returns a :class:`subprocess.Popen` instance that can be used to communicate
-  with the process.
-
-This module can be used independently from pyFormex.
+- :class:`DoneProcess`: class to hold information about a terminated process.
+- :func:`run`: run a command in a subprocess. It can either immediately return
+  the :class:`subprocess.Popen` instance to communicate with the process.
+  Or it can wait for the process to finish and then return a DoneProcess.
 """
-
 import subprocess
 import shlex
 import os
-
 
 class DoneProcess(subprocess.CompletedProcess):
     """A class to return the outcome of a subprocess.
@@ -312,12 +305,6 @@ def run(args, *, input=None, capture_output=True, timeout=None,
             raise subprocess.CalledProcessError(
                 retcode, args, output=stdout, stderr=stderr)
     return DoneProcess(args, retcode, stdout=stdout, stderr=stderr)
-
-
-
-# deprecated: for ccompatibility
-def start(args, **kargs):
-    return run(args, wait=False, **kargs)
 
 
 if __name__ == "__main__":

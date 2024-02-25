@@ -25,18 +25,13 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""pyFormex core module initialization.
+"""Control debug and verbosity output.
 
-This module initializes the pyFormex global variables and
-defines a few essential functions.
-It is the very first thing that is loaded when starting pyFormex.
 """
-
 from enum import Flag  # noqa: E402
 import pyformex as pf
 
 __all__ = ['DEBUG', 'debugon', 'verbosity']
-
 
 
 # TODO: test fails for Python 3.9: also shows NONE and ALL

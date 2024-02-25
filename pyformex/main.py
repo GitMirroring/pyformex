@@ -279,7 +279,7 @@ def savePreferences():
     creating that file.
     If ``pyformex.preffile`` is None, preferences are not saved.
     """
-    if pf.debugon(pf.DEBUG.CONFIG|pf.DEBUG.INFO):
+    if pf.debugon(pf.DEBUG.CONFIG | pf.DEBUG.INFO):
         print(f"Saving preferences to: {pf.preffile}")
     if pf.preffile is None:
         return

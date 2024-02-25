@@ -509,7 +509,8 @@ class AppMenu(menu.Menu):
         if stopat is not None:
             files = [f for f in files if f < stopat]
         if random:
-            utils.shuffle(files)
+            import random
+            random.shuffle(files)
         if count >= 0:
             files = files[:count]
 

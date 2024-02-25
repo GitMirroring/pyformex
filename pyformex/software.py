@@ -968,11 +968,13 @@ def registerSoftware(req):
     return reg
 
 
-def formatDict(d, indent=2, sort_keys=False, mode='json'):
+def formatDict(d, *, indent=2, sort_keys=False, mode='pprint'):
     """Format a possibly nested dict
 
     >>> d = {'a':0, 'd':{'y':'s', 'x':'t'}, 'b':1}
-    >>> print(formatDict(d))
+    >>> print(formatDict(d, mode='pprint'))
+    {'a': 0, 'd': {'y': 's', 'x': 't'}, 'b': 1}
+    >>> print(formatDict(d, mode='json'))
     {
       "a": 0,
       "d": {
@@ -983,8 +985,24 @@ def formatDict(d, indent=2, sort_keys=False, mode='json'):
     }
     >>> print(formatDict(d, mode='python'))
     {'a': 0, 'd': {'y': 's', 'x': 't'}, 'b': 1}
+    >>> d = dict((('a'*i, i) for i in range(8)))
+    >>> print(d)
+    {'': 0, 'a': 1, 'aa': 2, 'aaa': 3, 'aaaa': 4, 'aaaaa': 5, 'aaaaaa': 6,\
+    'aaaaaaa': 7}
+    >>> print(formatDict(d, mode='pprint'))
+    { '': 0,
+      'a': 1,
+      'aa': 2,
+      'aaa': 3,
+      'aaaa': 4,
+      'aaaaa': 5,
+      'aaaaaa': 6,
+      'aaaaaaa': 7}
     """
-    if mode == 'json':
+    if mode == 'pprint':
+        from pprint import pformat
+        return pformat(d, indent=indent, sort_dicts=sort_keys)
+    elif mode == 'json':
         import json
         return json.dumps(d, indent=indent, sort_keys=False)
     else:

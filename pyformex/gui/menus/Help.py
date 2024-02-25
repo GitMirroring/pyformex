@@ -219,6 +219,7 @@ Distributed under the GNU GPL version 3 or later
 
 def developers():
     """Display the list of developers."""
+    import random
     devs = [
         'Matthieu De Beule',
         'Nic Debusschere',
@@ -234,7 +235,7 @@ def developers():
         'Benedict Verhegghe',
         'Zhou Wenxuan',
     ]
-    utils.shuffle(devs)
+    random.shuffle(devs)
     draw.showInfo("The following people have\n"
                   "contributed to pyFormex.\n"
                   "They are listed in random order.\n\n" +
@@ -251,13 +252,14 @@ def roll(l):
     l.append(l.pop(0))
 
 def cookie():
+    import random
     global _cookies
     if not _cookies:
         try:
             cookie_file = pf.cfg['datadir'] / 'cookies.txt'
             _cookies = cookie_file.read_text().split('\n')
             print(f"Read {len(_cookies)} cookies")
-            utils.shuffle(_cookies)
+            random.shuffle(_cookies)
         except Exception:
             _cookies = [_NO_COOKIES]
 

@@ -41,7 +41,6 @@ import warnings
 
 import pyformex as pf
 from .path import Path
-#from . import utils
 from . import software
 
 # Note: This module and all of the above should NOT import numpy
@@ -179,7 +178,7 @@ def run_doctest(modules):
     from pyformex import arraytools
     numpy.set_string_function(arraytools.array2str)
     pf._doctest = True
-    #pf.error = print
+    # pf.error = print
     # safe_verbosityset verbosity to 0
     # pf.options.verbose = 0
     # This has to be run from parentdir
@@ -432,9 +431,9 @@ def processOptions(options):
         return 0
 
     if options.detect:
-        from pyformex import software
-        print(whereami())
-        override_config('bindings', 'gui/bindings')
+        from . import software
+        from . import main
+        main.override_config('bindings', 'gui/bindings')
         from pyformex import gui  # noqa: F401 (to get correct bindings)
         print("Detecting installed helper software")
         print(software.reportSoftware())

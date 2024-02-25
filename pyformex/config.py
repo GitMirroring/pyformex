@@ -24,7 +24,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""A general yet simple configuration class.
+"""A configuration class with Python syntax.
 
 Why
    I wrote this simple class because I wanted to use Python
@@ -57,49 +57,18 @@ Config files
    file easily readable and editable, Config files use a very Python-like
    syntax.
 """
-from pyformex.path import Path
+from types import ModuleType
 
-def formatDict(d):
-    """Format a dict in Python source representation.
-
-    Each (key,value) pair is formatted on a line of the form::
-
-       key = value
-
-    If all the keys are strings and valid Python identifiers, the
-    resulting text is a legal Python script to define the items
-    in the dict. It can be stored on a file and executed.
-
-    This format is the storage format of the Config class.
-
-    Examples
-    --------
-    >>> d = {'str':'abc', 'path':Path(), 'int':4, 'list':[1,2]}
-    >>> print(formatDict(d))
-    str = 'abc'
-    path = Path('.')
-    int = 4
-    list = [1, 2]
-    """
-    s = ""
-    if isinstance(d, dict):
-        for k, v in d.items():
-            s += f"{k} = {v!r}\n"
-    return s
+from .path import Path  # noqa: F401
 
 
 class Section(dict):
     """A class for storing a section in a :class:`Config`.
 
-    This is an empty class definition. It only exists to give the
-    sections another name.
+    This only exists to give the sections another class name than plain dict.
     """
     def __repr__(self):
-        """Format the Dict as a string.
-
-        We use the format Dict({}), so that the string is a valid Python
-        representation of the Dict.
-        """
+        """String representation of a Section."""
         return f"{self.__class__.__name__}({dict.__repr__(self)})"
 
 
@@ -221,6 +190,14 @@ class Config(Section):
     Config({'aa': 'wel', 'dd': 'hoe', 'cc': Section({'aa': 'ziedewel'})})
     >>> C
     Config({'aa': 'bb', 'bb': 'bb', 'cc': Section({'aa': 'aa', 'rng': [0, 1, 2]})})
+    >>> print(C)
+    aa = 'bb'
+    bb = 'bb'
+    <BLANKLINE>
+    [cc]
+    aa = 'aa'
+    rng = [0, 1, 2]
+    <BLANKLINE>
     >>> D['cc/aa']
     'ziedewel'
     >>> D['cc']
@@ -271,15 +248,8 @@ class Config(Section):
         else:
             raise KeyError(key)
 
-    def __str__(self):
-        """Nicely format the Dict as a string.
 
-        Formats the dict in a human readable way.
-        """
-        return formatDict(self)
-
-
-    def update(self, data={}, name=None, removeLocals=False):
+    def update(self, data={}, name=None):
         """Add a dictionary to the Config object.
 
         The data, if specified, should be a valid Python dict.
@@ -291,16 +261,11 @@ class Config(Section):
 
         If a name is specified, but no data, the effect is to add a new
         empty dictionary (section) with that name.
-
-        If removeLocals is set, keys starting with '_' are removed from the
-        data before updating the dictionary and not
-        included in the config. This behaviour can be changed by setting
-        removeLocals to false.
         """
-        if removeLocals:
-            for k in list(data.keys()):
-                if k[0] == '_':
-                    del data[k]
+        # remove locals and modules:
+        for k in list(data.keys()):
+            if k[0] == '_' or isinstance(data[k], ModuleType):
+                del data[k]
         if name:
             if name not in self or not isinstance(self[name], dict):
                 self[name] = Section()
@@ -382,7 +347,7 @@ class Config(Section):
 
             if s[0] == '[':
                 if contents:
-                    self.update(name=section, data=contents, removeLocals=True)
+                    self.update(name=section, data=contents)
                     contents = {}
                 i = s.find(']')
                 if i<0:
@@ -399,14 +364,14 @@ class Config(Section):
                 key = s[:i].strip()
                 if len(key) == 0:
                     self.read_error(lineno, line)
-                contents[key] = eval(s[i+1:].strip(), globals()|self, contents)
+                contents[key] = eval(s[i+1:].strip(), globals() | self, contents)
             else:
                 if debug:
                     print("EXEC: "+s)
                 # this is to allow imports in the config file
                 exec(s, globals(), contents)
         if contents:
-            self.update(name=section, data=contents, removeLocals=True)
+            self.update(name=section, data=contents)
         return self
 
 
@@ -472,7 +437,6 @@ class Config(Section):
                     key[i+1:] in self[section])
 
 
-
     def __str__(self):
         """Format the Config in a way that can be read back.
 
@@ -486,11 +450,12 @@ class Config(Section):
         s = ''
         for k, v in self.items():
             if not isinstance(v, Section):
-                s += formatDict({k: v})
+                s += f"{k} = {v!r}\n"
         for k, v in self.items():
             if isinstance(v, Section):
                 s += f"\n[{k}]\n"
-                s += formatDict(v)
+                for ki, vi in v.items():
+                    s += f"{ki} = {vi!r}\n"
         return s
 
 

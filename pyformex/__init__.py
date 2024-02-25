@@ -85,16 +85,8 @@ canvas = None  # the OpenGL Drawing widget controlled by the running script
 console = None  # alternate Python console
 
 # initialize some global variables used for communication between modules
-
-# the options found on the command line
-# this is replaced with the options read from the command line
-# but we define it here with an attribute debuglevel, so that we can
-# use debug (unintentionally) before the debuglevel is set
-
-
-# Important pyFormex globals
-PF = {}  # explicitely exported globals
-GS = None  # only set in gui mode
+# PF = {}  # explicitely exported globals
+# GS = None  # only set in gui mode
 
 from .debug import *  # noqa: F403
 
@@ -103,7 +95,7 @@ from .debug import *  # noqa: F403
 
 from .config import Config
 # Create a config instance
-cfg = Config({'pyformexdir': pyformexdir})
+cfg = Config({'pyformexdir': pyformexdir})  # noqa:  F405
 # load the factory defaults
 cfg.load(cfg['pyformexdir'] / 'pyformexrc')
 
@@ -112,23 +104,18 @@ prefcfg = None  # the preferenced configuration
 refcfg = None  # the reference configuration
 preffile = None  # the file where the preferenced configuration will be saved
 
+# Import the remaining pyFormex core functionality
 from .software import Module, External
-
-
-def publicKeys(skip='_'):
-    return sorted([k for k in globals().keys() if not k.startswith(skip)])
-
+# from .script import *
+# from .core import *
+from .main import run, onExit
 
 if __debug__:
+    def publicKeys(skip='_'):
+        return sorted([k for k in globals().keys() if not k.startswith(skip)])
     print("pyFormex global definitions:", publicKeys('__'))
     print("pyFormex public definitions:", publicKeys())
 
-
-# Import the remaining pyFormex core functionality
-# from .script import *
-# from .core import *
-
-from .main import run, onExit
 
 # Remove symbols that were imported for local use
 del Config
@@ -147,6 +134,7 @@ class Globals(types.ModuleType):
             if not isinstance(value, Project):
                 raise ValueError("PF should be a Project")
         globals()[name] = value
+
 
 sys.modules[__name__].__class__ = Globals
 

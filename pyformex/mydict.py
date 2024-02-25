@@ -46,50 +46,6 @@ from collections import defaultdict
 from collections.abc import Mapping
 
 
-def formatDict(d, indent=4):
-    """Format a dict in nicely formatted Python source representation.
-
-    Each (key,value) pair is formatted on a line of the form::
-
-       key = value
-
-    If all the keys are strings containing only characters that are
-    allowed in Python variable names, the resulting text is a legal
-    Python script to define the items in the dict. It can be stored
-    on a file and executed.
-
-    >>> d = {'y':'s', 'x':'t'}
-    >>> D = {'a':0, 'd':d, 'b':1}
-    >>> print(formatDict(D))
-    {
-        'a': 0,
-        'd': {'y': 's', 'x': 't'},
-        'b': 1,
-        }
-    >>> D = {'a':0, 'd':Dict(d), 'b':1}
-    >>> print(formatDict(D))
-    {
-        'a': 0,
-        'd': {
-            'y': 's',
-            'x': 't',
-        },
-        'b': 1,
-    }
-    """
-    global default_indent
-    s = "{\n"
-    for k, v in d.items():
-        s += ' ' * indent + f"'{k}': "
-        if isinstance(v, Dict):
-            s += formatDict(v, indent + 4)
-        else:
-            s += f"{v!r}"
-        s += ",\n"
-    s += ' ' * (indent-4) + '}'
-    return s
-
-
 class Dict(defaultdict):
 
     """A dictionary with default lookup and attribute and call syntax.
@@ -253,7 +209,8 @@ class Dict(defaultdict):
 
         Formats the dict in a human readable way.
         """
-        return formatDict(self)
+        from pprint import pformat
+        return pformat(self)
 
     def __call__(self, key):
         """Make the dict callable

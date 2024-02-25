@@ -51,21 +51,6 @@ _appdirs = []
 _traceback = ''
 
 
-# def import_app(app):
-
-# +if os.environ.get('PYFORMEX_IMPORTS', '') == 'T':
-# +    import builtins
-# +    orig_import = builtins.__import__
-# +
-# +    def my_import(arg0, *args, **kargs):
-# +        if arg0.startswith('pyformex'):
-# +            print(f"Importing {arg0}")
-# +        return orig_import(arg0, *args, **kargs)
-# +
-# +    builtins.__import__ = my_import
-# +
-
-
 def guessDir(n, s):
     """ Guess the appdir from the name
 

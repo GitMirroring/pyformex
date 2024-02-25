@@ -94,8 +94,7 @@ from .path import Path
 
 # These are here to re-export them as utils functions
 from pyformex.filetools import *    # noqa: F403
-from pyformex.software import Module, External    # noqa: F401
-from pyformex.mydict import formatDict            # noqa: F401
+from pyformex.software import Module, External, formatDict    # noqa: F401
 
 shuffle = random.shuffle
 
@@ -2084,7 +2083,7 @@ class DictDiff():
 class Namespace(types.SimpleNamespace):
     """A SimpleNamespace subclass that also has dict access methods.
 
-    The NameSpace class adds three dunder methods to the
+    The Namespace class adds three dunder methods to the
     :class:`types.SimpleNamespace` class:
     __getitem__, __setitem__ and__delitem__.
     This allows the attributes also to be accessed with dict methods.

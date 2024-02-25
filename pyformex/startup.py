@@ -230,7 +230,7 @@ def detect_installtype():
         checkRebuildLibraries(pyformexdir, ['misc_c', 'nurbs_c', 'clust_c'])
         set_revision_branch(pyformexdir)
     else:
-        if os.getuid() != 0 and (pf.pyformexdir / 'doc').is_writable_dir():
+        if os.getuid() != 0 and (pyformexdir / 'doc').is_writable_dir():
             installtype = 'U'
     return pyformexdir, installtype
 
@@ -238,7 +238,7 @@ pyformexdir, _installtype = detect_installtype()
 if messages:
     print("Startup messages:")
     print(messages)
-messages = []
+    messages = []
 
 
 # # End

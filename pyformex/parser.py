@@ -79,10 +79,8 @@ Example: pyformex -v -- -v0 will pass -v to Python and -v0 to pyFormex.
 """
     parser = argparse.ArgumentParser(
         prog=pf.__name__,
-        # usage = "%(prog)s [<options>] [ [ scriptname [scriptargs] ] ...]",
         description=desc,
         epilog=epilog,
-        # formatter_class=argparse.ArgumentDefaultsHelpFormatter,
         add_help=False,  # Because we do not want to exit here on help!
     )
 
