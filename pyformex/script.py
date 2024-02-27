@@ -580,10 +580,7 @@ def autoExport(g):
             if isinstance(a, str) and a in g:
                 an.append(a)
             elif isinstance(a, type):
-                try:
-                    an.extend(pf.PF.contents(clas=a, dic=g))
-                except Exception:
-                    pass
+                an.extend([k for k in g if isinstance(g[k], a)])
         if an:
             an = sorted(list(set(an)))
             print(f"Autoglobals: {', '.join(an)}")
