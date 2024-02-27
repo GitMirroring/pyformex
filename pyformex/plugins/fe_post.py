@@ -35,8 +35,6 @@ import numpy as np
 import pyformex as pf
 import pyformex.arraytools as at
 
-from pyformex.script import export
-
 
 class FeResult():
     """Finite Element Results Database.

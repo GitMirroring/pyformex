@@ -89,7 +89,7 @@ def analysis(stent):
     stdout_saved = sys.stdout
     sys.stdout = outfile
     print("# File created by pyFormex on %s" % time.ctime())
-    print("# Script name: %s" % pf.script.scriptName())
+    print("# Script name: %s" % pf.script.scriptname)
 
     nel = stent.nelems()
     print("Number of elements: %s" % nel)

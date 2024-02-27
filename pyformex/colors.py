@@ -349,6 +349,16 @@ class Color(tuple):
         """Return a human name for the color"""
         return self.namediff()[0]
 
+    @property
+    def fg(self):
+        """Return the ANSI escape sequence to set this color as foreground"""
+        return ansi.fg(*self.RGB)
+
+    @property
+    def bg(self):
+        """Return the ANSI escape sequence to set this color as background"""
+        return ansi.bg(*self.RGB)
+
     def luminance(self, gamma=True):
         """Compute the luminance of a color.
 
@@ -394,7 +404,6 @@ class Color(tuple):
         We use 0 to 1, as it is more in line with the other color values.
         """
         return lightness(self.luminance())
-
 
     def __repr__(self):
         return "Color" + str(self)
@@ -938,6 +947,40 @@ def _create_color_files():
     filename = download_file(url)
     colors = _read_xkcd_colors(filename)
     _dump_webcolors(colors, _color_file('xkcd'), url)
+
+
+#############################
+## ANSI escape color codes ##
+
+class ansi:
+    """Ansi escape sequences for colors
+
+    Contains attributes: reset, bold, dim, underline, reverse, invisible,
+    crossout and erase_eol. Furthermore, there are two static functions
+    to set foreground and background color: fg and bg, both taking
+    a triple R,G,B values (0..255) as parameters.
+    """
+    reset = '\033[0m'
+    bold = '\033[01m'
+    dim = '\033[02m'
+    underline = '\033[04m'
+    reverse = '\033[07m'
+    invisible = '\033[08m'
+    crossout = '\033[09m'
+    # default_fg = '\033[39m'
+    # default_bg = '\033[49m'
+    erase_eol = '\033[0K'
+    reset_all = reset + erase_eol
+
+    @staticmethod
+    def fg(r, g, b):
+        """Return the ANSI escape sequence to set a foreground color r,g,b"""
+        return f"\033[38;2;{r};{g};{b}m"
+
+    @staticmethod
+    def bg(r, g, b):
+        """Return the ANSI escape sequence to set a background color r,g,b"""
+        return f"\033[48;2;{r};{g};{b}m"
 
 
 # TODO: can we remove some of these?

@@ -837,8 +837,9 @@ def reportSoftware(soft='probe', header=None, sort=False):
         software.
     """
     from pyformex import utils
+    from .colors import ansi
     notprobed = '-- Not probed --'
-    notfound = '** Not found **'
+    notfound = ansi.fg(255,0,0) + '** Not found **' + ansi.reset_all
 
     def format_dict(d, sort):
         keys = sorted(d.keys()) if sort else d

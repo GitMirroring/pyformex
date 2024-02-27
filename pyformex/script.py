@@ -43,7 +43,7 @@ from pyformex.timing import Timing
 from pyformex.geometry import Geometry
 
 
-__all__ = ('chdir', 'named', 'runAny', 'scriptName', 'scriptLock',
+__all__ = ('chdir', 'runAny', 'scriptLock',
            'scriptRelease', 'listAll')
 
 ######################### Exceptions #########################################
@@ -59,12 +59,43 @@ scriptname = None                 # name of running script/app
 scriptmode = None                 # running script mode: script/app
 scriptlock = set()                # script locks
 
-def scriptName():
-    return scriptname
-
 # print function allowing a (nonfunctional) 'color' argument
-def _print_col(*args, color='black', **kargs):
+def printc(*args, color=None, bgcolor=None, **kargs):
+    """Print in color on an ANSI terminal"""
+    from colors import Color, ansi
+    if color:
+        print(Color(color).fg, sep='', end='')
+    if bgcolor:
+        print(Color(bgcolor).bg, sep='', end='')
     print(*args, **kargs)
+    if color or bgcolor:
+        print(ansi.reset+ansi.erase_eol, sep='', end='')
+
+# def printc(*args, color=None, bgcolor=None, **kargs):
+#     """Print in color on an ANSI terminal"""
+#     from colors import Color, ansi
+#     import io
+#     if color or bgcolor:
+#         file = kargs.pop('file', None)
+#         end = kargs.pop('end', '\n')
+#         output = io.StringIO()
+#         print(*args, file=output, **kargs)
+#         output = output.getvalue() + ansi.defaultbg + ansi.reset
+#         if color:
+#             output = Color(color).fg + output
+#         if bgcolor:
+#             output = Color(bgcolor).bg + output
+#         if file:
+#             kargs['file'] = file
+#         kargs['end'] = ''
+#         kargs['flush'] = True
+#         print(output, **kargs)
+#         kargs['end'] = end
+#         #print(**kargs)
+#     else:
+#         print(*args, **kargs)
+
+
 
 # Error printing in nongui mode
 def _print_err(*args, **kargs):
@@ -72,9 +103,9 @@ def _print_err(*args, **kargs):
     print(*args, **kargs)
 
 
-printc = _print_col
-warning = _print_err
-error = _print_err
+pf.print = printc
+pf.warning = _print_err
+pf.error = _print_err
 
 ############################# Globals for scripts ############################
 
@@ -172,8 +203,8 @@ def _busy(state=True):
 
 def busy(state=True):
     """Flag a busy state to the user"""
-    if GUI:
-        GUI.setBusy(state)
+    if pf.GUI:
+        pf.GUI.setBusy(state)
     else:
         _busy(state)
 
@@ -212,7 +243,7 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
         execution. This is mostly intended to obfuscate the code for
         occasional viewer.
     """
-    global exitrequested
+    global exitrequested, scriptname
 
     # Scripts are not reentrant, so we only allow one running at a time!
     if len(scriptlock) > 0:
@@ -370,6 +401,7 @@ def runApp(appname, argv=[], refresh=False, lock=True,    # noqa: C901
     runScript: run a pyFormex script
     runAny: run a pyFormex script or app
     """
+    global scriptname
     if pf.debugon(pf.DEBUG.APPS):
         print(f"runApp '{appname}'")
     global exitrequested
@@ -571,7 +603,7 @@ def scriptLock(id):
 
 
 def scriptRelease(id):
-    global scriptlock
+    global scriptlock, scriptmode
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"Releasing script lock {id}")
     scriptlock -= {id}
@@ -579,6 +611,7 @@ def scriptRelease(id):
 
 
 def force_finish():
+    global scriptlock
     scriptlock = set()  # release all script locks (in case of an error)
 
 
@@ -856,12 +889,12 @@ def rename(oldnames, newnames):
     for oldname, newname in zip(oldnames, newnames):
         pf.PF.rename(oldname, newname)
 
-@utils.deprecated_by('pf.PF.contents or Project(data=dic).contents')
+@utils.deprecated_by('pf.PF.contents or pf.Project(data=dic).contents')
 def listAll(clas=None, like=None, filtr=None, dic=None, sort=False):
     if dic is None:
         dic = pf.PF
     else:
-        dic = Project(data=dic)
+        dic = pf.Project(data=dic)
     return dic.contents(clas=clas, like=like, filtr=filtr, sort=sort)
 
 @utils.deprecated_by('pf.PF[] or pf.PF.get()')

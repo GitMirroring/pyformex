@@ -414,7 +414,7 @@ class AstData():
 Model: %s     Date: %s      Created by pyFormex
 Script: %s
 %s
-""" % (jobname, datetime.now(), pf.script.scriptName(), header)))
+""" % (jobname, datetime.now(), pf.script.scriptname, header)))
 
         # write coords
         nnod = self.model.nnodes()
@@ -527,7 +527,7 @@ Script: %s
 # Script: %s
 # %s
 #
-""" % (jobname, datetime.now(), pf.script.scriptName(), header)))
+""" % (jobname, datetime.now(), pf.script.scriptname, header)))
 
         fil.write('DEBUT();\n\n')
         fil.write('Mesh=LIRE_MAILLAGE(INFO=2,);\n\n')

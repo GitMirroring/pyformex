@@ -148,7 +148,7 @@ def run():
         with outfile.open('w') as fil:
             sys.stdout = fil
             print("# File created by pyFormex on %s" % time.ctime())
-            print("# Script name: %s" % pf.script.scriptName())
+            print("# Script name: %s" % pf.script.scriptname)
             displ, frc = static(coords, bcon, mats, matnod, loads, Echo=True)
             print("# Analysis finished on %s" % time.ctime())
     except:
