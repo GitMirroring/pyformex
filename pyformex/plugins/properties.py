@@ -29,14 +29,13 @@
 Properties can really be just about any Python object.
 Properties can be attributed to a set of geometrical elements.
 """
-
 import copy
 
 import numpy as np
 
 import pyformex as pf
 from pyformex import arraytools as at
-from pyformex.database import Database
+from .database import Database
 from pyformex.mydict import Dict, CDict
 
 

@@ -24,19 +24,17 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Selection of objects from the global dictionary.
 
 This is a support module for other pyFormex plugins.
 """
-
 from copy import deepcopy
 
 import pyformex as pf
-from pyformex import fileread
-from pyformex import filewrite
-from pyformex.gui import draw as gs
-from pyformex.gui.draw import _I
+from .. import fileread
+from .. import filewrite
+from ..gui import draw as gs
+from ..gui.draw import _I
 
 class Objects():
     """A selection of objects from the pyFormex Globals().

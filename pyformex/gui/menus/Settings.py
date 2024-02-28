@@ -766,6 +766,20 @@ def reloadPreferences(preffile=None):
         pf.prefcfg.load(preffile)
 
 
+def editAutorun():
+    """Edit the Autorun script
+
+    The Autorun script is a script file that is always executed at the start
+    of the GUI. This allows the user to customize the GUI before the user can
+    start interacting with it. The path of the autorun script is stored in
+    the pf.cfg['autorun'] variable and can be customized from the settings
+    dialog. The default value is ``$HOME/.config/pyformex/startup.py``.
+    """
+    P = draw.editFile(pf.cfg['autorun'])
+    print(P)
+    # TODO: Unfinished, untested
+
+
 def editPreferences():
     """Edit the preferences file
 
@@ -825,6 +839,7 @@ MenuData = ('Settings', [
     ('Reset to My Defaults', resetDefaults),
     ('Reset to Factory Defaults', resetFactory),
     ('---', None),
+    ('Edit Autorun Script', editAutorun),
     ('Edit Preferences File', editPreferences),
     ('Save Preferences', saveAndUnwatchPreferences),
     ('Reload Preferences', reloadAndUnwatchPreferences),

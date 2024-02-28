@@ -109,4 +109,10 @@ class QImage(QtGui.QImage):
         QtGui.QImage.__init__(self, *args)
 
 
+def _finalize_gui_startup():
+    from . import guicore
+    if __debug__:
+        print(pf.publicKeys(guicore))
+    globals().update(pf.publicVars(guicore))
+
 # End

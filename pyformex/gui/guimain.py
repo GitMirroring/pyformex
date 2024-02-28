@@ -38,22 +38,21 @@ import pyformex as pf
 from pyformex import Path
 from pyformex import process
 from pyformex import utils
-
-from pyformex.gui import (QtCore, QtGui, QtWidgets, QPixmap)
-from pyformex.gui import signals
-from pyformex.gui import qtgl
-from pyformex.gui import qtutils
-from pyformex.gui import menu
-from pyformex.gui import appMenu
-from pyformex.gui import toolbar
-from pyformex.gui import viewport
-from pyformex.gui import pyconsole
-from pyformex.gui import guifunc
-from pyformex.gui import draw
-from pyformex.gui import widgets
-from pyformex.gui import drawlock
-from pyformex.gui import views
-from pyformex.gui.menus import (File, Settings, Viewport, Globals)
+from . import (QtCore, QtGui, QtWidgets, QPixmap)
+from . import signals
+from . import qtgl
+from . import qtutils
+from . import menu
+from . import appMenu
+from . import toolbar
+from . import viewport
+from . import pyconsole
+from . import guifunc
+from . import draw
+from . import widgets
+from . import drawlock
+from . import views
+from .menus import (File, Settings, Viewport, Globals)
 from pyformex.opengl import canvas_settings
 from pyformex import plugins
 
@@ -1482,7 +1481,7 @@ You should seriously consider to bail out now!!!
     # update interpreter locals
     # update pf with the GUI definitions
     #pf.interpreter.locals.update(script.Globals())
-    _finalize_gui_startup()
+    pf.gui._finalize_gui_startup()
 
     # setup the console
     pf.GUI.console.clear()
