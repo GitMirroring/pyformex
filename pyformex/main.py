@@ -348,7 +348,7 @@ def split_args(args):
 ###########################  main  ################################
 
 
-def run(args=[]):  # noqa: C901
+def main(args=[]):  # noqa: C901
     """The pyFormex main function.
 
     This function is normally executed by the ``pyformex`` launcher
@@ -424,6 +424,9 @@ def run(args=[]):  # noqa: C901
     from pyformex import utils
     pf.warning = utils.warning
     pf.error = utils.error
+
+    pf._finalize_startup()
+
 
     # Process the cmdtools options (depend upon pf.options being set)
     from .cmdtools import processOptions
@@ -517,10 +520,14 @@ def run(args=[]):  # noqa: C901
         # nogui without batch task: go interactive
         pf.options.interactive = True
 
-    # Create the interpreter
+    # Create the interpreter for script mode
     import code
-    from pyformex import script
-    pf.interpreter = code.InteractiveInterpreter(script.Globals())
+    #from pyformex import script
+    # TODO: if we move this earlier, we can avoid some imports
+    #pf._finalize_startup()
+    environment = {'pf': pf}
+    print(f"BEFORE INTERPRETER {sorted(environment.keys())=}")
+    pf.interpreter = code.InteractiveInterpreter(environment)
 
     onExit(savePreferences)
 
@@ -582,6 +589,7 @@ def run(args=[]):  # noqa: C901
             if pf.debugon(pf.DEBUG.INFO):
                 print(f"Remaining args: {args}")
             from pyformex.script import processArgs
+            print(f"BEFORE PROCESSARGS {sorted(environment.keys())=}")
             res = processArgs(args)
 
             if res:
@@ -594,13 +602,14 @@ def run(args=[]):  # noqa: C901
         if pf.GUI:
             res = pf.GUI.run()
 
+
+    print(f"BEFORE INTERACTIVE {sorted(environment.keys())=}")
+
     if pf.options.interactive:
         # Go into console interactive mode
         import readline  # noqa: F401 (allows Up/Down/History in the console)
         import code
-        variables = globals().copy()
-        variables.update(locals())
-        shell = code.InteractiveConsole(variables)
+        shell = code.InteractiveConsole(environment)
         shell.interact()
 
     # Exit

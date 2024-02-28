@@ -237,7 +237,6 @@ if __name__ == '__draw__':
 
 
     def run():
-        from pyformex import colors
         draw.clear()
 
         # draw.layout(3,2)
@@ -259,7 +258,7 @@ if __name__ == '__draw__':
 
         PG = Polygon(PL.coords).reverse()
         # draw.drawNumbers(PG.coords)
-        draw(PL, color=colors.cyan, linewidth=3)
+        draw(PL, color='cyan', linewidth=3)
 
         # v = at.normalize(PG.vectors())
         # draw.drawVectors(PG.coords, v, color=red, linewidth=2)
@@ -277,7 +276,7 @@ if __name__ == '__draw__':
 
         # viewport(2)
         S = PG.fill()
-        draw.draw(S, color=colors.red)
+        draw.draw(S, color='red')
         # draw.drawNumbers(S)
         draw.drawText(S.check(), (100, 20))
 

@@ -3300,16 +3300,6 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         return res['tetgen.ele']
 
 
-    # Set TriSurface methods defined elsewhere
-    from pyformex.plugins.webgl import surface2webgl
-    webgl = surface2webgl
-
-
-    @utils.deprecated_by('TriSurface.areas')
-    def facetArea(self):
-        return self.areas()
-
-
     ###################
     ## PZF interface ##
 

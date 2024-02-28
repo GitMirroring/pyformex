@@ -38,7 +38,7 @@ from pyformex import arraytools as at
 from pyformex.gui import signals
 
 from pyformex.path import Path
-from pyformex.colors import Color
+from pyformex.color import Color
 from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
 
 class ValidationError(Exception):

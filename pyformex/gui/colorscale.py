@@ -46,24 +46,23 @@ of results from Finite Element simulation programs.
   'GWB', 'BWG', 'BW', 'WB', 'PLASMA', 'VIRIDIS', 'INFERNO', 'MAGMA'.
 
 """
-from pyformex import colors
-from pyformex import arraytools as at
+import pyformex as pf
 
 # predefined color palettes
 Palette = {
     'RAINBOW': ((-2., 0., 2.), (0., 2., 0.), (2., 0., -2.)),
     'IRAINBOW': ((2., 0., -2.), (0., 2., 0.), (-2., 0., 2.)),
     'HOT': ((0., 0., -2), (1., 0., -1), (1., 2., 1.)),
-    'RGB': (colors.red, colors.green, colors.blue),
-    'BGR': (colors.blue, colors.green, colors.red),
-    'RWB': (colors.red, colors.white, colors.blue),
-    'BWR': (colors.blue, colors.white, colors.red),
-    'RWG': (colors.red, colors.white, colors.green),
-    'GWR': (colors.green, colors.white, colors.red),
-    'GWB': (colors.green, colors.white, colors.blue),
-    'BWG': (colors.blue, colors.white, colors.green),
-    'BW': (colors.black, None, colors.white),
-    'WB': (colors.white, colors.grey(0.5), colors.black),
+    'RGB': (pf.color.red, pf.color.green, pf.color.blue),
+    'BGR': (pf.color.blue, pf.color.green, pf.color.red),
+    'RWB': (pf.color.red, pf.color.white, pf.color.blue),
+    'BWR': (pf.color.blue, pf.color.white, pf.color.red),
+    'RWG': (pf.color.red, pf.color.white, pf.color.green),
+    'GWR': (pf.color.green, pf.color.white, pf.color.red),
+    'GWB': (pf.color.green, pf.color.white, pf.color.blue),
+    'BWG': (pf.color.blue, pf.color.white, pf.color.green),
+    'BW': (pf.color.black, None, pf.color.white),
+    'WB': (pf.color.white, pf.color.grey(0.5), pf.color.black),
     # could be None or grey(0.5)
     # From matplotlib:
     'PLASMA': ((0.050383, 0.029803, 0.527975),
@@ -173,15 +172,21 @@ class ColorScale():
         exp2 and exp onto the intervals -1..0 and 0..1.
         """
         if self.exp2 is None:
-            return at.stuur(val, [self.xmin, self.x0, self.xmax],
-                            [-1., 0., 1.], self.exp)
+            return pf.at.stuur(val,
+                               [self.xmin, self.x0, self.xmax],
+                               [-1., 0., 1.],
+                               self.exp)
 
         if val < self.x0:
-            return at.stuur(val, [self.xmin, (self.x0+self.xmin)/2, self.x0],
-                            [-1., -0.5, 0.], self.exp2)
+            return pf.at.stuur(val,
+                               [self.xmin, (self.x0+self.xmin)/2, self.x0],
+                               [-1., -0.5, 0.],
+                               self.exp2)
         else:
-            return at.stuur(val, [self.x0, (self.x0+self.xmax)/2, self.xmax],
-                            [0., 0.5, 1.0], self.exp)
+            return pf.at.stuur(val,
+                               [self.x0, (self.x0+self.xmax)/2, self.xmax],
+                               [0., 0.5, 1.0],
+                               self.exp)
 
 
     def color(self, val):
@@ -290,8 +295,8 @@ if __name__ == '__main__':
     print(CL.limits)
     for x in [-45+10.*i for i in range(30)]:
         print(x, ": ", CL.color(x))
-    CL.underflowcolor = colors.black
-    CL.overflowcolor = colors.white
+    CL.underflowcolor = pf.color.black
+    CL.overflowcolor = pf.color.white
 
     print(CL.color(-55))
     print(CL.color(255))

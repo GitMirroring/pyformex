@@ -35,7 +35,6 @@ from . import gl
 from .gl import GL, GLU
 
 from pyformex import arraytools as at
-from pyformex import colors
 from pyformex.coords import Coords, bbox
 from pyformex.simple import cuboid2d
 from .canvas_settings import (CanvasSettings, Light, LightProfile,
@@ -427,12 +426,12 @@ class Canvas:
 
     def setFgColor(self, color):
         """Set the default foreground color."""
-        self.settings.fgcolor = colors.Color(color)
+        self.settings.fgcolor = pf.Color(color)
 
 
     def setSlColor(self, color):
         """Set the highlight color."""
-        self.settings.slcolor = colors.Color(color)
+        self.settings.slcolor = pf.Color(color)
 
 
     def setTriade(self, pos='lb', siz=100, triade=None):
@@ -574,7 +573,7 @@ class Canvas:
         if color.ndim > 1:
             color = color[0]
         GL.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT)
-        GL.glClearColor(*colors.Color(color).rgba)
+        GL.glClearColor(*pf.Color(color).rgba)
         self.setDefaults()
 
 
@@ -933,7 +932,7 @@ class Canvas:
         pass
 
 
-    def add_focus_rectangle(self, color=colors.pyformex_pink):
+    def add_focus_rectangle(self, color=pf.color.pyformex_pink):
         """Draw the focus rectangle."""
         if self._focus is None:
             self._focus = Grid2D(-1., -1., 1., 1., color=color, linewidth=2, rendertype=3)

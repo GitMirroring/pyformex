@@ -136,7 +136,7 @@ class Color(tuple):
 
         - an int: an index into the Color.palette (modulo the palette length)
         - a float: a grey color with the given intensity
-        - a string with the name of one of the built-in Color.PF_colors
+        - a string with the name of one of the built-in colorset('pf')
         - a string specifying the X11 name of a color
         - a hex string '#rgb' or '#rrggbb' with 1 or 2 hexadecimal digits
           per color
@@ -201,7 +201,7 @@ class Color(tuple):
     >>> Color("zorro")
     Traceback (most recent call last):
     ...
-    pyformex.colors.InvalidColor: No color named 'zorro'
+    pyformex.color.InvalidColor: No color named 'zorro'
     >>> red
     Color(1.0, 0.0, 0.0)
     >>> Color([200,200,255])
@@ -505,7 +505,7 @@ def colorArray(colors):
     >>> colorArray((255, 128, 64))
     Traceback (most recent call last):
     ...
-    pyformex.colors.InvalidColor: colorArray does not accept integer input
+    pyformex.color.InvalidColor: colorArray does not accept integer input
     """
     color = np.asarray(colors)
     if color.dtype.kind in 'iu':
@@ -983,8 +983,30 @@ class ansi:
         return f"\033[48;2;{r};{g};{b}m"
 
 
+def printc(*args, color=None, bgcolor=None, **kargs):
+    """Print in color on an ANSI terminal
+
+    This is functionally equivalent with Python's builtin print function,
+    but has two extra parameters that allow printing in color on an ANSI
+    compatible terminal.
+
+    Parameters
+    ----------
+    color: :term:`color_like`
+        The color to be used for the displayed text
+    bgcolor: :term:`color_like`
+        The backgropund color to be used for the displayed text.
+    """
+    if color:
+        print(Color(color).fg, sep='', end='')
+    if bgcolor:
+        print(Color(bgcolor).bg, sep='', end='')
+    print(*args, **kargs)
+    if color or bgcolor:
+        print(ansi.reset+ansi.erase_eol, sep='', end='')
+
+
 # TODO: can we remove some of these?
-PF_colors = colorset('pf')
 palette = Color.palette
 grey = Color.grey
 globals().update(colorset('pf'))

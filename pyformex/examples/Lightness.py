@@ -41,7 +41,7 @@ _topics = ['image']
 _techniques = ['color', 'filename']
 
 from pyformex.gui.draw import *
-from pyformex.colors import lightness, luminance
+from pyformex.color import lightness, luminance
 from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
 
 channels = ['red', 'green', 'blue',

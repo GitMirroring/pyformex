@@ -43,14 +43,13 @@ import datetime
 import numpy as np
 
 import pyformex as pf
-from pyformex import utils
-from pyformex import arraytools as at
-from pyformex.path import Path
-from pyformex.varray import Varray
-from pyformex.coords import Coords
-from pyformex.formex import Formex
-from pyformex.plugins.neu_exp import writeNEU
-from pyformex.pzffile import savePZF as writePZF
+from . import arraytools as at
+from .path import Path
+from .varray import Varray
+from .coords import Coords
+from .formex import Formex
+from .plugins.neu_exp import writeNEU
+from .pzffile import savePZF as writePZF
 
 
 __all__ = ['writePZF', 'writePGF', 'writeOFF', 'writeOBJ', 'writePLY',
@@ -231,7 +230,7 @@ def writeOFF(fn, coords, faces=None, *, name=None,
     if pf.verbosity(1):
         print(f"Write OFF file {fn}")
     now = datetime.datetime.now().isoformat()
-    with utils.File(fn, 'wb') as fil:
+    with pf.File(fn, 'wb') as fil:
         writeText(fil, "OFF\n")
         if signature:
             writeText(fil, f"# OFF file written by {pf.Version()} on {now}\n")
@@ -352,7 +351,7 @@ def writeOBJ(fn, coords, faces=None, *, edges=None, points=None,
     if pf.verbosity(1):
         print(f"Write OBJ file {fn.absolute()}")
     now = datetime.datetime.now().isoformat()
-    with utils.File(fn, 'w') as fil:
+    with pf.File(fn, 'w') as fil:
         fil.write(f"# OBJ file written by {pf.Version()} on {now}"+'\n')
         if comment:
             fil.write(f"# {comment}\n")
@@ -514,7 +513,7 @@ def writePLY(fn, coords, faces=None, *, edges=None,
     # finalize header
     header.append("end_header\n")
     header = '\n'.join(header)
-    with utils.File(fn, 'wb') as fil:
+    with pf.File(fn, 'wb') as fil:
         fil.write(header.encode('utf-8'))
         if pf.verbosity(2):
             print(f"Writing {ncoords} vertices")
@@ -593,7 +592,7 @@ def writeGTS(fn, surf):
     coords = surf.coords
     edges = surf.edges
     faces = surf.elem_edges
-    with utils.File(fn, 'wb') as fil:
+    with pf.File(fn, 'wb') as fil:
         writeText(fil, f"{coords.shape[0]} {edges.shape[0]} "
                        f"{faces.shape[0]}\n")
         writeData(fil, coords, fmt='%f', sep=' ')
@@ -631,7 +630,7 @@ def writeSTL(fn, x, n=None, binary=False, color=None):
         If int, values are in the range 0..255. Either 3 (RGB) or 4 (RGBA)
         components should be given. If only 3, an alpha value will be added:
         pf.canvas.transparency if float, or 128 if int type was used.
-        Float values are converted to int using :func:`colors.Color(color).RGBA`.
+        Float values are converted to int using :func:`pf.Color(color).RGBA`.
         Note that color can only be used with a binary STL format, and
         is not recognized by all STL processing software.
 
@@ -692,7 +691,7 @@ def writeSTL(fn, x, n=None, binary=False, color=None):
     if pf.verbosity(2):
         print(f"Writing {x.shape[0]} triangles")
     mode = 'wb' if binary else 'w'
-    with utils.File(fn, mode) as fil:
+    with pf.File(fn, mode) as fil:
         if binary:
             write_stl_bin(fil, x, color)
         else:
@@ -747,8 +746,7 @@ def write_stl_bin(fil, x, color=None):
 
     """
     if color is not None:
-        from pyformex.colors import Color
-        color = Color(color).RGBA
+        color = pf.Color(color).RGBA
     ver = pf.fullVersion().encode('latin1')
     if len(ver) > 50:
         ver = ver[:50]

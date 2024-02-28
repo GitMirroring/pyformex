@@ -105,17 +105,33 @@ refcfg = None  # the reference configuration
 preffile = None  # the file where the preferenced configuration will be saved
 
 # Import the remaining pyFormex core functionality
-from .software import Module, External
-# from .script import *
-# from .core import *
-from .main import run, onExit
+from .main import main
+#from .tinycore import *
+
+def publicKeys(module=None, skip='_'):
+    if module is None:
+        keys = globals().keys()
+    else:
+        keys = dir(module)
+    return sorted([k for k in keys if not k.startswith(skip)])
+
+def publicVars(module=None, skip='_'):
+    if module is None:
+        _dict = globals()
+    else:
+        _dict = vars(module)
+    return [item for item in _dict.items() if not item[0].startswith(skip)]
+
+
+def _finalize_startup():
+    from . import core
+    if __debug__:
+        print(publicKeys(core))
+    globals().update(publicVars(core))
 
 if __debug__:
-    def publicKeys(skip='_'):
-        return sorted([k for k in globals().keys() if not k.startswith(skip)])
-    print("pyFormex global definitions:", publicKeys('__'))
+    print("pyFormex global definitions:", publicKeys(skip='__'))
     print("pyFormex public definitions:", publicKeys())
-
 
 # Remove symbols that were imported for local use
 del Config

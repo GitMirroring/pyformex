@@ -499,13 +499,14 @@ def exportMesh():
 
 # TODO: this should be merged with export_surface
 def exportWebgl():
+    from . import webgl
     F = selection.check(single=True)
     if F:
         fn = askFilename(pf.cfg['workdir'], 'stl')
         if fn:
             print("Exporting surface model to %s" % fn)
             with busyCursor():
-                F.webgl(fn)
+                webgl.surface2webgl(F, fn)
 
 
 def convertGeometryFile():

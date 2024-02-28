@@ -36,7 +36,6 @@ import pyformex as pf
 from pyformex import arraytools as at
 from pyformex import geomtools as gt
 from pyformex import utils
-from pyformex import colors
 from pyformex.gui import menu
 from pyformex.gui import draw as gs
 from pyformex.gui import toolbar
@@ -123,7 +122,7 @@ def labelPoints2DDialog(default='point'):
         _I('missing', choices=['o', 'r', 'e']),
         _I('zvalue', 0.),
         _I('npoints', -1),
-        _I('palette', 'dark', choices=list(colors.Palette.keys())),
+        _I('palette', 'dark', choices=list(pf.color.Palette.keys())),
         # _I('keeplines', False),
     ], enablers=[
         ('target', 'surface', 'surface', 'missing'),
@@ -143,7 +142,7 @@ def labelPoints2DDialog(default='point'):
             res.pop('surface')
             res.pop('missing')
         palette = res.pop('palette')
-        with gs.TempPalette(colors.Palette[palette]):
+        with gs.TempPalette(pf.color.Palette[palette]):
             return tools.labelPoints2D(labels=LABELS, **res)
 
 

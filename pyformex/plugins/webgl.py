@@ -40,7 +40,6 @@ import numpy as np
 import pyformex as pf
 from pyformex import utils
 from pyformex import Path
-from pyformex import colors
 from pyformex.olist import List, intersection
 from pyformex.mydict import Dict
 from pyformex.arraytools import checkFloat, checkArray, checkInt
@@ -690,7 +689,7 @@ def createWebglHtml(name, scripts=[], bgcolor='white', body='',
 %s
 </body>
 </html>
-""" % (colors.Color(bgcolor).web, body)
+""" % (pf.Color(bgcolor).web, body)
 
     htmlfile = Path(name)
     htmlfile.write_text(s)

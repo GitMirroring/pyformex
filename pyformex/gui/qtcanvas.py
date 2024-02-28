@@ -535,7 +535,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         """
         from pyformex.plugins.isosurface import isoline
         from pyformex.formex import Formex
-        from pyformex.colors import luminance, lightness, Color
+        from pyformex.color import luminance, lightness, Color
         self.camera.lock()
         w, h = self.saneSize(*size)
         rgb = self.rgb((w, h)) / 255

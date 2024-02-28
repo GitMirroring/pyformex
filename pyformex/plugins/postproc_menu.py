@@ -31,7 +31,6 @@ import numpy as np
 
 import pyformex as pf
 from pyformex import utils
-#from pyformex import colors
 from pyformex.gui import menu, QtGui, QtCore, QtWidgets
 from pyformex.core import *
 from pyformex.gui.colorscale import ColorScale

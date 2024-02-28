@@ -34,7 +34,6 @@ import numpy as np
 import pyformex as pf
 from pyformex import simple
 from pyformex.formex import Formex
-from pyformex import colors
 from .drawable import Actor
 from .textext import FontTexture
 from .sanitize import saneFloat
@@ -214,7 +213,7 @@ class ColorLegend(Actor):
         if self.ngrid > 0:
             F = simple.rectangle(1, self.ngrid, self.w, self.h).trl(
                 [self.x, self.y, 0.])
-            G = Actor(F, rendertype=2, lighting=False, color=colors.black,
+            G = Actor(F, rendertype=2, lighting=False, color=pf.color.black,
                       linewidth=self.linewidth, mode='wireframe')
             self.children.append(G)
 
@@ -266,7 +265,8 @@ class ColorLegend(Actor):
 
 
 def Grid(nx=(1, 1, 1), ox=(0.0, 0.0, 0.0), dx=(1.0, 1.0, 1.0),
-         planes='b', lines='b', planecolor=colors.white, linecolor=colors.black,
+         planes='b', lines='b',
+         planecolor=pf.color.white, linecolor=pf.color.black,
          alpha=0.3, name='_grid_', **kargs):
     """Creates a (set of) grid(s) in (some of) the coordinate planes.
 

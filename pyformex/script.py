@@ -37,19 +37,18 @@ import sys
 import time
 
 import pyformex as pf
-from pyformex import utils
-from pyformex.path import Path
-from pyformex.timing import Timing
-from pyformex.geometry import Geometry
+from . import utils
+from .path import Path
+from .timing import Timing
+from .geometry import Geometry
 
 
-__all__ = ('chdir', 'runAny', 'scriptLock',
-           'scriptRelease', 'listAll')
+__all__ = ('chdir', 'runAny', 'scriptLock', 'scriptRelease')
 
 ######################### Exceptions #########################################
 
 
-class _Exit(Exception):
+class ScriptExit(Exception):
     """Exception raised to exit from a running script."""
     pass
 
@@ -59,42 +58,6 @@ scriptname = None                 # name of running script/app
 scriptmode = None                 # running script mode: script/app
 scriptlock = set()                # script locks
 
-# print function allowing a (nonfunctional) 'color' argument
-def printc(*args, color=None, bgcolor=None, **kargs):
-    """Print in color on an ANSI terminal"""
-    from colors import Color, ansi
-    if color:
-        print(Color(color).fg, sep='', end='')
-    if bgcolor:
-        print(Color(bgcolor).bg, sep='', end='')
-    print(*args, **kargs)
-    if color or bgcolor:
-        print(ansi.reset+ansi.erase_eol, sep='', end='')
-
-# def printc(*args, color=None, bgcolor=None, **kargs):
-#     """Print in color on an ANSI terminal"""
-#     from colors import Color, ansi
-#     import io
-#     if color or bgcolor:
-#         file = kargs.pop('file', None)
-#         end = kargs.pop('end', '\n')
-#         output = io.StringIO()
-#         print(*args, file=output, **kargs)
-#         output = output.getvalue() + ansi.defaultbg + ansi.reset
-#         if color:
-#             output = Color(color).fg + output
-#         if bgcolor:
-#             output = Color(bgcolor).bg + output
-#         if file:
-#             kargs['file'] = file
-#         kargs['end'] = ''
-#         kargs['flush'] = True
-#         print(output, **kargs)
-#         kargs['end'] = end
-#         #print(**kargs)
-#     else:
-#         print(*args, **kargs)
-
 
 
 # Error printing in nongui mode
@@ -103,44 +66,9 @@ def _print_err(*args, **kargs):
     print(*args, **kargs)
 
 
-pf.print = printc
+pf.print = pf.color.printc
 pf.warning = _print_err
 pf.error = _print_err
-
-############################# Globals for scripts ############################
-
-
-def Globals():
-    """Return the globals that are passed to the scripts on execution.
-
-    When running pyformex with the --nogui option, this contains all the
-    globals defined in the module formex (which include those from
-    coords, arraytools and numpy.
-
-    When running with the GUI, this also includes the globals from gui.draw
-    (including those from gui.color).
-
-    Furthermore, the global variable __name__ will be set to either 'draw'
-    or 'script' depending on whether the script was executed with the GUI
-    or not.
-    """
-    # :DEV it is not a good idea to put the pf.PF in the globals(),
-    # because pf.PF may contain keys that are not valid Python names
-    g = {}
-    g.update(globals())
-    from pyformex import core
-    g.update(core.__dict__)
-    if pf.GUI:
-        from pyformex.gui import draw
-        g.update(draw.__dict__)
-    # Set module correct
-    if pf.GUI:
-        modname = '__draw__'
-    else:
-        modname = '__script__'
-    g['__name__'] = modname
-    return g
-
 
 #################### Interacting with the user ###############################
 
@@ -258,10 +186,12 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
         pf.GUI.startRun()
 
     # Get the globals
-    g = Globals()
-    if filename:
-        g.update({'__file__': filename})
-    g.update({'_argv_': argv})
+    g = {
+        'pf': pf,
+        '__name__': '__draw__' if pf.GUI else '__script__',
+        '__file__': filename,
+        '_argv_': argv,
+    }
 
     if encoding=='egg':
         import base64
@@ -283,7 +213,8 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
 
     # Execute the code
     try:
-        pf.interpreter.locals.update(g)
+        if not pf.options.future:
+            pf.interpreter.locals.update(g)
         pf.interpreter.runsource(scr, str(filename), 'exec')
 
     except SystemExit:
@@ -628,11 +559,9 @@ def breakpt(msg=None):
 
 
 def raiseExit():
-    if pf.debugon(pf.DEBUG.SCRIPT):
-        print("RAISING SystemExit")
     if pf.GUI:
         pf.GUI.drawlock.release()
-    raise _Exit("EXIT REQUESTED FROM SCRIPT")
+    raise ScriptExit("Exit requested from script")
 
 
 def enableBreak(mode=True):

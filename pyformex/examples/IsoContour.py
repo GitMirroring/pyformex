@@ -35,7 +35,7 @@ _techniques = ['isoline', ]
 
 from pyformex.gui.draw import *
 from pyformex.plugins.isosurface import isoline
-from pyformex.colors import lightness, luminance
+from pyformex.color import lightness, luminance
 from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
 
 def run():

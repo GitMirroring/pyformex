@@ -43,37 +43,38 @@ Warning
 This module is currently in transient state and subject to future changes.
 """
 import numpy as np
+from . import arraytools as at
+from . import color
+from . import fileread
+from . import filewrite
+from . import geomtools
+from . import software
+from . import script
+from . import simple
+from . import utils
 
-import pyformex as pf
-
-from pyformex import arraytools as at
-from pyformex import geomtools as gt
-from pyformex import utils
-from pyformex import software
-from pyformex import simple
-from pyformex import fileread
-from pyformex import filewrite
-from pyformex import colors
-from pyformex import script
-
-from pyformex.script import *
-from pyformex.coords import *
-from pyformex.coordsys import *
-from pyformex.curve import *
-from pyformex.elements import Elems
-from pyformex.field import Field
-from pyformex.formex import *
-from pyformex.geomfile import GeometryFile
-from pyformex.globalformat import floatformat
-from pyformex.mesh import Mesh
-from pyformex.path import Path
-from pyformex.polygons import Polygons
-from pyformex.project import Project
-from pyformex.pzffile import PzfFile
-from pyformex.olist import List
-from pyformex.varray import Varray
-from pyformex.timing import Timing
-from pyformex.trisurface import *
+from .main import onExit
+from .software import Module, External
+from .script import *
+from .color import *
+from .coords import *
+from .coordsys import *
+from .curve import *
+from .elements import Elems
+from .field import Field
+from .filetools import File
+from .formex import Formex, connect
+from .geomfile import GeometryFile
+from .globalformat import floatformat
+from .mesh import Mesh
+from .path import Path
+from .polygons import Polygons
+from .project import Project
+from .pzffile import PzfFile
+from .olist import List
+from .timing import Timing
+from .trisurface import *
+from .varray import Varray
 
 
 def readGeometry(filename, filetype=None, target=None, **kargs):
@@ -185,7 +186,7 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
             j += 1
 
     elif filetype in utils.fileTypes('tetgen'):
-        from pyformex.plugins import tetgen
+        from .plugins import tetgen
         res = tetgen.readTetgen(filename)
 
     else:
@@ -231,7 +232,7 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
     filename = Path(filename)
     writer = kargs.pop('writer', None)
     if writer == 'meshio':
-        from pyformex.plugins.mesh_io import writeMesh
+        from .plugins.mesh_io import writeMesh
         for name in obj:
             writeMesh(filename, obj[name])
             return 1
@@ -292,7 +293,7 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
             nobj += 1
 
     elif ftype == 'inp':
-        from pyformex.plugins import fe_abq
+        from .plugins import fe_abq
         for name in obj: # There is only one and it's a Mesh
             M = obj[name]
             fe_abq.exportMesh(filename, M, eltype=kargs['eltype'])

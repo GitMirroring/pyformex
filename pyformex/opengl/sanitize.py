@@ -38,7 +38,6 @@ for use in the opengl rendering functions.
 import numpy as np
 
 import pyformex as pf
-from pyformex import colors
 from pyformex import arraytools as at
 
 ### Sanitize settings ###############################################
@@ -91,11 +90,11 @@ def saneColor(color):
     array([0., 0., 0.])
     """
     try:
-        return colors.colorArray(color)
-    except colors.InvalidColor as e:
+        return pf.color.colorArray(color)
+    except pf.color.InvalidColor as e:
         if pf.verbosity(3):
             print("saneColor:", e)
-        return colors.colorArray(colors.black)
+        return pf.color.colorArray(pf.color.black)
 
 
 def saneColorSet(color=None, colormap=None, *, shape=(1,)):
@@ -146,11 +145,11 @@ def saneColorSet(color=None, colormap=None, *, shape=(1,)):
 
     >>> saneColorSet('red', shape=(2,))
     (array([1., 0., 0.]), None)
-    >>> saneColorSet(colors.red, shape=(3,2))
+    >>> saneColorSet(pf.color.red, shape=(3,2))
     (array([1., 0., 0.]), None)
-    >>> saneColorSet(1, colors.palette, shape=(2,))
+    >>> saneColorSet(1, pf.color.palette, shape=(2,))
     (array([1., 0., 0.]), None)
-    >>> saneColorSet(1, colors.palette, shape=(3,2))
+    >>> saneColorSet(1, pf.color.palette, shape=(3,2))
     (array([1., 0., 0.]), None)
 
     A set (tuple, list or array) of colors is expanded to match shape
@@ -158,7 +157,7 @@ def saneColorSet(color=None, colormap=None, *, shape=(1,)):
     >>> saneColorSet(('red',), shape=(2,))
     (array([[1., 0., 0.],
            [1., 0., 0.]]), None)
-    >>> saneColorSet((colors.red, colors.green), shape=(3,2))
+    >>> saneColorSet((pf.color.red, pf.color.green), shape=(3,2))
     (array([[[1., 0., 0.],
             [1., 0., 0.]],
     <BLANKLINE>
@@ -167,9 +166,9 @@ def saneColorSet(color=None, colormap=None, *, shape=(1,)):
     <BLANKLINE>
            [[1., 0., 0.],
             [1., 0., 0.]]]), None)
-    >>> saneColorSet((1,), colors.palette, shape=(2,))
+    >>> saneColorSet((1,), pf.color.palette, shape=(2,))
     (array([1., 0., 0.]), None)
-    >>> saneColorSet((1, 2), colors.palette, shape=(3,2))
+    >>> saneColorSet((1, 2), pf.color.palette, shape=(3,2))
     (array([[1, 1],
            [2, 2],
            [1, 1]]), array([[0.4, 0.4, 0.4],

@@ -31,7 +31,6 @@ import numpy as np
 
 import pyformex as pf
 from pyformex import Path
-from pyformex import colors
 from pyformex import geomtools
 from pyformex.opengl import decors
 from pyformex.gui import draw as ps
@@ -164,8 +163,7 @@ def partition(Fin, prop=0):
     ps.fgcolor('magenta')
     SD = decors.Line(w/2, 0, w/2, h)
     ps.decorate(SD)
-
-    ps.fgcolor(colors.black)
+    ps.fgcolor(pf.color.black)
 
     V, P, N = prepare(V)
     while True:

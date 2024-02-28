@@ -29,16 +29,15 @@
 This example shows a custom colormap and allows the user to pick a color
 and retrieve its name and value. Currently it only
 """
-
 _level = 'normal'
 _topics = ['color']
 _techniques = ['color', 'colormap', 'pick']
 
-from pyformex.gui.draw import *
-from pyformex import colors
-from pyformex.globalformat import *
-
 import math
+
+import pyformex as pf
+from pyformex.gui.draw import *
+from pyformex.globalformat import *
 
 twosquares = "\u2B1B" * 2 + ' '
 
@@ -71,12 +70,12 @@ def run():
     global colornames, colormap
     clear()
     flatwire()
-    res = askItems([_I('coll', choices=colors.colorsets(), itemtype='hradio')])
+    res = askItems([_I('coll', choices=pf.color.colorsets(), itemtype='hradio')])
     if not res:
         return
     cset = res['coll']
-    colornames = colors.colornames(cset)
-    colormap = colors.colorArray(list(colors.colorset(cset).values()))
+    colornames = pf.color.colornames(cset)
+    colormap = pf.color.colorArray(list(pf.color.colorset(cset).values()))
     maxlen = max(len(color) for color in colornames)
     ncolors = len(colornames)
     if cset == 'pf':

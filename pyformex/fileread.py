@@ -37,7 +37,6 @@ import numpy as np
 import pyformex as pf
 import pyformex.arraytools as at
 from pyformex import utils
-from pyformex import colors
 from pyformex.path import Path
 from pyformex.varray import Varray
 from pyformex.connectivity import Connectivity
@@ -577,7 +576,7 @@ def read_stl_bin(fil):
     i = head.find(b'COLOR=')
     if i >= 0 and i <= 70:
         color = np.frombuffer(head[i + 6:i + 10], dtype=np.uint8, count=4)
-        color = colors.Color(color)
+        color = pf.Color(color)
     else:
         color = None
 

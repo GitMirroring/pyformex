@@ -33,7 +33,6 @@ modify the rendered scene.
 
 import pyformex as pf
 from .actors import Actor
-from pyformex import colors
 from pyformex.gui.widgets import _T, _I, Dialog
 
 
@@ -52,7 +51,7 @@ def objectDialog(obj=None, unlike='object_', **kargs):
         key = field.text()
         val = field.value()
         if key in ['objectColor', 'objectBkColor']:
-            val = colors.Color(val)
+            val = pf.Color(val)
         print(f"{actor.name}: {key} = {val}")
         setattr(actor, key, val)
         pf.canvas.update()

@@ -34,7 +34,6 @@ from dataclasses import dataclass, asdict
 import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
-from pyformex import colors
 from pyformex.mydict import Dict
 from .sanitize import saneColor
 
@@ -105,11 +104,11 @@ class Light():
 
     def setValues(self, ambient=None, diffuse=None, specular=None, position=None):
         if ambient is not None:
-            self.ambient = colors.Color(ambient)
+            self.ambient = pf.Color(ambient)
         if diffuse is not None:
-            self.diffuse = colors.Color(diffuse)
+            self.diffuse = pf.Color(diffuse)
         if specular is not None:
-            self.specular = colors.Color(specular)
+            self.specular = pf.Color(specular)
         if position is not None:
             self.position = at.checkArray(position, (3,), 'f')
 

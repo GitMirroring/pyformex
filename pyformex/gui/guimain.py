@@ -1480,7 +1480,9 @@ You should seriously consider to bail out now!!!
     pf.GUI = Gui(windowname, size, pos, splitsize)
 
     # update interpreter locals
-    pf.interpreter.locals.update(script.Globals())
+    # update pf with the GUI definitions
+    #pf.interpreter.locals.update(script.Globals())
+    _finalize_gui_startup()
 
     # setup the console
     pf.GUI.console.clear()
