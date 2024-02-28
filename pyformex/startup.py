@@ -35,7 +35,7 @@ import importlib.machinery
 
 import pyformex as pf
 
-__all__ = ['Version', 'fullVersion',
+__all__ = ['Version', 'fullVersion', 'banner',
            'FatalError', 'RequirementsError', 'ImplementationError',
            'pyformexdir', '_installtype',
            ]
@@ -49,7 +49,11 @@ minimal_version = 0x03080000
 target_version = 0x030B0000
 numpy_version = '>=1.16'
 
-messages = []
+_license_ = (
+    "pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, "
+    "and you are welcome to redistribute it under the conditions of the "
+    "GNU General Public License, version 3 or later. See Help->License "
+    "or the file LICENSE for details.")
 
 def Version():
     """Return a string with the pyFormex name and version"""
@@ -63,6 +67,11 @@ def fullVersion():
     else:
         return f"{Version()} ({__revision__}) DEVELOPMENT VERSION"
 
+def banner():
+    """Return the program banner"""
+    return f"{pf.fullVersion()}  (C) Benedict Verhegghe\n" + _license_
+
+messages = []
 
 # Fatal errors
 class FatalError(Exception):

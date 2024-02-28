@@ -32,6 +32,8 @@ startup script.
 """
 import sys
 import os
+import code
+
 from contextlib import redirect_stdout, redirect_stderr
 
 import pyformex as pf
@@ -521,13 +523,8 @@ def main(args=[]):  # noqa: C901
         pf.options.interactive = True
 
     # Create the interpreter for script mode
-    import code
-    #from pyformex import script
-    # TODO: if we move this earlier, we can avoid some imports
-    #pf._finalize_startup()
-    environment = {'pf': pf}
-    print(f"BEFORE INTERPRETER {sorted(environment.keys())=}")
-    pf.interpreter = code.InteractiveInterpreter(environment)
+    context = {'pf': pf}
+    pf.interpreter = code.InteractiveInterpreter(context)
 
     onExit(savePreferences)
 
@@ -554,10 +551,14 @@ def main(args=[]):  # noqa: C901
     sys.stderr.flush()
     with redirect_stdout(stdout), redirect_stderr(stderr):
 
-        # Display the startup warnings
-        for msg in pf.startup.messages:
-            utils.warn(msg)
+        if not pf.options.gui:
+            # Display the banner now
+            pf.print(pf.banner())
 
+        # Display the startup warnings
+        if pf.startup.messages:
+            pf.warning('\n\n'.join(pf.startup.messages))
+            #pf.startup.messages = [] # keep to show later?
         #
         # Qt may have changed the locale.
         # Since a LC_NUMERIC setting other than C may cause lots of troubles
@@ -589,35 +590,30 @@ def main(args=[]):  # noqa: C901
             if pf.debugon(pf.DEBUG.INFO):
                 print(f"Remaining args: {args}")
             from pyformex.script import processArgs
-            print(f"BEFORE PROCESSARGS {sorted(environment.keys())=}")
             res = processArgs(args)
-
             if res:
-                if pf.options.gui:
-                    print("There was an error while executing a script")
-                else:
-                    return res  # EXIT
+                pf.error(f"Exited with code {res} from arguments: {args}")
 
         # if we have a gui, go into gui interactive mode
         if pf.GUI:
             res = pf.GUI.run()
-
-
-    print(f"BEFORE INTERACTIVE {sorted(environment.keys())=}")
+        if res:
+            pf.error(f"GUI exited with code {res}")
 
     if pf.options.interactive:
         # Go into console interactive mode
-        import readline  # noqa: F401 (allows Up/Down/History in the console)
-        import code
-        shell = code.InteractiveConsole(environment)
-        shell.interact()
+        import readline
+        import rlcompleter
+        readline.set_completer(rlcompleter.Completer(context).complete)
+        readline.parse_and_bind("tab: complete")
+        shell = code.InteractiveConsole(context)
+        shell.interact(banner="\nWelcome to the pyFormex interactive console")
 
     # Exit
     if pf.debugon(pf.DEBUG.INFO):
         print("Running (nongui) exit functions")
     for func in on_exit:
         func()
-    # pf.logger.info(f"{pf.fullVersion()} exit with status {res}")
     if pf.debugon(pf.DEBUG.INFO):
         print(f"Exiting main with code {res}")
     return res

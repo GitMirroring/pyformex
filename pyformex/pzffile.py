@@ -38,8 +38,8 @@ import re
 import numpy as np
 
 import pyformex as pf
-from pyformex import utils
-from pyformex.path import Path
+from . import utils
+from .path import Path
 
 __all__ = ['PzfFile']
 

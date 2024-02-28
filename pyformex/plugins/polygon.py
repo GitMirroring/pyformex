@@ -31,8 +31,9 @@
 import numpy as np
 
 from pyformex import arraytools as at
+from pyformex.geometry import Geometry
+from pyformex.core import Coords, Formex, PolyLine, TriSurface
 from pyformex.gui import draw
-from pyformex.core import Coords, Formex, Geometry, PolyLine, TriSurface
 
 ############################################################################
 
@@ -211,7 +212,6 @@ class Polygon(Geometry):
 
 
     def toFormex(self):
-        from pyformex.formex import Formex
         x = np.stack([self.coords, np.roll(self.coords, -1, axis=0)], axis=1)
         return Formex(x)
 

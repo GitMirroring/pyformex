@@ -77,7 +77,7 @@ _sphinx = 'sphinx' in sys.modules
 ################ pyFormex global variables and functions ###############
 
 # The GUI parts
-app_started = False
+_app_started = False
 interactive = False
 app = None  # the QApplication
 GUI = None  # the GUI QMainWindow

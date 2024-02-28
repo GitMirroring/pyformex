@@ -37,11 +37,20 @@ from ..gui import draw as gs
 from ..gui.draw import _I
 
 class Objects():
-    """A selection of objects from the pyFormex Globals().
+    """A selection of objects from the pyFormex Project.
 
-    The class provides facilities to filter the global objects by their type
-    and select one or more objects by their name(s). The values of these
-    objects can be changed and the changes can be undone.
+    The class provides facilities to filter the global Project objects
+    by their type and/or name. It provides functionality to change these
+    objects can be changed and to undo the (last) changes.
+
+    Parameters
+    ----------
+     clas=None, like=None, filter=None, namelist=[]):
+        If a filter is given, only objects passing it will be accepted.
+        The filter will be applied dynamically on the dict.
+
+        If a list of names is given, the current selection will be set to
+        those names (provided they are in the dictionary).
 
     Examples
     --------
@@ -60,13 +69,7 @@ class Objects():
     """
 
     def __init__(self, clas=None, like=None, filter=None, namelist=[]):
-        """Create a new selection of objects.
-
-        If a filter is given, only objects passing it will be accepted.
-        The filter will be applied dynamically on the dict.
-
-        If a list of names is given, the current selection will be set to
-        those names (provided they are in the dictionary).
+        """Create a new selection of objects .
         """
         self.clas = clas
         self.like = like

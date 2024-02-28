@@ -35,17 +35,135 @@ import re
 import numpy as np
 
 import pyformex as pf
-import pyformex.arraytools as at
-from pyformex import utils
-from pyformex.path import Path
-from pyformex.varray import Varray
-from pyformex.connectivity import Connectivity
-from pyformex.coords import Coords
-from pyformex.mesh import Mesh
-from pyformex.pzffile import loadPZF as readPZF
+from . import arraytools as at
+from . import utils
+from .path import Path
+from .varray import Varray
+from .coords import Coords
+from .elements import Elems
+from .mesh import Mesh
+from .pzffile import loadPZF as readPZF
 
-__all__ = ['readPZF', 'readPGF', 'readOFF', 'readOBJ', 'readPLY', 'readGTS',
-           'readSTL']
+__all__ = ('readGeometry', )
+
+
+def readGeometry(filename, filetype=None, target=None, **kargs):
+    """Read geometry from a stored file.
+
+    This is a wrapper function over several other functions specialized
+    for some file type. Some file types require the existence of more
+    than one file, may need to write intermediate files, or may call
+    external programs. Some file types contain a single geometric object,
+    others can contain collections of objects. Some formats store other
+    than geometric information, like colors, normals or field variables.
+
+    Parameters
+    ----------
+    filename: :term:`path-like`
+        The name of the file to read. If the filetype requires the existence
+        of more than one file (e.g. tetgen), only a single one should be
+        specified and the others are derived from it. Usually, the filename
+        has a suffix that hints at the filetype.
+        Most of the pyFormex readers transparently support decompression of
+        compressed files. This works if the filename ends on '.gz' or '.bz2'.
+    filetype: str, optional
+        The file type. If not specified, it is derived from the filename
+        suffix. Currently the following file types can be handled:
+
+        pzf: pyFormex Zip File, see :class:`PzfFile`,
+        pyf: pyFormex Project File, see :class:`GeometryFile`,
+        pgf: pyFormex Geometry File, see :func:`readPGF`,
+        obj: Wavefront .obj file, see :func:`readOBJ`,
+        off: Geomview .off file, see :func:`readOFF`,
+        ply: Polygon File Format, see :func:`readPLY`,
+        neu: Gambit Neutral file, see :func:`readNEU`,
+        stl: stereolithography file, see :func:`readSTL`,
+        gts: libgts file format, see :func:`readGTS`,
+        surface: a generic filetype for any of the following formats
+            holding a triangulated surface: stl, gts, off, neu,
+            see :func:`TriSurface.read`,
+        inp: Abaqus and CalculiX input format, see :func:`readINP`,
+        tetgen: a generic filetype for several tetgen files,
+            see :func:`plugins.tetgen.readTetgen`
+    target: str, optional
+        The target object type. Currently, the only accepted value is
+        'surface'. In combination with a file of type 'obj', 'off', 'ply'
+        or 'neu', it will return TriSurface objects instead of the more general
+        Mesh objects.
+    mplex: int, optional
+        For 'obj', 'off' and 'ply' types, specifies the maximum accepted
+        plexitude of the objects. Larger plexitudes are decomposed into
+        smaller ones.
+
+    Returns
+    -------
+    dict
+        A dictionary with named geometry objects read from the file.
+
+    """
+    filename = Path(filename)
+    res = {}
+    compr = None
+    if filetype is None:
+        filetype, compr = filename.ftype_compr()
+    else:
+        filetype = filetype.lower()
+
+    print(f"Reading file {filename} of type {filetype.upper()}")
+
+    if filetype == 'pzf':
+        res = PzfFile(filename).load()
+
+    elif filetype == 'pyf':
+        res = dict(Project(filename, access='r'))
+
+    elif filetype == 'pgf':
+        res = readPGF(filename)
+
+    elif filetype in ['obj', 'off', 'ply'] and target != 'surface':
+        reader = globals()['read'+filetype.upper()]
+        poly = reader(filename)
+        name = poly.attrib('name')
+        # mplex = kargs.get('mplex',None)
+        # if mplex is not None:
+        #     poly = poly.reduce(mplex)
+        if name is None:
+            name = next(utils.autoName(Polygons))
+        res = {name: poly}
+
+    elif filetype == 'neu' and target != 'surface':
+        mesh = readNEU(filename)
+        res[f"{filename.stem}"] = mesh
+
+    # Beware! this should come after 'obj'... poly types, otherwise
+    # non-triangles in the files will be skipped
+    elif filetype in utils.fileTypes('surface') or \
+         filetype in utils.fileTypes('tetsurf') or \
+         filetype in utils.fileTypes('vtk'):
+        S = TriSurface.read(filename)
+        name = next(utils.autoName(TriSurface))
+        res = {name: S}
+
+    elif filetype == 'inp':
+        parts = readINP(filename)
+        color_by_part = len(parts) > 1
+        j = 0
+        for name in parts:
+            for i, mesh in enumerate(parts[name].meshes()):
+                p = j if color_by_part else i
+                print(f"Color {p}")
+                res[f"{name}-{i}"] = mesh.setProp(p)
+            j += 1
+
+    elif filetype in utils.fileTypes('tetgen'):
+        from .plugins import tetgen
+        res = tetgen.readTetgen(filename)
+
+    else:
+        raise ValueError(
+            f"Can not import files of type {filetype} ({filename})")
+
+    return res
 
 
 def readPGF(filename, count=-1):
@@ -145,7 +263,7 @@ def readOFF(filename):    # noqa: C901
     faces = []
     stage = STAGE.INIT
     name = None
-    with utils.File(filename, 'r') as fil:
+    with pf.File(filename, 'r') as fil:
         for line in fil:
             comment = line.find('#')
             if comment >= 0:
@@ -266,7 +384,7 @@ def readOBJ(filename):
     faces = []
     # lines = []
     name = None
-    with utils.File(filename, 'r') as fil:
+    with pf.File(filename, 'r') as fil:
         for line in fil:
             s = line.split()
             if len(s) == 0:
@@ -365,7 +483,7 @@ def readPLY(filename, check=True):
     filename = Path(filename)
     if pf.verbosity(1):
         print(f"Read PLY file {filename.absolute()}")
-    with utils.File(filename, 'rb') as fil:
+    with pf.File(filename, 'rb') as fil:
         ply_data = PlyData.read(fil)
     name = None
     for line in ply_data._get_comments():
@@ -434,7 +552,7 @@ def readGTS(filename):
     filename = Path(filename)
     if pf.verbosity(1):
         print(f"Read GTS file {filename.absolute()}")
-    with utils.File(filename, 'r') as fil:
+    with pf.File(filename, 'r') as fil:
         header = fil.readline().split()
         ncoords, nedges, nfaces = [int(i) for i in header[:3]]
         if len(header) >= 7 and header[6].endswith('Binary'):
@@ -527,7 +645,7 @@ def readSTL(filename):
     filename = Path(filename)
     if pf.verbosity(1):
         print(f"Read STL file {filename.absolute()}")
-    with utils.File(filename, 'rb') as fil:
+    with pf.File(filename, 'rb') as fil:
         head = fil.read(5)
         asc = head[:5] == b'solid'
         fil.seek(0)
@@ -784,7 +902,7 @@ def readElems(fil, nplex):
     """Read a set of elems of plexitude nplex from an open mesh file"""
     print(f"Reading elements of plexitude {nplex}")
     e = np.fromfile(fil, sep=" ", dtype=at.Int).reshape(-1, nplex)
-    e = Connectivity(e)
+    e = Elems(e)
     return e
 
 
@@ -804,7 +922,7 @@ def readMeshFile(filename):
     Returns a dict:
 
     - 'coords': a Coords with all nodes
-    - 'elems': a list of Connectivities
+    - 'elems': a list of Elems
     - 'esets': a list of element sets
     """
     d = {}
@@ -899,7 +1017,7 @@ def readINP(filename, tempdir=None):
                 try:
                     print(f"Converting elements of type {t}")
                     el = nodpos[e]
-                    els = Connectivity(nodpos[e], eltype=t)
+                    els = Elems(nodpos[e], eltype=t)
                     elems.append(els)
                 except Exception:
                     print(f"Conversion failed for elements of type {t}")
@@ -1021,7 +1139,7 @@ def readNEU(filename, return_numbering=False):    # noqa: C901
     filename = Path(filename)
     if pf.verbosity(1):
         print(f"Read NEU file {filename.absolute()}")
-    with utils.File(filename, 'r') as fil:
+    with pf.File(filename, 'r') as fil:
         if find_line(fil, ['NUMNP']):
             # read the parameters
             line = next(fil)

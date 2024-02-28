@@ -276,11 +276,12 @@ class Project(TrackedDict):
 
 
     def __str__(self):
-        return (f"Project name: {self.filename}\n"
-                f"  access: {self.access}, mode: {self.mode}, gzip: {self.gzip}\n"
-                f"  signature: {self.signature}\n"
-                f"  contents: {self.contents()}\n"
-                )
+        return (
+            f"Project name: {self.filename}\n"
+            f"  access: {self.access}, mode: {self.mode}, gzip: {self.gzip}\n"
+            f"  signature: {self.signature}\n"
+            f"  contents: {self.contents()}\n"
+        )
 
 
     def contents(self, *, clas=None, like=None, filtr=None, sort=False):

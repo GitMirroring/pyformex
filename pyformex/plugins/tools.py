@@ -30,44 +30,11 @@
 This is a collection of graphical tools for the pyFormex GUI. Many of
 these tools can be invoked from the Tools menu.
 """
-
+import numpy as np
 import pyformex as pf
-from pyformex.core import np, at, gt, utils, Coords, Formex, Mesh, TriSurface
 from pyformex.collection import Collection
-from pyformex.curve import PolyLine
 from pyformex.gui import draw as gs
 from pyformex.gui.draw import _T, _I
-
-
-def mergedSurface(*objects):
-    """Create a single surface from multiple Geometry objects
-
-    Parameters
-    ----------
-    objects: list of Geometry
-        Any number of Geometry subclass instances. The objects that are
-        TriSurface or convertible to TriSurface are merged into a single
-        surface. The other ones are skipped with a message.
-
-    Returns
-    -------
-    TriSurface
-        A single TriSurface containing all the geometry objects convertable
-        to surface.
-    """
-    surfaces = []
-    for i, obj in enumerate(objects):
-        if not isinstance(obj, TriSurface):
-            try:
-                obj = obj.toSurface()
-            except Exception:
-                print(type(obj))
-                print(f"Skipping object {i}: can not be converted to TriSurface")
-                continue
-        surfaces.append(obj)
-    if surfaces:
-        return TriSurface.concatenate(surfaces)
-    return TriSurface()
 
 ########################### Labels ####################################
 
@@ -97,7 +64,7 @@ class Label:
     (0) [ 0.0000,  0.0000,  0.0000]: origin
     """
     def __init__(self, point, text, color=0):
-        self.point = Coords(point).reshape(3,)
+        self.point = pf.Coords(point).reshape(3,)
         self.text = str(text)
         self.color = int(color)
 
@@ -180,11 +147,11 @@ class Labels:
         if callable(gentext):
             self.gentext = staticmethod(gentext)
         else:
-            self.gentext = utils.autoName('point')
+            self.gentext = pf.utils.autoName('point')
         if callable(gencolor):
             self.gencolor = staticmethod(gencolor)
         else:
-            self.gencolor = utils.Counter()
+            self.gencolor = pf.utils.Counter()
         self.actors = []
         self.pointsize = float(pointsize)
         self.gravity = str(gravity)
@@ -212,7 +179,7 @@ class Labels:
     @property
     def points(self):
         """Return a Coords with all label attachment points"""
-        return Coords([l.point for l in self.labellist])
+        return pf.Coords([l.point for l in self.labellist])
 
     @property
     def texts(self):
@@ -222,7 +189,7 @@ class Labels:
     @property
     def colors(self):
         """Return an int array with all labels colors"""
-        return np.array([l.color for l in self.labellist], dtype=at.Int)
+        return np.array([l.color for l in self.labellist], dtype=pf.Int)
 
     def __str__(self):
         return 'Labels:\n' + '\n'.join([f"  {l}" for l in self.labellist])
@@ -276,7 +243,7 @@ class Labels:
         add: add a Label to the Labels collection
         addLabel: create a Label and add it to the collection
         """
-        point = Coords(point).reshape(1, 3)
+        point = pf.Coords(point).reshape(1, 3)
         text = self.gentext() if text is None else str(text)
         color = self.gencolor() if color is None else int(color)
         return Label(point, text, color)
@@ -313,7 +280,7 @@ class Labels:
         int array
             The indices of the labels matching the provided parameters.
         """
-        return at.where_1d(self.match(point, text, color))
+        return pf.at.where_1d(self.match(point, text, color))
 
     def remove(self, point=None, text=None, color=None):
         """Remove labels by point coordinates, text or color
@@ -453,12 +420,13 @@ def label_coords2D(P, prec):
 
 def label_dist2D(P, Q, prec):
     PQ = Q-P
-    # return f" h={PQ.x:{prec}}, v={PQ.y:{prec}}, d={at.length(PQ[:2]):{prec}}"
-    return f" dist={at.length(PQ[:2]):{prec}} ({PQ.x:{prec}}, {PQ.y:{prec}})"
+    # return f" h={PQ.x:{prec}}, v={PQ.y:{prec}}, d={pf.at.length(PQ[:2]):{prec}}"
+    return f" dist={pf.at.length(PQ[:2]):{prec}} ({PQ.x:{prec}}, {PQ.y:{prec}})"
 
 def label_angle2D(P, Q, R, prec):
-    angle = gt.rotationAngle(R-Q, P-Q, m=(0., 0., 1.), angle_spec=at.DEG)[0]
-    print(angle)
+    angle = pf.geomtools.rotationAngle(
+        R-Q, P-Q, m=(0., 0., 1.), angle_spec=pf.at.DEG)[0]
+    # print(angle)
     return f" angle={angle:{prec}}"
 
 
@@ -583,8 +551,8 @@ def labelPoints2D(query='point', *,
         nonlocal color, labels, cs
         PP = P.toCS(cs)
         QQ = Q.toCS(cs)
-        RR = Coords([QQ.x, PP.y, 0.])
-        # SS = Coords([QQ.x, QQ.y, 0.])
+        RR = pf.Coords([QQ.x, PP.y, 0.])
+        # SS = pf.Coords([QQ.x, QQ.y, 0.])
         R = RR.fromCS(cs)
         # S = SS.fromCS(cs)
         if abs(style) == 1:
@@ -592,7 +560,7 @@ def labelPoints2D(query='point', *,
         elif abs(style) == 2:
             F = Formex([[P, R], [R, Q]]).setProp(color)
         elif abs(style) == 3:
-            F = PolyLine([P, (Q.x, P.y, P.z), (Q.x, Q.y, P.z), Q]).setProp(color)
+            F = pf.PolyLine([P, (Q.x, P.y, P.z), (Q.x, Q.y, P.z), Q]).setProp(color)
         A = gs.draw(F, color='prop', linewidth=linewidth, ontop=True)
         # labels.actors.append(A)
         return A
@@ -605,7 +573,7 @@ def labelPoints2D(query='point', *,
                 surface, dir=pf.canvas.camera.axis, missing=missing)
             if P.shape[0] == 0:
                 return  # No point is created
-        self.drawing = Coords.concatenate([self.drawing, P])
+        self.drawing = pf.Coords.concatenate([self.drawing, P])
         if query in ['point', 'coords']:
             P = self.drawing[-1]
             if drawstyle:
@@ -640,14 +608,14 @@ def labelPoints2D(query='point', *,
     cs = cam.coordsys()
     if surface == '_merged_':
         surface = mergedSurface(*[a.object for a in canvas.actors])
-    if isinstance(surface, TriSurface):
+    if isinstance(surface, pf.TriSurface):
         # Use a z value guaranteeing the closest point to the viewer
         zvalue = surface.center().toCS(cs)[2] + 0.5 * surface.dsize()
     else:
         surface = None
         if zvalue is None:
             zvalue = 0.
-    front = Coords((0., 0., zvalue)).fromCS(cs)
+    front = pf.Coords((0., 0., zvalue)).fromCS(cs)
     zplane = cam.project(front).reshape(3)[2]
     canvas.idraw(zplane=zplane, func=add_point, mouseline=False)
     canvas.removeHighlight()
@@ -662,10 +630,10 @@ def labelPoints2D(query='point', *,
 class Plane():
 
     def __init__(self, points, normal=None, size=(1.0, 1.0)):
-        pts = Coords(points)
+        pts = pf.Coords(points)
         if pts.shape == (3,) and normal is not None:
             P = pts
-            n = Coords(normal)
+            n = pf.Coords(normal)
             if n.shape != (3,):
                 raise ValueError("normal does not have correct shape")
         elif pts.shape == (3, 3,):
@@ -673,7 +641,7 @@ class Plane():
             n = np.cross(pts[1]-pts[0], pts[2]-pts[0])
         else:
             raise ValueError("points has incorrect shape (%s)" % str(pts.shape))
-        s = Coords(size)
+        s = pf.Coords(size)
         self.P = P
         self.n = n
         self.s = s
@@ -712,7 +680,7 @@ def getPoints(K):
             v = K[k]
             o = pf.canvas.actors[k].object
             points.append(o.points()[v])
-    return Coords.concatenate(points)
+    return pf.Coords.concatenate(points)
 
 
 def report(K):
@@ -758,12 +726,12 @@ def reportElements(K):
         obj = pf.canvas.actors[k].object
         s += f"Actor {k} ({obj.__class__.__name__}); Elements {v}\n"
         for p in v:
-            if isinstance(obj, Formex):
-                s += at.stringar(f"  Element {p}: ", obj.coords[p])
-            elif isinstance(obj, Mesh):
+            if isinstance(obj, pf.Formex):
+                s += pf.at.stringar(f"  Element {p}: ", obj.coords[p])
+            elif isinstance(obj, pf.Mesh):
                 e = obj.elems[p]
                 s += f"  Element {p}: {e}\n"
-                s += at.stringar("    Coords: ", obj.coords[e])
+                s += pf.at.stringar("    Coords: ", obj.coords[e])
             if p != v[-1]:
                 s += '\n'
     return s

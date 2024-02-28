@@ -47,7 +47,7 @@ from pyformex.mesh import Mesh
 from pyformex.formex import Formex
 from pyformex.geometry import Geometry
 
-__all__ = ['TriSurface', 'fillBorder']
+__all__ = ('TriSurface', 'mergedSurface', 'fillBorder')
 
 #
 # gts commands used:
@@ -3311,6 +3311,37 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
     pzf_args = ['coords', 'elems']
 
 ############################################################################
+
+
+def mergedSurface(*objects):
+    """Create a single surface from multiple Geometry objects
+
+    Parameters
+    ----------
+    objects: list of Geometry
+        Any number of Geometry subclass instances. The objects that are
+        TriSurface or convertible to TriSurface are merged into a single
+        surface. The other ones are skipped with a message.
+
+    Returns
+    -------
+    TriSurface
+        A single TriSurface containing all the geometry objects convertable
+        to surface.
+    """
+    surfaces = []
+    for i, obj in enumerate(objects):
+        if not isinstance(obj, TriSurface):
+            try:
+                obj = obj.toSurface()
+            except Exception:
+                print(type(obj))
+                print(f"Skipping object {i}: can not be converted to TriSurface")
+                continue
+        surfaces.append(obj)
+    if surfaces:
+        return TriSurface.concatenate(surfaces)
+    return TriSurface()
 
 
 def fillBorder(border, method='radial', dir=None):

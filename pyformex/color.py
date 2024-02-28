@@ -72,6 +72,9 @@ from pyformex import utils
 from pyformex import arraytools as at
 from pyformex.globalformat import floatformat, intformat
 
+__all__ = ['Color', 'colorArray']
+
+
 
 class InvalidColor(ValueError):
     pass
@@ -983,12 +986,14 @@ class ansi:
         return f"\033[48;2;{r};{g};{b}m"
 
 
-def printc(*args, color=None, bgcolor=None, **kargs):
+def printc(*args, sep=' ', end='\n', file=None, flush=False,
+           color=None, bgcolor=None):
     """Print in color on an ANSI terminal
 
     This is functionally equivalent with Python's builtin print function,
     but has two extra parameters that allow printing in color on an ANSI
-    compatible terminal.
+    compatible terminal. When the file parameter is used, color is disabled.
+    When color is used, flush is forced to True.
 
     Parameters
     ----------
@@ -997,19 +1002,24 @@ def printc(*args, color=None, bgcolor=None, **kargs):
     bgcolor: :term:`color_like`
         The backgropund color to be used for the displayed text.
     """
-    if color:
-        print(Color(color).fg, sep='', end='')
-    if bgcolor:
-        print(Color(bgcolor).bg, sep='', end='')
-    print(*args, **kargs)
+    import io
+    if file:
+        color = bgcolor = None
     if color or bgcolor:
-        print(ansi.reset+ansi.erase_eol, sep='', end='')
+        output = io.StringIO()
+        print(*args, sep=sep, end='', file=output, flush=True)
+        output = output.getvalue()
+        bg = Color(bgcolor).bg if bgcolor else ''
+        fg = Color(color).fg if color else ''
+        print(bg, fg, output, ansi.reset_all, sep='', end='\n', flush=True)
+    else:
+        print(*args, sep=sep, end=end, file=file, flush=flush)
 
 
 # TODO: can we remove some of these?
 palette = Color.palette
 grey = Color.grey
-globals().update(colorset('pf'))
+#globals().update(colorset('pf'))
 
 ############################
 ## deprecated functions ##

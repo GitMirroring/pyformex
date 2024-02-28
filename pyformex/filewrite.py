@@ -49,11 +49,118 @@ from .varray import Varray
 from .coords import Coords
 from .formex import Formex
 from .plugins.neu_exp import writeNEU
-from .pzffile import savePZF as writePZF
 
 
-__all__ = ['writePZF', 'writePGF', 'writeOFF', 'writeOBJ', 'writePLY',
-           'writeGTS', 'writeSTL', 'writeNEU', 'writeData', 'writeIData']
+__all__ = ('writeGeometry')
+
+
+def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
+    """Write geometry items to the specified file.
+
+    This is a wrapper function around the many dedicated file
+    exporter functions. It provides a single interface to export
+    geometry to one of many file formats:
+
+    - pyFormex native formats: PZF, PYF, PGF
+    - widely supported geometry formats: OBJ, OFF, PLY, STL, VTP, VTK
+    - GTS, NEU(gambit), SMESH(tetgen), INP(Abaqus)
+    - many more formats supported through mesh_io
+
+    Parameters
+    ----------
+    filename:
+    obj:
+    ftype: str, optional
+    compr: str, optional
+    writer: str, optional
+        If not specified, internal pyFormex functions are used to do
+        the export.
+        If specified, an external library is used to do the export.
+        Currently the only available value is 'meshio'. You need to
+        have the meshio library installed to use it.
+        See https://github.com/nschloe/meshio.
+    mode: str
+        'ascii', 'binary' or 'shortascii'
+
+
+    Returns the number of objects written.
+    """
+    print(f"Exporting {list(obj.keys())}")
+    nobj = 0
+    filename = Path(filename)
+    writer = kargs.pop('writer', None)
+    if writer == 'meshio':
+        from .plugins.mesh_io import writeMesh
+        for name in obj:
+            writeMesh(filename, obj[name])
+            return 1
+
+    if ftype is None:
+        ftype, compr = filename.ftype_compr()
+
+    print(f"Writing file of type {ftype}")
+
+    if ftype == 'pzf':
+        PzfFile(filename).save(**obj, **kargs)
+        nobj = len(obj)
+
+    elif ftype == 'pyf':
+        Project(filename, data=obj).save()
+        nobj = len(obj)
+
+    elif ftype == 'pgf':
+        mode = kargs.pop('mode', 'ascii')
+        sep = '' if mode=='binary' else ' '
+        shortlines = mode.startswith('short')
+        nobj = writePGF(filename, obj, sep=sep, shortlines=shortlines)
+
+    elif ftype in ('obj', 'off', 'ply'):
+        for name in obj: # There is only one and it's a Mesh or Polygons
+            M = obj[name]
+            if not isinstance(M, (Mesh, Polygons)):
+                raise ValueError(
+                    f"Can only export Mesh or Polygon type to {ftype.upper()}")
+            writer = getattr(filewrite, 'write'+ftype.upper())
+            writer(filename, M, name=name)
+            nobj += 1
+            break
+
+    elif ftype in ('neu'):
+        for name in obj: # There is only one and it's a Mesh
+            M = obj[name]
+            writeNEU(filename, M)
+            nobj += 1
+            break
+
+    elif ftype == 'stl':
+        if kargs['binary']:
+            ftype = 'stlb'
+            color = kargs['color']
+            print(f"Also saving color {color}")
+        else:
+            color = None
+        for name in obj:  # There is only one and it's a TriSurface
+            S = obj[name]
+            S.write(filename, ftype, color=color)
+            nobj += 1
+
+    elif ftype in ('gts', 'neu', 'smesh', 'vtp', 'vtk'):
+        for name in obj: # There is only one and it's a TriSurface
+            S = obj[name]
+            S.write(filename, ftype)
+            nobj += 1
+
+    elif ftype == 'inp':
+        from .plugins import fe_abq
+        for name in obj: # There is only one and it's a Mesh
+            M = obj[name]
+            fe_abq.exportMesh(filename, M, eltype=kargs['eltype'])
+            nobj += 1
+
+    else:
+        pf.error(f"Don't know how to export in '{ftype}' format")
+
+    return nobj
 
 
 def writePGF(filename, objects, sep=' ', mode='w', shortlines=False,

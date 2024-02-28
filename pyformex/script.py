@@ -271,23 +271,19 @@ def runScript(fn, argv=[]):
     runAny: run a pyFormex script or app
     """
     fn = Path(fn)
-    msg = f"Running script ({fn})"
     if pf.GUI:
         pf.GUI.scripthistory.add(str(fn))
-        pf.GUI.console.write(msg+'\n', color='red')
-    else:
-        print(msg)
+    pf.print(f"Running script ({fn})", color='red')
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Executing with arguments: {argv}")
     encoding = None
 
     with scripttimer:
         res = playScript(fn.read_text(), fn, fn, argv, encoding)
-    msg = f"Finished script {fn} in {scripttimer.mem:.6f} seconds"
-    if pf.GUI:
-        pf.GUI.console.write(msg+'\n', color='red')
-    else:
-        print(msg)
+
+    pf.print(f"Finished script {fn} in {scripttimer.mem:.6f} seconds",
+             color='red', end='')
+    #pf.print('\nA\n')
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Arguments left after execution: {argv}")
     return res
@@ -593,7 +589,7 @@ def quit():
     This is a hard exit from pyFormex. It is normally not called
     directly, but results from an exit(True) call.
     """
-    if pf.app and pf.app_started:  # quit the QT app
+    if pf.app and pf._app_started:  # quit the QT app
         if pf.debugon(pf.DEBUG.SCRIPT):
             print("draw.exit called while no script running")
         pf.app.quit()  # closes the GUI and exits pyformex
