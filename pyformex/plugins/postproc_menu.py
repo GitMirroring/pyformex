@@ -689,7 +689,7 @@ I strongly recommend you to cancel the operation now.
 
         # import the results DB
         with busyCursor():
-            runScript(fn)
+            pf.script.run(fn)
 
         ### check whether the import succeeded
         name = FeResult._name_

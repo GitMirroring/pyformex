@@ -1,4 +1,4 @@
-# flake8: noqa
+#
 ##
 ##  SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
@@ -35,8 +35,6 @@ Many features from other tool menus may later be inegrated into this one.
 
 import pyformex as pf
 from pyformex import utils
-from pyformex import fileread
-from pyformex import filewrite
 from pyformex import simple
 
 from pyformex.geomfile import GeometryFile
@@ -295,7 +293,7 @@ def importGeometry(ftype=None, compr=False, multi=False, target=None,
         for path in files:
             print(f"Reading geometry file {path}")
             with busyCursor():
-                obj = readGeometry(filename=path, **res, target=target)
+                obj = pf.readGeometry(filename=path, **res, target=target)
                 pf.PF.update(obj)
             print("Items read: " + ', '.join([
                 f"{k}:{obj[k].__class__.__name__}" for k in obj]))
@@ -372,10 +370,10 @@ def importModel(*filenames):
     with busyCursor():
         for f in filenames:
             fn = Path(f)
-            d = fileread.readMeshFile(fn)
+            d = pf.fileread.readMeshFile(fn)
             modelname = fn.stem
             pf.PF.update({modelname: d})
-            M = fileread.extractMeshes(d)
+            M = pf.fileread.extractMeshes(d)
             names = ["%s-%d"%(modelname, i) for i in range(len(M))]
             pf.PF.update2(names, M)
 
@@ -391,7 +389,7 @@ def readInp(fn=None):
 
         with busyCursor():
             for f in fn:
-                fileread.convertInp(f)
+                pf.fileread.convertInp(f)
         return
 
 
@@ -1353,14 +1351,14 @@ def create_menu(before='help'):
         ]
     m = menu.Menu('Geometry', items=MenuData, parent=pf.GUI.menu, before=before)
 
-    ## if not utils.External.has('dxfparser'):
+    ## if not pf.External.has('dxfparser'):
     ##     I = m['Import'].item['AutoCAD .dxf'].setEnabled(False)
 
     # if pf.GUI.modebar and pf.cfg['gui/shrinkbutton']:
     #     from pyformex.gui.toolbar import addButton
     #     addButton(pf.GUI.modebar, 'Toggle Shrink', 'shrink', shrinkRedraw,
     #               toggle=True)
-    m['Export']['meshio'].setEnabled(utils.Module.has('meshio') != '')
+    m['Export']['meshio'].setEnabled(pf.Module.has('meshio') != '')
     return m
 
 

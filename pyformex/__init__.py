@@ -106,6 +106,7 @@ preffile = None  # the file where the preferenced configuration will be saved
 
 # Import the remaining pyFormex core functionality
 from .main import main
+print(main)
 #from .tinycore import *
 
 def publicKeys(module=None, skip='_'):

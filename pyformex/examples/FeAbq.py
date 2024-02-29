@@ -98,11 +98,11 @@ def run():
     _choices = ["A mixture of tri3 and quad4", "Only quad4", "Only quad8"]
     ans = _choices.index(ask("What kind of elements do you want?", _choices))
     if ans == 0:
-        baseA = Formex(base(3))
-        baseB = Formex(base(4))
+        baseA = pf.Formex(base(3))
+        baseB = pf.Formex(base(4))
     else:
-        baseA = Formex(base(4))
-        baseB = Formex(base(4))
+        baseA = pf.Formex(base(4))
+        baseB = pf.Formex(base(4))
 
     A = baseA.replicm((na, ma)).setProp(pa)
     B = baseB.replicm((nb, mb)).translate([na, 0, 0]).setProp(pb)
@@ -187,7 +187,7 @@ def run():
     P.nodeProp(tag='step2', set='Loaded', cload=[-10., 10., 0., 0., 0., 0.])
 
     # Coloring the nodes gets easier using a Formex
-    F = Formex(M.coords)
+    F = pf.Formex(M.coords)
     F.setProp(0)
     F.prop[bnodes] = pbc
     F.prop[lnodes] = pld

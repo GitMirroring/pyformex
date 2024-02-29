@@ -79,7 +79,7 @@ def run():
 
 
     # Create a 2D grid of nx*ny elements
-    F = Formex('4:0123').replicm((nx, ny)).centered().translate(2, 1.)
+    F = pf.Formex('4:0123').replicm((nx, ny)).centered().translate(2, 1.)
 
     #color = [ 'yellow' ]*(nx-2) + ['orange','red','orange']
 

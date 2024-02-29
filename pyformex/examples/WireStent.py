@@ -78,7 +78,7 @@ class DoubleHelixStent():
         ny = int(round(nx*L/p))  # The actual length may differ a bit from L
         # a single bumped strut, oriented along the x-axis
         bump_z=lambda x: 1.-(x/nb)**2
-        base = Formex('l:1').replic(nb, 1.0).bump(2, [0., 0., dz], bump_z, 0)
+        base = pf.Formex('l:1').replic(nb, 1.0).bump(2, [0., 0., dz], bump_z, 0)
         # scale back to size 1.
         base = base.scale([1./nb, 1./nb, 1.])
         # NE and SE directed struts
@@ -90,7 +90,7 @@ class DoubleHelixStent():
         cell1 = (NE+SE).rosette(2, 180)
         # add a connector between first points of NE and SE
         if connectors:
-            cell1 += Formex([[NE[0][0], SE[0][0]]], 2)
+            cell1 += pf.Formex([[NE[0][0], SE[0][0]]], 2)
         # create its mirror
         cell2 = cell1.reflect(2).translate([2., 2., 0.])
         base = cell1 + cell2

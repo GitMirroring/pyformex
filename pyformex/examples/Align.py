@@ -37,7 +37,7 @@ from pyformex.gui.draw import *
 
 def run():
 
-    X = Formex('4:0123')
+    X = pf.Formex('4:0123')
     X.attrib(color=red)
     Y = X.rotate(30)
     Y.attrib(color=green)

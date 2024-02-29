@@ -73,11 +73,11 @@ def Baumkuchen(m, n, k, e1, e2, beam=False, return_intermediate=False):
     # Create a grid of quads, m in direction x, n in direction y
     if beam:
         # Create a grid of beam elements
-        a1 = Formex('l:2').replicm((m+1, n)) + \
-             Formex('l:1').replicm((m, n+1))
+        a1 = pf.Formex('l:2').replicm((m+1, n)) + \
+             pf.Formex('l:1').replicm((m, n+1))
     else:
         # Create a grid of quad elements
-        a1 = Formex('4:0123').replicm((m, n))
+        a1 = pf.Formex('4:0123').replicm((m, n))
     # Add a z-bump varying in x-direction
     p = np.array(a1.center())
     p[2] = e1

@@ -60,7 +60,7 @@ def run():
     view('iso')
     delay(0)
 
-    a = Formex([0., 0., 0.]).toMesh()   # a point at the origin
+    a = pf.Formex([0., 0., 0.]).toMesh()   # a point at the origin
     print(a.elName())
     draw(a, color='black')
 

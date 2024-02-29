@@ -64,7 +64,7 @@ def run():
 
     if not s.startswith('l:'):
         s = 'l:' + s
-    C = Formex(s).toCurve()
+    C = pf.Formex(s).toCurve()
 
     clear()
     linewidth(2)

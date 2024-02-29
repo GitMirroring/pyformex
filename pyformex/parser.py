@@ -261,7 +261,14 @@ Example: pyformex -v -- -v0 will pass -v to Python and -v0 to pyFormex.
         "--future",
         action="store_true",
         default=False,
-        help="Run in future mode. This may e.g. remove some deprecate features.",
+        help="Run in future mode. This may add new feature and remove some "
+        "deprecated features.",
+    )
+    MO(
+        "--legacy",
+        action="store_true",
+        default=False,
+        help="Run in legacy mode. This may activate some deprecated features.",
     )
     MO(
         "--mgl",

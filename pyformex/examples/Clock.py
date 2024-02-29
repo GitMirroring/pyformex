@@ -46,7 +46,7 @@ class AnalogClock():
         """Create an analog clock."""
         self.linewidth = lw
         self.circle = simple.circle()
-        radius = Formex('l:2')
+        radius = pf.Formex('l:2')
         self.mainmark = radius.subdivide([mm, 1.0])
         self.hourmark = radius.subdivide([hm, 1.0])
         self.mainhand = radius.subdivide([0.0, mh])
@@ -116,7 +116,7 @@ class DigitalClock():
         """Create an analog clock."""
         self.seconds = bool(seconds)
         self.len = 8 if self.seconds else 5
-        self.F = Formex('4:0123').replic(self.len)
+        self.F = pf.Formex('4:0123').replic(self.len)
         self.ft = FontTexture('NotoSansMono-Condensed.3x32.png', 24)
         self.timer = None
         self.actor = None

@@ -88,10 +88,10 @@ def do_manant(narcs, radius, ypowr, celev, relev, nmod, mmod):
     """Create the manantiales dome"""
 
     # Create a triangular pattern in the first quadrant, and circulize it
-    F = Formex('3:012', 1).replic2(nmod, mmod, 1, 1, 0, 1, 1, -1) + Formex('3:021', 3).reverse().replic2(nmod-1, mmod-1, 1, 1, 0, 1, 1, -1).translate(0, 1)
+    F = pf.Formex('3:012', 1).replic2(nmod, mmod, 1, 1, 0, 1, 1, -1) + pf.Formex('3:021', 3).reverse().replic2(nmod-1, mmod-1, 1, 1, 0, 1, 1, -1).translate(0, 1)
     # We also create points on the border of the circle sector, and give them
     # the same transformations
-    G = Formex([nmod*1., 0., 0.]).replic(mmod+1, 1., dir=1)
+    G = pf.Formex([nmod*1., 0., 0.]).replic(mmod+1, 1., dir=1)
     Draw(F, G)
 
     # Circulize it
@@ -117,7 +117,7 @@ def do_manant(narcs, radius, ypowr, celev, relev, nmod, mmod):
 
     # Close dome and base
     F = projectOnXY(G)
-    wall = connect([F, F, G], bias=[0, 1, 1])+connect([F, G, G], bias=[0, 1, 0])
+    wall = pf.formex.connect([F, F, G], bias=[0, 1, 1])+connect([F, G, G], bias=[0, 1, 0])
     draw(wall, color=yellow, bkcolor=black)
 
     # Create a closed surface

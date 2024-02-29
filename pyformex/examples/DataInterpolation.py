@@ -70,7 +70,7 @@ def run():
     nplex = 4
     clear()
     flatwire()
-    M = Formex('4:0123').replicm((nx, ny)).toMesh().convert('quad%s'%nplex, fuse=True)
+    M = pf.Formex('4:0123').replicm((nx, ny)).toMesh().convert('quad%s'%nplex, fuse=True)
     #draw(M,color=yellow)
 
     # Create the Mesh interpolator

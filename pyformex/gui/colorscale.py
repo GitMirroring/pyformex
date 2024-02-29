@@ -142,7 +142,7 @@ class ColorScale():
         if isinstance(palet, str):
             self.palet = Palette.get(palet.upper(), Palette['RGB'])
         else:
-            self.palet = palet
+            self.palet = [pf.Color(v) for v in palet]
         if self.palet[1] is None:
             first, last = self.palet[0], self.palet[2]
             self.palet = (first, tuple(0.5*(p+q) for p, q in zip(first, last)), last)

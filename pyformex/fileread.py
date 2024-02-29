@@ -42,7 +42,7 @@ from .varray import Varray
 from .coords import Coords
 from .elements import Elems
 from .mesh import Mesh
-from .pzffile import loadPZF as readPZF
+from .pzffile import PzfFile
 
 __all__ = ('readGeometry', )
 

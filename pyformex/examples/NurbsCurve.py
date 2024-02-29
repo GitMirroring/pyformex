@@ -72,11 +72,11 @@ def drawThePoints(N, n, color=None):
     x2k = x+k.reshape(-1, 1)*e2  # draw curvature along normal
     x3t = x+t.reshape(-1, 1)*e3
     draw(x, marksize=10, color=yellow)
-    draw(connect([Formex(x), Formex(x1)]), color=yellow, linewidth=3)
-    draw(connect([Formex(x), Formex(x2)]), color=cyan, linewidth=2)
-    draw(connect([Formex(x), Formex(x2k)]), color=blue, linewidth=5)
-    draw(connect([Formex(x), Formex(x3)]), color=magenta, linewidth=2)
-    draw(connect([Formex(x), Formex(x3t)]), color=red, linewidth=5)
+    draw(connect([Formex(x), pf.Formex(x1)]), color=yellow, linewidth=3)
+    draw(connect([Formex(x), pf.Formex(x2)]), color=cyan, linewidth=2)
+    draw(connect([Formex(x), pf.Formex(x2k)]), color=blue, linewidth=5)
+    draw(connect([Formex(x), pf.Formex(x3)]), color=magenta, linewidth=2)
+    draw(connect([Formex(x), pf.Formex(x3t)]), color=red, linewidth=5)
 
 
 def drawCurvature(N, ncur):
@@ -96,7 +96,7 @@ def drawNurbs(points, pointtype, degree, strategy, closed, blended, weighted=Fal
         clear()
 
     X = pattern(points)
-    F = Formex(X)
+    F = pf.Formex(X)
     draw(F, marksize=10, bbox='auto', view='front')
     drawNumbers(F, prefix='P', trl=[0.02, 0.02, 0.])
     if closed:
@@ -139,8 +139,8 @@ def close():
     if dialog:
         dialog.close()
         dialog = None
-    # Release script lock
-    scriptRelease(__file__)
+    # Release script.ock
+    pf.script.scriptRelease(__file__)
 
 
 def show():
@@ -219,7 +219,7 @@ def run():
     linewidth(2)
     flat()
 
-    ## Closing this dialog should release the script lock
+    ## Closing this dialog should release the script.ock
     dialog = Dialog(
         data_items,
         enablers = input_enablers,
@@ -234,7 +234,7 @@ def run():
     dialog.show(timeoutfunc=timeOut)
 
     # Block other scripts
-    scriptLock(__file__)
+    pf.script.scriptLock(__file__)
 
 
 if __name__ == '__draw__':

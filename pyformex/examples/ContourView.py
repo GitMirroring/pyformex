@@ -50,7 +50,7 @@ def outlineBox(F, axis, dmin, dmax):
     G1 = F.trl(axis, dmin)
     G2 = F.trl(axis, dmax)
     draw([G1, G2], color=green)
-    H = connect([G1, G1, G2, G2], nodid=[0, 1, 1, 0])
+    H = pf.formex.connect([G1, G1, G2, G2], nodid=[0, 1, 1, 0])
     draw(H, color='orange')
 
 

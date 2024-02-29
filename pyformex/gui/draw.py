@@ -43,7 +43,6 @@ from pyformex import utils
 from pyformex import coords
 from pyformex import Path
 from pyformex.attributes import Attributes
-from pyformex.formex import Formex, connect
 from pyformex.gui import dialogs
 from pyformex.gui import widgets
 from pyformex.gui import QtCore
@@ -51,17 +50,19 @@ from pyformex.gui import toolbar
 from pyformex.gui import image
 from pyformex.gui import drawlock
 from pyformex.opengl import actors, decors, camera
-from pyformex.script import chdir, named, runAny
 from pyformex.core import PzfFile, Coords, Varray
-
 # Extra things that we want in the scripting language
 from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
 from pyformex.gui import views
 from pyformex.gui.toolbar import pick  # noqa: F401
 from pyformex.gui.timer import Timer   # noqa: F401
-# TODO: undesired * imports: move to gui/__init__.py?
-from pyformex.core import *    # noqa: F403, F401
-from pyformex.color import *     # noqa: F403, F401
+
+if pf.options.legacy:
+    from pyformex.core import *    # noqa: F403, F401
+    from pyformex.color import *     # noqa: F403, F401
+    globals().update(pf.color.PF_COLORS)
+    from pyformex.script import *    # noqa: F403, F401
+    from pyformex.formex import Formex, connect
 
 #################### Interacting with the user ###############################
 
@@ -169,7 +170,7 @@ def ack(question, **kargs):
     return ask(question, ['Yes', 'No'], **kargs) == 'Yes'
 
 
-def showText(text, itemtype='text', actions=[('OK',)], modal=True,
+def showText(text, *, format='', itemtype='text', actions=[('OK',)], modal=True,
              mono=False, caption='pyFormex Text Display'):
     """Display a text in a dialog window.
 
@@ -183,6 +184,10 @@ def showText(text, itemtype='text', actions=[('OK',)], modal=True,
     text: str
         A multiline text to be displayed. It can be plain text or html
         or reStructuredText (starting with '..').
+    format: str
+        The format of the **text**. One of 'plain', 'html', 'rest', 'markdown'.
+        If not provided, autodetection and conversion will be done with
+        :func:`~utils.convertText`.
     itemtype: str
         An :Class:`InputItem` type that can be used for text display.
         Currently this should be either 'text' of 'info'.
@@ -205,7 +210,8 @@ def showText(text, itemtype='text', actions=[('OK',)], modal=True,
     """
     font = "DejaVu Sans Mono" if mono else "DejaVu Sans"
     w = Dialog(caption=caption, size=(0.75, 0.75), items=[
-        _I('text', text, itemtype=itemtype, text='', font=font, size=(-1, -1)),
+        _I('text', text, format=format, itemtype=itemtype, text='',
+           font=font, size=(-1, -1)),
     ], modal=modal, actions=actions)
     if modal:
         return w.getResults()
@@ -214,19 +220,31 @@ def showText(text, itemtype='text', actions=[('OK',)], modal=True,
         return w
 
 
-def showFile(filename, mono=None, **kargs):
-    """Display a text file.
+def showFile(filename=None, *, filter=['text', 'all'],
+             format='', mono=None, **kargs):
+    """Show a text file in a widget.
+
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The path of the file to show. If not provided, a Dialog is
+        popped up to select a file.
 
     Uses the :func:`showText()` function to display a text read
     from a file.
-    By default this uses a monospaced font.
     Other arguments may also be passed to ShowText.
     """
+    if not filename:
+        filename = askFilename(filter=filter, mode='exist')
+    if not filename:
+        return
+    formats = {'rst': 'rest', 'html': 'html', 'md': 'markdown'}
     try:
-        with open(filename, 'r') as fil:
-            if mono is None:
-                mono = not filename.endswith('.rst')
-            showText(fil.read(), mono=mono, **kargs)
+        filename = Path(filename)
+        format = formats.get(filename.ftype, '')
+        mono = format not in ('rest', 'html', 'markdown')
+        with filename.open('r') as fil:
+            showText(fil.read(), format=format, mono=mono, **kargs)
     except IOError:
         print(f"Could not read file '{filename}'")
 
@@ -346,40 +364,6 @@ def showDoc(obj=None, rst=True, modal=False):
             pf.app.processEvents()
         except Exception:
             pass
-
-
-def editFile(fn, exist=False):
-    """Load a file into the editor.
-
-    Parameters
-    ----------
-    fn: :term:`path_like`
-        The file to be loaded into the editor.
-    exist: bool
-        If True, the file ``fn`` is only loaded if it exists and nothing is
-        done if it doesn't exist. The default (False) opens an empty file
-        for non-existing file names.
-
-    Notes
-    -----
-    Loading a file in the editor is done by executing an external command with
-    the filename as argument. The command to be used can be set in the
-    configuration. If it is not set, pyFormex will look at the `EDITOR`
-    and `VISUAL` environment settings and use one of those.
-
-    The main author of pyFormex uses a custom script 'edt' as editor command,
-    which either loads the files in a running copy of the Emacs editor,
-    or starts a new Emacs session if none is running.
-    Emacs
-    """
-    print("Edit File:", fn)
-    if pf.cfg['editor']:
-        fn = Path(fn)
-        if exist and not fn.exists():
-            return
-        process.run([pf.cfg['editor'], fn], wait=False)
-    else:
-        warning('No known editor was found or configured')
 
 
 # widget and result status of the widget in askItems() function
@@ -572,6 +556,58 @@ def askImageFile(fn=None, compr=False):
     return askFilename(fn, filter=['img', 'all'], mode='exist')
 
 
+def editFile(fn=None, *, filter=['txt', 'python', 'all'], exist=False):
+    """Load a file into the editor.
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The file to be loaded into the editor. If not provided, a Dialog
+        is shown to ask for a filename.
+    exist: bool
+        If True, the file ``fn`` is only loaded if it exists and nothing is
+        done if it doesn't exist. The default (False) opens an empty file
+        for non-existing file names.
+
+    Notes
+    -----
+    Loading a file in the editor is done by executing an external command with
+    the filename as argument. The command to be used can be set in the
+    configuration. If it is not set, pyFormex will look at the `EDITOR`
+    and `VISUAL` environment settings and use one of those.
+
+    The main author of pyFormex uses a custom script 'edt' as editor command,
+    which either loads the files in a running copy of the Emacs editor,
+    or starts a new Emacs session if none is running.
+    Emacs
+    """
+    if not fn:
+        fn = askFilename(filter=filter, mode='exist')
+    if not fn:
+        return
+    print("Edit File:", fn)
+    if pf.cfg['editor']:
+        fn = Path(fn)
+        if exist and not fn.exists():
+            return
+        process.run([pf.cfg['editor'], fn], wait=False)
+    else:
+        warning('No known editor was found or configured')
+
+
+def openFile(filter=['text', 'all']):
+    """Ask for a file name and show its contents (if we can)"""
+    fn = askFilename(filter=filter, mode='exist')
+    if fn:
+        ftype = fn.ftype
+        if ftype == 'py':
+            editFile(fn)
+        elif ftype == 'html':
+            showHtml(fn)
+        elif utils.isTextFile(fn):
+            showFile(fn)
+
+
 def checkWorkdir():
     """Ask the user to change the current workdir if it is not writable.
 
@@ -671,7 +707,7 @@ def play(refresh=False):
 
     else:
         # Start current application
-        runAny(refresh=refresh)
+        pf.script.runAny(refresh=refresh)
 
 
 def replay():
@@ -685,7 +721,7 @@ def replay():
     play().
     """
     appname = pf.cfg['curfile']
-    play(refresh=utils.is_app(appname))
+    play(refresh=not utils.is_script(appname))
 
 
 
@@ -1816,6 +1852,7 @@ def reset():
 
 
 def resetAll():
+    layout(1)
     reset()
     renderMode(pf.cfg['draw/rendermode'])
 

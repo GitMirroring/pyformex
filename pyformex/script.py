@@ -43,7 +43,8 @@ from .timing import Timing
 from .geometry import Geometry
 
 
-__all__ = ('chdir', 'runAny', 'scriptLock', 'scriptRelease')
+__all__ = ('chdir', 'mkdir', 'runAny', 'breakpt', 'exit',
+           'scriptLock', 'scriptRelease')
 
 ######################### Exceptions #########################################
 
@@ -57,18 +58,7 @@ scripttimer = Timing('_script_')  # timing the script execution
 scriptname = None                 # name of running script/app
 scriptmode = None                 # running script mode: script/app
 scriptlock = set()                # script locks
-
-
-
-# Error printing in nongui mode
-def _print_err(*args, **kargs):
-    kargs.setdefault('file', sys.stderr)
-    print(*args, **kargs)
-
-
-pf.print = pf.color.printc
-pf.warning = _print_err
-pf.error = _print_err
+scriptglobals = {}                # users can set here globals
 
 #################### Interacting with the user ###############################
 
@@ -116,6 +106,17 @@ def warning(message):
     print("pyFormex Warning: "+message)
     if not ack("Do you want to continue?"):
         exit()
+
+
+# Error printing in nongui mode
+def _print_err(*args, **kargs):
+    kargs.setdefault('file', sys.stderr)
+    pf.print(*args, color='red', **kargs)
+
+
+pf.print = pf.color.printc
+pf.warning = _print_err
+pf.error = _print_err
 
 
 def showInfo(message):
@@ -250,7 +251,7 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
     return 0
 
 
-def runScript(fn, argv=[]):
+def run_script(fn, argv=[]):
     """Run a pyFormex script stored on a file.
 
     Parameters
@@ -267,7 +268,7 @@ def runScript(fn, argv=[]):
 
     See Also
     --------
-    runApp: run a pyFormex application
+    run_app: run a pyFormex application
     runAny: run a pyFormex script or app
     """
     fn = Path(fn)
@@ -277,19 +278,16 @@ def runScript(fn, argv=[]):
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Executing with arguments: {argv}")
     encoding = None
-
     with scripttimer:
         res = playScript(fn.read_text(), fn, fn, argv, encoding)
-
     pf.print(f"Finished script {fn} in {scripttimer.mem:.6f} seconds",
-             color='red', end='')
-    #pf.print('\nA\n')
+             color='red')
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Arguments left after execution: {argv}")
     return res
 
 
-def runApp(appname, argv=[], refresh=False, lock=True,    # noqa: C901
+def run_app(appname, argv=[], refresh=False, lock=True,    # noqa: C901
            check=True, wait=False):
     """Run a pyFormex application.
 
@@ -325,12 +323,12 @@ def runApp(appname, argv=[], refresh=False, lock=True,    # noqa: C901
 
     See Also
     --------
-    runScript: run a pyFormex script
+    run_script: run a pyFormex script
     runAny: run a pyFormex script or app
     """
     global scriptname
     if pf.debugon(pf.DEBUG.APPS):
-        print(f"runApp '{appname}'")
+        print(f"run_app '{appname}'")
     global exitrequested
     if check:
         while len(scriptlock) > 0:
@@ -363,7 +361,7 @@ def runApp(appname, argv=[], refresh=False, lock=True,    # noqa: C901
                         draw.editFile(fn)
                     elif res[0] == 'R':
                         pf.GUI.setcurfile(fn)
-                        runScript(fn)
+                        run_script(fn)
             else:
                 errmsg += "and I can not find the application source file."
                 draw.showError(errmsg)
@@ -384,14 +382,12 @@ def runApp(appname, argv=[], refresh=False, lock=True,    # noqa: C901
 
     if lock:
         scriptLock('__auto/app__')
-    msg = f"Running application '{appname}' from {app.__file__}"
     scriptname = appname
     if pf.GUI:
         pf.GUI.startRun()
         pf.GUI.apphistory.add(appname)
-        pf.GUI.console.write(msg+'\n', color='green')
-    else:
-        print(msg)
+    pf.print(f"Running application '{appname}' from {app.__file__}",
+        color='darkgreen')
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Passing arguments: {argv}")
     app._argv_ = argv
@@ -417,11 +413,8 @@ def runApp(appname, argv=[], refresh=False, lock=True,    # noqa: C901
             pf.GUI.stopRun()
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Arguments left after execution: {argv}")
-    msg = f"Finished {appname} in {scripttimer.mem:.6f} seconds"
-    if pf.GUI:
-        pf.GUI.console.write(msg+'\n', color='green')
-    else:
-        print(msg)
+    pf.print(f"Finished {appname} in {scripttimer.mem:.6f} seconds",
+             color='darkgreen')
     return res
 
 
@@ -444,12 +437,12 @@ def runAny(appname=None, argv=[], remember=True, refresh=False, wait=False):
         If True (default), the app is set as the current app in the GUI, so
         that the play button can be used to run it again.
     refresh, wait: bool
-        Parameters passed to :func:`runApp`.
+        Parameters passed to :func:`run_app`.
 
     See Also
     --------
-    runScript: run a pyFormex script
-    runApp: run a pyFormex application
+    run_script: run a pyFormex script
+    run_app: run a pyFormex application
     """
     if appname is None:
         appname = pf.cfg['curfile']
@@ -463,9 +456,9 @@ def runAny(appname=None, argv=[], remember=True, refresh=False, wait=False):
         pf.GUI.setcurfile(appname)
 
     if utils.is_script(appname):
-        return runScript(appname, argv)
+        return run_script(appname, argv)
     else:
-        return runApp(appname, argv, refresh=refresh, wait=wait)
+        return run_app(appname, argv, refresh=refresh, wait=wait)
 
 
 def autoExport(g):

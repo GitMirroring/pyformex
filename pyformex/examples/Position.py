@@ -54,9 +54,9 @@ def run():
     smoothwire()
 
     # The object to reposition
-    A = Formex('4:0123', 1).replic2(6, 3)
+    A = pf.Formex('4:0123', 1).replic2(6, 3)
     # The object to define the position
-    B = Formex('3:016', 2).replic2(4, 4, taper=-1).trl(0, 7.)
+    B = pf.Formex('3:016', 2).replic2(4, 4, taper=-1).trl(0, 7.)
 
     drawObjectWithName(A, 'Object A')
     drawObjectWithName(B, 'Object B')

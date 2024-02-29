@@ -56,30 +56,30 @@ def run():
     # - use the full character set in the default font as a texture
     # - the font textures are currently upside down, therefore we need
     #   to specify texcoords to flip the image
-    F = Formex('4:0123').centered().scale(10).scale([ftcols, ftrows, 1]).toMesh()
-    A = draw(F, color=yellow, texture=ft,
+    F = pf.Formex('4:0123').centered().scale(10).scale([ftcols, ftrows, 1]).toMesh()
+    A = draw(F, color='yellow', texture=ft,
              texcoords=np.array([[0, 1], [1, 1], [1, 0], [0, 0]]), texmode=2)
 
     # - draw 10x2 squares
     # - fill with specific text
     # - put this object on top
-    G = Formex('4:0123').replicm((10, 2)).scale(10).rot(30).trl([10, 10, 0])
+    G = pf.Formex('4:0123').replicm((10, 2)).scale(10).rot(30).trl([10, 10, 0])
     text = [' pyFormex ', '  rules!  ']
     text = text[1] + text[0]
     #tc = FontTexture.default().texCoords(text)
     tc = ft.texCoords(text)
-    draw(G, color=pyformex_pink, texture=ft, texcoords=tc, texmode=2, ontop=True)
+    draw(G, color='pyformex_pink', texture=ft, texcoords=tc, texmode=2, ontop=True)
 
 
     # draw a cross at the center of the square
     # pos is 3D, therefore values are world coordinates
-    decorate(Text('+', pos=(0, 0, 0), gravity='', size=40, color=red))
+    decorate(Text('+', pos=(0, 0, 0), gravity='', size=40, color='red'))
 
     # draw a string using the default_font texture
     # pos is 2D, therefore values are pixel coordinates
     decorate(Text("Hegemony!", pos=(40, 60), size=30, offset=(0.0, 0.0, 1)))
-    decorate(Text("Hegemony!", (0, 0), size=20, color=red, gravity='NE'))
-    decorate(Text("Hegemony!", (10, 30), size=20, color=red))
+    decorate(Text("Hegemony!", (0, 0), size=20, color='red', gravity='NE'))
+    decorate(Text("Hegemony!", (10, 30), size=20, color='red'))
 
     # use a TextArray to draw text at the corners of the square
     corners = F.coords[F.elems[0]]
@@ -88,16 +88,14 @@ def run():
     V = TextArray(["Upper right corner", "Upper left corner"], pos=corners[2:], size=18, gravity='N')
     decorate(V)
 
-    #drawViewportAxes3D((0.,0.,0.),color=blue)
-
     # draw a cross at the upper corners using an image file
     imagefile = pf.cfg['datadir'] / 'mark_cross.png'
     image = image2array(imagefile, 'RGBA')
-    X = Formex('4:0123').scale(40).toMesh().align('000')
+    X = pf.Formex('4:0123').scale(40).toMesh().align('000')
     # at the upper left corner using direct texture drawing techniques
     draw(X, texture=image, texcoords=np.array([[0, 1], [1, 1], [1, 0], [0, 0]]), texmode=0, rendertype=-1, opak=False, ontop=True, offset3d=[corners[3], corners[3], corners[3], corners[3]])
     # at the upper right corner, using a Mark
-    drawActor(Mark(corners[2], image, size=40, color=red))
+    drawActor(Mark(corners[2], image, size=40, color='red'))
 
 if __name__ == '__draw__':
     run()

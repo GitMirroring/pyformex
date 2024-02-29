@@ -44,7 +44,7 @@ def run():
     r = 36.    # radius of the dome
 
     # Topology for 1 sector
-    T = Formex('l:164', 3).replic2(n, n, 1, 1, 0, 1, 0, -1)
+    T = pf.Formex('l:164', 3).replic2(n, n, 1, 1, 0, 1, 0, -1)
 
 
     # 4 sectors
@@ -74,7 +74,7 @@ def run():
     m = 8
     angle = 360./m
     a = np.sqrt(2.)/2
-    T = Formex([[[0, 0], [1, 0]], [[1, 0], [a, a]], [[a, a], [0, 0]]], 3)
+    T = pf.Formex([[[0, 0], [1, 0]], [[1, 0], [a, a]], [[a, a], [0, 0]]], 3)
     D = T.replic2(n, n, 1, a, 0, 1, a, -1)
     # circulize sector
     D = D.scale(u).circulize(m)
@@ -87,7 +87,7 @@ def run():
     # circulize1
     m = 6
     angle = 360./m
-    T = Formex('l:127', 3)
+    T = pf.Formex('l:127', 3)
     D = T.replic2(n, n, 1, 1, 0, 1, 1, -1)
     D = D.scale(u).circulize1()
     D = D.mapd(2, lambda d: np.sqrt(r**2-d**2), [0, 0, 0], [0, 1])

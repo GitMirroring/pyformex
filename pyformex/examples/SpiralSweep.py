@@ -106,7 +106,7 @@ def drawSpiralCurve(PL, nwires, color1, color2=None):
 
 
 def createCrossSection():
-    CS = Formex(cross_sections[cross_section])
+    CS = pf.Formex(cross_sections[cross_section])
     if cross_rotate:
         CS = CS.rotate(cross_rotate)
     if cross_scale:
@@ -185,7 +185,7 @@ def close():
     if dialog:
         dialog.close()
         dialog = None
-    scriptRelease(__file__)
+    pf.script.scriptRelease(__file__)
 
 
 def timeOut():
@@ -220,7 +220,7 @@ def run():
     clear()
     createDialog()
     dialog.show(timeoutfunc=timeOut)
-    scriptLock(__file__)
+    pf.script.scriptLock(__file__)
 
 if __name__ == '__draw__':
     run()

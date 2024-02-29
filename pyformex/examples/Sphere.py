@@ -48,7 +48,7 @@ def run():
 
     # First, a line based model
 
-    base = Formex('l:543', [1, 2, 3])  # single cell
+    base = pf.Formex('l:543', [1, 2, 3])  # single cell
     draw(base)
 
     d = base.select([0]).replicm((nx, ny))   # all diagonals
@@ -65,7 +65,7 @@ def run():
 
     clear()
     flat()
-    base = Formex([[[0, 0, 0], [1, 0, 0], [1, 1, 0]],
+    base = pf.Formex([[[0, 0, 0], [1, 0, 0], [1, 1, 0]],
                     [[1, 1, 0], [0, 1, 0], [0, 0, 0]]],
                    [1, 3])
     draw(base)

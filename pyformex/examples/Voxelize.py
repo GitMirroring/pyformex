@@ -63,7 +63,7 @@ def createSurface(surface, filename, grade, **kargs):
 # TODO: this should be merged with opengl.drawImage3D
 def showGreyImage(a):
     """Draw pixel array on the canvas"""
-    F = Formex('4:0123').repm([a.shape[1], a.shape[0]], [0, 1], [1., 1.]).setProp(a)
+    F = pf.Formex('4:0123').repm([a.shape[1], a.shape[0]], [0, 1], [1., 1.]).setProp(a)
     return draw(F)
 
 def saveGreyImage(a, f, flip=True):

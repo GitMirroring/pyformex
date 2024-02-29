@@ -87,7 +87,7 @@ def run():
         base = '1:0'
     else:
         base = '4:0123'
-    F = Formex(base).replicm((nx, ny)).toMesh()
+    F = pf.Formex(base).replicm((nx, ny)).toMesh()
 
 
     # Draw the image

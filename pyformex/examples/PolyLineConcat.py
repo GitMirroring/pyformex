@@ -53,7 +53,7 @@ def run():
 
     # 1.
     # Create a PolyLine
-    C = Formex('l:15').toCurve()
+    C = pf.Formex('l:15').toCurve()
     # Create a list of three polylines with x-offset
     CL = List([C.trl(0, i*3.) for i in range(3)])
     draw(CL)

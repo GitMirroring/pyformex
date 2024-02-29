@@ -54,8 +54,8 @@ def run():
     f = res['f']
 
     v=0.5*np.sqrt(3.)
-    a = Formex([[[0, 0], [1, 0], [0.5, v]]], 1)
-    aa = Formex([[[1, 0], [1.5, v], [0.5, v]]], 2)
+    a = pf.Formex([[[0, 0], [1, 0], [0.5, v]]], 1)
+    aa = pf.Formex([[[1, 0], [1.5, v], [0.5, v]]], 2)
     draw(a+aa)
     sleep(1)
 

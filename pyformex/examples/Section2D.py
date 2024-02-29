@@ -48,7 +48,7 @@ def showaxes(C, angle, size, color):
 
 
 def square_example(scale=[1., 1., 1.]):
-    P = Formex([[[1, 1]]]).rosette(4, 90).scale(scale)
+    P = pf.Formex([[[1, 1]]]).rosette(4, 90).scale(scale)
     return sectionize.connectPoints(P, close=True)
 
 def rectangle_example():
@@ -59,7 +59,7 @@ def circle_example():
 
 def close_loop_example():
     # one more example, originally not a closed loop curve
-    F = Formex('l:11').replic(2, 1, 1) + Formex('l:2').replic(2, 2, 0)
+    F = pf.Formex('l:11').replic(2, 1, 1) + pf.Formex('l:2').replic(2, 2, 0)
     M = F.toMesh()
     draw(M, color='green')
     drawNumbers(M, color=red)
@@ -101,7 +101,7 @@ def run():
         S = sectionChar(F)
         S.update(extendedSectionChar(S))
         print(CDict(S))
-        G = Formex([[[S['xG'], S['yG']]]])
+        G = pf.Formex([[[S['xG'], S['yG']]]])
         draw(G, bbox='last')
         showaxes([S['xG'], S['yG'], 0.], S['alpha'], F.dsize(), 'red')
 

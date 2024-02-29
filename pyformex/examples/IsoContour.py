@@ -71,7 +71,7 @@ def run():
     #color = color[130:176,100:146] # uncomment to pick a part from the image
     ny, nx = color.shape[:2]   # pixels move fastest in x-direction!
     color = color.reshape(-1, 3)
-    F = Formex('1:0').replicm((nx, ny))
+    F = pf.Formex('1:0').replicm((nx, ny))
     FA = draw(F, color=color, colormap=colortable, nolight=True)
     FA.alpha = 0.5
 
@@ -93,7 +93,7 @@ def run():
     transparent()
     for col, level in enumerate(levels):
         seg = isoline(data, level, nproc=-1)
-        C = Formex(seg)
+        C = pf.Formex(seg)
         draw(C, color=col, linewidth=3)
 
     if alpha == 0.0:

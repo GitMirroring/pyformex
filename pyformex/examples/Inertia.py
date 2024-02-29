@@ -37,7 +37,7 @@ from pyformex.gui.draw import *
 
 def unitAxes():
     """Create a set of three axes."""
-    Hx = Formex('l:1', 5).translate([-0.5, 0.0, 0.0])
+    Hx = pf.Formex('l:1', 5).translate([-0.5, 0.0, 0.0])
     Hy = Hx.rotate(90)
     Hz = Hx.rotate(-90, 1)
     Hx.setProp(1)
@@ -60,7 +60,7 @@ def showPrincipal1(F):
     siz = F.dsize()
     H = unitAxes().scale(siz).affine(Iaxes, C)
     Ax, Ay, Az = Iaxes
-    G = Formex([[C, C+Ax], [C, C+Ay], [C, C+Az]], 3)
+    G = pf.Formex([[C, C+Ax], [C, C+Ay], [C, C+Az]], 3)
     draw([F, G, H])
 
 
@@ -72,7 +72,7 @@ def run():
 
     nx, ny, nz = 2, 3, 4
     dx, dy, dz = 2, 3, 4
-    F = Formex([[[0, 0, 0]]]).replic(nx, dx, 0).replic(ny, dy, 1).replic(nz, dz, 2)
+    F = pf.Formex([[[0, 0, 0]]]).replic(nx, dx, 0).replic(ny, dy, 1).replic(nz, dz, 2)
 
     Fr = F
     showPrincipal1(Fr)

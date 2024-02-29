@@ -74,6 +74,7 @@ stlb = 'Binary STL files (*.stl)'
 surface = 'Surface models (*.gts *.stl *.off *.obj *.ply)'
 tetsurf = 'Tetgen surface (*.smesh)'
 tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
+txt = 'Text files (*.txt *.out *.rst *.md *.py *.html)'
 video = 'Video (*.mp4)'
 vtk = 'VTK types (*.vtk *.vtp)'
 vtp = 'vtkPolyData file (*.vtp)'
@@ -866,6 +867,7 @@ FileType('surface', 'Surface models', 'gts', 'stl', 'off', 'obj', 'ply')
 FileType('tetsurf', 'Tetgen surface', 'smesh')
 FileType('tetgen', 'Tetgen files', 'poly', 'smesh', 'ele', 'face',
          'edge', 'node', 'neigh')
+FileType('text', 'Text files', 'txt', 'out', 'rst', 'md', 'py', 'html')
 FileType('video', 'Video', 'mp4')
 FileType('vtk', 'VTK types', 'vtk', 'vtp')
 FileType('vtp', 'vtkPolyData file', 'vtp')
@@ -1424,6 +1426,13 @@ def slugify(text, delim='-'):
 ###################### ReST conversion ###################
 
 
+def isTextFile(fn):
+    """Check that a file is a text file"""
+    cmd = ['file', fn]
+    P = system(cmd)
+    return P.returncode == 0 and 'text' in P.stdout
+
+
 if Module.has('docutils', quiet=True):
     def rst2html(text, writer='html'):
         from docutils.core import publish_string
@@ -1472,7 +1481,7 @@ def textFormat(text):
         format = 'html'
     elif text.startswith('..'):
         format = 'rest'
-    elif text.startswith('#'):
+    elif text.startswith('\n[comment]: #'):
         format = 'markdown'
     else:
         format = 'plain'
@@ -1594,35 +1603,6 @@ def underlineHeader(s, c='-'):
     if i < 0:
         i = len(s)
     return s[:i] + '\n' + c*i + s[i:]
-
-
-# def force_rest(text):
-#     """Force a text to ReST format.
-
-#     This adds a ReST marker in front of the text
-
-#     Examples
-#     --------
-#     >>> force_rest('Some text')
-#     '..\n\nSome text'
-#     """
-#     return "..\n\n" + text
-
-
-# def underline(s, c='-'):
-#     """Underline a string
-
-#     The string is intended not to contain newlines.
-#     Returns a twoline string.
-
-#     Examples
-#     --------
-#     >>> print(underline("Hello World"))
-#     Hello World
-#     -----------
-#     <BLANKLINE>
-#     """
-#     return f"{s}\n{c*len(s)}\n"
 
 
 def sameLength(lines, length=-1, adjust='l'):
@@ -1772,7 +1752,7 @@ def isFile(o):
 
 
 def is_script(appname):
-    """Checks whether an application name is rather a script name
+    """Checks whether an application name is rather a script file name
 
     Parameters
     ----------
@@ -1786,10 +1766,6 @@ def is_script(appname):
     """
     appname = str(appname)
     return appname.endswith('.py') or '/' in appname
-
-
-def is_app(appname):
-    return not is_script(appname)
 
 
 ######################## Useful classes ##################

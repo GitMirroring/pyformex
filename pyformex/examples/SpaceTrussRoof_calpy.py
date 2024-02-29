@@ -76,13 +76,13 @@ def run():
     #Creating the model
     ###################
 
-    top = (Formex('l:1').replicm((nx-1, ny)) + Formex('l:2').replicm((nx, ny-1))).scale(dx)
+    top = (Formex('l:1').replicm((nx-1, ny)) + pf.Formex('l:2').replicm((nx, ny-1))).scale(dx)
     top.setProp(3)
-    bottom = (Formex('l:1').replicm((nx, ny+1)) + Formex('l:2').replicm((nx+1, ny))).scale(dx).translate([-dx/2, -dx/2, -ht])
+    bottom = (Formex('l:1').replicm((nx, ny+1)) + pf.Formex('l:2').replicm((nx+1, ny))).scale(dx).translate([-dx/2, -dx/2, -ht])
     bottom.setProp(0)
-    T0 = Formex(4*[[[0, 0, 0]]]) 	   # 4 times the corner of the top deck
+    T0 = pf.Formex(4*[[[0, 0, 0]]]) 	   # 4 times the corner of the top deck
     T4 = bottom.select([0, 1, nx, nx+1])  # 4 nodes of corner module of bottom deck
-    dia = connect([T0, T4]).replicm((nx, ny), (dx, dx))
+    dia = pf.formex.connect([T0, T4]).replicm((nx, ny), (dx, dx))
     dia.setProp(1)
 
     F = (top+bottom+dia)
@@ -187,7 +187,7 @@ def run():
         with outfile.open('w') as fil:
             sys.stdout = fil
             print("# File created by pyFormex on %s" % time.ctime())
-            print("# Script name: %s" % pf.script.scriptname)
+            print("# Script name: %s" % pf.script.ame)
             displ, frc = truss3d.static(M.coords, bcon, mats, matnod, loads, Echo=True)
             print("# Analysis finished on %s" % time.ctime())
     except:
@@ -256,7 +256,7 @@ def run():
         def getOptimscale():
             """Determine an optimal scale for displaying the deformation"""
             siz0 = F.sizes()
-            dF = Formex(displ[:, :, 0][M.elems])
+            dF = pf.Formex(displ[:, :, 0][M.elems])
             #clear(); draw(dF,color=black)
             siz1 = dF.sizes()
             return at.niceNumber(1./(siz1/siz0).max())

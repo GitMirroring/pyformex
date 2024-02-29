@@ -102,7 +102,7 @@ def run():
     delay(0)
 
     # Construct and show a polyline through the points
-    C = Formex(pat).toCurve()
+    C = pf.Formex(pat).toCurve()
     draw(C, bbox='auto', view='front')
     draw(C.coords)
     drawNumbers(C.coords)

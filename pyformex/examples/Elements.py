@@ -146,8 +146,8 @@ def close():
     if dialog:
         dialog.close()
         dialog = None
-    # Release script lock
-    scriptRelease(__file__)
+    # Release script.ock
+    pf.script.scriptRelease(__file__)
 
 def show():
     if dialog.validate():

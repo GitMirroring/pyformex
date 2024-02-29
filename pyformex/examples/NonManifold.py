@@ -48,7 +48,7 @@ def hex_mesh():
 
 def quad_mesh():
     nx, ny = 3, 2
-    F = Formex('4:0123').replicm((nx, ny))
+    F = pf.Formex('4:0123').replicm((nx, ny))
     F += F.trl([nx, ny, 0.])
     return F.toMesh()
 
@@ -69,13 +69,13 @@ def quad_mesh_orig():
 
 def quad_mesh_plus():
     # If the point is already a part of the border, with quads
-    F = Formex([[[0., 0., 0.], [x, 0., 0.], [x, y, 0.], [0., y, 0.]]])
+    F = pf.Formex([[[0., 0., 0.], [x, 0., 0.], [x, y, 0.], [0., y, 0.]]])
     F += F.trl([x, y, 0.])
     return Mesh(F)
 
 def tri_mesh_plus():
     # If the point is already a part of the border, with triangles
-    F = Formex([[[0., 0.], [-1., -0.1], [-0.1, -1.]], [[0., 0.], [1., 0.1], [0.1, 1.]], [[0., 0.], [-1., 0.1], [-0.1, 1.]], [[0., 0.], [1., -0.1], [0.1, -1.]]])
+    F = pf.Formex([[[0., 0.], [-1., -0.1], [-0.1, -1.]], [[0., 0.], [1., 0.1], [0.1, 1.]], [[0., 0.], [-1., 0.1], [-0.1, 1.]], [[0., 0.], [1., -0.1], [0.1, -1.]]])
     return Mesh(F)
 
 def sphere_mesh():

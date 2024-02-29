@@ -354,7 +354,10 @@ class CanvasSettings(Dict):
                     else:
                         raise ValueError('Invalide shading value')
                 else:
-                    raise ValueError("Invalid key")
+                    if strict:
+                        raise ValueError("Invalid key")
+                    else:
+                        continue
                 ok[k] = v
             except Exception:
                 if strict:

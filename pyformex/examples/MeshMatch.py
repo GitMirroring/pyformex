@@ -54,12 +54,12 @@ def run():
     ny=2*n
 
     # construct a Quad4 Mesh
-    M = Formex('4:0123').replic2(nx, ny).cselect(np.arange(4*nx, int(7.5*nx))).toMesh().setProp(1)
+    M = pf.Formex('4:0123').replic2(nx, ny).cselect(np.arange(4*nx, int(7.5*nx))).toMesh().setProp(1)
     draw(M)
     drawNumbers(M.coords, color=red)
 
     # construct a Tri3 Mesh
-    M1 = Formex('3:012').replic2(int(0.6*nx), int(0.45*ny), bias=1, taper=-2).toMesh().scale(2).trl(1, 1.).setProp(2)
+    M1 = pf.Formex('3:012').replic2(int(0.6*nx), int(0.45*ny), bias=1, taper=-2).toMesh().scale(2).trl(1, 1.).setProp(2)
     draw(M1)
     zoomAll()
     drawNumbers(M1.coords, color=yellow, trl=[0., -0.25, 0.])

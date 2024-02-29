@@ -34,7 +34,7 @@ in pyFormex in a unified way.
 import multiprocessing as mp
 import numpy as np
 
-from pyformex.arraytools import splitar
+from .arraytools import splitar
 
 cpu_count = mp.cpu_count
 

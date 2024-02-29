@@ -119,8 +119,8 @@ def close():
     if dialog:
         dialog.close()
         dialog = None
-    # Release script lock
-    scriptRelease(__file__)
+    # Release script.ock
+    pf.script.scriptRelease(__file__)
 
 
 
@@ -162,7 +162,7 @@ def run():
 
     dialog.show(timeoutfunc=timeOut)
     # Block other scripts
-    scriptLock(__file__)
+    pf.script.scriptLock(__file__)
 
 
 

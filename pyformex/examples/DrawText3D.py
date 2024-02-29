@@ -59,7 +59,7 @@ def draw3DText(text, font=None, ftsize=10, color=None, texmode=2, ontop=True):
     ncols = len(text[0])
     text = ''.join(text)
     #print(text, ncols, nrows)
-    G = Formex('4:0123').replicm((ncols,nrows))
+    G = pf.Formex('4:0123').replicm((ncols,nrows))
     if font is None:
         font = 'NotoSansMono-Condensed.3x32.png'
     ft = FontTexture(font, 24)

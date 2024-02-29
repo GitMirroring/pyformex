@@ -29,11 +29,9 @@
 This application can be used to automatically run a sequence of
 pyFormex examples. It is often used to test pyFormex functionality.
 """
-
 import random
 import pyformex as pf
-from pyformex import script
-from pyformex.gui.draw import scriptRelease, askItems, _I
+from pyformex.gui.draw import askItems, _I, resetAll
 
 
 def runAll(startfrom='A', stopat='[', count=-1, recursive=True,
@@ -71,6 +69,7 @@ def runAll(startfrom='A', stopat='[', count=-1, recursive=True,
 
     if files:
         # Run these appss
+        pf.script.scriptInit = resetAll
         pf.GUI.enableButtons(pf.GUI.actions, ['Stop'], True)
         pf.GUI.runallmode = True
         save = widgets.input_timeout
@@ -78,13 +77,13 @@ def runAll(startfrom='A', stopat='[', count=-1, recursive=True,
         widgets.input_timeout = timeout
         try:
             for f in files:
-                layout(1)
-                reset()
+                # layout(1)
+                # reset()
                 pf.PF.clear()
                 print("Running app '%s'" % f)
-                script.runAny(f, wait=True)
-                script.breakpt(msg="Breakpoint from runall")
-                if script.exitrequested:
+                pf.script.runAny(f, wait=True)
+                pf.script.breakpt(msg="Breakpoint from runall")
+                if pf.script.exitrequested:
                     break
                 sleep(pause)
         finally:
@@ -108,7 +107,7 @@ def run():
     if res:
         print(res)
         print(pf.PF['appsdir.RunAll_data'])
-        scriptRelease('__auto/app__')
+        pf.script.scriptRelease('__auto/app__')
         runAll(**res)
     pf.GUI.setcurfile(my_name)
 

@@ -136,7 +136,7 @@ def run():
     print("Creating grid")
     R = float(nx)/np.pi
     L = float(ny)
-    F = Formex('4:0123').replicm((nx, ny)).centered()
+    F = pf.Formex('4:0123').replicm((nx, ny)).centered()
     F = F.translate(2, R)
 
     # Transform grid and draw

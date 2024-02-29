@@ -48,10 +48,10 @@ def create_globals():
     """Create globals"""
     global base, seed_ticks, x
     n = 40
-    baseline = Formex('l:1')
-    ticks = Formex('l:4').scale(0.1).replicate(n+1, step=1./n)
+    baseline = pf.Formex('l:1')
+    ticks = pf.Formex('l:4').scale(0.1).replicate(n+1, step=1./n)
     base = List([baseline, ticks])
-    seed_ticks = Formex('l:2').scale(0.1).replicate(n+1, step=1./n)
+    seed_ticks = pf.Formex('l:2').scale(0.1).replicate(n+1, step=1./n)
     x = at.unitDivisor(n)
 
 
@@ -103,7 +103,7 @@ def close():
         dialog = None
     unlockCamera()
     print("Releasing lock")
-    scriptRelease(__file__)
+    pf.script.scriptRelease(__file__)
 
 
 def timeOut():
@@ -135,7 +135,7 @@ def run():
     show_base()
     redraw(0., 0.)
     create_dialog()
-    scriptLock(__file__)
+    pf.script.scriptLock(__file__)
 
 
 if __name__ == '__draw__':

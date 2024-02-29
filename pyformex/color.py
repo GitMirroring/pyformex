@@ -62,6 +62,11 @@ RGB values in 0..1 range and luminance.
       lightgrey = (0.8, 0.8, 0.8) -> 0.604 (0.820)
      mediumgrey = (0.6, 0.6, 0.6) -> 0.319 (0.632)
   pyformex_pink = (1.0, 0.2, 0.4) -> 0.246 (0.567)
+         orange = (1.0, 0.5, 0.0) -> 0.366 (0.670)
+         purple = (0.6, 0.2, 1.0) -> 0.164 (0.474)
+          brown = (0.6, 0.4, 0.2) -> 0.165 (0.476)
+           gold = (1.0, 0.8, 0.0) -> 0.644 (0.842)
+         orchid = (0.8, 0.4, 0.9) -> 0.280 (0.599)
  lightlightgrey = (0.9, 0.9, 0.9) -> 0.787 (0.911)
 """
 from functools import partial
@@ -553,35 +558,16 @@ PF_COLORS = {
 
 # make the PF-colors available as names
 globals().update(PF_COLORS)  # in the module
-# set the default palette
-default_palette = (
-    'darkgrey',     #  0
-    'red',          #  1
-    'green',        #  2
-    'blue',         #  3
-    'cyan',         #  4
-    'magenta',      #  5
-    'yellow',       #  6
-    'white',        #  7
-    'black',        #  8
-    'darkred',      #  9
-    'darkgreen',    # 10
-    'darkblue',     # 11
-    'darkcyan',     # 12
-    'darkmagenta',  # 13
-    'darkyellow',   # 14
-    'lightgrey',    # 15
-)
 
+pf_palette = tuple(PF_COLORS.keys())
 Palette = {
-    'default': default_palette,
-    'dark': (c for c in default_palette if Color(c).lightness() < 0.5),
-    'light': (c for c in default_palette if Color(c).lightness() >= 0.5)
+    'default': pf_palette,
+    'dark': (c for c in pf_palette if Color(c).lightness() < 0.5),
+    'light': (c for c in pf_palette if Color(c).lightness() >= 0.5)
 }
 
 # Set the default Color.palette
-# do not use Color.setPalette not colorArray
-Color.palette = colorArray([PF_COLORS[k] for k in default_palette])
+Color.palette = colorArray(list(PF_COLORS.values()))
 
 
 ################################

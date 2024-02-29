@@ -74,7 +74,7 @@ def run():
     # color = color.reshape(ny, nx, 3) # pixels move fastest in x-direction!
     color = color.reshape(-1, 3)
     print(color.dtype, color.shape)
-    F = Formex('1:0').replicm((nx, ny))
+    F = pf.Formex('1:0').replicm((nx, ny))
     FA = draw(F, color=color, nolight=True)
 
     def channel(ch):

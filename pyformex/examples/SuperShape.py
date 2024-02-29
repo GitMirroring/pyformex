@@ -155,7 +155,7 @@ def close():
     if savefile:
         savefile.close()
         savefile = None
-    scriptRelease(__file__)
+    pf.script.scriptRelease(__file__)
 
 
 
@@ -267,7 +267,7 @@ def run():
     setView('eggview', (0., -30., 0.))
     view('eggview')
     dialog.show(timeoutfunc=timeOut)
-    scriptLock(__file__)
+    pf.script.scriptLock(__file__)
 
 if __name__ == '__draw__':
     run()

@@ -359,7 +359,7 @@ Viewport {i};  Current:{v == self.current};  Settings:
         for i in range(len(self.all)):
             Ci = config[f'canvas{i}']
             canvas = self.all[i]
-            canvas.settings.update(Ci)
+            canvas.settings.update(Ci, strict=False)
             Ci = config[f'camera{i}']
             canvas.camera.loadConfig(Ci)
         current = config['current']

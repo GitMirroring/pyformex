@@ -39,9 +39,9 @@ from pyformex.gui.draw import *
 def torus(m, n, surface=True):
     """Create a torus with m cells along big circle and n cells along small."""
     if surface:
-        C = Formex('3:016823', [1, 3])
+        C = pf.Formex('3:016823', [1, 3])
     else:
-        C = Formex('l:164', [1, 2, 3])
+        C = pf.Formex('l:164', [1, 2, 3])
     F = C.replicm((m, n))
     G = F.translate(2, 1).cylindrical([2, 1, 0], [1., 360./n, 1.])
     H = G.translate(0, 5).cylindrical([0, 2, 1], [1., 360./m, 1.])

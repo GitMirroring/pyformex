@@ -88,7 +88,7 @@ def run():
 
     if not pat.startswith('l:'):
         pat = 'l:' + pat
-    C = Formex(pat).toCurve()
+    C = pf.Formex(pat).toCurve()
 
     clear()
     linewidth(2)

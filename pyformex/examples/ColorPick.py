@@ -70,6 +70,7 @@ def run():
     global colornames, colormap
     clear()
     flatwire()
+    view('front')
     res = askItems([_I('coll', choices=pf.color.colorsets(), itemtype='hradio')])
     if not res:
         return

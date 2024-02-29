@@ -43,7 +43,7 @@ def main():
     setDrawOptions({'bbox': 'auto'})
 
     # A tapered grid of points
-    F = Formex([0.]).replic2(10, 5, taper=-1)
+    F = pf.Formex([0.]).replic2(10, 5, taper=-1)
     draw(F)
 
     # Split in parts by testing y-position; note use of implicit loop!
@@ -62,15 +62,15 @@ def main():
     setDrawOptions({'bbox': 'last'})
 
     # Connect G0 with G1
-    H1 = connect([G[0], G[1]])
+    H1 = pf.formex.connect([G[0], G[1]])
     draw(H1, color=blue)
 
     # Connect G1 with G2 with a 2-element bias
-    H2 = connect([G[1], G[2]], bias=[0, 2])
+    H2 = pf.formex.connect([G[1], G[2]], bias=[0, 2])
     draw(H2, color=green)
 
     # Connect G3 with G4 with a 1-element bias plus loop
-    H2 = connect([G[3], G[4]], bias=[1, 0], loop=True)
+    H2 = pf.formex.connect([G[3], G[4]], bias=[1, 0], loop=True)
     draw(H2, color=red)
 
     # Create a triangular grid of bars

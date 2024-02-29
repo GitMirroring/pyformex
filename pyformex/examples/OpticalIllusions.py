@@ -51,9 +51,9 @@ def ParallelLines():
     they are strictly parallel.
     """
     resetview([0.8, 0.8, 0.8])
-    lines = Formex([[[0, 0, 0], [14, 0, 0]]]).rep(13, step=1, dir=1)
+    lines = pf.Formex([[[0, 0, 0], [14, 0, 0]]]).rep(13, step=1, dir=1)
     draw(lines, color=[0.8, 0.8, 0.8], linewidth=1.0)
-    F = Formex('4:0123').rep(13, step=1)
+    F = pf.Formex('4:0123').rep(13, step=1)
     F.setProp([0, 7])
     F += F.translate([0.2, 1, 0]) + F.translate([0.4, 2, 0]) + F.translate([0.2, 3, 0])
     F = F.rep(3, step=4, dir=1)
@@ -103,7 +103,7 @@ def SquaresAndCircles():
     """
     resetview([0.6, 0.6, 0.6])
     B, H = 16, 16
-    F = Formex('4:0123').replicm((B, H), (1.2, 1.2))
+    F = pf.Formex('4:0123').replicm((B, H), (1.2, 1.2))
     R = 0.2/np.sqrt(2.)
     G = simple.sector(R, 360., 1, 16).translate([1.1, 1.1, 0]).replicm((B-1, H-1), (1.2, 1.2))
     G.setProp(7)
@@ -121,11 +121,11 @@ def ShadesOfGrey():
     resetview([0.8, 0.8, 0.8])
     sc = 2
     box = [[-2, 0, -2], [2, 8, 2]]
-    back = Formex('4:0123').scale([8, 8, 1])
+    back = pf.Formex('4:0123').scale([8, 8, 1])
     back += back.translate([-8, 0, 0])
     back.setProp([0, 7])
     C = simple.circle(a1=11.25).rotate(-90, 2).points()
-    F = Formex([[C[i], C[i+1], 2*C[i+1], 2*C[i]] for i in range(0, 32, 2)]).translate([2, 4, 0])
+    F = pf.Formex([[C[i], C[i+1], 2*C[i+1], 2*C[i]] for i in range(0, 32, 2)]).translate([2, 4, 0])
     n = 40
     for i in range(n):
         F = F.translate([-2./n, 0, 0])
@@ -154,7 +154,7 @@ def RunningInCircles():
     R = 10
     C = simple.circle(a1=360./N).points()
     O =[0, 0, 0]
-    F = Formex([[C[i], C[i+1], O] for i in np.arange(0, 2*N, 2)]).scale([R, R, 0])
+    F = pf.Formex([[C[i], C[i+1], O] for i in np.arange(0, 2*N, 2)]).scale([R, R, 0])
     F.setProp([0, 7])
     p = simple.circle(a1=360./N).points()
     centre = simple.polygonSector(N).rosette(N, 360./N).scale(R/3)
@@ -162,9 +162,9 @@ def RunningInCircles():
     draw(centre)
     draw(F)
     zoom(2.)
-    b1 = Formex('4:0123').scale([1.5, 0.8, 0]).translate([0, 8.5, 0.1])
+    b1 = pf.Formex('4:0123').scale([1.5, 0.8, 0]).translate([0, 8.5, 0.1])
     b1.setProp(3)
-    b2 = Formex('4:0123').scale([1.5, 0.8, 0]).translate([0, 7, 0.1])
+    b2 = pf.Formex('4:0123').scale([1.5, 0.8, 0]).translate([0, 7, 0.1])
     b2.setProp(6)
     b = b1+b2
     col = [np.random.rand(3)/3, [1, 1, 1]-np.random.rand(3)/8]
@@ -190,7 +190,7 @@ def HowManyColors():
     resetview()
     magenta, orange, cyan = np.array([1., 0., 1.]), array([1., 0.6, 0.]), array([0., 1., 0.6])
     b, h, B, H = 10, 0.5, 11, 99
-    F = Formex('4:0123').scale([b, h, 1]).replicm((B, H), (b, h))
+    F = pf.Formex('4:0123').scale([b, h, 1]).replicm((B, H), (b, h))
     col = resize(magenta, (H, B, 3))
     for i in range(H):
         for j in range(B):
@@ -211,9 +211,9 @@ def AlignedLines():
     """
     resetview()
     a = 60.
-    lines = Formex('l:1').scale([20, 1, 0]).rotate(a).translate([-20.*np.cos(a*np.pi/180.), 0, 0]).rep(32, step=1)
+    lines = pf.Formex('l:1').scale([20, 1, 0]).rotate(a).translate([-20.*np.cos(a*np.pi/180.), 0, 0]).rep(32, step=1)
     lines = lines.cutWithPlane([-1, 0, 0], [1, 0, 0], side='+').cutWithPlane([22, 0, 0], [1, 0, 0], side='-')
-    mask = Formex('4:0123').scale([1, 20.*np.sin(a*np.pi/180.), 1]).rep(11, step=2)
+    mask = pf.Formex('4:0123').scale([1, 20.*np.sin(a*np.pi/180.), 1]).rep(11, step=2)
     mask.setProp(6)
     savedelay = pf.GUI.drawwait
     draw(mask, color=np.random.rand(3))
@@ -238,7 +238,7 @@ def ParallelLinesOverWheel():
     resetview()
     C = simple.sector(2, 360., 1, 16)
     draw(C)
-    line = Formex([[[-20, 0, 0], [20, 0, 0]]])
+    line = pf.Formex([[[-20, 0, 0], [20, 0, 0]]])
     lines = line
     hor = line.translate([0, -4, 0]) + line.translate([0, 4, 0])
     draw(hor, color=red, linewidth=4)
@@ -269,15 +269,15 @@ def MotionInducedBlindness():
         return
     nr, res, rot, back, n = res['Number of random points'], res['Resolution'], res['Revolutions'], res['Background'], res['Number of static points']
     draw(simple.shape('star').scale(0.4), color=red, linewidth=2)
-    points = Formex([[0, -10, 0]]).rosette(n, 360./n)
+    points = pf.Formex([[0, -10, 0]]).rosette(n, 360./n)
     draw(points, color=np.random.rand(3), marksize=10)
     col=np.random.rand(3)
     if back=='Tiles':
         F = simple.shape('plus').replicm((11, 11), (3, 3)).translate([-15, -15, 0])
     elif back=='Structured points':
-        F = Formex([[0, 0, 0]]).replicm((30, 30)).translate([-15, -15, 0])
+        F = pf.Formex([[0, 0, 0]]).replicm((30, 30)).translate([-15, -15, 0])
     else:
-        F = Formex(np.random.rand(nr, 3)).scale([30, 30, 0]).translate([-15, -15, 0])
+        F = pf.Formex(np.random.rand(nr, 3)).scale([30, 30, 0]).translate([-15, -15, 0])
     # TODO: fix this example to get an integer value here
     # perhaps use # of revolutions and # of steps per revolution
     a = 360. / res
@@ -300,10 +300,10 @@ def FlickerInducedBlindness():
     centre = simple.shape('plus').scale(0.4)
     centre.setProp(7)
     draw(centre)
-    points = Formex([[0, -5, 0]]).rosette(n, 360./n)
+    points = pf.Formex([[0, -5, 0]]).rosette(n, 360./n)
     points.setProp(6)
     draw(points, color=[0.2, 0.5, 0.3], marksize=4)
-    F1 = Formex('4:0123').scale([1, 2, 1]).translate([d, -6, 0])
+    F1 = pf.Formex('4:0123').scale([1, 2, 1]).translate([d, -6, 0])
     F2 = F1.translate([-1-2*d, 0, 0])
     F1 = F1.rosette(n, 360./n)
     F2 = F2.rosette(n, 360./n)
@@ -331,7 +331,7 @@ def SineWave():
     if not res: return
     shift, per, amp = res['Spacing between lines'], res['Periods'], res['Amplitude']
     n = int(2*np.pi/shift*per)
-    F = Formex('l:2').rep(n, step=shift)
+    F = pf.Formex('l:2').rep(n, step=shift)
     for i in F:
         i[0, 1] = amp*np.sin(i[0, 0])
         i[1, 1] = i[0, 1] + 1
@@ -349,7 +349,7 @@ def CirclesAndLines():
     resetview()
     n, m, nc = 5, 5, 8
     size = nc*np.sqrt(2)
-    lines = Formex('l:1234').translate([-0.5, -0.5, 0]).rotate(45).scale(size)
+    lines = pf.Formex('l:1234').translate([-0.5, -0.5, 0]).rotate(45).scale(size)
     c = simple.circle(a1=5)
     C = c
     for i in range(2, nc+1): C += c.scale(i)
@@ -400,10 +400,10 @@ def Cussion():
     b, h = 17, 17
     if b%2==0: b+=1
     if h%2==0: h+=1
-    chess = Formex('4:0123').replicm((b, h)).translate([-b/2+0.5, -h/2+0.5, 0])
+    chess = pf.Formex('4:0123').replicm((b, h)).translate([-b/2+0.5, -h/2+0.5, 0])
     col=[np.random.rand(3), np.random.rand(3)]
-    sq1 = Formex('4:0123').scale([0.25, 0.25, 1]).translate([-0.45, 0.2, 0])
-    sq2 = Formex('4:0123').scale([0.25, 0.25, 1]).translate([0.2, -0.45, 0])
+    sq1 = pf.Formex('4:0123').scale([0.25, 0.25, 1]).translate([-0.45, 0.2, 0])
+    sq2 = pf.Formex('4:0123').scale([0.25, 0.25, 1]).translate([0.2, -0.45, 0])
     F = sq1.translate([1, 0, 0]).replic(int(b/2)-1, 1)+sq2.translate([0, 1, 0]).replic(int(h/2)-1, 1, dir=1)
     sq = sq1+sq2
     for i in range(int(b/2)):
@@ -433,7 +433,7 @@ def CrazyCircles():
     n = 5*6
     col = [[1., 1., 1.], [0.12, 0.556, 1.], [0., 0., 1.], [0., 0., 0.], [0.7, 0.9, 0.2], [1., 1., 0.]]
     p = simple.circle(a1=10).rotate(5).points()
-    f = Formex([p[0:len(p):2]])
+    f = pf.Formex([p[0:len(p):2]])
     F = f.copy()
     for i in range(1, n):
         F += f.scale([1+i*0.5, 1+i*0.5, 1])
@@ -490,8 +490,8 @@ def close():
     if explanation:
         explanation.close()
         explanation = None
-    # Release script lock
-    scriptRelease(__file__)
+    # Release script.ock
+    pf.script.scriptRelease(__file__)
 
 
 def explain():
@@ -573,7 +573,7 @@ def run():
     openDialog()
 
     # Block other scripts
-    scriptLock(__file__)
+    pf.script.scriptLock(__file__)
 
 if __name__ == '__draw__':
     run()

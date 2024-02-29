@@ -75,7 +75,7 @@ def run():
     linewidth(2)
     flat()
 
-    F = Formex([[[1., 0., 0.]], [[1., 1., 0.]]]).rosette(4, 90.)
+    F = pf.Formex([[[1., 0., 0.]], [[1., 1., 0.]]]).rosette(4, 90.)
     draw(F)
     drawNumbers(F)
     zoomAll()

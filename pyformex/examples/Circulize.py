@@ -70,7 +70,7 @@ def run():
     do_example(8, 8, 4, 4)
 
     # And an extra with quads
-    T = Formex('4:0123').replic2(18, 18).centered().rotate(45)
+    T = pf.Formex('4:0123').replic2(18, 18).centered().rotate(45)
     G = T.circulize(4)
     clear()
     draw(coords.align([T, G], '|--', offset=(1., 0., 0.)), color=red)

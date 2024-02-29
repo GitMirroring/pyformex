@@ -31,7 +31,6 @@ import pyformex as pf
 from .. import apps
 from .. import utils
 from .. import olist
-from .. import script
 from . import menu
 from . import draw
 from .menus import Settings
@@ -478,7 +477,7 @@ class AppMenu(menu.Menu):
                 appname = self.fileName(app)
             if pf.debugon(pf.DEBUG.APPS | pf.DEBUG.MENU):
                 print(f"Running application {appname}")
-            script.runAny(appname)
+            pf.script.runAny(appname)
 
 
     def runAll(self, startfrom='A', stopat='[', count=-1, recursive=True,
@@ -533,8 +532,8 @@ class AppMenu(menu.Menu):
                     pf.PF.clear()
                     print("Running app", f)
                     self.runApp(f)
-                    script.breakpt(msg="Breakpoint from runall")
-                    if script.exitrequested:
+                    pf.script.breakpt(msg="Breakpoint from runall")
+                    if pf.script.exitrequested:
                         break
                     tcount += 1
                     sleep(pause)
@@ -696,12 +695,12 @@ def createAppMenu(mode='app', parent=None, before=None, maxsize=0):
     ])
     if mode == 'app':
         appmenu.insertItems([
-            ('List loaded Apps', script.printLoadedApps),
+            ('List loaded Apps', pf.script.printLoadedApps),
             ('Unload Current App', unloadCurrentApp),
         ])
     if mode == 'script':
         appmenu.insertItems([
-            ('Force Finish Script', script.force_finish),
+            ('Force Finish Script', pf.script.force_finish),
         ])
     return appmenu
 

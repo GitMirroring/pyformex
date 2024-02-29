@@ -41,7 +41,7 @@ def run():
     smoothwire()
     clear()
     # Create a grid of 10x3 points
-    X = Formex([0,0,0]).replic2(10,3).coords.reshape(-1,3)
+    X = pf.Formex([0,0,0]).replic2(10,3).coords.reshape(-1,3)
     draw(X)
     drawNumbers(X)
     # Create Polygons

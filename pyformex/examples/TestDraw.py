@@ -71,7 +71,7 @@ def select_geom(geom, nplex, eltype):
         x = Points[nplex]
     else:
         x = Points[eltype]
-    F = Formex([x], eltype=eltype).replicm((2, 2), (2., 2.))
+    F = pf.Formex([x], eltype=eltype).replicm((2, 2), (2., 2.))
     if geom == 'Formex':
         return F
     else:
@@ -127,7 +127,7 @@ def close():
     if dialog:
         dialog.close()
         dialog = None
-    scriptRelease(__file__)
+    pf.script.scriptRelease(__file__)
 
 
 def timeOut():
@@ -147,7 +147,7 @@ def run():
     # Create the non-modal dialog widget and show it
     dialog = Dialog(items, caption='Drawing parameters', actions = [('Close', close), ('Show', show)], default='Show')
     dialog.show(timeoutfunc=timeOut)
-    scriptLock(__file__)
+    pf.script.scriptLock(__file__)
 
 if __name__ == '__draw__':
     run()

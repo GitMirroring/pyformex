@@ -55,7 +55,7 @@ def run():
 
     reset()
     clear()
-    bgcolor(lightgrey)
+    bgcolor('lightgrey')
 
     # create a truss (Vandepitte, Chapter 1, p.16)
     n = 5
@@ -102,7 +102,7 @@ def run():
     propset = model.propSet()
 
     clear()
-    draw(Formex(reshape(coords, (coords.shape[0], 1, coords.shape[1]))), wait=False)
+    draw(pf.Formex(reshape(coords, (coords.shape[0], 1, coords.shape[1]))), wait=False)
     draw(model)
 
 
@@ -151,8 +151,6 @@ def run():
             print("# Script name: %s" % pf.script.scriptname)
             displ, frc = static(coords, bcon, mats, matnod, loads, Echo=True)
             print("# Analysis finished on %s" % time.ctime())
-    except:
-        return
     finally:
         sys.stdout = stdout_saved
 
@@ -165,7 +163,7 @@ def run():
     from pyformex.opengl.decors import ColorLegend
 
     # Creating a formex for displaying results is fairly easy
-    results = Formex(coords[elems], np.arange(nelems))
+    results = pf.Formex(coords[elems], np.arange(nelems))
     # Now try to give the formex some meaningful colors.
     # The frc array returns element forces and has shape
     #  (nelems,nforcevalues,nloadcases)
@@ -175,7 +173,7 @@ def run():
     # vector val.
     val = frc[:, 0, 0]
     # create a colorscale
-    CS = ColorScale([blue, yellow, red], val.min(), val.max(), 0., 2., 2.)
+    CS = ColorScale(['blue', 'yellow', 'red'], val.min(), val.max(), 0., 2., 2.)
     cval = np.array([CS.color(v) for v in val])
     #aprint(cval,header=['Red','Green','Blue'])
     clear()
@@ -191,7 +189,7 @@ def run():
     dscale = 10000.
     dcoords = coords + dscale * displ[:, :, 0]
     # first load case
-    deformed = Formex(dcoords[elems], np.arange(nelems))
+    deformed = pf.Formex(dcoords[elems], np.arange(nelems))
     clear()
     pf.canvas.addDecoration(CLA)
     linewidth(1)

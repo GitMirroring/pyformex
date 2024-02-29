@@ -51,7 +51,7 @@ def createMesh(eltype, n):
     """
     if eltype == 'tet4':   # Tet conversions produces many elements, reduce n
         n //= 2
-    M = Formex('4:0123').repm([n, n]).toMesh()
+    M = pf.Formex('4:0123').repm([n, n]).toMesh()
     if eltype == 'tri3':
         M = M.convert('tri3')
     elif eltype in ['hex8', 'tet4']:

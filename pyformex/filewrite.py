@@ -49,6 +49,7 @@ from .varray import Varray
 from .coords import Coords
 from .formex import Formex
 from .plugins.neu_exp import writeNEU
+from .pzffile import PzfFile
 
 
 __all__ = ('writeGeometry')

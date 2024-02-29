@@ -53,8 +53,8 @@ def schwedler():
     base=50  # slope of the dome at its base (= half angle of the sphere cap)
     top=5   # slope of the dome at its top opening (0 = no opening)
     a = ny*float(top)/(base-top)
-    e1 = Formex('l:54', [1, 3])  # diagonals and meridionals
-    e2 = Formex('l:1', 0)      # horizontals
+    e1 = pf.Formex('l:54', [1, 3])  # diagonals and meridionals
+    e2 = pf.Formex('l:1', 0)      # horizontals
     f1 = e1.replicm((nx, ny))
     f2 = e2.replicm((nx, ny+1))
     g = (f1+f2).translate([0, a, 1]).spherical(scale=[360./nx, base/(ny+a), rd], colat=True)

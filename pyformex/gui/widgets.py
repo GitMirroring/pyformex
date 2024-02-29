@@ -606,8 +606,8 @@ class InputString(InputItem):
 class InputText(InputItem):
     """A scrollable text input field.
 
-    Shows a multiline text in the input field. Rich text formats (html, rst)
-    can be displayed in nice rendering mode.
+    Shows a multiline text in the input field. Rich text formats (html, rst,
+    markdown) can be displayed in nice rendering mode.
 
     Parameters
     ----------
@@ -617,13 +617,14 @@ class InputText(InputItem):
         The text to be displayed. Rich text formats (html, rst) can be
         displayed in nice rendering mode (at the expense of not being editable).
     format: str, optional
-        The format of the text: 'plain', 'html' or 'rst'. The default is to use
-        autodetection. ReStructuredText is detected if text start with '..'.
+        The format of the text: 'plain', 'html', 'rst' or 'markdown'.
+        The default is to use autodetection. ReStructuredText is detected
+        if text start with '..'.
         Specify format='plain' to force display in plain text and make rich
         text formats editable.
     ret_format: str, optional
-        The format of the return value: 'plain' or 'html'. The default is
-        'plain'. 'rst' can not yet be returned.
+        The format of the return value: 'plain', 'html' or 'markdown'.
+        The default is 'plain'. 'rst' can not be returned.
     """
     def __init__(self, name, value, format='', ret_format='plain', **kargs):
         """Initialize the input item."""
@@ -679,7 +680,7 @@ class InputText(InputItem):
 
     def setValue(self, val):
         """Change the widget's value."""
-        text, format = utils.convertText(str(val))
+        text, format = utils.convertText(str(val), format=self._format)
         if format == 'markdown' and hasattr(self.input, 'setMarkdown'):
             self.input.setMarkdown(text)
         elif format == 'html':

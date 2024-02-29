@@ -89,8 +89,8 @@ def run():
     neig = 4
     maxu = 0.1*lt  # max deflexion
 
-    F = Formex('l:1')
-    x = Formex('l:1').scale(lt).toCurve().approx(nel).coords
+    F = pf.Formex('l:1')
+    x = pf.Formex('l:1').scale(lt).toCurve().approx(nel).coords
     u = np.zeros((nel+1, 3))
     d = np.zeros((nel+1, 3))
 

@@ -54,6 +54,7 @@ from . import software
 from . import script
 from . import simple
 from . import utils
+from .plugins import nurbs
 
 from .arraytools import Float, Int
 from .color import Color, colorArray, palette
@@ -65,7 +66,7 @@ from .field import Field
 from .fileread import readGeometry
 from .filetools import File
 from .filewrite import  writeGeometry
-from .formex import Formex, connect
+from .formex import Formex
 from .geomfile import GeometryFile
 from .globalformat import floatformat, intformat
 from .main import onExit
@@ -77,7 +78,7 @@ from .project import Project
 from .pzffile import PzfFile
 from .olist import List
 from .software import Module, External
-from .script import chdir, mkdir, runAny, breakpt, exit
+from .script import chdir, mkdir, breakpt, exit
 from .timing import Timing
 from .trisurface import TriSurface, mergedSurface, fillBorder
 from .varray import Varray

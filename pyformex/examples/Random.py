@@ -58,11 +58,11 @@ def run():
     setDrawOptions({'clear': True})
     npoints = 30
     p = np.random.randint(0, 7, (npoints,))
-    P = Formex(np.random.random((npoints, 1, 3)), p)
+    P = pf.Formex(np.random.random((npoints, 1, 3)), p)
     draw(P)
     smooth()
     for n in range(1, 5):
-        F = connect([P] * n,
+        F = pf.formex.connect([P] * n,
                     bias=[i*(n-1) for i in range(n)],
                     loop=True)
         F.setProp(p)

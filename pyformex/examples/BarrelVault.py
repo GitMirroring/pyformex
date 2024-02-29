@@ -53,11 +53,11 @@ def run():
     globals().update(res)
 
     # Diagonals
-    d = Formex('l:5', 1).rosette(4, 90).translate([1, 1, 0]).replicm((m, n), (2, 2))
+    d = pf.Formex('l:5', 1).rosette(4, 90).translate([1, 1, 0]).replicm((m, n), (2, 2))
     # Longitudinals
-    h = Formex('l:1', 3).replicm((2*m, 2*n+1))
+    h = pf.Formex('l:1', 3).replicm((2*m, 2*n+1))
     # End bars
-    e = Formex('l:2', 0).replicm((2, 2*n), (2*m, 1))
+    e = pf.Formex('l:2', 0).replicm((2, 2*n), (2*m, 1))
     # Create barrel
     barrel = (d+h+e).rotate(90, 1).translate(0, r).scale([1., a/(2*n), l/(2*m)]).cylindrical()
 

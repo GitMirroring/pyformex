@@ -74,7 +74,7 @@ def run():
 
     # create a unit quadratic grid in tdim dimensions
     eltype = elems2[tdim-1]
-    x0 = Formex(eltype.vertices)
+    x0 = pf.Formex(eltype.vertices)
 
     # create a copy and move a few points
     x1 = x0.copy()

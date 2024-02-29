@@ -125,7 +125,7 @@ def run():
     ###########################
 
     # create the grid of control points
-    X = Formex(origin()).replicm((nx, ny)).coords.reshape(ny, nx, 3)
+    X = pf.Formex(origin()).replicm((nx, ny)).coords.reshape(ny, nx, 3)
     for x, y, v in peaks:
         X[x, y, 2] = v
 

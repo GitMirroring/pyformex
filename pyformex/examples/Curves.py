@@ -72,17 +72,17 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
     draw(P, color='black', nolight=True)
     drawNumbers(P)
     if ctype == 'PolyLine':
-        S = curve.PolyLine(P, closed=closed)
+        S = pf.curve.PolyLine(P, closed=closed)
         color = 0
     elif ctype == 'BezierSpline':
-        S = curve.BezierSpline(P, degree=degree, curl=curl, closed=closed)
+        S = pf.curve.BezierSpline(P, degree=degree, curl=curl, closed=closed)
         color = 4-degree
     elif ctype == 'NaturalSpline':
-        S = curve.NaturalSpline(P, closed=closed, endzerocurv=(endcond, endcond))
+        S = pf.curve.NaturalSpline(P, closed=closed, endzerocurv=(endcond, endcond))
         color = 3
         directions = False
     elif ctype == 'NurbsCurve':
-        S = nurbs.globalInterpolationCurve(P, degree=degree)
+        S = pf.nurbs.globalInterpolationCurve(P, degree=degree)
         color = 4
         scale = None
         directions = False
@@ -128,7 +128,7 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
             drawVectors(X, B, size=1., nolight=True, color='cyan')
 
     if sweep and isinstance(C, Curve):
-        F = Formex('l:b').mirror(2)
+        F = pf.Formex('l:b').mirror(2)
         draw(F)
         F = C.sweep(F.scale(0.05*C.dsize()))
         smoothwire()
@@ -219,8 +219,8 @@ def close():
     if dialog:
         dialog.close()
         dialog = None
-    # Release script lock
-    scriptRelease(__file__)
+    # Release script.ock
+    pf.script.scriptRelease(__file__)
 
 def show(w=None, all=False):
     if not dialog.validate():
@@ -260,7 +260,7 @@ def run():
 
     dialog.show(timeoutfunc=timeOut)
     # Block other scripts
-    scriptLock(__file__)
+    pf.script.scriptLock(__file__)
 
 
 

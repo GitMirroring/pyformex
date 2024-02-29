@@ -58,11 +58,11 @@ def star(n, noise=0., prop=0):
         n = 3
     if n % 2 == 0:
         n += 1
-    f = Formex([[[0, 1]]]).rosette(n, (n//2)*360./n).view()
+    f = pf.Formex([[[0, 1]]]).rosette(n, (n//2)*360./n).view()
     if noise != 0.:
         f = f + noise * np.random.random(f.shape)
-    P = Formex(np.concatenate([f, f[:1]]))
-    return connect([P, P], bias=[0, 1]).setProp(prop)
+    P = pf.Formex(np.concatenate([f, f[:1]]))
+    return pf.formex.connect([P, P], bias=[0, 1]).setProp(prop)
 
 def run():
     # create random number of points, rotation and translation

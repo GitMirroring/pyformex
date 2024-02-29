@@ -286,8 +286,8 @@ def close():
     if dialog:
         dialog.close()
         dialog = None
-    # Release script lock
-    scriptRelease(__file__)
+    # Release script.ock
+    pf.script.scriptRelease(__file__)
 
 
 def show():
@@ -338,7 +338,7 @@ def run():
     linewidth(2)
     flat()
 
-    ## Closing this dialog should release the script lock
+    ## Closing this dialog should release the script.ock
     items=[
         _I('points', text='Point set', choices=point_ids),
         _I('strategy', choices=['local', 'global', 'classic']),
@@ -367,7 +367,7 @@ def run():
     dialog.show(timeoutfunc=timeOut)
 
     # Block other scripts
-    scriptLock(__file__)
+    pf.script.scriptLock(__file__)
 
 
 if __name__ == '__draw__':

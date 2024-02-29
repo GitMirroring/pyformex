@@ -59,8 +59,8 @@ class NurbsObjects(DrawableObjects):
 
 selection = NurbsObjects()
 
-selection_PL = DrawableObjects(clas=draw.PolyLine)
-selection_BS = DrawableObjects(clas=draw.BezierSpline)
+selection_PL = DrawableObjects(clas=pf.PolyLine)
+selection_BS = DrawableObjects(clas=pf.BezierSpline)
 
 ntoggles = len(selection.annotations)
 def toggleEdgeNumbers():

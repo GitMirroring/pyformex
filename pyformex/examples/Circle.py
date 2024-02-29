@@ -53,7 +53,7 @@ def run():
     clear(sticky=True)
     n = 40
     h = 0.5
-    line = Formex('l:'+'1'*n).scale(2./n).translate([-1., 0., 0.])
+    line = pf.Formex('l:'+'1'*n).scale(2./n).translate([-1., 0., 0.])
     curve = line.bump(1, [0., h, 0.], lambda x: 1.-x**2)
     curve.setProp(1)
     draw(line)

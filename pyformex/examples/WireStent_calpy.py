@@ -89,7 +89,7 @@ def analysis(stent):
     stdout_saved = sys.stdout
     sys.stdout = outfile
     print("# File created by pyFormex on %s" % time.ctime())
-    print("# Script name: %s" % pf.script.scriptname)
+    print("# Script name: %s" % pf.script.ame)
 
     nel = stent.nelems()
     print("Number of elements: %s" % nel)
@@ -208,7 +208,7 @@ def postproc(coords, elements, displ, frc):
 
     # Creating a formex for displaying results is fairly easy
     elems = elements[:, :2]-1
-    results = Formex(coords[elems])
+    results = pf.Formex(coords[elems])
     clear()
     draw(results, color='black')
 
@@ -246,7 +246,7 @@ def postproc(coords, elements, displ, frc):
         linewidth(1)
         draw(results, color='darkgreen', wait=False)
         linewidth(3)
-        deformed = Formex(dcoords[elems])
+        deformed = pf.Formex(dcoords[elems])
         draw(deformed, color=cval)
         drawText('Deformed geometry (scale %.2f)' % dscale, (x, 70))
 

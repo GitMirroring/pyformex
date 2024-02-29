@@ -48,7 +48,7 @@ def run():
     F = [Formex(np.zeros((m+1, 1, 3)))]
     for i in range(n):
         dx = 360./(m+i)
-        f = Formex([[[j*dx, (i+1)*dy, 0]] for j in range(m+i+1)])
+        f = pf.Formex([[[j*dx, (i+1)*dy, 0]] for j in range(m+i+1)])
         F.append(f)
         draw(F)
 

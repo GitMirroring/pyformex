@@ -53,7 +53,7 @@ def run():
     delay(0)
     i=0
     for shape in Shapes:
-        F = Formex(shape).replicm((4, 2))
+        F = pf.Formex(shape).replicm((4, 2))
         color3 = np.resize(color2, F.shape[:2])  # full color
         for c in [color0, color1, color2, color3]:
             for mode in Rendermode:

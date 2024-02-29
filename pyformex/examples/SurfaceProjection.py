@@ -112,7 +112,7 @@ def run():
     nx, ny = px*kx, py*ky  # pixels
     print('The image is reconstructed with %d x %d pixels'%(nx, ny))
 
-    F = Formex('4:0123').replicm((nx, ny)).centered()
+    F = pf.Formex('4:0123').replicm((nx, ny)).centered()
     if image is None:
         print("Loading image")
         image = loadImage(filename)
@@ -162,9 +162,9 @@ def run():
         pts = x
 
     dp = draw(pts, marksize=6, color='white')
-    mH2 = Formex(pts.reshape(-1, 8, 3))
+    mH2 = pf.Formex(pts.reshape(-1, 8, 3))
 
-    x = connect([mH0.points(), mH2.points()])
+    x = pf.formex.connect([mH0.points(), mH2.points()])
     dx = draw(x)
 
     print("Create projection mapping using the grid points")

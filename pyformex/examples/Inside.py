@@ -98,7 +98,7 @@ def create():
     sc = np.array(scale)
     siz = np.array(S.sizes())
     tr = np.array(trl)
-    P = Formex(P.reshape(-1, 3)).resized(sc*siz).centered().translate(tr*siz)
+    P = pf.Formex(P.reshape(-1, 3)).resized(sc*siz).centered().translate(tr*siz)
     draw(P, marksize=1, color='black')
     zoomAll()
 

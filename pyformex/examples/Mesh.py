@@ -76,7 +76,7 @@ def run():
     transparent()
 
     n = 3, 2, 5
-    a = Formex(origin())
+    a = pf.Formex(origin())
 
     res = ask("Choose the model:", ["None", "2D", "3D", "Help"])
     if res == "None":

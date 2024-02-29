@@ -48,7 +48,7 @@ def run():
     view('iso')
     delay(1)
 
-    a = Formex([0., 0., 0.])
+    a = pf.Formex([0., 0., 0.])
     draw(a, color='black')
 
 

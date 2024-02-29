@@ -105,7 +105,7 @@ def icon_clock():
 
 def icon_run():
     view('front')
-    F = Formex('3:016045').trl([-0.3, 0., 0.])
+    F = pf.Formex('3:016045').trl([-0.3, 0., 0.])
     draw(F)
 
 
@@ -126,7 +126,7 @@ def icon_rerun():
 
 
 def icon_reset():
-    T = Formex([[(0, 0), (-3, 0), (-3, 3)]])
+    T = pf.Formex([[(0, 0), (-3, 0), (-3, 3)]])
     draw(T, color='steelblue')
     x = Coords([(-2, 2), (-1, 3), (3, 3), (3, 0)])
     draw(x)

@@ -168,7 +168,7 @@ class SplineSurface():
 
     def approx(self, nu, nv):
         CL = self.vCurves()
-        draw(CL, color=red)
+        draw(CL, color='red')
 
 
     def actor(self, **kargs):
@@ -224,7 +224,7 @@ def createPowerCurves(nu, nv):
     transformed by two subsequent power law transformations:
     y = a*x**b and z = c*y**d.
     """
-    X = Formex(origin()).replic(nu+1, 1.).coords.reshape(-1, 3)
+    X = pf.Formex(origin()).replic(nu+1, 1.).coords.reshape(-1, 3)
     C = BezierSpline(X)
     sx = C.dsize()
     sy = 0.5*sx
@@ -337,7 +337,7 @@ def run():
         for Ci in CL:
             #clear()
             alignCurvePoints(Ci, aligndir, alignmax)
-            draw(Ci.pointsOn()[0], color=green)
+            draw(Ci.pointsOn()[0], color='green')
             #zoomAll()
             #pause()
             #return
@@ -351,13 +351,13 @@ def run():
     createPL = False
     if createPL:
         pf.PF.update({'polylines': PL})
-        draw(PL, color=red)
+        draw(PL, color='red')
         print("Number of points in the PolyLines:", [Ci.coords.shape[0] for Ci in PL])
 
 
     S = SplineSurface(CL, nu)
     M = gridToMesh(S.grid, closed = S.uclosed)
-    M.attrib(name='quadsurface', color=yellow, bkcolor='steelblue')
+    M.attrib(name='quadsurface', color='yellow', bkcolor='steelblue')
     draw(M)
     pf.PF.update({'quadsurface': M})
 
@@ -366,7 +366,7 @@ def run():
         print("Refining to %s" % nv)
         S = SplineSurface(S.vCurves(), nv)
         N = gridToMesh(S.grid, closed = S.uclosed)
-        draw(N, color=magenta, bkcolor='olive')
+        draw(N, color='magenta', bkcolor='olive')
         pf.PF.update({'quadsurface-1': N})
 
     zoomAll()

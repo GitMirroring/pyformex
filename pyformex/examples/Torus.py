@@ -39,7 +39,7 @@ def run():
     m = 36  # number of cells along torus big circle
     n = 36  # number of cells along torus small circle
     print("Create a triangle with three colored members")
-    F = Formex('l:164', [1, 2, 3])
+    F = pf.Formex('l:164', [1, 2, 3])
     clear(); draw(F); pause()
     print("Replicate it into a rectangular pattern")
     F = F.replicm((m, n))

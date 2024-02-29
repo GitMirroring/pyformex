@@ -42,7 +42,7 @@ def run():
     transparent(False)
     flat()
     nx, ny = 1, 1
-    F = Formex('4:0123').replicm((nx, ny)).centered()
+    F = pf.Formex('4:0123').replicm((nx, ny)).centered()
     G = F.scale((1.1, 0.6, 0))
     F1 = F.trl(0, 1.2)
     G1 = G.trl(0, 1.2)

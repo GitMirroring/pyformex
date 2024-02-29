@@ -87,7 +87,7 @@ def geometry():
         return
 
     globals().update(res)
-    F = simple.line([0., 0., 0.], [0., 1., 0.], n)
+    F = pf.simple.line([0., 0., 0.], [0., 1., 0.], n)
     M = F.toMesh()
     return M
 
@@ -149,7 +149,7 @@ stop
 """
     savedir = Path.cwd()
     with utils.TempDir() as tmpdir:
-        chdir(tmpdir)
+        pf.chdir(tmpdir)
         print("Using a temporary directory: %s" % tmpdir)
 
         Path('temp.dta').write_text(s)
@@ -185,14 +185,14 @@ stop
             # remove the extra node
             a = a[:, :-1, :]
 
-        chdir(savedir)
+        pf.chdir(savedir)
 
 
 def drawDeformed(M, u, r):
     xd = M.coords.copy()
     xd[:, 0] += u
     c = curve.NaturalSpline(xd)
-    draw(c, color=red)
+    draw(c, color='red')
     draw(c.pointsOn())
 
 

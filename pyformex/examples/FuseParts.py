@@ -50,7 +50,7 @@ from pyformex import arraytools as at
 def run():
     clear()
     # create 9 elements with a gap
-    M = Formex('4:1234').toMesh().scale(0.9)
+    M = pf.Formex('4:1234').toMesh().scale(0.9)
     M = Mesh.concatenate([M.trl([i*1., j*1., 0.]) for i in range(3) for j in range(3)], fuse=False)
     M.setProp([1, 2, 3])
     print(M.coords)

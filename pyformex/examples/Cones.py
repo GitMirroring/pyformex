@@ -90,7 +90,7 @@ def cone1(r0, r1, h, t=360., nr=1, nt=24, diag=None):
     diagonal and a plex-3 Formex results.
     """
     r0, r1, h, t = [float(f) for f in (r0, r1, h, t)]
-    p = Formex(simple.regularGrid([r0, 0., 0.], [r1, h, 0.], [0, nr, 0]).reshape(-1, 3))
+    p = pf.Formex(simple.regularGrid([r0, 0., 0.], [r1, h, 0.], [0, nr, 0]).reshape(-1, 3))
     #draw(p,color=red)
     a = (r1-r0)/h
     if a != 0.:
@@ -99,13 +99,13 @@ def cone1(r0, r1, h, t=360., nr=1, nt=24, diag=None):
     q = p.rotate(t/nt, axis=1)
     #draw(q,color=green)
     if diag == 'u':
-        F = connect([p, p, q], bias=[0, 1, 1]) + \
-            connect([p, q, q], bias=[1, 2, 1])
+        F = pf.formex.connect([p, p, q], bias=[0, 1, 1]) + \
+            pf.formex.connect([p, q, q], bias=[1, 2, 1])
     elif diag == 'd':
-        F = connect([q, p, q], bias=[0, 1, 1]) + \
-            connect([p, p, q], bias=[1, 2, 1])
+        F = pf.formex.connect([q, p, q], bias=[0, 1, 1]) + \
+            pf.formex.connect([p, p, q], bias=[1, 2, 1])
     else:
-        F = connect([p, p, q, q], bias=[0, 1, 1, 0])
+        F = pf.formex.connect([p, p, q, q], bias=[0, 1, 1, 0])
 
     F = Formex.concatenate([F.rotate(i*t/nt, 1) for i in range(nt)])
     return F

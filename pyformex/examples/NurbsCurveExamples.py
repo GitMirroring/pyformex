@@ -448,8 +448,8 @@ def createNurbs(curv):
             coords, degree = data
         N = NurbsCurve(coords, degree=degree, knots=knots, closed=closed)
     else:
-        C = Formex('l:12141214').toCurve()
-        #C = Formex('l:214').toCurve()
+        C = pf.Formex('l:12141214').toCurve()
+        #C = pf.Formex('l:214').toCurve()
         degree = 4
         N = NurbsCurve(C.coords, degree=degree)
     return N

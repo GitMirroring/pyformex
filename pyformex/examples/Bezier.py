@@ -87,7 +87,7 @@ class Bezier():
 
 
 def drawNumberedPoints(x, color):
-    x = Formex(x)
+    x = pf.Formex(x)
     draw(x, color=color)
     drawNumbers(x, color=color)
 
@@ -98,12 +98,12 @@ def run():
 
     for d in np.arange(4) * 0.2:
         x = Coords([[0., 0.], [1./3., d], [2./3., 4*d**2], [1., 0.]])
-        drawNumberedPoints(x, red)
-        H = Formex(x.reshape(2, 2, 3))
-        draw(H, color=red)
+        drawNumberedPoints(x, 'red')
+        H = pf.Formex(x.reshape(2, 2, 3))
+        draw(H, color='red')
         curve = Bezier(x)
-        F = Formex(curve.at(t))
-        G = connect([F, F], bias=[0, 1])
+        F = pf.Formex(curve.at(t))
+        G = pf.formex.connect([F, F], bias=[0, 1])
         draw(G)
 
 if __name__ == '__draw__':

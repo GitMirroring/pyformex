@@ -24,12 +24,10 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Dialog
 
 Example demonstrating the components of input dialogs.
 """
-
 _level = 'normal'
 _topics = []
 _techniques = ['dialog']
@@ -145,8 +143,8 @@ def close():
     if dialog:
         dialog.close()
         dialog = None
-    #print("# Release script lock")
-    script.scriptRelease(__file__)
+    #print("# Release script.ock")
+    pf.script.scriptRelease(__file__)
 
 
 def timeOut():
@@ -175,7 +173,7 @@ def run():
     dialog.show(timeoutfunc=timeOut)
 
     # Block other scripts
-    script.scriptLock(__file__)
+    pf.script.scriptLock(__file__)
 
 if __name__ == '__draw__':
     run()
