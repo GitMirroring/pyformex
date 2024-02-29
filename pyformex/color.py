@@ -47,18 +47,18 @@ RGB values in 0..1 range and luminance.
        darkgrey = (0.4, 0.4, 0.4) -> 0.133 (0.432)
             red = (1.0, 0.0, 0.0) -> 0.213 (0.532)
           green = (0.0, 1.0, 0.0) -> 0.715 (0.877)
-           blue = (0.0, 0.0, 1.0) -> 0.072 (0.323)
+           blue = (0.2, 0.5, 1.0) -> 0.232 (0.553)
            cyan = (0.0, 1.0, 1.0) -> 0.787 (0.911)
         magenta = (1.0, 0.0, 1.0) -> 0.285 (0.603)
          yellow = (1.0, 1.0, 0.0) -> 0.928 (0.971)
           white = (1.0, 1.0, 1.0) -> 1.000 (1.000)
           black = (0.0, 0.0, 0.0) -> 0.000 (0.000)
-        darkred = (0.5, 0.0, 0.0) -> 0.046 (0.254)
+        darkred = (0.6, 0.0, 0.0) -> 0.068 (0.313)
       darkgreen = (0.0, 0.5, 0.0) -> 0.153 (0.461)
-       darkblue = (0.0, 0.0, 0.5) -> 0.015 (0.129)
-       darkcyan = (0.0, 0.5, 0.5) -> 0.169 (0.481)
-    darkmagenta = (0.5, 0.0, 0.5) -> 0.061 (0.297)
-     darkyellow = (0.5, 0.5, 0.0) -> 0.199 (0.517)
+       darkblue = (0.1, 0.2, 0.6) -> 0.049 (0.264)
+       darkcyan = (0.0, 0.6, 0.6) -> 0.251 (0.572)
+    darkmagenta = (0.6, 0.0, 0.6) -> 0.091 (0.361)
+     darkyellow = (0.6, 0.6, 0.0) -> 0.296 (0.613)
       lightgrey = (0.8, 0.8, 0.8) -> 0.604 (0.820)
      mediumgrey = (0.6, 0.6, 0.6) -> 0.319 (0.632)
   pyformex_pink = (1.0, 0.2, 0.4) -> 0.246 (0.567)
@@ -378,7 +378,7 @@ class Color(tuple):
         --------
         >>> print([f"{Color(c).luminance():0.2f}"
         ...     for c in ['black','red','green','blue']])
-        ['0.00', '0.21', '0.72', '0.07']
+        ['0.00', '0.21', '0.72', '0.23']
         """
         if gamma:
             r, g, b = (inv_gamma(c) for c in self)
@@ -495,16 +495,16 @@ def colorArray(colors):
     >>> colorArray('grey90')
     array([0.898, 0.898, 0.898])
     >>> colorArray(['red', 'green', 'blue'])
-    array([[1.,  0.,  0.],
-           [0.,  1.,  0.],
-           [0.,  0.,  1.]])
+    array([[1. , 0. , 0. ],
+           [0. , 1. , 0. ],
+           [0.2, 0.5, 1. ]])
     >>> colorArray([['red', 'green', 'blue'], ['cyan', 'magenta', 'yellow']])
-    array([[[1.,  0.,  0.],
-            [0.,  1.,  0.],
-            [0.,  0.,  1.]],
-           [[0.,  1.,  1.],
-            [1.,  0.,  1.],
-            [1.,  1.,  0.]]])
+    array([[[1. , 0. , 0. ],
+            [0. , 1. , 0. ],
+            [0.2, 0.5, 1. ]],
+           [[0. , 1. , 1. ],
+            [1. , 0. , 1. ],
+            [1. , 1. , 0. ]]])
     >>> colorArray((255, 128, 64))
     Traceback (most recent call last):
     ...
@@ -528,21 +528,26 @@ PF_COLORS = {
     'darkgrey'       : Color.grey(0.4),
     'red'            : Color(1.0, 0.0, 0.0),
     'green'          : Color(0.0, 1.0, 0.0),
-    'blue'           : Color(0.0, 0.0, 1.0),
+    'blue'           : Color(0.2, 0.5, 1.0),
     'cyan'           : Color(0.0, 1.0, 1.0),
     'magenta'        : Color(1.0, 0.0, 1.0),
     'yellow'         : Color(1.0, 1.0, 0.0),
     'white'          : Color.grey(1.0),
     'black'          : Color.grey(0.0),
-    'darkred'        : Color(0.5, 0.0, 0.0),
+    'darkred'        : Color(0.6, 0.0, 0.0),
     'darkgreen'      : Color(0.0, 0.5, 0.0),
-    'darkblue'       : Color(0.0, 0.0, 0.5),
-    'darkcyan'       : Color(0.0, 0.5, 0.5),
-    'darkmagenta'    : Color(0.5, 0.0, 0.5),
-    'darkyellow'     : Color(0.5, 0.5, 0.0),
+    'darkblue'       : Color(0.1, 0.2, 0.6),
+    'darkcyan'       : Color(0.0, 0.6, 0.6),
+    'darkmagenta'    : Color(0.6, 0.0, 0.6),
+    'darkyellow'     : Color(0.6, 0.6, 0.0),
     'lightgrey'      : Color.grey(0.8),
     'mediumgrey'     : Color.grey(0.6),
     'pyformex_pink'  : Color(1.0, 0.2, 0.4),
+    'orange'         : Color(1.0, 0.5, 0.0),
+    'purple'         : Color(0.6, 0.2, 1.0),
+    'brown'          : Color(0.6, 0.4, 0.2),
+    'gold'           : Color(1.0, 0.8, 0.0),
+    'orchid'         : Color(0.8, 0.4, 0.9),
     'lightlightgrey' : Color.grey(0.9),
 }
 
@@ -682,7 +687,7 @@ def luminance(color, gamma=True):
     >>> luminance(red)
     0.2126
     >>> luminance(['black','red','green','blue'])
-    array([0.    , 0.2126, 0.7152, 0.0722])
+    array([0.    , 0.2126, 0.7152, 0.2323])
     >>> luminance([black, mediumgrey, lightgrey, white])
     array([0.    , 0.3185, 0.6038, 1.    ])
     """
@@ -708,9 +713,9 @@ def lightness(Y):
     >>> lightness(luminance(red))
     array(0.5323)
     >>> lightness(luminance(['black','red','green','blue']))
-    array([0.    , 0.5323, 0.8774, 0.323 ])
+    array([0.    , 0.5323, 0.8774, 0.5531])
     >>> lightness(luminance([black,red,green,blue]))
-    array([0.    , 0.5323, 0.8774, 0.323 ])
+    array([0.    , 0.5323, 0.8774, 0.5531])
     """
     return np.where(Y <= 216/24389, Y * (243.89/27), Y ** (1/3) * 1.16 - 0.16)
 
