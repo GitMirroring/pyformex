@@ -60,10 +60,10 @@ def run():
             G[1].append(connect([F[i], f], bias=[0, 0]))
             if i > 0:
                 G[2].append(connect([F[i], f], bias=[0, 1]))
-        G = [Formex.concatenate(Gi) for Gi in G]
+        G = [pf.Formex.concatenate(Gi) for Gi in G]
         for i, f in enumerate(G):
             f.setProp(i)
-        G = Formex.concatenate(G)
+        G = pf.Formex.concatenate(G)
 
         clear()
         draw(G)
@@ -79,10 +79,10 @@ def run():
            G[0].append(connect([F[i], f, f], bias=[0, 1, 0]))
            if i > 0:
                G[1].append(connect([F[i], F[i], f], bias=[0, 1, 1]))
-        G = [Formex.concatenate(Gi) for Gi in G]
+        G = [pf.Formex.concatenate(Gi) for Gi in G]
         for i, f in enumerate(G):
            f.setProp(i+1)
-        G = Formex.concatenate(G)
+        G = pf.Formex.concatenate(G)
 
         clear()
         draw(G)

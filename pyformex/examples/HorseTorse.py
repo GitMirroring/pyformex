@@ -49,7 +49,7 @@ def run():
     lights(True)
 
     surf=True
-    F = Formex.read(pf.cfg['datadir'] / 'horse.pgf')
+    F = pf.Formex.read(pf.cfg['datadir'] / 'horse.pgf')
     F = F.translate(-F.center())
     xmin, xmax = F.bbox()
 

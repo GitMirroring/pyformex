@@ -58,7 +58,7 @@ def run():
     # Create barrel
     barrel = g.rotate(90, 1).translate(0, r).scale([1., a/n, l/m]).cylindrical()
 
-    draw(barrel, color=red, bkcolor=blue)
+    draw(barrel, color='red', bkcolor='blue')
 
     pf.PF.update({'Barrel': barrel})
 

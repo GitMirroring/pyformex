@@ -183,9 +183,6 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
     scriptLock('__auto/script__')
     exitrequested = False
 
-    if pf.GUI:
-        pf.GUI.startRun()
-
     # Get the globals
     g = {
         'pf': pf,
@@ -193,6 +190,9 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
         '__file__': filename,
         '_argv_': argv,
     }
+    if pf.GUI:
+        pf.GUI.startRun()
+        g['pg'] = pf.gui.guicore
 
     if encoding=='egg':
         import base64
@@ -271,17 +271,18 @@ def run_script(fn, argv=[]):
     run_app: run a pyFormex application
     runAny: run a pyFormex script or app
     """
+    msgcolor = pf.Color('blue')
     fn = Path(fn)
     if pf.GUI:
         pf.GUI.scripthistory.add(str(fn))
-    pf.print(f"Running script ({fn})", color='red')
+    pf.print(f"Running script ({fn})", color=msgcolor)
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Executing with arguments: {argv}")
     encoding = None
     with scripttimer:
         res = playScript(fn.read_text(), fn, fn, argv, encoding)
     pf.print(f"Finished script {fn} in {scripttimer.mem:.6f} seconds",
-             color='red')
+             color=msgcolor)
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Arguments left after execution: {argv}")
     return res
@@ -348,23 +349,23 @@ def run_app(appname, argv=[], refresh=False, lock=True,    # noqa: C901
         if apps._traceback and pf.cfg['showapploaderrors']:
             print(apps._traceback)
         if pf.GUI:
-            from pyformex.gui import draw
+            pg = pf.gui
             fn = apps.findAppSource(appname)
             if fn.exists():
                 errmsg += ("\n\nYou may try executing the application "
                            "as a script,\n  or you can load the source "
                            "file in the editor.")
-                res = draw.ask(errmsg, choices=[
+                res = pg.ask(errmsg, choices=[
                     'Run as script', 'Load in editor', "Don't bother"])
                 if res[0] in 'RL':
                     if res[0] == 'L':
-                        draw.editFile(fn)
+                        pg.editFile(fn)
                     elif res[0] == 'R':
                         pf.GUI.setcurfile(fn)
                         run_script(fn)
             else:
                 errmsg += "and I can not find the application source file."
-                draw.showError(errmsg)
+                pg.showError(errmsg)
         else:
             error(errmsg)
 
@@ -391,6 +392,9 @@ def run_app(appname, argv=[], refresh=False, lock=True,    # noqa: C901
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Passing arguments: {argv}")
     app._argv_ = argv
+    app.pf = pf
+    app.pg = pf.gui.guicore
+    app._I, app._T, app._G, app._C = pf.gui.guicore._shortcuts
     try:
         try:
             with scripttimer:
@@ -584,7 +588,7 @@ def quit():
     """
     if pf.app and pf._app_started:  # quit the QT app
         if pf.debugon(pf.DEBUG.SCRIPT):
-            print("draw.exit called while no script running")
+            print("exit called while no script running")
         pf.app.quit()  # closes the GUI and exits pyformex
     else:  # the QT app didn't even start
         sys.exit(0)  # use Python to exit pyformex

@@ -31,38 +31,22 @@ rendering capabilities of pyFormex. The full contents of this module
 is available to scripts running in the pyFormex GUI without the need
 to import it.
 """
-import textwrap
-
-import numpy as np
 from contextlib import contextmanager
 
-import pyformex as pf
-from pyformex import arraytools as at
-from pyformex import process
-from pyformex import utils
-from pyformex import coords
-from pyformex import Path
-from pyformex.attributes import Attributes
-from pyformex.gui import dialogs
-from pyformex.gui import widgets
-from pyformex.gui import QtCore
-from pyformex.gui import toolbar
-from pyformex.gui import image
-from pyformex.gui import drawlock
-from pyformex.opengl import actors, decors, camera
-from pyformex.core import PzfFile, Coords, Varray
-# Extra things that we want in the scripting language
-from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
-from pyformex.gui import views
-from pyformex.gui.toolbar import pick  # noqa: F401
-from pyformex.gui.timer import Timer   # noqa: F401
+import numpy as np
 
-if pf.options.legacy:
-    from pyformex.core import *    # noqa: F403, F401
-    from pyformex.color import *     # noqa: F403, F401
-    globals().update(pf.color.PF_COLORS)
-    from pyformex.script import *    # noqa: F403, F401
-    from pyformex.formex import Formex, connect
+import pyformex as pf
+from .. import arraytools as at
+from .. import utils
+from ..attributes import Attributes
+from ..gui import dialogs
+from ..gui import widgets
+from ..gui import QtCore
+from ..gui import toolbar
+from ..gui import image
+from ..gui import drawlock
+from ..gui import views
+from ..opengl import actors, decors, camera
 
 #################### Interacting with the user ###############################
 
@@ -138,22 +122,6 @@ def showMessage(text, actions=['OK'], level='info', align='00',
 def showInfo(text, actions=['OK'], modal=True, **kargs):
     """Show an informational message and wait for user acknowledgement."""
     return showMessage(text, actions, 'info', modal, **kargs)
-
-# TODO: deprecate
-def showWarning(text, actions=['OK'], **kargs):
-    """Show a warning message and wait for user acknowledgement."""
-    return showMessage(text, actions, 'warning', **kargs)
-
-# TODO: deprecate
-def showError(text, actions=['OK'], **kargs):
-    """Show an error message and wait for user acknowledgement."""
-    return showMessage(text, actions, 'error', **kargs)
-
-# TODO: deprecate these
-def warning(mesg):
-    pf.warning(mesg)
-def error(mesg):
-    pf.error(mesg)
 
 
 def ask(question, choices=None, **kargs):
@@ -240,7 +208,7 @@ def showFile(filename=None, *, filter=['text', 'all'],
         return
     formats = {'rst': 'rest', 'html': 'html', 'md': 'markdown'}
     try:
-        filename = Path(filename)
+        filename = pf.Path(filename)
         format = formats.get(filename.ftype, '')
         mono = format not in ('rest', 'html', 'markdown')
         with filename.open('r') as fil:
@@ -541,7 +509,7 @@ def askDirname(path=None, change=True, byfile=False, **kargs):
         if not dirname.is_dir():
             dirname = dirname.parent
         if change:
-            chdir(dirname)
+            pf.chdir(dirname)
     else:
         dirname = None
     pf.GUI.update()
@@ -587,10 +555,10 @@ def editFile(fn=None, *, filter=['txt', 'python', 'all'], exist=False):
         return
     print("Edit File:", fn)
     if pf.cfg['editor']:
-        fn = Path(fn)
+        fn = pf.Path(fn)
         if exist and not fn.exists():
             return
-        process.run([pf.cfg['editor'], fn], wait=False)
+        pf.process.run([pf.cfg['editor'], fn], wait=False)
     else:
         warning('No known editor was found or configured')
 
@@ -817,8 +785,8 @@ def monitor_qt(P, check=False):
                 raise e
             P.kill()
             stdout, stderr = P.communicate()
-            return process.DoneProcess(P.args, -1, stdout=stdout, stderr=stderr,
-                                       timedout=True)
+            return pf.process.DoneProcess(
+                P.args, -1, stdout=stdout, stderr=stderr, timedout=True)
         except Exception:
             # Unexpected error
             P.kill()
@@ -827,17 +795,15 @@ def monitor_qt(P, check=False):
         if retcode and check:
             raise subprocess.CalledProcessError(
                 retcode, P.args, output=stdout, stderr=stderr)
-    return process.DoneProcess(P.args, retcode, stdout=stdout, stderr=stderr)
+    return pf.process.DoneProcess(P.args, retcode, stdout=stdout, stderr=stderr)
 
 
 def runLongTask(args, finished='info', **kargs):
     """Run a long lasting subprocess without blocking the GUI"""
-    # print(f"Starting long task: {args}")
+    import textwrap
     kargs['wait'] = False
-    # print(f"With options: {kargs}")
     P = utils.command(args, **kargs)
     if P:
-        # print(P)
         P = monitor_qt(P)
         if finished == 'info':
             showText(f"""..
@@ -961,7 +927,7 @@ def saveCamera(fn=None):
     if fn is None:
         fn = askFilename(pf.cfg['workdir'], 'pzf')
     if fn:
-        PzfFile(fn).save(_camera=True),
+        pf.PzfFile(fn).save(_camera=True),
         print(f"Saved Camera Settings to '{fn}'")
 
 def loadCamera(fn=None):
@@ -970,7 +936,7 @@ def loadCamera(fn=None):
     if fn:
         print(f"Loading Camera Settings from '{fn}'")
         if fn.endswith('.pzf'):
-            res = PzfFile(fn).load()
+            res = pf.PzfFile(fn).load()
             camera = res.get('_camera', None)
             if camera:
                 pf.canvas.initCamera(camera)
@@ -993,7 +959,7 @@ def zoomObj(object):
 
     object can be anything having a bbox() method or a list thereof.
     """
-    zoomBbox(coords.bbox(object))
+    zoomBbox(pf.bbox(object))
 
 def zoomAll():
     """Zoom thus that all actors become visible."""
@@ -1044,7 +1010,7 @@ def flyAlong(path, upvector=[0., 1., 0.], sleeptime=None):
     Formex, the upvector is constant as specified in the arguments.
     """
     try:
-        if not isinstance(path, Formex):
+        if not isinstance(path, pf.Formex):
             path = path.toFormex()
         if not path.nplex() in (2, 3):
             raise ValueError
@@ -1197,7 +1163,7 @@ def pickFocus():
             o = a.object
             x = o.points()[K[k]]
             X.append(x.center())
-        X = Coords(X).center()
+        X = pf.Coords(X).center()
         focus(X)
 
 
@@ -1273,18 +1239,18 @@ def exportWebGL(fn, createdby=50, **kargs):
     Returns the absolute pathname of the generated .html file.
     """
     from pyformex.plugins.webgl import WebGL
-    fn = Path(fn)
+    fn = pf.Path(fn)
     print("Exporting current scene to", fn)
-    curdir = Path.cwd()
+    curdir = pf.Path.cwd()
     with busyCursor():
-        chdir(fn.parent, create=True)
+        pf.chdir(fn.parent, create=True)
         try:
             name = fn.stem
             W = WebGL(name=name, **kargs)
             W.addScene(name)
             fn = W.export(createdby=createdby)
         finally:
-            chdir(curdir)
+            pf.chdir(curdir)
     return fn
 
 
@@ -1305,7 +1271,7 @@ def multiWebGL(name=None, fn=None, title=None, description=None, keywords=None,
     from pyformex.plugins.webgl import WebGL
     ret = None
     if fn is not None:
-        fn = Path(fn)
+        fn = pf.Path(fn)
         with busyCursor():
             if the_multiWebGL is not None:
                 the_multiWebGL.export()
@@ -1314,7 +1280,7 @@ def multiWebGL(name=None, fn=None, title=None, description=None, keywords=None,
             print("OK", the_multiWebGL)
 
             if fn.is_absolute():
-                chdir(fn.parent)
+                pf.chdir(fn.parent)
             proj = fn.stem
             print("PROJECT", proj)
             the_multiWebGL = WebGL(proj, title=title, description=description,
@@ -1810,7 +1776,7 @@ def _setFocus(object, bbox, view):
         if view == 'last':
             view = pf.canvas.drawoptions['view']
         if bbox == 'auto':
-            bbox = coords.bbox(object)
+            bbox = pf.bbox(object)
         pf.canvas.setCamera(bbox, view)
     pf.canvas.update()
 
@@ -1907,7 +1873,7 @@ def _shrink(F, factor):
     around its own center.
     """
     try:
-        if not isinstance(F, Formex):
+        if not isinstance(F, pf.Formex):
             F = F.toFormex()
         return F.shrink(factor)
     except AttributeError:
@@ -1928,7 +1894,7 @@ def drawVectors(P, v, size=None, nolight=True, **drawOptions):
         Q = P + v
     else:
         Q = P + size*at.normalize(v)
-    return draw(connect([P, Q]), nolight=nolight, **drawOptions)
+    return draw(pf.formex.connect([P, Q]), nolight=nolight, **drawOptions)
 
 
 def drawPlane(P, N, size=(1.0, 1.0), **drawOptions):
@@ -2008,7 +1974,7 @@ def drawMarks(X, M, *, colors=None, prefix='', ontop=True, fuse=False,
         # TODO: if multiple colors are used, we should also pick the
         # corrrect colors.
         X, ind = X.fuse()
-        ind = Varray(ind.reshape(-1, 1)).inverse()
+        ind = pf.Varray(ind.reshape(-1, 1)).inverse()
         M = [','.join([str(M[i]) for i in row]) for row in ind]
     # print(colors, kargs)
     A = actors.TextArray(val=M, pos=X, colors=colors, prefix=prefix, **kargs)
@@ -2193,8 +2159,7 @@ def drawAxes(cs=None, **kargs):
     List
         The list of Actors drawn.
     """
-    from pyformex import candy
-    return draw(candy.Axes(cs, **kargs))
+    return draw(pf.candy.Axes(cs, **kargs))
 
 
 def drawPrincipal(F, weight=None, **kargs):
@@ -2258,12 +2223,12 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
 
         # Create a 2D grid of nx*ny elements
         # !! THIS CAN PROBABLY BE DONE FASTER
-        if isinstance(pixel, Formex) and pixel.nelems()==1:
+        if isinstance(pixel, pf.Formex) and pixel.nelems()==1:
             F = pixel
         elif pixel == 'quad':
-            F = Formex('4:0123')
+            F = pf.Formex('4:0123')
         else:
-            F = Formex('1:0')
+            F = pf.Formex('1:0')
         F = F.replicm((nx, ny)).centered()
         F.attrib(color=color, colormap=colortable, nolight=True,
                  imageshape=(nx, ny))
@@ -2561,7 +2526,7 @@ def setTriade(on=None, pos='lb', siz=50, triade=None):
             from pyformex import candy
             triade = candy.Axes(reverse=False)
         elif triade == 'man':
-            triade = Formex.read(pf.cfg['datadir'] / 'man.pgf')
+            triade = pf.Formex.read(pf.cfg['datadir'] / 'man.pgf')
         pf.canvas.setTriade(pos, siz, triade)
     else:
         pf.canvas.removeTriade()
@@ -2883,7 +2848,7 @@ def saveCanvas(fn=None):
     if fn is None:
         fn = askFilename(pf.cfg['workdir'], 'all')
     if fn:
-        PzfFile(fn).save(_canvas=True)
+        pf.PzfFile(fn).save(_canvas=True)
         print(f"Saved Canvas Settings to '{fn}'")
 
 
@@ -2894,7 +2859,7 @@ def loadCanvas(fn=None):
     if fn:
         print(f"Loading Canvas Settings from '{fn}'")
         if fn.endswith('.pzf'):
-            res = PzfFile(fn).load()
+            res = pf.PzfFile(fn).load()
             canvas = res.get('_canvas', None)
             if canvas:
                 pf.GUI.viewports.loadConfig(canvas)
@@ -2907,23 +2872,7 @@ def select(*args):
     pf.GUI.selection['geometry'].set(args)
 
 
-###########################################################################
-# Make _I, _G, _C, _T be included when doing 'from gui.draw import *'
-#
-
-__all__ = [n for n in list(globals().keys()) if not n.startswith('_')] + [
-    '_I', '_G', '_C', '_T']
-
-
-#######################################################
-## deprecated ##
-
-@utils.deprecated_by("drawText")
-def drawText3D(*args, **kargs):
-    return drawText(*args, **kargs)
-
-@utils.deprecated_by('showHtml')  # release 3.1
-def showHTML(fn=None):
-    return showHtml(fn, server=False)
+# Cleanup
+del contextmanager
 
 ## End

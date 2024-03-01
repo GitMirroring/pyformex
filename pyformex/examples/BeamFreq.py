@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """BeamFreq
 
 This example computes the first natural vibration modes of an elastic beam.
@@ -33,7 +32,6 @@ It demonstrates the use of some functions and classes in the fe subpackage.
 The example BeamFreq_calix provides comparable functionality, but based on
 the external program calix.
 """
-
 _level = 'normal'
 _topics = ['FEA', 'curve', 'drawing']
 _techniques = ['external', 'viewport']
@@ -69,14 +67,14 @@ def eigen(K, M, neig, method='subspace'):
     return f, x
 
 
-def drawBeam(x, u, d=None, color=black):
+def drawBeam(x, u, d=None, color='black'):
     """Draw a deflected beam.
 
     x: [2,3] coordinates of endpoints
     u: [2,3] displacements at endpoints
     d: [2,3] tangents at endpoints
     """
-    C = BezierSpline(x+u, tangents=d, degree=3)
+    C = pf.BezierSpline(x+u, tangents=d, degree=3)
     draw(C.approx(ndiv=10), color=color, linewidth=2)
     draw(C.pointsOn(), color=color)
 
@@ -122,11 +120,12 @@ def run():
         # store deflections in u
         u[:, 1] = vi[:, 0]
         # compute direction vectors
-        d = Coords.concatenate([Coords([1.0, 0.0, 0.0]).rotate(ri) for ri in vi[:, 1]/at.DEG])
+        d = Coords.concatenate([Coords([1.0, 0.0, 0.0]).rotate(ri)
+                                for ri in vi[:, 1]/at.DEG])
         if separate:
             viewport(i)
             clear()
-        drawBeam(x, u=0., d=None, color=black)
+        drawBeam(x, u=0., d=None, color='black')
         drawBeam(x, u, d, color=pf.canvas.settings.colormap[i+1])
 
 # End

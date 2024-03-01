@@ -1,4 +1,4 @@
-# flake8: noqa
+#
 ##
 ##  SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
@@ -28,10 +28,10 @@
 
 Create, measure and approximate cross section of a Formex.
 """
+import numpy as np
 import pyformex as pf
-from pyformex.curve import PolyLine
-from pyformex import simple
-from pyformex.gui.draw import *
+from .. import arraytools as at
+from ..gui import draw as pg
 
 def connectPoints(F, close=False):
     """Return a Formex with straight segments connecting subsequent points.
@@ -43,9 +43,9 @@ def connectPoints(F, close=False):
     If close=True, the last point is connected back to the first to create a
     closed polyline.
     """
-    if not isinstance(F, Formex):
-        F = Formex(F)
-    return connect([F, F], bias=[0, 1], loop=close)
+    if not isinstance(F, pf.Formex):
+        F = pf.Formex(F)
+    return pf.formex.connect([F, F], bias=[0, 1], loop=close)
 
 
 def centerline(F, dir, nx=2, mode=2, th=0.2):
@@ -60,7 +60,7 @@ def centerline(F, dir, nx=2, mode=2, th=0.2):
     n = np.array((0, 0, 0))
     n[dir] = nx
 
-    grid = simple.regularGrid(x0, x1, n, swapaxes=True).reshape((-1, 3))
+    grid = pf.simple.regularGrid(x0, x1, n, swapaxes=True).reshape((-1, 3))
 
     th *= (x1[dir]-x0[dir])/nx
     n = np.zeros((3,))
@@ -76,7 +76,7 @@ def centerline(F, dir, nx=2, mode=2, th=0.2):
         return C
 
     center = [localCenter(F, P, n) for P in grid]
-    return PolyLine(center)
+    return pf.PolyLine(center)
 
 
 def createSegments(F, ns=None, th=None):
@@ -84,9 +84,9 @@ def createSegments(F, ns=None, th=None):
     bb = F.bbox()
     print("Bounding box = %s" % bb)
     if ns is None or th is None:
-        res = askItems([['number of sections', 20],
-                        ['relative thickness', 0.1]],
-                       'Sectioning Parameters')
+        res = pg.askItems([['number of sections', 20],
+                           ['relative thickness', 0.1]],
+                          'Sectioning Parameters')
         if res:
             ns = int(res['number of sections'])
             th = float(res['relative thickness'])
@@ -96,7 +96,7 @@ def createSegments(F, ns=None, th=None):
         xgem, ygem, zgem = F.center()
         A = [xmin, ygem, zgem]
         B = [xmax, ygem, zgem]
-        segments = Formex([[A, B]]).subdivide(ns)
+        segments = pf.Formex([[A, B]]).subdivide(ns)
         print("Segments: %s" % segments)
         return ns, th, segments
     return 0, 0, []
@@ -121,21 +121,20 @@ def sectionize(F, segments, th=0.1, visual=True):
     ctr = []
     diam = []
     if visual:
-        clear()
-        linewidth(1)
-        draw(F, color='yellow')
-        linewidth(2)
+        pg.clear()
+        pg.linewidth(1)
+        pg.draw(F, color='yellow')
+        pg.linewidth(2)
     for s in segments:
         c = 0.5 * (s[0]+s[1])
         d = s[1]-s[0]
         l = at.length(d)
         n = d/l
-        t = th*l
         test = abs(F.distanceFromPlane(c, n)) < th*l
         test = test.sum(axis=-1)
         G = F.select(test==3)
         if visual:
-            draw(G, color='blue', view=None)
+            pg.draw(G, color='blue', view=None)
             pf.canvas.update()
         print(G)
         C = G.center()
@@ -149,34 +148,34 @@ def sectionize(F, segments, th=0.1, visual=True):
 
 def drawCircles(sections, ctr, diam):
     """Draw circles as approximation of Formices."""
-    circle = simple.circle().rotate(-90, 1)
-    cross = simple.shape('plus').rotate(-90, 1)
+    circle = pf.simple.circle().rotate(-90, 1)
+    cross = pf.simple.shape('plus').rotate(-90, 1)
     circles = []
     n = len(sections)
     for i in range(n):
         C = cross.translate(ctr[i])
         B = circle.scale(diam[i]/2).translate(ctr[i])
         S = sections[i]
-        clear()
-        draw(S, view='left', wait=False)
-        draw(C, color='red', bbox=None, wait=False)
-        draw(B, color='blue', bbox=None)
+        pg.clear()
+        pg.draw(S, view='left', wait=False)
+        pg.draw(C, color='red', bbox=None, wait=False)
+        pg.draw(B, color='blue', bbox=None)
         circles.append(B)
     return circles
 
 
 def drawAllCircles(F, circles):
-    clear()
-    linewidth(1)
-    draw(F, color='yellow', view='front')
-    linewidth(2)
+    pg.clear()
+    pg.linewidth(1)
+    pg.draw(F, color='yellow', view='front')
+    pg.linewidth(2)
     for circ in circles:
         bb = circ.bbox()
         d = (bb[1] - bb[0]) * 0.5
         bb[0] -= d
         bb[1] += d
-        draw(circ, color='blue', bbox=bb)
-    zoomAll()
+        pg.draw(circ, color='blue', bbox=bb)
+    pg.zoomAll()
 
 
 # End

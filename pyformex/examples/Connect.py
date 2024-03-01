@@ -122,7 +122,7 @@ def main():
     draw(L3, color=magenta)
 
     # Collect all triangles in a single Formex
-    L = (Formex.concatenate(L1)+Formex.concatenate(L3)).setProp(1) + Formex.concatenate(L2).setProp(2)
+    L = (pf.Formex.concatenate(L1)+pf.Formex.concatenate(L3)).setProp(1) + pf.Formex.concatenate(L2).setProp(2)
     clear()
     draw(L)
 

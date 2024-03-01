@@ -65,7 +65,7 @@ def run():
     resetAll()
     frontview('xz')
     setTriade()
-    S = Formex.read(pf.cfg['datadir'] / 'man.pgf')
+    S = pf.Formex.read(pf.cfg['datadir'] / 'man.pgf')
     draw(S)
     fourview()
 

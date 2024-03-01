@@ -28,12 +28,13 @@
 
 Perform boolean operations on surfaces
 """
-
 _level = 'normal'
 _topics = ['surface', 'gts']
 _techniques = ['boolean', 'intersection']
 
-from pyformex.gui.draw import *
+import pyformex as pf
+import pyformex.gui.guicore as pg
+_I = pg._I
 from pyformex.simple import cylinder
 from pyformex.trisurface import fillBorder
 
@@ -58,9 +59,9 @@ def drawResults(**res):
         if ack('Create a surface inside the curve ?'):
             R = R.toMesh()
             e = R.elems.chained()
-            R = Mesh(R.coords, R.elems.chained()[0])
+            R = pf.Mesh(R.coords, R.elems.chained()[0])
             clear()
-            draw(R, color=red, linewidth=3)
+            draw(R, color='red', linewidth=3)
             S = fillBorder(R, method='planar')
             draw(S)
 
@@ -87,7 +88,7 @@ def run():
     smooth()
     view('iso')
     F = cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered()
-    F = TriSurface(F).close(method='planar').fuse().compact().fixNormals('internal')
+    F = pf.TriSurface(F).close(method='planar').fuse().compact().fixNormals('internal')
     F = F.setProp(2)
     G = F.rotate(90., 0).trl(0, 1.).setProp(1)
     pf.PF.update({'F': F, 'G': G})

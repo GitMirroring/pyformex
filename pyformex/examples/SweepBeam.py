@@ -73,7 +73,7 @@ def run():
 
     clear()
     smoothwire()
-    draw(Section, name='Section', color=red)
+    draw(Section, name='Section', color='red')
     methods = ['Cancel', 'Sweep', 'Connect', 'Extrude', 'ExtrudeQuadratic', 'Revolve', 'RevolveLoop', 'All']
 
     method = ask("Choose extrude method:", methods)

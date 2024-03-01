@@ -35,7 +35,8 @@ _level = 'beginner'
 _topics = ['structure']
 _techniques = ['color', 'bump']
 
-from pyformex.gui.draw import *
+import pyformex as pf
+from pyformex.gui.guicore import *
 
 def Baumkuchen(m, n, k, e1, e2, beam=False, return_intermediate=False):
     """Create a Baumkuchen vault

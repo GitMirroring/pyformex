@@ -37,7 +37,7 @@ from pyformex.gui.draw import *
 
 def drawFull(M):
     draw(M)
-    drawNumbers(M, color=red)
+    drawNumbers(M, color='red')
     draw(M.coords)
     drawNumbers(M.coords, gravity='NE')
 

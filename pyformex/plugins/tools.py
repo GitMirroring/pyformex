@@ -33,8 +33,8 @@ these tools can be invoked from the Tools menu.
 import numpy as np
 import pyformex as pf
 from pyformex.collection import Collection
-from pyformex.gui import draw as gs
-from pyformex.gui.draw import _T, _I
+from ..gui import guicore as gs
+from ..gui.widgets import _T, _I
 
 ########################### Labels ####################################
 

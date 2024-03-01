@@ -24,21 +24,18 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Carpetry
 
 This example illustrates the use of the Mesh conversion techniques and the
 creation of colored value plots on surfaces.
 """
-
 _level = 'normal'
 _topics = ['mesh', 'illustration', 'surface']
 _techniques = ['color', 'random', 'image', 'movie', 'extrude']
 
-from pyformex.gui.draw import *
+_I = pg._I
 from pyformex.gui import image
 from pyformex.plugins import surface_menu
-from pyformex.elements import *
 
 def atExit():
     pf.cfg['gui/autozoomfactor'] = saved_autozoomfactor
@@ -63,7 +60,7 @@ def run():
     transparent()
     linewidth(1)
 
-    M = Mesh(eltype='quad4').subdivide(nx,ny).scale([nx,ny,0.]).setProp(1)
+    M = pf.Mesh(eltype='quad4').subdivide(nx,ny).scale([nx,ny,0.]).setProp(1)
 
     V = surface_menu.SelectableStatsValues
     possible_keys = [k for k in V.keys() if not V[k][1]][:-1]
@@ -97,7 +94,7 @@ def run():
         key = possible_keys[np.random.randint(nkeys)]
         print("colored by %s" % key)
         func = V[key][0]
-        S = TriSurface(M)
+        S = pf.TriSurface(M)
         val = func(S)
         pf.PF.update({'surface': S})
         surface_menu.selection.set(['surface'])
@@ -114,7 +111,7 @@ def run():
         canvasSize(nx*200, ny*200)
         #canvasSize(720,576)
         print("running interactively")
-        print(Path.cwd())
+        print(pf.Path.cwd())
         res = askItems([
             _I('n', 1, text='Number of carpets'),
             _I('save', False, text='Save images'),

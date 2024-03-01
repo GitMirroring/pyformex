@@ -44,7 +44,8 @@ _level = 'beginner'
 _topics = ['camera']
 _techniques = ['color', 'bump']
 
-from pyformex.gui.draw import *
+import pyformex as pf
+from pyformex.gui.guicore import *
 from functools import partial
 from pyformex.examples.Baumkuchen import Baumkuchen
 
@@ -75,7 +76,7 @@ def run():
     draw(B, color='blue', bbox=bb)
     cam = pf.canvas.camera
     while True:
-        method = ask("Pan method?", ['Digital', 'Truck', 'Pan', 'Cancel'])
+        method = ask("Pan method?", ['Truck', 'Pan', 'Digital', 'Cancel'], default='Truck')
         nsteps = 200
         if method == 'Digital':
             printc("Digital: move the camera image over the viewport", color='darkgreen')

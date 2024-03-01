@@ -24,44 +24,33 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """BorderExtension
 
 This example shows how to create extension tubes on the borders of a
 surface techniques.
 """
-
-
 _level = 'normal'
 _topics = ['surface']
 _techniques = ['extrude', 'borderfill', 'cut']
 
-from pyformex.gui.draw import *
+import pyformex as pf
+from pyformex.gui.guicore import *
 from pyformex import geomtools
 
 def run():
     reset()
     clear()
     # read and draw the surface
-    chdir(pf.cfg['datadir'])
-    S = TriSurface.read('bifurcation.off.gz').smooth()
+    pf.chdir(pf.cfg['datadir'])
+    S = pf.TriSurface.read('bifurcation.off.gz').smooth()
     draw(S)
     # Get the center point and the border curves
     CS = S.center()
     border = S.borderMeshes()
 
-    # B0 = border[0]
-    # clear()
-    # draw(B0, color=red)
-    # print(B0)
-    # drawNumbers(B0)
-    # drawNumbers(B0.nodes)
-    # return
-
-
     BL = []
     for B in border:
-        draw(B, color=red, linewidth=2)
+        draw(B, color='red', linewidth=2)
         # find the smallest direction of the curve
         d, s = geomtools.smallestDirection(B.coords, return_size=True)
         # Find outbound direction of extension
@@ -69,10 +58,10 @@ def run():
         p = np.sign(at.projection((CB-CS), d))
         # Flatten the border curve and translate it outward
         B1 = B.projectOnPlane(d, CB).trl(d, s*8*p)
-        draw(B1, color=green)
+        draw(B1, color='green')
         # create a surface between border curve and translated flat curve
         M = B.connect(B1)
-        draw(M, color=blue, bkcolor=yellow)
+        draw(M, color='blue', bkcolor='yellow')
         BL.append(M)
 
     zoomAll()
@@ -82,10 +71,10 @@ def run():
         BL = [B.setProp(i+1).convert('tri3') for i, B in enumerate(BL)]
 
         clear()
-        draw(BL, color=yellow, bkcolor=green)
+        draw(BL, color='yellow', bkcolor='green')
         pf.PF.update(dict((f'BE-{i}', B) for i, B in enumerate(BL)))
 
-        T = TriSurface.concatenate([S]+BL).fuse().compact().fixNormals('internal')
+        T = pf.TriSurface.concatenate([S]+BL).fuse().compact().fixNormals('internal')
         clear()
         draw(T)
         pf.PF.update({'T': T})

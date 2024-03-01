@@ -43,7 +43,7 @@ def unitAxes():
     Hx.setProp(1)
     Hy.setProp(2)
     Hz.setProp(3)
-    return Formex.concatenate([Hx, Hy, Hz])
+    return pf.Formex.concatenate([Hx, Hy, Hz])
 
 def showPrincipal1(F):
     """Show the principal axes."""

@@ -155,7 +155,7 @@ def run():
     draw(Curve(Tschirnhausen, (-3., 3.), (), False, 3, 10), view='front', clear=True)
     draw(Curve(Viviani, (0, 4*np.pi), (), True, 4, 10), view='right', clear=True)
     draw(Curve(Lemniscate, (-np.pi, 3*np.pi), (), True, 4, 10), view='front', clear=True)
-    draw(Curve(Lemniscate, (-np.pi, 3*np.pi), (), True, 4, 12), view='front', color=red)
+    draw(Curve(Lemniscate, (-np.pi, 3*np.pi), (), True, 4, 12), view='front', color='red')
 
     NB = None
     n = 100 if not pf.GUI.runallmode else 10
@@ -163,7 +163,7 @@ def run():
     clear()
     for a in np.arange(n+1)/float(n):
         print(a)
-        NA = draw(Curve(Lissajous, (0, 12*np.pi), (a, 0), True, 4, 120), color=red)
+        NA = draw(Curve(Lissajous, (0, 12*np.pi), (a, 0), True, 4, 120), color='red')
         if NB:
             undraw(NB)
         NB = NA
@@ -174,9 +174,9 @@ def run():
     draw(Curve(Spirograph, (0, 40*np.pi), (2*0.12345678, 0.5), True, 4, 800), clear=True)
     drawCurve(Spirograph, (0, 40*np.pi), (2*0.12345678, 1.0), True, 4, 800, clear=True)
     y0 = 60
-    drawCurve(Hypocycloid, (0, 40*np.pi), (300/99.,), True, 4, 800, color=blue, clear=True)
+    drawCurve(Hypocycloid, (0, 40*np.pi), (300/99.,), True, 4, 800, color='blue', clear=True)
     y0 = 40
-    drawCurve(Epicycloid, (0, 40*np.pi), (300/99.,), True, 4, 800, color=red)
+    drawCurve(Epicycloid, (0, 40*np.pi), (300/99.,), True, 4, 800, color='red')
 
 
     # extrude curve
@@ -185,7 +185,7 @@ def run():
     C = Curve(Cycloid, (0, 2*np.pi), (), True, 4, 20)
     M = C.approx(ndiv=20).toMesh().extrude(10, dir=2, length=1.0)
     smoothwire()
-    draw(M, color=red)
+    draw(M, color='red')
 
 
 if __name__ == '__draw__':

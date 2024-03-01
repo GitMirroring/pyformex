@@ -107,7 +107,7 @@ def cone1(r0, r1, h, t=360., nr=1, nt=24, diag=None):
     else:
         F = pf.formex.connect([p, p, q, q], bias=[0, 1, 1, 0])
 
-    F = Formex.concatenate([F.rotate(i*t/nt, 1) for i in range(nt)])
+    F = pf.Formex.concatenate([F.rotate(i*t/nt, 1) for i in range(nt)])
     return F
 
 

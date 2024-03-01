@@ -1,4 +1,4 @@
-# flake8: noqa
+#
 ##
 ##  SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
@@ -37,14 +37,13 @@ from pyformex import arraytools as at
 from pyformex import geomtools as gt
 from pyformex import utils
 from pyformex.gui import menu
-from pyformex.gui import draw as gs
+from pyformex.gui import guicore as pg
 from pyformex.gui import toolbar
 from pyformex.gui.menus import Globals
 from pyformex.plugins import objects
 from pyformex.plugins import tools
 
-from pyformex.core import *
-from pyformex.gui.draw import _I, Dialog
+from pyformex.gui.guicore import _I, Dialog
 
 
 ##################### Create Points and Labels ###################
@@ -142,7 +141,7 @@ def labelPoints2DDialog(default='point'):
             res.pop('surface')
             res.pop('missing')
         palette = res.pop('palette')
-        with gs.TempPalette(pf.color.Palette[palette]):
+        with pg.TempPalette(pf.color.Palette[palette]):
             return tools.labelPoints2D(labels=LABELS, **res)
 
 
@@ -151,7 +150,7 @@ def labelPoints2DDialog(default='point'):
 
 def report_selection():
     if pf.canvas.selection is None:
-        gs.warning("You need to pick something first.")
+        pf.warning("You need to pick something first.")
         return
     print(tools.report(pf.canvas.selection))
 
@@ -191,7 +190,7 @@ def setpropCollection(K, prop):
                         o.setProp(0)
                     o.prop[K[k]] = prop
                 a.changeColor(color = 'prop')
-    gs.removeHighlight()
+    pg.removeHighlight()
 
 
 def setprop_selection():
@@ -201,10 +200,10 @@ def setprop_selection():
     that have property have their value set to it.
     """
     if pf.canvas.selection is None:
-        gs.warning("You need to pick something first.")
+        pf.warning("You need to pick something first.")
         return
     print(pf.canvas.selection)
-    res = gs.askItems(
+    res = pg.askItems(
         [_I('property', 0)],
         caption = 'Set Property Number for Selection (negative value to remove)')
     if res:
@@ -212,7 +211,7 @@ def setprop_selection():
         if prop < 0:
             prop = None
         setpropCollection(pf.canvas.selection, prop)
-        gs.removeHighlight()
+        pg.removeHighlight()
 
 
 # TODO: can this be removed? zoomRectangle probably works well
@@ -221,15 +220,15 @@ def focus_selection(K=None):
     """Focus on the specified or current selection.
 
     """
-    gs.removeHighlight()
+    pg.removeHighlight()
     if K is None:
         K = pf.canvas.selection
     if K is None:
-        gs.warning("You need to pick some points first.")
+        pf.warning("You need to pick some points first.")
         return
     print(K)
     if K.obj_type != 'point':
-        gs.warning("You need to pick some points first.")
+        pf.warning("You need to pick some points first.")
         return
     X = []
     for k in K.keys():
@@ -238,7 +237,7 @@ def focus_selection(K=None):
         x = o.coords[K[k]]
         X.append(x.center())
     X = Coords(X).center()
-    gs.focus(X)
+    pg.focus(X)
 
 
 def grow_selection():
@@ -255,11 +254,11 @@ def grow_selection():
     tools.growCollection: the function used to grow the selection.
     """
     if pf.canvas.selection is None:
-        gs.warning("You need to pick something first.")
+        pf.warning("You need to pick something first.")
         return
     print("Selection:", pf.canvas.selection)
     pf.canvas.highlightSelection(pf.canvas.selection)
-    res = gs.askItems(caption='Grow selection', items=[
+    res = pg.askItems(caption='Grow selection', items=[
         _I('mode', 'node', itemtype='radio', choices=['node', 'edge'],
            text='Connected by'),
         _I('nsteps', 1, text='Number of steps'),])
@@ -272,14 +271,14 @@ def grow_selection():
 def partition_selection():
     """Partition the current selection and show the result."""
     if pf.canvas.selection is None:
-        gs.warning("You need to pick something first.")
+        pf.warning("You need to pick something first.")
         return
     if not pf.canvas.selection.obj_type in ['actor', 'element']:
-        gs.warning("You need to pick actors or elements.")
+        pf.warning("You need to pick actors or elements.")
         return
     for A in pf.canvas.actors:
         if not A.getType() == TriSurface:
-            gs.warning("Currently I can only partition TriSurfaces.")
+            pf.warning("Currently I can only partition TriSurfaces.")
             return
     tools.partitionCollection(pf,canvas.selection)
     pf.canvas.highlightSelection(pf.canvas.selection)
@@ -288,12 +287,12 @@ def partition_selection():
 def get_partition():
     """Select some partitions from the current selection and show the result."""
     if pf.canvas.selection is None:
-        gs.warning("You need to pick something first.")
+        pf.warning("You need to pick something first.")
         return
     if not pf.canvas.selection.obj_type in ['partition']:
-        gs.warning("You need to partition the selection first.")
+        pf.warning("You need to partition the selection first.")
         return
-    res = gs.askItems([_I('property', [1])],
+    res = pg.askItems([_I('property', [1])],
                  caption='Partition property')
     if res:
         prop = res['property']
@@ -304,7 +303,7 @@ def get_partition():
 def actor_dialog():
     print("actor_dialog")
     if pf.canvas.selection is None or not pf.canvas.selection.obj_type == 'actor':
-        gs.warning("You need to pick some actors first.")
+        pf.warning("You need to pick some actors first.")
         return
 
     actors = [pf.canvas.actors[i] for i in pf.canvas.selection.get(-1, [])]
@@ -319,7 +318,7 @@ planes = objects.DrawableObjects(clas=Plane)
 pname = utils.autoName(Plane)
 
 def editPlane(plane, name):
-    res = gs.askItems([_I('Point', list(plane.point())),
+    res = pg.askItems([_I('Point', list(plane.point())),
                          _I('Normal', list(plane.normal())),
                          _I('Size', list(plane.size()))],
                         caption = 'Edit Plane')
@@ -333,11 +332,11 @@ Plane.edit = editPlane
 
 def exportDrawPlane(P, name):
     pf.PF[name] = P
-    gs.draw(P, name=name, mode='flatwire')
+    pg.draw(P, name=name, mode='flatwire')
 
 
 def createPlaneCoordsPointNormal():
-    res = gs.askItems([_I('Name', next(pname)),
+    res = pg.askItems([_I('Name', next(pname)),
                          _I('Point', (0., 0., 0.)),
                          _I('Normal', (1., 0., 0.)),
                          _I('Size', (1., 1.))],
@@ -352,7 +351,7 @@ def createPlaneCoordsPointNormal():
 
 
 def createPlaneCoords3Points():
-    res = gs.askItems([_I('Name', next(pname)),
+    res = pg.askItems([_I('Name', next(pname)),
                          _I('Point 1', (0., 0., 0.)),
                          _I('Point 2', (0., 1., 0.)),
                          _I('Point 3', (0., 0., 1.)),
@@ -370,13 +369,13 @@ def createPlaneCoords3Points():
 
 
 def createPlaneVisual3Points():
-    res = gs.askItems([_I('Name', next(pname)),
+    res = pg.askItems([_I('Name', next(pname)),
                          _I('Size', (1., 1.))],
                         caption = 'Create a new Plane')
     if res:
         name = res['Name']
         s = res['Size']
-        picked = gs.pick('point')
+        picked = pg.pick('point')
         pts = tools.getCollection(picked)
         print(pts)
         pts = Coords.concatenate(pts).reshape(-1, 3)
@@ -384,13 +383,13 @@ def createPlaneVisual3Points():
             P = Plane(pts, size=s)
             exportDrawPlane(P, name)
         else:
-            gs.warning("You have to pick exactly three points.")
+            pf.warning("You have to pick exactly three points.")
 
 
 ###############################################################
 
 def dos2unix():
-    fn = gs.askFilename(mode='multi')
+    fn = pg.askFilename(mode='multi')
     if fn:
         for f in fn:
             print("Converting file to UNIX: %s" % f)
@@ -398,7 +397,7 @@ def dos2unix():
 
 
 def unix2dos():
-    fn = gs.askFilename(mode='multi')
+    fn = pg.askFilename(mode='multi')
     if fn:
         for f in fn:
             print("Converting file to DOS: %s" % f)
@@ -408,10 +407,10 @@ def sendMail():
     from pyformex import sendmail
     sender = pf.cfg['mail/sender']
     if not sender:
-        gs.warning("You have to configure your email settings first")
+        pf.warning("You have to configure your email settings first")
         return
 
-    res = gs.askItems([
+    res = pg.askItems([
         _I('sender', sender, text="From:", readonly=True),
         _I('to', '', text="To:"),
         _I('cc', '', text="Cc:"),
@@ -452,7 +451,7 @@ def selectImage(extra_items=[]):
 
     def select_image(field):
         """Helper function to load and preview image"""
-        fn = gs.askImageFile(field.value())
+        fn = pg.askImageFile(field.value())
         if fn:
             viewer.showImage(fn)
             load_image(fn)
@@ -463,7 +462,7 @@ def selectImage(extra_items=[]):
         global image
         image = resizeImage(fn)
         if image.isNull():
-            gs.warning("Could not load image '%s'" % fn)
+            pf.warning("Could not load image '%s'" % fn)
             return None
 
         w, h = image.width(), image.height()
@@ -480,7 +479,7 @@ def selectImage(extra_items=[]):
             h = int(h*scale)
         return w, h
 
-    res = gs.askItems([
+    res = pg.askItems([
         _I('filename', filename, text='Image file', itemtype='button', func=select_image),
         _I('viewer', viewer, itemtype='widget'),  # the image previewing widget
         _I('nx', w, text='width'),
@@ -554,7 +553,7 @@ def create_menu(before='help'):
             ('Focus', focus_selection),
             ('Actor dialog', actor_dialog),
             ]),
-        ("Remove Highlights", gs.removeHighlight),
+        ("Remove Highlights", pg.removeHighlight),
         ("---", None),
         ("Create Plane", [
             ("Coordinates",

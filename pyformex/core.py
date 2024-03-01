@@ -49,7 +49,9 @@ from . import color
 from . import coords
 from . import fileread
 from . import filewrite
+from . import formex
 from . import geomtools
+from . import mesh
 from . import software
 from . import script
 from . import simple
@@ -58,7 +60,7 @@ from .plugins import nurbs
 
 from .arraytools import Float, Int
 from .color import Color, colorArray, palette
-from .coords import Coords, bbox
+from .coords import Coords, bbox, align
 from .coordsys import CoordSys
 from .curve import BezierSpline, PolyLine
 from .elements import Elems
@@ -66,7 +68,7 @@ from .field import Field
 from .fileread import readGeometry
 from .filetools import File
 from .filewrite import  writeGeometry
-from .formex import Formex
+from .formex import Formex, connect
 from .geomfile import GeometryFile
 from .globalformat import floatformat, intformat
 from .main import onExit

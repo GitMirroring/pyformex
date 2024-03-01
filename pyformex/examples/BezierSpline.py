@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """BezierSpline
 
 This example shows a collection of Bezier Spline curves through a number of
@@ -32,9 +31,7 @@ points. The points used are the corners and midside points of a unit square.
 The user is asked for a number of points to use.
 The image shows open (left) and closed (right) BezierSpline curves of
 degrees 1(red), 2(magenta) and 3(blue).
-
 """
-
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['spline', 'dialog']
@@ -74,14 +71,14 @@ def run():
 
     # Show open and closed Bezier Splines, for degrees 1,2,3
     degrees = [1, 2, 3]
-    colors = [red, green, blue]
+    colors = ['red', 'green', 'blue']
     collection = {}
     for closed in [False, True]:
         draw(pts)
         drawNumbers(pts)
         for d, c in zip(degrees, colors):
             print("Degree %s, %s" % (d, closed))
-            B = BezierSpline(pts, closed=closed, degree=d)
+            B = pf.BezierSpline(pts, closed=closed, degree=d)
             collection["BezierSpline-degree:%s-closed:%s" % (d, closed)] = B
             draw(B, color=c)
 

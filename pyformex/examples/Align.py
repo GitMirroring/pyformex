@@ -38,11 +38,11 @@ from pyformex.gui.draw import *
 def run():
 
     X = pf.Formex('4:0123')
-    X.attrib(color=red)
+    X.attrib(color='red')
     Y = X.rotate(30)
-    Y.attrib(color=green)
+    Y.attrib(color='green')
     Z = X.replic2(2, 2)
-    Z.attrib(color=blue)
+    Z.attrib(color='blue')
 
     clear()
     L = [X, Y, Z]
@@ -50,22 +50,22 @@ def run():
 
     pause()
     clear()
-    L1 = align(L, '|0-')
+    L1 = pf.align(L, '|0-')
     draw(L1)
 
     pause()
     clear()
-    L1 = align(L, '|--')
+    L1 = pf.align(L, '|--')
     draw(L1)
 
     pause()
     clear()
-    L1 = align(L, '|--', offset=(0.2, 0., 0.))
+    L1 = pf.align(L, '|--', offset=(0.2, 0., 0.))
     draw(L1)
 
     pause()
     clear()
-    L1 = align(L, '|--', offset=(0.2, 1., -2.))
+    L1 = pf.align(L, '|--', offset=(0.2, 1., -2.))
     draw(L1)
 
 if __name__ == '__draw__':

@@ -43,7 +43,7 @@ Drawing a 2D texture on a Mesh of quad4 elements is as easy as::
 
 where image is a numpy array with rgba values. The image will be added
 on each element. By default the image will be modulated with the object
-color. You should add color=white to view the image unaltered.
+color. You should add color='white' to view the image unaltered.
 
 Texture mode
 ............
@@ -83,7 +83,7 @@ imagefile = pf.cfg['pyformexdir'] / 'data' / 'butterfly.png'
 
 def drawNames(F):
     for Fi in F:
-        drawText(Fi.attrib.name, Fi.bbox()[0] + (-0.5, 0.5, 0.), color=black)
+        drawText(Fi.attrib.name, Fi.bbox()[0] + (-0.5, 0.5, 0.), color='black')
 
 
 def run():

@@ -32,7 +32,7 @@ from .. import apps
 from .. import utils
 from .. import olist
 from . import menu
-from . import draw
+from . import guiscript as pg
 from .menus import Settings
 
 
@@ -689,7 +689,7 @@ def createAppMenu(mode='app', parent=None, before=None, maxsize=0):
 
     appmenu.insertItems([
         ('---', None),
-        (f'Show {Mode} Info', draw.showDoc),
+        (f'Show {Mode} Info', pg.showDoc),
         (f'Configure {Mode} Paths', Settings.setDirs, {'data': f'{mode}dirs'}),
         (f'Reload {Mode} Menu', reloadMenu, {'data': mode}),
     ])

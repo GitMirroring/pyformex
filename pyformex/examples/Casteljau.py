@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Casteljau
 
 This example illustrates the de Casteljau algorithm for constructing a point
@@ -48,15 +47,11 @@ the Bezier Spline for the given parametric value.
 Finally it also draws a whole set of points on the Bezier Spline. These points
 are computed from Bernstein polynomials, just like in example BezierCurve.
 """
-
-
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['pattern', 'delay']
 
-from pyformex.gui.draw import *
-from pyformex import curve
-from pyformex.plugins import nurbs
+import numpy as np
 
 # Some strings defining line patterns
 predefined = [
@@ -78,7 +73,7 @@ value = 0.5   # Parametric value of the point to construct
 
 def run():
 
-    res = askItems([
+    res = pg.askItems([
         dict(name='pattern', value=pattern, choices=predefined),
         dict(name='custom', value=custom),
         dict(name='value', value=value),
@@ -96,33 +91,33 @@ def run():
     if not pat.startswith('l:'):
         pat = 'l:' + pat
 
-    clear()
-    linewidth(2)
-    flat()
-    delay(0)
+    pg.clear()
+    pg.linewidth(2)
+    pg.flat()
+    pg.delay(0)
 
     # Construct and show a polyline through the points
     C = pf.Formex(pat).toCurve()
-    draw(C, bbox='auto', view='front')
-    draw(C.coords)
-    drawNumbers(C.coords)
+    pg.draw(C, bbox='auto', view='front')
+    pg.draw(C.coords)
+    pg.drawNumbers(C.coords)
 
-    setDrawOptions({'bbox': None})
+    pg.setDrawOptions({'bbox': None})
 
     # Compute and show the deCasteljau construction
-    Q = curve.deCasteljau(C.coords, value)
-    delay(1)
-    wait()
+    Q = pf.curve.deCasteljau(C.coords, value)
+    pg.delay(1)
+    pg.wait()
     for q in Q[1:-1]:
-        draw(PolyLine(q), color=red)
-    draw(Q[-1], marksize=10)
+        pg.draw(pf.PolyLine(q), color='red')
+    pg.draw(Q[-1], marksize=10)
 
     # Compute and show many points on the Bezier
-    delay(0)
+    pg.delay(0)
     n = 100
     u = np.arange(n+1)*1.0/n
-    P = nurbs.pointsOnBezierCurve(C.coords, u)
-    draw(Coords(P))
+    P = pf.nurbs.pointsOnBezierCurve(C.coords, u)
+    pg.draw(pf.Coords(P))
 
 if __name__ == '__draw__':
     run()

@@ -44,7 +44,7 @@ def run():
     smoothwire()
 
     nsl = 0
-    F = Formex.read(pf.cfg['datadir'] / 'horse.pgf')
+    F = pf.Formex.read(pf.cfg['datadir'] / 'horse.pgf')
 
     layout(1)
     FA = draw(F, view='front')

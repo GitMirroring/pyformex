@@ -71,7 +71,7 @@ def run():
     ang = np.random.random((nstars,)) * maxrot
     trl = np.random.random((nstars, 3)) * displ
     # create the stars
-    Stars = Formex.concatenate([star(n, noise, i).rotate(a, r).translate(t) for i, n, a, r, t in zip(np.arange(nstars), npts, ang, rot, trl)])
+    Stars = pf.Formex.concatenate([star(n, noise, i).rotate(a, r).translate(t) for i, n, a, r, t in zip(np.arange(nstars), npts, ang, rot, trl)])
     # draw them with random colors
     colors = np.random.random((nstars, 3))
     clear()

@@ -44,11 +44,11 @@ def run():
     image = pf.cfg['pyformexdir'] / 'data' / 'butterfly.png'
 
     F = simple.cuboid().centered().toMesh().getBorderMesh()
-    F.attrib(color=white)
+    F.attrib(color='white')
     G = pf.Formex('4:0123')
     H = G.replicm((3, 2)).toMesh().setProp(np.arange(1, 7)).centered()
     K = G.scale(200).toMesh()
-    K.attrib(color=yellow, rendertype=2, texture=image)
+    K.attrib(color='yellow', rendertype=2, texture=image)
     draw([F, H, K], texture=image)
     drawText(image, (200, 20), size=20)
 
@@ -56,7 +56,7 @@ def run():
     zoomAll()
     zoom(0.5)
 
-    bgcolor(color=[white, yellow, yellow, white], image=image)
+    bgcolor(color=['white', 'yellow', 'yellow', 'white'], image=image)
 
 if __name__ == '__draw__':
     run()
