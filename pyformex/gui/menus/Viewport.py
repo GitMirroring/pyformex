@@ -29,13 +29,12 @@
 This module defines the functions of the Viewport menu.
 """
 import pyformex as pf
-from pyformex import Path
-from pyformex import utils
-from pyformex import arraytools as at
-from pyformex.gui import widgets, draw, views
-from pyformex.opengl import canvas
-from pyformex.gui.draw import _I
+from .. import guiscript as pg
+from .. import widgets
+from .. import views
+from ...opengl import canvas
 from .Settings import updateSettings
+_I = pg._I
 
 def setTriade():
     try:
@@ -44,14 +43,14 @@ def setTriade():
     except Exception:
         pos = 'lb'
         size = 50
-    res = draw.askItems([
+    res = pg.askItems([
         _I('triade', True),
         _I('pos', pos, choices=[
             'lt', 'lc', 'lb', 'ct', 'cc', 'cb', 'rt', 'rc', 'rb']),
         _I('size', size),
     ])
     if res:
-        draw.setTriade(res['triade'], res['pos'], res['size'])
+        pg.setTriade(res['triade'], res['pos'], res['size'])
 
 
 def setGrid():
@@ -59,7 +58,7 @@ def setGrid():
         [(k, pf.cfg['canvasgrid/'+k]) for k in [
             'showgrid', 'spacing', 'size', 'linewidth', 'color', 'twocolor',
             'color2', 'ontop']])
-    res = draw.askItems(store=canvasgrid_settings, save=False, items=[
+    res = pg.askItems(store=canvasgrid_settings, save=False, items=[
         _I('showgrid', True, text='Show grid'),
         _I('spacing', text='Distance between grid lines'),
         _I('size', text='Total grid size (0=canvas size)'),
@@ -79,13 +78,13 @@ def setGrid():
             color = res['color']
         s = res['size'] if res['size'] >= 1 else None
         if res['showgrid']:
-            draw.setGrid(on=res['showgrid'], d=res['spacing'], s=s,
-                         linewidth=res['linewidth'], ontop=res['ontop'],
-                         color=color, lighting=False)
+            pg.setGrid(on=res['showgrid'], d=res['spacing'], s=s,
+                       linewidth=res['linewidth'], ontop=res['ontop'],
+                       color=color, lighting=False)
         save = res['_save_']
         del res['showgrid']
         del res['_save_']
-        res = utils.prefixDict(res, prefix='canvasgrid/')
+        res = pf.utils.prefixDict(res, prefix='canvasgrid/')
         res['_save_'] = save
         print(res)
         updateSettings(res)
@@ -100,8 +99,8 @@ def setBgColor():
     print(pf.canvas.settings.bgcolor)
     color = saneColor(pf.canvas.settings.bgcolor).reshape(-1, 3)
     if color.shape[0] != 4:
-        color = at.resizeAxis(color, 4, 0)
-    cur = Path(pf.canvas.settings.bgimage)
+        color = pf.at.resizeAxis(color, 4, 0)
+    cur = pf.Path(pf.canvas.settings.bgimage)
     showimage = cur.exists()
     if not showimage:
         cur = pf.cfg['gui/splash']
@@ -224,7 +223,7 @@ def setColors():
 def setLineWidth():
     """Change the default line width."""
     print(f"LINEWIDTH {pf.canvas.settings.linewidth}")
-    res = draw.askItems([
+    res = pg.askItems([
         _I('Line Width', pf.canvas.settings.linewidth)
     ], caption='Choose default line width')
     print(res)
@@ -234,12 +233,12 @@ def setLineWidth():
 
 def setCanvasSize():
     """Save the current viewport size"""
-    res = draw.askItems([
+    res = pg.askItems([
         _I('w', pf.canvas.width()),
         _I('h', pf.canvas.height())
     ], caption='Canvas size')
     if res:
-        draw.canvasSize(res['w'], res['h'])
+        pg.canvasSize(res['w'], res['h'])
 
 
 def canvasSettings():
@@ -288,7 +287,7 @@ def canvasSettings():
         pf.canvas.redrawAll()
         pf.canvas.update()
         if save:
-            res = utils.prefixDict(res, 'canvas/')
+            res = pf.utils.prefixDict(res, 'canvas/')
             print(res)
             res['_save_'] = save
             del res['canvas/viewport']
@@ -360,7 +359,7 @@ def viewportLayout():
     nrows = (nvps+ncols-1) // ncols
     if curdir == 1:
         nrows, ncols = ncols, nrows
-    res = draw.askItems(caption='Viewport configuration', items=[
+    res = pg.askItems(caption='Viewport configuration', items=[
         _I('nvps', nvps, text='Number of viewports'),
         _I('dir', directions[curdir], text='Layout direction', choices=directions),
         _I('ncols', ncols, text='Number of columns'),
@@ -386,8 +385,8 @@ def drawOptions(d={}):
 
     A dictionary may be specified to override the current defaults.
     """
-    draw.setDrawOptions(d)
-    res = draw.askItems(items=[
+    pg.setDrawOptions(d)
+    res = pg.askItems(items=[
         _I('view', choices=['None']+views.viewNames(),
            tooltip="Camera viewing direction"),
         _I('bbox', choices=['auto', 'last'],
@@ -405,7 +404,7 @@ def drawOptions(d={}):
         return
     if res['view'] == 'None':
         res['view'] = None
-    draw.setDrawOptions(res)
+    pg.setDrawOptions(res)
 
 
 def cameraSettings():
@@ -413,27 +412,28 @@ def cameraSettings():
     cameratools.showCameraTool()
 
 
-def openglSettings():
-    dia = None
+# TODO: This does not work: repait if needed
+# def openglSettings():
+#     dia = None
 
-    def apply_():
-        if dia.validateData():
-            canvas.glSettings(dia.results)
+#     def apply_():
+#         if dia.validateData():
+#             canvas.glSettings(dia.results)
 
-    def close():
-        dia.close()
+#     def close():
+#         dia.close()
 
-    dia = widgets.Dialog(caption='OpenGL settings', items=[
-        _I('Line Smoothing', 'Off', itemtype='radio', choices=['On', 'Off']),
-        _I('Polygon Mode', None, itemtype='radio', choices=['Fill', 'Line']),
-        _I('Polygon Fill', None, itemtype='radio',
-           choices=['Front and Back', 'Front', 'Back']),
-        _I('Culling', 'Off', itemtype='radio', choices=['On', 'Off']),
-        # These are currently set by the render mode
-        #            ('Shading',None,'radio',{'choices':['Smooth','Flat']}),
-        #            ('Lighting',None,'radio',{'choices':['On','Off']}),
-    ], actions=[('Done', close), ('Apply', apply_)])
-    dia.show()
+#     dia = widgets.Dialog(caption='OpenGL settings', items=[
+#         _I('Line Smoothing', 'Off', itemtype='radio', choices=['On', 'Off']),
+#         _I('Polygon Mode', None, itemtype='radio', choices=['Fill', 'Line']),
+#         _I('Polygon Fill', None, itemtype='radio',
+#            choices=['Front and Back', 'Front', 'Back']),
+#         _I('Culling', 'Off', itemtype='radio', choices=['On', 'Off']),
+#         # These are currently set by the render mode
+#         #            ('Shading',None,'radio',{'choices':['Smooth','Flat']}),
+#         #            ('Lighting',None,'radio',{'choices':['On','Off']}),
+#     ], actions=[('Done', close), ('Apply', apply_)])
+#     dia.show()
 
 def lineSmoothOn():
     canvas.glLineSmooth(True)
@@ -442,9 +442,9 @@ def lineSmoothOff():
     canvas.glLineSmooth(False)
 
 def singleViewport(reset=True):
-    draw.layout(1)
+    pg.layout(1)
     if reset:
-        draw.resetAll()
+        pg.resetAll()
 
 
 def clearAll():
@@ -471,9 +471,9 @@ def showObjectDialog(show=True):
 
 
 MenuData = ('Viewport', [
-    ('Clear', draw.clear),
+    ('Clear', pg.clear),
     ('Clear All Viewports', clearAll),
-    ('Remove Highlight', draw.removeHighlight),
+    ('Remove Highlight', pg.removeHighlight),
     ('Axes Triade', setTriade),
     ('Canvas Grid', setGrid),
     ('Background Color', setBgColor),
@@ -483,16 +483,16 @@ MenuData = ('Viewport', [
     ('Canvas Settings', canvasSettings),
     ('Draw Options', drawOptions),
     ('Camera Settings', cameraSettings),
-    ('OpenGL Settings', openglSettings),
-    ('Redraw', draw.redraw),
+    # ('OpenGL Settings', openglSettings),
+    ('Redraw', pg.redraw),
     ('Object Dialog', showObjectDialog),
-    ('Reset viewport', draw.reset),
+    ('Reset viewport', pg.reset),
     ('Reset layout', singleViewport),
     ('Change viewport layout', viewportLayout),
-    ('Add new viewport', draw.addViewport),
-    ('Remove last viewport', draw.removeViewport),
-    ('Save', draw.saveCanvas),
-    ('Load', draw.loadCanvas),
+    ('Add new viewport', pg.addViewport),
+    ('Remove last viewport', pg.removeViewport),
+    ('Save', pg.saveCanvas),
+    ('Load', pg.loadCanvas),
 ])
 
 

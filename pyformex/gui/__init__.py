@@ -112,7 +112,7 @@ class QImage(QtGui.QImage):
 def _finalize_gui_startup():
     from . import guicore
     if __debug__:
-        print(pf.publicKeys(guicore))
+        print(f"FINALIZE_GUI_STARTUP {pf.publicKeys(guicore)=}")
     globals().update(pf.publicVars(guicore))
 
 # End

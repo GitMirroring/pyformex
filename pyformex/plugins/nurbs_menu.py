@@ -24,19 +24,17 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Nurbs menu
 
 """
 import pyformex as pf
+from ..gui import guiscript as pg
+_I = pg._I
 from pyformex import utils
 from pyformex.gui import menu
-from pyformex.gui import draw
-from pyformex.gui.draw import _I
 from . import draw2d
 from .nurbs import NurbsCurve
 from .objects import DrawableObjects
-
 
 
 # We subclass the DrawableObject to change its toggleAnnotation method

@@ -27,7 +27,6 @@
 """Curves
 
 Examples showing the use of the 'curve' plugin
-
 """
 _name = 'Curves'
 _level = 'normal'

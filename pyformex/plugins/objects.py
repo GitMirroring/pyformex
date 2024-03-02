@@ -31,10 +31,10 @@ This is a support module for other pyFormex plugins.
 from copy import deepcopy
 
 import pyformex as pf
-from .. import fileread
-from .. import filewrite
-from ..gui import draw as gs
-from ..gui.draw import _I
+from ..gui import guiscript as pg
+_I = pg._I
+fileread = pf.fileread
+filewrite = pf.filewrite
 
 class Objects():
     """A selection of objects from the pyFormex Project.
@@ -294,7 +294,7 @@ class Objects():
         if not choices:
             pf.warning(f"There are no objects of class {allowed.__name__}")
             return None
-        res = gs.selectItems(caption=f"Known objects of type {self.object_type}",
+        res = pg.selectItems(caption=f"Known objects of type {self.object_type}",
                              choices=choices,
                              default=[n for n in self.names if n in choices],
                              single=single,
@@ -374,11 +374,11 @@ class DrawableObjects(Objects):
 
 
     def draw(self, **kargs):
-        gs.clear()
+        pg.clear()
         if pf.debugon(pf.DEBUG.DRAW):
             print("Drawing SELECTION:", self.names)
-        with gs.busyCursor():
-            self._actors = gs.draw(self.names, clear=False, wait=False, **kargs)
+        with pg.busyCursor():
+            self._actors = pg.draw(self.names, clear=False, wait=False, **kargs)
             for f in self.annotations:
                 if pf.debugon(pf.DEBUG.DRAW):
                     print("Drawing ANNOTATION:", f)
@@ -392,7 +392,7 @@ class DrawableObjects(Objects):
         old are drawn in yellow, new in the current color.
         """
         self.draw()
-        gs.draw(self._values, color='yellow', bbox=None, clear=False, wait=False)
+        pg.draw(self._values, color='yellow', bbox=None, clear=False, wait=False)
 
 
     def undoChanges(self):
@@ -503,7 +503,7 @@ class DrawableObjects(Objects):
         objects = self.check()
         if objects:
             if prop is None:
-                res = gs.askItems(caption='Set Property Value', items=[
+                res = pg.askItems(caption='Set Property Value', items=[
                     _I('method', choices=['single', 'list', 'object',
                                           'element', 'none']),
                     _I('value', 0,

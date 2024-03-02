@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """BezierCurve
 
 level = 'normal'
@@ -38,8 +37,6 @@ BezierCurve
 This example illustrates the use of Bernstein polynomials to evaluate points
 on a Bezier curve.
 """
-
-
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = []

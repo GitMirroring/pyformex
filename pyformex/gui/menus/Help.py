@@ -30,12 +30,9 @@
 import sys
 
 import pyformex as pf
-from pyformex import utils
-from pyformex import software
-from pyformex.path import Path
-from pyformex.gui import draw
-from pyformex.gui import qtgl
+from .. import guiscript as pg
 from .Settings import updateSettings
+_I = pg._I
 
 
 # TODO: this info may be not up to date
@@ -61,8 +58,8 @@ def checkHtmlDir():
             # paths where the html docs might be
             pf.cfg['htmldir'],
             pf.cfg['docdir'] / 'html',
-            Path.home() / '.local' / 'share' / 'pyformex' / 'doc' / 'html',
-            Path.home() / '.local' / 'lib' / 'pyformex' / 'doc' / 'html',
+            pf.Path.home() / '.local' / 'share' / 'pyformex' / 'doc' / 'html',
+            pf.Path.home() / '.local' / 'lib' / 'pyformex' / 'doc' / 'html',
     ):
         if (htmldir / 'index.html').exists():
             if pf.cfg['htmldir'] != htmldir:
@@ -86,7 +83,7 @@ def checkHtmlReqs():
         },
     }
     # CHECK SOFT
-    result, s = software.checkSoftware(required, report=True)
+    result, s = pf.software.checkSoftware(required, report=True)
     print(s)
     return result
 
@@ -112,12 +109,12 @@ def buildHtmlDocs(builddir=None):
         if pf._installtype in 'GU':
             builddir = pf.cfg['docdir']
         else:
-            builddir = Path.home() / '.local' / 'share' / 'pyformex' / 'doc'
+            builddir = pf.Path.home() / '.local' / 'share' / 'pyformex' / 'doc'
     print(f"BUILDDIR {builddir} ({type(builddir)})")
     builddir.mkdir(parents=True, exist_ok=True)
     if not builddir.is_writable_dir():
-        draw.showError("TODO: !!!!!!")
-    if draw.showInfo(f"""..
+        pg.showError("TODO: !!!!!!")
+    if pg.showInfo(f"""..
 
 Building local documentation
 ----------------------------
@@ -130,7 +127,7 @@ for the first time), I will run it in the background
 and notify you when it's ready.
 """, actions=['Cancel', 'OK']) == 'OK':
         cmd = f'make -C {sourcedir} html BUILDDIR={builddir}'
-        P = draw.runLongTask(cmd)
+        P = pg.runLongTask(cmd)
         print(f"Return with value {P.returncode}")
         updateSettings({'htmldir': builddir}, save=True)
         menu_enabler(pf.GUI.menu)
@@ -142,8 +139,7 @@ def searchIndex():
     Asks a pattern from the user and searches for it the index of the
     local pyFormex documentation. Displays the results in the browser.
     """
-    from pyformex.gui.draw import _I
-    res = draw.askItems([
+    res = pg.askItems([
         _I('text', '', text='String to search'),
     ])
 
@@ -157,55 +153,54 @@ def searchText():
     Asks a pattern from the user and searches for it through all
     the pyFormex source files.
     """
-    from pyformex.gui.draw import _I
-    res = draw.askItems([
+    res = pg.askItems([
         _I('pattern', '', text='String to grep'),
         _I('options', '', text='Options',
            tooltip="Some cool options: -a (extended search), -i (ignore case), "
            "-f (literal string), -e (extended regexp)"),
     ])
     if res:
-        out = utils.grepSource(relative=False, **res)
-        draw.showText(out, mono=True)  # , modal=False)
+        out = pf.utils.grepSource(relative=False, **res)
+        pg.showText(out, mono=True)  # , modal=False)
 
 
 def catchAndDisplay(expression):
     """Catch stdout from a Python expression and display it in a window."""
     save = sys.stdout
     try:
-        with utils.TempFile() as f:
+        with pf.utils.TempFile() as f:
             sys.stdout = f
             eval(expression)
             f.seek(0)
-            draw.showText(f.read())
+            pg.showText(f.read())
     finally:
         sys.stdout = save
 
 
 def opengl():
     """Display the OpenGL format description."""
-    from pyformex.opengl import gl
-    s = utils.formatDict(gl.gl_version()) + '\n'
+    from .. import qtgl
+    from ...opengl import gl
+    s = pf.utils.formatDict(gl.gl_version()) + '\n'
     s += qtgl.OpenGLFormat(pf.canvas.format())
-    draw.showText(s, mono=True)
+    pg.showText(s, mono=True)
 
 
 def detected(detect):
     """Display the detected software components."""
-    from pyformex.main import whereami
     header = "Detected Software"
     print(f"{detect=}")
     if detect != 'probed':
         header = "Already " + header
-    draw.showText(
-        whereami() + '\n\n' +
-        software.reportSoftware(detect, header=header),
+    pg.showText(
+        pf.main.whereami() + '\n\n' +
+        pf.software.reportSoftware(detect, header=header),
         mono=True)
 
 def about():
     """Display short information about pyFormex."""
     version = pf.Version()
-    draw.showInfo(f"""..
+    pg.showInfo(f"""..
 
 {version}
 {'='*len(version)}
@@ -236,13 +231,13 @@ def developers():
         'Zhou Wenxuan',
     ]
     random.shuffle(devs)
-    draw.showInfo("The following people have\n"
-                  "contributed to pyFormex.\n"
-                  "They are listed in random order.\n\n" +
-                  '\n'.join(devs) +
-                  "\n\nIf you feel that your name was left\n"
-                  "out in error, please write to\n"
-                  "bverheg@gmail.com\n")
+    pg.showInfo("The following people have\n"
+                "contributed to pyFormex.\n"
+                "They are listed in random order.\n\n" +
+                '\n'.join(devs) +
+                "\n\nIf you feel that your name was left\n"
+                "out in error, please write to\n"
+                "bverheg@gmail.com\n")
 
 
 _NO_COOKIES = 'No cookies found :('
@@ -263,7 +258,7 @@ def cookie():
         except Exception:
             _cookies = [_NO_COOKIES]
 
-    draw.showInfo(_cookies[0], ["OK"])
+    pg.showInfo(_cookies[0], ["OK"])
     roll(_cookies)
 
 
@@ -278,36 +273,36 @@ def showLocalURL(filename):
         Path of the file relative to pf.cfg['htmldir']
     """
     path = pf.cfg['htmldir'] / filename
-    draw.showURL(f"file:{path}")
+    pg.showURL(f"file:{path}")
 
 
 def showConfig(which):
     """Show one of the configs: S(ession), U(ser), F(actory)"""
     cfg = {'S': pf.cfg, 'U': pf.prefcfg, 'F': pf.refcfg}[which]
-    draw.showText(str(cfg))
+    pg.showText(str(cfg))
 
 
 def install_external(pkgdir, prgname):
     """Install external software from the pyformex/extra dir"""
     extdir = pf.cfg['pyformexdir'] / 'extra' / pkgdir
     cmd = f"cd {extdir} && make && make install"
-    P = utils.command(cmd, shell=True)
+    P = pf.utils.command(cmd, shell=True)
     if P.returncode:
-        draw.showText(P.stdout + P.stderr)
+        pg.showText(P.stdout + P.stderr)
     else:
-        if utils.External.has(prgname, check=True):
+        if pf.utils.External.has(prgname, check=True):
             info = f"Succesfully installed {prgname}"
         else:
             info ="You should now restart pyFormex!"
-        draw.showInfo(info)
+        pg.showInfo(info)
     return P.returncode
 
 
 # Short aliases for use in items
 _L = showLocalURL
 _C = showConfig
-_F = draw.showFile
-_U = draw.showURL
+_F = pg.showFile
+_U = pg.showURL
 _E = install_external
 
 # constant strings used in items
@@ -370,7 +365,7 @@ MenuData = ('Help', [
     ('Index', (_L, 'genindex.html')),
     ('Search in index', searchIndex),
     ('Search in source', searchText),
-    ('About Current Application', draw.showDoc),
+    ('About Current Application', pg.showDoc),
     ('---', None),
     ('Readme', (_F, docdir / 'README.rst')),
     ('ReleaseNotes', (_F, docdir / 'ReleaseNotes')),

@@ -28,12 +28,10 @@
 
 """
 import pyformex as pf
-from pyformex import utils
-from pyformex import gui
-from pyformex import plugins
-from pyformex.gui import widgets, toolbar, draw
-from pyformex.main import savePreferences
-from pyformex.gui.draw import _I, _G, _C, _T
+from .. import guiscript as pg
+from .. import toolbar
+from ..widgets import _I, _G, _C, _T
+utils = pf.utils
 
 
 def updateSettings(res, save=None):
@@ -54,7 +52,7 @@ def updateSettings(res, save=None):
     if save is None:
         save = res.get('_save_', None)
     if save is None:
-        save = draw.ack("Save the current changes to your configuration file?")
+        save = pg.ack("Save the current changes to your configuration file?")
 
     # Do not use 'pf.cfg.update(res)' here!
     # It will not work with our Config class!
@@ -105,7 +103,7 @@ def updateSettings(res, save=None):
     if pf.debugon(pf.DEBUG.CONFIG):
         print("\nNEW SETTINGS\n", pf.cfg)
         print("\nNEW PREFERENCES\n", pf.prefcfg)
-    savePreferences()
+    pf.main.savePreferences()
 
 
 def settings():
@@ -165,7 +163,7 @@ def settings():
     # Use _ to avoid adding these items in the config
     plugin_items = [
         _I('_plugins/'+name, name in pf.cfg['gui/pluginmenus'], text=text)
-        for name, text in plugins.PluginMenu.list()
+        for name, text in pf.plugins.PluginMenu.list()
     ]
 
     ##### GENERAL settings #####
@@ -208,8 +206,8 @@ def settings():
     cur = pf.cfg['gui/splash']
     if not cur.exists():
         pf.cfg['gui/splash'] = cur = pf.refcfg['gui/splash']
-    splashviewer = widgets.ImageView(cur, maxheight=200)
-    bindings_choices = ('any',) + gui.BINDINGS
+    splashviewer = pg.ImageView(cur, maxheight=200)
+    bindings_choices = ('any',) + pf.gui.BINDINGS
     bindings_current = pf.cfg['gui/bindings'].lower()
     console_options = [
         _I(f:=f'console/{t}', pf.cfg[f])
@@ -364,7 +362,7 @@ def settings():
         _G('_Mail', mail_settings),
         # _G('_Jobs',jobs_settings),
     ]
-    dia = widgets.Dialog(
+    dia = pg.Dialog(
         caption='pyFormex Settings',
         store=pf.cfg, save=False,
         scroll=True,        # This may have some large input pages
@@ -413,7 +411,7 @@ def askConfigPreferences(items, prefix=None, store=None):
     itemlist = [_I(i, store[i]) for i in items] + [
         _I('_save_', True, text='Save changes')
     ]
-    res = widgets.Dialog(itemlist, caption='pyFormex User Preferences').getResults()
+    res = pg.Dialog(itemlist, caption='pyFormex User Preferences').getResults()
     # if pf.debugon(pf.DEBUG.):
     #     print(res)
     if res and store==pf.cfg:
@@ -546,7 +544,7 @@ def setRendering():
         enablers = [
             ('render/lighting', True, 'render/ambient', 'render/material', 'material'),
         ]
-        dia = widgets.Dialog(
+        dia = pg.Dialog(
             caption='pyFormex Render Settings',
             enablers=enablers,
             # store=pf.cfg, save=False,
@@ -602,7 +600,7 @@ def setDirs(dircfg):
         title='Script paths'
 
     def insertRow():
-        fn = draw.askDirname(pf.cfg['workdir'], change=False)
+        fn = pg.askDirname(pf.cfg['workdir'], change=False)
         if fn:
             _table.model().insertRows()
             _table.model()._data[-1] = [fn.name.capitalize(), fn]
@@ -635,7 +633,7 @@ def setDirs(dircfg):
         _dia.close()
 
     data = [list(c) for c in pf.cfg[dircfg]]
-    _dia = widgets.Dialog(caption=title, items=[
+    _dia = pg.Dialog(caption=title, items=[
         _I(dircfg, data, itemtype='table', chead=['Label', 'Path']),
     ], actions=[
         ('New', insertRow),
@@ -655,7 +653,7 @@ def setDebug():
     items = [_I(o, pf.DEBUG[o] in pf.options.debuglevel) for o in options]
     n = (len(options)+1) // 2
     cols = [_C('col', items[:n]), _C('col', items[n:]), ]
-    res = draw.askItems(cols)
+    res = pg.askItems(cols)
     if res:
         flags = [o for o in res if res[o]]
         debug = pf.DEBUG.level(flags) if flags else pf.DEBUG.NONE
@@ -665,7 +663,7 @@ def setDebug():
 
 def resetWarnings():
     """Reset the warning filters to the default."""
-    if draw.showWarning(
+    if pg.showWarning(
             'This will remove all your configured warning filters and return'
             ' them to factory defaults.', actions=['Cancel', 'OK']) == 'OK':
         # DO NOT del pf.prefcfg['warnings/filters'] !!
@@ -677,14 +675,14 @@ def resetWarnings():
 
 
 def resetDefaults():
-    if draw.showWarning(
+    if pg.showWarning(
             'This will reset all the current pyFormex settings to your '
             'stored defaults.', actions=['Cancel', 'OK']) == 'OK':
         pf.cfg.clear()
 
 
 def resetFactory():
-    if draw.showWarning(
+    if pg.showWarning(
             'Beware! This will throw away all your personalized pyFormex '
             'settings and return to the shipped default settings.\nSome '
             'settings may only become active after you restart pyFormex.',
@@ -715,7 +713,7 @@ def updateToolbars():
     pf.GUI.updateToolBars()
 
 def updatePlugins():
-    plugins.loadConfiguredPlugins()
+    pf.plugins.loadConfiguredPlugins()
 
 def updateBackground():
     pf.canvas.update()
@@ -775,7 +773,7 @@ def editAutorun():
     the pf.cfg['autorun'] variable and can be customized from the settings
     dialog. The default value is ``$HOME/.config/pyformex/startup.py``.
     """
-    P = draw.editFile(pf.cfg['autorun'])
+    P = pg.editFile(pf.cfg['autorun'])
     print(P)
     # TODO: Unfinished, untested
 
@@ -794,7 +792,7 @@ def editPreferences():
         pf.warning("You have no writable preferences file")
         return
 
-    if not savePreferences():
+    if not pf.main.savePreferences():
         if pf.warning(
                 "Could not save to preferences file "
                 + pf.preffile
@@ -802,7 +800,7 @@ def editPreferences():
             return
 
     pf.GUI.filewatch.addWatch(pf.preffile, reloadPreferences)
-    P = draw.editFile(pf.preffile)
+    P = pg.editFile(pf.preffile)
     print(P)
     # TODO: Unfinished, untested
 
@@ -815,7 +813,7 @@ def saveAndUnwatchPreferences():
     """
     if pf.preffile:
         pf.GUI.filewatch.removeWatch(pf.preffile)
-        savePreferences()
+        pf.main.savePreferences()
 
 
 def reloadAndUnwatchPreferences():

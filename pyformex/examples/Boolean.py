@@ -32,9 +32,7 @@ _level = 'normal'
 _topics = ['surface', 'gts']
 _techniques = ['boolean', 'intersection']
 
-import pyformex as pf
-import pyformex.gui.guicore as pg
-_I = pg._I
+pg = pf.gui
 from pyformex.simple import cylinder
 from pyformex.trisurface import fillBorder
 
@@ -52,18 +50,18 @@ def drawResults(**res):
         R = F.intersection(G, verbose=verbose)
     else:
         R = F.gts_set(G, op, prop=[2,2,1,1], verbose=verbose)
-    clear()
-    draw(R)
+    pg.clear()
+    pg.draw(R)
 
     if op == 'I':
-        if ack('Create a surface inside the curve ?'):
+        if pg.ack('Create a surface inside the curve ?'):
             R = R.toMesh()
             e = R.elems.chained()
             R = pf.Mesh(R.coords, R.elems.chained()[0])
-            clear()
-            draw(R, color='red', linewidth=3)
-            S = fillBorder(R, method='planar')
-            draw(S)
+            pg.clear()
+            pg.draw(R, color='red', linewidth=3)
+            S = pg.fillBorder(R, method='planar')
+            pg.draw(S)
 
 def close():
     global dialog
@@ -79,20 +77,20 @@ def show():
 
 def timeOut():
     show()
-    wait()
+    pg.wait()
     close()
 
 def run():
     global dialog, F, G
-    clear()
-    smooth()
-    view('iso')
-    F = cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered()
+    pg.clear()
+    pg.smooth()
+    pg.view('iso')
+    F = pf.simple.cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered()
     F = pf.TriSurface(F).close(method='planar').fuse().compact().fixNormals('internal')
     F = F.setProp(2)
     G = F.rotate(90., 0).trl(0, 1.).setProp(1)
     pf.PF.update({'F': F, 'G': G})
-    draw([F, G])
+    pg.draw([F, G])
     _items =\
         [_I('op', text='Operation', choices=[
             '- (Difference 1-2)',
@@ -107,7 +105,7 @@ def run():
          _I('rot 2', 90.),
          _I('trl 2', 1.),
         ]
-    dialog = Dialog(
+    dialog = pg.Dialog(
         items=_items,
         actions=[('Close', close), ('Show', show)],
         default='Show')

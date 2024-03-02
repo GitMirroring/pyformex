@@ -30,10 +30,8 @@ This modules implements specialized classes and functions for building
 the pyFormex GUI menu system.
 """
 import pyformex as pf
-from pyformex import utils
-from pyformex import script
-from pyformex.gui import toolbar
-from pyformex.gui import draw
+from .. import guiscript as pg
+from .. import toolbar
 
 # The menu actions can be simply function names instead of strings, if the
 # functions have already been defined here.
@@ -54,15 +52,15 @@ def restoreGeometry():
     pf.GUI.restoreGeometry(_geometry)
 
 def closeLogFile():
-    if draw.logfile:
-        draw.logfile.close()
-        draw.logfile = None
+    if pg.logfile:
+        pg.logfile.close()
+        pg.logfile = None
 
 def openLogFile():
-    fn = draw.askFilename(filter=['*.log', '*'])
+    fn = pg.askFilename(filter=['*.log', '*'])
     if fn:
         closeLogFile()
-        draw.logfile = open(fn, 'w')
+        pg.logfile = open(fn, 'w')
 
 
 def printSysPath():
@@ -78,13 +76,13 @@ def printModules():
 def printLastCommand():
     """Print a nice report of the outcome of the last command"""
     print('=' * 8 + " LAST COMMAND REPORT " + '=' * 21)
-    print(utils.last_command)
+    print(pf.utils.last_command)
     print('=' * 50)
 
 
 def saveBoard():
-    extra = [draw._I('contents', choices=['all', 'commands', 'output'])]
-    res = draw.askFile(filter=['*.txt', '*'], extra=extra)
+    extra = [pg._I('contents', choices=['all', 'commands', 'output'])]
+    res = pg.askFile(filter=['*.txt', '*'], extra=extra)
     if res:
         pf.GUI.console.saveoutput(res['filename'], res['contents'])
 
@@ -110,11 +108,11 @@ def toggleConsoleInput(onoff=None):
 
 
 MenuData = ('Actions', [
-    ('Play', draw.play),
-    ('Rerun', draw.replay),
-    ## ('Step',draw.step),
-    ('Continue', draw.fforward),
-    ('Stop', script.raiseExit),
+    ('Play', pg.play),
+    ('Rerun', pg.replay),
+    ## ('Step',pg.step),
+    ('Continue', pg.fforward),
+    ('Stop', pf.script.raiseExit),
     ("---", None),
     ('Console', [
         ('Save Output', saveBoard),
@@ -125,19 +123,19 @@ MenuData = ('Actions', [
     ("---", None),
     ('Open Log File', openLogFile),
     ('Close Log File', closeLogFile),
-    ('Print Config', script.printConfig),
+    ('Print Config', pf.script.printConfig),
     ('Print Last Command', printLastCommand),
-    ('Print Loaded Apps', script.printLoadedApps),
+    ('Print Loaded Apps', pf.script.printLoadedApps),
     ('Print sys.path', printSysPath),
     ('Print loaded modules', printModules),
-    ('Print Bbox', draw.printbbox),
-    ('Print Viewport Settings', draw.printviewportsettings),
+    ('Print Bbox', pg.printbbox),
+    ('Print Viewport Settings', pg.printviewportsettings),
     ('Print Window Geometry', printwindow),
     ## ('Reset Picking Mode',resetPick),
     ('Save Geometry', saveGeometry),
     ('Restore Geometry', restoreGeometry),
     ('Toggle Input Timeout', toolbar.timeout),
-    ('Reset GUI', draw.resetGUI),
+    ('Reset GUI', pg.resetGUI),
 ])
 
 

@@ -32,7 +32,7 @@ functions defined in the draw module, but are executed in the viewport with
 the current GUI focus, instead of the script viewport.
 """
 import pyformex as pf
-from pyformex.gui import draw
+from pyformex.gui import guicore
 
 ######## decorator function #############
 
@@ -40,20 +40,20 @@ def viewport_func(funcname):
     """Perform a function on the current GUI viewport.
 
     Returns a function with the same name and functionality as a function
-    in the draw module, but acting on the current GUI viewport instead of
+    in the guicore module, but acting on the current GUI viewport instead of
     on the current script viewport (pf.canvas).
     """
-    draw_func = getattr(draw, funcname)
+    guicore_func = getattr(guicore, funcname)
 
     def newf(*args, **kargs):
-        """Performs the draw.func on the current GUI viewport"""
+        """Performs the guicore.func on the current GUI viewport"""
         save = pf.canvas
         pf.canvas = pf.GUI.viewports.current
-        draw_func(*args, **kargs)
+        guicore_func(*args, **kargs)
         pf.canvas = save
 
     newf.__name__ = funcname
-    newf.__doc__ = draw_func.__doc__
+    newf.__doc__ = guicore_func.__doc__
     return newf
 
 
@@ -62,11 +62,11 @@ for f in ('renderMode', 'wireMode', 'zoomAll'):
 
 
 def inGUIVP(func, *args, **kargs):
-    """Execute a draw function in the current GUI viewport."""
-    draw_func = getattr(draw, func.__name__)
+    """Execute a guicore function in the current GUI viewport."""
+    guicore_func = getattr(guicore, func.__name__)
     save = pf.canvas
     pf.canvas = pf.GUI.viewports.current
-    draw_func(*args, **kargs)
+    guicore_func(*args, **kargs)
     pf.canvas = save
 
 

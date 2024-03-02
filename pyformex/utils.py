@@ -455,7 +455,6 @@ def show_warning(message, category, filename, lineno, file=None, line=None):
         else:
             action = ''
             save = ''
-        print(f"{action=}, {save=}")
         if action or save:
             filter_warning(action, message, category, module='', save=save)
     else:
@@ -2291,5 +2290,9 @@ def import_direct(file):
     sys.modules[module_name] = module
     spec.loader.exec_module(module)
     return module
+
+def compile_and_dis(src):
+    from dis import dis
+    dis(compile(src, '<string>', 'exec'))
 
 ### End

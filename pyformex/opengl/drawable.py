@@ -1252,6 +1252,7 @@ class Actor(BaseActor):
                     # print(color)
             if color.dtype.kind == 'i':
                 # We have a color index
+                # print(f"INDEX COLOR {colormap=}")
                 if colormap is None:
                     colormap = np.array(color.palette)
                 color = colormap[color]

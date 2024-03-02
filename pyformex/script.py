@@ -31,17 +31,17 @@ in all pyFormex scripts. These functions are available in GUI and NONGUI
 applications, without the need to explicitely importing the :mod:`script`
 module.
 """
-
 import os
 import sys
 import time
+
+import numpy as np
 
 import pyformex as pf
 from . import utils
 from .path import Path
 from .timing import Timing
 from .geometry import Geometry
-
 
 __all__ = ('chdir', 'mkdir', 'runAny', 'breakpt', 'exit',
            'scriptLock', 'scriptRelease')
@@ -185,6 +185,7 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
 
     # Get the globals
     g = {
+        'np': np,
         'pf': pf,
         '__name__': '__draw__' if pf.GUI else '__script__',
         '__file__': filename,
@@ -218,8 +219,11 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
             pf.interpreter.locals.update(g)
         pf.interpreter.runsource(scr, str(filename), 'exec')
 
+    except ScriptExit:
+        pf.print("EXIT FROM SCRIPT", color='red')
+
     except SystemExit:
-        print("EXIT FROM SCRIPT")
+        pf.print("EXIT FROM SCRIPT", color='red')
 
     finally:
         # honour the exit function
@@ -288,8 +292,7 @@ def run_script(fn, argv=[]):
     return res
 
 
-def run_app(appname, argv=[], refresh=False, lock=True,    # noqa: C901
-           check=True, wait=False):
+def run_app(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
     """Run a pyFormex application.
 
     A pyFormex application is a Python module that can be loaded in
@@ -327,11 +330,10 @@ def run_app(appname, argv=[], refresh=False, lock=True,    # noqa: C901
     run_script: run a pyFormex script
     runAny: run a pyFormex script or app
     """
-    global scriptname
-    if pf.debugon(pf.DEBUG.APPS):
-        print(f"run_app '{appname}'")
-    global exitrequested
-    if check:
+    from pyformex import apps
+
+    def _is_locked():
+        """Check for scriptlock. If wait is True, wait till it is free"""
         while len(scriptlock) > 0:
             if wait:
                 print(f"!!Waiting for lock {scriptlock} to be released")
@@ -339,12 +341,14 @@ def run_app(appname, argv=[], refresh=False, lock=True,    # noqa: C901
             else:
                 print("!!Not executing because a script lock has been set: "
                       f"{scriptlock}")
-                return
+                return True
+        return False
 
-    from pyformex import apps
-    print(f"Loading application {appname} with refresh={refresh}")
-    app = apps.load(appname, refresh=refresh)
-    if app is None:
+    def _recover_failing_app_load():
+        """Popup recovery dialog when failing to load app.
+
+        Returns one of R(un as script), L(oad in editor), D(on't bother)
+        """
         errmsg = f"An error occurred while loading application {appname}"
         if apps._traceback and pf.cfg['showapploaderrors']:
             print(apps._traceback)
@@ -357,30 +361,31 @@ def run_app(appname, argv=[], refresh=False, lock=True,    # noqa: C901
                            "file in the editor.")
                 res = pg.ask(errmsg, choices=[
                     'Run as script', 'Load in editor', "Don't bother"])
-                if res[0] in 'RL':
-                    if res[0] == 'L':
-                        pg.editFile(fn)
-                    elif res[0] == 'R':
-                        pf.GUI.setcurfile(fn)
-                        run_script(fn)
+                return res[0], fn
             else:
                 errmsg += "and I can not find the application source file."
                 pg.showError(errmsg)
         else:
             error(errmsg)
+        return None, None
 
+    global scriptname
+    if pf.debugon(pf.DEBUG.APPS):
+        print(f"run_app '{appname}'")
+    if check and _is_locked():
+        # scriptlock is set
         return
-
-    if hasattr(app, '_status') and app._status == 'unchecked':
-        pf.warning(
-            "This looks like an Example script that has been automatically "
-            "converted to the pyFormex Application model, but has not been "
-            "checked yet as to whether it is working correctly in App mode.\n"
-            "You can help here by running and rerunning the example, checking "
-            "that it works correctly, and where needed fixing it (or reporting "
-            "the failure to us). If the example runs well, you can change its "
-            "status to 'checked'")
-
+    print(f"Loading application {appname} with refresh={refresh}")
+    app = apps.load(appname, refresh=refresh)
+    if app is None:
+        ans, fn = _recover_failing_app_load()
+        if ans == 'L':
+            pg.editFile(fn)
+        elif ans == 'R':
+            pf.GUI.setcurfile(fn)
+            run_script(fn)
+        return
+    # app loaded: now execute
     if lock:
         scriptLock('__auto/app__')
     scriptname = appname
@@ -396,15 +401,12 @@ def run_app(appname, argv=[], refresh=False, lock=True,    # noqa: C901
     app.pg = pf.gui.guicore
     app._I, app._T, app._G, app._C = pf.gui.guicore._shortcuts
     try:
-        try:
-            with scripttimer:
-                res = app.run()
-        except SystemExit:
-            print("EXIT FROM APP")
-            # TODO: this can be removed?
-            pass
-        except Exception:  # TODO: this can be removed?
-            raise
+        with scripttimer:
+            res = app.run()
+    except ScriptExit:
+        print("EXIT FROM APP")
+    except SystemExit:
+        print("EXIT FROM APP")
     finally:
         if hasattr(app, 'atExit'):
             app.atExit()
@@ -545,16 +547,19 @@ def breakpt(msg=None):
     """
     global exitrequested
     if exitrequested:
-        if msg is not None:
-            print(msg)
+        if msg:
+            pf.print(msg, color='red')
         exitrequested = False  # reset for next time
         raise SystemExit
 
 
 def raiseExit():
+    pf.print("Exit requested, will stop at next breakpoint", color='red')
+    stopatbreakpt()
     if pf.GUI:
         pf.GUI.drawlock.release()
-    raise ScriptExit("Exit requested from script")
+    # raise SystemExit("Exit requested from script")
+    #raise ScriptExit("Exit requested from script")
 
 
 def enableBreak(mode=True):

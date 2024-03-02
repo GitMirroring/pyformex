@@ -33,24 +33,22 @@ _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['widgets', 'persistence', 'import', 'spline', 'frenet']
 
-from pyformex.gui.draw import *
-
 def run():
 
-    clear()
+    pg.clear()
 
-    X = pattern('0214412214')
+    X = pf.pattern('0214412214')
     print(X)
 
-    def drawCurveWithPoints(C, color=black, linewidth=1):
-        draw(C, color=color, linewidth=linewidth)
-        draw(C.coords, color=color)
-        drawNumbers(C.coords, color=color)
+    def drawCurveWithPoints(C, color=0, linewidth=1):
+        pg.draw(C, color=color, linewidth=linewidth)
+        pg.draw(C.coords, color=color)
+        pg.drawNumbers(C.coords, color=color)
 
-    C = BezierSpline(control=X)
+    C = pf.BezierSpline(control=X)
     drawCurveWithPoints(C)
 
-    if ack('Split?'):
+    if pg.ack('Split?'):
 
         CL = C.splitAt([0.3, 1.7, 2.5])
         for i, c in  enumerate(CL):
@@ -61,7 +59,7 @@ def run():
     else:
 
         D = C.insertPointsAt([0.3, 1.7, 2.5])
-        drawCurveWithPoints(D, color=red, linewidth=3)
+        drawCurveWithPoints(D, color='red', linewidth=3)
         print(D.coords)
 
 

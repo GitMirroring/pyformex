@@ -35,10 +35,11 @@ has 3D coordinates in the global cartesian coordinate system.
 import numpy as np
 
 import pyformex as pf
+from ..gui import guiscript as pg
+_I = pg._I
 from pyformex import coords
 from pyformex import utils
 from pyformex.plugins import objects
-from pyformex.gui import draw
 
 # from pyformex.coords import bbox
 from pyformex.geomtools import triangleCircumCircle
@@ -47,7 +48,6 @@ from pyformex.script import export, named
 from pyformex.plugins.nurbs import NurbsCurve
 from pyformex.simple import circle
 from pyformex.plugins.geometry_menu import geomList
-from pyformex.gui.draw import _I
 from pyformex.opengl.decors import Grid
 
 draw_modes = ('point', 'polyline', 'curve', 'nurbs', 'circle')

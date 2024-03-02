@@ -75,9 +75,12 @@ def run():
     bb[1][0] = 0.75*bb[0][0] + 0.25*bb[1][0]
     draw(B, color='blue', bbox=bb)
     cam = pf.canvas.camera
+    options = ['Truck', 'Pan', 'Digital', 'Cancel']
+    default = 0
+    nsteps = 200
     while True:
-        method = ask("Pan method?", ['Truck', 'Pan', 'Digital', 'Cancel'], default='Truck')
-        nsteps = 200
+        method = ask("Pan method?", options, default=options[default])
+        default += 1
         if method == 'Digital':
             printc("Digital: move the camera image over the viewport", color='darkgreen')
             func = panLeft
@@ -93,6 +96,7 @@ def run():
         else:
             break
         do_2step(func, nsteps, inc)
+        pf.script.breakpt("CameraMoves breakpoint")
 
 
 

@@ -40,6 +40,7 @@ from pyformex.plugins.tools import Plane
 from pyformex.plugins import geometry_menu as gm
 from pyformex.gui import draw as gs
 from pyformex.gui.draw import *
+utils = pf.utils
 
 _name_ = 'surface_menu_'
 

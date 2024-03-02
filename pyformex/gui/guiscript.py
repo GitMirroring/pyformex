@@ -36,17 +36,23 @@ from contextlib import contextmanager
 import numpy as np
 
 import pyformex as pf
-from .. import arraytools as at
-from .. import utils
-from ..attributes import Attributes
-from ..gui import dialogs
-from ..gui import widgets
-from ..gui import QtCore
-from ..gui import toolbar
-from ..gui import image
-from ..gui import drawlock
-from ..gui import views
-from ..opengl import actors, decors, camera
+from . import dialogs
+from . import widgets
+from . import QtCore
+from . import toolbar
+from . import image
+from . import drawlock
+from . import views
+from ..opengl import actors
+from ..opengl import decors
+from ..opengl import camera
+
+from .widgets import _I, _T, _G, _C, Dialog
+
+at = pf.at
+utils = pf.utils
+Attributes = pf.attributes.Attributes
+
 
 #################### Interacting with the user ###############################
 
@@ -560,7 +566,7 @@ def editFile(fn=None, *, filter=['txt', 'python', 'all'], exist=False):
             return
         pf.process.run([pf.cfg['editor'], fn], wait=False)
     else:
-        warning('No known editor was found or configured')
+        pf.warning('No known editor was found or configured')
 
 
 def openFile(filter=['text', 'all']):
@@ -584,7 +590,7 @@ def checkWorkdir():
     try:
         _ = utils.TempFile(dir='.')
     except (FileNotFoundError, PermissionError):
-        warning(
+        pf.warning(
             f"Your current working directory {pf.cfg['workdir']} does not exist "
             f"or is not writable. Change your working directory to an "
             f"existing path where you have write permission.")
@@ -1186,10 +1192,10 @@ def pickFocus():
 #         if s in edit_modes:
 #             pf.canvas.edit_drawing(s)
 #         if pf.canvas.drawing_mode is not None:
-#             warning("You need to finish the previous drawing operation first!")
+#             pf.warning("You need to finish the previous drawing operation first!")
 
 #     if pf.canvas.drawing_mode is not None:
-#         warning("You need to finish the previous drawing operation first!")
+#         pf.warning("You need to finish the previous drawing operation first!")
 #         return
 #     if func is None:
 #         func = showLineDrawing
@@ -1950,7 +1956,6 @@ def drawMarks(X, M, *, colors=None, prefix='', ontop=True, fuse=False,
         The drawn actor.
 
     """
-    from pyformex.gui.draw import ack
     _large_ = 20000
     lenX, lenM = len(X), len(M)
     if lenX == 0 or lenM == 0:

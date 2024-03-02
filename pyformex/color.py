@@ -567,7 +567,8 @@ Palette = {
 }
 
 # Set the default Color.palette
-Color.palette = colorArray(list(PF_COLORS.values()))
+#Color.palette = colorArray(list(PF_COLORS.values()))
+Color.setPalette(PF_COLORS.values())
 
 
 ################################

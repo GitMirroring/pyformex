@@ -30,9 +30,8 @@
 Graphic Tools plugin menu for pyFormex.
 """
 import pyformex as pf
-from pyformex.script import  export, forgetAll
-from pyformex.gui.draw import askItems, ack, _I
-from pyformex.formex import Formex
+from .. import guiscript as pg
+_I = pg._I
 
 def editFormex(F, name):
     """Edit a Formex"""
@@ -40,7 +39,7 @@ def editFormex(F, name):
     if F.prop is not None:
         items.append(_I('prop', repr(F.prop), 'text'))
     items.append(_I('eltype', F.eltype))
-    res = askItems(items)
+    res = pg.askItems(items)
     if res:
         x = eval(res['coords'])
         p = res.get('eltype', None)
@@ -53,7 +52,7 @@ def editFormex(F, name):
         F.__init__(x, F.prop, e)
 
 
-Formex.edit = editFormex
+pf.Formex.edit = editFormex
 
 
 ##################### database tools ##########################
@@ -114,7 +113,7 @@ def forget_():
 
 def create():
     """Create a new global variable with default initial contents."""
-    res = askItems([('name', '')])
+    res = pg.askItems([('name', '')])
     if res:
         name = res['name']
         if name in database:
@@ -134,7 +133,7 @@ def edit():
             F.edit(name)
         else:
             # Use general editor
-            res = askItems([(name, repr(F), 'text')])
+            res = pg.askItems([(name, repr(F), 'text')])
             if res:
                 print(res)
                 pf.PF.update(res)
@@ -146,7 +145,7 @@ def rename_():
     F = database.check(single=True)
     if F is not None:
         oldname = database.names[0]
-        res = askItems([('Name', oldname)], caption='Rename variable')
+        res = pg.askItems([('Name', oldname)], caption='Rename variable')
         if res:
             name = res['Name']
             pf.PF.update({name: F})
@@ -156,7 +155,7 @@ def rename_():
 
 def delete_all():
     printall()
-    if ack("Are you sure you want to unrecoverably delete all global variables?"):
+    if pg.ack("Are you sure you want to unrecoverably delete all global variables?"):
         pf.PF.clear()
 
 

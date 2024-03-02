@@ -60,7 +60,7 @@ from .plugins import nurbs
 
 from .arraytools import Float, Int
 from .color import Color, colorArray, palette
-from .coords import Coords, bbox, align
+from .coords import Coords, bbox, bboxIntersection, align, pattern
 from .coordsys import CoordSys
 from .curve import BezierSpline, PolyLine
 from .elements import Elems

@@ -1895,12 +1895,17 @@ class Coords(np.ndarray):
          [ 0. -1.  0.]]
 
         """
-        if inplace:
-            out = self
+        if at.isInt(dir):
+            if inplace:
+                out = self
+            else:
+                out = self.copy()
+            out[..., dir] = 2*np.asarray(pos) - out[..., dir]
+            return out
         else:
-            out = self.copy()
-        out[..., dir] = 2*np.asarray(pos) - out[..., dir]
-        return out
+            # TODO: can this be general
+            xp = self.projectOnPlane(Coords(dir), Coords(pos))
+            return xp + xp - self
 
 
     def affine(self, mat, vec=None):

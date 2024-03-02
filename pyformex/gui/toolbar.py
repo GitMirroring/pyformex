@@ -29,10 +29,10 @@
 This module defines the functions for creating the pyFormex window toolbars.
 """
 import pyformex as pf
-from pyformex import utils
-from pyformex.gui import QtGui, QtWidgets, QPixmap
-from pyformex.gui import widgets
-from pyformex.gui import qtutils
+from . import guiscript as pg
+from . import QtGui, QtWidgets, QPixmap
+from . import widgets
+from . import qtutils
 
 
 ############################## functions for the pick button ############
@@ -97,8 +97,6 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
         also remains available in pf.canvas.selection until a new pick is
         started.
     """
-    from pyformex.gui import draw
-
     def _tool_filter_choices(tool):
         """Return the possible selection filters for the tool"""
         if mode == 'element':
@@ -130,12 +128,12 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
         filter_combo.setValue(filters[0])
 
     if pf.canvas.pick_mode is not None:
-        draw.warning("You need to finish the previous picking operation first!")
+        pg.warning("You need to finish the previous picking operation first!")
         return
 
     if mode not in pf.canvas.pick_modes:
-        draw.warning(f"Invalid picking {mode=}. "
-                     f"Expected one of {pf.canvas.pick_modes=}")
+        pg.warning(f"Invalid picking {mode=}. "
+                   f"Expected one of {pf.canvas.pick_modes=}")
         return
 
     pick_buttons = widgets.ButtonBox('Selection:', [
@@ -219,8 +217,6 @@ def query_distance(colorid=0, colorstep=1, show=True, prec=None):
     pf.cfg['draw/querypalette'].
     """
     import numpy as np
-    from pyformex.formex import Formex
-    from pyformex.gui import draw
     if prec is None:
         prec = np.get_printoptions()['precision']
 
@@ -236,12 +232,12 @@ def query_distance(colorid=0, colorstep=1, show=True, prec=None):
         if len(points) % 2 == 0:
             P0, P1 = (points[i][2] for i in range(-2, 0))
             d = P1.distanceFromPoint(P0)
-            draw.printc(f"Distance: {d:.{prec}}", color=colorid)
+            pg.printc(f"Distance: {d:.{prec}}", color=colorid)
             if show:
-                lines = draw.draw(
-                    Formex([[P0, P1]]), linewidth=2, color=colorid,
+                lines = pg.draw(
+                    pf.Formex([[P0, P1]]), linewidth=2, color=colorid,
                     rendertype=4, ontop=True, bbox='last', view=None)
-                marks = draw.drawMarks(
+                marks = pg.drawMarks(
                     [0.5 * (P0 + P1)], [f"={d:.{prec}}"], size=20, color=colorid)
                 pf.canvas.update()
                 drawn.extend([lines, marks])
@@ -251,7 +247,7 @@ def query_distance(colorid=0, colorstep=1, show=True, prec=None):
     drawn = []
     print("Pick single points, every 2nd shows distance")
     print(f"{pf.cfg['draw/querypalette']=}")
-    with draw.TempPalette(pf.cfg['draw/querypalette']):
+    with pg.TempPalette(pf.cfg['draw/querypalette']):
         pick('point', filter='closest', func=every2_showdistance, prompt='')
     return {'points': points, 'drawn': drawn}
 
@@ -267,8 +263,6 @@ def query_angle(colorid=0, colorstep=1, show=True, prec=None):
     pf.cfg['draw/querypalette'].
     """
     import numpy as np
-    from pyformex.formex import Formex
-    from pyformex.gui import draw
     from pyformex import geomtools as gt
     if prec is None:
         prec = np.get_printoptions()['precision']
@@ -276,12 +270,13 @@ def query_angle(colorid=0, colorstep=1, show=True, prec=None):
     def angle_report(P0, P1, P2, color):
         angle, n = gt.rotationAngle(P0-P1, P2-P1)
         angle, n = angle[0], n[0]
-        draw.printc(f"Angle: {angle:.{prec}} degrees, axis: {n}",
-                    color=color)
-        lines = draw.draw(Formex([[P0, P1], [P1, P2]]), linewidth=3, color=color,
-                          rendertype=4, ontop=True, bbox='last', view=None)
-        marks = draw.drawMarks([(P0+P1+P2)/3], [f"{angle:.{prec}}"], size=20,
-                               color=color, gravity='')
+        pg.printc(f"Angle: {angle:.{prec}} degrees, axis: {n}",
+                  color=color)
+        lines = pg.draw(pf.Formex([[P0, P1], [P1, P2]]), linewidth=3,
+                        color=color, rendertype=4, ontop=True,
+                        bbox='last', view=None)
+        marks = pg.drawMarks([(P0+P1+P2)/3], [f"{angle:.{prec}}"], size=20,
+                             color=color, gravity='')
         pf.canvas.update()
         return [lines, marks]
 
@@ -296,23 +291,23 @@ def query_angle(colorid=0, colorstep=1, show=True, prec=None):
         points.append([k, i, P])
         if len(points) % 3 == 2:
             P0, P1 = (points[i][2] for i in range(-2, 0))
-            temp = draw.draw(Formex([[P0, P1]]), linewidth=3,
-                             color=colorid, rendertype=4, ontop=True,
-                             bbox='last', view=None)
+            temp = pg.draw(pf.Formex([[P0, P1]]), linewidth=3,
+                           color=colorid, rendertype=4, ontop=True,
+                           bbox='last', view=None)
         elif len(points) % 3 == 0:
             P0, P1, P2 = (points[i][2] for i in range(-3, 0))
             drawn += angle_report(P0, P1, P2, colorid)
             colorid += colorstep
-            draw.undraw(temp)
+            pg.undraw(temp)
             temp = None
 
     temp = None
     points = []
     drawn = []
     print("Pick single points, every 3rd shows angle at middle point")
-    with draw.TempPalette(pf.cfg['draw/querypalette']):
+    with pg.TempPalette(pf.cfg['draw/querypalette']):
         pick('point', filter='closest', func=every3_showangle, prompt='')
-    draw.undraw(temp)
+    pg.undraw(temp)
     return {'points': points, 'drawn': drawn}
 
 
@@ -334,10 +329,10 @@ def addButton(toolbar, tooltip, icon, func, repeat=False, toggle=False,
     - `icon1`: for a toggle button, icon to display when button is not checked.
     """
     iconset = QtGui.QIcon()
-    icon_on = QPixmap(utils.findIcon(icon))
+    icon_on = QPixmap(pf.utils.findIcon(icon))
     iconset.addPixmap(icon_on, QtGui.QIcon.Normal, QtGui.QIcon.On)
     if toggle and icon0:
-        icon_off = QPixmap(utils.findIcon(icon0))
+        icon_off = QPixmap(pf.utils.findIcon(icon0))
         iconset.addPixmap(icon_off, QtGui.QIcon.Normal, QtGui.QIcon.Off)
     a = toolbar.addAction(iconset, tooltip, func)
     a.setEnabled(enabled)
@@ -385,18 +380,16 @@ querymenudata = {
 
 def addActionButtons(toolbar):
     """Add the script action buttons to the toolbar."""
-    from pyformex import script
-    from pyformex.gui import draw
     from pyformex.gui.menus import File
     action = {}
     avail_buttons = [
-        ("Play", "next", draw.play, False),
-        ("ReRun", "rerun", draw.replay, False),
-        # ( "Step", "nextstop", draw.step, False ),
-        ("Continue", "ff", draw.fforward, False),
-        ("Stop", "stop", script.raiseExit, False),
+        ("Play", "next", pg.play, False),
+        ("ReRun", "rerun", pg.replay, False),
+        # ( "Step", "nextstop", pg.step, False ),
+        ("Continue", "ff", pg.fforward, False),
+        ("Stop", "stop", pf.script.raiseExit, False),
         ("Edit", "pencil", File.editApp, False),
-        # ("Info", "info", draw.showDoc, False),
+        # ("Info", "info", pg.showDoc, False),
         ("Query", "query", querymenudata, True),
         ("Pick", "pick", pickmenudata, True),
     ]

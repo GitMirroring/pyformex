@@ -127,7 +127,7 @@ def publicVars(module=None, skip='_'):
 def _finalize_startup():
     from . import core
     if __debug__:
-        print(publicKeys(core))
+        print(f"FINALIZE_STARTUP {publicKeys(core)=}")
     globals().update(publicVars(core))
 
 if __debug__:

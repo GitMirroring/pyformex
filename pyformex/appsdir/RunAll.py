@@ -80,12 +80,14 @@ def runAll(startfrom='A', stopat='[', count=-1, recursive=True,
                 # layout(1)
                 # reset()
                 pf.PF.clear()
-                print("Running app '%s'" % f)
+                print(f"Running app {f}")
                 pf.script.runAny(f, wait=True)
                 pf.script.breakpt(msg="Breakpoint from runall")
                 if pf.script.exitrequested:
                     break
                 sleep(pause)
+        except pf.script.ScriptExit:
+            print("Aborted runAll")
         finally:
             widgets.input_timeout = save
             pf.GUI.drawlock.allow()
