@@ -186,29 +186,51 @@ def toFront(l, i):
 class List(list):
     """A versatile list class.
 
-    This class extends the builtin list type with automatic calling
-    of a method for all items in the list.
-    Any method other than the ones defined for List will return a new List
-    with the method applied to each of the items, using the same arguments.
+    The List class extends the builtin list type with automatic calling
+    of a method on all items in the list.
+    All normal list methods remain applicable on  the List.
+    Any other method will return a new List with the method applied to
+    each of the items, using the same arguments (if any).
 
-    As an example, List([a,b]).len() will return List([a.len(),b.len()])
-
-    >>> L = List(['first','second'])
+    Examples
+    --------
+    >>> L = List(['one', 'two'])
     >>> L.upper()
-    ['FIRST', 'SECOND']
-    >>> L.startswith('f')
-    [True, False]
+    List(['ONE', 'TWO'])
+    >>> L.startswith('o')
+    List([True, False])
+    >>> L + ['three']
+    List(['one', 'two', 'three'])
+    >>> ['zero'] + L
+    List(['zero', 'one', 'two'])
+    >>> L += ['three']
+    >>> L
+    List(['one', 'two', 'three'])
     """
-
     def __init__(self, *args):
-        list.__init__(self, *args)
+        return super().__init__(*args)
+
+    def __repr__(self):
+        return f"List({super().__repr__()})"
+
+    def __add__(self, other, /):
+        """Implements List + List/list"""
+        return List(super().__add__(other))
+
+    def __radd__(self, other, /):
+        """Implements list + List"""
+        return List(other) +  self
+
+    def __iadd__(self, other, /):
+        """Implements List += List/list"""
+        self.extend(other)
+        return self
 
     def __getattr__(self, attr):
-
+        """Any non-existing attirbute will come here"""
         def on_all(*args, **kwargs):
             return self.__class__([getattr(obj, attr)(*args, **kwargs)
                                    for obj in self])
-
         return on_all
 
     def __getstate__(self):
