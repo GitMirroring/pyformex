@@ -32,13 +32,13 @@ _level = 'advanced'
 _topics = ['geometry']
 _techniques = ['formex']
 
-from pyformex.gui import guicore as pg
+#from pyformex.gui import guicore as pg
+from pyformex.gui.guicore import *
 from pyformex.plugins.polygon import Polygon
-
-nrep = 10
+from pyformex.olist import List
 
 def replicate(F, trl, n):
-    return [F.trl(trl*i) for i in range(n)]
+    return List(F.trl(trl*i) for i in range(n))
 
 def pentagonMann():
     """Creates a single Mann pentagon
@@ -78,17 +78,33 @@ def tileMann(nrep):
     trl = F.coords[1] - G.coords[3]
     FGH = F+G+H # List([F, G, H])
     FGHr = FGH.rotate(180, around=0.5*(G.coords[1]+G.coords[2]))
-    #draw(FGHr, color='red')
-    tiling = replicate(FGH+FGHr, trl, nrep)
+    FGHr.prop[FGHr.prop==2] = 4
+    cell = FGH+FGHr
+    #drawNumbers(cell.coords)
+    cell1 = cell.reflect((1.,-1.,0.), (0.,0.,0.))
+    cell1 = cell1.position(cell1.coords[[0, 1, 2]], cell.coords[[3, 7, 1]])
+    #drawNumbers(cell1.coords, color='red')
+    trl1 = cell1.coords[15] - cell.coords[19]
+    pg.draw(cell1)
+    tiling = replicate(cell, trl, nrep) + replicate(cell1, trl, nrep)
+    pf.PF['tiling'] = tiling
     pg.draw(tiling)
+    tiling1 = tiling.trl(trl1)
+    pg.draw(tiling1)
 
-def run():
+
+def reset_canvas():
     pg.reset()
     pg.flat()
     pg.wireMode(3)
     pg.clear()
-    pf.canvas.settings.colormap = pf.colorArray(['black', 'blue', 'orange', 'yellow'])
-    tileMann(5)
+    pf.canvas.settings.colormap = pf.colorArray(['black', 'blue', 'orange', 'yellow', 'cyan'])
+
+
+def run():
+    resetAll()
+    reset_canvas()
+    tileMann(10)
 
 
 if __name__ == '__draw__':
