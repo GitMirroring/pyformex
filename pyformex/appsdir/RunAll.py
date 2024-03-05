@@ -33,6 +33,7 @@ import random
 import pyformex as pf
 pg = pf.gui.guicore
 _I = pg._I
+_name = 'RunAll'
 
 
 def runAll(startfrom='A', stopat='[', count=-1, recursive=True,
@@ -78,7 +79,7 @@ def runAll(startfrom='A', stopat='[', count=-1, recursive=True,
             for f in files:
                 # layout(1)
                 # reset()
-                pf.PF.clear()
+                pf.PF.keep(_name+'_data')
                 print(f"Running app {f}")
                 pf.script.runAny(f, wait=True)
                 pf.script.breakpt(msg="Breakpoint from runall")
@@ -97,7 +98,7 @@ def runAll(startfrom='A', stopat='[', count=-1, recursive=True,
 def run():
     # Save the name of the current app
     my_name = pf.GUI.curfile.bg.buttons()[1].text()
-    res = pg.askItems(caption=__name__, store=__name__+'_data', items=[
+    res = pg.askItems(caption=_name, store=_name+'_data', items=[
         _I('startfrom', 'A', text='Start from'),
         _I('stopat', '[', text='Stop at'),
         _I('count', -1, text='Count', tooltip='Give -1 for all'),
@@ -107,7 +108,7 @@ def run():
     ])
     if res:
         print(res)
-        print(pf.PF['appsdir.RunAll_data'])
+        print(pf.PF[_name+'_data'])
         pf.script.scriptRelease('__auto/app__')
         runAll(**res)
     pf.GUI.setcurfile(my_name)

@@ -378,7 +378,7 @@ class Project(TrackedDict):
         Parameters
         ----------
         *names: str
-            One or more names of object to be removed from the project.
+            One or more object names to be removed from the project.
             Removal is silent: non-existing names are silently skipped.
 
         Examples
@@ -388,9 +388,28 @@ class Project(TrackedDict):
         >>> P
         {'a': 0}
         """
-        for name in names:
-            if name in self:
-                del self[name]
+        for name in set(self) & set(names):
+            del self[name]
+
+
+    def keep(self, *names):
+        """Forge everything except the specified names.
+
+        Parameters
+        ----------
+        *names: str
+            One or more object names of object to be kept in the project.
+            Removal is silent: non-existing names are silently skipped.
+
+        Examples
+        --------
+        >>> P = Project(data={'a':0, 'b':1})
+        >>> P.keep('a', 'd')
+        >>> P
+        {'a': 0}
+        """
+        for name in set(self) - set(names):
+            del self[name]
 
 
     def update2(self, names, values):
