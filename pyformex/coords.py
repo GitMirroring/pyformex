@@ -1855,57 +1855,55 @@ class Coords(np.ndarray):
         return out
 
 
-    def reflect(self, dir=0, pos=0., inplace=False):
-        # TODO: Add mirroring against any plane/axis/point
-        """Reflect the coordinates in the direction of a global axis.
+    def reflect(self, n, P=(0., 0., 0.)):
+        """Reflect the Coords with respect to a plane.
 
         Parameters
         ----------
-        dir: int (0,1,2)
-            Global axis direction of the reflection (default 0 or x-axis).
-        pos: float
-            Offset of the mirror plane from origin (default 0.0)
-        inplace: bool, optional
-            If True, the coordinates are translated in-place.
+        n: int (0,1,2) or float :term:`array_like` (3,)
+            The normal direction to the plane on which to project the Coords.
+            If an int, it is a global axis.
+        P: float :term:`array_like` (3,)
+            A point in the projection plane, by default the global origin. As
+            a convenience, if **n** is an int, then P may be a single float
+            to designate the abscis of the point along the global axis **n**.
 
         Returns
         -------
         :Coords
-            A mirror copy with respect to the plane perpendicular to axis `dir`
-            and placed at coordinate `pos` along the `dir` axis.
+            The coordinates reflected with respect to the plane perpendicular
+            to axis **n** and going through point **P**.
 
         Examples
         --------
         >>> X = Coords('012')
         >>> print(X)
-        [[0.  0.  0.]
-         [1.  0.  0.]
-         [1.  1.  0.]]
+        [[0. 0. 0.]
+         [1. 0. 0.]
+         [1. 1. 0.]]
         >>> print(X.reflect(0))
         [[ 0.  0.  0.]
          [-1.  0.  0.]
          [-1.  1.  0.]]
         >>> print(X.reflect(1,0.5))
-        [[0.  1.  0.]
-         [1.  1.  0.]
-         [1.  0.  0.]]
-        >>> print(X.reflect([0,1],[0.5,0.]))
-        [[ 1.  0.  0.]
-         [ 0.  0.  0.]
-         [ 0. -1.  0.]]
-
+        [[0. 1. 0.]
+         [1. 1. 0.]
+         [1. 0. 0.]]
+        >>> print(X.reflect((-1.,1.,0.)))
+        [[0. 0. 0.]
+         [0. 1. 0.]
+         [1. 1. 0.]]
+        >>> print(X.reflect((1.,1.,0.), (1.,1.,0.)))
+        [[2. 2. 0.]
+         [2. 1. 0.]
+         [1. 1. 0.]]
         """
-        if at.isInt(dir):
-            if inplace:
-                out = self
-            else:
-                out = self.copy()
-            out[..., dir] = 2*np.asarray(pos) - out[..., dir]
-            return out
-        else:
-            # TODO: can this be general
-            xp = self.projectOnPlane(Coords(dir), Coords(pos))
-            return xp + xp - self
+        if at.isInt(n) and at.isFloat(P):
+            p = origin()
+            p[n] = P
+            P = p
+        xp = self.projectOnPlane(n, P)
+        return xp + xp - self
 
 
     def affine(self, mat, vec=None):
