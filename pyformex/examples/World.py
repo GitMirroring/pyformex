@@ -47,8 +47,8 @@ from pyformex.plugins.imagearray import *
 def run():
     pg.clear()
     pg.smooth()
-    lights(False)
-    view('front')
+    pg.lights(False)
+    pg.view('front')
 
     # default image
     fn = pf.cfg['datadir'] / 'world.jpg'

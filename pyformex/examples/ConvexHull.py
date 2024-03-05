@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """ConvexHull
 
 This example demonstrates the use of the Coords.convexHull method.
@@ -38,29 +37,28 @@ convex hulls of the points projected on each of the coordinate planes.
 Switch off perspective and look along one of the global axis directions
 to see the 2D hulls matching.
 """
-
-
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['convexhull', 'random']
 
+at = pf.at
 
 
 def run():
     pg.clear()
     pg.reset()
     pg.smoothwire()
-    transparent()
+    pg.transparent()
 
     n = 100
-    X = Coords(at.randomNoise((n, 3)))
+    X = pf.Coords(at.randomNoise((n, 3)))
     pg.draw(X)
 
     try:
         ch = X.convexHull(return_mesh=True)
     except Exception:
         return
-    pg.draw(ch, color=yellow)
+    pg.draw(ch, color='yellow')
 
     ch2 = [X.convexHull(i, return_mesh=True).setProp(1+i) for i in range(3)]
     pg.draw(ch2, linewidth=3)

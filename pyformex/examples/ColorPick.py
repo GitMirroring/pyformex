@@ -69,7 +69,7 @@ def run():
     global colornames, colormap
     pg.clear()
     pg.flatwire()
-    view('front')
+    pg.view('front')
     res = pg.askItems([_I('coll', choices=pf.color.colorsets(), itemtype='hradio')])
     if not res:
         return
@@ -84,7 +84,7 @@ def run():
     else:
         ny = math.ceil(math.sqrt(ncolors / pf.canvas.aspect))
         nx = math.ceil(ncolors / ny)
-    M = Mesh(eltype='quad4').scale(pf.canvas.aspect, 0).subdivide(nx, ny)
+    M = pf.Mesh(eltype='quad4').scale(pf.canvas.aspect, 0).subdivide(nx, ny)
     # Remove the cells > ncolors
     M = M.cselect(np.arange(ncolors, nx*ny))
     M.setProp('range')
@@ -92,8 +92,8 @@ def run():
     pg.draw(M, colormap=colormap)
     if pf.GUI.runallmode:
         # Start an autopick function
-        t = Timer(2, simulate_pick)
-    pick('element', func=report_color, prompt=
+        t = pg.Timer(2, simulate_pick)
+    pg.pick('element', func=report_color, prompt=
          'Pick any color to show its name and value (ESC or right mouse to stop)')
 
 

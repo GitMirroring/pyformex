@@ -45,7 +45,7 @@ def drawSurf(F, surface=False, **kargs):
 def run():
     pg.reset()
     pg.smooth()
-    lights(True)
+    pg.lights(True)
 
     surf=True
     F = pf.Formex.read(pf.cfg['datadir'] / 'horse.pgf')

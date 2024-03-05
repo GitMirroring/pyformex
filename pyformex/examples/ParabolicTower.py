@@ -27,12 +27,9 @@
 """Parabolic Tower
 
 """
-
-
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color']
-
 
 h = 25.   # height of tower
 h1 = 18.  # height at neck of tower

@@ -73,11 +73,11 @@ def drawNurbs(N, clear=True, **kargs):
         if _options.ctrl_polygon:
             pg.draw(PolyLine(N.coords), color=_options.pcolor, nolight=True)
         if _options.ctrl_numbers:
-             _decors.ctrl_numbers = drawNumbers(N.coords)
+             _decors.ctrl_numbers = pg.drawNumbers(N.coords)
     if _options.knots:
         pg.draw(N.knotPoints(), color=_options.color, marksize=_options.knotsize)
 #        if _options.knot_numbers:
-#           _decors.knot_numbers = drawNumbers(N.knotPoints())
+#           _decors.knot_numbers = pg.drawNumbers(N.knotPoints())
         if _options.knot_values:
            _decors.knot_values = drawMarks(N.knotPoints(), ["%f(%s)"%(v, m) for v, m in zip(N.knotu.val, N.knotu.mul)], prefix='  --> ')
 
@@ -470,7 +470,7 @@ def run():
     if res:
         N = createNurbs(res['curv'])
         print(N)
-        drawNurbs(N, linewidth=1, color=magenta, knotsize=5)
+        drawNurbs(N, linewidth=1, color='magenta', knotsize=5)
         zoomObj(N)
 
 

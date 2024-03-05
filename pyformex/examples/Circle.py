@@ -36,18 +36,18 @@ from pyformex.simple import circle
 from pyformex.geomtools import rotationAngle
 
 def run():
-    resetAll()
+    pg.resetAll()
     pg.delay(1)
     C = pg.draw(circle(1., 1.), color='red', sticky=True)
-    lockCamera()
+    pg.lockCamera()
     for i in [3, 4, 5, 6, 8, 12, 20, 60, 180]:
         pg.draw(circle(360./i, 360./i), clear=True, linewidth=3)
         pg.draw(circle(360./i, 2*360./i), clear=True, linewidth=3)
         pg.draw(circle(360./i, 360./i, 180.), clear=True, linewidth=3)
-    unlockCamera()
+    pg.unlockCamera()
 
     # Example of the use
-    clear(sticky=True)
+    pg.clear(sticky=True)
     n = 40
     h = 0.5
     line = pf.Formex('l:'+'1'*n).scale(2./n).translate([-1., 0., 0.])
@@ -99,7 +99,7 @@ def run():
             pg.draw(G)
 
         if res['Fly Through']:
-            flyAlong(curve, sleeptime=0.1)
+            pg.flyAlong(curve, sleeptime=0.1)
             pg.clear()
             pg.flat()
             pg.draw(line)

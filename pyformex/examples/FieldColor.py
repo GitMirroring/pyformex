@@ -60,8 +60,8 @@ def run():
     global width, height, FA, dialog, dotsize, model
     pg.clear()
     pg.smooth()
-    lights(False)
-    view('front')
+    pg.lights(False)
+    pg.view('front')
 
     # read an image from pyFormex data
     filename = pf.cfg['datadir'] / 'butterfly'
@@ -115,7 +115,7 @@ def run():
         F.addField(fldtype, fld, 'color_%s' % i)
 
     frame = 0
-    dialog = Dialog([
+    dialog = pg.Dialog([
         _I('frame', frame, itemtype='slider', min=0, max=nframes-1, ticks=1,
            func=setFrame, tooltip="Move the slider to see one of the color"
            "fields displayed on the original Actor"),

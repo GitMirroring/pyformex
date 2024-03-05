@@ -1731,7 +1731,7 @@ def niceNumber(f, round=np.ceil):
     return m*10.**n
 
 
-def isqrt(n):
+def isqrt(n, exact=True):
     """Compute the square root of an integer number.
 
     Parameters
@@ -1754,8 +1754,8 @@ def isqrt(n):
     >>> isqrt(36)
     6
     """
-    i = int(np.sqrt(n) + 0.5)
-    if i*i != n:
+    i = round(np.sqrt(n))
+    if exact and i*i != n:
         raise ValueError(f"Input is not a perfect square: {n}")
     return i
 

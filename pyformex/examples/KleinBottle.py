@@ -115,15 +115,15 @@ def KleinBottle(nu=128, nv=64, ru=(0.,1.), rv=(0.,1.)):
 
     xyz = np.stack([x, y, z], axis=-1).reshape(-1,3)
     elems = Quad4.els(nv,nu)
-    return Mesh(xyz,elems)
+    return pf.Mesh(xyz,elems)
 
 
 def run():
     """Main script"""
     pg.clear()
     pg.smooth()
-    view('front')
-    transparent()
+    pg.view('front')
+    pg.transparent()
 
     res = pg.askItems(caption=_name, store=_name+'_data', items=[
         _I('nu', 128, text="#elements (longitudinal)"),

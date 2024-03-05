@@ -49,7 +49,7 @@ class Polygon(Mesh):
                          eltype='polygon')
 
 def circle(n=60):
-    X = Coords('1').rosette(n).reshape(-1,3)
+    X = pf.Coords('1').rosette(n).reshape(-1,3)
     return Polygon(X)
 
 def triangle():
@@ -116,13 +116,13 @@ def run():
     wall.draw()
     roof.draw()
     sun.draw()
-    zoomAll()
+    pg.zoomAll()
 
     # lower the sun
     n = 100
     pg.delay(2./n)
-    setDrawOptions({'bbox': None})
-    with busyCursor():
+    pg.setDrawOptions({'bbox': None})
+    with pg.busyCursor():
         sun.hide()
         for y in range(n):
             sun.move(0, np.sqrt(0.4*(n-y)/n))

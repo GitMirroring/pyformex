@@ -58,7 +58,7 @@ def run():
     T = ['Python', 'NumPy', 'OpenGL',
          'Qt5', 'PySide2',
          'PIL', 'pyFormex']
-    fonts = utils.listMonoFonts()
+    fonts = pf.utils.listMonoFonts()
 
     ftmin, ftmax = 12, 48
     rotmin, rotmax = -90., +90.
@@ -73,8 +73,8 @@ def run():
     rot = rotmin + R[:, 8] * (rotmax-rotmin)
     pg.clear()
 
-    bgcolor(white)
-    lights(False)
+    pg.bgcolor('white')
+    pg.lights(False)
     TA = None
 
 
@@ -82,10 +82,10 @@ def run():
         print(fonts[f[i]])
         TB = pg.drawText(T[t[i]], a[i], font=fonts[f[i]], size=size[i],
                       color=list(colors[i]), rotate=rot[i])
-        sleep(0.4)
+        pg.sleep(0.4)
         pf.script.breakpt()
         if i < n//2:
-            undecorate(TA)
+            pg.undecorate(TA)
         TA = TB
 
 if __name__ == '__draw__':

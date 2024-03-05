@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """WebGL
 
 This example illustrates the use of the webgl plugin to create WebGL models
@@ -57,16 +56,16 @@ def createGeometry():
     on the objects.
     """
     # A sphere
-    S = simple.sphere().scale(1.2)
+    S = pf.simple.sphere().scale(1.2)
 
     # A Cone
-    T = simple.sector(1.0, 360., 6, 36, h=1.0, diag='u').toSurface().scale(1.5).reverse()
+    T = pf.simple.sector(1.0, 360., 6, 36, h=1.0, diag='u').toSurface().scale(1.5).reverse()
 
     # A Cylinder
-    C = simple.cylinder(1.2, 1.5, 24, 4, diag='u').toSurface().trl([0.5, 0.5, 0.5]).reverse()
+    C = pf.simple.cylinder(1.2, 1.5, 24, 4, diag='u').toSurface().trl([0.5, 0.5, 0.5]).reverse()
 
     # A Cube
-    D = simple.cuboid().scale(3)
+    D = pf.simple.cuboid().scale(3)
 
     # Add some rendering attributes. These attributes will be used
     # when doing default drawing. The attributes will also be exported
@@ -110,16 +109,16 @@ def createGeometry():
     # some attribute afterward.
     T.attrib.alpha = 0.6
 
-    return List([S, T, C, D])
+    return pf.List([S, T, C, D])
 
 
 def run():
     pg.reset()
     pg.clear()
     pg.smooth()
-    transparent()
-    bgcolor(white)
-    view('right')
+    pg.transparent()
+    pg.bgcolor(white)
+    pg.view('right')
 
     # Create some geometrical objects
     objects = createGeometry()
@@ -129,7 +128,7 @@ def run():
 
     # draw the objects
     pg.draw(objects)
-    zoomAll()
+    pg.zoomAll()
 
     # export to WebGL
     camera = pf.canvas.camera
@@ -142,7 +141,7 @@ def run():
                      title='Two spheres and a cone',
                      jsheader='// Created by pyFormex WebGL example',
                      cleanup=True)
-    if fn and ack("Show the model in your browser?"):
+    if fn and pg.ack("Show the model in your browser?"):
         showHtml(fn)
 
 

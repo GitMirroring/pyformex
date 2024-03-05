@@ -50,7 +50,7 @@ ncol = 4
 
 
 def run():
-    resetAll()
+    pg.resetAll()
     pg.flat()
     pg.clear()
     # Set default image filename

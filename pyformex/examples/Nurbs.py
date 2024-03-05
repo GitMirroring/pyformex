@@ -94,8 +94,8 @@ def run():
     pg.flat()
 
     pg.draw(C.coords)
-    drawNumbers(C.coords)
-    setDrawOptions({'bbox': None})
+    pg.drawNumbers(C.coords)
+    pg.setDrawOptions({'bbox': None})
 
     cmap = colormap() * 2
     n = min(len(C.coords), len(cmap))

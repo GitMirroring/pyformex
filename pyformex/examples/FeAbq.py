@@ -24,15 +24,16 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """FeAbq
 
 """
-
 _level = 'advanced'
 _topics = ['FEA']
 _techniques = ['persistence', 'dialog', 'color']
 
+# THESE ARE NEEDED if we use pf/pg during the loading phase (init code)
+import pyformex as pf
+import pyformex.gui.guicore as pg
 
 from pyformex.plugins.fe import FEModel
 from pyformex.plugins.properties import PropertyDB, ElemSection, Eset
@@ -74,14 +75,14 @@ def drawFEModel(M, nodes=True, elems=True, nodenrs=True, elemnrs=True):
         if nodes:
             pg.draw(M.coords)
         if nodenrs:
-            drawNumbers(M.coords)
+            pg.drawNumbers(M.coords)
     if elems or elemnrs:
-        meshes = [Mesh(M.coords, e, prop=i+1) for i, e in enumerate(M.elems)]
+        meshes = [pf.Mesh(M.coords, e, prop=i+1) for i, e in enumerate(M.elems)]
         if elems:
             pg.draw(meshes)
         if elemnrs:
-            [drawNumbers(i, color=red) for i in meshes]
-    zoomAll()
+            [pg.drawNumbers(i, color='red') for i in meshes]
+    pg.zoomAll()
 
 
 def run():
@@ -95,7 +96,7 @@ def run():
     pbc, pld = 1, 6  # Properties corresponding to boundary/loaded nodes
 
     _choices = ["A mixture of tri3 and quad4", "Only quad4", "Only quad8"]
-    ans = _choices.index(ask("What kind of elements do you want?", _choices))
+    ans = _choices.index(pg.ask("What kind of elements do you want?", _choices))
     if ans == 0:
         baseA = pf.Formex(base(3))
         baseB = pf.Formex(base(4))
@@ -129,7 +130,7 @@ def run():
 
     # Create the property database
     P = PropertyDB()
-    # In this simple example, we do not load a material/section database,
+    # In this pf.simple.example, we do not load a material/section database,
     # but define the data directly
     steel = {
         'name': 'steel',
@@ -195,7 +196,7 @@ def run():
     for p in P.getProp('n'):
         print(p)
 
-    while ack("Renumber nodes?"):
+    while pg.ack("Renumber nodes?"):
         # renumber the nodes randomly
         print([e.eltype  for e in M.elems])
         old, new = M.renumber()
@@ -203,7 +204,7 @@ def run():
         print([e for e in M.elems])
         print([e.eltype  for e in M.elems])
         drawFEModel(M)
-        if widgets.input_timeout > 0:
+        if pg.widgets.input_timeout > 0:
             break
 
     # Request default output plus output of S in elements of part B.
@@ -239,16 +240,16 @@ def run():
     #
     data = AbqData(M, prop=P, steps=[step1, step2], initial=['init'])
 
-    if ack('Export this model in ABAQUS input format?', default='No'):
-        fn = askFilename(filter='inp')
+    if pg.ack('Export this model in ABAQUS input format?', default='No'):
+        fn = pg.askFilename(filter='inp')
         if fn:
             data.write(jobname=fn, group_by_group=True)
 
 
 # Initialize
-smoothwire()
-lights(False)
-transparent()
+pg.smoothwire()
+pg.lights(False)
+pg.transparent()
 pg.clear()
 
 if __name__ == '__draw__':

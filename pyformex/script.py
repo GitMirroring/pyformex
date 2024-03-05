@@ -138,6 +138,21 @@ def busy(state=True):
         _busy(state)
 
 
+def scriptGlobals():
+    g = {
+        'np': np,
+        'pf': pf,
+    }
+    if pf.GUI:
+        g['pg'] = pg = pf.gui.guicore
+        g.update({
+            '_I': pg._I,
+            '_G': pg._G,
+            '_C': pg._C,
+            '_T': pg._T,
+        })
+    return g
+
 ########################### PLAYING SCRIPTS ##############################
 
 exitrequested = False
@@ -184,16 +199,14 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
     exitrequested = False
 
     # Get the globals
-    g = {
-        'np': np,
-        'pf': pf,
+    g = scriptGlobals()
+    g.update({
         '__name__': '__draw__' if pf.GUI else '__script__',
         '__file__': filename,
         '_argv_': argv,
-    }
+    })
     if pf.GUI:
         pf.GUI.startRun()
-        g['pg'] = pf.gui.guicore
 
     if encoding=='egg':
         import base64
@@ -359,15 +372,18 @@ def run_app(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
                 errmsg += ("\n\nYou may try executing the application "
                            "as a script,\n  or you can load the source "
                            "file in the editor.")
-                res = pg.ask(errmsg, choices=[
-                    'Run as script', 'Load in editor', "Don't bother"])
-                return res[0], fn
+                ans = pg.ask(errmsg, choices=[
+                    'Run as script', 'Load in editor', "Don't bother"])[0]
+                if ans == 'L':
+                    pg.editFile(fn)
+                elif ans == 'R':
+                    pf.GUI.setcurfile(fn)
+                    run_script(fn)
             else:
                 errmsg += "and I can not find the application source file."
                 pg.showError(errmsg)
         else:
             error(errmsg)
-        return None, None
 
     global scriptname
     if pf.debugon(pf.DEBUG.APPS):
@@ -378,12 +394,7 @@ def run_app(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
     print(f"Loading application {appname} with refresh={refresh}")
     app = apps.load(appname, refresh=refresh)
     if app is None:
-        ans, fn = _recover_failing_app_load()
-        if ans == 'L':
-            pg.editFile(fn)
-        elif ans == 'R':
-            pf.GUI.setcurfile(fn)
-            run_script(fn)
+        _recover_failing_app_load()
         return
     # app loaded: now execute
     if lock:
@@ -394,13 +405,11 @@ def run_app(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
         pf.GUI.apphistory.add(appname)
     pf.print(f"Running application '{appname}' from {app.__file__}",
         color='darkgreen')
+    g = scriptGlobals()
+    app.__dict__.update(g)
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Passing arguments: {argv}")
     app._argv_ = argv
-    app.np = np
-    app.pf = pf
-    app.pg = pf.gui.guicore
-    app._I, app._T, app._G, app._C = pf.gui.guicore._shortcuts
     try:
         with scripttimer:
             res = app.run()

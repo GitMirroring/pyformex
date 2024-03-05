@@ -104,7 +104,7 @@ def show(i, L, turtle_cmds, clear=True, text=True, color=0, lw=1.):
         FA = FB
         if text:
             TB = pg.drawText("Generation %d"%i, (40, 40))
-            undecorate(TA)
+            pg.undecorate(TA)
             TA = TB
 
 
@@ -114,7 +114,7 @@ def grow(rule='', clearing=True, text=True, ngen=-1,
     global FA, TA
     FA = None
     TA = None
-    viewport(0)
+    pg.viewport(0)
     pg.clear()
     if not rule in limas.keys():
         return
@@ -128,7 +128,7 @@ def grow(rule='', clearing=True, text=True, ngen=-1,
         g = ngen
 
     if viewports:
-        layout(g+1, ncols=(g+2)//2)
+        pg.layout(g+1, ncols=(g+2)//2)
 
     L = lima.Lima(a, r)
     # show the axiom
@@ -136,7 +136,7 @@ def grow(rule='', clearing=True, text=True, ngen=-1,
     # show g generations
     for i in range(g):
         if viewports:
-            viewport(i+1)
+            pg.viewport(i+1)
             pg.clear()
         L.grow()
         pg.linewidth((g-i)*1.0)
@@ -154,8 +154,8 @@ def setDefaultGenerations(fld):
 
 def run():
     pg.delay(1)
-    layout(1)
-    viewport(0)
+    pg.layout(1)
+    pg.viewport(0)
     pg.clear()
     pg.wireframe()
     pg.linewidth(2)

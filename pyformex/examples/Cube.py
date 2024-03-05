@@ -37,13 +37,15 @@ _level = 'normal'
 _topics = ['geometry', 'surface']
 _techniques = ['color', 'elements', 'reverse']
 
-#from pyformex.elements import Hex8
-#from pyformex import simple
+# We need to import everything because this module is imported by others
+import numpy as np
+import pyformex as pf
+import pyformex.gui as pg
 
 
 def cube_quad(color):
     """Create a cube with colored quad faces"""
-    cube = simple.Cube(2)
+    cube = pf.simple.Cube(2)
     if color == 'Single':
         color = 'red'
     elif color == 'Face':
@@ -56,7 +58,7 @@ def cube_quad(color):
 
 def cube_tri(color=None):
     """Create a cube with triangles."""
-    cube = simple.Cube(2).convert('tri3')
+    cube = pf.simple.Cube(2).convert('tri3')
     if color == 'Single':
         color = 'blue'
     elif color == 'Face':
@@ -75,7 +77,7 @@ def showCube(base, color):
         cube = cube_quad(color)
     pg.draw(cube, clear=True)
     pf.PF.update({f'Cube_{base}_{color}': cube})
-#    zoomAll()
+#    pg.zoomAll()
 
 
 def show():
@@ -90,7 +92,7 @@ def showAll():
     for base in baseshape:
         for color in colormode:
             showCube(base, color)
-            sleep(1)
+            pg.sleep(1)
 
 
 def timeout():
@@ -108,9 +110,9 @@ def run():
     pg.clear()
     pg.reset()
     pg.smooth()
-    view('iso')
+    pg.view('iso')
 
-    dialog = Dialog(caption=_name, store=_name+'_data', items=[
+    dialog = pg.Dialog(caption=_name, store=_name+'_data', items=[
         _I('Base', 'Quad', choices=baseshape),
         _I('Color', 'Full', choices=colormode),
     ], actions=[('Close', None), ('ShowAll', showAll), ('Show', show)])

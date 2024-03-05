@@ -463,7 +463,7 @@ class Canvas:
         if self.triade:
             self.removeTriade()
         if triade:
-            from pyformex.gui.draw import draw
+            import pyformex.gui.guicore as pg
             self.triade = None
             x, y, w, h = GL.glGetIntegerv(GL.GL_VIEWPORT)
             if pos[0] == 'l':
@@ -478,7 +478,7 @@ class Canvas:
                 y0 = y + h - siz
             else:
                 y0 = y + h // 2
-            A = draw(triade.scale(siz), rendertype=-2, single=True, size=siz, x=x0, y=y0)
+            A = pg.draw(triade.scale(siz), rendertype=-2, single=True, size=siz, x=x0, y=y0)
             self.triade = A
         elif self.triade:
             self.addAny(self.triade)

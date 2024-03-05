@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Elements
 
 This example is intended for testing the drawing functions for each of the
@@ -43,7 +42,7 @@ from pyformex import utils
 
 eltypes = ElementType.list()
 notype = '-----'
-colors = [black, blue, yellow, red]
+colors = ['black', 'blue', 'yellow', 'red']
 
 
 def nextEltype(eltype):
@@ -60,7 +59,7 @@ def nextEltype(eltype):
 
 def showElement(eltype, options):
     pg.clear()
-    M = Mesh(eltype=eltype)
+    M = pf.Mesh(eltype=eltype)
     msg = f"Element type: {eltype}"
 
     if options['Show report']:
@@ -69,10 +68,10 @@ def showElement(eltype, options):
     ndim = M.level()
 
     if ndim == 3:
-        view('iso')
+        pg.view('iso')
         #smoothwire()
     else:
-        view('front')
+        pg.view('front')
         #smoothwire()
 
     if options['Reverse']:
@@ -101,7 +100,7 @@ def showElement(eltype, options):
             ndiv = options['Subdivide_nonuni']
             #print(ndiv)
         ndiv = (ndiv,) * ndim
-        #draw(M, color=yellow)
+        #draw(M, color='yellow')
         M = M.subdivide(*ndiv, fuse=False)
         msg += f"\nSubdivided {ndiv}"
 
@@ -110,13 +109,13 @@ def showElement(eltype, options):
         M = M.convert(totype)
         msg += f"\nConverted to {totype}"
 
-    pg.drawText(msg, (10, pf.canvas.height()-20), size=18, color=black)
+    pg.drawText(msg, (10, pf.canvas.height()-20), size=18, color='black')
 
     M.setProp([5, 6])
 
     if options['Show nodes']:
         pg.draw(M.coords, marksize=8)
-        drawNumbers(M.coords, gravity='NE')
+        pg.drawNumbers(M.coords, gravity='NE')
         if M.level() == 1:
             brd = M.borderNodes()
             pg.draw(M.coords[brd], marksize=10)
@@ -129,8 +128,8 @@ def showElement(eltype, options):
     if options['Color setting'] == 'prop':
         pg.draw(M)
     else:
-        pg.draw(M, color=red, bkcolor=blue)
-    zoom(1.2)
+        pg.draw(M, color='red', bkcolor='blue')
+    pg.zoom(1.2)
 
 def showRes(res):
     eltype = res.pop('Element Type')
@@ -176,7 +175,7 @@ def change_eltype(item):
 
 def run():
     global dialog
-    dialog = Dialog(caption=_name, store=_data, items=[
+    dialog = pg.Dialog(caption=_name, store=_data, items=[
         _I('Element Type', choices=['All', ]+eltypes, func=change_eltype),
         _C('',[_I('Reverse', False, itemtype='bool'),]),
         _C('',[_I('Deform', False, itemtype='bool'),]),

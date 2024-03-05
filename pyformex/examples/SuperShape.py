@@ -97,7 +97,7 @@ def drawGrid():
     """Show the last created grid"""
     pg.clear()
     pg.wireframe()
-    view('front')
+    pg.view('front')
     pg.draw(B, color=grid_color)
 
 
@@ -162,7 +162,7 @@ def save():
     global savefile
     show()
     if savefile is None:
-        filename = askFilename(filter="Text files (*.txt)")
+        filename = pg.askFilename(filter="Text files (*.txt)")
         if filename:
             savefile = open(filename, 'a')
     if savefile:
@@ -182,7 +182,7 @@ def replay():
         savefile.close()
     else:
         filename = pf.cfg['datadir'] / 'supershape.txt'
-        filename = askFilename(filename, filter="Text files (*.txt)")
+        filename = pg.askFilename(filename, filter="Text files (*.txt)")
     if filename:
         savefile = open(filename, 'r')
         for line in savefile:
@@ -243,7 +243,7 @@ def createDialog():
     global dialog
 
     # Create the dialog
-    dialog = Dialog(
+    dialog = pg.Dialog(
         caption = 'SuperShape parameters',
         items = dialog_items,
         actions = dialog_actions,
@@ -257,14 +257,14 @@ def createDialog():
 
 def run():
     """Show the dialog"""
-    resetAll()
+    pg.resetAll()
     pg.clear()
     pg.smoothwire()
-    lights(True)
-    transparent(False)
+    pg.lights(True)
+    pg.transparent(False)
     createDialog()
     setView('eggview', (0., -30., 0.))
-    view('eggview')
+    pg.view('eggview')
     dialog.show(timeoutfunc=timeOut)
     pf.script.scriptLock(__file__)
 

@@ -66,8 +66,8 @@ def showPrincipal1(F):
 def run():
     pg.reset()
     pg.wireframe()
-    view('front')
-    setTriade()
+    pg.view('front')
+    pg.setTriade()
 
     nx, ny, nz = 2, 3, 4
     dx, dy, dz = 2, 3, 4

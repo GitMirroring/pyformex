@@ -56,14 +56,14 @@ def run():
     ewf = 8  # number of elements over half of the width of the flange
     er = 6  #number of elements in the circular segment
 
-    Body = simple.rectangle(etb, ehb, tw/2., h/2.-tf-r)
-    Flange1 =  simple.rectangle(er//2, etf-etb, tw/2.+r, tf-tw/2.).translate([0., h/2.-(tf-tw/2.), 0.])
-    Flange2 =  simple.rectangle(ewf, etf-etb, b/2.-r-tw/2., tf-tw/2.).translate([tw/2.+r, h/2.-(tf-tw/2.), 0.])
-    Flange3 =  simple.rectangle(ewf, etb, b/2.-r-tw/2., tw/2.).translate([tw/2.+r, h/2.-tf, 0.])
-    c1a = simple.line([0, h/2-tf-r, 0], [0, h/2-tf+tw/2, 0], er//2)
-    c1b = simple.line([0, h/2-tf+tw/2, 0], [tw/2+r, h/2-tf+tw/2, 0], er//2)
+    Body = pf.simple.rectangle(etb, ehb, tw/2., h/2.-tf-r)
+    Flange1 =  pf.simple.rectangle(er//2, etf-etb, tw/2.+r, tf-tw/2.).translate([0., h/2.-(tf-tw/2.), 0.])
+    Flange2 =  pf.simple.rectangle(ewf, etf-etb, b/2.-r-tw/2., tf-tw/2.).translate([tw/2.+r, h/2.-(tf-tw/2.), 0.])
+    Flange3 =  pf.simple.rectangle(ewf, etb, b/2.-r-tw/2., tw/2.).translate([tw/2.+r, h/2.-tf, 0.])
+    c1a = pf.simple.line([0, h/2-tf-r, 0], [0, h/2-tf+tw/2, 0], er//2)
+    c1b = pf.simple.line([0, h/2-tf+tw/2, 0], [tw/2+r, h/2-tf+tw/2, 0], er//2)
     c1 = c1a + c1b
-    c2 = simple.circle(90./er, 0., 90.).reflect(0).scale(r).translate([tw/2+r, h/2-tf-r, 0])
+    c2 = pf.simple.circle(90./er, 0., 90.).reflect(0).scale(r).translate([tw/2+r, h/2-tf-r, 0])
     Filled = c2.toMesh().connect(c1.toMesh(), etb).toFormex()
     Quarter = Body + Filled + Flange1 + Flange2 + Flange3
     Half = Quarter + Quarter.reflect(1).reverse()
@@ -75,7 +75,7 @@ def run():
     pg.draw(Section, name='Section', color='red')
     methods = ['Cancel', 'Sweep', 'Connect', 'Extrude', 'ExtrudeQuadratic', 'Revolve', 'RevolveLoop', 'All']
 
-    method = ask("Choose extrude method:", methods)
+    method = pg.ask("Choose extrude method:", methods)
     if method == 'All':
         methods = methods[1:-1]
     elif method != 'Cancel':
@@ -84,12 +84,12 @@ def run():
         return
 
     n = len(methods)
-    # layout(n,3)
+    # pg.layout(n,3)
     t = Timing(auto=True)
     for i, method in enumerate(methods):
         with t.newtag(f"Computing ({method})"):
             if method == 'Sweep':
-                path = simple.line([0, 0, 0], [0, 0, l], el).toCurve()
+                path = pf.simple.line([0, 0, 0], [0, 0, l], el).toCurve()
                 Beam = Section.sweep(path, normal=[0., 0., 1.], upvector=[0., 1., 0.])
 
             elif method == 'Connect':
@@ -109,7 +109,7 @@ def run():
             elif method == 'RevolveLoop':
                 Beam = Section.revolve(el, axis=1, angle=240., around=[-l, 0., 0.], loop=True)
 
-        # viewport(i)
+        # pg.viewport(i)
         # pg.smoothwire()
         with t.newtag("Drawing"):
             pg.clear()

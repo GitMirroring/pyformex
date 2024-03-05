@@ -43,7 +43,7 @@ def reflect_line(F, x1, x2):
     return F.reflect(norm, x1)
 
 def replicate(F, trl, n):
-    return List(F.trl(trl*i) for i in range(n))
+    return pf.List(F.trl(trl*i) for i in range(n))
 
 def pentagonMann():
     """Creates a single Mann pentagon
@@ -68,16 +68,16 @@ def pentagonMann():
 def tileMann(nrep):
     F = pentagonMann().setProp(1)
     pg.draw(F)
-    drawNumbers(F.coords)
+    pg.drawNumbers(F.coords)
     G = reflect_line(F, F.coords[4], F.coords[0]).setProp(2)
     pg.draw(G)
-    drawNumbers(G.coords)
+    pg.drawNumbers(G.coords)
     H = reflect_line(F, F.coords[1], F.coords[2]).setProp(3)
-    drawNumbers(H.coords)
+    pg.drawNumbers(H.coords)
     pg.draw(H)
     return
     trl = F.coords[1] - G.coords[3]
-    FGH = F+G+H # List([F, G, H])
+    FGH = F+G+H # pf.List([F, G, H])
     FGHr = FGH.rotate(180, around=0.5*(G.coords[1]+G.coords[2]))
     FGHr.prop[FGHr.prop==2] = 4
     cell = FGH+FGHr
@@ -98,12 +98,12 @@ def reset_canvas():
     pg.reset()
     pg.flat()
     pg.wireMode(0)
-    pg.pg.clear()
+    pg.clear()
     pf.canvas.settings.colormap = pf.colorArray(['black', 'blue', 'orange', 'yellow', 'cyan'])
 
 
 def run():
-    resetAll()
+    pg.resetAll()
     reset_canvas()
     tileMann(10)
 

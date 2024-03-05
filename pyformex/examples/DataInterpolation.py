@@ -91,22 +91,22 @@ def run():
     # extract the colors per element
     colors = nodata[M.elems]
     print("Color data: %s" % str(colors.shape))
-    layout(2)
+    pg.layout(2)
 
-    viewport(0)
+    pg.viewport(0)
     pg.clear()
     pg.smoothwire()
-    lights(False)
+    pg.lights(False)
     pg.draw(M, color=endata)
-    drawNumbers(M.coords)
+    pg.drawNumbers(M.coords)
     pg.drawText("Per element interpolation", (20, 20))
 
-    viewport(1)
+    pg.viewport(1)
     pg.clear()
     pg.smoothwire()
-    lights(False)
+    pg.lights(False)
     pg.draw(M, color=colors)
-    drawNumbers(M.coords)
+    pg.drawNumbers(M.coords)
     pg.drawText("Averaged nodal values", (20, 20))
 
 if __name__ == '__draw__':

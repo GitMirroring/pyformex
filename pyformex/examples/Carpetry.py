@@ -33,7 +33,6 @@ _level = 'normal'
 _topics = ['mesh', 'illustration', 'surface']
 _techniques = ['color', 'random', 'image', 'movie', 'extrude']
 
-_I = pg._I
 from pyformex.gui import image
 from pyformex.plugins import surface_menu
 
@@ -55,9 +54,9 @@ def run():
     pf.cfg['gui/autozoomfactor'] = 2.0
 
     pg.clear()
-    view('front')
+    pg.view('front')
     pg.smooth()
-    transparent()
+    pg.transparent()
     pg.linewidth(1)
 
     M = pf.Mesh(eltype='quad4').subdivide(nx,ny).scale([nx,ny,0.]).setProp(1)
@@ -83,7 +82,7 @@ def run():
             conversions.append(conv)
             M = M.convert(conv,fuse=False)
 
-        if M.eltype != Tri3:
+        if M.elName() != 'tri3':
             M = M.convert('tri3',fuse=False)
             conversions.append('tri3')
 
@@ -104,11 +103,11 @@ def run():
 
     pg.clear()
     pg.flat()
-    lights(True)
-    transparent(False)
+    pg.lights(True)
+    pg.transparent(False)
 
     if pf.interactive:
-        canvasSize(nx*200, ny*200)
+        pg.canvasSize(nx*200, ny*200)
         #canvasSize(720,576)
         print("running interactively")
         print(pf.Path.cwd())
@@ -128,7 +127,7 @@ def run():
 
         A = None
         for i in range(n):
-            with busyCursor():
+            with pg.busyCursor():
                 carpet(M)
             B = pf.canvas.actors[-1:]
             if A:
@@ -139,17 +138,17 @@ def run():
 
         if save:
             image.saveImage()  # turn off multisave mode
-            # files = utils.globFiles(image.multisave['filename'].glob())
+            # files = pf.utils.globFiles(image.multisave['filename'].glob())
             # image.createMovie(files, encoder='convert', delay=1, colors=256)
 
     else:
         import sys
         print(sys.argv)
         print(argv)
-        canvasSize(nx*200, ny*200)
+        pg.canvasSize(nx*200, ny*200)
         print("just saving image")
         from pyformex.gui import guimain
-        with busyCursor():
+        with pg.busyCursor():
             carpet(M)
         image.saveImage('testje2.png')
         #return(all=True)

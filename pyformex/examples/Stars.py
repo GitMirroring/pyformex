@@ -32,7 +32,6 @@ applied on the geometry and the stars are place with random position and
 orientation in a confined space. Finally, the stars are drawn with random
 RGB colors.
 """
-
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color', 'random']

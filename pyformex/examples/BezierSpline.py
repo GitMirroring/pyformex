@@ -36,9 +36,12 @@ _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['spline', 'dialog']
 
+import pyformex as pf
+pg = pf.gui.guicore
+_I = pg._I
 
 # Predefined set of points
-_pts = Coords([
+_pts = pf.Coords([
     [1., 0., 0.],
     [1., 1., 0.],
     [0., 1., 0.],
@@ -55,7 +58,7 @@ npts = 5
 
 def run():
     global npts  # makes this value persistent
-    resetAll()
+    pg.resetAll()
     pg.clear()
     pg.linewidth(2)
 
@@ -74,7 +77,7 @@ def run():
     collection = {}
     for closed in [False, True]:
         pg.draw(pts)
-        drawNumbers(pts)
+        pg.drawNumbers(pts)
         for d, c in zip(degrees, colors):
             print("Degree %s, %s" % (d, closed))
             B = pf.BezierSpline(pts, closed=closed, degree=d)
@@ -85,11 +88,11 @@ def run():
             ipts = B.pointsAt(t)
             pg.draw(ipts, color=c, marksize=10)
             idir = B.directionsAt(t)
-            drawVectors(ipts, 0.2*idir)
+            pg.drawVectors(ipts, 0.2*idir)
         # Translate the points to the right
         pts = pts.trl(0, 2.5)  # [:-1]
 
-    zoomAll()
+    pg.zoomAll()
     pf.PF.update(collection)
 
 

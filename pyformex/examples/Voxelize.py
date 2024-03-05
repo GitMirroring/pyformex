@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Voxelize
 
 This example illustrates the use of the gtsinside program to create a
@@ -49,7 +48,7 @@ def createSurface(surface, filename, grade, **kargs):
     if surface == 'file':
         S = TriSurface.read(filename).centered()
     elif surface == 'sphere':
-        S = simple.sphere(ndiv=grade)
+        S = pf.simple.sphere(ndiv=grade)
 
     pg.draw(S)
 
@@ -78,7 +77,7 @@ def saveGreyImage(a, f, flip=True):
       downward, use flip=False.
 
     """
-    a = at.checkArray(a, ndim=2, kind='u', allow='i').astype(np.uint8)
+    a = pf.at.checkArray(a, ndim=2, kind='u', allow='i').astype(np.uint8)
     array2image(a, f)
     # c = np.flipud(a)
     # c = np.dstack([c, c, c])
@@ -99,8 +98,8 @@ def saveScan(scandata, surface, filename, showimages=False, **kargs):
     if surface == 'sphere':
         name = 'sphere'
     else:
-        name = utils.projectName(filename)
-    fs = utils.NameSequence(name, '.png')
+        name = pf.utils.projectName(filename)
+    fs = pf.utils.NameSequence(name, '.png')
 
     if showimages:
         pg.clear()
@@ -116,10 +115,10 @@ def saveScan(scandata, surface, filename, showimages=False, **kargs):
 
 
 def run():
-    resetAll()
+    pg.resetAll()
     pg.clear()
     pg.smooth()
-    lights(True)
+    pg.lights(True)
 
     res = pg.askItems(caption=_name, store=_data, items=[
         _G('Model', [
@@ -141,7 +140,7 @@ def run():
     S = createSurface(**res)
     if S:
         nmax = res['resolution']
-        with busyCursor():
+        with pg.busyCursor():
             vox, P = S.voxelize(nmax, return_formex=True)
         scale = P.sizes() / np.array(vox.shape)
         origin = P.bbox()[0]
@@ -150,7 +149,7 @@ def run():
         print("Scale: %s" % scale)
         print("Origin: %s" % P.bbox()[0])
         pg.draw(P, marksize=5)
-        transparent()
+        pg.transparent()
         saveScan(vox, showimages=True, **res)
 
 

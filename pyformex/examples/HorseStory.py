@@ -93,7 +93,7 @@ def run():
         B = pg.draw(T, color=color)
         pg.undraw(A)
         A = B
-        sleep(0.5)
+        pg.sleep(0.5)
 
 if __name__ == '__draw__':
     run()

@@ -24,12 +24,10 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Clock
 
 Shows an analog clock running for a short time
 """
-
 _level = 'advanced'
 _topics = []
 _techniques = ['timer']
@@ -44,7 +42,7 @@ class AnalogClock():
     def __init__(self, lw=2, mm=0.75, hm=0.85, mh=0.7, hh=0.6, sh=0.9):
         """Create an analog clock."""
         self.linewidth = lw
-        self.circle = simple.circle()
+        self.circle = pf.simple.circle()
         radius = pf.Formex('l:2')
         self.mainmark = radius.subdivide([mm, 1.0])
         self.hourmark = radius.subdivide([hm, 1.0])
@@ -58,14 +56,12 @@ class AnalogClock():
         self.timer = None
         self.actor = None
 
-
-    def pg.draw(self):
+    def draw(self):
         """Draw the clock (without hands)"""
         pg.draw(self.circle, color='black', linewidth=self.linewidth)
         pg.draw(self.mainmark.rosette(4, 90), color='black', linewidth=self.linewidth)
         pg.draw(self.hourmark.rot(30).rosette(2, 30).rosette(4, 90),
              color='black', linewidth=0.5*self.linewidth)
-
 
     def drawTime(self, hrs, min, sec=None):
         """Draw the clock's hands showing the specified time.
@@ -84,28 +80,24 @@ class AnalogClock():
         pg.undraw(self.actor)
         self.actor = self.hands
 
-
     def drawNow(self):
         """Draw the hands showing the current time."""
         now = datetime.now()
         self.drawTime(now.hour, now.minute, now.second)
         pf.script.breakpt("The clock has been stopped!")
 
-
     def run(self, granularity=1, runtime=100):
         """Run the clock for runtime seconds, updating every granularity."""
         if granularity > 0.0:
-            self.timer = Timer(granularity, self.drawNow, repeat=True)
+            self.timer = pg.Timer(granularity, self.drawNow, repeat=True)
         if runtime > 0.0:
-            self.timeout = Timer(runtime, self.stop)
-
+            self.timeout = pg.Timer(runtime, self.stop)
 
     def stop(self):
         """Stop a running clock."""
         print("STOP")
         if self.timer:
             self.timer.stop()
-
 
 
 class DigitalClock():
@@ -154,6 +146,7 @@ class DigitalClock():
 
 
 def run():
+    print(__name__, pf, pg, pg._I)
     pg.reset()
     res = pg.askItems(items=[
         _I('Clock type', choices=['Analog', 'Digital'], itemtype='radio'),
@@ -165,12 +158,13 @@ def run():
         else:
             C = DigitalClock()
         C.draw()
-        setDrawOptions({'bbox': None, 'view': None})
+        pg.setDrawOptions({'bbox': None, 'view': None})
         C.drawNow()
         C.run()
-        sleep(res['runtime'])
+        pg.sleep(res['runtime'])
         C.stop()
 
 if __name__ == '__draw__':
     run()
+
 # End

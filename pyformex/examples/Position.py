@@ -24,18 +24,14 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Position
 
 Position an object A thus that its three points X are aligned with the
 three points X of object B.
 """
-
-
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['position']
-
 
 def drawObjectWithName(obj, name):
     """Draw an object and show its name at the center"""
@@ -45,7 +41,7 @@ def drawObjectWithName(obj, name):
 def drawPointsNumbered(pts, color, prefix):
     """Draw a set of points with their number"""
     pg.draw(pts, color=color, ontop=True, nolight=True)
-    drawNumbers(Coords(pts), prefix=prefix)
+    pg.drawNumbers(Coords(pts), prefix=prefix)
 
 
 def run():
@@ -68,14 +64,14 @@ def run():
     Y = B[3, [1, 2, 0]]
     Y[2] = Y[0].trl([0., 1., 1.])
     drawPointsNumbered(Y, green, 'Y')
-    zoomAll()
+    pg.zoomAll()
 
     pg.pause()
 
     # Reposition A so that X are aligned with Y
     C = A.position(X, Y)
-    pg.draw(C, color=blue)
-    zoomAll()
+    pg.draw(C, color='blue')
+    pg.zoomAll()
 
 if __name__ == '__draw__':
     run()

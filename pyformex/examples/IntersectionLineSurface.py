@@ -30,7 +30,6 @@ Find the intersection points of a set lines with a TriSurface.
 This example teaches how to recognize the intersection points
 with a specific line.
 """
-
 _level = 'normal'
 _topics = ['surface']
 _techniques = ['intersection']
@@ -42,7 +41,7 @@ from pyformex.simple import sphere, regularGrid
 def run():
 
     pg.clear()
-    transparent()
+    pg.transparent()
 
     nquad = 1
     nsphere = 5
@@ -51,7 +50,7 @@ def run():
 
     #Creating the points to define the intersecting lines
     R = regularGrid([0., 0., 0.], [0., 1., 1.], [1, nquad, nquad])
-    L0 = Coords(R.reshape(-1, 3)).trl([-2., -1./2, -1./2]).fuse()[0]
+    L0 = pf.Coords(R.reshape(-1, 3)).trl([-2., -1./2, -1./2]).fuse()[0]
     L1 = L0.trl([4., 0., 0.])
 
     P, X = S.intersectionWithLines(L0, L1, method='line',  atol=1e-5)
@@ -61,7 +60,7 @@ def run():
     id_intersected_line = X[:, 1]
     id_hit_triangle = X[:, 2]
 
-    hitsxline = at.inverseIndex(id_intersected_line.reshape(-1, 1))
+    hitsxline = pf.at.inverseIndex(id_intersected_line.reshape(-1, 1))
     Nhitsxline = (hitsxline>-1).sum(axis=1)
 
     ptsok = id_pts[hitsxline[np.where(hitsxline>-1)]]

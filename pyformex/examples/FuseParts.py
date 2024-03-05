@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """FuseParts
 
 This example demonstrates the use of the Mesh.fuse and Coords.adjust methods
@@ -37,28 +36,23 @@ to fuse a Mesh by parts and adjust the nonfused nodes.
 - Finally the Coords.adjust operation is used to give the nodes on the
   part boundaries identical coordinates.
 """
-
-
 _level = 'normal'
 _topics = ['mesh']
 _techniques = ['fuse']
-
-from pyformex import arraytools as at
-
 
 def run():
     pg.clear()
     # create 9 elements with a gap
     M = pf.Formex('4:1234').toMesh().scale(0.9)
-    M = Mesh.concatenate([M.trl([i*1., j*1., 0.]) for i in range(3) for j in range(3)], fuse=False)
+    M = pf.Mesh.concatenate([M.trl([i*1., j*1., 0.]) for i in range(3) for j in range(3)], fuse=False)
     M.setProp([1, 2, 3])
     print(M.coords)
     print(M.elems)
     pg.draw(M)
-    drawNumbers(M)
+    pg.drawNumbers(M)
     pg.draw(M.coords)
-    drawNumbers(M.coords)
-    sleep(1)
+    pg.drawNumbers(M.coords)
+    pg.sleep(1)
 
     # fuse by parts
     M = M.trl([3.5, 0.0, 0.])
@@ -67,8 +61,8 @@ def run():
     print(M.elems)
     pg.draw(M)
     pg.draw(M.coords)
-    drawNumbers(M.coords)
-    sleep(1)
+    pg.drawNumbers(M.coords)
+    pg.sleep(1)
 
     # fuse between parts, but only in the right halve
     M = M.trl([3.5, 0.0, 0.])
@@ -80,12 +74,12 @@ def run():
     print(M.elems)
     pg.draw(M)
     pg.draw(M.coords)
-    drawNumbers(M.coords)
-    sleep(1)
+    pg.drawNumbers(M.coords)
+    pg.sleep(1)
 
     # adjust remaining nodes to close gaps, unfused
     M = M.trl([3.5, 0., 0.])
-    drawNumbers(M.coords)
+    pg.drawNumbers(M.coords)
     M.coords = M.coords.adjust(atol=0.2)
     print(M.coords)
     print(M.elems)
@@ -95,9 +89,9 @@ def run():
 
 if __name__ == '__draw__':
     pg.clear()
-    resetAll()
+    pg.resetAll()
     pg.smoothwire()
-    lights(True)
+    pg.lights(True)
     run()
 
 

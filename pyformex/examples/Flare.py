@@ -24,11 +24,9 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""Torus
+"""Flare
 
 """
-
-
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color', 'dialog', 'transform', 'function']
@@ -83,7 +81,7 @@ def run():
 
     # Draw the structure
     pg.clear()
-    view('iso')
+    pg.view('iso')
     pg.draw(F, colormap=[color0, color1])
 
 if __name__ == '__draw__':

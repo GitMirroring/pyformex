@@ -41,29 +41,29 @@ def createLine(nseg, turns):
     return PolyLine(simple.grid1(nseg+1).scale(turns*2*np.pi/nseg))
 
 def createSpiral(nseg=100, turns=1., phi=30., alpha=70., c=0.):
-    X = simple.grid1(nseg+1).scale(turns*2*np.pi/nseg)
-    a = at.tand(phi)
-    b = at.tand(phi) / at.tand(alpha)
+    X = pf.simple.grid1(nseg+1).scale(turns*2*np.pi/nseg)
+    a = pf.tand(phi)
+    b = pf.tand(phi) / ph.at.tand(alpha)
     zf = lambda x: c * np.exp(b*x)
     rf = lambda x: a * np.exp(b*x)
-    Y = X.spiral((1,0,2), rfunc=rf, zfunc=zf, angle_spec=at.RAD)
-    return PolyLine(Y)
+    Y = X.spiral((1,0,2), rfunc=rf, zfunc=zf, angle_spec=pf.RAD)
+    return pf.PolyLine(Y)
 
 def run():
     pg.linewidth(2)
     pg.clear()
     pg.flat()
-    view('front')
+    pg.view('front')
     turns = 1.   # Number of turns of the spiral
     nseg = 36    # number of segments over one turn
     L = createLine(nseg, turns)
     S = createSpiral(nseg, turns)
-    pg.draw(L.coords, color=blue)
-    drawNumbers(L.coords, color=blue, gravity='se')
-    pg.draw(S, color=red)
-    pg.draw(S.coords, color=red)
-    drawNumbers(S.coords, color=red, gravity='ne')
-    zoomAll()
+    pg.draw(L.coords, color='blue')
+    pg.drawNumbers(L.coords, color='blue', gravity='se')
+    pg.draw(S, color='red')
+    pg.draw(S.coords, color='red')
+    pg.drawNumbers(S.coords, color='red', gravity='ne')
+    pg.zoomAll()
 
 if __name__ == '__draw__':
     run()

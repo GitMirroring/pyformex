@@ -24,12 +24,10 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """ColorScale
 
 Example showing the use of the 'colorscale' plugin.
 """
-
 _level = 'normal'
 _topics = ['FEA']
 _techniques = ['dialog', 'color']
@@ -96,7 +94,7 @@ def show():
     if not dialog.validate():
         return
     pg.clear()
-    lights(False)
+    pg.lights(False)
     pf.PF['_ColorScale_data_'] = dialog.results
 
     res = dialog.results
@@ -129,7 +127,7 @@ def drawColorScale(palet, minval, maxval, medval, maxexp, minexp, ncolors, dec, 
     """Draw a color scale with the specified parameters"""
     CS = ColorScale(palet, minval, maxval, midval=medval, exp=maxexp, exp2=minexp)
     CLA = ColorLegend(CS, ncolors, x, y, w, h, ngrid=ngrid, linewidth=linewidth, nlabel=nlabel, size=textsize, dec=dec, scale=scale, lefttext=lefttext, textcolor=textcolor)
-    drawActor(CLA)
+    pg.drawActor(CLA)
 
 
 def close():
@@ -168,7 +166,7 @@ def run():
     pg.clear()
 
     # Create the modeless dialog widget
-    dialog = Dialog(input_data, enablers=input_enablers, caption='ColorScale Dialog', actions = [('Close', close), ('Show', show)], default='Show')
+    dialog = pg.Dialog(input_data, enablers=input_enablers, caption='ColorScale Dialog', actions = [('Close', close), ('Show', show)], default='Show')
 
     # Update its data from stored values
     if '_ColorScale_data_' in pf.PF:

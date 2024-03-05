@@ -39,18 +39,18 @@ from pyformex.plugins.imagearray import image2array
 def run():
 
     pg.clear()
-    perspective(True)
-    bgcolor('white')
+    pg.perspective(True)
+    pg.bgcolor('white')
     pg.flat()
-    view('-zy')
+    pg.view('-zy')
 
     pg.delay(2)
     F = cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered().toSurface()
     F = F.close(method='planar').fuse().compact().fixNormals('internal')
-    pg.draw(F, color=red)
+    pg.draw(F, color='red')
     #create the geometry
     G = F.rotate(57., 0).rotate(12., 1).trl([1., 0., 2.])
-    pg.draw(G, color=green)
+    pg.draw(G, color='green')
     I = F.boolean(G, '-')
     p = I.partitionByAngle(35)
     I.setProp(p+1)
@@ -68,10 +68,10 @@ def run():
     pf.canvas.update()
 
     # Get the canvas as rgb array
-    perspective(False)
+    pg.perspective(False)
     img = pf.canvas.rgb()
     npixels = img.shape[0] * img.shape[1]
-    uniq, ind = at.uniqueRowsIndex(img.reshape(-1, 3))
+    uniq, ind = pf.at.uniqueRowsIndex(img.reshape(-1, 3))
     pal = img.reshape(-1, 3)[uniq]
     cnt = np.bincount(ind)
     for col, npx in zip(pal, cnt):
@@ -81,4 +81,4 @@ def run():
 
 if __name__ == '__draw__':
     run()
-    perspective(True)
+    pg.perspective(True)

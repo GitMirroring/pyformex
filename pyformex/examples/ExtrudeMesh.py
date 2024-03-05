@@ -56,10 +56,10 @@ def run():
     central = nx//2 + ny//2 * nx + nz//2 * ny * nx
 
     pg.smoothwire()
-    view('iso')
+    pg.view('iso')
     pg.delay(0)
 
-    a = pf.Formex([0., 0., 0.]).toMesh()   # a point at the origin
+    a = pf.Formex([0., 0., 0.]).toMesh()   # a point pf.at.the origin
     print(a.elName())
     pg.draw(a, color='black')
 
@@ -93,9 +93,9 @@ def run():
     if noise:
         e = d.addNoise(noise)
         pg.draw(e.coords, wait=False, clear=True)
-        pg.draw(e, color=cyan)
+        pg.draw(e, color='cyan')
 
-    drawNumbers(d)
+    pg.drawNumbers(d)
     print("central = %s" % central)
     d.setProp(7)
     d.prop[central] = 0

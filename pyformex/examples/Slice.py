@@ -62,8 +62,8 @@ def askSlices(bb):
 def run():
     pg.reset()
     pg.smooth()
-    lights(True)
-    transparent(False)
+    pg.lights(True)
+    pg.transparent(False)
     setView('horse', [20, 20, 0])
     S = TriSurface.read(pf.cfg['datadir'] / 'horse.off')
     bb = S.bbox()
@@ -82,7 +82,7 @@ def run():
 
     F = S.toFormex()
     G = []
-    setDrawOptions({'bbox': None})
+    pg.setDrawOptions({'bbox': None})
 
     pg.clear()
     A = None
@@ -101,9 +101,9 @@ def run():
     y = pf.canvas.height() - 40
     T = pg.drawText("No animals got hurt during the making of this movie!", (x, y), size=18, gravity='C')
     for i in range(8):
-        sleep(0.3)
-        undecorate(T)
-        sleep(0.3)
+        pg.sleep(0.3)
+        pg.undecorate(T)
+        pg.sleep(0.3)
         decorate(T)
 
 if __name__ == '__draw__':

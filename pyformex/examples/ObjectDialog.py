@@ -51,9 +51,9 @@ def run():
     pg.reset()
     pg.clear()
     pg.smooth()
-    transparent()
-    bgcolor(white)
-    view('right')
+    pg.transparent()
+    pg.bgcolor(white)
+    pg.view('right')
 
     # Create some geometrical objects
     objects = createGeometry()
@@ -63,7 +63,7 @@ def run():
 
     # draw the objects
     drawn_objects = pg.draw(objects)
-    zoomAll()
+    pg.zoomAll()
 
     # create an object dialog
     dialog = objectDialog(drawn_objects)

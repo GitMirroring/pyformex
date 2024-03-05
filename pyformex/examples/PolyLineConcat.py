@@ -39,22 +39,19 @@ Example showing the use of the PolyLine concatenate method.
    parameter. Notice how the concatenation has selected the closest point
    for the concatenation. (Last row)
 """
-
-
 _level = 'beginner'
 _topics = ['geometry', 'curve']
 _techniques = ['polyline', 'concatenate']
 
-
 def run():
-    resetAll()
+    pg.resetAll()
     pg.clear()
 
     # 1.
     # Create a PolyLine
     C = pf.Formex('l:15').toCurve()
     # Create a list of three polylines with x-offset
-    CL = List([C.trl(0, i*3.) for i in range(3)])
+    CL = pf.List([C.trl(0, i*3.) for i in range(3)])
     pg.draw(CL)
 
     # 2.

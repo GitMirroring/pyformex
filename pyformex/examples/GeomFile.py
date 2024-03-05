@@ -40,31 +40,31 @@ def run():
     colormode = [None, 'Single', 'Face', 'Full']
     n = len(colormode)
     obj = {}
-    layout(2*n, 4)
+    pg.layout(2*n, 4)
     for vp, color in enumerate(colormode):
-        viewport(vp)
+        pg.viewport(vp)
         pg.clear()
         pg.reset()
         pg.smooth()
-        view('iso')
+        pg.view('iso')
         obj[str(color)] = o = cube_quad(color)
         pg.draw(o)
 
-    if checkWorkdir():
+    if pg.checkWorkdir():
         indir = pf.cfg['workdir']
     else:
-        tmpdir = utils.TempDir()
+        tmpdir = pf.utils.TempDir()
         indir = tmpdir.path
 
-    filewrite.writePGF(indir / 'test.pgf', obj)
+    pf.writeGeometry(indir / 'test.pgf', obj)
 
-    oobj = readGeometry(indir / 'test.pgf')
+    oobj = pf.readGeometry(indir / 'test.pgf')
     for vp, color in enumerate(colormode[:4]):
-        viewport(vp+n)
+        pg.viewport(vp+n)
         pg.clear()
         pg.reset()
         pg.smooth()
-        view('iso')
+        pg.view('iso')
         pg.draw(oobj[str(color)])
 
 

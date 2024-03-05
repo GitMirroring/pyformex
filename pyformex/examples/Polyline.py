@@ -44,10 +44,10 @@ def drawCurve(dset, closed, nseg, chordal, method, coarsen, tol, maxlen, refine,
         nseg = None
 
     PL = S.approx(nseg=nseg, chordal=chordal, equidistant=method=='equidistant')
-    pg.draw(PL, color=red)
-    pg.draw(PL.pointsOn(), color=black)
+    pg.draw(PL, color='red')
+    pg.draw(PL.pointsOn(), color='black')
     if numbers:
-        drawNumbers(PL.pointsOn(), color=black)
+        pg.drawNumbers(PL.pointsOn(), color='black')
 
     if coarsen:
         PC = PL.coarsen(tol, maxlen)
@@ -56,24 +56,24 @@ def drawCurve(dset, closed, nseg, chordal, method, coarsen, tol, maxlen, refine,
             print(PC)
             PC = PC.refine(maxlen)
             print(PC)
-        pg.draw(PC, color=blue)
-        pg.draw(PC.pointsOn(), color=blue, marksize=10)
+        pg.draw(PC, color='blue')
+        pg.draw(PC.pointsOn(), color='blue', marksize=10)
 
 
 dataset = [
-    Coords([[1., 0., 0.], [0., 1., 0.], [-1., 0., 0.],  [0., -1., 0.]]),
-    Coords([[6., 7., 12.], [9., 5., 6.], [11., -2., 6.],  [9.,  -4., 14.]]),
-    Coords([[-5., -10., -4.], [-3., -5., 2.], [-4., 0., -4.], [-4.,  5, 4.],
+    pf.Coords([[1., 0., 0.], [0., 1., 0.], [-1., 0., 0.],  [0., -1., 0.]]),
+    pf.Coords([[6., 7., 12.], [9., 5., 6.], [11., -2., 6.],  [9.,  -4., 14.]]),
+    pf.Coords([[-5., -10., -4.], [-3., -5., 2.], [-4., 0., -4.], [-4.,  5, 4.],
             [6., 3., -1.], [6., -9., -1.]]),
-    Coords([[-1., 7., -14.], [-4., 7., -8.], [-7., 5., -14.], [-8., 2., -14.],
+    pf.Coords([[-1., 7., -14.], [-4., 7., -8.], [-7., 5., -14.], [-8., 2., -14.],
             [-7.,  0, -6.], [-5., -3., -11.], [-7., -4., -11.]]),
-    Coords([[-1., 1., -4.], [1., 1., 2.], [2.6, 2., -4.], [2.9,  3.5, 4.],
+    pf.Coords([[-1., 1., -4.], [1., 1., 2.], [2.6, 2., -4.], [2.9,  3.5, 4.],
             [2., 4., -1.], [1., 3., 1.], [0., 0., 0.], [0., -3., 0.],
             [2., -1.5, -2.], [1.5, -1.5, 2.], [0., -8., 0.], [-1., -8., -1.],
             [3., -3., 1.]]),
-    Coords([[0., 1., 0.], [0., 0.1, 0.], [0.1, 0., 0.],  [1., 0., 0.]]),
-    Coords([[0., 1., 0.], [0., 0., 0.], [0., 0., 0.], [1., 0., 0.]]),
-    Coords([[0., 0., 0.], [1., 0., 0.], [1., 1., 1.], [0., 1., 0.]]).scale(3),
+    pf.Coords([[0., 1., 0.], [0., 0.1, 0.], [0.1, 0., 0.],  [1., 0., 0.]]),
+    pf.Coords([[0., 1., 0.], [0., 0., 0.], [0., 0., 0.], [1., 0., 0.]]),
+    pf.Coords([[0., 0., 0.], [1., 0., 0.], [1., 1., 1.], [0., 1., 0.]]).scale(3),
     ]
 
 _items = [
@@ -134,9 +134,9 @@ def show():
     pf.PF.update({'_Curves_data_': res})
     if Clear:
         pg.clear()
-    setDrawOptions({'bbox': 'auto'})
+    pg.setDrawOptions({'bbox': 'auto'})
     drawCurve(int(DataSet), Closed, Nseg, Chordal, Method, Coarsen, Tol, Maxlen, Refine, ShowNumbers)
-    setDrawOptions({'bbox': None})
+    pg.setDrawOptions({'bbox': None})
 
 
 def timeOut():
@@ -148,7 +148,7 @@ def timeOut():
 
 def run():
     global dialog
-    dialog = Dialog(
+    dialog = pg.Dialog(
         items=_items,
         enablers=_enablers,
         caption='Curve parameters',

@@ -33,7 +33,6 @@ _level = 'normal'
 _topics = ['geometry', 'surface', 'domes']
 _techniques = ['dialog', 'color', 'boolean']
 
-
 _name = 'Manantiales'
 pg.clear()
 view('front')
@@ -117,7 +116,7 @@ def do_manant(narcs, radius, ypowr, celev, relev, nmod, mmod):
     # Close dome and base
     F = projectOnXY(G)
     wall = pf.formex.connect([F, F, G], bias=[0, 1, 1])+connect([F, G, G], bias=[0, 1, 0])
-    pg.draw(wall, color=yellow, bkcolor=black)
+    pg.draw(wall, color='yellow', bkcolor=black)
 
     # Create a closed surface
     S = TriSurface(dome+base+wall)

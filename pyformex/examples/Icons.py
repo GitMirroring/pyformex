@@ -40,70 +40,70 @@ from pyformex.simple import rectangle
 from pyformex.examples.Cube import cube_quad
 
 def icon_smooth():
-    view('iso')
+    pg.view('iso')
     F = cube_quad(color='Face')
     pg.draw(F)
     pg.smooth()
-    zoom(0.8)
+    pg.zoom(0.8)
 
 
 def icon_wirenone():
-    view('front')
+    pg.view('front')
     F = rectangle(2, 2)
-    pg.draw(F, color=red)
+    pg.draw(F, color='red')
     pg.smooth()
-    zoomAll()
+    pg.zoomAll()
     zoomIn()
     zoomIn()
 
 
 def icon_wireborder():
-    view('front')
+    pg.view('front')
     F = rectangle(2, 2)
-    pg.draw(F, color=red)
+    pg.draw(F, color='red')
     B = F.toMesh().getBorderMesh()
-    pg.draw(B, color=black, linewidth=2, ontop=True, opak=True, nolight=True)
+    pg.draw(B, color='black', linewidth=2, ontop=True, opak=True, nolight=True)
     pg.smooth()
-    zoomAll()
+    pg.zoomAll()
     zoomIn()
     zoomIn()
 
 
 def icon_wirefeature():
     global B
-    view('front')
+    pg.view('front')
     F = rectangle(2, 2)
-    pg.draw(F, color=red)
+    pg.draw(F, color='red')
     B = F.toMesh().getBorderMesh(compact=False)
-    B1 = Mesh(B.coords, [[4, 5]], eltype=B.eltype)
+    B1 = pf.Mesh(B.coords, [[4, 5]], eltype=B.eltype)
     B = Mesh.concatenate([B, B1])
-    pg.draw(B, color=black, linewidth=2, ontop=True, opak=True, nolight=True)
+    pg.draw(B, color='black', linewidth=2, ontop=True, opak=True, nolight=True)
     pg.smooth()
-    zoomAll()
+    pg.zoomAll()
     zoomIn()
     zoomIn()
 
 
 def icon_wireall():
-    view('front')
+    pg.view('front')
     F = rectangle(2, 2)
-    pg.draw(F, color=red, linewidth=2)
+    pg.draw(F, color='red', linewidth=2)
     pg.smoothwire()
-    zoomAll()
+    pg.zoomAll()
     zoomIn()
     zoomIn()
 
 
 def icon_clock():
     from pyformex.examples.Clock import AnalogClock
-    view('front')
+    pg.view('front')
     F = AnalogClock()
     F.draw()
     F.drawTime(11, 55)
 
 
 def icon_run():
-    view('front')
+    pg.view('front')
     F = pf.Formex('3:016045').trl([-0.3, 0., 0.])
     pg.draw(F)
 
@@ -121,20 +121,20 @@ def icon_rerun():
     E = C.rotate(180)
     F = D.rotate(180)
     pg.draw([E, F])
-    zoomAll()
+    pg.zoomAll()
 
 
 def icon_reset():
     T = pf.Formex([[(0, 0), (-3, 0), (-3, 3)]])
     pg.draw(T, color='steelblue')
-    x = Coords([(-2, 2), (-1, 3), (3, 3), (3, 0)])
+    x = pf.Coords([(-2, 2), (-1, 3), (3, 3), (3, 0)])
     pg.draw(x)
     P = BezierSpline(control=x)
-    x = Coords([(3, 0), (3, -1), (3, -2), (1, -3)])
+    x = pf.Coords([(3, 0), (3, -1), (3, -2), (1, -3)])
     pg.draw(x)
     P1 = BezierSpline(control=x)
     pg.draw([P, P1], color='indianred')
-    zoomAll()
+    pg.zoomAll()
 
 
 def icon_script():
@@ -148,9 +148,9 @@ def icon_script():
         fontname = res['fontname']
         curve = FontForge.charCurve(fontname, 'S')
         curve = curve.scale(2.5/curve.sizes()[1]).centered()
-        FontForge.drawCurve(curve, color=red, fill=True, with_border=False, with_points=False)
+        FontForge.drawCurve(curve, color='red', fill=True, with_border=False, with_points=False)
         print(curve.bbox())
-    zoomAll()
+    pg.zoomAll()
 
 
 def available_icons():
@@ -164,9 +164,9 @@ def available_icons():
 
 def run():
 
-    resetAll()
+    pg.resetAll()
     pg.flat()
-    bgcolor('white')  # Make sure we have a one color background
+    pg.bgcolor('white')  # Make sure we have a one color background
 
 
     res = pg.askItems([

@@ -41,7 +41,7 @@ def run():
     # Create a grid of 10x3 points
     X = pf.Formex([0,0,0]).replic2(10,3).coords.reshape(-1,3)
     pg.draw(X)
-    drawNumbers(X)
+    pg.drawNumbers(X)
     # Create Polygons
     PS = Polygons(X, [
         [2, 3, 13, 12],

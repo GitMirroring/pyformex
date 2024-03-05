@@ -28,7 +28,6 @@
 
 This example demonstrates the use of RGBA color model in drawing
 operations.
-
 """
 _level = 'normal'
 _topics = ['drawing']
@@ -38,7 +37,7 @@ _techniques = ['color', 'rgba', 'transparency']
 def run():
     pg.reset()
     pg.clear()
-    transparent(False)
+    pg.transparent(False)
     pg.flat()
     nx, ny = 1, 1
     F = pf.Formex('4:0123').replicm((nx, ny)).centered()
@@ -70,7 +69,7 @@ range horizontally over the square from fully transparent to opaque.
 
 To see the effect, click the 'OK' button.
 """, caption='Example info')
-    transparent(True)
+    pg.transparent(True)
 
 if __name__ == '__draw__':
     run()

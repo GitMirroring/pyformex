@@ -95,6 +95,6 @@ def run():
 
 
 if __name__ == '__draw__':
-    view('front')
+    pg.view('front')
     run()
 # End

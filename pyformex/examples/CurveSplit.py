@@ -35,7 +35,7 @@ _techniques = ['widgets', 'persistence', 'import', 'spline', 'frenet']
 
 def run():
 
-    pg.pg.clear()
+    pg.clear()
 
     X = pf.pattern('0214412214')
     print(X)

@@ -183,7 +183,7 @@ point_patterns = [
     'ABCDABCD',
     ]
 
-point_ids = utils.hsorted(point_set.keys()) + point_patterns
+point_ids = pf.utils.hsorted(point_set.keys()) + point_patterns
 
 def interpolationCurve(Q, p, D, D0, D1, strat):
     print(f"END TANGENTS: {D0} {D1}")
@@ -222,7 +222,7 @@ def interpolationCurve(Q, p, D, D0, D1, strat):
 
 def drawPoints(Q):
     pg.draw(Q, marksize=10, bbox='auto', view='front')
-    drawNumbers(Q, prefix='Q', gravity='ne')
+    pg.drawNumbers(Q, prefix='Q', gravity='ne')
 
 def drawNurbs(N, color, show_control):
     print(N)
@@ -230,8 +230,8 @@ def drawNurbs(N, color, show_control):
     if show_control:
         P = N.coords
         pg.draw(PolyLine(P))
-        drawNumbers(P, gravity='se')
-    zoomAll()
+        pg.drawNumbers(P, gravity='se')
+    pg.zoomAll()
 
 
 color = 1
@@ -247,7 +247,7 @@ def doit(points, degree, tangents, endtangents, t0, t1, strategy, tmult,
         color += 1
 
     print("Selected point set: %s" % points)
-    Q = Coords(point_set.get(points, points))
+    Q = pf.Coords(point_set.get(points, points))
     degree = int(degree)
     if len(Q) <= degree:
         print(f"Skipping point set: {points}: not enough points ({len(Q)}) "
@@ -265,8 +265,8 @@ def doit(points, degree, tangents, endtangents, t0, t1, strategy, tmult,
     else:
         D = None
     if endtangents or strategy == 'classic':
-        D0 = at.checkArray(t0, (3,), 'f') * tmult
-        D1 = at.checkArray(t1, (3,), 'f') * tmult
+        D0 = pf.at.checkArray(t0, (3,), 'f') * tmult
+        D1 = pf.at.checkArray(t1, (3,), 'f') * tmult
     else:
         D0 = D1 = None
     print(f"Strategy: {strategy}")
@@ -301,7 +301,7 @@ def showAllPoints():
         for points in point_ids:
             res['points'] = points
             doit(**res)
-            sleep(1)
+            pg.sleep(1)
 
 def showAllStrats():
     global color
@@ -318,7 +318,7 @@ def showAllStrats():
             res['strategy'] = strategy
             res['degree'] = degree
             doit(**res)
-            sleep(1)
+            pg.sleep(1)
 
 
 def timeOut():
@@ -333,7 +333,7 @@ def timeOut():
 def run():
     global dialog
     pg.clear()
-    setDrawOptions({'bbox': None})
+    pg.setDrawOptions({'bbox': None})
     pg.linewidth(2)
     pg.flat()
 
@@ -350,7 +350,7 @@ def run():
         _I('Clear', True),
         _I('show_control', False, text='Show control points'),
     ]
-    dialog = Dialog(
+    dialog = pg.Dialog(
         items=items, caption=_name, store=_name+'_ data',
         enablers=(('strategy', 'local', 'degree'),
                   ('strategy', 'global', 'degree'),

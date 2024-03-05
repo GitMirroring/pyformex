@@ -32,10 +32,9 @@ _level = 'normal'
 _topics = ['surface', 'gts']
 _techniques = ['boolean', 'intersection']
 
-pg = pf.gui
-from pyformex.simple import cylinder
-from pyformex.trisurface import fillBorder
-
+import pyformex as pf
+pg = pf.gui.guicore
+_I = pg._I
 
 def drawResults(**res):
     op = res['op'].split()[0]
@@ -45,20 +44,18 @@ def drawResults(**res):
     trl = res['trl 2']
     # Compute result of operation
     G = F.scale(scale).rotate(rot, 0).trl(0, trl).setProp(1)
-
     if op == 'I':
         R = F.intersection(G, verbose=verbose)
     else:
         R = F.gts_set(G, op, prop=[2,2,1,1], verbose=verbose)
-    pg.pg.clear()
+    pg.clear()
     pg.draw(R)
-
     if op == 'I':
         if pg.ack('Create a surface inside the curve ?'):
             R = R.toMesh()
             e = R.elems.chained()
             R = pf.Mesh(R.coords, R.elems.chained()[0])
-            pg.pg.clear()
+            pg.clear()
             pg.draw(R, color='red', linewidth=3)
             S = pg.fillBorder(R, method='planar')
             pg.draw(S)
@@ -82,7 +79,7 @@ def timeOut():
 
 def run():
     global dialog, F, G
-    pg.pg.clear()
+    pg.clear()
     pg.smooth()
     pg.view('iso')
     F = pf.simple.cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered()

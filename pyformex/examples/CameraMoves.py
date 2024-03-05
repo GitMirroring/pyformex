@@ -51,7 +51,7 @@ from pyformex.examples.Baumkuchen import Baumkuchen
 
 def do_step(func, nsteps, inc):
     for i in range(nsteps):
-        sleep(2 / nsteps)
+        pg.sleep(2 / nsteps)
         func(inc)
         pf.canvas.update()
 
@@ -65,8 +65,8 @@ def do_4step(func, nsteps, args, kargs):
     do_step(func, nsteps, inc)
 
 def run():
-    frontview('xz')
-    view('xz')
+    pg.frontview('xz')
+    pg.view('xz')
     pg.clear()
     pg.smoothwire()
     B = Baumkuchen(m=12, n=36, k=12, e1=30, e2=5)
@@ -79,7 +79,7 @@ def run():
     default = 0
     nsteps = 200
     while True:
-        method = ask("Pan method?", options, default=options[default])
+        method = pg.ask("Pan method?", options, default=options[default])
         default += 1
         if method == 'Digital':
             printc("Digital: move the camera image over the viewport", color='darkgreen')

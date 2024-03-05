@@ -43,11 +43,11 @@ _techniques = ['circulize', 'rosette']
 
 def do_example(n, m, nc, nr, s=None):
     """Show one example. """
-    T = simple.polygonSector(n).toMesh().subdivide(m)
+    T = pf.simple.polygonSector(n).toMesh().subdivide(m)
     G = T.circulize(nc)
     R = G.toFormex().rosette(nr, 360./nr)
     pg.clear()
-    pg.draw(coords.align([T, G, R], '|+-', offset=(1., 0., 0.)), color=red)
+    pg.draw(pf.align([T, G, R], '|+-', offset=(1., 0., 0.)), color='red')
     if s is None:
         s = "npolygon = %s, ncirculize=%s" % (n, nc)
     pg.drawText(s, (100, 100), size=24)
@@ -72,7 +72,7 @@ def run():
     T = pf.Formex('4:0123').replic2(18, 18).centered().rotate(45)
     G = T.circulize(4)
     pg.clear()
-    pg.draw(coords.align([T, G], '|--', offset=(1., 0., 0.)), color=red)
+    pg.draw(pf.align([T, G], '|--', offset=(1., 0., 0.)), color='red')
     pg.drawText("quads", (100, 100), size=22)
 
 

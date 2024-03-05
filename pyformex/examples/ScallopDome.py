@@ -85,7 +85,7 @@ def run():
     show(scallop(6, 1, 2, 0), None, False)
 
 
-    howmany = ask("How many / Which domes do you want?",
+    howmany = pg.ask("How many / Which domes do you want?",
                   ['One', 'Sequence', 'Custom', 'None'])
 
     n, f, c, r = [6, 1, 2., 0.]
@@ -120,7 +120,7 @@ def run():
            c = float(res['c'])
            r = float(res['r'])
            show(scallop(n, f, c, r), None)
-           if not ack("Want to try another one?"):
+           if not pg.ack("Want to try another one?"):
                return
 
 if __name__ == '__draw__':

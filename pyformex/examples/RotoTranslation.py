@@ -24,14 +24,11 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """RotoTranslation
 
 This example illustrates the use of transformCS() to return to an original
 reference system after a number of affine transformations.
 """
-
-
 _level = 'advanced'
 _topics = ['geometry']
 _techniques = ['transform']
@@ -70,8 +67,8 @@ def createScene(text=None, caged=True, color=None, move=0):
         pg.drawText(text, (20, line), size=20)
         line += line_inc * len(text.split('\n'))
     drawAxes(CS, size=0.5, psize=0.0)
-    zoomAll()
-    zoom(0.5)
+    pg.zoomAll()
+    pg.zoom(0.5)
     return horse, cage
 
 
@@ -79,12 +76,12 @@ def run():
     global line, H, C, CS, savewait
     savewait = pg.delay(0.5)
     pg.clear()
-    lights(True)
-    view('iso')
+    pg.lights(True)
+    pg.view('iso')
     pg.smooth()
-    transparent(state=False)
+    pg.transparent(state=False)
     pg.linewidth(2)
-    setDrawOptions({'bbox': None})
+    pg.setDrawOptions({'bbox': None})
 
     # read the model of the horse
     F = pf.Formex.read(pf.cfg['datadir'] / 'horse.pgf')
@@ -103,15 +100,15 @@ def run():
     # Scene 0: The story starts idyllic
     T = 'There once was a white horse running free in the forest.'
     script += [createScene(text=T, caged=False, color=7)]
-    sleep(3)
+    pg.sleep(3)
 
     # Scene 1: Things turn out badly
     T = 'Some wicked pyFormex user caged the horse and transported it around.'
     # apply same transformations on model and coordinate system
     H, CS = [i.translate([0., 3., 6.]) for i in [H, CS]]
-    C = simple.cuboid(*H.bbox())
+    C = pf.simple.cuboid(*H.bbox())
     script += [createScene(text=T)]
-    sleep(2)
+    pg.sleep(2)
 
     # Scene 2..n: caged movements
     T = 'The angry horse randomly changed colour at each step.'
@@ -119,23 +116,23 @@ def run():
     m = len(script)
     n = 16
     script += [createScene(move=i) for i in range(m, n, 1)]
-    sleep(2)
+    pg.sleep(2)
 
     # Scene n+1: the escape
     T = 'Finally the horse managed to escape from the cage.\nIt wanted to go back home and turned black,\nso it would not be seen in the night.'
     escape = script[-1]
     script += [createScene(text=T, color=0, caged=False)]
     pg.undraw(escape)
-    sleep(3)
+    pg.sleep(3)
 
     # The problem
     T = "But alas, it couldn't remember how it got there!!!"
     pg.drawText(T, (20, line), size=20)
     line += line_inc
     for s in script[:-2]:
-        sleep(0.1)
+        pg.sleep(0.1)
         pg.undraw(s)
-    sleep(3)
+    pg.sleep(3)
 
     # The solution
     T = "But thanks to pyFormex's orientation,\nit could go back in a single step,\nstraight through the bushes."
@@ -143,7 +140,7 @@ def run():
     line += 3*line_inc
     H = H.transformCS(CS0, CS)
     pg.draw(Formex([[CS.points()[3], CS0.points()[3]]]))
-    sleep(3)
+    pg.sleep(3)
 
     T = "And the horse lived happily ever after."
     script += [createScene(text=T, color=7, caged=False)]

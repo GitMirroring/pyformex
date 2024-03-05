@@ -33,6 +33,8 @@ _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['widgets', 'persistence', 'import', 'spline', 'frenet']
 
+_I = pg._I
+_G = pg._G
 from pyformex import curve
 from pyformex.plugins import nurbs
 
@@ -62,13 +64,13 @@ all_curves = (
 def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method, approx, extend, scale=None, cutWP=False, frenet=False, avgdir=True, upvector=None, sweep=False):
     global S, TA
     dset = coordset.get(dset, dset)
-    P = Coords(dset)
+    P = pf.Coords(dset)
     text = "%s %s with %s points" % (open_or_closed[closed], ctype.lower(), len(P))
     if TA is not None:
-        undecorate(TA)
+        pg.undecorate(TA)
     TA = pg.drawText(text, (10, 20), size=20)
     pg.draw(P, color='black', nolight=True)
-    drawNumbers(P)
+    pg.drawNumbers(P)
     if ctype == 'PolyLine':
         S = pf.curve.PolyLine(P, closed=closed)
         color = 0
@@ -102,11 +104,11 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
 
         if cutWP:
             PC = PL.cutWithPlane([0., 0.42, 0.], [0., 1., 0.])
-            pg.draw(PC[0], color=red)
-            pg.draw(PC[1], color=green)
+            pg.draw(PC[0], color='red')
+            pg.draw(PC[1], color='green')
         else:
             pg.draw(PL, color=ctype_color[im])
-        pg.draw(PL.pointsOn(), color=black)
+        pg.draw(PL.pointsOn(), color='black')
 
     if approx:
         C = PL
@@ -115,22 +117,22 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
 
     if frenet:
         X, T, N, B = C.frenet(upvector=upvector, avgdir=avgdir)[:4]
-        drawVectors(X, T, size=1., nolight=True, color='red')
-        drawVectors(X, N, size=1., nolight=True, color='green')
-        drawVectors(X, B, size=1., nolight=True, color='blue')
+        pg.drawVectors(X, T, size=1., nolight=True, color='red')
+        pg.drawVectors(X, N, size=1., nolight=True, color='green')
+        pg.drawVectors(X, B, size=1., nolight=True, color='blue')
         if  C.closed:
             X, T, N, B = C.frenet(upvector=upvector, avgdir=avgdir,
                                   compensate=True)[:4]
-            drawVectors(X, T, size=1., nolight=True, color='magenta')
-            drawVectors(X, N, size=1., nolight=True, color='yellow')
-            drawVectors(X, B, size=1., nolight=True, color='cyan')
+            pg.drawVectors(X, T, size=1., nolight=True, color='magenta')
+            pg.drawVectors(X, N, size=1., nolight=True, color='yellow')
+            pg.drawVectors(X, B, size=1., nolight=True, color='cyan')
 
     if sweep and isinstance(C, Curve):
         F = pf.Formex('l:b').mirror(2)
         pg.draw(F)
         F = C.sweep(F.scale(0.05*C.dsize()))
         pg.smoothwire()
-        pg.draw(F, color=red, mode='smoothwire')
+        pg.draw(F, color='red', mode='smoothwire')
 
 coordset = {
     'gianluca': ((-1., 1., -4.), (1., 1., 2.), (2.6, 2., -4.), (2.9,  3.5, 4.),
@@ -202,9 +204,9 @@ _enablers = [
 
 
 pg.clear()
-setDrawOptions({'bbox': 'auto', 'view': 'front'})
-linewidth(2)
-flat()
+pg.setDrawOptions({'bbox': 'auto', 'view': 'front'})
+pg.linewidth(2)
+pg.flat()
 
 dialog = None
 
@@ -229,13 +231,13 @@ def show(w=None, all=False):
         res['upvector'] = None
     if res.pop('clear'):
         pg.clear()
-    setDrawOptions({'bbox': 'auto'})
+    pg.setDrawOptions({'bbox': 'auto'})
     if all:
         res.pop('ctype')
         res.pop('degree')
         for ctype, degree in all_curves:
             drawCurve(ctype=ctype, degree=degree, **res)
-            setDrawOptions({'bbox': None})
+            pg.setDrawOptions({'bbox': None})
     else:
         drawCurve(**res)
 
@@ -250,10 +252,10 @@ def timeOut():
 
 def run():
     global dialog
-    dialog = Dialog(caption=_name, store=_name+'_data',
+    dialog = pg.Dialog(caption=_name, store=_name+'_data',
         items=_items,
         enablers=_enablers,
-        actions = [('Close', close), ('Clear', clear), ('Show All', showAll), ('Show', show)],
+        actions = [('Close', close), ('Clear', pg.clear), ('Show All', showAll), ('Show', show)],
         default='Show')
 
     dialog.show(timeoutfunc=timeOut)

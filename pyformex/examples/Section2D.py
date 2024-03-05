@@ -42,7 +42,7 @@ from pyformex.mydict import CDict
 
 
 def showaxes(C, angle, size, color):
-    H = simple.shape('plus').scale(0.6*size).rot(angle/at.DEG).trl(C)
+    H = pf.simple.shape('plus').scale(0.6*size).rot(angle/at.DEG).trl(C)
     pg.draw(H, color=color)
 
 
@@ -54,15 +54,15 @@ def rectangle_example():
     return square_example(scale=[2., 1., 1.])
 
 def circle_example():
-    return simple.circle(5., 5.)
+    return pf.simple.circle(5., 5.)
 
 def close_loop_example():
     # one more example, originally not a closed loop curve
     F = pf.Formex('l:11').replic(2, 1, 1) + pf.Formex('l:2').replic(2, 2, 0)
     M = F.toMesh()
     pg.draw(M, color='green')
-    drawNumbers(M, color=red)
-    drawNumbers(M.coords, color=blue)
+    pg.drawNumbers(M, color='red')
+    pg.drawNumbers(M.coords, color='blue')
 
     print("Original elements:", M.elems)
     conn = M.elems.chained()
@@ -75,8 +75,8 @@ def close_loop_example():
 
     showInfo('Click to continue')
     pg.clear()
-    M = Mesh(M.coords, sorted)
-    drawNumbers(M)
+    M = pf.Mesh(M.coords, sorted)
+    pg.drawNumbers(M)
     return M.toFormex()
 
 def run():

@@ -33,7 +33,6 @@ _topics = ['curve']
 _techniques = ['function', 'extrude']
 
 
-
 from pyformex.plugins.nurbs import *
 
 class AnalyticalCurve():
@@ -74,7 +73,7 @@ class AnalyticalCurve():
         if self._closed:
             n += 1
         t = trange[0] + (trange[1]-trange[0])*np.arange(n)/float(n-1)
-        return Coords(np.column_stack(self._func(t, *self._args)))
+        return pf.Coords(np.column_stack(self._func(t, *self._args)))
 
 
 def Viviani(t):

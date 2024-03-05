@@ -142,9 +142,9 @@ def timeOut():
 def run():
     global dialog
     pg.clear()
-    lights(False)
+    pg.lights(False)
     # Create the non-modal dialog widget and show it
-    dialog = Dialog(items, caption='Drawing parameters', actions = [('Close', close), ('Show', show)], default='Show')
+    dialog = pg.Dialog(items, caption='Drawing parameters', actions = [('Close', close), ('Show', show)], default='Show')
     dialog.show(timeoutfunc=timeOut)
     pf.script.scriptLock(__file__)
 

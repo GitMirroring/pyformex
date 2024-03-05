@@ -48,8 +48,8 @@ def run():
     b = pf.Formex([[[0, 1, 0], [1, 1, 0]], [[1, 1, 0], [2, 1, 0]]]).setProp([3, 4])
     print("Two lines")
     pg.draw([a, b])
-    drawNumbers(a)
-    drawNumbers(b)
+    pg.drawNumbers(a)
+    pg.drawNumbers(b)
 
     n = 5
 
@@ -58,14 +58,14 @@ def run():
     print("Interpolate between the two")
     pg.clear()
     pg.draw(c)
-    drawNumbers(c)
+    pg.drawNumbers(c)
 
     pg.pause()
     d = a.interpolate(b, n, swap=True)
     pg.clear()
     print("Interpolate again with swapped order")
     pg.draw(d)
-    drawNumbers(d)
+    pg.drawNumbers(d)
     #return
 
     pg.pause()
@@ -74,7 +74,7 @@ def run():
     pg.clear()
     print("Subdivide the set of lines")
     pg.draw(f)
-    drawNumbers(f)
+    pg.drawNumbers(f)
 
 
 if __name__ == '__draw__':

@@ -67,9 +67,9 @@ def run():
     structure = frame.replicm((2, 6), (12., 3.), (0, 2))
     pg.clear()
     pg.draw(structure)
-    view('top')
-    view('right')
-    view('iso')
+    pg.view('top')
+    pg.view('right')
+    pg.view('iso')
 
 if __name__ == '__draw__':
     run()

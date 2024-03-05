@@ -33,7 +33,8 @@ _level = 'beginner'
 _topics = ['structure']
 _techniques = ['color']
 
-
+import pyformex as pf
+at = pf.at
 from pyformex.plugins import formian
 
 def run():

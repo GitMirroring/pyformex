@@ -110,7 +110,7 @@ def run():
     pg.draw(plate)
 
     # model is completely shown, keep camera bbox fixed
-    setDrawOptions({'bbox': 'last', 'marksize': 8})
+    pg.setDrawOptions({'bbox': 'last', 'marksize': 8})
 
     # Assemble the FEmodel (this may renumber the nodes!)
     FEM = FEModel(meshes=[plate])
@@ -157,7 +157,7 @@ def run():
         'material': 'steel',   # Reference to the material name above
         }
 
-    # Give the elements their properties: this is simple here because
+    # Give the elements their properties: this is pf.simple.here because
     # all elements have the same properties. The element type is
     # for an Abaqus plain stress quadrilateral element with 4 nodes.
     PDB.elemProp(name='Plate', eltype='CPS4',
@@ -172,8 +172,8 @@ def run():
     nxz = FEM.coords.test(dir=1, max=tol)  # test for points in the xz plane
     nyz = np.where(nyz)[0]  # the node numbers passing the above test
     nxz = np.where(nxz)[0]
-    pg.draw(FEM.coords[nyz], color=cyan)
-    pg.draw(FEM.coords[nxz], color=green)
+    pg.draw(FEM.coords[nyz], color='cyan')
+    pg.draw(FEM.coords[nxz], color='green')
 
     # Define the boundary conditions
     # For Abaqus, we could define it like follows
@@ -187,16 +187,16 @@ def run():
     # The plate is loaded by a uniform tensile stress in the x-direction
     # First we detect the border
     brd, ind = FEM.meshes()[0].getBorder(return_indices=True)
-    BRD = Mesh(FEM.coords, brd).compact()
-    pg.draw(BRD, color=red, linewidth=2)
+    BRD = pf.Mesh(FEM.coords, brd).compact()
+    pg.draw(BRD, color='red', linewidth=2)
     xmax = BRD.bbox()[1][0]   # the maximum x coordinate
     loaded = BRD.test(dir=0, min=xmax-tol)
     # The loaded border elements
     loaded = np.where(loaded)[0]
-    pg.draw(BRD.select(loaded), color=blue, linewidth=4)
+    pg.draw(BRD.select(loaded), color='blue', linewidth=4)
     # sort the load elements by the local loaded edge number
     lind = ind[loaded]
-    samefacerows = at.collectRowsByColumnValue(ind[loaded], 1)
+    samefacerows = pf.at.collectRowsByColumnValue(ind[loaded], 1)
     sortedelems = dict((k,ind[loaded][samefacerows[k],0]) for k in samefacerows)
     # Define the load
     # Apply 4 load steps:
@@ -244,13 +244,13 @@ def run():
     tmpdir = pf.cfg['workdir']
     if not tmpdir.is_writable_dir():
         tmpdir = pf.cfg['tmpdir']
-    fn = askFilename(tmpdir / 'feplast1.inp', filter='inp')
+    fn = pg.askFilename(tmpdir / 'feplast1.inp', filter='inp')
 
     if fn:
         cmd = None
         if res['run']:
             cmd = {'CalculiX': 'ccx', 'Abaqus': 'abaqus'}[res['format']]
-            if not utils.External.has(res['format'].lower()):
+            if not pf.utils.External.has(res['format'].lower()):
                 ans = pf.warning(
                     "I did not find the command '%s' on your system.\n"
                     "If you continue, I can prepare the model and write "
@@ -270,10 +270,10 @@ def run():
                 cmd = "ccx -i %s" % job
             elif cmd == 'abaqus':
                 cmd == "abaqus job=%s" % job
-            P = utils.command("ccx -i %s" % job)
+            P = pf.utils.command("ccx -i %s" % job)
             print(P.stdout)
 
-            if ack('Create the result database?'):
+            if pg.ack('Create the result database?'):
                 DB = ccxdat.createResultDB(FEM)
                 ngp = 8
                 fn = fn.with_suffix('.dat')

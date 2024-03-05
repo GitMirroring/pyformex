@@ -53,7 +53,7 @@ def run():
     s = np.sqrt(1.+phi*phi)
     a = np.sqrt(3.)/6.*(3.+np.sqrt(5.))
 
-    I = Mesh(eltype='icosa').getBorderMesh()
+    I = pf.Mesh(eltype='icosa').getBorderMesh()
     M = I.subdivide(10)
     S = M.projectOnSphere()
 
@@ -63,10 +63,10 @@ def run():
     a0 = 1./a
     a1 = 1./s - a0
     A = pg.draw(I.scale(a0), color='yellow')
-    zoomAll()
+    pg.zoomAll()
     n = 100
     pg.delay(0.05)
-    with busyCursor():
+    with pg.busyCursor():
         for i in np.arange(n+1)/float(n):
             B = pg.draw(I.scale(a0+i*a1), color='yellow', bbox='last')
             pg.undraw(A)

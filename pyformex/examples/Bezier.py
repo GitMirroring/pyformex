@@ -24,16 +24,9 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Bezier
 
-level = 'beginner'
-topics = ['geometry','curve']
-techniques = ['connect','color','solve']
-
 """
-
-
 _level = 'beginner'
 _topics = ['geometry', 'curve']
 _techniques = ['connect', 'color', 'solve']
@@ -52,7 +45,7 @@ def build_matrix(atoms, vars):
     """
     keys = list(vars)
     nval = len(vars[keys[0]])
-    aa = np.zeros((nval, len(atoms)), at.Float)
+    aa = np.zeros((nval, len(atoms)), pf.Float)
     for k, a in enumerate(atoms):
         res = eval(a, vars)
         aa[:, k] = eval(a, vars)
@@ -77,7 +70,6 @@ class Bezier():
         """
         self.pts = pts
 
-
     def at(self, t):
         """Returns the points of the curve for parameter values t"""
         deg = self.pts.shape[0] - 1
@@ -88,15 +80,15 @@ class Bezier():
 def drawNumberedPoints(x, color):
     x = pf.Formex(x)
     pg.draw(x, color=color)
-    drawNumbers(x, color=color)
+    pg.drawNumbers(x, color=color)
 
 def run():
-    resetAll()
+    pg.resetAll()
     n = 100
     t = np.arange(n+1)/float(n)
 
     for d in np.arange(4) * 0.2:
-        x = Coords([[0., 0.], [1./3., d], [2./3., 4*d**2], [1., 0.]])
+        x = pf.Coords([[0., 0.], [1./3., d], [2./3., 4*d**2], [1., 0.]])
         drawNumberedPoints(x, 'red')
         H = pf.Formex(x.reshape(2, 2, 3))
         pg.draw(H, color='red')

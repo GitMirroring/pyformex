@@ -105,7 +105,7 @@ def run():
 
     if separate:
         ncol = int(np.ceil(np.sqrt(neig)))
-        layout(neig,ncol)
+        pg.layout(neig,ncol)
 
     for i in range(neig):
         # split deflections and rotations
@@ -119,10 +119,10 @@ def run():
         # store deflections in u
         u[:, 1] = vi[:, 0]
         # compute direction vectors
-        d = Coords.concatenate([Coords([1.0, 0.0, 0.0]).rotate(ri)
-                                for ri in vi[:, 1]/at.DEG])
+        d = pf.Coords.concatenate([pf.Coords([1.0, 0.0, 0.0]).rotate(ri)
+                                for ri in vi[:, 1]/pf.DEG])
         if separate:
-            viewport(i)
+            pg.viewport(i)
             pg.clear()
         drawBeam(x, u=0., d=None, color='black')
         drawBeam(x, u, d, color=pf.canvas.settings.colormap[i+1])

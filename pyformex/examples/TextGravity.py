@@ -39,27 +39,27 @@ from pyformex.opengl.textext import *
 
 def run():
     pg.clear()
-    lights(False)
+    pg.lights(False)
     x, y = pf.canvas.width()//2, pf.canvas.height()//2
     H = Grid2D(x-200, y-200, x+200, y+200, 2, 2, rendertype=2, color='red', linewidth=2)
-    drawActor(H)
+    pg.drawActor(H)
 
 
     pg.delay(2)
     for g in ['NW', 'N', 'NE', 'W', 'C', 'E', 'SW', 'S', 'SE']:
         T = pg.drawText("XXX  %s  XXX"%g, (x, y), gravity=g, size=24)
         pg.wait()
-        undecorate(T)
+        pg.undecorate(T)
 
     pg.delay(1)
-    for f in utils.listMonoFonts():
+    for f in pf.utils.listMonoFonts():
         print(f)
         font = FontTexture(f, 24)
         S = pg.drawText(f, (20, 20), font=font, size=24)
         T = pg.drawText('X', (x, y), font=font, size=48, gravity='')
         pg.wait()
-        undecorate(S)
-        undecorate(T)
+        pg.undecorate(S)
+        pg.undecorate(T)
 
 if __name__ == '__draw__':
     run()

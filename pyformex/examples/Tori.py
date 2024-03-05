@@ -73,7 +73,7 @@ def run():
     global dialog
     m = 20
     n = 10
-    dialog = Dialog([
+    dialog = pg.Dialog([
         _I('m', m, itemtype='slider',
            text='Number of elements along large circle', min=3, max=72),
         _I('n', n, itemtype='slider',

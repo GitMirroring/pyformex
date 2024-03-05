@@ -39,7 +39,7 @@ from pyformex.opengl.actors import Actor
 def run():
     pg.reset()
     pg.smooth()
-    lights(False)
+    pg.lights(False)
 
     Rendermode = ['wireframe', 'flat', 'smooth']
     Lights = [False, True]
@@ -57,14 +57,14 @@ def run():
         for c in [color0, color1, color2, color3]:
             for mode in Rendermode:
                 pg.clear()
-                renderMode(mode)
+                pg.renderMode(mode)
                 #### pg.draw(F,color=c) does not work for some modes!!
                 FA = Actor(F, color=c)
-                drawActor(FA)
+                pg.drawActor(FA)
                 #### TODO: test if this is still the case
-                zoomAll()
+                pg.zoomAll()
                 for light in Lights:
-                    lights(light)
+                    pg.lights(light)
                     print("%s: color %s, mode %s, lights %s" % (i, str(c), mode, light))
                     i += 1
                     pg.pause()

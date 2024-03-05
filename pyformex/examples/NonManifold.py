@@ -40,7 +40,7 @@ from pyformex import simple
 
 def hex_mesh():
     nx, ny, nz = 3, 2, 2
-    F = simple.cuboid().replicm((nx, ny, nz))
+    F = pf.simple.cuboid().replicm((nx, ny, nz))
     F += F.trl([nx, ny, 0])
     F += F.trl([2*nx, 2*ny, nz])
     return F.toMesh()
@@ -55,7 +55,7 @@ def tri_mesh():
     return quad_mesh().convert('tri3')
 
 def hex_mesh_orig(nx=10, ny=10, nz=8):
-    F = simple.cuboid().replicm((nx, ny, nz))
+    F = pf.simple.cuboid().replicm((nx, ny, nz))
     F += F.trl([nx, ny, nz])
     return F.toMesh()
 
@@ -64,23 +64,23 @@ def hex_mesh_huge():
 
 def quad_mesh_orig():
     F = hex_mesh_orig()
-    return Mesh(F.coords, F.getFreeEntities()).compact().trl(1, 3*y)
+    return pf.Mesh(F.coords, F.getFreeEntities()).compact().trl(1, 3*y)
 
 def quad_mesh_plus():
     # If the point is already a part of the border, with quads
     F = pf.Formex([[[0., 0., 0.], [x, 0., 0.], [x, y, 0.], [0., y, 0.]]])
     F += F.trl([x, y, 0.])
-    return Mesh(F)
+    return pf.Mesh(F)
 
 def tri_mesh_plus():
     # If the point is already a part of the border, with triangles
     F = pf.Formex([[[0., 0.], [-1., -0.1], [-0.1, -1.]], [[0., 0.], [1., 0.1], [0.1, 1.]], [[0., 0.], [-1., 0.1], [-0.1, 1.]], [[0., 0.], [1., -0.1], [0.1, -1.]]])
-    return Mesh(F)
+    return pf.Mesh(F)
 
 def sphere_mesh():
     F =simple.sphere(6)
     F += F.trl([2., 0., 0.])
-    return Mesh(F).scale(x/2.).trl(1, -y)
+    return pf.Mesh(F).scale(x/2.).trl(1, -y)
 
 
 def showNonMan(M):
@@ -88,26 +88,26 @@ def showNonMan(M):
     M.setProp(p)
     pg.draw(M)
     if M.nelems()<100 and M.nnodes() < 100:
-        drawNumbers(M.coords)
-        drawNumbers(M, color=red)
+        pg.drawNumbers(M.coords)
+        pg.drawNumbers(M, color='red')
 
     nm = M.nonManifoldNodes()
     print(nm)
     if len(nm) > 0:
-        pg.draw(M.coords[nm], marksize=10, color=red)
+        pg.draw(M.coords[nm], marksize=10, color='red')
 
     nm = M.nonManifoldEdgeNodes()
     print(nm)
     if len(nm) > 0:
-        pg.draw(M.coords[nm], marksize=10, color=blue)
+        pg.draw(M.coords[nm], marksize=10, color='blue')
 
     nm = M.nonManifoldEdges()
     print(nm)
     if len(nm) > 0:
         ed = M.edges[nm]
         print(ed)
-        ME = Mesh(M.coords, ed, eltype='line2')
-        pg.draw(ME, color=cyan, linewidth=5)
+        ME = pf.Mesh(M.coords, ed, eltype='line2')
+        pg.draw(ME, color='cyan', linewidth=5)
 
 def run():
     examples = [
@@ -134,7 +134,7 @@ def run():
         ex = res['example']
         f = globals()[ex]
         showNonMan(f())
-        zoomAll()
+        pg.zoomAll()
 
 
 if __name__ == '__draw__':

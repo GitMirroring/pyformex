@@ -166,7 +166,7 @@ def run():
 
     # loads
     nlc=1
-    loads = np.zeros((ndof, nlc), at.Float)
+    loads = np.zeros((ndof, nlc), pf.Float)
     for n in field:
         loads[:, 0] = fe_util.AssembleVector(loads[:, 0], [0.0, 0.0, Q], bcon[n, :])
     for n in edge:
@@ -177,9 +177,9 @@ def run():
     if checkWorkdir():
         indir = pf.cfg['workdir']
     else:
-        tmpdir = utils.TempDir()
+        tmpdir = pf.utils.TempDir()
         indir = tmpdir.path
-    outfile = indir / Path(__file__).with_suffix('.out')
+    outfile = indir / pf.Path(__file__).with_suffix('.out')
     print("Output is written to file '%s'" % outfile.resolve())
     stdout_saved = sys.stdout
     try:
@@ -235,7 +235,7 @@ def run():
             """Shows a deformed plot with deformations scaled with a factor scale."""
             # deformed structure
             dnodes = M.coords + dscale * displ[:, :, 0]
-            deformed = Mesh(dnodes, M.elems, M.prop)
+            deformed = pf.Mesh(dnodes, M.elems, M.prop)
             FA = pg.draw(deformed, bbox='last', view=None, wait=False)
             TA = pg.drawText('Deformed geometry (scale %.2f)' % dscale, (300, 50), size=24)
             return FA, TA
@@ -250,7 +250,7 @@ def run():
                     F, T = deformed_plot(s)
                     pg.undraw([FA, TA])
                     TA, FA = T, F
-                    sleep(sleeptime)
+                    pg.sleep(sleeptime)
 
         def getOptimscale():
             """Determine an optimal scale for displaying the deformation"""
@@ -258,16 +258,16 @@ def run():
             dF = pf.Formex(displ[:, :, 0][M.elems])
             #pg.clear(); pg.draw(dF,color=black)
             siz1 = dF.sizes()
-            return at.niceNumber(1./(siz1/siz0).max())
+            return pf.at.niceNumber(1./(siz1/siz0).max())
 
 
         def showDeformation():
             pg.clear()
             pg.linewidth(1)
-            pg.draw(F, color=black)
+            pg.draw(F, color='black')
             pg.linewidth(3)
             deformed_plot(optimscale)
-            view('last', True)
+            pg.view('last', True)
 
 
         def showAnimatedDeformation():
@@ -296,7 +296,7 @@ def run():
         cnt = 0
         while True and cnt < 1000:
             cnt += 1
-            ans = ask("Which results do you want to see?", options)
+            ans = pg.ask("Which results do you want to see?", options)
             ind = options.index(ans)
             if ind <= 0:
                 break

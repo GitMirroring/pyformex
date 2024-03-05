@@ -29,8 +29,6 @@
 This script creates an image of how coordinates are structures in a Formex.
 It was intended mainly to create an illustration for the manual.
 """
-
-
 _level = 'beginner'
 _topics = ['illustration']
 _techniques = ['draw']
@@ -65,7 +63,7 @@ def run():
     for i in range(1, 5, 2):
         drawFrame(F[i][1])
 
-    zoomAll()
+    pg.zoomAll()
 
 if __name__ == '__draw__':
     run()

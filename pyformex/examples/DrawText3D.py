@@ -66,13 +66,13 @@ def draw3DText(text, font=None, ftsize=10, color=None, texmode=2, ontop=True):
     if color is None:
         color = pf.canvas.settings.bgcolor
     pg.draw(G, color=color, texture=ft, texcoords=tc, texmode=texmode, ontop=ontop)
-    zoom(2)
+    pg.zoom(2)
 
 
 def run():
     pg.clear()
     pg.flat()
-    fonts = utils.listMonoFonts()
+    fonts = pf.utils.listMonoFonts()
     center = (pf.canvas.width()//2, pf.canvas.height()//2)
     res = pg.askItems([
         _I('text', 'pyFormex\nrules\nthe world!', itemtype='text'),

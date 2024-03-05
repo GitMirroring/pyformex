@@ -36,8 +36,6 @@ Finally, the intersection curves are drawn on the surface. The 'ontop' option
 will draw the curves fully visible (like if the surface were transparent).
 The 'remove surface' option removes the surface, leaving only the curves.
 """
-
-
 _level = 'advanced'
 _topics = ['geometry', 'surface', 'mesh']
 _techniques = ['intersection', 'dialog']
@@ -46,9 +44,9 @@ _techniques = ['intersection', 'dialog']
 def run():
     pg.reset()
     pg.smooth()
-    lights(True)
+    pg.lights(True)
 
-    S = TriSurface.read(pf.cfg['datadir'] / 'horse.off')
+    S = pf.TriSurface.read(pf.cfg['datadir'] / 'horse.off')
     SA = pg.draw(S)
 
     res = pg.askItems([
@@ -73,7 +71,7 @@ def run():
     if res['remove surface']:
         pg.undraw(SA)
 
-    zoomAll()
+    pg.zoomAll()
 
 
 if __name__ == '__draw__':

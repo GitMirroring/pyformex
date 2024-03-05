@@ -26,7 +26,7 @@
 ##
 """Pattern
 
-This example shows the predefined geometries from simple.shape.
+This example shows the predefined geometries from pf.simple.shape.
 """
 
 
@@ -40,14 +40,14 @@ from pyformex.opengl.decors import Grid
 
 def run():
     pg.reset()
-    setDrawOptions(dict(view='front', linewidth=5, fgcolor='red'))
+    pg.setDrawOptions(dict(view='front', linewidth=5, fgcolor='red'))
     grid = Grid(nx=(4, 4, 0), ox=(-2.0, -2.0, 0.0), dx=(1.0, 1.0, 1.0), planes='n', linewidth=1)
     pg.draw(grid)
     pg.linewidth(3)
     FA = None
-    setDrawOptions({'bbox': None})
-    for n in simple.Pattern:
-        print("%s = %s" % (n, simple.Pattern[n]))
+    pg.setDrawOptions({'bbox': None})
+    for n in pf.simple.Pattern:
+        print("%s = %s" % (n, pf.simple.Pattern[n]))
         FB = pg.draw(simple.shape(n), bbox=None, color='red')
         if FA:
             pg.undraw(FA)

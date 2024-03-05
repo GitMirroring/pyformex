@@ -28,14 +28,13 @@
 
 Demonstrate multiple viewports.
 """
-
 _level = 'advanced'
 _topics = ['surface']
 _techniques = ['viewport', 'color']
 
 def atExit():
     print("EXITING")
-    layout(1)
+    pg.layout(1)
     pg.reset()
 
 def run():
@@ -45,12 +44,12 @@ def run():
     nsl = 0
     F = pf.Formex.read(pf.cfg['datadir'] / 'horse.pgf')
 
-    layout(1)
+    pg.layout(1)
     FA = pg.draw(F, view='front')
     pg.drawText('Viewport 0', (20, 20), size=20)
 
     pause(msg='NEXT: Create Empty Viewport 1')
-    layout(2)
+    pg.layout(2)
     pg.smooth()
     FA = pg.draw(F, view='front')
     pg.drawText('Viewport 1', (20, 20), size=20)
@@ -59,7 +58,7 @@ def run():
     return
 
     pause(msg='NEXT: Create Viewport 2 and draw in green')
-    layout(3)
+    pg.layout(3)
     pg.draw(F, color='green')
 
     pause(msg='NEXT: Link Viewport 2 to Viewport 0')
@@ -69,8 +68,8 @@ def run():
 
     pause(msg='NEXT: Create 4 Viewports all linked to Viewport 0')
 
-    layout(4, 2)
-    viewport(0)
+    pg.layout(4, 2)
+    pg.viewport(0)
     for i in range(1, 4):
         linkViewport(i, 0)
 
@@ -79,13 +78,13 @@ def run():
     colors=['indianred', 'olive', 'coral', 'yellow']
 
     for i, v in enumerate(['front', 'right', 'top', 'iso']):
-        viewport(i)
-        view(v)
-        bgcolor(colors[i])
+        pg.viewport(i)
+        pg.view(v)
+        pg.bgcolor(colors[i])
 
     pause(msg='NEXT: Cut the horse in viewport 3, notice results visible in all')
 
-    viewport(3)
+    pg.viewport(3)
     G = F.cutWithPlane([0., 0., 0.], [-1., 0., 0.], side='+')
     pg.clear()
     pg.draw(G)  # this draws in the 4 viewports !

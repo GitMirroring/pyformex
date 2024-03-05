@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """pyformexrc
 
 This is the global configuration file for pyFormex. It should always
@@ -328,9 +327,9 @@ metal = dict(ambient=1.0, diffuse=0.1, specular=0.9, emission=0.0, shininess=8.0
 # The light position is (XYZW), though currently all lights are assumed
 # to be at infinite distance (W=0)
 
-light0 = {'enabled': True, 'ambient': 0.2, 'diffuse': 0.6, 'specular': 0.4, 'position': (1., 1., 2.)}
-light1 = {'enabled': True, 'ambient': 0.2, 'diffuse': 0.6, 'specular': 0.2, 'position': (0., 1., 2.)}
-light2 = {'enabled': True, 'ambient': 0.2, 'diffuse': 0.4, 'specular': 0.4, 'position': (1., 0., 1.)}
+light0 = {'enabled': True, 'ambient': 0.2, 'diffuse': 0.4, 'specular': 0.2, 'position': (1., 1., 2.)}
+light1 = {'enabled': True, 'ambient': 0.2, 'diffuse': 0.4, 'specular': 0.2, 'position': (0., 1., 2.)}
+light2 = {'enabled': True, 'ambient': 0.2, 'diffuse': 0.4, 'specular': 0.2, 'position': (1., 0., 1.)}
 light3 = {'enabled': False, 'ambient': 0.2, 'diffuse': 0.8, 'specular': 0.0, 'position': (1., -1., 1.)}
 
 ################# render settings ##############

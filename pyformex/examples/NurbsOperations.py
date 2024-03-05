@@ -52,7 +52,7 @@ def showCurve(reverse=False):
         if reverse:
             N = N.reverse()
         print(N)
-        drawNurbs(N, color=blue, knotsize=5)
+        drawNurbs(N, color='blue', knotsize=5)
 
 
 def showReverse():
@@ -68,8 +68,8 @@ def insertKnot():
         u = eval('[%s]' % res['u'])
         N = N.insertKnots(u)
         print(N)
-        drawNurbs(N, color=red, knotsize=5)
-        zoomAll()
+        drawNurbs(N, color='red', knotsize=5)
+        pg.zoomAll()
 
 
 def removeKnot():
@@ -83,8 +83,8 @@ def removeKnot():
         tol = res['tol']
         N = N.removeKnot(ur, m, tol)
         print(N)
-        drawNurbs(N, color=blue, knotsize=5)
-        zoomAll()
+        drawNurbs(N, color='blue', knotsize=5)
+        pg.zoomAll()
 
 
 def removeAllKnots():
@@ -96,8 +96,8 @@ def removeAllKnots():
         tol = res['tol']
         N = N.removeAllKnots(tol=tol)
         print(N)
-        drawNurbs(N, color=blue)
-        zoomAll()
+        drawNurbs(N, color='blue')
+        pg.zoomAll()
 
 
 def distance(self, N, ndiv=100):
@@ -122,18 +122,18 @@ def elevateDegree():
             N = N.reduceDegree(-nd)
             P = distance(M,N,10)
             pg.draw(P)
-            Q = Coords([M.projectPoint(Pi)[1] for Pi in P])
+            Q = pf.Coords([M.projectPoint(Pi)[1] for Pi in P])
             #Q = distance(M,M,10)
-            pg.draw(Q, color=blue)
-            d = at.length(P-Q)
+            pg.draw(Q, color='blue')
+            d = pf.at.length(P-Q)
             pg.draw(Formex(np.stack([P,Q]).transpose(1,0,2)))
             print(f"Distances: {d}")
             print(f"Max: {d.max()}")
         else:
             return
         print(N)
-        pg.draw(N, color=cyan, linewidth=3)
-        zoomAll()
+        pg.draw(N, color='cyan', linewidth=3)
+        pg.zoomAll()
 
 
 def decompose():
@@ -142,10 +142,10 @@ def decompose():
 
     N1 = N.decompose()
     print(N1)
-    drawNurbs(N1, color=black, knotsize=10, knot_values=False)
-    zoomAll()
+    drawNurbs(N1, color='black', knotsize=10, knot_values=False)
+    pg.zoomAll()
     C = BezierSpline(control=N1.coords, degree=N1.degree)
-    #draw(C, color=blue)
+    #draw(C, color='blue')
 
     for i, Ci in enumerate(C.split()):
         print(Ci)
@@ -162,7 +162,7 @@ def unclamp():
     else:
         N = N.clamp()
     print(N)
-    drawNurbs(N, color=red, linewidth=3, clear=False)
+    drawNurbs(N, color='red', linewidth=3, clear=False)
 
 
 
@@ -175,12 +175,12 @@ def projectPoints():
         npts = res['npts']
         show_distance = res['show_distance']
 
-        X = simple.randomPoints(npts, N.bbox())
+        X = pf.simple.randomPoints(npts, N.bbox())
         pg.draw(X, marksize=5)
 
         for Xi in X:
             u, P, d = N.projectPoint(Xi)
-            pg.draw(Formex([[P, Xi]]), color=red)
+            pg.draw(Formex([[P, Xi]]), color='red')
             if show_distance:
                 pg.drawText(f"{d}", 0.5*(P+Xi))
 
@@ -221,7 +221,7 @@ def run():
 
     if dialog:
         dialog.close()
-    dialog = Dialog(caption=_name, store=_name+'_data', items=[
+    dialog = pg.Dialog(caption=_name, store=_name+'_data', items=[
             _G('Curve Selection', [
                 _I('curv', 'default', choices=utils.hsorted(nurbs_book_examples.keys()),
                    buttons=[('Show Curve', showCurve), ('Show Reverse', showReverse)]),

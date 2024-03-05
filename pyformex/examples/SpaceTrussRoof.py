@@ -27,8 +27,6 @@
 """Double Layer Flat Space Truss Roof
 
 """
-
-
 _level = 'normal'
 _topics = ['geometry']
 _techniques = ['dialog', 'animation', 'color', 'import', 'connect', 'interpolate']
@@ -78,17 +76,17 @@ def run():
     pg.draw(F)
 
     createView('myview1', (30., 0., 0.), True)
-    view('myview1', True)
+    pg.view('myview1', True)
 
 
-    setDrawOptions({'bbox': 'last'})
+    pg.setDrawOptions({'bbox': 'last'})
     for i in range(19):
         createView('myview2', (i*10., 20., 0.), True)
-        view('myview2', True)
+        pg.view('myview2', True)
         pg.delay(0.1)
 
     # fly tru
-    if ack("Do you want to fly through the structure?"):
+    if pg.ack("Do you want to fly through the structure?"):
         totaltime = 10
         nsteps = 50
         # make sure bottom iz at y=0 and structure is centered in (x,z)
@@ -99,7 +97,7 @@ def run():
         pg.draw(F)
         bb = F.bbox()
         # create a bottom plate
-        B = simple.rectangle(1, 1).swapAxes(1, 2).centered().scale(F.sizes()[0]*1.5)
+        B = pf.simple.rectangle(1, 1).swapAxes(1, 2).centered().scale(F.sizes()[0]*1.5)
         pg.smooth()
         pg.draw(B, color='slategrey')
         # Fly at reasonable height
@@ -109,7 +107,7 @@ def run():
         pg.linewidth(2)
         pg.draw(path)
         steptime = float(totaltime)/nsteps
-        flyAlong(path, sleeptime=steptime)
+        pg.flyAlong(path, sleeptime=steptime)
 
 if __name__ == '__draw__':
     run()

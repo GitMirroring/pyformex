@@ -45,20 +45,20 @@ from pyformex import simple
 def run():
     pg.reset()
     pg.smoothwire()
-    transparent()
-    lights(True)
+    pg.transparent()
+    pg.lights(True)
 
     nx, ny = 20, 10
 
-    F = simple.rectangle(nx, ny)
+    F = pf.simple.rectangle(nx, ny)
     F = F.trl(-F.center()+[0., 0., nx/2])
     pg.draw(F)
 
     G = F.projectOnSphere(ny)
-    pg.draw(G, color=red)
+    pg.draw(G, color='red')
 
     H = F.rotate(30).projectOnCylinder(ny)
-    pg.draw(H, color=blue)
+    pg.draw(H, color='blue')
 
 if __name__ == '__draw__':
     run()

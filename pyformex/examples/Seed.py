@@ -49,19 +49,19 @@ def create_globals():
     n = 40
     baseline = pf.Formex('l:1')
     ticks = pf.Formex('l:4').scale(0.1).replicate(n+1, step=1./n)
-    base = List([baseline, ticks])
+    base = pf.List([baseline, ticks])
     seed_ticks = pf.Formex('l:2').scale(0.1).replicate(n+1, step=1./n)
-    x = at.unitDivisor(n)
+    x = pf.at.unitDivisor(n)
 
 
 def show_base():
     """Draw the fixed base and lock camera"""
-    unlockCamera()
+    pg.unlockCamera()
     pg.clear()
     pg.linewidth(2)
-    view('front')
+    pg.view('front')
     pg.draw(base)
-    lockCamera()
+    pg.lockCamera()
 
 
 def redraw(e0, e1=None):
@@ -70,10 +70,10 @@ def redraw(e0, e1=None):
     if e1 is None:
         e1 = e0
     saved_e = (e0, e1)
-    seeds = at.unitAttractor(x, e0, e1)
+    seeds = pf.at.unitAttractor(x, e0, e1)
     print("e0=%s, e1=%s: %s" % (e0, e1, seeds))
     seed_ticks.coords.x = seeds.reshape(-1, 1)
-    SB = pg.draw(seed_ticks, color=red)
+    SB = pg.draw(seed_ticks, color='red')
     pg.undraw(SA)
     SA = SB
 
@@ -100,7 +100,7 @@ def close():
     if dialog:
         dialog.close()
         dialog = None
-    unlockCamera()
+    pg.unlockCamera()
     print("Releasing lock")
     pf.script.scriptRelease(__file__)
 
@@ -117,7 +117,7 @@ def create_dialog():
     if dialog is not None:
         return
 
-    dialog = Dialog(caption = 'Seed parameters', items = [
+    dialog = pg.Dialog(caption = 'Seed parameters', items = [
         _I('e0', 0.0, itemtype='fslider', min=-1.0, max=1.0, dec=1, scale=0.02,
             func=do_slider, tooltip='Attractor force to 0.0'),
         _I('e1', 0.0, itemtype='fslider', min=-1.0, max=1.0, dec=1, scale=0.02,

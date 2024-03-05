@@ -30,8 +30,6 @@ This is basically the same example as Torus.py, but it constructs the
 resulting geometry step by step, making it suited for a first time
 initiation.
 """
-
-
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color']
@@ -41,8 +39,8 @@ def run():
     m = 36  # number of cells along helix
     n = 10  # number of cells along circular cross section
     pg.reset()
-    setDrawOptions({'clear': True})
-    bgcolor(white)
+    pg.setDrawOptions({'clear': True})
+    pg.bgcolor('white')
     F = pf.Formex('l:164', [1, 2, 3]); pg.draw(F)
     F = F.replic(m, 1., 0); pg.draw(F)
     F = F.replic(n, 1., 1); pg.draw(F)

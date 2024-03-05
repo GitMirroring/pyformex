@@ -152,7 +152,7 @@ class SplineSurface():
         print("There are %s curves" % len(CA))
         if not self.uclosed:
             nu += 1
-        grid = Coords(np.stack([CAi.coords[:nu] for CAi in CA]))
+        grid = pf.Coords(np.stack([CAi.coords[:nu] for CAi in CA]))
         print("Created grid %s x %s" % grid.shape[:2])
         return grid
 
@@ -195,7 +195,7 @@ def gridToMesh(grid, closed=False):
     #print x.shape
     #print elems.shape
     #print elems.min(),elems.max()
-    M = Mesh(grid.reshape(-1, 3), elems)
+    M = pf.Mesh(grid.reshape(-1, 3), elems)
     #print M.elems
     #drawNumbers(M.coords)
     return M
@@ -284,7 +284,7 @@ def run():
     pg.clear()
     pg.smoothwire()
 
-    from pyformex.gui.widgets import simpleInputItem as I
+    from pyformex.gui.widgets import pf.simple.nputItem as I
 
     res = pg.askItems([
         I('base', itemtype='vradio', choices=[
@@ -368,7 +368,7 @@ def run():
         pg.draw(N, color='magenta', bkcolor='olive')
         pf.PF.update({'quadsurface-1': N})
 
-    zoomAll()
+    pg.zoomAll()
 
 ##############################################################################
 

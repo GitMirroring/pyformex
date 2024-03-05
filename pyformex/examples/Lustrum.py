@@ -49,7 +49,7 @@ _techniques = ['color', 'persistence', 'lima', 'import']
 from pyformex.examples.Lima import *
 
 def run():
-    resetAll()
+    pg.resetAll()
     pg.flat()
     pg.linewidth(2)
     fgcolor(blue)

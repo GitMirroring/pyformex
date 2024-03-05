@@ -37,15 +37,15 @@ from pyformex import simple
 
 
 def run():
-    resetAll()
+    pg.resetAll()
     pg.smoothwire()
-    setDrawOptions({'clear': True, 'shrink': True})
+    pg.setDrawOptions({'clear': True, 'shrink': True})
     pg.delay(1)
 
 
     # A square domain of triangles
     n = 16
-    F = simple.rectangle(n, n, diag='d')
+    F = pf.simple.rectangle(n, n, diag='d')
 
     # Novation (Spots)
     m = 4
@@ -92,7 +92,7 @@ def run():
     pg.draw(F)
 
     color = pf.cfg['canvas/colormap']
-    prop = np.zeros(F.nelems(), dtype=at.Int)
+    prop = np.zeros(F.nelems(), dtype=pf.Int)
     i = 0
     for s, t in zip(sel, txt):
         prop[s] = i

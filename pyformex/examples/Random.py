@@ -51,10 +51,10 @@ _techniques = ['color', 'random', 'connect']
 
 
 def run():
-    resetAll()
+    pg.resetAll()
     pg.flat()
     pg.delay(2)
-    setDrawOptions({'clear': True})
+    pg.setDrawOptions({'clear': True})
     npoints = 30
     p = np.random.randint(0, 7, (npoints,))
     P = pf.Formex(np.random.random((npoints, 1, 3)), p)

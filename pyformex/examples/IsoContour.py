@@ -39,7 +39,7 @@ from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
 
 def run():
     global filename  # because we set it before updating globals
-    resetAll()
+    pg.resetAll()
     pg.clear()
     # Set default image filename
     filename = pf.cfg['datadir'] / 'butterfly.png'
@@ -89,7 +89,7 @@ def run():
     levels = levelmin + np.arange(1, n) * (levelmax-levelmin) / n  # change levels to adjust number and position of contours
     #print(levels)
     pf.canvas.settings.colormap = pf.refcfg['canvas/colormap'][:npalette]
-    transparent()
+    pg.transparent()
     for col, level in enumerate(levels):
         seg = isoline(data, level, nproc=-1)
         C = pf.Formex(seg)

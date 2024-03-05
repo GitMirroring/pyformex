@@ -29,7 +29,6 @@
 This example illustrates some of the possibilities of text drawing
 using textures.
 """
-
 _level = 'normal'
 _topics = ['Text']
 _techniques = ['texture']
@@ -45,7 +44,7 @@ def run():
     # add a viewport + reset layout does fix it
     #resetAll()
     pg.clear()
-    view('front')
+    pg.view('front')
     pg.smooth()
     #ft = FontTexture.default()
     ft = FontTexture('NotoSansMono-Condensed.3x32.png', 24)
@@ -94,7 +93,7 @@ def run():
     # at the upper left corner using direct texture drawing techniques
     pg.draw(X, texture=image, texcoords=np.array([[0, 1], [1, 1], [1, 0], [0, 0]]), texmode=0, rendertype=-1, opak=False, ontop=True, offset3d=[corners[3], corners[3], corners[3], corners[3]])
     # at the upper right corner, using a Mark
-    drawActor(Mark(corners[2], image, size=40, color='red'))
+    pg.drawActor(Mark(corners[2], image, size=40, color='red'))
 
 if __name__ == '__draw__':
     run()

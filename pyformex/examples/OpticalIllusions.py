@@ -24,11 +24,9 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Optical Illusions
 
 """
-
 _level = 'normal'
 _topics = ['illustration', 'geometry']
 _techniques = ['dialog', 'draw', 'persistence', 'random']
@@ -81,9 +79,9 @@ def RotatingCircle():
     sc = ask['Zoom']
     box=[[-sc, -sc, -sc], [sc, sc, sc]]
     pg.draw(simple.shape('plus'), bbox=box)
-    F = simple.sector(r, 360., 1, 16).trl(0, R).rosette(N-1, 360./N)
+    F = pf.simple.sector(r, 360., 1, 16).trl(0, R).rosette(N-1, 360./N)
     pg.delay(sl)
-    with busyCursor():
+    with pg.busyCursor():
         for i in range(n*N):
             F = F.rotate(-360./N)
             dr = pg.draw(F, color=col, bbox=box)
@@ -104,7 +102,7 @@ def SquaresAndCircles():
     B, H = 16, 16
     F = pf.Formex('4:0123').replicm((B, H), (1.2, 1.2))
     R = 0.2/np.sqrt(2.)
-    G = simple.sector(R, 360., 1, 16).translate([1.1, 1.1, 0]).replicm((B-1, H-1), (1.2, 1.2))
+    G = pf.simple.sector(R, 360., 1, 16).translate([1.1, 1.1, 0]).replicm((B-1, H-1), (1.2, 1.2))
     G.setProp(7)
     pg.draw(F, color=np.random.rand(3)/2)
     pg.draw(G)
@@ -123,7 +121,7 @@ def ShadesOfGrey():
     back = pf.Formex('4:0123').scale([8, 8, 1])
     back += back.translate([-8, 0, 0])
     back.setProp([0, 7])
-    C = simple.circle(a1=11.25).rotate(-90, 2).points()
+    C = pf.simple.circle(a1=11.25).rotate(-90, 2).points()
     F = pf.Formex([[C[i], C[i+1], 2*C[i+1], 2*C[i]] for i in range(0, 32, 2)]).translate([2, 4, 0])
     n = 40
     for i in range(n):
@@ -135,7 +133,7 @@ def ShadesOfGrey():
             pg.undraw(DR2)
             pg.undraw(DR1)
         else:
-            sleep(2)
+            pg.sleep(2)
         DR1 = dr1
         DR2 = dr2
 
@@ -151,23 +149,23 @@ def RunningInCircles():
     box= [[-8, -8, -8], [8, 8, 8]]
     N = 72
     R = 10
-    C = simple.circle(a1=360./N).points()
+    C = pf.simple.circle(a1=360./N).points()
     O =[0, 0, 0]
     F = pf.Formex([[C[i], C[i+1], O] for i in np.arange(0, 2*N, 2)]).scale([R, R, 0])
     F.setProp([0, 7])
-    p = simple.circle(a1=360./N).points()
-    centre = simple.polygonSector(N).rosette(N, 360./N).scale(R/3)
+    p = pf.simple.circle(a1=360./N).points()
+    centre = pf.simple.polygonSector(N).rosette(N, 360./N).scale(R/3)
     centre.setProp(1)
     pg.draw(centre)
     pg.draw(F)
-    zoom(2.)
+    pg.zoom(2.)
     b1 = pf.Formex('4:0123').scale([1.5, 0.8, 0]).translate([0, 8.5, 0.1])
     b1.setProp(3)
     b2 = pf.Formex('4:0123').scale([1.5, 0.8, 0]).translate([0, 7, 0.1])
     b2.setProp(6)
     b = b1+b2
     col = [np.random.rand(3)/3, [1, 1, 1]-np.random.rand(3)/8]
-    with busyCursor():
+    with pg.busyCursor():
         n = 8*N
         for i in range(n):
             b = b.rotate(4*360./n)
@@ -220,9 +218,9 @@ def AlignedLines():
     pg.draw(lines, linewidth=2)
     for i in range(3):
         pg.wait()
-        renderMode('wireframe')
+        pg.renderMode('wireframe')
         pg.wait()
-        renderMode('flat')
+        pg.renderMode('flat')
     pg.delay(savedelay)
 
 
@@ -235,12 +233,12 @@ def ParallelLinesOverWheel():
     Some zooming can help to optimize the effect.
     """
     resetview()
-    C = simple.sector(2, 360., 1, 16)
+    C = pf.simple.sector(2, 360., 1, 16)
     pg.draw(C)
     line = pf.Formex([[[-20, 0, 0], [20, 0, 0]]])
     lines = line
     hor = line.translate([0, -4, 0]) + line.translate([0, 4, 0])
-    pg.draw(hor, color=red, linewidth=4)
+    pg.draw(hor, color='red', linewidth=4)
     for i in range(0, 180, 5):
         lines += line.rotate(i)
     pg.draw(lines, linewidth=1)
@@ -267,12 +265,12 @@ def MotionInducedBlindness():
     if not res:
         return
     nr, res, rot, back, n = res['Number of random points'], res['Resolution'], res['Revolutions'], res['Background'], res['Number of static points']
-    pg.draw(simple.shape('star').scale(0.4), color=red, linewidth=2)
+    pg.draw(simple.shape('star').scale(0.4), color='red', linewidth=2)
     points = pf.Formex([[0, -10, 0]]).rosette(n, 360./n)
     pg.draw(points, color=np.random.rand(3), marksize=10)
     col=np.random.rand(3)
     if back=='Tiles':
-        F = simple.shape('plus').replicm((11, 11), (3, 3)).translate([-15, -15, 0])
+        F = pf.simple.shape('plus').replicm((11, 11), (3, 3)).translate([-15, -15, 0])
     elif back=='Structured points':
         F = pf.Formex([[0, 0, 0]]).replicm((30, 30)).translate([-15, -15, 0])
     else:
@@ -296,7 +294,7 @@ def FlickerInducedBlindness():
     resetview('black')
     n, freq, d = 4, 2., 0.17
     sl = 1/2/freq
-    centre = simple.shape('plus').scale(0.4)
+    centre = pf.simple.shape('plus').scale(0.4)
     centre.setProp(7)
     pg.draw(centre)
     points = pf.Formex([[0, -5, 0]]).rosette(n, 360./n)
@@ -309,16 +307,16 @@ def FlickerInducedBlindness():
     for i in range(200):
         dr1 = pg.draw(F1, color=[0.4, 0., 0.])
         if i>0: pg.undraw(dr2)
-        sleep(sl)
+        pg.sleep(sl)
         dr2 = pg.draw(F2, color=[0.4, 0., 0.])
         pg.undraw(dr1)
-        sleep(sl)
+        pg.sleep(sl)
 
 
 def SineWave():
     """Sine Wave
 
-    A simple yet powerful illusion: the vertical lines seem larger at places
+    A pf.simple.yet powerful illusion: the vertical lines seem larger at places
     where the sine wave is more horizontal, and smaller where the sine wave
     is more vertical.
 
@@ -349,7 +347,7 @@ def CirclesAndLines():
     n, m, nc = 5, 5, 8
     size = nc*np.sqrt(2)
     lines = pf.Formex('l:1234').translate([-0.5, -0.5, 0]).rotate(45).scale(size)
-    c = simple.circle(a1=5)
+    c = pf.simple.circle(a1=5)
     C = c
     for i in range(2, nc+1): C += c.scale(i)
     C = C.replicm((n, m), (2*nc, 2*nc))
@@ -367,7 +365,7 @@ def Crater():
     resetview()
     deg, rot, col = 5, 3, np.random.rand(2, 3)
     r1, r2, r3, r4, r5, r6, r7, r8 = 1, 1.9, 2.9, 4, 5.1, 6.1, 7, 7.8
-    p = simple.circle(a1=5).points()
+    p = pf.simple.circle(a1=5).points()
     C = PolyLine(p[0:len(p):2])
     C1 = C.scale(r1).translate([0, r1, 0])
     C2 = C.scale(r2).translate([0, r2, 0])
@@ -431,7 +429,7 @@ def CrazyCircles():
     resetview()
     n = 5*6
     col = [[1., 1., 1.], [0.12, 0.556, 1.], [0., 0., 1.], [0., 0., 0.], [0.7, 0.9, 0.2], [1., 1., 0.]]
-    p = simple.circle(a1=10).rotate(5).points()
+    p = pf.simple.circle(a1=10).rotate(5).points()
     f = pf.Formex([p[0:len(p):2]])
     F = f.copy()
     for i in range(1, n):
@@ -446,9 +444,9 @@ def CrazyCircles():
 def resetview(bgcol='white'):
     pg.clear()
     pg.reset()
-    layout(nvps=1)
-    bgcolor(bgcol)
-    renderMode('flat')
+    pg.layout(nvps=1)
+    pg.bgcolor(bgcol)
+    pg.renderMode('flat')
     toolbar.setProjection()
     frontView()
 
@@ -550,7 +548,7 @@ def openDialog():
     """Create and display the dialog"""
     global dialog, explanation, Explain
 
-    dialog = Dialog(caption='Optical Illusions',
+    dialog = pg.Dialog(caption='Optical Illusions',
         items=[
             _I('Illusion', choices=keys),
 #            _I('Explain', Explain, text='Show explanation'),

@@ -48,14 +48,14 @@ def run():
         V = S.remesh(method='instant', nplex=4, vertices=500)
         print(V)
         out.extend([U, V])
-    layout(len(out), 2)
+    pg.layout(len(out), 2)
     i = 0
     for M in out:
-        viewport(i)
+        pg.viewport(i)
         i += 1
         pg.clear()
         pg.smoothwire()
-        view('xy')
+        pg.view('xy')
         pg.draw(M)
 
 if __name__ == '__draw__':

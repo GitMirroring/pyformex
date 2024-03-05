@@ -57,7 +57,7 @@ elems2 = [elements.Line3, elements.Quad9, elements.Hex27]
 
 
 def run():
-    pg.pg.clear()
+    pg.clear()
     res = pg.askItems(caption=_name, store=_data, items=[
         _I('geometry', '3D', itemtype='radio', choices=['1D', '2D', '3D']),
         _I('transformation', '3D', itemtype='radio', choices=['1D', '2D', '3D']),
@@ -91,7 +91,7 @@ def run():
         w = np.where(d > 1.+tol)[0]
         x1[w] = x1.projectOnSphere(1.)[w]
 
-    pg.pg.clear()
+    pg.clear()
     if sdim == 1:
         pg.wireframe()
     else:

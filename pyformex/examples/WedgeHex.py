@@ -50,11 +50,11 @@ delay(1)
 def run():
     pg.clear()
     pg.smoothwire()
-    view('iso')
+    pg.view('iso')
 
     # create a 2D xy mesh
     nx, ny = 6, 2
-    G = simple.rectangle(1, 1, 1., 1.).replicm((nx, ny)).setProp(np.arange(nx))
+    G = pf.simple.rectangle(1, 1, 1., 1.).replicm((nx, ny)).setProp(np.arange(nx))
     M = G.toMesh()
     pg.draw(M)
 

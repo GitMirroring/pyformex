@@ -52,7 +52,7 @@ def run():
         pg.draw(F)
 
     # Create Lines
-    if ack("Create Line model?"):
+    if pg.ack("Create Line model?"):
         G = [[], [], []]
         for i, f in enumerate(F[1:]):
             G[0].append(connect([f, f], bias=[0, 1]))
@@ -72,7 +72,7 @@ def run():
         pg.draw(L)
 
     # Create Triangles
-    if ack("Create Surface model?"):
+    if pg.ack("Create Surface model?"):
         G = [[], []]
         for i, f in enumerate(F[1:]):
            G[0].append(connect([F[i], f, f], bias=[0, 1, 0]))
@@ -96,8 +96,8 @@ def run():
         pg.clear()
         pg.draw(T)
 
-        if ack('Export this model in STL format?', default='No'):
-            fn = askFilename(pf.cfg['workdir'], "Stl files (*.stl)")
+        if pg.ack('Export this model in STL format?', default='No'):
+            fn = pg.askFilename(pf.cfg['workdir'], "Stl files (*.stl)")
             if fn:
                 from pyformex.filewrite import writeSTL
                 writeSTL(fn, T.coords)

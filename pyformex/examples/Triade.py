@@ -40,7 +40,7 @@ def run():
     global _triade_geometry
 
     pg.clear()
-    resetAll()
+    pg.resetAll()
     pg.smoothwire()
 
     print('Draw something')
@@ -49,28 +49,28 @@ def run():
     pg.pause()
 
     print('Set default Triade on')
-    setTriade(on=True)
+    pg.setTriade(on=True)
     pg.pause()
 
     print('Set Triade off')
-    setTriade(False)
+    pg.setTriade(False)
     pg.pause()
 
     print('Set a man as triade, right bottom')
-    setTriade(triade='man', pos='rb')
+    pg.setTriade(triade='man', pos='rb')
     pg.pause()
 
     print('Set a cube as triade, left top')
-    cube = simple.shape('cube').setProp([1, 2, 1, 2, 3, 3, 3, 3, 1, 2, 1, 2]).centered()
-    setTriade(on=True, pos='lt', triade=cube)
+    cube = pf.simple.shape('cube').setProp([1, 2, 1, 2, 3, 3, 3, 3, 1, 2, 1, 2]).centered()
+    pg.setTriade(on=True, pos='lt', triade=cube)
     pg.pause()
 
     print('Use the displayed geometry (F) itself as Triade, left center')
-    setTriade(on=True, pos='lc', triade=F)
+    pg.setTriade(on=True, pos='lc', triade=F)
     pg.pause()
 
     print('Reset the original Triade, center top')
-    setTriade(on=True, pos='ct', triade='axes')
+    pg.setTriade(on=True, pos='ct', triade='axes')
 
 
 if __name__ == '__draw__':

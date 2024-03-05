@@ -48,7 +48,7 @@ def run():
     pg.delay(2)
 
     # A rectangular mesh
-    M1 = simple.rectangle(nx, ny).toMesh().setProp(1)
+    M1 = pf.simple.rectangle(nx, ny).toMesh().setProp(1)
     # Same mesh, rotated and translated
     M2 = M1.rotate(45, 0).translate([1., -1., nz]).setProp(3)
     pg.draw([M1, M2])
@@ -63,7 +63,7 @@ def run():
     # Connect both meshes to a hexaeder mesh
     m = m1.connect(m2, nz)
     pg.clear()
-    pg.draw(m, color=red, view=None)
+    pg.draw(m, color='red', view=None)
 
 if __name__ == '__draw__':
     run()

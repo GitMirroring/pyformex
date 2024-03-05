@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Contour
 
 This example demonstrates the use of the freetype library to render text
@@ -36,9 +35,7 @@ _level = 'advanced'
 _topics = ['text']
 _techniques = ['contour', 'font']
 
-from pyformex import curve
 from pyformex import freetype as ft
-
 
 # TODO: put this is a separate module
 # TODO: make a Contours class, having multiple Contour objects with same Coords
@@ -83,11 +80,11 @@ def pointsToContour(points, tags):
         elem.append(i)
     i = 0
     store()
-    return curve.Contour(Coords(points), elems)
+    return pf.Contour(pf.Coords(points), elems)
 
 
 def outlineToCurves(outline):
-    out = List([])
+    out = pf.List([])
     i = 0
     for k in outline.contours:
         j = k+1
@@ -126,9 +123,9 @@ def drawChar(font, c):
     O = outlineToCurves(CO)
     pg.clear()
     pg.draw(O.approx(chordal=0.001), clear=True)
-    X = Coords(CO.points)
+    X = pf.Coords(CO.points)
     pg.draw(X)
-    drawNumbers(X)
+    pg.drawNumbers(X)
 
 
 def setFont(font, size=24):
@@ -148,8 +145,8 @@ def on_char_change(item):
 
 
 def run():
-    fonts = utils.listMonoFonts() + [ pf.cfg['datadir'] / 'blippok.ttf' ]
-    default = utils.defaultMonoFont()
+    fonts = pf.utils.listMonoFonts() + [ pf.cfg['datadir'] / 'blippok.ttf' ]
+    default = pf.utils.defaultMonoFont()
     setFont(default)
 
     choices = [chr(i) for i in range(32, 127)]
@@ -170,7 +167,7 @@ if __name__ == '__draw__':
     pg.clear()
     pg.reset()
     pg.smooth()
-    lights(False)
+    pg.lights(False)
     run()
 
 

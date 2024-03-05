@@ -47,39 +47,39 @@ def run():
     clearAll()
     pg.smoothwire()
     fgcolor(red)
-    layout(6, 3)
+    pg.layout(6, 3)
 
     # Viewports are not correctly initialized!
     # we need to reset canvas settings
-    viewport(0)
+    pg.viewport(0)
     pg.smoothwire()
     fgcolor(red)
     M = rectangle(1., 1., 6, 3)
     pg.draw(M)
 
-    viewport(1)
+    pg.viewport(1)
     M = rectangle(1., 1., (6, 0.3), (6, 0.3))
     pg.draw(M)
 
-    viewport(2)
+    pg.viewport(2)
     pg.smoothwire()
     fgcolor(red)
     M = rectangle(1., 1., (6, 0.3), (6, -0.5))
     pg.draw(M)
 
-    viewport(3)
+    pg.viewport(3)
     pg.smoothwire()
     fgcolor(red)
     M = rectangle(1., 1., (6, 0.5, 0.5), (6, 1, 1))
     pg.draw(M)
 
-    viewport(4)
+    pg.viewport(4)
     pg.smoothwire()
     fgcolor(red)
     M = rectangle(1., 1., (6, -1, -1), (6, -1, -1))
     pg.draw(M)
 
-    viewport(5)
+    pg.viewport(5)
     pg.smoothwire()
     fgcolor(red)
     M = rectangle(2., 1., (6, -1, -1), (6, -1, -1))

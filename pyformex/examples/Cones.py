@@ -27,15 +27,9 @@
 """Cones
 
 """
-
-
 _level = 'normal'
 _topics = ['geometry']
 _techniques = ['connect', 'dialog']
-
-
-from pyformex import simple
-from pyformex.gui import widgets
 
 
 def cone(r0, r1, h, t=360., nr=1, nt=24, diag=None):
@@ -60,7 +54,7 @@ def cone(r0, r1, h, t=360., nr=1, nt=24, diag=None):
     If diag='up' or diag = 'down', all quads are divided by an up directed
     diagonal and a plex-3 Formex results.
     """
-    B = simple.rectangle(nt, nr, 1., 1., diag=diag)  # grid with size 1x1
+    B = pf.simple.rectangle(nt, nr, 1., 1., diag=diag)  # grid with size 1x1
     B = B.map(lambda x, y, z: [x, y, r0-y*(r0-r1)])  # translate and tilt it
     B = B.scale([t, h, 1.])             # scale to fit parameters
     return B.cylindrical(dir=[2, 0, 1])  # roll it into a cone
@@ -89,7 +83,7 @@ def cone1(r0, r1, h, t=360., nr=1, nt=24, diag=None):
     diagonal and a plex-3 Formex results.
     """
     r0, r1, h, t = [float(f) for f in (r0, r1, h, t)]
-    p = pf.Formex(simple.regularGrid([r0, 0., 0.], [r1, h, 0.], [0, nr, 0]).reshape(-1, 3))
+    p = pf.Formex(pf.simple.regularGrid([r0, 0., 0.], [r1, h, 0.], [0, nr, 0]).reshape(-1, 3))
     #draw(p,color=red)
     a = (r1-r0)/h
     if a != 0.:
@@ -98,19 +92,17 @@ def cone1(r0, r1, h, t=360., nr=1, nt=24, diag=None):
     q = p.rotate(t/nt, axis=1)
     #draw(q,color=green)
     if diag == 'u':
-        F = pf.formex.connect([p, p, q], bias=[0, 1, 1]) + \
-            pf.formex.connect([p, q, q], bias=[1, 2, 1])
+        F = pf.connect([p, p, q], bias=[0, 1, 1]) + \
+            pf.connect([p, q, q], bias=[1, 2, 1])
     elif diag == 'd':
-        F = pf.formex.connect([q, p, q], bias=[0, 1, 1]) + \
-            pf.formex.connect([p, p, q], bias=[1, 2, 1])
+        F = pf.connect([q, p, q], bias=[0, 1, 1]) + \
+            pf.connect([p, p, q], bias=[1, 2, 1])
     else:
-        F = pf.formex.connect([p, p, q, q], bias=[0, 1, 1, 0])
+        F = pf.connect([p, p, q, q], bias=[0, 1, 1, 0])
 
     F = pf.Formex.concatenate([F.rotate(i*t/nt, 1) for i in range(nt)])
     return F
 
-
-from pyformex.simple import rectangle
 
 r0=3.   # bottom radius
 r1=1.   # top radius
@@ -126,9 +118,9 @@ def run():
         ] + [
         _I('diag', diag, itemtype='radio', choices=['', 'u', 'd'])
         ]
-    dialog = Dialog(items)
+    dialog = pg.Dialog(items)
 
-    while not dialog.result() == Dialog.TIMEOUT:
+    while not dialog.result() == pg.Dialog.TIMEOUT:
         res = dialog.getResults()
         if not res:
             break

@@ -29,21 +29,18 @@
 
 This example demonstrates how to use field variables and how to render them.
 """
-
 _level = 'advanced'
 _topics = ['mesh', 'postprocess']
 _techniques = ['field', 'color']
 
-
-
 def run():
 
     pg.clear()
-    view('front')
+    pg.view('front')
     pg.smoothwire()
-    layout(4,2)
+    pg.layout(4,2)
 
-    F = simple.rectangle(4, 3)
+    F = pf.simple.rectangle(4, 3)
     M = F.toMesh()
     #M.attrib(color=yellow)
 
@@ -51,7 +48,7 @@ def run():
 
     # 1. distance from point 7, defined at nodes
 
-    data = at.length(M.coords - M.coords[7])
+    data = pf.at.length(M.coords - M.coords[7])
     M.addField('node', data, 'dist')
 
 
@@ -67,18 +64,18 @@ def run():
     print(M.fieldReport())
 
     # draw the fields
-    viewport(0)
-    drawField(M.getField('dist'))
-    zoomAll()
-    viewport(1)
-    drawField(M.getField('distn'))
-    zoomAll()
-    viewport(2)
-    drawField(M.getField('distc'))
-    zoomAll()
-    viewport(3)
-    drawField(fld)
-    zoomAll()
+    pg.viewport(0)
+    pg.drawField(M.getField('dist'))
+    pg.zoomAll()
+    pg.viewport(1)
+    pg.drawField(M.getField('distn'))
+    pg.zoomAll()
+    pg.viewport(2)
+    pg.drawField(M.getField('distc'))
+    pg.zoomAll()
+    pg.viewport(3)
+    pg.drawField(fld)
+    pg.zoomAll()
 
 
 if __name__ == '__draw__':

@@ -42,7 +42,7 @@ from pyformex import curve
 
 def check_calix(version='>= 1.5-a8'):
     """Check that we have the required calix version"""
-    ok = utils.External.check('calix', version)
+    ok = pf.utils.External.check('calix', version)
     if not ok:
         showText("""..
 
@@ -146,12 +146,12 @@ user printf '(5g13.4)' DISPL $17
 file close $17
 stop
 """
-    savedir = Path.cwd()
-    with utils.TempDir() as tmpdir:
+    savedir = pf.Path.cwd()
+    with pf.utils.TempDir() as tmpdir:
         pf.chdir(tmpdir)
         print("Using a temporary directory: %s" % tmpdir)
 
-        Path('temp.dta').write_text(s)
+        pf.Path('temp.dta').write_text(s)
 
         if verbose:
             # show calix input data
@@ -159,9 +159,9 @@ stop
 
         # run calix
         cmd = "calix temp.dta temp.res"
-        Path('test.out').remove()
+        pf.Path('test.out').remove()
 
-        P = utils.command(cmd)
+        P = pf.utils.command(cmd)
 
         if verbose:
             # show calix output
@@ -197,10 +197,10 @@ def drawDeformed(M, u, r):
 
 def showResults(hscale):
     for i in range(nshow):
-        viewport(i)
+        pg.viewport(i)
         pg.clear()
-        transparent(False)
-        lights(False)
+        pg.transparent(False)
+        pg.lights(False)
         pg.linewidth(2)
         pg.draw(M)
         ai = a[i]
@@ -218,7 +218,7 @@ def showResults(hscale):
 
 
 def run():
-    resetAll()
+    pg.resetAll()
     pg.clear()
     pg.flat()
     if not check_calix():
@@ -227,7 +227,7 @@ def run():
     M = geometry()
     if M:
         compute()
-        layout(nshow, ncols=4)
+        pg.layout(nshow, ncols=4)
         showResults(hscale = 0.5)
 
 if __name__ == '__draw__':

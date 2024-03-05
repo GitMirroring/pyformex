@@ -42,16 +42,16 @@ from pyformex.simple import regularGrid
 def run():
     pg.clear()
     # Create a grid of points with
-    X = Coords(regularGrid([0., 0., 0.], [1., 1., 0.], [3, 3, 0]).reshape(-1, 3))
+    X = pf.Coords(regularGrid([0., 0., 0.], [1., 1., 0.], [3, 3, 0]).reshape(-1, 3))
     X = X.addNoise(rsize=0.05, asize=0.0)
     pg.draw(X)
-    drawNumbers(X)
+    pg.drawNumbers(X)
     ind = geomtools.closest(X)
     M = pf.formex.connect([X, X[ind]]).toMesh().removeDuplicate()
     # Hint: the pf.formex.connect() function transforms all items in the first
     # argument to Formices. Thus it also works directly with Coords objects.
     pg.draw(M)
-    drawNumbers(M, color='red')
+    pg.drawNumbers(M, color='red')
 
 if __name__ == '__draw__':
     run()

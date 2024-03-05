@@ -42,7 +42,7 @@ def run():
     cyl = cyl.connect(cyl.scale([1.2, 1.2, 1]))
     cyl = cyl.subdivide(1, 1, [0, 0.1, 0.3, 0.6, 1])
     # drawing the border mesh for hex Meshes gives nicer graphics
-    pg.draw(cyl.getBorderMesh(), color=red)
+    pg.draw(cyl.getBorderMesh(), color='red')
     pg.pause()
     pg.clear()
 

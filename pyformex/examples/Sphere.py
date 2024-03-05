@@ -27,8 +27,6 @@
 """Sphere
 
 """
-
-
 _level = 'normal'
 _topics = ['geometry', 'surface', 'sphere']
 _techniques = ['dialog', 'color']
@@ -86,7 +84,7 @@ def run():
     pg.draw(h, bbox=bb)
 
 
-    ##if ack('Do you want to see the spheres with smooth rendering?'):
+    ##if pg.ack('Do you want to see the spheres with smooth rendering?'):
     ##    pg.smooth()
     ##    pf.canvas.update()
 

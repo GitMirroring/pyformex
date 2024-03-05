@@ -61,7 +61,7 @@ def run():
     TA = pg.draw(strip, color='orange', bkcolor='red', texture=ft, texcoords=tc, texmode=2)
 
 
-    sleep(1)
+    pg.sleep(1)
 
     nsteps = 40
     step = n*180./nsteps/l
@@ -72,7 +72,7 @@ def run():
         pg.undraw(TA)
         TA = TB
 
-    sleep(1)
+    pg.sleep(1)
     #TA = None
     nsteps = 80
     step = 360./nsteps
@@ -85,7 +85,7 @@ def run():
     if tosurface:
         pf.PF.update({'Möbius':ring.toSurface()})
 
-    sleep(1)
+    pg.sleep(1)
     nsteps = 80
     step = 720./nsteps
     for i in np.arange(1, nsteps+1):

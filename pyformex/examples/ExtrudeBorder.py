@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """ExtrudeBorder
 
 This example illustrates some surface techniques. A closed surface is cut
@@ -52,7 +51,7 @@ def run():
     pg.smooth()
     pg.linewidth(2)
     pg.clear()
-    S = simple.sphere()
+    S = pf.simple.sphere()
     SA = pg.draw(S)
 
     p = 0
@@ -67,12 +66,12 @@ def run():
         B, S = cutBorderClose(S, P, N)
         pg.draw(B)
         p += 1
-        E = B.extrude(div, dir=at.normalize(N), length=L, eltype='tri3').setProp(p)
+        E = B.extrude(div, dir=pf.at.normalize(N), length=L, eltype='tri3').setProp(p)
         pg.draw(E)
 
     pg.draw(S)
     pg.undraw(SA)
-    zoomAll()
+    pg.zoomAll()
 
 
 if __name__ == '__draw__':

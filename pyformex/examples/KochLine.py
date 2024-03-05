@@ -48,7 +48,7 @@ from pyformex.plugins.lima import lima
 def run():
     pg.clear()
     pg.wireframe()
-    view('front')
+    pg.view('front')
     pg.linewidth(2)
     n = 6  # number of generations
 
@@ -76,7 +76,7 @@ def run():
         # as radii of an n-pointed star
         pg.draw([F[i].rotate(360.*i/n) for i in range(n)])
 
-    zoomAll()
+    pg.zoomAll()
 
 if __name__ == '__draw__':
     run()

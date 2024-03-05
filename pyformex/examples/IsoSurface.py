@@ -24,13 +24,11 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """IsoSurface
 
 This example illustrates the use of the isosurface plugin to construct
 isosurface through a set of data
 """
-
 _level = 'beginner'
 _topics = ['surface']
 _techniques = ['isosurface', 'timer']
@@ -60,7 +58,7 @@ def run():
     pg.smooth()
 
     options = ["Cancel", "Image files", "DICOM files", "Generated from function"]
-    ans = ask("This IsoSurface example can either reconstruct a surface from a series of 2D images, or it can use data generated from a function. Use which data?", options)
+    ans = pg.ask("This IsoSurface example can either reconstruct a surface from a series of 2D images, or it can use data generated from a function. Use which data?", options)
     ans = options.index(ans)
 
     tet = False
@@ -69,12 +67,12 @@ def run():
         return
 
     elif ans in [1, 2]:
-        fn = askFilename(mode='multi')
+        fn = pg.askFilename(mode='multi')
         if not fn:
             return
 
         if len(fn) == 1:
-            files = Path(utils.NameSequence(fn[0])).glob()
+            files = pf.Path(utils.NameSequence(fn[0])).glob()
         else:
             files = fn
 
@@ -90,7 +88,7 @@ def run():
             files = files[::step]
             print(files)
 
-        with busyCursor():
+        with pg.busyCursor():
             if ans == 1:
                 data = loadImages(files)
                 scale = ones(3)
@@ -117,7 +115,7 @@ def run():
 
     else:
         # data space: create a grid to visualize
-        if ack("Large model (takes some time)?"):
+        if pg.ack("Large model (takes some time)?"):
             nx, ny, nz = 100, 150, 200  # for time testing
         else:
             nx, ny, nz = 6, 8, 10
@@ -142,14 +140,14 @@ def run():
     fast = True
 
     # Compute the isosurface
-    with busyCursor():
+    with pg.busyCursor():
         with Timing() as t:
             tri = sf.isosurface(data, level, nproc=4, tet=tet)
         ntri = len(tri)
         print(f"Got {ntri} triangles in {t.mem:.6f} seconds")
         if ntri > 0:
             S = TriSurface(tri).scale(scale[::-1])
-            pg.draw(S, color=blue, bkcolor=red)
+            pg.draw(S, color='blue', bkcolor=red)
             pf.PF.update({'isosurf': S})
 
 

@@ -47,7 +47,7 @@ because of the appropriate position of the control points.
   :magenta: weight = 0.25
   :white: weight = 0.
 
-Finally, The dotted yellow curve is created with simple.circle and shows 180
+Finally, The dotted yellow curve is created with pf.simple.circle and shows 180
 line segments approximately on the circumference of a circle with unit radius.
 
 Notice that the curve with weigths equal to sqrt(2)/2 exactly represents a
@@ -76,14 +76,14 @@ def run():
 
     F = pf.Formex([[[1., 0., 0.]], [[1., 1., 0.]]]).rosette(4, 90.)
     pg.draw(F)
-    drawNumbers(F)
-    zoomAll()
-    setDrawOptions(bbox=None)
+    pg.drawNumbers(F)
+    pg.zoomAll()
+    pg.setDrawOptions(bbox=None)
     showDoc()
 
     pts = F.coords.reshape(-1, 3)
 
-    pg.draw(simple.circle(2, 4), color=yellow, linewidth=4)
+    pg.draw(simple.circle(2, 4), color='yellow', linewidth=4)
 
     for degree, c in zip(list(range(1, 4)), [black, red, green]):
         N = NurbsCurve(pts, degree=degree, closed=True)

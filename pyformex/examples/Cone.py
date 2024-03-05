@@ -48,13 +48,13 @@ def run():
     h=15.
     n=64
 
-    Cone = simple.sector(r, 360., n, n, h=h, diag=None)
+    Cone = pf.simple.sector(r, 360., n, n, h=h, diag=None)
     #C.setProp(0)
     pg.draw(Cone, view='bottom')
     #setDrawOptions({'bbox':None})
 
     print([str(i) for i in range(4)])
-    ans = ask('How many balls do you want?', ['0', '1', '2', '3'])
+    ans = pg.ask('How many balls do you want?', ['0', '1', '2', '3'])
 
     try:
         nb = int(ans)
@@ -62,7 +62,7 @@ def run():
         nb = 3
 
     if nb > 0:
-        B = simple.sphere3(n, n, r=0.9*r, bot=-90, top=90)
+        B = pf.simple.sphere3(n, n, r=0.9*r, bot=-90, top=90)
         B1 = B.translate([0., 0., 0.95*h])
         B1.setProp(1)
         pg.draw(B1)
@@ -77,7 +77,7 @@ def run():
             B3.setProp(6)
             pg.draw(B3)
 
-        zoomAll()
+        pg.zoomAll()
 
 
 if __name__ == '__draw__':

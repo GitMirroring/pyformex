@@ -68,9 +68,9 @@ def run():
 
     pg.draw(C, bbox='auto', view='front')
     pg.draw(C.coords)
-    drawNumbers(C.coords)
+    pg.drawNumbers(C.coords)
 
-    setDrawOptions({'bbox': None})
+    pg.setDrawOptions({'bbox': None})
     n = 100
     u = np.arange(n+1)*1.0/n
     P = pointsOnBezierCurve(C.coords, u)

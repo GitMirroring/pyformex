@@ -27,8 +27,6 @@
 """X-shaped truss
 
 """
-
-
 _level = 'normal'
 _topics = ['geometry']
 _techniques = ['color']
@@ -88,20 +86,20 @@ class X_truss():
         else:
             mid_nodes = None
         # Truss Members
-        bot = pf.formex.connect([bot_nodes, bot_nodes], bias=[0, 1])
-        top = pf.formex.connect([top_nodes, top_nodes], bias=[0, 1])
+        bot = pf.connect([bot_nodes, bot_nodes], bias=[0, 1])
+        top = pf.connect([top_nodes, top_nodes], bias=[0, 1])
         if interior_verticals:
-            vert = pf.formex.connect([bot_nodes, top_nodes])
+            vert = pf.connect([bot_nodes, top_nodes])
         else:
-            vert1 = pf.formex.connect([Formex(bot_nodes[:1]), pf.Formex(top_nodes[:1])])
+            vert1 = pf.connect([Formex(bot_nodes[:1]), pf.Formex(top_nodes[:1])])
             vert2 = vert1.translate([total_length, 0., 0.])
             vert = vert1+vert2
         if diagonals_connected:
-            dia1 = pf.formex.connect([bot_nodes, mid_nodes]) + pf.formex.connect([mid_nodes, top_nodes], bias=[0, 1])
-            dia2 = pf.formex.connect([top_nodes, mid_nodes]) + pf.formex.connect([mid_nodes, bot_nodes], bias=[0, 1])
+            dia1 = pf.connect([bot_nodes, mid_nodes]) + pf.connect([mid_nodes, top_nodes], bias=[0, 1])
+            dia2 = pf.connect([top_nodes, mid_nodes]) + pf.connect([mid_nodes, bot_nodes], bias=[0, 1])
         else:
-            dia1 = pf.formex.connect([bot_nodes, top_nodes], bias=[0, 1])
-            dia2 = pf.formex.connect([top_nodes, bot_nodes], bias=[0, 1])
+            dia1 = pf.connect([bot_nodes, top_nodes], bias=[0, 1])
+            dia2 = pf.connect([top_nodes, bot_nodes], bias=[0, 1])
         # save attributes
         self.n_mod = n_mod
         self.mod_length = mod_length

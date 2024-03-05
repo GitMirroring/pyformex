@@ -30,6 +30,8 @@ This example demonstrates the use of FontForge library to render text. To be
 able to run it, you need to have the FontForge library and its Python bindings
 installed. On Debian GNU/Linux you can achieve this by installing the package
 'python3-fontforge'.
+
+See also: examples.Contour
 """
 _name = 'FontForge'
 _level = 'advanced'
@@ -38,18 +40,12 @@ _techniques = ['bezier', 'borderfill']
 
 import sys
 
-from pyformex import curve
-from pyformex.trisurface import fillBorder
-from pyformex.plugins.polygon import Polygon
-from pyformex import geomtools
-from pyformex import utils
+import pyformex as pf
 
-utils.Module.require('fontforge')
+pf.utils.Module.require('fontforge')
 import fontforge
 
-
-debug_on = True
-
+debug_on = False
 
 def intersection(self, other):
     """Find the intersection points of two plane curves"""
@@ -59,7 +55,7 @@ def intersection(self, other):
     # create planes // z
     P = other.coords
     N = other.vectors().rotate(90)
-    return geomtools.intersectSegmentWithPlane(F, P, N)
+    return pf.gt.intersectSegmentWithPlane(F, P, N)
 
 
 def partitionByContour(self, contour):
@@ -122,26 +118,27 @@ def glyphCurve(c):
             P0 = P
             continue
 
-    return Coords(points), Coords(control)
+    return pf.Coords(points), pf.Coords(control)
 
 
 def contourCurve(c):
     """Convert a fontforge contour to a pyFormex curve"""
     points, control = glyphCurve(c)
-    print(points)
-    Q = at.interleave(points, control)
-    print(Q)
-    return curve.BezierSpline(control=Q, degree=2, closed=True)
+    #print(points)
+    Q = pf.at.interleave(points, control)
+    #print(Q)
+    return pf.BezierSpline(control=Q, degree=2, closed=True)
 
 
 def charContours(fontfile, character):
     font = fontforge.open(fontfile, 5)
-    print("FONT INFO: %s" % font)
+    if debug_on:
+        print("FONT INFO: %s" % font)
     #print(dir(font))
     #print(font.gpos_lookups)
-
     g = font[ord(character)]
-    print("GLYPH INFO: %s" % g)
+    if debug_on:
+        print("GLYPH INFO: %s" % g)
     #print(dir(g))
     #print(g.getPosSub)
 
@@ -166,38 +163,36 @@ def charContours(fontfile, character):
 def connect2curves(c0, c1):
     x0 = c0.coords
     x1 = c1.coords
-    i, j, d = geomtools.closestPair(x0, x1)
+    i, j, d = pf.gt.closestPair(x0, x1)
     x = np.concatenate([np.roll(x0, -i, axis=0), np.roll(x1, -j, axis=0)])
-    return curve.BezierSpline(control=x, degree=2, closed=True)
+    return pf.BezierSpline(control=x, degree=2, closed=True)
 
 
 def charCurves(fontfile, character):
     l = charContours(fontfile, character)
     c = [contourCurve(li) for li in l]
-    fontname = utils.projectName(fontfile)
+    fontname = pf.utils.projectName(fontfile)
     pf.PF.update({'%s-%s'%(fontname, character): c})
     return c
 
 
 def drawCurve(curve, color, fill=None, with_border=True, with_points=True):
-    print("CURVE", curve)
+    #print("CURVE", curve)
     if fill is not None:
         border = curve.approx()
         if with_border:
-            pg.draw(border, color=red)
-        drawNumbers(border.coords, color=red)
-        P = Polygon(border.coords)
-        M = P.toMesh()
+            pg.draw(border, color='red')
+        pg.drawNumbers(border.coords, color='red')
         pg.clear()
-        pg.draw(M)
+        pg.draw(border)
         #t,x,wl,wt = intersection(P,P)
         #print(x.shape)
         #draw(Formex(x),color=red)
         #return
         if fill == 'polygonfill':
-            print("POLYGONFILL")
-            print(border)
-            surface = fillBorder(border, 'planar')
+            #print("POLYGONFILL")
+            #print(border)
+            surface = pf.fillBorder(border, 'planar')
         else:
             # Test importing voronoi
             try:
@@ -205,21 +200,21 @@ def drawCurve(curve, color, fill=None, with_border=True, with_points=True):
                 surface = delaunay(border.coords)
             except Exception:
                 #print(sys.path)
-                warning("DELAUNAY fill is not available")
+                pf.warning("DELAUNAY fill is not available")
                 surface = []
         pg.draw(surface, color=color)
         #drawNumbers(surface)
     else:
         pg.draw(curve, color=color)
     if with_points:
-        drawNumbers(curve.pointsOn())
-        drawNumbers(curve.pointsOff(), color=red)
+        pg.drawNumbers(curve.pointsOn())
+        pg.drawNumbers(curve.pointsOff(), color='red')
 
 
 def drawCurve2(curve, color, fill=None, with_border=True, with_points=True):
     if fill:
         curve = connect2curves(*curve)
-        drawCurve(curve, blue, fill)
+        drawCurve(curve, 'blue', fill)
     else:
         drawCurve(curve[0], color, with_border=with_border, with_points=with_points)
         drawCurve(curve[1], color, with_border=with_border, with_points=with_points)
@@ -234,14 +229,13 @@ def show(fontname, character, fill=None):
 
     if fill:
         if len(curve) == 1:
-            drawCurve(curve[0], blue, fill=fill)
+            drawCurve(curve[0], 'blue', fill=fill)
         elif len(curve) == 2:
-            drawCurve2(curve, blue, fill=fill)
+            drawCurve2(curve, 'blue', fill=fill)
     else:
         for c in curve:
-            drawCurve(c, blue)
-
-    return
+            drawCurve(c, 'blue')
+    pg.zoomAll()
 
 
 # Initialization
@@ -250,7 +244,7 @@ def show(fontname, character, fill=None):
 my_fonts = (
     pf.cfg['datadir'] / 'blippok.ttf',
 )
-fonts =  [f for f in my_fonts if f.exists()] + utils.listFonts()
+fonts =  [f for f in my_fonts if f.exists()] + pf.utils.listFonts()
 print(
     f"There are {len(fonts)} fonts",
     f"The default font is {fonts[0]}",
@@ -263,14 +257,20 @@ pf.PF.setdefault(store, {
     })
 
 def run():
+    global debug_on
+    choices = ['None', 'polygonfill'] #, 'delaunay']
+    import random
+    random.shuffle(choices)
     res = pg.askItems(caption=_name, store=_name+'_data', items=[
         _I('fontname', choices=fonts),
         _I('character', max=1),
-        _I('fill', itemtype='radio', choices=['None', 'polygonfill', 'delaunay']),
+        _I('fill', itemtype='combo', choices=choices),
+        _I('debug', False),
     ])
     if not res:
         return
 
+    debug_on = res.pop('debug')
     if res['fill'] == 'None':
         del res['fill']
     show(**res)

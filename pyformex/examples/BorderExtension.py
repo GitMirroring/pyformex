@@ -33,9 +33,8 @@ _level = 'normal'
 _topics = ['surface']
 _techniques = ['extrude', 'borderfill', 'cut']
 
-import pyformex as pf
-from pyformex.gui.guicore import *
-from pyformex import geomtools
+at = pf.at
+gt = pf.geomtools
 
 def run():
     pg.reset()
@@ -52,7 +51,7 @@ def run():
     for B in border:
         pg.draw(B, color='red', linewidth=2)
         # find the smallest direction of the curve
-        d, s = geomtools.smallestDirection(B.coords, return_size=True)
+        d, s = gt.smallestDirection(B.coords, return_size=True)
         # Find outbound direction of extension
         CB = B.center()
         p = np.sign(at.projection((CB-CS), d))
@@ -64,9 +63,9 @@ def run():
         pg.draw(M, color='blue', bkcolor='yellow')
         BL.append(M)
 
-    zoomAll()
+    pg.zoomAll()
 
-    if ack("Convert extensions to 'tri3' and add to surface?"):
+    if pg.ack("Convert extensions to 'tri3' and add to surface?"):
         # convert extensions to 'tri3'
         BL = [B.setProp(i+1).convert('tri3') for i, B in enumerate(BL)]
 

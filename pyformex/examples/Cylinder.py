@@ -24,12 +24,10 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Cylinder
 
-This example illustrates the use of simple.sector() and simple.cylinder()
+This example illustrates the use of pf.simple.sector() and simple.cylinder()
 to create a parametric cylindrical surface.
-
 """
 _level = 'beginner'
 _topics = ['geometry', 'surface', 'cylinder']
@@ -40,16 +38,16 @@ from pyformex import simple
 def run():
     n=12
     h=5.
-    A = simple.sector(1., 360., 1, n, diag='u')
-    B = simple.cylinder(2., h, n, 4, diag='u').reverse()
+    A = pf.simple.sector(1., 360., 1, n, diag='u')
+    B = pf.simple.cylinder(2., h, n, 4, diag='u').reverse()
     C = A.reverse()+B+A.trl(2, h)
-    S = TriSurface(C)
+    S = pf.TriSurface(C)
     pf.PF.update({'surface': S})
 
     pg.clear()
     pg.smoothwire()
-    view('iso')
-    pg.draw(S, color=red, bkcolor=black)
+    pg.view('iso')
+    pg.draw(S, color='red', bkcolor='black')
 
 if __name__ == '__draw__':
     run()

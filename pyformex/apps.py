@@ -176,20 +176,20 @@ def load(appname, refresh=False, strict=False):
     if pf.debugon(pf.DEBUG.APPS):
         print(f"Loading {appname} with refresh={refresh}")
     # pf.logger.info(f"Loading application {appname}")
-    try:
-        _traceback = ''
-        importlib.import_module(appname)
-        app = sys.modules[appname]
-        if refresh:
-            importlib.reload(app)
-        if strict:
-            if not hasattr(app, 'run') or not callable(app.run):
-                return None
-        return app
-    except Exception:
-        import traceback
-        _traceback = traceback.format_exc()
-        return None
+    # try:
+    #     _traceback = ''
+    importlib.import_module(appname)
+    app = sys.modules[appname]
+    if refresh:
+        importlib.reload(app)
+    if strict:
+        if not hasattr(app, 'run') or not callable(app.run):
+            return None
+    return app
+    # except Exception:
+    #     import traceback
+    #     _traceback = traceback.format_exc()
+    #     return None
 
 
 def findAppSource(app):

@@ -28,8 +28,6 @@
 
 Show applications of the front walk method of a Mesh.
 """
-
-
 _level = 'normal'
 _topics = ['mesh']
 _techniques = ['frontwalk']
@@ -72,20 +70,20 @@ def run():
     cm = [gradColor(ci.max()) for ci in c]
 
     pg.smoothwire()
-    view('front')
+    pg.view('front')
     nc = len(c)
-    layout(nc)
+    pg.layout(nc)
 
     for i in range(nc):
-        viewport(i)
+        pg.viewport(i)
         pg.clear()
-        view('front')
+        pg.view('front')
         pg.draw(M, color=c[i])
 
 
-    if ack("Redraw with smooth colors?"):
+    if pg.ack("Redraw with smooth colors?"):
         for i in range(nc):
-            viewport(i)
+            pg.viewport(i)
             pg.clear()
             pg.draw(M, color=c[i], colormap=cm[i])
 

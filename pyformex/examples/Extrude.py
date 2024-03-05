@@ -44,7 +44,7 @@ def run():
     pg.clear()
 
     pg.smoothwire()
-    view('iso')
+    pg.view('iso')
     pg.delay(1)
 
     a = pf.Formex([0., 0., 0.])

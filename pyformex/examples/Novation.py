@@ -76,12 +76,12 @@ def run():
     for p in a:
         e = e.bump(2, p, lambda x: np.exp(-0.5*x), [0, 1])
 
-    renderMode(rendermode)
-    setDrawOptions({'shrink': shrink})
+    pg.renderMode(rendermode)
+    pg.setDrawOptions({'shrink': shrink})
     if transp:
-        transparent(True)
+        pg.transparent(True)
     if bottom:
-        pg.draw(b, color=yellow, alpha=1.0)
+        pg.draw(b, color='yellow', alpha=1.0)
 
     pg.draw(e, alpha=0.8)
 

@@ -49,7 +49,6 @@ from ..opengl import camera
 
 from .widgets import _I, _T, _G, _C, Dialog
 
-at = pf.at
 utils = pf.utils
 Attributes = pf.attributes.Attributes
 

@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Mesh
 
 This example illustrates some of the powerful methods provided by the
@@ -61,23 +60,19 @@ Exercises
 1. Make this script also work for the 1D case.
 
 """
-
-
 _level = 'beginner'
 _topics = ['geometry', 'mesh']
 _techniques = ['extrude', 'border', 'pause']
 
-
-
 def run():
     pg.clear()
     pg.smoothwire()
-    transparent()
+    pg.transparent()
 
     n = 3, 2, 5
     a = pf.Formex(origin())
 
-    res = ask("Choose the model:", ["None", "2D", "3D", "Help"])
+    res = pg.ask("Choose the model:", ["None", "2D", "3D", "Help"])
     if res == "None":
         return
     if res == "Help":
@@ -89,67 +84,67 @@ def run():
     ndim = int(res[0])
 
     if ndim == 2:
-        view('front')
+        pg.view('front')
     else:
-        view('iso')
+        pg.view('iso')
 
     for i in range(ndim):
         a = a.extrude(n[i], i)
 
     pg.draw(a)
-    drawNumbers(a)
+    pg.drawNumbers(a)
 
     pg.clear()
     m = a.toMesh().setProp(1)
     pf.PF.update({'mesh': m})
     pg.draw(m)
-    drawNumbers(m)
+    pg.drawNumbers(m)
     pause(msg="%s elements" % m.nelems())
 
 
     pg.flat()
-    e = Mesh(m.coords, m.getLowerEntities(1)).setProp(2)
+    e = pf.Mesh(m.coords, m.getLowerEntities(1)).setProp(2)
     pg.clear()
     pg.draw(e)
-    drawNumbers(e)
+    pg.drawNumbers(e)
     pause(msg="%s edges" % e.nelems())
 
-    e = Mesh(m.coords, m.edges).setProp(2)
+    e = pf.Mesh(m.coords, m.edges).setProp(2)
     pg.clear()
     pg.draw(e)
-    drawNumbers(e)
+    pg.drawNumbers(e)
     pause(msg="%s unique edges" % e.nelems())
 
     pg.smoothwire()
-    e = Mesh(m.coords, m.getLowerEntities(2)).setProp(3)
+    e = pf.Mesh(m.coords, m.getLowerEntities(2)).setProp(3)
     pg.clear()
     pg.draw(e)
-    drawNumbers(e)
+    pg.drawNumbers(e)
     pause(msg="%s faces" % e.nelems())
 
-    e = Mesh(m.coords, m.faces).setProp(3)
+    e = pf.Mesh(m.coords, m.faces).setProp(3)
     pg.clear()
     pg.draw(e)
-    drawNumbers(e)
+    pg.drawNumbers(e)
     pause(msg="%s unique faces" % e.nelems())
 
-    e = Mesh(m.coords, m.getBorder()).setProp(4)
+    e = pf.Mesh(m.coords, m.getBorder()).setProp(4)
     pf.PF.update({'border': e})
     pg.clear()
     pg.draw(e)
-    drawNumbers(e)
+    pg.drawNumbers(e)
     pause(msg="%s border elements" % e.nelems())
 
     pg.clear()
     m = m.setProp(np.arange(m.nelems()))
     pg.draw(m)
-    drawNumbers(m)
+    pg.drawNumbers(m)
     pause(msg="mesh with properties")
 
     e = m.getBorderMesh()
     pg.clear()
     pg.draw(e)
-    drawNumbers(e)
+    pg.drawNumbers(e)
     print("border elements inherit the properties")
 
 if __name__ == '__draw__':

@@ -24,14 +24,11 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Pickable
 
 This example illustrates the use of the pickable argument in pick functions
 and the pickable attribute of Actors.
 """
-
-
 _level = 'normal'
 _topics = ['pick']
 _techniques = ['pickable']
@@ -49,8 +46,8 @@ def run():
     pg.reset()
     pg.clear()
     pg.smoothwire()
-    bgcolor(white)
-    view('right')
+    pg.bgcolor(white)
+    pg.view('right')
 
     # Create some geometrical objects (sphere, cone, cylinder)
     objects = createGeometry()
@@ -60,7 +57,7 @@ def run():
 
     # draw the objects
     actors = pg.draw(objects)
-    zoomAll()
+    pg.zoomAll()
 
     # pick elements
     if pf.GUI.runallmode:

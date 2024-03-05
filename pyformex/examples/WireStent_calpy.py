@@ -80,11 +80,11 @@ def analysis(stent):
     if checkWorkdir():
         workdir = pf.cfg['workdir']
     else:
-        tmpdir = utils.TempDir()
+        tmpdir = pf.utils.TempDir()
         workdir = tmpdir.path
     outfilename = workdir / 'WireStent_calpy.out'
     outfile = open(outfilename, 'w')
-    print("Output is written to file '%s' in %s" % (outfilename, Path.cwd()))
+    print("Output is written to file '%s' in %s" % (outfilename, pf.Path.cwd()))
     stdout_saved = sys.stdout
     sys.stdout = outfile
     print("# File created by pyFormex on %s" % time.ctime())
@@ -226,13 +226,13 @@ def postproc(coords, elements, displ, frc):
     pg.clear()
     pg.draw(results, color=cval)
 
-    bgcolor('lightgreen')
+    pg.bgcolor('lightgreen')
     pg.linewidth(3)
     x = pf.canvas.width()//2
     TA = pg.drawText('Normal force in the members', (x, 100), size=32)
     CLA = ColorLegend(CS, 100, 10, 20, 30, 200)
     decorate(CLA)
-    sleep(3)
+    pg.sleep(3)
 
     # and a deformed plot on multiple scales
     dscales = np.arange(1, 6) * 1.0
@@ -268,7 +268,7 @@ def run():
     if pf.options.gui:
          postproc(*results)
 
-         if ack("Show the analysis output file?"):
+         if pg.ack("Show the analysis output file?"):
              showFile(outfilename)
 
 

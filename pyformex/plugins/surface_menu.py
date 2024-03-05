@@ -31,6 +31,7 @@ Surface operations plugin menu for pyFormex.
 """
 
 import pyformex as pf
+import pyformex.gui.guicore as pg
 from pyformex.gui import menu
 from pyformex.plugins import plot2d
 from pyformex.plugins import fe_abq
@@ -38,8 +39,6 @@ from pyformex.arraytools import niceLogSize
 from pyformex.trisurface import TriSurface, fillBorder
 from pyformex.plugins.tools import Plane
 from pyformex.plugins import geometry_menu as gm
-from pyformex.gui import draw as gs
-from pyformex.gui.draw import *
 utils = pf.utils
 
 _name_ = 'surface_menu_'
@@ -336,7 +335,7 @@ def showStatisticsDialog():
 
     dispmodes = ['On Domain', 'Histogram', 'Cumulative Histogram']
     keys = list(SelectableStatsValues.keys())
-    _stat_dia = gs.Dialog(
+    _stat_dia = pg.Dialog(
         caption='Surface Statistics', items=[
             _C('', [
                 _I('Value', itemtype='vradio', choices=keys),
@@ -370,7 +369,7 @@ def showSurfaceValue(S, txt, val, onEdges):
     else:
         M = S
     fld = Field(M, 'elemc', val)
-    drawField(fld)
+    pg.drawField(fld)
     #drawText(txt, (10, 240), size=18)
 
 

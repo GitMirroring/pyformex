@@ -53,10 +53,10 @@ rfuncs = [
 
 # Define a dictionary of planar cross sections
 cross_sections = {}
-# select the planar patterns from the simple module
-for cs in simple.Pattern:
-    if re.search('[a-zA-Z]', simple.Pattern[cs][2:]) is None:
-        cross_sections[cs] = simple.Pattern[cs]
+# select the planar patterns from the pf.simple.module
+for cs in pf.simple.Pattern:
+    if re.search('[a-zA-Z]', pf.simple.Pattern[cs][2:]) is None:
+        cross_sections[cs] = pf.simple.Pattern[cs]
 # add some more patterns
 cross_sections.update({
     'channel': 'l:1223',
@@ -130,7 +130,7 @@ def createSpiralCurve(turns, nseg):
     else:
         zf = lambda x: 0.0
 
-    X = simple.grid1(nseg+1).scale(turns*2*np.pi/nseg)
+    X = pf.simple.grid1(nseg+1).scale(turns*2*np.pi/nseg)
     Y = X.spiral((1,0,2), rfunc=rf, zfunc=zf, angle_spec=at.RAD)
     return PolyLine(Y)
 
@@ -172,9 +172,9 @@ def show():
             pg.draw(structure, color='orange')
 
     if flyalong:
-        flyAlong(PL.scale(1.1).trl([0.0, 0.0, 0.2]), upvector=[0., 0., 1.], sleeptime=0.1)
+        pg.flyAlong(PL.scale(1.1).trl([0.0, 0.0, 0.2]), upvector=[0., 0., 1.], sleeptime=0.1)
 
-        view('front')
+        pg.view('front')
 
 
 
@@ -202,7 +202,7 @@ def createDialog():
     global dialog
 
     # Create the dialog
-    dialog = Dialog(caption=_name, store=_name+'_ data',
+    dialog = pg.Dialog(caption=_name, store=_name+'_ data',
         items = dialog_items,
         actions = [('Close', close), ('Show', show)],
         default = 'Show'

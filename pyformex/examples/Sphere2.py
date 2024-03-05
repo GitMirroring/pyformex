@@ -30,11 +30,9 @@ Displays subsequent approximations of a sphere. In each step two spheres
 are drawn: the left ons is a frame structure (simple.sphere2), the right
 one a triangulated surface (simple.sphere3).
 
-Remark that simple.sphere3 may contain degenerate triangles at the north and
+Remark that pf.simple.sphere3 may contain degenerate triangles at the north and
 south pole.
 """
-
-
 _level = 'normal'
 _topics = ['geometry', 'surface', 'sphere']
 _techniques = ['color']
@@ -62,7 +60,7 @@ def run():
         pg.draw(s, bbox=bb)  # ,color='random')
         nx = int(m*nx)
         ny = int(m*ny)
-        sleep(2)
+        pg.sleep(2)
 
 if __name__ == '__draw__':
     run()

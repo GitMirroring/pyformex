@@ -161,7 +161,7 @@ def run():
     global dialog
 
     # Create the modeless dialog widget
-    dialog = Dialog(input_data, enablers=input_enablers, autoprefix=True,
+    dialog = pg.Dialog(input_data, enablers=input_enablers, autoprefix=True,
                     caption='Dialog',
                     actions = [('Close', close), ('Show', show)],
                     default='Show',

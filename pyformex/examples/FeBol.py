@@ -24,11 +24,9 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """FeBol
 
 """
-
 _level = 'advanced'
 _topics = ['FEA']
 _techniques = ['properties', 'export']
@@ -78,23 +76,23 @@ def run():
     scale = 15.   # scale (grid unit in mm)
 
     # Create a solid sphere
-    BolSurface = simple.sphere().scale(scale)
+    BolSurface = pf.simple.sphere().scale(scale)
     try:
         # tetgen may not be available
         Bol = BolSurface.tetgen(quality=True).setProp(pbol)
     except Exception:
         return
     pg.draw(Bol)
-    view('xz')
+    pg.view('xz')
 
     # Create top and bottom plates
-    plate = simple.rectangle(4, 4).toMesh().centered()
+    plate = pf.simple.rectangle(4, 4).toMesh().centered()
     topplate = plate.setProp(ptop).trl(2, 1.).scale(scale)
     botplate = plate.setProp(pbot).trl(2, -1.).scale(scale)
     pg.draw([topplate, botplate])
 
     # model is completely drawn, keep fixed bbox
-    setDrawOptions({'bbox': 'last', 'marksize': 8})
+    pg.setDrawOptions({'bbox': 'last', 'marksize': 8})
 
     # Assemble the model
     FEM = FEModel(meshes=[Bol, topplate, botplate])
@@ -102,7 +100,7 @@ def run():
     # Create the property database
     PDB = PropertyDB()
 
-    # In this simple example, we do not use a material/section database,
+    # In this pf.simple.example, we do not use a material/section database,
     # but define the data directly
     steel = {
         'name': 'steel',
@@ -154,7 +152,7 @@ def run():
         # e.g. pbref = FEM.elems[1][0][0], the very first node in the group
         reftop = groupCentralPoint(FEM, 1)
         print("Top plate refnode: %s" % reftop)
-        pg.draw(FEM.coords[reftop], color=green)
+        pg.draw(FEM.coords[reftop], color='green')
         PDB.elemProp(set=eset[ptop], name='TopPlate', eltype='R3D4', section=ElemSection(sectiontype='rigid', refnode=reftop))
     else:
         PDB.elemProp(set=eset[ptop], name='TopPlate', eltype='CPS4', section=ElemSection(section=steel_plate, material=steel))
@@ -163,7 +161,7 @@ def run():
     # Bottom plate is rigid or elasto-plastic
     refbot = groupCentralPoint(FEM, 2)
     print("Bottom plate refnode: %s" % refbot)
-    pg.draw(FEM.coords[refbot], color=blue)
+    pg.draw(FEM.coords[refbot], color='blue')
     PDB.elemProp(set=eset[pbot], name='BottomPlate', eltype='R3D4', section=ElemSection(sectiontype='rigid', refnode=refbot))
 
     # Set the boundary conditions
@@ -217,8 +215,8 @@ def run():
 
     data = AbqData(FEM, prop=PDB, steps=[step1], res=res, initial=['init'])
 
-    if ack('Export this model in ABAQUS input format?', default='No'):
-        fn = askFilename(filter='inp')
+    if pg.ack('Export this model in ABAQUS input format?', default='No'):
+        fn = pg.askFilename(filter='inp')
         if fn:
             data.write(jobname=fn, group_by_group=True)
 

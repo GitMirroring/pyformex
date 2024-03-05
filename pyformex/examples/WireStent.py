@@ -36,9 +36,9 @@ _data = _name + '_data'
 
 def drawFull(M):
     pg.draw(M)
-    drawNumbers(M, color='red')
+    pg.drawNumbers(M, color='red')
     pg.draw(M.coords)
-    drawNumbers(M.coords, gravity='NE')
+    pg.drawNumbers(M.coords, gravity='NE')
 
 class DoubleHelixStent():
     """Constructs a double helix wire stent.
@@ -131,7 +131,7 @@ def run():
     pg.wireframe()
     pg.reset()
 
-    dia = Dialog(caption=_name, store=_data, items=[
+    dia = pg.Dialog(caption=_name, store=_data, items=[
         _I('De', 10., text='External diameter of the stent'),
         _I('L', 80., text='Length of the stent'),
         _I('nx', 6, min=1, text='Number of wires in a single winding direction '),
@@ -148,7 +148,7 @@ def run():
     H = DoubleHelixStent(**res)
     pg.clear()
     pg.smooth()
-    view('iso')
+    pg.view('iso')
 
     if show=='Curves':
         wires = H.getWireAxes()

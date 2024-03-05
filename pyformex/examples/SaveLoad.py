@@ -28,7 +28,6 @@
 
 Example illustrating the saving to and loading from a file in
 the pyFormex zip format (PZF).
-
 """
 _level = 'normal'
 _topics = ['save']
@@ -41,7 +40,7 @@ from pyformex.examples.Spirals import createSpiral
 def run():
     pg.clear()
     pg.smoothwire()
-    view('xz')
+    pg.view('xz')
 
     F = cylinder(3, 4, 12, 2)
     M = rectangleWithHole(10, 10, 3, 6, 3)
@@ -54,7 +53,7 @@ def run():
     F.setProp('range')
     M.attrib(color='fld:dist3n', lighting=False)
     T.attrib(color='gold', mode='smooth')
-    data = at.length(M.coords - [5., 3., 0.])
+    data = pf.at.length(M.coords - [5., 3., 0.])
     M.addField('node', data, 'dist')
     data = abs(M.coords - [5., 3., 0.])
     data /= data.max()
@@ -62,7 +61,7 @@ def run():
     data = abs(M.centroids() - [5., 3., 0.])
     data /= data.max()
     M.addField('elemc', data, 'dist3c')
-    X = Coords('263374').scale(5).rotate(-90., 0).trl([10., 10., 10.])
+    X = pf.Coords('263374').scale(5).rotate(-90., 0).trl([10., 10., 10.])
     X[-1].y -= 5
     C = BezierSpline(X, degree=3, closed=True)
     C.attrib(linewidth=2, color=pyformex_pink)
@@ -91,9 +90,9 @@ model to.
     if checkWorkdir():
         indir = pf.cfg['workdir']
     else:
-        tmpdir = utils.TempDir()
+        tmpdir = pf.utils.TempDir()
         indir = tmpdir.path
-    fn = askFilename(indir / 'saveload_1.pzf', 'pzf')
+    fn = pg.askFilename(indir / 'saveload_1.pzf', 'pzf')
     if not fn:
         return
 

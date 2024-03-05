@@ -34,36 +34,34 @@ viewport has a completely free camera.
 Note: This is a feature under development. Currently you need to construct
 the scene first and then set/lock the layout.
 """
-
 _level = 'advanced'
 _topics = ['surface']
 _techniques = ['viewport', 'frontview', 'camera']
 
-
 def fourview():
-    layout(4)
+    pg.layout(4)
     for i in range(1,4):
         pf.GUI.viewports.linkScene(i,0)
-    viewport(0)
-    view('front')
+    pg.viewport(0)
+    pg.view('front')
     pf.canvas.update()
     pf.canvas.camera.lockview()
-    viewport(1)
-    view('right')
+    pg.viewport(1)
+    pg.view('right')
     pf.canvas.camera.lockview()
-    viewport(2)
-    view('top')
+    pg.viewport(2)
+    pg.view('top')
     pf.canvas.camera.lockview()
-    viewport(3)
-    view('iso0')
+    pg.viewport(3)
+    pg.view('iso0')
     for i in range(1,4):
         pf.GUI.viewports[i].redrawAll()
         pf.GUI.viewports[i].zoomAll()
 
 def run():
-    resetAll()
-    frontview('xz')
-    setTriade()
+    pg.resetAll()
+    pg.frontview('xz')
+    pg.setTriade()
     S = pf.Formex.read(pf.cfg['datadir'] / 'man.pgf')
     pg.draw(S)
     fourview()

@@ -54,7 +54,7 @@ def run():
 
     pg.reset()
     pg.clear()
-    bgcolor('lightgrey')
+    pg.bgcolor('lightgrey')
 
     # create a truss (Vandepitte, Chapter 1, p.16)
     n = 5
@@ -126,7 +126,7 @@ def run():
     matnod = np.concatenate([reshape(props+1, (nelems, 1)), elems+1], 1)
     ndof=bcon.max()
     nlc=1
-    loads=np.zeros((ndof, nlc), at.Float)
+    loads=np.zeros((ndof, nlc), pf.Float)
     loads[:, 0]=AssembleVector(loads[:, 0], [0.0, -50.0, 0.0], bcon[nr_loaded, :])
 
     # Running calpy analysis
@@ -135,11 +135,11 @@ def run():
         wrkdir = pf.cfg['workdir']
         print(f"Using workdir {wrkdir}")
     else:
-        tmpdir = utils.TempDir()
+        tmpdir = pf.utils.TempDir()
         wrkdir = tmpdir.path
         print(f"Created tempdir {wrkdir}")
     # USe a filename with same name as script
-    outfile = (wrkdir / Path(__file__).name).with_suffix('.out')
+    outfile = (wrkdir / pf.Path(__file__).name).with_suffix('.out')
     print(f"outfile is {outfile}")
     print("Output is written to file '%s'" % outfile.resolve())
     stdout_saved = sys.stdout
@@ -178,7 +178,7 @@ def run():
     pg.clear()
     pg.draw(results, color=cval)
 
-    bgcolor('lightgreen')
+    pg.bgcolor('lightgreen')
     pg.linewidth(3)
     pg.drawText('Normal force in the truss members', (400, 100), size=12)
     CLA = ColorLegend(CS, 256, 10, 20, 30, 200)
@@ -198,7 +198,7 @@ def run():
     pg.drawText('Normal force in the truss members', (400, 100), size=14)
     pg.drawText('Deformed geometry (scale %.2f)' % dscale, (400, 130), size=12)
 
-    if ack("Show the output file?"):
+    if pg.ack("Show the output file?"):
         showFile(outfile)
 
 

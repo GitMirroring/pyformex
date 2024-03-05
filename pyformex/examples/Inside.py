@@ -27,20 +27,18 @@
 """Inside
 
 This example shows how to find out if points are inside a closed surface.
-
 """
 _name = 'Inside'
 _level = 'normal'
 _topics = ['surface', 'vtk']
 _techniques = ['inside', 'timer', 'multitask']
 
-
 filename = pf.cfg['datadir'] / 'horse.off'
 
 
 def getData():
     """Ask input data from the user."""
-    dia = Dialog(caption=_name, store=_name+'_data', items=[
+    dia = pg.Dialog(caption=_name, store=_name+'_data', items=[
         _G('Surface', [
             _I('surface', 'file', choices=['file', 'sphere']),
             _I('filename', filename, text='Image file', itemtype='filename', filter='surface', mode='exist'),
@@ -76,7 +74,7 @@ def create():
     if surface == 'file':
         S = TriSurface.read(filename).centered()
     elif surface == 'sphere':
-        S = simple.sphere(ndiv=grade)
+        S = pf.simple.sphere(ndiv=grade)
 
     if refine > S.nedges():
         S = S.refine(refine)
@@ -90,7 +88,7 @@ def create():
     # Create points
 
     if points == 'grid':
-        P = simple.regularGrid([-1., -1., -1.], [1., 1., 1.], [nx-1, ny-1, nz-1])
+        P = pf.simple.regularGrid([-1., -1., -1.], [1., 1., 1.], [nx-1, ny-1, nz-1])
     else:
         P = np.random.rand(nx*ny*nz*3)
 
@@ -99,7 +97,7 @@ def create():
     tr = np.array(trl)
     P = pf.Formex(P.reshape(-1, 3)).resized(sc*siz).centered().translate(tr*siz)
     pg.draw(P, marksize=1, color='black')
-    zoomAll()
+    pg.zoomAll()
 
     return S, P
 
@@ -111,9 +109,9 @@ def testInside(S, P, method, atol, multi):
 
     bb = bboxIntersection(S, P)
     drawBbox(bb, color=np.array(red), linewidth=2)
-    P = Coords(P).points()
+    P = pf.Coords(P).points()
 
-    if method == 'vtk' and not utils.Module.has('vtk'):
+    if method == 'vtk' and not pf.utils.Module.has('vtk'):
         warning("You need to install python-vtk!")
         return
 
@@ -124,11 +122,11 @@ def testInside(S, P, method, atol, multi):
           f" found {len(ind)} inside points in {t.mem:.6f} seconds")
 
     if len(ind) > 0:
-        pg.draw(P[ind], color=green, marksize=3, ontop=True, nolight=True, bbox='last')
+        pg.draw(P[ind], color='green', marksize=3, ontop=True, nolight=True, bbox='last')
 
 
 def run():
-    resetAll()
+    pg.resetAll()
     pg.clear()
     pg.smooth()
 

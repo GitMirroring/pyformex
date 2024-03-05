@@ -75,9 +75,9 @@ def run():
     global viewer, pcolor, px, py
     pg.clear()
     pg.smooth()
-    lights(True)
-    transparent(False)
-    view('iso')
+    pg.lights(True)
+    pg.transparent(False)
+    pg.view('iso')
 
     image = None
     scaled_image = None
@@ -138,8 +138,8 @@ def run():
     mH0 = mH.scale(scale).translate(trl)
 
     dg0 = pg.draw(mH0, mode='wireframe')
-    zoomAll()
-    zoom(0.5)
+    pg.zoomAll()
+    pg.zoom(0.5)
     print("Create %s x %s patches" % (px, py))
 
     # Create the transforms
@@ -154,7 +154,7 @@ def run():
         # translate the points that miss the surface in projection
         # over the maximum distance of projected points (in -z direction)
         x = mH0.coords.reshape(-1, 3)
-        d = at.length(x[ind] - pts)
+        d = pf.at.length(x[ind] - pts)
         x = x.trl(v, -d.max())
         # fill in the projected points
         x[ind] = pts
@@ -175,8 +175,8 @@ def run():
     pg.undraw(dx);
     pg.undraw(d0);
     pg.undraw(dg0);
-    view('front')
-    zoomAll()
+    pg.view('front')
+    pg.zoomAll()
 
 if __name__ == '__draw__':
     run()

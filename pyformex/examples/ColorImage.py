@@ -81,9 +81,9 @@ def loadImage(fn):
 def run():
     global image, scaled_image, viewer
     pg.flat()
-    lights(False)
-    transparent(False)
-    view('front')
+    pg.lights(False)
+    pg.transparent(False)
+    pg.view('front')
 
     # default image file
     filename = pf.cfg['datadir'] / 'butterfly.png'
@@ -149,17 +149,17 @@ def run():
         pg.drawText('Created with pyFormex', (20, 40), size=24)
 
     drawTransform(transform)
-    zoomAll()
+    pg.zoomAll()
 
 
-    ## layout(2)
-    ## viewport(0)
+    ## pg.layout(2)
+    ## pg.viewport(0)
     ## drawTransform('cylindrical')
-    ## zoomAll()
+    ## pg.zoomAll()
 
-    ## viewport(1)
+    ## pg.viewport(1)
     ## drawTransform('spherical')
-    ## zoomAll()
+    ## pg.zoomAll()
 
 if __name__ == '__draw__':
     run()

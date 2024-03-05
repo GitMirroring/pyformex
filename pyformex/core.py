@@ -43,7 +43,7 @@ Warning
 This module is currently in transient state and subject to future changes.
 """
 #import numpy as np
-from . import arraytools as at
+from . import arraytools
 from . import candy
 from . import color
 from . import coords
@@ -58,11 +58,14 @@ from . import simple
 from . import utils
 from .plugins import nurbs
 
-from .arraytools import Float, Int
+at = arraytools
+gt = geomtools
+
+from .arraytools import Int, Float, DEG, RAD, sind, cosd, tand
 from .color import Color, colorArray, palette
 from .coords import Coords, bbox, bboxIntersection, align, pattern
 from .coordsys import CoordSys
-from .curve import BezierSpline, PolyLine
+from .curve import BezierSpline, PolyLine, Contour
 from .elements import Elems
 from .field import Field
 from .fileread import readGeometry

@@ -27,8 +27,6 @@
 """TrussBridge
 
 """
-
-
 _level = 'normal'
 _topics = ['geometry']
 _techniques = ['color']
