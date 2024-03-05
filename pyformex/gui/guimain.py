@@ -609,12 +609,11 @@ class Gui(QtWidgets.QMainWindow):
             print("Toggle between app and script")
         from pyformex import apps
         appname = pf.cfg['curfile']
-        print("GUIMAIN {appname=}")
         if pf.utils.is_script(appname):
             path = pf.Path(appname).parent
             appdir = apps.findAppDir(path)
             if appdir:
-                appname = path.stem
+                appname = appname.stem
                 pkgname = appdir.pkg
                 appname = f"{pkgname}.{appname}"
                 self.setcurfile(appname)
@@ -792,17 +791,16 @@ class Gui(QtWidgets.QMainWindow):
         This includes the GUI size and position
         """
         if pf.debugon(pf.DEBUG.CONFIG):
-            print('Store current settings')
+            print('Store current GUI settings in prefcfg')
         # store the history and main window size/pos
         pf.prefcfg['gui/scripthistory'] = self.scripthistory.files
         pf.prefcfg['gui/apphistory'] = self.apphistory.files
         if not pf.options.geometry:
-            # if geometry is specified, we do not store it
-            pf.prefcfg.update({
-                'size': (self.width(), self.height()),
-                'pos': (self.x(), self.y()),
-                'splitsize': (self.central.height(), self.console.height()),
-            }, name='gui')
+            # store geometry (unless it was specified on cmdline)
+            pf.prefcfg['gui/size'] = (self.width(), self.height())
+            pf.prefcfg['gui/pos'] = (self.x(), self.y())
+            pf.prefcfg['gui/splitsize'] = (
+                self.central.height(), self.console.height())
 
 
     def findDialog(self, name):

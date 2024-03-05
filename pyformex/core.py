@@ -71,7 +71,7 @@ from .filewrite import  writeGeometry
 from .formex import Formex, connect
 from .geomfile import GeometryFile
 from .globalformat import floatformat, intformat
-from .main import onExit
+from ._main import onExit, savePreferences
 from .mesh import Mesh
 from .multi import splitArgs, multitask
 from .path import Path

@@ -193,7 +193,7 @@ def detected(detect):
     if detect != 'probed':
         header = "Already " + header
     pg.showText(
-        pf.main.whereami() + '\n\n' +
+        pf.cmdtools.whereami() + '\n\n' +
         pf.software.reportSoftware(detect, header=header),
         mono=True)
 

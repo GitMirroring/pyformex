@@ -24,18 +24,17 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """pyFormex startup module
 
 Running this module from the Python3 interpreter will start the
 pyFormex program::
 
-    python3 _main.py
+    python3 pyformex.py
 
 Parameters can be passed to pyFormex if you precede them with a '--'
 option::
 
-    python3 _main.py -- --help
+    python3 pyformex.py -- --help
 
 However, pyFormex comes with an executable (called pyformex or
 pyformex-VERSION) that simplifies the startup::
@@ -88,7 +87,6 @@ if len(sys.argv) > 1:
 ###############
 
 if __name__ == "__main__":
-    print(sorted(dir(pf)))
     res = pf.main(sys.argv[2:])
     sys.exit(res)
 

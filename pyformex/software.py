@@ -837,7 +837,7 @@ def reportSoftware(soft='probe', header=None, sort=False):
         software.
     """
     from pyformex import utils
-    from .colors import ansi
+    from .color import ansi
     notprobed = '-- Not probed --'
     notfound = ansi.fg(255,0,0) + '** Not found **' + ansi.reset_all
 
@@ -851,7 +851,6 @@ def reportSoftware(soft='probe', header=None, sort=False):
 
     if isinstance(soft, str):
         detect = soft=='probe'
-        print(f"{detect=}")
         soft = detectedSoftware(detect=detect)
     s = ""
     if header:

@@ -103,7 +103,7 @@ def updateSettings(res, save=None):
     if pf.debugon(pf.DEBUG.CONFIG):
         print("\nNEW SETTINGS\n", pf.cfg)
         print("\nNEW PREFERENCES\n", pf.prefcfg)
-    pf.main.savePreferences()
+    pf._main.savePreferences()
 
 
 def settings():
@@ -792,7 +792,7 @@ def editPreferences():
         pf.warning("You have no writable preferences file")
         return
 
-    if not pf.main.savePreferences():
+    if not pf._main.savePreferences():
         if pf.warning(
                 "Could not save to preferences file "
                 + pf.preffile
@@ -813,7 +813,7 @@ def saveAndUnwatchPreferences():
     """
     if pf.preffile:
         pf.GUI.filewatch.removeWatch(pf.preffile)
-        pf.main.savePreferences()
+        pf._main.savePreferences()
 
 
 def reloadAndUnwatchPreferences():

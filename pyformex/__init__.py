@@ -59,7 +59,7 @@ _copyright = 'Copyright (C) 2004-2024 Benedict Verhegghe'
 _url = 'http://pyformex.org'
 
 from .path import Path
-from .startup import *  # noqa: F403
+from ._startup import *  # noqa: F403
 
 # Placeholder for excutable, if pyformex: filled in by startup.py
 _executable = Path(sys.executable)
@@ -104,10 +104,8 @@ prefcfg = None  # the preferenced configuration
 refcfg = None  # the reference configuration
 preffile = None  # the file where the preferenced configuration will be saved
 
-# Import the remaining pyFormex core functionality
-from .main import main
-print(main)
-#from .tinycore import *
+# Import the pyFormex main function
+from ._main import main, onExit, savePreferences
 
 def publicKeys(module=None, skip='_'):
     if module is None:
@@ -123,7 +121,8 @@ def publicVars(module=None, skip='_'):
         _dict = vars(module)
     return [item for item in _dict.items() if not item[0].startswith(skip)]
 
-
+# Import the remaining pyFormex core functionality can only be done after
+# loading all the required modules.
 def _finalize_startup():
     from . import core
     if __debug__:

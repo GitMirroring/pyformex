@@ -24,10 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
-# This is the only pyFormex module that is imported by the main script,
-# so this is the place to put startup code
-
 """pyFormex command line tools
 
 This module contains some command line tools that are run through the
@@ -432,8 +428,8 @@ def processOptions(options):
 
     if options.detect:
         from . import software
-        from . import main
-        main.override_config('bindings', 'gui/bindings')
+        from . import _main
+        _main.override_config('bindings', 'gui/bindings')
         from pyformex import gui  # noqa: F401 (to get correct bindings)
         print("Detecting installed helper software")
         print(software.reportSoftware())

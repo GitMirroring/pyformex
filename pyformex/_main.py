@@ -24,11 +24,10 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """pyFormex main module
 
-This module contains the main function of pyFormex, which is run by the
-startup script.
+This module contains the main function of pyFormex, which is normally run
+by the ``pyformex`` command.
 """
 import sys
 import os
@@ -122,7 +121,7 @@ def load_user_config():  # noqa: C901
             Path.mkdir(pf.preffile.parent, parents=True, exist_ok=True)
             pf.preffile.touch()
         except Exception:
-            pf.startup_messages.append(
+            pf._startup.messages.append(
                 f"Could not create the user configuration file {pf.preffile}.\n"
                 "User preferences will not be saved.\n")
             pf.preffile = None
@@ -298,6 +297,9 @@ def savePreferences():
     del pf.prefcfg['render/light2']
     del pf.prefcfg['render/light3']
 
+    if pf.GUI:  # in case we get called from Settings menu: update this
+        pf.GUI.writeSettings()
+
     if pf.debugon(pf.DEBUG.CONFIG):
         print("=" * 60)
     if pf.debugon(pf.DEBUG.CONFIG):
@@ -306,9 +308,11 @@ def savePreferences():
         pf.prefcfg.write(pf.preffile)
         if pf.debugon(pf.DEBUG.CONFIG):
             print(f"Saved preferences to file {pf.preffile}")
+        return True
     except Exception as e:
         print(e)
         print("!!! The user preferences were not saved!!!")
+        return False
 
 
 def override_config(option, setting, delete=True):
@@ -478,7 +482,7 @@ def main(args=[]):  # noqa: C901
     ## Check required modules ##
     software.Module.has('numpy', fatal=True)
     # minimal supported numpy version
-    software.Module.require('numpy', pf.startup.numpy_version)
+    software.Module.require('numpy', pf._startup.numpy_version)
     import numpy
     numpy.set_printoptions(**pf.cfg['numpy/printoptions'])
 
@@ -556,9 +560,9 @@ def main(args=[]):  # noqa: C901
             pf.print(pf.banner())
 
         # Display the startup warnings
-        if pf.startup.messages:
-            pf.warning('\n\n'.join(pf.startup.messages))
-            #pf.startup.messages = [] # keep to show later?
+        if pf._startup.messages:
+            pf.warning('\n\n'.join(pf._startup.messages))
+            #pf._startup.messages = [] # keep to show later?
         #
         # Qt may have changed the locale.
         # Since a LC_NUMERIC setting other than C may cause lots of troubles
