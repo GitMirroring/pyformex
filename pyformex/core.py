@@ -85,5 +85,6 @@ from .timing import Timing
 from .trisurface import TriSurface, mergedSurface, fillBorder
 from .varray import Varray
 
+from .plugins.nurbs import NurbsCurve, globalInterpolationCurve
 
 # End

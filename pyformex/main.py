@@ -48,7 +48,7 @@ def onExit(func):
         raise ValueError("Expected a callable")
 
 
-def loadUserConfig():  # noqa: C901
+def load_user_config():  # noqa: C901
     """Load the pyFormex configuration
 
     Notes
@@ -436,7 +436,7 @@ def main(args=[]):  # noqa: C901
         return 0
 
     ## Load the user configuration ##
-    loadUserConfig()
+    load_user_config()
 
     ## Process special options which do not start pyFormex
     ## but depend on the user configuration
