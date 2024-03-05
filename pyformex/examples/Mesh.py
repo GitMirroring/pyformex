@@ -67,12 +67,11 @@ _level = 'beginner'
 _topics = ['geometry', 'mesh']
 _techniques = ['extrude', 'border', 'pause']
 
-from pyformex.gui.draw import *
 
 
 def run():
-    clear()
-    smoothwire()
+    pg.clear()
+    pg.smoothwire()
     transparent()
 
     n = 3, 2, 5
@@ -97,59 +96,59 @@ def run():
     for i in range(ndim):
         a = a.extrude(n[i], i)
 
-    draw(a)
+    pg.draw(a)
     drawNumbers(a)
 
-    clear()
+    pg.clear()
     m = a.toMesh().setProp(1)
     pf.PF.update({'mesh': m})
-    draw(m)
+    pg.draw(m)
     drawNumbers(m)
     pause(msg="%s elements" % m.nelems())
 
 
-    flat()
+    pg.flat()
     e = Mesh(m.coords, m.getLowerEntities(1)).setProp(2)
-    clear()
-    draw(e)
+    pg.clear()
+    pg.draw(e)
     drawNumbers(e)
     pause(msg="%s edges" % e.nelems())
 
     e = Mesh(m.coords, m.edges).setProp(2)
-    clear()
-    draw(e)
+    pg.clear()
+    pg.draw(e)
     drawNumbers(e)
     pause(msg="%s unique edges" % e.nelems())
 
-    smoothwire()
+    pg.smoothwire()
     e = Mesh(m.coords, m.getLowerEntities(2)).setProp(3)
-    clear()
-    draw(e)
+    pg.clear()
+    pg.draw(e)
     drawNumbers(e)
     pause(msg="%s faces" % e.nelems())
 
     e = Mesh(m.coords, m.faces).setProp(3)
-    clear()
-    draw(e)
+    pg.clear()
+    pg.draw(e)
     drawNumbers(e)
     pause(msg="%s unique faces" % e.nelems())
 
     e = Mesh(m.coords, m.getBorder()).setProp(4)
     pf.PF.update({'border': e})
-    clear()
-    draw(e)
+    pg.clear()
+    pg.draw(e)
     drawNumbers(e)
     pause(msg="%s border elements" % e.nelems())
 
-    clear()
+    pg.clear()
     m = m.setProp(np.arange(m.nelems()))
-    draw(m)
+    pg.draw(m)
     drawNumbers(m)
     pause(msg="mesh with properties")
 
     e = m.getBorderMesh()
-    clear()
-    draw(e)
+    pg.clear()
+    pg.draw(e)
     drawNumbers(e)
     print("border elements inherit the properties")
 

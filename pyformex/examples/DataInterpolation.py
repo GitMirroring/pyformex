@@ -46,7 +46,6 @@ _level = 'advanced'
 _topics = ['mesh', 'postprocess']
 _techniques = ['calpy', 'color']
 
-from pyformex.gui.draw import *
 
 # First, we need to import calpy. If you do not have calpy,
 # download it from ftp://bumps.ugent.be/pub/calpy
@@ -68,8 +67,8 @@ def run():
     nx, ny = 4, 3
     # plexitude
     nplex = 4
-    clear()
-    flatwire()
+    pg.clear()
+    pg.flatwire()
     M = pf.Formex('4:0123').replicm((nx, ny)).toMesh().convert('quad%s'%nplex, fuse=True)
     #draw(M,color=yellow)
 
@@ -95,20 +94,20 @@ def run():
     layout(2)
 
     viewport(0)
-    clear()
-    smoothwire()
+    pg.clear()
+    pg.smoothwire()
     lights(False)
-    draw(M, color=endata)
+    pg.draw(M, color=endata)
     drawNumbers(M.coords)
-    drawText("Per element interpolation", (20, 20))
+    pg.drawText("Per element interpolation", (20, 20))
 
     viewport(1)
-    clear()
-    smoothwire()
+    pg.clear()
+    pg.smoothwire()
     lights(False)
-    draw(M, color=colors)
+    pg.draw(M, color=colors)
     drawNumbers(M.coords)
-    drawText("Averaged nodal values", (20, 20))
+    pg.drawText("Averaged nodal values", (20, 20))
 
 if __name__ == '__draw__':
     run()

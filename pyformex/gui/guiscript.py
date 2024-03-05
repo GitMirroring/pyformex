@@ -2718,11 +2718,9 @@ def wireMode(mode):
         is zero, it becomes 1; if the old mode was None, it is left
         unchanged.
     """
-    print("WIREMODE")
     pf.canvas.setWireMode(mode)
     pf.canvas.update()
     pf.app.processEvents()
-    print("WIREMODE DONE")
 
 
 # These rendermode chaning functions are retained for compatiility.

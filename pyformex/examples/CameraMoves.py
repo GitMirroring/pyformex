@@ -67,13 +67,13 @@ def do_4step(func, nsteps, args, kargs):
 def run():
     frontview('xz')
     view('xz')
-    clear()
-    smoothwire()
+    pg.clear()
+    pg.smoothwire()
     B = Baumkuchen(m=12, n=36, k=12, e1=30, e2=5)
     # display 1/4 of the structure
     bb = B.bbox()
     bb[1][0] = 0.75*bb[0][0] + 0.25*bb[1][0]
-    draw(B, color='blue', bbox=bb)
+    pg.draw(B, color='blue', bbox=bb)
     cam = pf.canvas.camera
     options = ['Truck', 'Pan', 'Digital', 'Cancel']
     default = 0

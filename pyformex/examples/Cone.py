@@ -38,20 +38,19 @@ _level = 'beginner'
 _topics = ['geometry', 'surface']
 _techniques = ['dialog', 'color']
 
-from pyformex.gui.draw import *
 from pyformex import simple
 
 def run():
     global Cone, B1, B2, B3
-    reset()
-    smooth()
+    pg.reset()
+    pg.smooth()
     r=3.
     h=15.
     n=64
 
     Cone = simple.sector(r, 360., n, n, h=h, diag=None)
     #C.setProp(0)
-    draw(Cone, view='bottom')
+    pg.draw(Cone, view='bottom')
     #setDrawOptions({'bbox':None})
 
     print([str(i) for i in range(4)])
@@ -66,17 +65,17 @@ def run():
         B = simple.sphere3(n, n, r=0.9*r, bot=-90, top=90)
         B1 = B.translate([0., 0., 0.95*h])
         B1.setProp(1)
-        draw(B1)
+        pg.draw(B1)
 
         if nb > 1:
             B2 = B.translate([0.2*r, 0., 1.15*h])
             B2.setProp(2)
-            draw(B2)
+            pg.draw(B2)
 
         if nb > 2:
             B3 = B.translate([-0.2*r, 0.1*r, 1.25*h])
             B3.setProp(6)
-            draw(B3)
+            pg.draw(B3)
 
         zoomAll()
 

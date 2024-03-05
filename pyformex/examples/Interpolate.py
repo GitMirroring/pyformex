@@ -39,42 +39,41 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color', 'interpolate', 'subdivide']
 
-from pyformex.gui.draw import *
 
 def run():
-    clear()
-    flat()
+    pg.clear()
+    pg.flat()
 
     a = pf.Formex([[[0, 0, 0], [1, 0, 0]], [[1, 0, 0], [2, 0, 0]]]).setProp([1, 2])
     b = pf.Formex([[[0, 1, 0], [1, 1, 0]], [[1, 1, 0], [2, 1, 0]]]).setProp([3, 4])
     print("Two lines")
-    draw([a, b])
+    pg.draw([a, b])
     drawNumbers(a)
     drawNumbers(b)
 
     n = 5
 
-    pause()
+    pg.pause()
     c = a.interpolate(b, n)
     print("Interpolate between the two")
-    clear()
-    draw(c)
+    pg.clear()
+    pg.draw(c)
     drawNumbers(c)
 
-    pause()
+    pg.pause()
     d = a.interpolate(b, n, swap=True)
-    clear()
+    pg.clear()
     print("Interpolate again with swapped order")
-    draw(d)
+    pg.draw(d)
     drawNumbers(d)
     #return
 
-    pause()
+    pg.pause()
     f = c.subdivide(n)
     f.setProp((1, 3))
-    clear()
+    pg.clear()
     print("Subdivide the set of lines")
-    draw(f)
+    pg.draw(f)
     drawNumbers(f)
 
 

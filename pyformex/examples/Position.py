@@ -36,22 +36,21 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['position']
 
-from pyformex.gui.draw import *
 
 def drawObjectWithName(obj, name):
     """Draw an object and show its name at the center"""
-    drawText(name, obj.center(), size=40)
-    draw(obj)
+    pg.drawText(name, obj.center(), size=40)
+    pg.draw(obj)
 
 def drawPointsNumbered(pts, color, prefix):
     """Draw a set of points with their number"""
-    draw(pts, color=color, ontop=True, nolight=True)
+    pg.draw(pts, color=color, ontop=True, nolight=True)
     drawNumbers(Coords(pts), prefix=prefix)
 
 
 def run():
-    clear()
-    smoothwire()
+    pg.clear()
+    pg.smoothwire()
 
     # The object to reposition
     A = pf.Formex('4:0123', 1).replic2(6, 3)
@@ -71,11 +70,11 @@ def run():
     drawPointsNumbered(Y, green, 'Y')
     zoomAll()
 
-    pause()
+    pg.pause()
 
     # Reposition A so that X are aligned with Y
     C = A.position(X, Y)
-    draw(C, color=blue)
+    pg.draw(C, color=blue)
     zoomAll()
 
 if __name__ == '__draw__':

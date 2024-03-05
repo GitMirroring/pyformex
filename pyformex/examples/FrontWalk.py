@@ -34,7 +34,6 @@ _level = 'normal'
 _topics = ['mesh']
 _techniques = ['frontwalk']
 
-from pyformex.gui.draw import *
 
 def gradColor(n):
     """Create gradually varying colors for n values"""
@@ -44,9 +43,9 @@ def gradColor(n):
 
 def run():
     from pyformex.mesh import rectangle
-    clear()
+    pg.clear()
     M = rectangle(L=1, W=1, nl=50, nw=50)
-    draw(M)
+    pg.draw(M)
 
     # Walk 0: start at elements 10 and 600
     e0 = [10, 600]
@@ -72,23 +71,23 @@ def run():
     c = [p0, p1, p2, p3]
     cm = [gradColor(ci.max()) for ci in c]
 
-    smoothwire()
+    pg.smoothwire()
     view('front')
     nc = len(c)
     layout(nc)
 
     for i in range(nc):
         viewport(i)
-        clear()
+        pg.clear()
         view('front')
-        draw(M, color=c[i])
+        pg.draw(M, color=c[i])
 
 
     if ack("Redraw with smooth colors?"):
         for i in range(nc):
             viewport(i)
-            clear()
-            draw(M, color=c[i], colormap=cm[i])
+            pg.clear()
+            pg.draw(M, color=c[i], colormap=cm[i])
 
 
 if __name__ == '__draw__':

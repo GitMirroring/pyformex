@@ -39,7 +39,6 @@ _level = 'normal'
 _topics = ['export']
 _techniques = ['webgl']
 
-from pyformex.gui.draw import *
 
 from pyformex.simple import sphere, sector, cylinder
 from pyformex.mydict import Dict
@@ -49,9 +48,9 @@ from pyformex.examples.WebGL import createGeometry
 
 
 def run():
-    reset()
-    clear()
-    smooth()
+    pg.reset()
+    pg.clear()
+    pg.smooth()
     transparent()
     bgcolor(white)
     view('right')
@@ -63,7 +62,7 @@ def run():
     pf.PF.update([(obj.attrib.name, obj) for obj in objects])
 
     # draw the objects
-    drawn_objects = draw(objects)
+    drawn_objects = pg.draw(objects)
     zoomAll()
 
     # create an object dialog

@@ -33,42 +33,41 @@ _level = 'advanced'
 _topics = ['decors']
 _techniques = ['setTriade']
 
-from pyformex.gui.draw import *
 from pyformex.opengl.drawable import Actor
 
 
 def run():
     global _triade_geometry
 
-    clear()
+    pg.clear()
     resetAll()
-    smoothwire()
+    pg.smoothwire()
 
     print('Draw something')
     F = pf.Formex.read(pf.cfg['datadir'] / 'horse.pgf').scale(10)
-    draw(F)
-    pause()
+    pg.draw(F)
+    pg.pause()
 
     print('Set default Triade on')
     setTriade(on=True)
-    pause()
+    pg.pause()
 
     print('Set Triade off')
     setTriade(False)
-    pause()
+    pg.pause()
 
     print('Set a man as triade, right bottom')
     setTriade(triade='man', pos='rb')
-    pause()
+    pg.pause()
 
     print('Set a cube as triade, left top')
     cube = simple.shape('cube').setProp([1, 2, 1, 2, 3, 3, 3, 3, 1, 2, 1, 2]).centered()
     setTriade(on=True, pos='lt', triade=cube)
-    pause()
+    pg.pause()
 
     print('Use the displayed geometry (F) itself as Triade, left center')
     setTriade(on=True, pos='lc', triade=F)
-    pause()
+    pg.pause()
 
     print('Reset the original Triade, center top')
     setTriade(on=True, pos='ct', triade='axes')

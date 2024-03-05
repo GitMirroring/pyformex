@@ -54,7 +54,6 @@ _level = 'advanced'
 _topics = ['geometry', 'surface']
 _techniques = ['nurbs']
 
-from pyformex.gui.draw import *
 from pyformex.plugins.nurbs import *
 
 AN = utils.autoName('nurbssurface')
@@ -75,8 +74,8 @@ def run():
 
     global options
 
-    clear()
-    smoothwire()
+    pg.clear()
+    pg.smoothwire()
 
     createView('myview', angles=(0, -15, 0), addtogui=True)
     view('myview')
@@ -105,7 +104,7 @@ def run():
     nP = 100
 
     # what to draw
-    options = askItems(store=globals(), items=[
+    options = pg.askItems(store=globals(), items=[
         _I('draw_points',),
         _I('draw_surf',),
         _I('draw_curves',),
@@ -131,7 +130,7 @@ def run():
 
     if draw_points:
         # draw the numbered control points
-        draw(X, nolight=True)
+        pg.draw(X, nolight=True)
         drawNumbers(X.reshape(-1, 3), trl=[0.05, 0.05, 0.0])
 
     ###########################
@@ -145,7 +144,7 @@ def run():
     if draw_surf:
         # draw the Nurbs surface, with random colors
         #colors = 0.5*np.random.rand(*S.coords.shape)
-        draw(S, color=red)  # colors[..., :3])
+        pg.draw(S, color=red)  # colors[..., :3])
     return
 
     ###########################
@@ -161,17 +160,17 @@ def run():
     Cv = [NurbsCurve(X[:, i], degree=py, knots=S.vknots) for i in range(nx)]
     if draw_curves:
         # draw the Nurbs curves
-        draw(Cu, color=red, nolight=True, ontop=True)
-        draw(Cv, color=blue, nolight=True, ontop=True)
+        pg.draw(Cu, color=red, nolight=True, ontop=True)
+        pg.draw(Cv, color=blue, nolight=True, ontop=True)
 
     # get points on the Nurbs curves at isoparametric values
     CuP = Coords.concatenate([Ci.pointsAt(u) for Ci in Cu]).reshape(ny, kx+1, 3)
     CvP = Coords.concatenate([Ci.pointsAt(v) for Ci in Cv]).reshape(nx, ky+1, 3)
     if draw_curvepoints:
         # draw the isoparametric points
-        draw(CuP, marksize=10, ontop=True, nolight=True, color=red)
+        pg.draw(CuP, marksize=10, ontop=True, nolight=True, color=red)
         drawNumbers(CuP, color=red)
-        draw(CvP, marksize=10, ontop=True, nolight=True, color=blue)
+        pg.draw(CvP, marksize=10, ontop=True, nolight=True, color=blue)
         drawNumbers(CvP, color=blue)
 
     # Create the isocurves: they are Nurbs curves using the isoparametric points
@@ -183,11 +182,11 @@ def run():
     Uc = [NurbsCurve(PvC[i], degree=px, knots=S.uknots) for i in range(ky+1)]
     if draw_isocurves:
         # draw the isocurves
-        draw(Vc, color=red, linewidth=2, nolight=True)  # ,ontop=True)
+        pg.draw(Vc, color=red, linewidth=2, nolight=True)  # ,ontop=True)
         color = 0.5*np.random.rand(Uc[0].coords.shape[0], 3)
         print(color.shape)
         print(color)
-        draw(Uc, color=[red, yellow, green, cyan, blue, magenta], linewidth=3, nolight=True)  # ,ontop=True)
+        pg.draw(Uc, color=[red, yellow, green, cyan, blue, magenta], linewidth=3, nolight=True)  # ,ontop=True)
 
     ###########################
     ####   POINTS and TANGENTS
@@ -215,7 +214,7 @@ def run():
     P = S.pointsAt(u)
     if draw_randompoints:
         # draw the random points
-        draw(P, color=black, nolight=True, ontop=True)
+        pg.draw(P, color=black, nolight=True, ontop=True)
 
 
 if __name__ == '__draw__':

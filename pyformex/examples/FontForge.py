@@ -38,7 +38,6 @@ _techniques = ['bezier', 'borderfill']
 
 import sys
 
-from pyformex.gui.draw import *
 from pyformex import curve
 from pyformex.trisurface import fillBorder
 from pyformex.plugins.polygon import Polygon
@@ -185,12 +184,12 @@ def drawCurve(curve, color, fill=None, with_border=True, with_points=True):
     if fill is not None:
         border = curve.approx()
         if with_border:
-            draw(border, color=red)
+            pg.draw(border, color=red)
         drawNumbers(border.coords, color=red)
         P = Polygon(border.coords)
         M = P.toMesh()
-        clear()
-        draw(M)
+        pg.clear()
+        pg.draw(M)
         #t,x,wl,wt = intersection(P,P)
         #print(x.shape)
         #draw(Formex(x),color=red)
@@ -208,10 +207,10 @@ def drawCurve(curve, color, fill=None, with_border=True, with_points=True):
                 #print(sys.path)
                 warning("DELAUNAY fill is not available")
                 surface = []
-        draw(surface, color=color)
+        pg.draw(surface, color=color)
         #drawNumbers(surface)
     else:
-        draw(curve, color=color)
+        pg.draw(curve, color=color)
     if with_points:
         drawNumbers(curve.pointsOn())
         drawNumbers(curve.pointsOff(), color=red)
@@ -231,7 +230,7 @@ def show(fontname, character, fill=None):
     print("Char '%s' from font '%s'" % (character, fontname))
     curve = charCurves(fontname, character)
     size = curve[0].pointsOn().bbox().dsize()
-    clear()
+    pg.clear()
 
     if fill:
         if len(curve) == 1:
@@ -264,7 +263,7 @@ pf.PF.setdefault(store, {
     })
 
 def run():
-    res = askItems(caption=_name, store=_name+'_data', items=[
+    res = pg.askItems(caption=_name, store=_name+'_data', items=[
         _I('fontname', choices=fonts),
         _I('character', max=1),
         _I('fill', itemtype='radio', choices=['None', 'polygonfill', 'delaunay']),

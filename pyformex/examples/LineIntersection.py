@@ -32,7 +32,6 @@ _level = 'normal'
 _topics = ['curve']
 _techniques = ['intersection']
 
-from pyformex.gui.draw import *
 from pyformex.simple import circle
 
 
@@ -78,9 +77,9 @@ def intersection(F1, F2):
 
 def run():
 
-    reset()
-    clear()
-    flat()
+    pg.reset()
+    pg.clear()
+    pg.flat()
 
     line1 = circle(30.)
     line2 = line1.trl(0, 0.4)
@@ -92,8 +91,8 @@ def run():
     line1.setProp(1).prop[w1] = 5
     line2.setProp(3).prop[w2] = 4
 
-    draw([line1, line2], linewidth=3)
-    draw(X, marksize=10, ontop=True)
+    pg.draw([line1, line2], linewidth=3)
+    pg.draw(X, marksize=10, ontop=True)
 
 
 if __name__ == '__draw__':

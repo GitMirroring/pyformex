@@ -32,7 +32,6 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['function', 'import', 'dialog', 'viewport']
 
-from pyformex.gui.draw import *
 from pyformex import simple
 from pyformex.examples.Cube import cube_tri
 from pyformex.geomtools import *
@@ -41,27 +40,27 @@ from pyformex.geomtools import *
 def draw_circles(circles, color=red):
     for r, c, n in circles:
         C = simple.circle(r=r, n=n, c=c)
-        draw(C, color=color)
+        pg.draw(C, color=color)
 
 
 def drawCircles(F, func, color=red):
     r, c, n = func(F.coords)
-    draw(c, color=color)
+    pg.draw(c, color=color)
     draw_circles(zip(r, c, n), color=color)
 
 
 def run():
     # multiple viewports is currently broken
     #layout(2)
-    wireframe()
+    pg.wireframe()
 
     # draw in viewport 0
     #viewport(0)
     view('front')
-    clear()
+    pg.clear()
     rtri = pf.Formex('3:016932').scale([1.5, 1, 0])
     F = rtri + rtri.shear(0, 1, -0.5).trl(0, -4.0) + rtri.shear(0, 1, 0.75).trl(0, 3.0)
-    draw(F)
+    pg.draw(F)
 
     drawCircles(F, triangleCircumCircle, color=red)
     zoomAll()
@@ -72,11 +71,11 @@ def run():
 
     # draw in viewport 1
     #viewport(1)
-    pause()
+    pg.pause()
     view('iso')
-    clear()
+    pg.clear()
     F = cube_tri().toFormex()
-    draw(F)
+    pg.draw(F)
     drawCircles(F, triangleInCircle)
     zoomAll()
 

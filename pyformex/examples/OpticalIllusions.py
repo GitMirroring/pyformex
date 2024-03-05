@@ -37,7 +37,6 @@ _acknowledgements = ['Tomas Praet']
 _name = 'OpticalIllusions'
 _data = _name + '_data'
 
-from pyformex.gui.draw import *
 from pyformex import simple
 from pyformex.gui import widgets
 
@@ -52,12 +51,12 @@ def ParallelLines():
     """
     resetview([0.8, 0.8, 0.8])
     lines = pf.Formex([[[0, 0, 0], [14, 0, 0]]]).rep(13, step=1, dir=1)
-    draw(lines, color=[0.8, 0.8, 0.8], linewidth=1.0)
+    pg.draw(lines, color=[0.8, 0.8, 0.8], linewidth=1.0)
     F = pf.Formex('4:0123').rep(13, step=1)
     F.setProp([0, 7])
     F += F.translate([0.2, 1, 0]) + F.translate([0.4, 2, 0]) + F.translate([0.2, 3, 0])
     F = F.rep(3, step=4, dir=1)
-    draw(F)
+    pg.draw(F)
 
 
 def RotatingCircle():
@@ -71,7 +70,7 @@ def RotatingCircle():
     Blinking or changing your focus will immediately undo the effect.
     """
     resetview([0.8, 0.8, 0.8])
-    ask = askItems([('Number of circles', 12), ('Radius of circles', 1.2), ('Radius of the figure', 12), ('Number of rotations', 16), ('color of circles', [1.0, 0.40, 1.0]), ('Sleep time', 0.03), ('Zoom', 14.)])
+    ask = pg.askItems([('Number of circles', 12), ('Radius of circles', 1.2), ('Radius of the figure', 12), ('Number of rotations', 16), ('color of circles', [1.0, 0.40, 1.0]), ('Sleep time', 0.03), ('Zoom', 14.)])
     if not ask: return
     N = ask['Number of circles']
     r = ask['Radius of circles']
@@ -81,14 +80,14 @@ def RotatingCircle():
     sl = ask['Sleep time']
     sc = ask['Zoom']
     box=[[-sc, -sc, -sc], [sc, sc, sc]]
-    draw(simple.shape('plus'), bbox=box)
+    pg.draw(simple.shape('plus'), bbox=box)
     F = simple.sector(r, 360., 1, 16).trl(0, R).rosette(N-1, 360./N)
-    delay(sl)
+    pg.delay(sl)
     with busyCursor():
         for i in range(n*N):
             F = F.rotate(-360./N)
-            dr = draw(F, color=col, bbox=box)
-            if i>0: undraw(DR)
+            dr = pg.draw(F, color=col, bbox=box)
+            if i>0: pg.undraw(DR)
             DR=dr
 
 
@@ -107,8 +106,8 @@ def SquaresAndCircles():
     R = 0.2/np.sqrt(2.)
     G = simple.sector(R, 360., 1, 16).translate([1.1, 1.1, 0]).replicm((B-1, H-1), (1.2, 1.2))
     G.setProp(7)
-    draw(F, color=np.random.rand(3)/2)
-    draw(G)
+    pg.draw(F, color=np.random.rand(3)/2)
+    pg.draw(G)
 
 
 def ShadesOfGrey():
@@ -130,11 +129,11 @@ def ShadesOfGrey():
     for i in range(n):
         F = F.translate([-2./n, 0, 0])
         G = F.reflect(0)
-        dr1 = draw(F+G, color=[0.6, 0.6, 0.6], bbox=box)
-        dr2 = draw(back, bbox=box)
+        dr1 = pg.draw(F+G, color=[0.6, 0.6, 0.6], bbox=box)
+        dr2 = pg.draw(back, bbox=box)
         if i>0:
-            undraw(DR2)
-            undraw(DR1)
+            pg.undraw(DR2)
+            pg.undraw(DR1)
         else:
             sleep(2)
         DR1 = dr1
@@ -159,8 +158,8 @@ def RunningInCircles():
     p = simple.circle(a1=360./N).points()
     centre = simple.polygonSector(N).rosette(N, 360./N).scale(R/3)
     centre.setProp(1)
-    draw(centre)
-    draw(F)
+    pg.draw(centre)
+    pg.draw(F)
     zoom(2.)
     b1 = pf.Formex('4:0123').scale([1.5, 0.8, 0]).translate([0, 8.5, 0.1])
     b1.setProp(3)
@@ -172,9 +171,9 @@ def RunningInCircles():
         n = 8*N
         for i in range(n):
             b = b.rotate(4*360./n)
-            dr = draw(b, color=col)
+            dr = pg.draw(b, color=col)
             if i>0:
-                undraw(DR)
+                pg.undraw(DR)
             DR = dr
 
 
@@ -199,7 +198,7 @@ def HowManyColors():
             else:
                 if j%4==3: col[i, j]=cyan
                 else: col[i, j]=orange
-    draw(F, color=col.reshape(-1, 3))
+    pg.draw(F, color=col.reshape(-1, 3))
 
 
 def AlignedLines():
@@ -216,15 +215,15 @@ def AlignedLines():
     mask = pf.Formex('4:0123').scale([1, 20.*np.sin(a*np.pi/180.), 1]).rep(11, step=2)
     mask.setProp(6)
     savedelay = pf.GUI.drawwait
-    draw(mask, color=np.random.rand(3))
-    delay(2)
-    draw(lines, linewidth=2)
+    pg.draw(mask, color=np.random.rand(3))
+    pg.delay(2)
+    pg.draw(lines, linewidth=2)
     for i in range(3):
-        wait()
+        pg.wait()
         renderMode('wireframe')
-        wait()
+        pg.wait()
         renderMode('flat')
-    delay(savedelay)
+    pg.delay(savedelay)
 
 
 def ParallelLinesOverWheel():
@@ -237,14 +236,14 @@ def ParallelLinesOverWheel():
     """
     resetview()
     C = simple.sector(2, 360., 1, 16)
-    draw(C)
+    pg.draw(C)
     line = pf.Formex([[[-20, 0, 0], [20, 0, 0]]])
     lines = line
     hor = line.translate([0, -4, 0]) + line.translate([0, 4, 0])
-    draw(hor, color=red, linewidth=4)
+    pg.draw(hor, color=red, linewidth=4)
     for i in range(0, 180, 5):
         lines += line.rotate(i)
-    draw(lines, linewidth=1)
+    pg.draw(lines, linewidth=1)
 
 
 def MotionInducedBlindness():
@@ -258,7 +257,7 @@ def MotionInducedBlindness():
     Cool huh?
     """
     resetview('black')
-    res = askItems([
+    res = pg.askItems([
         _I('Number of static points', 10),
         _I('Background', None, itemtype='radio',
            choices=['Tiles', 'Structured points', 'Random points']),
@@ -268,9 +267,9 @@ def MotionInducedBlindness():
     if not res:
         return
     nr, res, rot, back, n = res['Number of random points'], res['Resolution'], res['Revolutions'], res['Background'], res['Number of static points']
-    draw(simple.shape('star').scale(0.4), color=red, linewidth=2)
+    pg.draw(simple.shape('star').scale(0.4), color=red, linewidth=2)
     points = pf.Formex([[0, -10, 0]]).rosette(n, 360./n)
-    draw(points, color=np.random.rand(3), marksize=10)
+    pg.draw(points, color=np.random.rand(3), marksize=10)
     col=np.random.rand(3)
     if back=='Tiles':
         F = simple.shape('plus').replicm((11, 11), (3, 3)).translate([-15, -15, 0])
@@ -283,9 +282,9 @@ def MotionInducedBlindness():
     a = 360. / res
     for i in range(rot*res):
         F = F.rotate(a)
-        dr = draw(F, color=col, linewidth=2, bbox=[[-10, -10, 0], [10, 10, 0]])
+        dr = pg.draw(F, color=col, linewidth=2, bbox=[[-10, -10, 0], [10, 10, 0]])
         if i>0:
-            undraw(DR)
+            pg.undraw(DR)
         DR = dr
 
 
@@ -299,20 +298,20 @@ def FlickerInducedBlindness():
     sl = 1/2/freq
     centre = simple.shape('plus').scale(0.4)
     centre.setProp(7)
-    draw(centre)
+    pg.draw(centre)
     points = pf.Formex([[0, -5, 0]]).rosette(n, 360./n)
     points.setProp(6)
-    draw(points, color=[0.2, 0.5, 0.3], marksize=4)
+    pg.draw(points, color=[0.2, 0.5, 0.3], marksize=4)
     F1 = pf.Formex('4:0123').scale([1, 2, 1]).translate([d, -6, 0])
     F2 = F1.translate([-1-2*d, 0, 0])
     F1 = F1.rosette(n, 360./n)
     F2 = F2.rosette(n, 360./n)
     for i in range(200):
-        dr1 = draw(F1, color=[0.4, 0., 0.])
-        if i>0: undraw(dr2)
+        dr1 = pg.draw(F1, color=[0.4, 0., 0.])
+        if i>0: pg.undraw(dr2)
         sleep(sl)
-        dr2 = draw(F2, color=[0.4, 0., 0.])
-        undraw(dr1)
+        dr2 = pg.draw(F2, color=[0.4, 0., 0.])
+        pg.undraw(dr1)
         sleep(sl)
 
 
@@ -327,7 +326,7 @@ def SineWave():
     that all lines are equally large.
     """
     resetview()
-    res = askItems([('Amplitude', 3.5), ('Periods', 3), ('Spacing between lines', 0.1)])
+    res = pg.askItems([('Amplitude', 3.5), ('Periods', 3), ('Spacing between lines', 0.1)])
     if not res: return
     shift, per, amp = res['Spacing between lines'], res['Periods'], res['Amplitude']
     n = int(2*np.pi/shift*per)
@@ -335,7 +334,7 @@ def SineWave():
     for i in F:
         i[0, 1] = amp*np.sin(i[0, 0])
         i[1, 1] = i[0, 1] + 1
-    draw(F)
+    pg.draw(F)
 
 
 def CirclesAndLines():
@@ -355,8 +354,8 @@ def CirclesAndLines():
     for i in range(2, nc+1): C += c.scale(i)
     C = C.replicm((n, m), (2*nc, 2*nc))
     lines = lines.replicm((n, m), (2*nc, 2*nc))
-    draw(C, linewidth=2, color=np.random.rand(3))
-    draw(lines, linewidth=3, color=np.random.rand(3))
+    pg.draw(C, linewidth=2, color=np.random.rand(3))
+    pg.draw(lines, linewidth=3, color=np.random.rand(3))
 
 
 def Crater():
@@ -381,9 +380,9 @@ def Crater():
     fig = C1+C2+C3+C4+C5+C6+C7+C8
     for i in range(rot*360//deg):
         fig = fig.rotate(deg)
-        dr = draw(fig, color=col)
-        #dr = draw(fig,color=[[0.8,0.8,0.8],[0.2,0.2,0.2]])
-        if i>0: undraw(DR)
+        dr = pg.draw(fig, color=col)
+        #dr = pg.draw(fig,color=[[0.8,0.8,0.8],[0.2,0.2,0.2]])
+        if i>0: pg.undraw(DR)
         DR = dr
 
 
@@ -415,8 +414,8 @@ def Cussion():
         else: colors=append(colors, col[0])
     colors= colors.reshape(-1, 3)
     F = F.rosette(4, 90)
-    draw(F, color=colors.reshape(-1, 3))
-    draw(chess, color=col)
+    pg.draw(F, color=colors.reshape(-1, 3))
+    pg.draw(chess, color=col)
 
 
 def CrazyCircles():
@@ -439,14 +438,14 @@ def CrazyCircles():
         F += f.scale([1+i*0.5, 1+i*0.5, 1])
     F1 = F.replicm((5, 5), (n+1, n+1))
     F2 = F.replicm((4, 4), (n+1, n+1)).translate([(n+1)/2, (n+1)/2, 0])
-    draw(F1+F2, color=col)
+    pg.draw(F1+F2, color=col)
 
 
 ############ Other actions #################
 
 def resetview(bgcol='white'):
-    clear()
-    reset()
+    pg.clear()
+    pg.reset()
     layout(nvps=1)
     bgcolor(bgcol)
     renderMode('flat')
@@ -543,7 +542,7 @@ def timeOut():
     """What to do when the dialog receives a timeout signal"""
     #TODO: we should have a showall()
     show()
-    wait()
+    pg.wait()
     close()
 
 

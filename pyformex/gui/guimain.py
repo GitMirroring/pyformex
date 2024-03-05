@@ -609,11 +609,12 @@ class Gui(QtWidgets.QMainWindow):
             print("Toggle between app and script")
         from pyformex import apps
         appname = pf.cfg['curfile']
+        print("GUIMAIN {appname=}")
         if pf.utils.is_script(appname):
             path = pf.Path(appname).parent
             appdir = apps.findAppDir(path)
             if appdir:
-                appname = appname.stem
+                appname = path.stem
                 pkgname = appdir.pkg
                 appname = f"{pkgname}.{appname}"
                 self.setcurfile(appname)

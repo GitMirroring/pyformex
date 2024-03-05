@@ -35,7 +35,6 @@ _level = 'normal'
 _topics = ['mesh']
 _techniques = ['']
 
-from pyformex.gui.draw import *
 from pyformex import simple
 
 
@@ -87,7 +86,7 @@ def sphere_mesh():
 def showNonMan(M):
     p = M.partitionByConnection(1)
     M.setProp(p)
-    draw(M)
+    pg.draw(M)
     if M.nelems()<100 and M.nnodes() < 100:
         drawNumbers(M.coords)
         drawNumbers(M, color=red)
@@ -95,12 +94,12 @@ def showNonMan(M):
     nm = M.nonManifoldNodes()
     print(nm)
     if len(nm) > 0:
-        draw(M.coords[nm], marksize=10, color=red)
+        pg.draw(M.coords[nm], marksize=10, color=red)
 
     nm = M.nonManifoldEdgeNodes()
     print(nm)
     if len(nm) > 0:
-        draw(M.coords[nm], marksize=10, color=blue)
+        pg.draw(M.coords[nm], marksize=10, color=blue)
 
     nm = M.nonManifoldEdges()
     print(nm)
@@ -108,7 +107,7 @@ def showNonMan(M):
         ed = M.edges[nm]
         print(ed)
         ME = Mesh(M.coords, ed, eltype='line2')
-        draw(ME, color=cyan, linewidth=5)
+        pg.draw(ME, color=cyan, linewidth=5)
 
 def run():
     examples = [
@@ -125,9 +124,9 @@ def run():
 
     examplenames = [f.__name__ for f in examples]
 
-    clear()
+    pg.clear()
 
-    res = askItems([
+    res = pg.askItems([
         _I('example', choices=examplenames),
         ])
 
@@ -139,8 +138,8 @@ def run():
 
 
 if __name__ == '__draw__':
-    reset()
-    clear()
+    pg.reset()
+    pg.clear()
 
     run()
 

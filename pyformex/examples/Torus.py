@@ -33,28 +33,27 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color']
 
-from pyformex.gui.draw import *
 
 def run():
     m = 36  # number of cells along torus big circle
     n = 36  # number of cells along torus small circle
     print("Create a triangle with three colored members")
     F = pf.Formex('l:164', [1, 2, 3])
-    clear(); draw(F); pause()
+    pg.clear(); pg.draw(F); pg.pause()
     print("Replicate it into a rectangular pattern")
     F = F.replicm((m, n))
-    clear(); draw(F); pause()
+    pg.clear(); pg.draw(F); pg.pause()
     print("Fold the rectangle into a tube")
     G = F.translate(2, 1).cylindrical([2, 1, 0], [1., 360./n, 1.])
-    clear(); draw(G, view='right'); pause()
+    pg.clear(); pg.draw(G, view='right'); pg.pause()
     print("Bend the tube into a torus with mean radius 5")
     H = G.translate(0, 5).cylindrical([0, 2, 1], [1., 360./m, 1.])
-    clear(); draw(H, view='iso'); pause()
+    pg.clear(); pg.draw(H, view='iso'); pg.pause()
     print("Cut a part from the torus")
 
     K = H.cutWithPlane([0., 2., 0.], [1., 1., 1.], side='-')
-    clear()
-    draw(K)
+    pg.clear()
+    pg.draw(K)
 
 if __name__ == '__draw__':
     run()

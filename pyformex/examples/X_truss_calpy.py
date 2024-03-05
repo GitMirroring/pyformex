@@ -34,7 +34,6 @@ _techniques = ['color', 'persistence']
 
 import time
 
-from pyformex.gui.draw import *
 from pyformex.examples.X_truss import X_truss
 
 ############################
@@ -53,8 +52,8 @@ def run():
 
     # ###########################
 
-    reset()
-    clear()
+    pg.reset()
+    pg.clear()
     bgcolor('lightgrey')
 
     # create a truss (Vandepitte, Chapter 1, p.16)
@@ -64,9 +63,9 @@ def run():
     truss = X_truss(n, l, h)
 
     # draw it
-    clear()
-    draw(truss.allNodes(), wait=False)
-    draw(truss.allBars())
+    pg.clear()
+    pg.draw(truss.allNodes(), wait=False)
+    pg.draw(truss.allBars())
 
     # assign property numbers
     truss.bot.setProp(0)
@@ -101,9 +100,9 @@ def run():
     props = model.prop
     propset = model.propSet()
 
-    clear()
-    draw(pf.Formex(reshape(coords, (coords.shape[0], 1, coords.shape[1]))), wait=False)
-    draw(model)
+    pg.clear()
+    pg.draw(pf.Formex(reshape(coords, (coords.shape[0], 1, coords.shape[1]))), wait=False)
+    pg.draw(model)
 
 
     ############################################
@@ -176,12 +175,12 @@ def run():
     CS = ColorScale(['blue', 'yellow', 'red'], val.min(), val.max(), 0., 2., 2.)
     cval = np.array([CS.color(v) for v in val])
     #aprint(cval,header=['Red','Green','Blue'])
-    clear()
-    draw(results, color=cval)
+    pg.clear()
+    pg.draw(results, color=cval)
 
     bgcolor('lightgreen')
-    linewidth(3)
-    drawText('Normal force in the truss members', (400, 100), size=12)
+    pg.linewidth(3)
+    pg.drawText('Normal force in the truss members', (400, 100), size=12)
     CLA = ColorLegend(CS, 256, 10, 20, 30, 200)
     decorate(CLA)
 
@@ -190,14 +189,14 @@ def run():
     dcoords = coords + dscale * displ[:, :, 0]
     # first load case
     deformed = pf.Formex(dcoords[elems], np.arange(nelems))
-    clear()
+    pg.clear()
     pf.canvas.addDecoration(CLA)
-    linewidth(1)
-    draw(results, color='darkgreen')
-    linewidth(3)
-    draw(deformed, color=cval)
-    drawText('Normal force in the truss members', (400, 100), size=14)
-    drawText('Deformed geometry (scale %.2f)' % dscale, (400, 130), size=12)
+    pg.linewidth(1)
+    pg.draw(results, color='darkgreen')
+    pg.linewidth(3)
+    pg.draw(deformed, color=cval)
+    pg.drawText('Normal force in the truss members', (400, 100), size=14)
+    pg.drawText('Deformed geometry (scale %.2f)' % dscale, (400, 130), size=12)
 
     if ack("Show the output file?"):
         showFile(outfile)

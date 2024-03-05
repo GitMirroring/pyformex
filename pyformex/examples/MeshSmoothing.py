@@ -42,7 +42,6 @@ _level = 'normal'
 _topics = ['geometry', 'mesh']
 _techniques = ['dialog', 'smooth', 'noise', 'convert', 'extrude']
 
-from pyformex.gui.draw import *
 
 def createMesh(eltype, n):
     """Create a mesh of the given type with n cells in each direction.
@@ -65,20 +64,20 @@ def noiseSmooth(M, noise, **kargs):
     M is any mesh. A version with added noise is created. Then that version
     is smoothed. The three versions are displayed.
     """
-    draw(M)
+    pg.draw(M)
     M1 = M.addNoise(noise)
     # Remove the noise on the first half of the nodes
     nfix = M.ncoords()//2
     M1.coords[:nfix] = M.coords[:nfix]
     M1 = M1.trl(0, M.dsize()).setProp(1)
-    draw(M1)
+    pg.draw(M1)
     M2 = M1.smooth(**kargs).trl(0, M.dsize()).setProp(3)
-    draw([M, M1, M2])
+    pg.draw([M, M1, M2])
 
 
 def run():
-    clear()
-    res = askItems(caption=_name, store=_name+'data', items=[
+    pg.clear()
+    res = pg.askItems(caption=_name, store=_name+'data', items=[
         _I('eltype', text='Element type', itemtype='radio', choices=['quad4', 'tri3', 'hex8', 'tet4']),
         _I('n', 6, text='Grid size', itemtype='slider', min=2, max=24,
            tooltip='Number of elements in each direction'),

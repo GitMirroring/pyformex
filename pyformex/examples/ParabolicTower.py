@@ -33,7 +33,6 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color']
 
-from pyformex.gui.draw import *
 
 h = 25.   # height of tower
 h1 = 18.  # height at neck of tower
@@ -53,9 +52,9 @@ T = F.cylindrical(scale=[1, 360./(2*m), d])
 
 
 def run():
-    reset()
-    clear()
-    draw(T, view='bottom')
+    pg.reset()
+    pg.clear()
+    pg.draw(T, view='bottom')
 
 
 if __name__ == '__draw__':

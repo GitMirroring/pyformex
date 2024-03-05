@@ -36,7 +36,6 @@ _level = 'normal'
 _topics = ['geometry', 'section2d']
 _techniques = []
 
-from pyformex.gui.draw import *
 from pyformex.plugins.section2d import *
 from pyformex import simple
 from pyformex.mydict import CDict
@@ -44,7 +43,7 @@ from pyformex.mydict import CDict
 
 def showaxes(C, angle, size, color):
     H = simple.shape('plus').scale(0.6*size).rot(angle/at.DEG).trl(C)
-    draw(H, color=color)
+    pg.draw(H, color=color)
 
 
 def square_example(scale=[1., 1., 1.]):
@@ -61,7 +60,7 @@ def close_loop_example():
     # one more example, originally not a closed loop curve
     F = pf.Formex('l:11').replic(2, 1, 1) + pf.Formex('l:2').replic(2, 2, 0)
     M = F.toMesh()
-    draw(M, color='green')
+    pg.draw(M, color='green')
     drawNumbers(M, color=red)
     drawNumbers(M.coords, color=blue)
 
@@ -75,34 +74,34 @@ def close_loop_example():
     print("Sorted elements:", sorted)
 
     showInfo('Click to continue')
-    clear()
+    pg.clear()
     M = Mesh(M.coords, sorted)
     drawNumbers(M)
     return M.toFormex()
 
 def run():
-    clear()
-    flat()
-    reset()
+    pg.clear()
+    pg.flat()
+    pg.reset()
     examples = {'Square': square_example,
                  'Rectangle': rectangle_example,
                  'Circle': circle_example,
                  'CloseLoop': close_loop_example,
                  }
 
-    res = askItems([
+    res = pg.askItems([
         _I('example', text='Select an example', choices=list(examples.keys())),
         ])
     if res:
         F = examples[res['example']]()
         if F is None:
             return
-        draw(F)
+        pg.draw(F)
         S = sectionChar(F)
         S.update(extendedSectionChar(S))
         print(CDict(S))
         G = pf.Formex([[[S['xG'], S['yG']]]])
-        draw(G, bbox='last')
+        pg.draw(G, bbox='last')
         showaxes([S['xG'], S['yG'], 0.], S['alpha'], F.dsize(), 'red')
 
 if __name__ == '__draw__':

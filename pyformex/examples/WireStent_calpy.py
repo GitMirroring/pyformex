@@ -33,7 +33,6 @@ _techniques = ['color']
 
 import math
 import time
-from pyformex.gui.draw import *
 
 ############################
 # Load the needed calpy modules
@@ -209,8 +208,8 @@ def postproc(coords, elements, displ, frc):
     # Creating a formex for displaying results is fairly easy
     elems = elements[:, :2]-1
     results = pf.Formex(coords[elems])
-    clear()
-    draw(results, color='black')
+    pg.clear()
+    pg.draw(results, color='black')
 
     # Now try to give the formex some meaningful colors.
     # The frc array returns element forces and has shape
@@ -224,13 +223,13 @@ def postproc(coords, elements, displ, frc):
     CS = ColorScale([blue, yellow, red], val.min(), val.max(), 0., 2., 2.)
     cval = np.array([CS.color(v) for v in val])
     #aprint(cval,header=['Red','Green','Blue'])
-    clear()
-    draw(results, color=cval)
+    pg.clear()
+    pg.draw(results, color=cval)
 
     bgcolor('lightgreen')
-    linewidth(3)
+    pg.linewidth(3)
     x = pf.canvas.width()//2
-    TA = drawText('Normal force in the members', (x, 100), size=32)
+    TA = pg.drawText('Normal force in the members', (x, 100), size=32)
     CLA = ColorLegend(CS, 100, 10, 20, 30, 200)
     decorate(CLA)
     sleep(3)
@@ -240,15 +239,15 @@ def postproc(coords, elements, displ, frc):
     loadcase = 0
     for dscale in dscales:
         dcoords = coords + dscale * displ[:, 0:3, loadcase]
-        clear()
+        pg.clear()
         decorate(CLA)
         decorate(TA)
-        linewidth(1)
-        draw(results, color='darkgreen', wait=False)
-        linewidth(3)
+        pg.linewidth(1)
+        pg.draw(results, color='darkgreen', wait=False)
+        pg.linewidth(3)
         deformed = pf.Formex(dcoords[elems])
-        draw(deformed, color=cval)
-        drawText('Deformed geometry (scale %.2f)' % dscale, (x, 70))
+        pg.draw(deformed, color=cval)
+        pg.drawText('Deformed geometry (scale %.2f)' % dscale, (x, 70))
 
 
 def run():
@@ -260,9 +259,9 @@ def run():
     stent = geometry()
 
     if pf.options.gui:
-        reset()
-        clear()
-        draw(stent, view='iso')
+        pg.reset()
+        pg.clear()
+        pg.draw(stent, view='iso')
 
     results = analysis(stent)
 

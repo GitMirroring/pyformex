@@ -35,18 +35,17 @@ _level = 'beginner'
 _topics = ['surface']
 _techniques = ['cut']
 
-from pyformex.gui.draw import *
 
 def run():
-    clear()
-    smooth()
+    pg.clear()
+    pg.smooth()
 
     from pyformex.simple import sphere
     S = sphere(8).scale(3.)
     T = S.cutWithPlane([[2., 0., 0.], [0., 1., 0.], [-2., 0., 0.], [0., -1., 0.]],
                        [[-1., 0., 0.], [0., -1., 0.], [1., 0., 0.], [0., +1., 0.]],
                        side = '-')
-    draw(T)
+    pg.draw(T)
 
 if __name__ == '__draw__':
     run()

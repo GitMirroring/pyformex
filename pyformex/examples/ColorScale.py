@@ -35,7 +35,6 @@ _topics = ['FEA']
 _techniques = ['dialog', 'color']
 
 import pyformex as pf
-from pyformex.gui.draw import *
 from pyformex.gui.colorscale import ColorScale, Palette
 from pyformex.opengl.decors import ColorLegend
 
@@ -96,7 +95,7 @@ def show():
 
     if not dialog.validate():
         return
-    clear()
+    pg.clear()
     lights(False)
     pf.PF['_ColorScale_data_'] = dialog.results
 
@@ -166,7 +165,7 @@ def run():
     if dialog:
         return
 
-    clear()
+    pg.clear()
 
     # Create the modeless dialog widget
     dialog = Dialog(input_data, enablers=input_enablers, caption='ColorScale Dialog', actions = [('Close', close), ('Show', show)], default='Show')

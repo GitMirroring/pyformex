@@ -38,19 +38,19 @@ from pyformex.gui.guicore import *
 from pyformex import geomtools
 
 def run():
-    reset()
-    clear()
+    pg.reset()
+    pg.clear()
     # read and draw the surface
     pf.chdir(pf.cfg['datadir'])
     S = pf.TriSurface.read('bifurcation.off.gz').smooth()
-    draw(S)
+    pg.draw(S)
     # Get the center point and the border curves
     CS = S.center()
     border = S.borderMeshes()
 
     BL = []
     for B in border:
-        draw(B, color='red', linewidth=2)
+        pg.draw(B, color='red', linewidth=2)
         # find the smallest direction of the curve
         d, s = geomtools.smallestDirection(B.coords, return_size=True)
         # Find outbound direction of extension
@@ -58,10 +58,10 @@ def run():
         p = np.sign(at.projection((CB-CS), d))
         # Flatten the border curve and translate it outward
         B1 = B.projectOnPlane(d, CB).trl(d, s*8*p)
-        draw(B1, color='green')
+        pg.draw(B1, color='green')
         # create a surface between border curve and translated flat curve
         M = B.connect(B1)
-        draw(M, color='blue', bkcolor='yellow')
+        pg.draw(M, color='blue', bkcolor='yellow')
         BL.append(M)
 
     zoomAll()
@@ -70,13 +70,13 @@ def run():
         # convert extensions to 'tri3'
         BL = [B.setProp(i+1).convert('tri3') for i, B in enumerate(BL)]
 
-        clear()
-        draw(BL, color='yellow', bkcolor='green')
+        pg.clear()
+        pg.draw(BL, color='yellow', bkcolor='green')
         pf.PF.update(dict((f'BE-{i}', B) for i, B in enumerate(BL)))
 
         T = pf.TriSurface.concatenate([S]+BL).fuse().compact().fixNormals('internal')
-        clear()
-        draw(T)
+        pg.clear()
+        pg.draw(T)
         pf.PF.update({'T': T})
 
 

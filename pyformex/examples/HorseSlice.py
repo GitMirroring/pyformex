@@ -42,17 +42,16 @@ _level = 'advanced'
 _topics = ['geometry', 'surface', 'mesh']
 _techniques = ['intersection', 'dialog']
 
-from pyformex.gui.draw import *
 
 def run():
-    reset()
-    smooth()
+    pg.reset()
+    pg.smooth()
     lights(True)
 
     S = TriSurface.read(pf.cfg['datadir'] / 'horse.off')
-    SA = draw(S)
+    SA = pg.draw(S)
 
-    res = askItems([
+    res = pg.askItems([
         _I('direction', [1., 0., 0.]),
         _I('number of sections', 20),
         _I('color', 'red'),
@@ -67,12 +66,12 @@ def run():
     c = res['color']
 
     slices = S.slice(dir=d, nplanes=n)
-    linewidth(2)
-    draw(slices, color=c, view=None, bbox='last', nolight=True, ontop=res['ontop'])
+    pg.linewidth(2)
+    pg.draw(slices, color=c, view=None, bbox='last', nolight=True, ontop=res['ontop'])
     pf.PF.update({'_HorseSlice_slices': slices})
 
     if res['remove surface']:
-        undraw(SA)
+        pg.undraw(SA)
 
     zoomAll()
 

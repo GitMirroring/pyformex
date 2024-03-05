@@ -39,29 +39,28 @@ _level = 'beginner'
 _topics = ['formex']
 _techniques = ['extrude']
 
-from pyformex.gui.draw import *
 
 def run():
-    clear()
+    pg.clear()
 
-    smoothwire()
+    pg.smoothwire()
     view('iso')
-    delay(1)
+    pg.delay(1)
 
     a = pf.Formex([0., 0., 0.])
-    draw(a, color='black')
+    pg.draw(a, color='black')
 
 
     b = a.extrude(8, 0)
-    draw(b, color='red')
+    pg.draw(b, color='red')
 
 
     c = b.extrude(8, 1)
-    draw(c, color='blue')
+    pg.draw(c, color='blue')
 
 
     d = c.extrude(7, 2, -1.)
-    draw(d, color='yellow')
+    pg.draw(d, color='yellow')
 
 if __name__ == '__draw__':
     run()

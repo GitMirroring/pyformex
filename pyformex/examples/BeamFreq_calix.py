@@ -38,7 +38,6 @@ _level = 'normal'
 _topics = ['FEA', 'curve', 'drawing']
 _techniques = ['external', 'viewport']
 
-from pyformex.gui.draw import *
 from pyformex import curve
 
 def check_calix(version='>= 1.5-a8'):
@@ -76,7 +75,7 @@ verbose = False
 def geometry():
     global M
 
-    res = askItems([
+    res = pg.askItems([
         _I('n', n, text='number of elements along beam'),
         _I('nshow', nshow, text='number of natural modes to show'),
         _I('bcon', bcon, text='beam boundary conditions', choices=bcons),
@@ -192,18 +191,18 @@ def drawDeformed(M, u, r):
     xd = M.coords.copy()
     xd[:, 0] += u
     c = curve.NaturalSpline(xd)
-    draw(c, color='red')
-    draw(c.pointsOn())
+    pg.draw(c, color='red')
+    pg.draw(c.pointsOn())
 
 
 def showResults(hscale):
     for i in range(nshow):
         viewport(i)
-        clear()
+        pg.clear()
         transparent(False)
         lights(False)
-        linewidth(2)
-        draw(M)
+        pg.linewidth(2)
+        pg.draw(M)
         ai = a[i]
         u = ai[:, 0]
         imax = np.argmax(abs(u))
@@ -215,13 +214,13 @@ def showResults(hscale):
         drawDeformed(M, u, r)
         fi = freq[i]
         mi = fi/freq[0]
-        drawText('%s Hz = %.2f f0' % (fi, mi), (20, 20), size=20)
+        pg.drawText('%s Hz = %.2f f0' % (fi, mi), (20, 20), size=20)
 
 
 def run():
     resetAll()
-    clear()
-    flat()
+    pg.clear()
+    pg.flat()
     if not check_calix():
         return
 

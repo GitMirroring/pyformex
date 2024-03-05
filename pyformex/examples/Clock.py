@@ -34,7 +34,6 @@ _level = 'advanced'
 _topics = []
 _techniques = ['timer']
 
-from pyformex.gui.draw import *
 from pyformex import simple
 from datetime import datetime
 from pyformex.opengl.textext import *
@@ -60,11 +59,11 @@ class AnalogClock():
         self.actor = None
 
 
-    def draw(self):
+    def pg.draw(self):
         """Draw the clock (without hands)"""
-        draw(self.circle, color='black', linewidth=self.linewidth)
-        draw(self.mainmark.rosette(4, 90), color='black', linewidth=self.linewidth)
-        draw(self.hourmark.rot(30).rosette(2, 30).rosette(4, 90),
+        pg.draw(self.circle, color='black', linewidth=self.linewidth)
+        pg.draw(self.mainmark.rosette(4, 90), color='black', linewidth=self.linewidth)
+        pg.draw(self.hourmark.rot(30).rosette(2, 30).rosette(4, 90),
              color='black', linewidth=0.5*self.linewidth)
 
 
@@ -75,14 +74,14 @@ class AnalogClock():
         """
         hrot = - hrs*30. - min*0.5
         mrot = - min*6.
-        MH = draw(self.mainhand.rot(mrot), bbox=None, color='red', linewidth=self.linewidth)
-        HH = draw(self.hourhand.rot(hrot), bbox=None, color='red', linewidth=self.linewidth)
+        MH = pg.draw(self.mainhand.rot(mrot), bbox=None, color='red', linewidth=self.linewidth)
+        HH = pg.draw(self.hourhand.rot(hrot), bbox=None, color='red', linewidth=self.linewidth)
         self.hands = [MH, HH]
         if self.secshand and sec:
             srot = - sec*6.
-            SH = draw(self.secshand.rot(srot), bbox=None, color='orange', linewidth=0.5*self.linewidth)
+            SH = pg.draw(self.secshand.rot(srot), bbox=None, color='orange', linewidth=0.5*self.linewidth)
             self.hands.append(SH)
-        undraw(self.actor)
+        pg.undraw(self.actor)
         self.actor = self.hands
 
 
@@ -127,9 +126,9 @@ class DigitalClock():
         if self.seconds:
             text += f":{sec:02d}"
         tc = self.ft.texCoords(text)
-        A = draw(self.F, color=pyformex_pink, texture=self.ft, texcoords=tc,
+        A = pg.draw(self.F, color=pyformex_pink, texture=self.ft, texcoords=tc,
              texmode=2, ontop=True)
-        undraw(self.actor)
+        pg.undraw(self.actor)
         self.actor = A
 
     def drawNow(self):
@@ -155,8 +154,8 @@ class DigitalClock():
 
 
 def run():
-    reset()
-    res = askItems(items=[
+    pg.reset()
+    res = pg.askItems(items=[
         _I('Clock type', choices=['Analog', 'Digital'], itemtype='radio'),
         _I('runtime', 15, text='Run time (seconds)'),
     ])

@@ -35,7 +35,6 @@ _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['transform', 'spiral']
 
-from pyformex.gui.draw import *
 
 def createLine(nseg, turns):
     """Create a line along x-as with nseg segments and length nturns*360"""
@@ -51,18 +50,18 @@ def createSpiral(nseg=100, turns=1., phi=30., alpha=70., c=0.):
     return PolyLine(Y)
 
 def run():
-    linewidth(2)
-    clear()
-    flat()
+    pg.linewidth(2)
+    pg.clear()
+    pg.flat()
     view('front')
     turns = 1.   # Number of turns of the spiral
     nseg = 36    # number of segments over one turn
     L = createLine(nseg, turns)
     S = createSpiral(nseg, turns)
-    draw(L.coords, color=blue)
+    pg.draw(L.coords, color=blue)
     drawNumbers(L.coords, color=blue, gravity='se')
-    draw(S, color=red)
-    draw(S.coords, color=red)
+    pg.draw(S, color=red)
+    pg.draw(S.coords, color=red)
     drawNumbers(S.coords, color=red, gravity='ne')
     zoomAll()
 

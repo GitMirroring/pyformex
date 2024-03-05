@@ -31,7 +31,8 @@ pyFormex examples. It is often used to test pyFormex functionality.
 """
 import random
 import pyformex as pf
-from pyformex.gui.draw import askItems, _I, resetAll
+pg = pf.gui.guicore
+_I = pg._I
 
 
 def runAll(startfrom='A', stopat='[', count=-1, recursive=True,
@@ -45,8 +46,6 @@ def runAll(startfrom='A', stopat='[', count=-1, recursive=True,
     If recursive is True, also the files in submenu are played.
     If random is True, the files in any submenu are shuffled before running.
     """
-    from pyformex.gui.draw import layout, reset, sleep
-    from pyformex.gui import widgets
 
     # Get the Apps Examples menu
     appmenu = pf.GUI.menu['App']
@@ -64,17 +63,17 @@ def runAll(startfrom='A', stopat='[', count=-1, recursive=True,
     if count >= 0:
         files = files[:count]
 
-    print(f"Apps to play: {len(files)}" )
+    print(f"Apps to play: {len(files)}")
     print(files)
 
     if files:
         # Run these appss
-        pf.script.scriptInit = resetAll
+        pf.script.scriptInit = pg.resetAll
         pf.GUI.enableButtons(pf.GUI.actions, ['Stop'], True)
         pf.GUI.runallmode = True
-        save = widgets.input_timeout
+        save = pg.widgets.input_timeout
         pf.GUI.drawlock.free()
-        widgets.input_timeout = timeout
+        pg.widgets.input_timeout = timeout
         try:
             for f in files:
                 # layout(1)
@@ -85,11 +84,11 @@ def runAll(startfrom='A', stopat='[', count=-1, recursive=True,
                 pf.script.breakpt(msg="Breakpoint from runall")
                 if pf.script.exitrequested:
                     break
-                sleep(pause)
+                pg.sleep(pause)
         except pf.script.ScriptExit:
             print("Aborted runAll")
         finally:
-            widgets.input_timeout = save
+            pg.widgets.input_timeout = save
             pf.GUI.drawlock.allow()
             pf.GUI.runallmode = False
             pf.GUI.enableButtons(pf.GUI.actions, ['Stop'], False)
@@ -98,7 +97,7 @@ def runAll(startfrom='A', stopat='[', count=-1, recursive=True,
 def run():
     # Save the name of the current app
     my_name = pf.GUI.curfile.bg.buttons()[1].text()
-    res = askItems(caption=__name__, store=__name__+'_data', items=[
+    res = pg.askItems(caption=__name__, store=__name__+'_data', items=[
         _I('startfrom', 'A', text='Start from'),
         _I('stopat', '[', text='Stop at'),
         _I('count', -1, text='Count', tooltip='Give -1 for all'),

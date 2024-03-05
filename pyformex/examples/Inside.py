@@ -34,7 +34,6 @@ _level = 'normal'
 _topics = ['surface', 'vtk']
 _techniques = ['inside', 'timer', 'multitask']
 
-from pyformex.gui.draw import *
 
 filename = pf.cfg['datadir'] / 'horse.off'
 
@@ -82,7 +81,7 @@ def create():
     if refine > S.nedges():
         S = S.refine(refine)
 
-    draw(S, color='red')
+    pg.draw(S, color='red')
 
     if not S.isClosedManifold():
         warning("This is not a closed manifold surface. Try another.")
@@ -99,7 +98,7 @@ def create():
     siz = np.array(S.sizes())
     tr = np.array(trl)
     P = pf.Formex(P.reshape(-1, 3)).resized(sc*siz).centered().translate(tr*siz)
-    draw(P, marksize=1, color='black')
+    pg.draw(P, marksize=1, color='black')
     zoomAll()
 
     return S, P
@@ -125,13 +124,13 @@ def testInside(S, P, method, atol, multi):
           f" found {len(ind)} inside points in {t.mem:.6f} seconds")
 
     if len(ind) > 0:
-        draw(P[ind], color=green, marksize=3, ontop=True, nolight=True, bbox='last')
+        pg.draw(P[ind], color=green, marksize=3, ontop=True, nolight=True, bbox='last')
 
 
 def run():
     resetAll()
-    clear()
-    smooth()
+    pg.clear()
+    pg.smooth()
 
     if getData():
         S, P = create()

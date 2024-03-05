@@ -33,20 +33,19 @@ _level = 'normal'
 _topics = ['surface']
 _techniques = ['boolean', 'partition']
 
-from pyformex.gui.draw import *
 from pyformex.simple import sphere, cuboid
 from pyformex.plugins.gts_itf import gtsset
 
 
 def run():
-    clear()
-    smooth()
+    pg.clear()
+    pg.smooth()
 
     # Create two surfaces
     S1 = sphere(10).setProp(1)
     S2 = cuboid(*S1.bbox()).toMesh().scale([0.8, 0.8, 1]).rot(30, 1).rot(20, 0).shear(2, 1, 0.3).toSurface().setProp(6)
-    draw(S1,alpha=1)
-    draw(S2)
+    pg.draw(S1,alpha=1)
+    pg.draw(S2)
 
     # Create all the set operations
     S = S1.gts_set(S2, 'a', prop=[1,1,6,6], verbose=True)
@@ -59,9 +58,9 @@ def run():
 
     def show(item):
         key = item.value()
-        clear()
+        pg.clear()
         if key in result:
-            draw(result[key])
+            pg.draw(result[key])
 
     dialog = Dialog(caption="ClippingBox", items=[
         _I('info', "Which surface to display?", itemtype='label', text=''),

@@ -34,31 +34,30 @@ _level = 'beginner'
 _topics = []
 _techniques = ['text']
 
-from pyformex.gui.draw import *
 from pyformex.opengl.actors import *
 from pyformex.opengl.textext import *
 
 def run():
-    clear()
+    pg.clear()
     lights(False)
     x, y = pf.canvas.width()//2, pf.canvas.height()//2
     H = Grid2D(x-200, y-200, x+200, y+200, 2, 2, rendertype=2, color='red', linewidth=2)
     drawActor(H)
 
 
-    delay(2)
+    pg.delay(2)
     for g in ['NW', 'N', 'NE', 'W', 'C', 'E', 'SW', 'S', 'SE']:
-        T = drawText("XXX  %s  XXX"%g, (x, y), gravity=g, size=24)
-        wait()
+        T = pg.drawText("XXX  %s  XXX"%g, (x, y), gravity=g, size=24)
+        pg.wait()
         undecorate(T)
 
-    delay(1)
+    pg.delay(1)
     for f in utils.listMonoFonts():
         print(f)
         font = FontTexture(f, 24)
-        S = drawText(f, (20, 20), font=font, size=24)
-        T = drawText('X', (x, y), font=font, size=48, gravity='')
-        wait()
+        S = pg.drawText(f, (20, 20), font=font, size=24)
+        T = pg.drawText('X', (x, y), font=font, size=48, gravity='')
+        pg.wait()
         undecorate(S)
         undecorate(T)
 

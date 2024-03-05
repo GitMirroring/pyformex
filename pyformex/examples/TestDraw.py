@@ -33,7 +33,6 @@ _level = 'normal'
 _topics = ['geometry', 'mesh', 'drawing']
 _techniques = ['widgets', 'dialog', 'random', 'color']
 
-from pyformex.gui.draw import *
 
 from numpy.random import rand
 
@@ -119,7 +118,7 @@ def show():
     if C is not None:
         print("COLORS: shape=%s" % str(C.shape))
         print(C)
-    draw(G, color=C, clear=True)
+    pg.draw(G, color=C, clear=True)
 
 
 def close():
@@ -142,7 +141,7 @@ def timeOut():
 
 def run():
     global dialog
-    clear()
+    pg.clear()
     lights(False)
     # Create the non-modal dialog widget and show it
     dialog = Dialog(items, caption='Drawing parameters', actions = [('Close', close), ('Show', show)], default='Show')

@@ -33,10 +33,9 @@ _level = 'normal'
 _topics = ['geometry']
 _techniques = ['color']
 
-from pyformex.gui.draw import *
 
 def run():
-    clear()
+    pg.clear()
     yf = [0.0, 0.2, 1.2, 2.2, 3.2, 4.2, 4.5]  # y of nodes in frame columns
     a = pf.Formex([[[0.0, y]] for y in yf])
     b = pf.formex.connect([a, a], bias=[0, 1]).translate([0.5, 0.0, 0.0])
@@ -63,11 +62,11 @@ def run():
     dakligger = (ond+bov+tss)
     dakligger += dakligger.reflect(0)
     frame += dakligger.translate([0, yf[-1], 0])
-    draw(frame)
+    pg.draw(frame)
 
     structure = frame.replicm((2, 6), (12., 3.), (0, 2))
-    clear()
-    draw(structure)
+    pg.clear()
+    pg.draw(structure)
     view('top')
     view('right')
     view('iso')

@@ -34,7 +34,6 @@ _topics = ['geometry']
 _techniques = ['programming', 'widgets', 'globals']
 
 
-from pyformex.gui.draw import *
 
 def torus(m, n, surface=True):
     """Create a torus with m cells along big circle and n cells along small."""
@@ -52,13 +51,13 @@ def series():
     view='iso'
     for n in [3, 4, 6, 8, 12]:
         for m in [3, 4, 6, 12, 36]:
-            clear()
-            draw(torus(m, n), view)
+            pg.clear()
+            pg.draw(torus(m, n), view)
             view=None
 
 def drawTorus(m, n):
-    clear()
-    draw(torus(m, n), view=None)
+    pg.clear()
+    pg.draw(torus(m, n), view=None)
 
 
 def drawit():

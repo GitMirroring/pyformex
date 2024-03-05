@@ -33,7 +33,6 @@ _level = 'normal'
 _topics = ['geometry']
 _techniques = ['dialog', 'animation', 'color', 'import', 'connect', 'interpolate']
 
-from pyformex.gui.draw import *
 from pyformex import simple
 
 roof = None
@@ -67,16 +66,16 @@ def createRoof():
 
 
 def run():
-    reset()
-    clear()
-    linewidth(1)
-    delay(1)
+    pg.reset()
+    pg.clear()
+    pg.linewidth(1)
+    pg.delay(1)
 
     if roof is None:
         createRoof()
 
     F = roof.rotate(-90, 0)  # put the structure upright
-    draw(F)
+    pg.draw(F)
 
     createView('myview1', (30., 0., 0.), True)
     view('myview1', True)
@@ -86,7 +85,7 @@ def run():
     for i in range(19):
         createView('myview2', (i*10., 20., 0.), True)
         view('myview2', True)
-        delay(0.1)
+        pg.delay(0.1)
 
     # fly tru
     if ack("Do you want to fly through the structure?"):
@@ -95,20 +94,20 @@ def run():
         # make sure bottom iz at y=0 and structure is centered in (x,z)
         F = F.centered()
         F = F.translate(1, -F.bbox()[0, 1])
-        clear()
-        linewidth(1)
-        draw(F)
+        pg.clear()
+        pg.linewidth(1)
+        pg.draw(F)
         bb = F.bbox()
         # create a bottom plate
         B = simple.rectangle(1, 1).swapAxes(1, 2).centered().scale(F.sizes()[0]*1.5)
-        smooth()
-        draw(B, color='slategrey')
+        pg.smooth()
+        pg.draw(B, color='slategrey')
         # Fly at reasonable height
         bb[0, 1] = bb[1, 1] = 170.
         ends = pf.Formex([[bb[0]]]).interpolate(Formex([[bb[1]]]), [-0.5, 0.6])
         path = pf.Formex(ends.coords.reshape(-1, 2, 3)).subdivide(nsteps)
-        linewidth(2)
-        draw(path)
+        pg.linewidth(2)
+        pg.draw(path)
         steptime = float(totaltime)/nsteps
         flyAlong(path, sleeptime=steptime)
 

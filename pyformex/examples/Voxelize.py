@@ -36,7 +36,6 @@ _techniques = ['voxelize', 'image']
 _name = 'Voxelize'
 _data = _name + '_data'
 
-from pyformex.gui.draw import *
 from pyformex.plugins.imagearray import saveGreyImage, array2image
 from pyformex import simple
 
@@ -52,7 +51,7 @@ def createSurface(surface, filename, grade, **kargs):
     elif surface == 'sphere':
         S = simple.sphere(ndiv=grade)
 
-    draw(S)
+    pg.draw(S)
 
     if not S.isClosedManifold():
         warning("This is not a closed manifold surface. Try another.")
@@ -64,7 +63,7 @@ def createSurface(surface, filename, grade, **kargs):
 def showGreyImage(a):
     """Draw pixel array on the canvas"""
     F = pf.Formex('4:0123').repm([a.shape[1], a.shape[0]], [0, 1], [1., 1.]).setProp(a)
-    return draw(F)
+    return pg.draw(F)
 
 def saveGreyImage(a, f, flip=True):
     """Save a 2D int array as a grey image.
@@ -104,13 +103,13 @@ def saveScan(scandata, surface, filename, showimages=False, **kargs):
     fs = utils.NameSequence(name, '.png')
 
     if showimages:
-        clear()
-        flat()
+        pg.clear()
+        pg.flat()
         A = None
     for frame in scandata:
         if showimages:
             B = showGreyImage(frame*7)
-            undraw(A)
+            pg.undraw(A)
             A = B
 
         saveGreyImage(frame*255, next(fs))
@@ -118,11 +117,11 @@ def saveScan(scandata, surface, filename, showimages=False, **kargs):
 
 def run():
     resetAll()
-    clear()
-    smooth()
+    pg.clear()
+    pg.smooth()
     lights(True)
 
-    res = askItems(caption=_name, store=_data, items=[
+    res = pg.askItems(caption=_name, store=_data, items=[
         _G('Model', [
             _I('surface', choices=['file', 'sphere']),
             _I('filename', filename, text='Image file', itemtype='filename',
@@ -150,7 +149,7 @@ def run():
         print("Data size: %s " % np.array(vox.shape))
         print("Scale: %s" % scale)
         print("Origin: %s" % P.bbox()[0])
-        draw(P, marksize=5)
+        pg.draw(P, marksize=5)
         transparent()
         saveScan(vox, showimages=True, **res)
 

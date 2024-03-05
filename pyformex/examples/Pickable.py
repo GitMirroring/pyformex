@@ -36,7 +36,6 @@ _level = 'normal'
 _topics = ['pick']
 _techniques = ['pickable']
 
-from pyformex.gui.draw import *
 from pyformex.examples.WebGL import createGeometry
 
 
@@ -47,9 +46,9 @@ def simulate_pick(rect=None):
 
 
 def run():
-    reset()
-    clear()
-    smoothwire()
+    pg.reset()
+    pg.clear()
+    pg.smoothwire()
     bgcolor(white)
     view('right')
 
@@ -60,7 +59,7 @@ def run():
     objects[1].attrib(pickable=False)
 
     # draw the objects
-    actors = draw(objects)
+    actors = pg.draw(objects)
     zoomAll()
 
     # pick elements

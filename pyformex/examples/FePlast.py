@@ -38,7 +38,6 @@ _techniques = ['properties', 'export', 'extrude']
 _name = 'FePlast'
 _data = _name + '_data'
 
-from pyformex.gui.draw import *
 
 from pyformex.plugins.fe import FEModel
 from pyformex.plugins.properties import *
@@ -49,8 +48,8 @@ from pyformex.mesh import *
 
 
 def run():
-    reset()
-    clear()
+    pg.reset()
+    pg.clear()
 
     processor = 'abq'   # set to 'ccx' for calculix
 
@@ -81,7 +80,7 @@ def run():
 
 
     # User input
-    res = askItems(caption=_name, store=_data, items=[
+    res = pg.askItems(caption=_name, store=_data, items=[
         _I('geometry', choices=['Plain rectangle', 'Rectangle with hole'], text='Plate geometry'),
         _I('material', choices=['Elastic', 'Plastic'], text='Material model'),
         _I('eltype', choices=['quad4', 'quad8', 'hex8', 'hex20'], text='Element type'),
@@ -108,7 +107,7 @@ def run():
 
     plate = plate.convert(res['eltype'])
 
-    draw(plate)
+    pg.draw(plate)
 
     # model is completely shown, keep camera bbox fixed
     setDrawOptions({'bbox': 'last', 'marksize': 8})
@@ -173,8 +172,8 @@ def run():
     nxz = FEM.coords.test(dir=1, max=tol)  # test for points in the xz plane
     nyz = np.where(nyz)[0]  # the node numbers passing the above test
     nxz = np.where(nxz)[0]
-    draw(FEM.coords[nyz], color=cyan)
-    draw(FEM.coords[nxz], color=green)
+    pg.draw(FEM.coords[nyz], color=cyan)
+    pg.draw(FEM.coords[nxz], color=green)
 
     # Define the boundary conditions
     # For Abaqus, we could define it like follows
@@ -189,12 +188,12 @@ def run():
     # First we detect the border
     brd, ind = FEM.meshes()[0].getBorder(return_indices=True)
     BRD = Mesh(FEM.coords, brd).compact()
-    draw(BRD, color=red, linewidth=2)
+    pg.draw(BRD, color=red, linewidth=2)
     xmax = BRD.bbox()[1][0]   # the maximum x coordinate
     loaded = BRD.test(dir=0, min=xmax-tol)
     # The loaded border elements
     loaded = np.where(loaded)[0]
-    draw(BRD.select(loaded), color=blue, linewidth=4)
+    pg.draw(BRD.select(loaded), color=blue, linewidth=4)
     # sort the load elements by the local loaded edge number
     lind = ind[loaded]
     samefacerows = at.collectRowsByColumnValue(ind[loaded], 1)
@@ -292,7 +291,7 @@ You can now use the postproc menu to display results""", actions=['Cancel', 'OK'
 
 
 if __name__ == '__draw__':
-    smoothwire()
+    pg.smoothwire()
     run()
 
 # End

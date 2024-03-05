@@ -33,13 +33,12 @@ _level = 'beginner'
 _topics = ['structure']
 _techniques = ['color']
 
-from pyformex.gui.draw import *
 
 from pyformex.plugins import formian
 
 def run():
-    clear()
-    wireframe()
+    pg.clear()
+    pg.wireframe()
     n=10; a=2./3.; d=1./n;
     e1 = pf.Formex([[[0, 0, d], [2, 0, d]], [[2, 0, d], [1, 1, d]], [[1, 1, d], [0, 0, d]]], prop=1)
     e2 = pf.Formex([[[0, 0, d], [1, 1-a, 0]], [[2, 0, d], [1, 1-a, 0]], [[1, 1, d], [1, 1-a, 0]]], prop=3)
@@ -51,7 +50,7 @@ def run():
     e5.setProp(2)
     # full structure
     out = (e4+e5+e6).translate(2, -d)
-    draw(out)
+    pg.draw(out)
 
 if __name__ == '__draw__':
     run()

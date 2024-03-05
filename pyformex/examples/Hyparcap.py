@@ -34,11 +34,10 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['Formex', 'color']
 
-from pyformex.gui.draw import *
 
 def run():
-    clear()
-    wireframe()
+    pg.clear()
+    pg.wireframe()
 
     a = 5  # verdeelparameter
     x = -((1-np.sqrt(5))/2)  # gulden getal
@@ -66,7 +65,7 @@ def run():
     j=vlakblad2.map(lambda x, y, z: [x, y, k1*x*y])
     #overige bladen genereren
     hyparcap=j.translate([c, c, 0]).rosette(m, 360./m, 2, [0., 0., 0.])
-    draw(hyparcap)
+    pg.draw(hyparcap)
 
 
 if __name__ == '__draw__':

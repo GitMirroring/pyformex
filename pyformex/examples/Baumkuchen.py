@@ -96,15 +96,15 @@ def Baumkuchen(m, n, k, e1, e2, beam=False, return_intermediate=False):
 
 def run():
     global a1, a2, a3, a4
-    clear()
-    smoothwire()
+    pg.clear()
+    pg.smoothwire()
     a1, a2, a3, a4 = Baumkuchen(12, 36, 7, 30, 5, False, True)
-    delay(1)
-    draw(a1, view='xy')
-    draw(a2, view='xz', color='red')
-    draw(a3, view='xz', color='green')
-    draw(a4, view='xz', color='blue')
-    delay(0)
+    pg.delay(1)
+    pg.draw(a1, view='xy')
+    pg.draw(a2, view='xz', color='red')
+    pg.draw(a3, view='xz', color='green')
+    pg.draw(a4, view='xz', color='blue')
+    pg.delay(0)
 
 if __name__ == '__draw__':
     run()

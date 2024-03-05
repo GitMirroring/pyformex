@@ -38,7 +38,6 @@ _level = 'beginner'
 _topics = ['geometry', 'curve']
 _techniques = ['connect', 'color', 'solve']
 
-from pyformex.gui.draw import *
 
 def build_matrix(atoms, vars):
     """Build a matrix of functions of coords.
@@ -88,7 +87,7 @@ class Bezier():
 
 def drawNumberedPoints(x, color):
     x = pf.Formex(x)
-    draw(x, color=color)
+    pg.draw(x, color=color)
     drawNumbers(x, color=color)
 
 def run():
@@ -100,11 +99,11 @@ def run():
         x = Coords([[0., 0.], [1./3., d], [2./3., 4*d**2], [1., 0.]])
         drawNumberedPoints(x, 'red')
         H = pf.Formex(x.reshape(2, 2, 3))
-        draw(H, color='red')
+        pg.draw(H, color='red')
         curve = Bezier(x)
         F = pf.Formex(curve.at(t))
         G = pf.formex.connect([F, F], bias=[0, 1])
-        draw(G)
+        pg.draw(G)
 
 if __name__ == '__draw__':
     run()

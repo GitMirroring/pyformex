@@ -34,7 +34,6 @@ _topics = ['geometry', 'curve']
 _techniques = ['nurbs', 'connect', 'border', 'frenet']
 _name = 'NurbsInterpolation'
 
-from pyformex.gui.draw import *
 from pyformex.plugins.nurbs import *
 
 np.set_printoptions(precision=3)
@@ -222,15 +221,15 @@ def interpolationCurve(Q, p, D, D0, D1, strat):
 
 
 def drawPoints(Q):
-    draw(Q, marksize=10, bbox='auto', view='front')
+    pg.draw(Q, marksize=10, bbox='auto', view='front')
     drawNumbers(Q, prefix='Q', gravity='ne')
 
 def drawNurbs(N, color, show_control):
     print(N)
-    draw(N, color=color)
+    pg.draw(N, color=color)
     if show_control:
         P = N.coords
-        draw(PolyLine(P))
+        pg.draw(PolyLine(P))
         drawNumbers(P, gravity='se')
     zoomAll()
 
@@ -242,7 +241,7 @@ def doit(points, degree, tangents, endtangents, t0, t1, strategy, tmult,
     """Show single curve with single point set"""
     global color
     if Clear or show_control:
-        clear()
+        pg.clear()
         color = 1
     else:
         color += 1
@@ -307,7 +306,7 @@ def showAllPoints():
 def showAllStrats():
     global color
     color = 0
-    clear()
+    pg.clear()
     if dialog.validate():
         res = dialog.results
         res['show_control'] = False
@@ -326,17 +325,17 @@ def timeOut():
     print(f"TIMEOUT CALLED")
     try:
         showAllPoints()
-        wait()
+        pg.wait()
     finally:
         close()
 
 
 def run():
     global dialog
-    clear()
+    pg.clear()
     setDrawOptions({'bbox': None})
-    linewidth(2)
-    flat()
+    pg.linewidth(2)
+    pg.flat()
 
     ## Closing this dialog should release the script.ock
     items=[

@@ -42,14 +42,11 @@ Then, the original and the transformed structure are first shown
 superimposed, in black and red respectively. Transparency is set on.
 After the pause, the original structure is removed, and transparency is set off.
 """
-
 _level = 'normal'
 _topics = ['geometry']
 _techniques = ['dialog', 'color', 'isopar', 'undraw']
 _name = 'Isopar'
 _data = _name+'_data'
-
-from pyformex.gui.draw import *
 
 from pyformex import elements
 from pyformex.plugins import isopar
@@ -60,8 +57,8 @@ elems2 = [elements.Line3, elements.Quad9, elements.Hex27]
 
 
 def run():
-    clear()
-    res = askItems(caption=_name, store=_data, items=[
+    pg.pg.clear()
+    res = pg.askItems(caption=_name, store=_data, items=[
         _I('geometry', '3D', itemtype='radio', choices=['1D', '2D', '3D']),
         _I('transformation', '3D', itemtype='radio', choices=['1D', '2D', '3D']),
         _I('Show trf points', True),
@@ -94,11 +91,11 @@ def run():
         w = np.where(d > 1.+tol)[0]
         x1[w] = x1.projectOnSphere(1.)[w]
 
-    clear()
+    pg.pg.clear()
     if sdim == 1:
-        wireframe()
+        pg.wireframe()
     else:
-        smoothwire()
+        pg.smoothwire()
 
     # Create the structure
     n = 8
@@ -109,9 +106,9 @@ def run():
     for i in range(sdim, tdim):
         F = F.trl(i, 0.5)
 
-    transparent()
+    pg.transparent()
     print('This is the initial Formex')
-    FA=draw(F)
+    FA = pg.draw(F)
     sz = F.sizes()
 
     sz[sz==0.] = 1.
@@ -120,23 +117,23 @@ def run():
 
     if res['Show trf points']:
         print('This is the set of nodes in natural coordinates')
-        draw(x0, color=blue, nolights=True, marksize=5)
-        drawNumbers(x0, color=blue)
-        pause()
+        pg.draw(x0, color='blue', nolights=True, marksize=5)
+        pg.drawNumbers(x0, color='blue')
+        pg.pg.pause()
         print('This is the set of nodes in cartesian coordinates')
-        draw(x1, color=yellow, nolights=True, marksize=10)
-        drawNumbers(x1, color=red)
-        pause()
+        pg.draw(x1, color='yellow', nolights=True, marksize=10)
+        pg.drawNumbers(x1, color='red')
+        pg.pg.pause()
 
     G = F.isopar(eltype.lname, x1.points(), x0.points())
     G.setProp(1)
 
     print('This is the transformed Formex')
-    draw(G)
+    pg.draw(G)
 
-    pause()
-    undraw(FA)
-    transparent(False)
+    pg.pg.pause()
+    pg.undraw(FA)
+    pg.transparent(False)
 
 if __name__ == '__draw__':
     run()

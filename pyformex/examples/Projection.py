@@ -40,12 +40,11 @@ _level = 'normal'
 _topics = ['geometry', 'surface']
 _techniques = ['projection']
 
-from pyformex.gui.draw import *
 from pyformex import simple
 
 def run():
-    reset()
-    smoothwire()
+    pg.reset()
+    pg.smoothwire()
     transparent()
     lights(True)
 
@@ -53,13 +52,13 @@ def run():
 
     F = simple.rectangle(nx, ny)
     F = F.trl(-F.center()+[0., 0., nx/2])
-    draw(F)
+    pg.draw(F)
 
     G = F.projectOnSphere(ny)
-    draw(G, color=red)
+    pg.draw(G, color=red)
 
     H = F.rotate(30).projectOnCylinder(ny)
-    draw(H, color=blue)
+    pg.draw(H, color=blue)
 
 if __name__ == '__draw__':
     run()

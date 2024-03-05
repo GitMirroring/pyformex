@@ -33,11 +33,10 @@ _level = 'beginner'
 _topics = ['structure', 'domes']
 _techniques = ['color', 'circulize']
 
-from pyformex.gui.draw import *
 
 
 def run():
-    wireframe()
+    pg.wireframe()
 
     u = 3.     # modular length
     n = 6      # number of modules in one sector
@@ -54,8 +53,8 @@ def run():
     D = T.scale(u).circulize(m)
     D = D.mapd(2, lambda d: np.sqrt(r**2-d**2), [0, 0, 0], [0, 1])
     dome1=D.rosette(m, angle)
-    clear()
-    draw(dome1)
+    pg.clear()
+    pg.draw(dome1)
 
     # 6 sectors
     m = 6
@@ -67,8 +66,8 @@ def run():
     D = D.mapd(2, lambda d: np.sqrt(r**2-d**2), [0, 0, 0], [0, 1])
     dome2=D.rosette(m, angle)
 
-    clear()
-    draw(dome2)
+    pg.clear()
+    pg.draw(dome2)
 
     # 8 sectors
     m = 8
@@ -81,8 +80,8 @@ def run():
     D = D.mapd(2, lambda d: np.sqrt(r**2-d**2), [0, 0, 0], [0, 1])
     dome3=D.rosette(m, angle)
 
-    clear()
-    draw(dome3)
+    pg.clear()
+    pg.draw(dome3)
 
     # circulize1
     m = 6
@@ -93,16 +92,16 @@ def run():
     D = D.mapd(2, lambda d: np.sqrt(r**2-d**2), [0, 0, 0], [0, 1])
     dome4=D.rosette(m, angle)
 
-    clear()
-    draw(dome4)
+    pg.clear()
+    pg.draw(dome4)
 
-    clear()
+    pg.clear()
     dome4.setProp(1)
-    draw(dome2+dome4)
+    pg.draw(dome2+dome4)
 
-    clear()
+    pg.clear()
     d=1.1*r
-    draw(dome1+dome2.translate([d, 0, 0])+dome3.translate([0, -d, 0])+dome4.translate([d, -d, 0]))
+    pg.draw(dome1+dome2.translate([d, 0, 0])+dome3.translate([0, -d, 0])+dome4.translate([d, -d, 0]))
 
 if __name__ == '__draw__':
     run()

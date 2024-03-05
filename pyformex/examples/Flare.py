@@ -33,7 +33,6 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color', 'dialog', 'transform', 'function']
 
-from pyformex.gui.draw import *
 
 def addFlares(F, dir=[0, 2]):
     """Adds flares at both ends of the structure.
@@ -61,7 +60,7 @@ def run():
         _I('color0', 'red', choices=color_choice),
         _I('color1', 'blue', choices=color_choice),
         ]
-    res = askItems(data)
+    res = pg.askItems(data)
     if not res:
         return
 
@@ -83,9 +82,9 @@ def run():
                 F = addFlares(F)
 
     # Draw the structure
-    clear()
+    pg.clear()
     view('iso')
-    draw(F, colormap=[color0, color1])
+    pg.draw(F, colormap=[color0, color1])
 
 if __name__ == '__draw__':
     run()

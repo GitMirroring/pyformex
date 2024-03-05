@@ -33,7 +33,6 @@ _level = 'normal'
 _topics = ['geometry', 'rendering']
 _techniques = ['outline', 'contour']
 
-from pyformex.gui.draw import *
 import pyformex as pf
 from pyformex.candy import Horse
 
@@ -49,24 +48,24 @@ def outlineBox(F, axis, dmin, dmax):
     """
     G1 = F.trl(axis, dmin)
     G2 = F.trl(axis, dmax)
-    draw([G1, G2], color=green)
+    pg.draw([G1, G2], color=green)
     H = pf.formex.connect([G1, G1, G2, G2], nodid=[0, 1, 1, 0])
-    draw(H, color='orange')
+    pg.draw(H, color='orange')
 
 
 def run():
     resetAll()
-    smooth()
-    clear()
+    pg.smooth()
+    pg.clear()
     S = Horse()
     perspective(False)
-    SA = draw(S, color=black)   # Default fgcolor (darkgrey) doesn't work
+    SA = pg.draw(S, color=black)   # Default fgcolor (darkgrey) doesn't work
     setDrawOptions(view='cur', bbox=None)
-    pause()
+    pg.pause()
 
     G = pf.canvas.outline(size=[-1, 2000])
-    draw(G, color=red, ontop=True)
-    pause()
+    pg.draw(G, color=red, ontop=True)
+    pg.pause()
 
     axis = G.attrib.axis
     dmin, dmax = S.directionalSize(axis)

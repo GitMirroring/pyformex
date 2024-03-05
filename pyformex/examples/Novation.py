@@ -32,14 +32,13 @@ _level = 'normal'
 _topics = ['geometry', 'surface']
 _techniques = ['dialog', 'persistence', 'color']
 
-from pyformex.gui.draw import *
 
 def run():
-    reset()
+    pg.reset()
 
     basechoices = ['Triangles', 'Quadrilaterals']
     renderchoices = pf.canvas.renderModes()
-    res = askItems([
+    res = pg.askItems([
         _I('baseGeom', itemtype='radio', choices=basechoices, text='Type of surface element'),
         _I('nbumps', 3, text='Number of bumps'),
         _I('rendermode', 'smoothwire', choices=renderchoices, text='Render mode'),
@@ -82,9 +81,9 @@ def run():
     if transp:
         transparent(True)
     if bottom:
-        draw(b, color=yellow, alpha=1.0)
+        pg.draw(b, color=yellow, alpha=1.0)
 
-    draw(e, alpha=0.8)
+    pg.draw(e, alpha=0.8)
 
     if export and checkWorkdir():
         F = e  # + b
@@ -93,8 +92,8 @@ def run():
         # If polygones, add more triangles
         for i in range(3, F.nplex()):
             G += F.selectNodes([0, i-1, i])
-        clear()
-        draw(G)
+        pg.clear()
+        pg.draw(G)
         from pyformex.filewrite import writeSTL
         writeSTL('novation.stl', G.coords)
 

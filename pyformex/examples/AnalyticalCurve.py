@@ -33,7 +33,6 @@ _topics = ['curve']
 _techniques = ['function', 'extrude']
 
 
-from pyformex.gui.draw import *
 
 from pyformex.plugins.nurbs import *
 
@@ -44,24 +43,30 @@ class AnalyticalCurve():
     returning three values [x,y,z] for each parameter value in the
     parameter range.
 
-    - `func`: A function taking a float input value and returning
-      three float values (x,y,z), being the cartesian coordinates of a point
-      on the curve. The function should be defined in the full range of the
-      parameter, as specified by `trange`. The function may also take
-      other parameters, enabling the definition of classes of parametric
-      curves.
-    - `trange`: range of the parameter t. This is a tuple (tmin,tmax).
-      If unspecified, the range is -inf to +inf.
-    - `args`: a tuple of arguments to pass to the function, may be an
-      empty tuple.
-    - `closed`: bool. Specifies whether the resulting curve should be
-      closed.
+    Parameters
+    ----------
+    func: callable
+        A function taking a float input value and returning
+        three float values (x,y,z), being the cartesian coordinates of a point
+        on the curve. The function should be defined in the full range of the
+        parameter, as specified by `trange`. The function may also take
+        other parameters, enabling the definition of classes of parametric
+        curves.
+    trange: tuple
+        The range of the parameter t. This is a tuple (tmin,tmax).
+        If unspecified, the range is -inf to +inf.
+    args: tuple
+        A tuple of arguments to pass to the function, may be an
+        empty tuple.
+    closed: bool.
+        Specifies whether the resulting curve should be closed.
     """
     def __init__(self, func, trange, args=(), closed=False):
         self._func = func
         self._range = trange
         self._args = args
         self._closed = closed
+
     def points(self, n, trange=None):
         """Compute n points anlong the curve"""
         if trange is None:
@@ -136,42 +141,42 @@ def Curve(func, trange, args, closed, degree, npoints):
     A = AnalyticalCurve(func, trange, args, closed)
     X = A.points(npoints)
     N = globalInterpolationCurve(X, degree=degree)
-    drawText(func.__name__, (80, y0), size=18)
+    pg.drawText(func.__name__, (80, y0), size=18)
     return N
 
 
 def drawCurve(*args, **kargs):
-    draw(Curve(*args), **kargs)
-    drawText(args[0].__name__, (80, y0), size=18, color=kargs.get('color', None))
+    pg.draw(Curve(*args), **kargs)
+    pg.drawText(args[0].__name__, (80, y0), size=18, color=kargs.get('color', None))
 
 
 def run():
     global y0
-    clear()
-    flatwire()
-    linewidth(3)
-    delay(1)
+    pg.clear()
+    pg.flatwire()
+    pg.linewidth(3)
+    pg.delay(1)
     y0=80
-    draw(Curve(Tschirnhausen, (-3., 3.), (), False, 3, 10), view='front', clear=True)
-    draw(Curve(Viviani, (0, 4*np.pi), (), True, 4, 10), view='right', clear=True)
-    draw(Curve(Lemniscate, (-np.pi, 3*np.pi), (), True, 4, 10), view='front', clear=True)
-    draw(Curve(Lemniscate, (-np.pi, 3*np.pi), (), True, 4, 12), view='front', color='red')
+    pg.draw(Curve(Tschirnhausen, (-3., 3.), (), False, 3, 10), view='front', clear=True)
+    pg.draw(Curve(Viviani, (0, 4*np.pi), (), True, 4, 10), view='right', clear=True)
+    pg.draw(Curve(Lemniscate, (-np.pi, 3*np.pi), (), True, 4, 10), view='front', clear=True)
+    pg.draw(Curve(Lemniscate, (-np.pi, 3*np.pi), (), True, 4, 12), view='front', color='red')
 
     NB = None
     n = 100 if not pf.GUI.runallmode else 10
-    delay(0.1)
-    clear()
+    pg.delay(0.1)
+    pg.clear()
     for a in np.arange(n+1)/float(n):
         print(a)
-        NA = draw(Curve(Lissajous, (0, 12*np.pi), (a, 0), True, 4, 120), color='red')
+        NA = pg.draw(Curve(Lissajous, (0, 12*np.pi), (a, 0), True, 4, 120), color='red')
         if NB:
-            undraw(NB)
+            pg.undraw(NB)
         NB = NA
         pf.script.breakpt()
 
-    delay(1)
-    wait()
-    draw(Curve(Spirograph, (0, 40*np.pi), (2*0.12345678, 0.5), True, 4, 800), clear=True)
+    pg.delay(1)
+    pg.wait()
+    pg.draw(Curve(Spirograph, (0, 40*np.pi), (2*0.12345678, 0.5), True, 4, 800), clear=True)
     drawCurve(Spirograph, (0, 40*np.pi), (2*0.12345678, 1.0), True, 4, 800, clear=True)
     y0 = 60
     drawCurve(Hypocycloid, (0, 40*np.pi), (300/99.,), True, 4, 800, color='blue', clear=True)
@@ -180,12 +185,12 @@ def run():
 
 
     # extrude curve
-    clear()
+    pg.clear()
     y0=80
     C = Curve(Cycloid, (0, 2*np.pi), (), True, 4, 20)
     M = C.approx(ndiv=20).toMesh().extrude(10, dir=2, length=1.0)
-    smoothwire()
-    draw(M, color='red')
+    pg.smoothwire()
+    pg.draw(M, color='red')
 
 
 if __name__ == '__draw__':

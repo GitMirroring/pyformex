@@ -31,7 +31,6 @@ _level = 'advanced'
 _topics = ['FEA']
 _techniques = ['color']
 
-from pyformex.gui.draw import *
 from pyformex.plugins.properties import *
 from pyformex.plugins.fe_abq import *
 import os
@@ -66,9 +65,9 @@ def run():
 
     # Show upright
     createView('myview1', (0., -90., 0.))
-    clear()
-    linewidth(1)
-    draw(F, view='myview1')
+    pg.clear()
+    pg.linewidth(1)
+    pg.draw(F, view='myview1')
 
     ############
     #Creating FE-model

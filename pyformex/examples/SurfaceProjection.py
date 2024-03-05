@@ -37,7 +37,6 @@ _level = 'normal'
 _topics = ['surface']
 _techniques = ['transform', 'projection', 'dialog', 'image', 'isopar']
 
-from pyformex.gui.draw import *
 from pyformex import elements
 from pyformex.gui.widgets import ImageView
 from pyformex.plugins.imagearray import *
@@ -74,8 +73,8 @@ def drawImage(grid, base, patch):
 
 def run():
     global viewer, pcolor, px, py
-    clear()
-    smooth()
+    pg.clear()
+    pg.smooth()
     lights(True)
     transparent(False)
     view('iso')
@@ -87,13 +86,13 @@ def run():
     T = TriSurface.read(pf.cfg['datadir'] / 'teapot1.off')
     xmin, xmax = T.bbox()
     T= T.trl(-T.center()).scale(4./(xmax[0]-xmin[0])).setProp(2)
-    draw(T)
+    pg.draw(T)
 
     # default image file
     dfilename = pf.cfg['datadir'] / 'benedict_6.jpg'
     viewer = ImageView(dfilename, maxheight=200)
 
-    res = askItems([
+    res = pg.askItems([
         _I('filename', dfilename, text='Image file', itemtype='filename', filter='img', mode='exist', preview=viewer),
         viewer,
         _I('px', 4, text='Number of patches in x-direction'),
@@ -138,7 +137,7 @@ def run():
 
     mH0 = mH.scale(scale).translate(trl)
 
-    dg0 = draw(mH0, mode='wireframe')
+    dg0 = pg.draw(mH0, mode='wireframe')
     zoomAll()
     zoom(0.5)
     print("Create %s x %s patches" % (px, py))
@@ -161,21 +160,21 @@ def run():
         x[ind] = pts
         pts = x
 
-    dp = draw(pts, marksize=6, color='white')
+    dp = pg.draw(pts, marksize=6, color='white')
     mH2 = pf.Formex(pts.reshape(-1, 8, 3))
 
     x = pf.formex.connect([mH0.points(), mH2.points()])
-    dx = draw(x)
+    dx = pg.draw(x)
 
     print("Create projection mapping using the grid points")
     d2 = drawImage(mH2.trl([0., 0., 0.01]), base, patch)
     # small translation to make sure the image is above the surface, not cutting it
 
     print("Finally show the finished image")
-    undraw(dp);
-    undraw(dx);
-    undraw(d0);
-    undraw(dg0);
+    pg.undraw(dp);
+    pg.undraw(dx);
+    pg.undraw(d0);
+    pg.undraw(dg0);
     view('front')
     zoomAll()
 

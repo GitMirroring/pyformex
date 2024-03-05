@@ -31,13 +31,12 @@ _level = 'beginner'
 _topics = ['frame']
 _techniques = ['dialog']
 
-from pyformex.gui.draw import *
 
 def run():
-    reset()
-    smoothwire()
+    pg.reset()
+    pg.smoothwire()
 
-    res = askItems([
+    res = pg.askItems([
         _I('m', 12, min=1, text='number of modules in axial direction'),
         _I('n', 8, min=1, text='number of modules in tangential direction'),
         _I('r', 10., text='barrel radius'),
@@ -58,7 +57,7 @@ def run():
     # Create barrel
     barrel = g.rotate(90, 1).translate(0, r).scale([1., a/n, l/m]).cylindrical()
 
-    draw(barrel, color='red', bkcolor='blue')
+    pg.draw(barrel, color='red', bkcolor='blue')
 
     pf.PF.update({'Barrel': barrel})
 

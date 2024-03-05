@@ -43,14 +43,13 @@ _level = 'beginner'
 _topics = ['illustration']
 _techniques = ['color', 'lime']
 
-from pyformex.gui.draw import *
 from pyformex.plugins.lima import lima
 
 def run():
-    clear()
-    wireframe()
+    pg.clear()
+    pg.wireframe()
     view('front')
-    linewidth(2)
+    pg.linewidth(2)
     n = 6  # number of generations
 
     # We use the lima module to create six generations of the Koch line
@@ -67,15 +66,15 @@ def run():
     mode = np.random.randint(3)
     if mode == 0:
         # all on top of each other
-        draw([F[i].translate([0, sz*(i-1), 0]) for i in range(n)])
+        pg.draw([F[i].translate([0, sz*(i-1), 0]) for i in range(n)])
 
     elif mode == 1:
         # one above the other
-        draw([F[i].translate([0, sz*n, 0]) for i in range(n)])
+        pg.draw([F[i].translate([0, sz*n, 0]) for i in range(n)])
 
     else:
         # as radii of an n-pointed star
-        draw([F[i].rotate(360.*i/n) for i in range(n)])
+        pg.draw([F[i].rotate(360.*i/n) for i in range(n)])
 
     zoomAll()
 

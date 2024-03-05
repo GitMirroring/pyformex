@@ -34,7 +34,6 @@ _techniques = ['dialog', 'animation', 'persistence', 'color']
 
 import time
 
-from pyformex.gui.draw import *
 from pyformex.plugins.properties import *
 
 
@@ -89,9 +88,9 @@ def run():
 
     # Show upright
     createView('myview1', (0., -90., 0.))
-    clear()
-    linewidth(1)
-    draw(F, view='myview1')
+    pg.clear()
+    pg.linewidth(1)
+    pg.draw(F, view='myview1')
 
     ############
     #Creating FE-model
@@ -223,10 +222,10 @@ def run():
             # create a colorscale
             CS = ColorScale([blue, yellow, red], val.min(), val.max(), 0., 2., 2.)
             cval = np.array([CS.color(v) for v in val])
-            clear()
-            linewidth(3)
-            draw(M, color=cval)
-            drawText('Normal force in the truss members', (300, 50), size=14)
+            pg.clear()
+            pg.linewidth(3)
+            pg.draw(M, color=cval)
+            pg.drawText('Normal force in the truss members', (300, 50), size=14)
             CLA = ColorLegend(CS, 100, 10, 10, 30, 200, size=14)
             decorate(CLA)
 
@@ -237,19 +236,19 @@ def run():
             # deformed structure
             dnodes = M.coords + dscale * displ[:, :, 0]
             deformed = Mesh(dnodes, M.elems, M.prop)
-            FA = draw(deformed, bbox='last', view=None, wait=False)
-            TA = drawText('Deformed geometry (scale %.2f)' % dscale, (300, 50), size=24)
+            FA = pg.draw(deformed, bbox='last', view=None, wait=False)
+            TA = pg.drawText('Deformed geometry (scale %.2f)' % dscale, (300, 50), size=24)
             return FA, TA
 
         def animate_deformed_plot(amplitude, sleeptime=1, count=1):
             """Shows an animation of the deformation plot using nframes."""
             FA = TA = None
-            clear()
+            pg.clear()
             while count > 0:
                 count -= 1
                 for s in amplitude:
                     F, T = deformed_plot(s)
-                    undraw([FA, TA])
+                    pg.undraw([FA, TA])
                     TA, FA = T, F
                     sleep(sleeptime)
 
@@ -257,16 +256,16 @@ def run():
             """Determine an optimal scale for displaying the deformation"""
             siz0 = F.sizes()
             dF = pf.Formex(displ[:, :, 0][M.elems])
-            #clear(); draw(dF,color=black)
+            #pg.clear(); pg.draw(dF,color=black)
             siz1 = dF.sizes()
             return at.niceNumber(1./(siz1/siz0).max())
 
 
         def showDeformation():
-            clear()
-            linewidth(1)
-            draw(F, color=black)
-            linewidth(3)
+            pg.clear()
+            pg.linewidth(1)
+            pg.draw(F, color=black)
+            pg.linewidth(3)
             deformed_plot(optimscale)
             view('last', True)
 
@@ -274,7 +273,7 @@ def run():
         def showAnimatedDeformation():
             """Show animated deformation"""
             nframes = 10
-            res = askItems([
+            res = pg.askItems([
                 _I('scale', optimscale),
                 _I('nframes', nframes),
                 _I('form', 'revert', choices=['up', 'updown', 'revert']),

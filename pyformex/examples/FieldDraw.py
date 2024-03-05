@@ -34,14 +34,13 @@ _level = 'advanced'
 _topics = ['mesh', 'postprocess']
 _techniques = ['field', 'color']
 
-from pyformex.gui.draw import *
 
 
 def run():
 
-    clear()
+    pg.clear()
     view('front')
-    smoothwire()
+    pg.smoothwire()
     layout(4,2)
 
     F = simple.rectangle(4, 3)

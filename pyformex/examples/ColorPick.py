@@ -36,7 +36,6 @@ _techniques = ['color', 'colormap', 'pick']
 import math
 
 import pyformex as pf
-from pyformex.gui.draw import *
 from pyformex.globalformat import *
 
 twosquares = "\u2B1B" * 2 + ' '
@@ -68,10 +67,10 @@ def simulate_pick(rect=None):
 
 def run():
     global colornames, colormap
-    clear()
-    flatwire()
+    pg.clear()
+    pg.flatwire()
     view('front')
-    res = askItems([_I('coll', choices=pf.color.colorsets(), itemtype='hradio')])
+    res = pg.askItems([_I('coll', choices=pf.color.colorsets(), itemtype='hradio')])
     if not res:
         return
     cset = res['coll']
@@ -90,7 +89,7 @@ def run():
     M = M.cselect(np.arange(ncolors, nx*ny))
     M.setProp('range')
     iblack = colornames.index('black')
-    draw(M, colormap=colormap)
+    pg.draw(M, colormap=colormap)
     if pf.GUI.runallmode:
         # Start an autopick function
         t = Timer(2, simulate_pick)

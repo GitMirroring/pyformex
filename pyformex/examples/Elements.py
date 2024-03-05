@@ -36,7 +36,6 @@ _techniques = ['dialog', 'elements']
 _name = 'Elements'
 _data = _name+'_data'
 
-from pyformex.gui.draw import *
 
 from pyformex.elements import ElementType
 from pyformex.mesh import Mesh
@@ -60,7 +59,7 @@ def nextEltype(eltype):
 
 
 def showElement(eltype, options):
-    clear()
+    pg.clear()
     M = Mesh(eltype=eltype)
     msg = f"Element type: {eltype}"
 
@@ -111,16 +110,16 @@ def showElement(eltype, options):
         M = M.convert(totype)
         msg += f"\nConverted to {totype}"
 
-    drawText(msg, (10, pf.canvas.height()-20), size=18, color=black)
+    pg.drawText(msg, (10, pf.canvas.height()-20), size=18, color=black)
 
     M.setProp([5, 6])
 
     if options['Show nodes']:
-        draw(M.coords, marksize=8)
+        pg.draw(M.coords, marksize=8)
         drawNumbers(M.coords, gravity='NE')
         if M.level() == 1:
             brd = M.borderNodes()
-            draw(M.coords[brd], marksize=10)
+            pg.draw(M.coords[brd], marksize=10)
 
     if options['Draw as'] == 'Formex':
         M = M.toFormex()
@@ -128,9 +127,9 @@ def showElement(eltype, options):
         M = M.getBorderMesh()
 
     if options['Color setting'] == 'prop':
-        draw(M)
+        pg.draw(M)
     else:
-        draw(M, color=red, bkcolor=blue)
+        pg.draw(M, color=red, bkcolor=blue)
     zoom(1.2)
 
 def showRes(res):
@@ -163,7 +162,7 @@ def showNext():
 
 def timeOut():
     show()
-    wait()
+    pg.wait()
     close()
 
 def change_eltype(item):

@@ -37,7 +37,6 @@ _level = 'normal'
 _topics = ['surface']
 _techniques = ['extrude', 'borderfill', 'cut']
 
-from pyformex.gui.draw import *
 
 def cutBorderClose(S, P, N):
     """Cut a surface with a plane, and close it
@@ -50,11 +49,11 @@ def cutBorderClose(S, P, N):
 
 
 def run():
-    smooth()
-    linewidth(2)
-    clear()
+    pg.smooth()
+    pg.linewidth(2)
+    pg.clear()
     S = simple.sphere()
-    SA = draw(S)
+    SA = pg.draw(S)
 
     p = 0
     for P, N, L, div in [
@@ -66,13 +65,13 @@ def run():
         ((-0.6, -0.6, 0.), (-1., -1., 0.), 3., 2),
         ]:
         B, S = cutBorderClose(S, P, N)
-        draw(B)
+        pg.draw(B)
         p += 1
         E = B.extrude(div, dir=at.normalize(N), length=L, eltype='tri3').setProp(p)
-        draw(E)
+        pg.draw(E)
 
-    draw(S)
-    undraw(SA)
+    pg.draw(S)
+    pg.undraw(SA)
     zoomAll()
 
 

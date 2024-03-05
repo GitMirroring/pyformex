@@ -35,23 +35,22 @@ _level = 'beginner'
 _topics = ['formex', 'mesh']
 _techniques = ['connect', 'closest', 'regularGrid', 'addNoise']
 
-from pyformex.gui.draw import *
 
 from pyformex import geomtools
 from pyformex.simple import regularGrid
 
 def run():
-    clear()
+    pg.clear()
     # Create a grid of points with
     X = Coords(regularGrid([0., 0., 0.], [1., 1., 0.], [3, 3, 0]).reshape(-1, 3))
     X = X.addNoise(rsize=0.05, asize=0.0)
-    draw(X)
+    pg.draw(X)
     drawNumbers(X)
     ind = geomtools.closest(X)
     M = pf.formex.connect([X, X[ind]]).toMesh().removeDuplicate()
     # Hint: the pf.formex.connect() function transforms all items in the first
     # argument to Formices. Thus it also works directly with Coords objects.
-    draw(M)
+    pg.draw(M)
     drawNumbers(M, color='red')
 
 if __name__ == '__draw__':

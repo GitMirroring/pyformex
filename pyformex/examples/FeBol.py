@@ -33,7 +33,6 @@ _level = 'advanced'
 _topics = ['FEA']
 _techniques = ['properties', 'export']
 
-from pyformex.gui.draw import *
 
 from pyformex.plugins.fe import FEModel
 from pyformex.plugins.properties import *
@@ -68,8 +67,8 @@ def groupCentralPoint(M, group):
 
 
 def run():
-    reset()
-    clear()
+    pg.reset()
+    pg.clear()
 
     # Property numbers used
     pbol = 1  # Bol
@@ -85,14 +84,14 @@ def run():
         Bol = BolSurface.tetgen(quality=True).setProp(pbol)
     except Exception:
         return
-    draw(Bol)
+    pg.draw(Bol)
     view('xz')
 
     # Create top and bottom plates
     plate = simple.rectangle(4, 4).toMesh().centered()
     topplate = plate.setProp(ptop).trl(2, 1.).scale(scale)
     botplate = plate.setProp(pbot).trl(2, -1.).scale(scale)
-    draw([topplate, botplate])
+    pg.draw([topplate, botplate])
 
     # model is completely drawn, keep fixed bbox
     setDrawOptions({'bbox': 'last', 'marksize': 8})
@@ -155,7 +154,7 @@ def run():
         # e.g. pbref = FEM.elems[1][0][0], the very first node in the group
         reftop = groupCentralPoint(FEM, 1)
         print("Top plate refnode: %s" % reftop)
-        draw(FEM.coords[reftop], color=green)
+        pg.draw(FEM.coords[reftop], color=green)
         PDB.elemProp(set=eset[ptop], name='TopPlate', eltype='R3D4', section=ElemSection(sectiontype='rigid', refnode=reftop))
     else:
         PDB.elemProp(set=eset[ptop], name='TopPlate', eltype='CPS4', section=ElemSection(section=steel_plate, material=steel))
@@ -164,7 +163,7 @@ def run():
     # Bottom plate is rigid or elasto-plastic
     refbot = groupCentralPoint(FEM, 2)
     print("Bottom plate refnode: %s" % refbot)
-    draw(FEM.coords[refbot], color=blue)
+    pg.draw(FEM.coords[refbot], color=blue)
     PDB.elemProp(set=eset[pbot], name='BottomPlate', eltype='R3D4', section=ElemSection(sectiontype='rigid', refnode=refbot))
 
     # Set the boundary conditions

@@ -397,6 +397,7 @@ def run_app(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Passing arguments: {argv}")
     app._argv_ = argv
+    app.np = np
     app.pf = pf
     app.pg = pf.gui.guicore
     app._I, app._T, app._G, app._C = pf.gui.guicore._shortcuts

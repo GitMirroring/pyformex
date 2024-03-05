@@ -46,13 +46,12 @@ _level = 'normal'
 _topics = ['curve', 'drawing', 'illustration']
 _techniques = ['color', 'persistence', 'lima', 'import']
 
-from pyformex.gui.draw import *
 from pyformex.examples.Lima import *
 
 def run():
     resetAll()
-    flat()
-    linewidth(2)
+    pg.flat()
+    pg.linewidth(2)
     fgcolor(blue)
     grow('Plant1', ngen=7, clearing=False, text=False)
     data = readGeometry(pf.cfg['datadir'] / 'blippo.pgf')
@@ -61,7 +60,7 @@ def run():
     ctr = bb.center()
     siz = bb.sizes()
     curve.coords = curve.coords.trl(0, -ctr[0]).scale(50./siz[0])
-    draw(curve, color=pyformex_pink, linewidth=5)
+    pg.draw(curve, color=pyformex_pink, linewidth=5)
 
 if __name__ == '__draw__':
     run()

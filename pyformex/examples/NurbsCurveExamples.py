@@ -34,7 +34,6 @@ _level = 'advanced'
 _topics = ['Geometry', 'Curve']
 _techniques = ['nurbs']
 
-from pyformex.gui.draw import *
 from pyformex.plugins.nurbs import *
 from pyformex.plugins.nurbs_menu import _options
 
@@ -55,8 +54,8 @@ class _decors:
 
 
 def clearDecors():
-    undraw(_decors.ctrl_numbers)
-    undraw(_decors.knot_values)
+    pg.undraw(_decors.ctrl_numbers)
+    pg.undraw(_decors.knot_values)
 
 
 # TODO: This function should be merged with plugins.nurbs_menu.drawNurbs
@@ -68,15 +67,15 @@ def drawNurbs(N, clear=True, **kargs):
         setattr(_options, k, kargs[k])
 
     clearDecors()
-    draw(N, clear=clear, color=_options.color, nolight=True)
+    pg.draw(N, clear=clear, color=_options.color, nolight=True)
     if _options.ctrl:
-        draw(N.coords, color=_options.pcolor, nolight=True)
+        pg.draw(N.coords, color=_options.pcolor, nolight=True)
         if _options.ctrl_polygon:
-            draw(PolyLine(N.coords), color=_options.pcolor, nolight=True)
+            pg.draw(PolyLine(N.coords), color=_options.pcolor, nolight=True)
         if _options.ctrl_numbers:
              _decors.ctrl_numbers = drawNumbers(N.coords)
     if _options.knots:
-        draw(N.knotPoints(), color=_options.color, marksize=_options.knotsize)
+        pg.draw(N.knotPoints(), color=_options.color, marksize=_options.knotsize)
 #        if _options.knot_numbers:
 #           _decors.knot_numbers = drawNumbers(N.knotPoints())
         if _options.knot_values:
@@ -457,15 +456,15 @@ def createNurbs(curv):
 
 def run():
     global N, dia
-    clear()
-    reset()
-    flat()
+    pg.clear()
+    pg.reset()
+    pg.flat()
 
-    clear()
-    linewidth(1)
+    pg.clear()
+    pg.linewidth(1)
 
 
-    res = askItems([
+    res = pg.askItems([
             _I('curv', 'default', choices=utils.hsorted(nurbs_book_examples.keys())),
         ])
     if res:

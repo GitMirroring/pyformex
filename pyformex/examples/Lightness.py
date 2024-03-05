@@ -40,7 +40,6 @@ _level = 'normal'
 _topics = ['image']
 _techniques = ['color', 'filename']
 
-from pyformex.gui.draw import *
 from pyformex.color import lightness, luminance
 from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
 
@@ -52,13 +51,13 @@ ncol = 4
 
 def run():
     resetAll()
-    flat()
-    clear()
+    pg.flat()
+    pg.clear()
     # Set default image filename
     filename = pf.cfg['datadir'] / 'butterfly.png'
     # Give user a change to change it
     viewer = widgets.ImageView(filename, maxheight=200)
-    res = askItems([
+    res = pg.askItems([
         _I('filename', filename, text='Image file', itemtype='filename',
            filter='img', mode='exist', preview=viewer),
         viewer,
@@ -75,7 +74,7 @@ def run():
     color = color.reshape(-1, 3)
     print(color.dtype, color.shape)
     F = pf.Formex('1:0').replicm((nx, ny))
-    FA = draw(F, color=color, nolight=True)
+    FA = pg.draw(F, color=color, nolight=True)
 
     def channel(ch):
         color = np.zeros((ny,nx,3), dtype=np.float32)
@@ -106,7 +105,7 @@ def run():
     for i, ch in enumerate(channels):
         t = trl(i+1)
         color=channel(ch)
-        draw(F.trl(t), color=channel(ch), nolight=True)
+        pg.draw(F.trl(t), color=channel(ch), nolight=True)
 
 
 if __name__ == '__draw__':

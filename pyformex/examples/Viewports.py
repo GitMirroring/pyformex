@@ -33,35 +33,34 @@ _level = 'advanced'
 _topics = ['surface']
 _techniques = ['viewport', 'color']
 
-from pyformex.gui.draw import *
 def atExit():
     print("EXITING")
     layout(1)
-    reset()
+    pg.reset()
 
 def run():
-    reset()
-    smoothwire()
+    pg.reset()
+    pg.smoothwire()
 
     nsl = 0
     F = pf.Formex.read(pf.cfg['datadir'] / 'horse.pgf')
 
     layout(1)
-    FA = draw(F, view='front')
-    drawText('Viewport 0', (20, 20), size=20)
+    FA = pg.draw(F, view='front')
+    pg.drawText('Viewport 0', (20, 20), size=20)
 
     pause(msg='NEXT: Create Empty Viewport 1')
     layout(2)
-    smooth()
-    FA = draw(F, view='front')
-    drawText('Viewport 1', (20, 20), size=20)
+    pg.smooth()
+    FA = pg.draw(F, view='front')
+    pg.drawText('Viewport 1', (20, 20), size=20)
     pf.GUI.viewports.updateAll()
-    pause()
+    pg.pause()
     return
 
     pause(msg='NEXT: Create Viewport 2 and draw in green')
     layout(3)
-    draw(F, color='green')
+    pg.draw(F, color='green')
 
     pause(msg='NEXT: Link Viewport 2 to Viewport 0')
 
@@ -88,8 +87,8 @@ def run():
 
     viewport(3)
     G = F.cutWithPlane([0., 0., 0.], [-1., 0., 0.], side='+')
-    clear()
-    draw(G)  # this draws in the 4 viewports !
+    pg.clear()
+    pg.draw(G)  # this draws in the 4 viewports !
     pf.GUI.viewports.updateAll()
 
     pause(msg='NEXT: DONE')

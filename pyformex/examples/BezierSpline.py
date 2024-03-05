@@ -36,7 +36,6 @@ _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['spline', 'dialog']
 
-from pyformex.gui.draw import *
 
 # Predefined set of points
 _pts = Coords([
@@ -57,11 +56,11 @@ npts = 5
 def run():
     global npts  # makes this value persistent
     resetAll()
-    clear()
-    linewidth(2)
+    pg.clear()
+    pg.linewidth(2)
 
     # Ask the user how many points he wants to use
-    res = askItems([_I('npts', npts, text='How many points to use (2..%s)' % len(_pts))])
+    res = pg.askItems([_I('npts', npts, text='How many points to use (2..%s)' % len(_pts))])
     if not res:
         return
 
@@ -74,17 +73,17 @@ def run():
     colors = ['red', 'green', 'blue']
     collection = {}
     for closed in [False, True]:
-        draw(pts)
+        pg.draw(pts)
         drawNumbers(pts)
         for d, c in zip(degrees, colors):
             print("Degree %s, %s" % (d, closed))
             B = pf.BezierSpline(pts, closed=closed, degree=d)
             collection["BezierSpline-degree:%s-closed:%s" % (d, closed)] = B
-            draw(B, color=c)
+            pg.draw(B, color=c)
 
             t = np.arange(2*B.nparts)*0.5
             ipts = B.pointsAt(t)
-            draw(ipts, color=c, marksize=10)
+            pg.draw(ipts, color=c, marksize=10)
             idir = B.directionsAt(t)
             drawVectors(ipts, 0.2*idir)
         # Translate the points to the right

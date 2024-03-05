@@ -36,7 +36,6 @@ _level = 'advanced'
 _topics = ['text']
 _techniques = ['contour', 'font']
 
-from pyformex.gui.draw import *
 from pyformex import curve
 from pyformex import freetype as ft
 
@@ -125,10 +124,10 @@ def glyphCurves(font, c):
 def drawChar(font, c):
     CO = font.outline(c)
     O = outlineToCurves(CO)
-    clear()
-    draw(O.approx(chordal=0.001), clear=True)
+    pg.clear()
+    pg.draw(O.approx(chordal=0.001), clear=True)
     X = Coords(CO.points)
-    draw(X)
+    pg.draw(X)
     drawNumbers(X)
 
 
@@ -154,7 +153,7 @@ def run():
     setFont(default)
 
     choices = [chr(i) for i in range(32, 127)]
-    res = askItems([
+    res = pg.askItems([
         _I('font', choices=fonts, value=default, func=on_font_change),
         _I('char', choices=choices, itemtype='push', value='@',
            func=on_char_change, count=16),
@@ -168,9 +167,9 @@ def run():
 
 
 if __name__ == '__draw__':
-    clear()
-    reset()
-    smooth()
+    pg.clear()
+    pg.reset()
+    pg.smooth()
     lights(False)
     run()
 

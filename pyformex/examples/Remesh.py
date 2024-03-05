@@ -33,7 +33,6 @@ _level = 'normal'
 _topics = ['surface']
 _techniques = ['remesh']
 
-from pyformex.gui.draw import *
 
 def run():
     global S, T
@@ -54,10 +53,10 @@ def run():
     for M in out:
         viewport(i)
         i += 1
-        clear()
-        smoothwire()
+        pg.clear()
+        pg.smoothwire()
         view('xy')
-        draw(M)
+        pg.draw(M)
 
 if __name__ == '__draw__':
     run()

@@ -34,13 +34,12 @@ _level = 'normal'
 _topics = ['drawing']
 _techniques = ['color', 'rgba', 'transparency']
 
-from pyformex.gui.draw import *
 
 def run():
-    reset()
-    clear()
+    pg.reset()
+    pg.clear()
     transparent(False)
-    flat()
+    pg.flat()
     nx, ny = 1, 1
     F = pf.Formex('4:0123').replicm((nx, ny)).centered()
     G = F.scale((1.1, 0.6, 0))
@@ -48,10 +47,10 @@ def run():
     G1 = G.trl(0, 1.2)
     F.attrib(color = [[(1., 0, 0), (1, 0, 0), (0, 0, 1), (0, 0, 1)]])
     F1.attrib(color = [[(1., 0, 0, 0), (1, 0, 0, 1), (0, 0, 1, 1), (0, 0, 1, 0)]])
-    FA = draw(F, ontop=True)
-    FB = draw(F1, ontop=True)
-    draw(G, color='black', alpha=1.0)
-    draw(G1, color='black', alpha=1.0)
+    FA = pg.draw(F, ontop=True)
+    FB = pg.draw(F1, ontop=True)
+    pg.draw(G, color='black', alpha=1.0)
+    pg.draw(G1, color='black', alpha=1.0)
     print("Colors of the left square:")
     print(FA.color)
     print("Colors of the right square:")

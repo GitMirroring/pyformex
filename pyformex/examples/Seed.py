@@ -33,7 +33,6 @@ _level = 'normal'
 _topics = ['meshing']
 _techniques = ['seed', 'dialog', 'fslider', 'undraw']
 
-from pyformex.gui.draw import *
 
 # globals
 base = None
@@ -58,10 +57,10 @@ def create_globals():
 def show_base():
     """Draw the fixed base and lock camera"""
     unlockCamera()
-    clear()
-    linewidth(2)
+    pg.clear()
+    pg.linewidth(2)
     view('front')
-    draw(base)
+    pg.draw(base)
     lockCamera()
 
 
@@ -74,8 +73,8 @@ def redraw(e0, e1=None):
     seeds = at.unitAttractor(x, e0, e1)
     print("e0=%s, e1=%s: %s" % (e0, e1, seeds))
     seed_ticks.coords.x = seeds.reshape(-1, 1)
-    SB = draw(seed_ticks, color=red)
-    undraw(SA)
+    SB = pg.draw(seed_ticks, color=red)
+    pg.undraw(SA)
     SA = SB
 
 

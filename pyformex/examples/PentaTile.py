@@ -34,8 +34,13 @@ _techniques = ['formex']
 
 #from pyformex.gui import guicore as pg
 from pyformex.gui.guicore import *
-from pyformex.plugins.polygon import Polygon
+#from pyformex.plugins.polygon import Polygon
 from pyformex.olist import List
+
+def reflect_line(F, x1, x2):
+    """Reflect a polygon along the line x1-x2"""
+    norm = (x1 - x2).rotate(90.)
+    return F.reflect(norm, x1)
 
 def replicate(F, trl, n):
     return List(F.trl(trl*i) for i in range(n))
@@ -48,7 +53,7 @@ def pentagonMann():
     # lengths of the sides
     lengths = np.array([1., 0.5, 1./np.sqrt(2.)/(np.sqrt(3.)-1), 0.5, 0.5])
     # inner angles of the pentagons
-    angles = np.array([60., 135., 105., 90., 150.])
+    angles = np.array([ 60., 135., 105., 90., 150.,])
     rotations = 180.-angles
     grotations = np.roll(rotations.cumsum(), 1)
     print("lengths: %s" % lengths)
@@ -58,23 +63,19 @@ def pentagonMann():
     u = pf.Coords([1., 0., 0.])
     X = pf.Coords([u.scale(l).rotate(r) for l, r in zip(lengths, grotations)])
     Y = X.cumsum(axis=0)
-    return pf.fillBorder(Y, method='border')
+    return pf.Polygons(Y, [range(5)])
 
 def tileMann(nrep):
     F = pentagonMann().setProp(1)
-    #F.attrib(color='blue')
-    #draw(F)
-    #drawNumbers(F.coords)
-    G = F.reflect(1).setProp(2)
-    #G.attrib(color='orange')
-    #draw(G)
-    #drawNumbers(G.coords)
-    dir12 = F.coords[1] - F.coords[2]
-    norm12 = dir12.rotate(90.)
-    H = F.reflect(norm12, F.coords[1]).setProp(3)
-    #drawNumbers(H.coords)
-    #H.attrib(color='yellow')
-    #draw(H)
+    pg.draw(F)
+    drawNumbers(F.coords)
+    G = reflect_line(F, F.coords[4], F.coords[0]).setProp(2)
+    pg.draw(G)
+    drawNumbers(G.coords)
+    H = reflect_line(F, F.coords[1], F.coords[2]).setProp(3)
+    drawNumbers(H.coords)
+    pg.draw(H)
+    return
     trl = F.coords[1] - G.coords[3]
     FGH = F+G+H # List([F, G, H])
     FGHr = FGH.rotate(180, around=0.5*(G.coords[1]+G.coords[2]))
@@ -96,8 +97,8 @@ def tileMann(nrep):
 def reset_canvas():
     pg.reset()
     pg.flat()
-    pg.wireMode(3)
-    pg.clear()
+    pg.wireMode(0)
+    pg.pg.clear()
     pf.canvas.settings.colormap = pf.colorArray(['black', 'blue', 'orange', 'yellow', 'cyan'])
 
 

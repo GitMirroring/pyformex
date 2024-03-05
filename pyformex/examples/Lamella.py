@@ -36,10 +36,9 @@ _level = 'beginner'
 _topics = ['geometry', 'domes']
 _techniques = ['color']
 
-from pyformex.gui.draw import *
 
 def run():
-    clear()
+    pg.clear()
     nx=12   # number of modules in circumferential direction
     ny=8    # number of modules in meridional direction
     rd=100  # radius of the sphere cap
@@ -54,12 +53,12 @@ def run():
     else:
         f2 = e2.replicm((nx, 2), (2, 2*ny))
     g = (f1+f2).translate([0, a, 1]).spherical(scale=[180./nx, t/(2*ny+a), rd], colat=True)
-    draw(e1+e2)
+    pg.draw(e1+e2)
 
-    draw(f1+f2)
+    pg.draw(f1+f2)
 
-    clear()
-    draw(g)
+    pg.clear()
+    pg.draw(g)
 
 if __name__ == '__draw__':
     run()

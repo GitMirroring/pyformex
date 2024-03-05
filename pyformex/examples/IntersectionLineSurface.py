@@ -35,14 +35,13 @@ _level = 'normal'
 _topics = ['surface']
 _techniques = ['intersection']
 
-from pyformex.gui.draw import *
 from pyformex.trisurface import *
 from pyformex.simple import sphere, regularGrid
 
 
 def run():
 
-    clear()
+    pg.clear()
     transparent()
 
     nquad = 1
@@ -76,10 +75,10 @@ def run():
     id=0
     for icolor, nhits in enumerate(Nhitsxline):
         for i in range(nhits):
-            draw(P[ptsok][id], color=colors[icolor], marksize=5, alpha=1)
-            draw(S.select([hittriangles[id]]), ontop=True, color=colors[icolor])
+            pg.draw(P[ptsok][id], color=colors[icolor], marksize=5, alpha=1)
+            pg.draw(S.select([hittriangles[id]]), ontop=True, color=colors[icolor])
             id+=1
-    draw(S, alpha=0.3)
+    pg.draw(S, alpha=0.3)
 
 
 

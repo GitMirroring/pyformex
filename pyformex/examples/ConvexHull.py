@@ -44,27 +44,26 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['convexhull', 'random']
 
-from pyformex.gui.draw import *
 
 
 def run():
-    clear()
-    reset()
-    smoothwire()
+    pg.clear()
+    pg.reset()
+    pg.smoothwire()
     transparent()
 
     n = 100
     X = Coords(at.randomNoise((n, 3)))
-    draw(X)
+    pg.draw(X)
 
     try:
         ch = X.convexHull(return_mesh=True)
     except Exception:
         return
-    draw(ch, color=yellow)
+    pg.draw(ch, color=yellow)
 
     ch2 = [X.convexHull(i, return_mesh=True).setProp(1+i) for i in range(3)]
-    draw(ch2, linewidth=3)
+    pg.draw(ch2, linewidth=3)
 
 
 

@@ -50,7 +50,7 @@ def drawResults(**res):
         R = F.intersection(G, verbose=verbose)
     else:
         R = F.gts_set(G, op, prop=[2,2,1,1], verbose=verbose)
-    pg.clear()
+    pg.pg.clear()
     pg.draw(R)
 
     if op == 'I':
@@ -58,7 +58,7 @@ def drawResults(**res):
             R = R.toMesh()
             e = R.elems.chained()
             R = pf.Mesh(R.coords, R.elems.chained()[0])
-            pg.clear()
+            pg.pg.clear()
             pg.draw(R, color='red', linewidth=3)
             S = pg.fillBorder(R, method='planar')
             pg.draw(S)
@@ -82,7 +82,7 @@ def timeOut():
 
 def run():
     global dialog, F, G
-    pg.clear()
+    pg.pg.clear()
     pg.smooth()
     pg.view('iso')
     F = pf.simple.cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered()

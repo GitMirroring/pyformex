@@ -42,9 +42,9 @@ def atExit():
 
 
 def drawMesh(M):
-    clear()
-    draw(M)
-    drawText("%s %s elements" % (M.nelems(), M.elName()), (20, 20), size=20)
+    pg.clear()
+    pg.draw(M)
+    pg.drawText("%s %s elements" % (M.nelems(), M.elName()), (20, 20), size=20)
 
 def run():
     # make sure this is a good aspect ratio if you want a movie
@@ -54,11 +54,11 @@ def run():
 
     pf.cfg['gui/autozoomfactor'] = 2.0
 
-    clear()
+    pg.clear()
     view('front')
-    smooth()
+    pg.smooth()
     transparent()
-    linewidth(1)
+    pg.linewidth(1)
 
     M = pf.Mesh(eltype='quad4').subdivide(nx,ny).scale([nx,ny,0.]).setProp(1)
 
@@ -100,10 +100,10 @@ def run():
         surface_menu.selection.set(['surface'])
         surface_menu.showSurfaceValue(S, str(conversions), val, False)
         for a in pf.canvas.scene.decorations+pf.canvas.scene.annotations:
-            undraw(a)
+            pg.undraw(a)
 
-    clear()
-    flat()
+    pg.clear()
+    pg.flat()
     lights(True)
     transparent(False)
 
@@ -112,7 +112,7 @@ def run():
         #canvasSize(720,576)
         print("running interactively")
         print(pf.Path.cwd())
-        res = askItems([
+        res = pg.askItems([
             _I('n', 1, text='Number of carpets'),
             _I('save', False, text='Save images'),
             ])
@@ -132,7 +132,7 @@ def run():
                 carpet(M)
             B = pf.canvas.actors[-1:]
             if A:
-                undraw(A)
+                pg.undraw(A)
             A = B
             if save:
                 image.saveNext()

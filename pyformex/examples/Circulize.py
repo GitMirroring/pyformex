@@ -40,30 +40,29 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['circulize', 'rosette']
 
-from pyformex.gui.draw import *
 
 def do_example(n, m, nc, nr, s=None):
     """Show one example. """
     T = simple.polygonSector(n).toMesh().subdivide(m)
     G = T.circulize(nc)
     R = G.toFormex().rosette(nr, 360./nr)
-    clear()
-    draw(coords.align([T, G, R], '|+-', offset=(1., 0., 0.)), color=red)
+    pg.clear()
+    pg.draw(coords.align([T, G, R], '|+-', offset=(1., 0., 0.)), color=red)
     if s is None:
         s = "npolygon = %s, ncirculize=%s" % (n, nc)
-    drawText(s, (100, 100), size=24)
-    pause()
+    pg.drawText(s, (100, 100), size=24)
+    pg.pause()
 
 
 def run():
-    clear()
-    smoothwire()
+    pg.clear()
+    pg.smoothwire()
 
     m = 8
     for n in range(3, 9):
         do_example(n, m, n, n)
 
-    clear()
+    pg.clear()
 
     # Examples with different n for polygonSector en circulize
     do_example(4, 8, 8, 4)
@@ -72,9 +71,9 @@ def run():
     # And an extra with quads
     T = pf.Formex('4:0123').replic2(18, 18).centered().rotate(45)
     G = T.circulize(4)
-    clear()
-    draw(coords.align([T, G], '|--', offset=(1., 0., 0.)), color=red)
-    drawText("quads", (100, 100), size=22)
+    pg.clear()
+    pg.draw(coords.align([T, G], '|--', offset=(1., 0., 0.)), color=red)
+    pg.drawText("quads", (100, 100), size=22)
 
 
 if __name__ == '__draw__':

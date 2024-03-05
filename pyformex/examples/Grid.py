@@ -31,13 +31,12 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['dialog', 'actor']
 
-from pyformex.gui.draw import *
 from pyformex.opengl.decors import Grid
 
 
 def run():
-    clear()
-    res = askItems([
+    pg.clear()
+    res = pg.askItems([
         _I('nx', 4),
         _I('ny', 3),
         _I('nz', 2),
@@ -55,8 +54,8 @@ def run():
     t = 'b' if gridtype == 'Box' else 'f'
     G = Grid(nx=nx, linewidth=0.2, alpha=alpha, lines=t, planes=t)
 
-    smooth()
-    draw(G)
+    pg.smooth()
+    pg.draw(G)
 
 if __name__ == '__draw__':
     run()

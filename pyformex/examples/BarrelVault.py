@@ -33,14 +33,13 @@ _level = 'beginner'
 _topics = ['frame']
 _techniques = ['dialog']
 
-from pyformex.gui.draw import *
 
 def run():
     global barrel
-    reset()
-    wireframe()
+    pg.reset()
+    pg.wireframe()
 
-    res = askItems([
+    res = pg.askItems([
         dict(name='m', value=10, text='number of modules in axial direction'),
         dict(name='n', value=8, text='number of modules in tangential direction'),
         dict(name='r', value=10., text='barrel radius'),
@@ -61,7 +60,7 @@ def run():
     # Create barrel
     barrel = (d+h+e).rotate(90, 1).translate(0, r).scale([1., a/(2*n), l/(2*m)]).cylindrical()
 
-    draw(barrel)
+    pg.draw(barrel)
 
 if __name__ == '__draw__':
     run()

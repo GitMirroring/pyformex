@@ -34,16 +34,15 @@ _level = 'beginner'
 _topics = ['color']
 _techniques = ['palette', 'align']
 
-from pyformex.gui.draw import *
 
 def run():
-    clear()
-    flat()
+    pg.clear()
+    pg.flat()
     palette = pf.canvas.settings.colormap
     ncolors = len(palette)
     F = pf.Formex('4:0123').replicm((ncolors//2, 2)).setProp(np.arange(ncolors))
     G = pf.Formex('4:0123').replicm((ncolors+1, ncolors-1)).setProp(np.arange(ncolors))
-    draw(align([F, G], '|00', offset=[1., 0., 0.]))
+    pg.draw(align([F, G], '|00', offset=[1., 0., 0.]))
 
 
 if __name__ == '__draw__':

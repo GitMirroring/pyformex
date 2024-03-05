@@ -39,7 +39,6 @@ _level = 'beginner'
 _topics = ['geometry', 'surface', 'mesh']
 _techniques = ['dialog', 'bkcolor', 'transparency']
 
-from pyformex.gui.draw import *
 from pyformex.elements import Quad4
 
 # TODO: we should add a fuse parameter and make fuse=True the default
@@ -121,12 +120,12 @@ def KleinBottle(nu=128, nv=64, ru=(0.,1.), rv=(0.,1.)):
 
 def run():
     """Main script"""
-    clear()
-    smooth()
+    pg.clear()
+    pg.smooth()
     view('front')
     transparent()
 
-    res = askItems(caption=_name, store=_name+'_data', items=[
+    res = pg.askItems(caption=_name, store=_name+'_data', items=[
         _I('nu', 128, text="#elements (longitudinal)"),
         _I('nv', 64, text="#elements (circumferential)"),
         _I('bottle', text="Geometry", itemtype='hradio',
@@ -140,7 +139,7 @@ def run():
             nu = res['nu'], nv=res['nv'],
             rv = (0.0, 1.0) if res['bottle'].startswith('full') else (0.5, 1.0),
         )
-        draw(M, color=res['color'], bkcolor=res['bkcolor'])
+        pg.draw(M, color=res['color'], bkcolor=res['bkcolor'])
         pf.PF.update({_name:M})
 
 

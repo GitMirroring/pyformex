@@ -28,15 +28,11 @@
 
 Create some objects and align them.
 """
-
 _level = 'beginner'
 _topics = ['drawing']
 _techniques = ['align', 'attrib', 'Formex']
 
-from pyformex.gui.draw import *
-
 def run():
-
     X = pf.Formex('4:0123')
     X.attrib(color='red')
     Y = X.rotate(30)
@@ -44,29 +40,29 @@ def run():
     Z = X.replic2(2, 2)
     Z.attrib(color='blue')
 
-    clear()
+    pg.clear()
     L = [X, Y, Z]
-    draw(L)
+    pg.draw(L)
 
-    pause()
-    clear()
+    pg.pause()
+    pg.clear()
     L1 = pf.align(L, '|0-')
-    draw(L1)
+    pg.draw(L1)
 
-    pause()
-    clear()
+    pg.pause()
+    pg.clear()
     L1 = pf.align(L, '|--')
-    draw(L1)
+    pg.draw(L1)
 
-    pause()
-    clear()
+    pg.pause()
+    pg.clear()
     L1 = pf.align(L, '|--', offset=(0.2, 0., 0.))
-    draw(L1)
+    pg.draw(L1)
 
-    pause()
-    clear()
+    pg.pause()
+    pg.clear()
     L1 = pf.align(L, '|--', offset=(0.2, 1., -2.))
-    draw(L1)
+    pg.draw(L1)
 
 if __name__ == '__draw__':
     run()

@@ -91,7 +91,7 @@ def run():
     if not pat.startswith('l:'):
         pat = 'l:' + pat
 
-    pg.clear()
+    pg.pg.clear()
     pg.linewidth(2)
     pg.flat()
     pg.delay(0)

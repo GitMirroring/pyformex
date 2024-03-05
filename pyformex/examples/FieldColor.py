@@ -34,7 +34,6 @@ _level = 'normal'
 _topics = ['image']
 _techniques = ['color', 'field', 'field color', 'slider']
 
-from pyformex.gui.draw import *
 from pyformex.plugins.imagearray import *
 
 
@@ -59,8 +58,8 @@ def setFrame(item):
 
 def run():
     global width, height, FA, dialog, dotsize, model
-    clear()
-    smooth()
+    pg.clear()
+    pg.smooth()
     lights(False)
     view('front')
 
@@ -77,7 +76,7 @@ def run():
     print("Total cells = %s" % ntot)
 
     # Create a 2D grid of nx*ny elements
-    res = askItems([_I('model', itemtype='hradio', choices=['Dots', 'Quads'])])
+    res = pg.askItems([_I('model', itemtype='hradio', choices=['Dots', 'Quads'])])
     if not res:
         return
 
@@ -102,7 +101,7 @@ def run():
 #        color = multiplex(color,4,axis=-2)
 
     print("Color shape = %s" % str(color.shape))
-    FA = draw(F, color=color, colormap=None, marksize=dotsize, name='image')
+    FA = pg.draw(F, color=color, colormap=None, marksize=dotsize, name='image')
 
     # Create some color fields
     # The color fields consist of the original image with one of

@@ -41,7 +41,6 @@ _level = 'normal'
 _topics = ['illustration']
 _techniques = ['animation']
 
-from pyformex.gui.draw import *
 
 
 class Polygon(Mesh):
@@ -73,18 +72,18 @@ class Shape():
     def make(self):
         self.F = globals()[self.shape]().scale(self.size).translate(self.position)
 
-    def draw(self):
-        self.A = draw(self.F, color=self.color)
+    def pg.draw(self):
+        self.A = pg.draw(self.F, color=self.color)
 
     def hide(self):
         if self.A:
-            undraw(self.A)
+            pg.undraw(self.A)
             self.A = None
 
     def redraw(self):
         A = self.A
         self.draw()
-        undraw(A)
+        pg.undraw(A)
 
     def setSize(size):
         self.size = size
@@ -104,15 +103,15 @@ class Shape():
 
 
 def run():
-    clear()
-    flat()
+    pg.clear()
+    pg.flat()
 
     wall = Shape('square', [80., 60.], [10., 0.], 'red')
     window = Shape('square', [10., 10.], [30., 30.], 'white')
     roof = Shape('triangle', [100., 40.], [0., 60.], 'green')
     sun = Shape('circle', 10, [110., 80.], 'orange')
 
-    delay(0)
+    pg.delay(0)
     window.draw()
     wall.draw()
     roof.draw()
@@ -121,7 +120,7 @@ def run():
 
     # lower the sun
     n = 100
-    delay(2./n)
+    pg.delay(2./n)
     setDrawOptions({'bbox': None})
     with busyCursor():
         sun.hide()

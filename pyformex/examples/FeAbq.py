@@ -33,7 +33,6 @@ _level = 'advanced'
 _topics = ['FEA']
 _techniques = ['persistence', 'dialog', 'color']
 
-from pyformex.gui.draw import *
 
 from pyformex.plugins.fe import FEModel
 from pyformex.plugins.properties import PropertyDB, ElemSection, Eset
@@ -70,16 +69,16 @@ def printModel(M):
 
 def drawFEModel(M, nodes=True, elems=True, nodenrs=True, elemnrs=True):
     """draw the model M"""
-    clear()
+    pg.clear()
     if nodes or nodenrs:
         if nodes:
-            draw(M.coords)
+            pg.draw(M.coords)
         if nodenrs:
             drawNumbers(M.coords)
     if elems or elemnrs:
         meshes = [Mesh(M.coords, e, prop=i+1) for i, e in enumerate(M.elems)]
         if elems:
-            draw(meshes)
+            pg.draw(meshes)
         if elemnrs:
             [drawNumbers(i, color=red) for i in meshes]
     zoomAll()
@@ -111,7 +110,7 @@ def run():
     print(B.prop)
     C = A.rotate(90).setProp(pc)
     parts = [A, B, C]
-    draw(parts)
+    pg.draw(parts)
 
     # First convert parts to Meshes
     parts = [p.toMesh() for p in parts]
@@ -250,7 +249,7 @@ def run():
 smoothwire()
 lights(False)
 transparent()
-clear()
+pg.clear()
 
 if __name__ == '__draw__':
     run()

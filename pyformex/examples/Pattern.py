@@ -34,26 +34,25 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color', 'pattern']
 
-from pyformex.gui.draw import *
 from pyformex import simple
 from pyformex.opengl.decors import Grid
 
 
 def run():
-    reset()
+    pg.reset()
     setDrawOptions(dict(view='front', linewidth=5, fgcolor='red'))
     grid = Grid(nx=(4, 4, 0), ox=(-2.0, -2.0, 0.0), dx=(1.0, 1.0, 1.0), planes='n', linewidth=1)
-    draw(grid)
-    linewidth(3)
+    pg.draw(grid)
+    pg.linewidth(3)
     FA = None
     setDrawOptions({'bbox': None})
     for n in simple.Pattern:
         print("%s = %s" % (n, simple.Pattern[n]))
-        FB = draw(simple.shape(n), bbox=None, color='red')
+        FB = pg.draw(simple.shape(n), bbox=None, color='red')
         if FA:
-            undraw(FA)
+            pg.undraw(FA)
         FA = FB
-        pause()
+        pg.pause()
 
 if __name__ == '__draw__':
     run()

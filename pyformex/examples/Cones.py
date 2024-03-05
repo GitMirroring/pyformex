@@ -33,7 +33,6 @@ _level = 'normal'
 _topics = ['geometry']
 _techniques = ['connect', 'dialog']
 
-from pyformex.gui.draw import *
 
 from pyformex import simple
 from pyformex.gui import widgets
@@ -139,9 +138,9 @@ def run():
         G = cone1(r0, r1, h, t, nr, nt, diag).swapAxes(1, 2).trl(0, 2*max(r0, r1))
         G.setProp(1)
         H = F+G
-        clear()
-        smoothwire()
-        draw(H)
+        pg.clear()
+        pg.smoothwire()
+        pg.draw(H)
         return
 
 

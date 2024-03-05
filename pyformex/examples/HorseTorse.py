@@ -34,18 +34,17 @@ _level = 'advanced'
 _topics = ['geometry', 'surface']
 _techniques = ['animation', 'color']
 
-from pyformex.gui.draw import *
 
 def drawSurf(F, surface=False, **kargs):
     """Draw a Formex as surface or not."""
     if surface:
         F = TriSurface(F)
-    return draw(F, **kargs)
+    return pg.draw(F, **kargs)
 
 
 def run():
-    reset()
-    smooth()
+    pg.reset()
+    pg.smooth()
     lights(True)
 
     surf=True
@@ -66,7 +65,7 @@ def run():
         torse = lambda x, y, z: [x, np.cos(a*x)*y-np.sin(a*x)*z, np.cos(a*x)*z+np.sin(a*x)*y]
         G = F.map(torse)
         GA = drawSurf(G, surf)
-        undraw(FA)
+        pg.undraw(FA)
         FA = GA
 
 
@@ -78,7 +77,7 @@ def run():
         s = 1.0+i*dx
         H = G.scale([s, 1., 1.])
         GA = drawSurf(H, surf, bbox=None)
-        undraw(FA)
+        pg.undraw(FA)
         FA = GA
 
 if __name__ == '__draw__':

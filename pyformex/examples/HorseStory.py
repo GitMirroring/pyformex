@@ -35,20 +35,19 @@ _level = 'normal'
 _topics = ['surface']
 _techniques = ['animation', 'colors']
 
-from pyformex.gui.draw import *
 
 
 def run():
     global y
-    reset()
-    smooth()
+    pg.reset()
+    pg.smooth()
 
     x = 20
     y = pf.canvas.height()-100
 
     def say(text):
         global y
-        drawText(text, (x, y))
+        pg.drawText(text, (x, y))
         y -=20
 
     print('Click Step to continue')
@@ -56,43 +55,43 @@ def run():
     say('A Horse Story...')
     y -= 10
     F = pf.Formex.read(pf.cfg['datadir'] / 'horse.pgf')
-    A = draw(F)
-    pause()
+    A = pg.draw(F)
+    pg.pause()
 
     say('It\'s rather sad, but')
-    pause()
+    pg.pause()
 
 
     say('the horse was badly cut;')
     T = F.cutWithPlane([0., 0., 0.], [-1., 0., 0.], '+')
-    undraw(A)
-    A = draw(T)
-    pause()
+    pg.undraw(A)
+    A = pg.draw(T)
+    pg.pause()
 
 
     say('to keep it stable,')
-    undraw(A)
-    A = draw(T.rotate(-80))
-    pause()
+    pg.undraw(A)
+    A = pg.draw(T.rotate(-80))
+    pg.pause()
 
 
     say('the doctors were able')
-    undraw(A)
-    A = draw(T)
-    pause()
+    pg.undraw(A)
+    A = pg.draw(T)
+    pg.pause()
 
 
     say('to add a mirrored clone:')
     T += T.reflect(0)
-    undraw(A)
-    A = draw(T)
-    pause()
+    pg.undraw(A)
+    A = pg.draw(T)
+    pg.pause()
 
     say('A method as yet unknown!')
     colors = 0.5 * np.random.random((10, 3))
     for color in colors:
-        B = draw(T, color=color)
-        undraw(A)
+        B = pg.draw(T, color=color)
+        pg.undraw(A)
         A = B
         sleep(0.5)
 

@@ -34,18 +34,17 @@ _level = 'normal'
 _topics = ['surface', 'cylinder']
 _techniques = ['surface', 'subdivide', 'frontwalk', 'layers', 'partitioning']
 
-from pyformex.gui.draw import *
 from pyformex.simple import cylinder
 
 def run():
-    clear()
+    pg.clear()
     cyl = cylinder(L=8., D=2., nt=36, nl=20, diag='').centered().toMesh()
     cyl = cyl.connect(cyl.scale([1.2, 1.2, 1]))
     cyl = cyl.subdivide(1, 1, [0, 0.1, 0.3, 0.6, 1])
     # drawing the border mesh for hex Meshes gives nicer graphics
-    draw(cyl.getBorderMesh(), color=red)
-    pause()
-    clear()
+    pg.draw(cyl.getBorderMesh(), color=red)
+    pg.pause()
+    pg.clear()
 
     cylbrd = cyl.getBorderMesh()
     cyledgs = cyl.getFreeEntitiesMesh(level=1)
@@ -58,7 +57,7 @@ def run():
 
     play = cyl.frontWalk(startat=inelems)
     cyl = cyl.setProp(play)
-    draw(cyl.getBorderMesh(), color='prop')
+    pg.draw(cyl.getBorderMesh(), color='prop')
 
 
 if __name__ == '__draw__':

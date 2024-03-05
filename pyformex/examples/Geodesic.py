@@ -33,15 +33,14 @@ _level = 'beginner'
 _topics = ['geometry', 'domes']
 _techniques = ['dialog', 'color']
 
-from pyformex.gui.draw import *
 
 def run():
-    clear()
+    pg.clear()
     view('front')
 
     m=n=6
     f=0.8
-    res = askItems([
+    res = pg.askItems([
         _I('m', m),
         _I('n', n),
         _I('f', f),
@@ -56,22 +55,22 @@ def run():
     v=0.5*np.sqrt(3.)
     a = pf.Formex([[[0, 0], [1, 0], [0.5, v]]], 1)
     aa = pf.Formex([[[1, 0], [1.5, v], [0.5, v]]], 2)
-    draw(a+aa)
+    pg.draw(a+aa)
     sleep(1)
 
     d = a.replic2(m, min(m, n), 1., v, bias=0.5, taper=-1)
     dd = aa.replic2(m-1, min(m-1, n), 1., v, bias=0.5, taper=-1)
-    clear()
-    draw(d+dd)
+    pg.clear()
+    pg.draw(d+dd)
     sleep(1)
 
     e = (d+dd).rosette(6, 60, around=[m*0.5, m*v, 0])
-    draw(e)
+    pg.draw(e)
     sleep(1)
 
     g = e.mapd(2, lambda d: f*np.sqrt((m+1)**2-d**2), e.center(), [0, 1])
-    clear()
-    draw(g)
+    pg.clear()
+    pg.draw(g)
 
 if __name__ == '__draw__':
     run()

@@ -33,7 +33,6 @@ _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['widgets', 'persistence', 'import', 'polyline', 'coarsening']
 
-from pyformex.gui.draw import *
 
 
 def drawCurve(dset, closed, nseg, chordal, method, coarsen, tol, maxlen, refine, numbers):
@@ -45,8 +44,8 @@ def drawCurve(dset, closed, nseg, chordal, method, coarsen, tol, maxlen, refine,
         nseg = None
 
     PL = S.approx(nseg=nseg, chordal=chordal, equidistant=method=='equidistant')
-    draw(PL, color=red)
-    draw(PL.pointsOn(), color=black)
+    pg.draw(PL, color=red)
+    pg.draw(PL.pointsOn(), color=black)
     if numbers:
         drawNumbers(PL.pointsOn(), color=black)
 
@@ -57,8 +56,8 @@ def drawCurve(dset, closed, nseg, chordal, method, coarsen, tol, maxlen, refine,
             print(PC)
             PC = PC.refine(maxlen)
             print(PC)
-        draw(PC, color=blue)
-        draw(PC.pointsOn(), color=blue, marksize=10)
+        pg.draw(PC, color=blue)
+        pg.draw(PC.pointsOn(), color=blue, marksize=10)
 
 
 dataset = [
@@ -101,7 +100,7 @@ _enablers = [
     ]
 
 
-clear()
+pg.clear()
 setDrawOptions({'bbox': 'auto', 'view': 'front'})
 linewidth(2)
 flat()
@@ -134,7 +133,7 @@ def show():
         Maxlen = None
     pf.PF.update({'_Curves_data_': res})
     if Clear:
-        clear()
+        pg.clear()
     setDrawOptions({'bbox': 'auto'})
     drawCurve(int(DataSet), Closed, Nseg, Chordal, Method, Coarsen, Tol, Maxlen, Refine, ShowNumbers)
     setDrawOptions({'bbox': None})

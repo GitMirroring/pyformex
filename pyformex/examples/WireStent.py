@@ -33,12 +33,11 @@ _techniques = ['dialog', 'persistence', 'color']
 _name = 'WireStent'
 _data = _name + '_data'
 
-from pyformex.gui.draw import *
 
 def drawFull(M):
-    draw(M)
+    pg.draw(M)
     drawNumbers(M, color='red')
-    draw(M.coords)
+    pg.draw(M.coords)
     drawNumbers(M.coords, gravity='NE')
 
 class DoubleHelixStent():
@@ -129,8 +128,8 @@ class DoubleHelixStent():
 
 def run():
     """Ask the user for data and show the corresponding Wire Stent."""
-    wireframe()
-    reset()
+    pg.wireframe()
+    pg.reset()
 
     dia = Dialog(caption=_name, store=_data, items=[
         _I('De', 10., text='External diameter of the stent'),
@@ -147,21 +146,21 @@ def run():
 
     show = res.pop('show')
     H = DoubleHelixStent(**res)
-    clear()
-    smooth()
+    pg.clear()
+    pg.smooth()
     view('iso')
 
     if show=='Curves':
         wires = H.getWireAxes()
         # Draw the clockwise and anticlockwise wires with different color
-        draw(wires[0], color='black')
-        draw(wires[1], color='magenta')
+        pg.draw(wires[0], color='black')
+        pg.draw(wires[1], color='magenta')
         pf.PF[_name+'_curves'] = wires[0]
     else:
         F = H.getFormex()
         if show=='Mesh':
             F = F.toMesh()
-        draw(F)
+        pg.draw(F)
         pf.PF[_name] = F
 
 if __name__ == '__draw__':

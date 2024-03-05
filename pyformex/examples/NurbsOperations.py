@@ -38,7 +38,6 @@ _topics = ['Geometry', 'Curve']
 _techniques = ['nurbs']
 _name = 'NurbsOperations'
 
-from pyformex.gui.draw import *
 from pyformex.plugins.nurbs_menu import _options
 from pyformex.examples.NurbsCurveExamples import drawNurbs, nurbs_book_examples, createNurbs
 from pyformex import simple
@@ -122,18 +121,18 @@ def elevateDegree():
             M = N
             N = N.reduceDegree(-nd)
             P = distance(M,N,10)
-            draw(P)
+            pg.draw(P)
             Q = Coords([M.projectPoint(Pi)[1] for Pi in P])
             #Q = distance(M,M,10)
-            draw(Q, color=blue)
+            pg.draw(Q, color=blue)
             d = at.length(P-Q)
-            draw(Formex(np.stack([P,Q]).transpose(1,0,2)))
+            pg.draw(Formex(np.stack([P,Q]).transpose(1,0,2)))
             print(f"Distances: {d}")
             print(f"Max: {d.max()}")
         else:
             return
         print(N)
-        draw(N, color=cyan, linewidth=3)
+        pg.draw(N, color=cyan, linewidth=3)
         zoomAll()
 
 
@@ -151,7 +150,7 @@ def decompose():
     for i, Ci in enumerate(C.split()):
         print(Ci)
         Ci.setProp(i)
-        draw(Ci, color=i, linewidth=5)
+        pg.draw(Ci, color=i, linewidth=5)
 
 
 def unclamp():
@@ -177,13 +176,13 @@ def projectPoints():
         show_distance = res['show_distance']
 
         X = simple.randomPoints(npts, N.bbox())
-        draw(X, marksize=5)
+        pg.draw(X, marksize=5)
 
         for Xi in X:
             u, P, d = N.projectPoint(Xi)
-            draw(Formex([[P, Xi]]), color=red)
+            pg.draw(Formex([[P, Xi]]), color=red)
             if show_distance:
-                drawText(f"{d}", 0.5*(P+Xi))
+                pg.drawText(f"{d}", 0.5*(P+Xi))
 
 
 def close():
@@ -207,11 +206,11 @@ dialog = None
 
 def run():
     global N, dialog
-    clear()
-    flat()
+    pg.clear()
+    pg.flat()
 
-    clear()
-    linewidth(1)
+    pg.clear()
+    pg.linewidth(1)
     _options.ctrl = True
     _options.ctrl_numbers = True
     _options.ctrl_polygon = True

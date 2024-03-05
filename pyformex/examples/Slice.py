@@ -39,10 +39,9 @@ _level = 'advanced'
 _topics = ['surface']
 _techniques = ['color', 'widgets', 'animation']
 
-from pyformex.gui.draw import *
 
 def askSlices(bb):
-    res = askItems([('Direction', 0),
+    res = pg.askItems([('Direction', 0),
                     ('# slices', 15),
                     ('total rot', 70.),
                    ], caption = 'Define the slicing planes')
@@ -61,8 +60,8 @@ def askSlices(bb):
 
 
 def run():
-    reset()
-    smooth()
+    pg.reset()
+    pg.smooth()
     lights(True)
     transparent(False)
     setView('horse', [20, 20, 0])
@@ -71,7 +70,7 @@ def run():
 
     t = -0.3
     bb[0] = (1.0-t)*bb[0] + t*bb[1]
-    draw(S, bbox=bb, view='front')
+    pg.draw(S, bbox=bb, view='front')
     #return
 
     try:
@@ -85,7 +84,7 @@ def run():
     G = []
     setDrawOptions({'bbox': None})
 
-    clear()
+    pg.clear()
     A = None
     for i, p in enumerate(P):
         F1, F = F.cutWithPlane(p, -n)
@@ -93,14 +92,14 @@ def run():
             F1.setProp(i)
         G = [g.rot(a, around=p) for g in G]
         G.append(F1)
-        B = draw([F, G])
+        B = pg.draw([F, G])
         if A:
-            undraw(A)
+            pg.undraw(A)
         A = B
 
     x = pf.canvas.width()//2
     y = pf.canvas.height() - 40
-    T = drawText("No animals got hurt during the making of this movie!", (x, y), size=18, gravity='C')
+    T = pg.drawText("No animals got hurt during the making of this movie!", (x, y), size=18, gravity='C')
     for i in range(8):
         sleep(0.3)
         undecorate(T)

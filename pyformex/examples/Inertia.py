@@ -33,7 +33,6 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color', 'axes']
 
-from pyformex.gui.draw import *
 
 def unitAxes():
     """Create a set of three axes."""
@@ -47,7 +46,7 @@ def unitAxes():
 
 def showPrincipal1(F):
     """Show the principal axes."""
-    clear()
+    pg.clear()
     I = F.coords.inertia()
     C = I.ctr
     print("Total mass: %s" % I.mass)
@@ -61,12 +60,12 @@ def showPrincipal1(F):
     H = unitAxes().scale(siz).affine(Iaxes, C)
     Ax, Ay, Az = Iaxes
     G = pf.Formex([[C, C+Ax], [C, C+Ay], [C, C+Az]], 3)
-    draw([F, G, H])
+    pg.draw([F, G, H])
 
 
 def run():
-    reset()
-    wireframe()
+    pg.reset()
+    pg.wireframe()
     view('front')
     setTriade()
 
@@ -77,7 +76,7 @@ def run():
     Fr = F
     showPrincipal1(Fr)
 
-    pause()
+    pg.pause()
     Fr = F.rotate(30, 0).rotate(45, 1).rotate(60, 2)
     showPrincipal1(Fr)
 

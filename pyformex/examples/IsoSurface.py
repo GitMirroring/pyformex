@@ -35,7 +35,6 @@ _level = 'beginner'
 _topics = ['surface']
 _techniques = ['isosurface', 'timer']
 
-from pyformex.gui.draw import *
 from pyformex import elements
 from pyformex.plugins import isosurface as sf
 from pyformex.plugins import imagearray as ia
@@ -57,8 +56,8 @@ def loadImages(files, glmode=True):
 
 
 def run():
-    clear()
-    smooth()
+    pg.clear()
+    pg.smooth()
 
     options = ["Cancel", "Image files", "DICOM files", "Generated from function"]
     ans = ask("This IsoSurface example can either reconstruct a surface from a series of 2D images, or it can use data generated from a function. Use which data?", options)
@@ -82,7 +81,7 @@ def run():
         print(files)
 
         # skip some files?
-        res = askItems([('file_step', 1)])
+        res = pg.askItems([('file_step', 1)])
         if not res:
             return
 
@@ -103,7 +102,7 @@ def run():
                 data = (data-dmin).astype(float32)/(dmax-dmin)
 
         # level at which the isosurface is computed
-        res = askItems([
+        res = pg.askItems([
             _I('isolevel', 0.5),
             _I('algorithm', itemtype='hradio', choices=['cubes', 'tetrahedrons']),
             ])
@@ -150,7 +149,7 @@ def run():
         print(f"Got {ntri} triangles in {t.mem:.6f} seconds")
         if ntri > 0:
             S = TriSurface(tri).scale(scale[::-1])
-            draw(S, color=blue, bkcolor=red)
+            pg.draw(S, color=blue, bkcolor=red)
             pf.PF.update({'isosurf': S})
 
 

@@ -49,24 +49,23 @@ _level = 'beginner'
 _topics = ['formex']
 _techniques = ['color', 'random', 'connect']
 
-from pyformex.gui.draw import *
 
 def run():
     resetAll()
-    flat()
-    delay(2)
+    pg.flat()
+    pg.delay(2)
     setDrawOptions({'clear': True})
     npoints = 30
     p = np.random.randint(0, 7, (npoints,))
     P = pf.Formex(np.random.random((npoints, 1, 3)), p)
-    draw(P)
-    smooth()
+    pg.draw(P)
+    pg.smooth()
     for n in range(1, 5):
         F = pf.formex.connect([P] * n,
                     bias=[i*(n-1) for i in range(n)],
                     loop=True)
         F.setProp(p)
-        draw(F)
+        pg.draw(F)
 
 if __name__ == '__draw__':
     run()

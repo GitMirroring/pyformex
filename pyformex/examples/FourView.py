@@ -39,7 +39,6 @@ _level = 'advanced'
 _topics = ['surface']
 _techniques = ['viewport', 'frontview', 'camera']
 
-from pyformex.gui.draw import *
 
 def fourview():
     layout(4)
@@ -66,7 +65,7 @@ def run():
     frontview('xz')
     setTriade()
     S = pf.Formex.read(pf.cfg['datadir'] / 'man.pgf')
-    draw(S)
+    pg.draw(S)
     fourview()
 
 

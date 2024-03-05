@@ -33,11 +33,10 @@ _level = 'normal'
 _topics = ['geometry', 'surface', 'sphere']
 _techniques = ['dialog', 'color']
 
-from pyformex.gui.draw import *
 
 def run():
-    clear()
-    wireframe()
+    pg.clear()
+    pg.wireframe()
     nx=32   # number of modules in circumferential direction
     ny=32   # number of modules in meridional direction
     rd=100  # radius of the sphere cap
@@ -49,46 +48,46 @@ def run():
     # First, a line based model
 
     base = pf.Formex('l:543', [1, 2, 3])  # single cell
-    draw(base)
+    pg.draw(base)
 
     d = base.select([0]).replicm((nx, ny))   # all diagonals
     m = base.select([1]).replicm((nx, ny))   # all meridionals
     h = base.select([2]).replicm((nx, ny))  # all horizontals
     f = m+d+h
-    draw(f)
+    pg.draw(f)
 
     g = f.translate([0, a, 1]).spherical(scale=[360./nx, bot/(ny+a), rd])
-    clear()
-    draw(g)
+    pg.clear()
+    pg.draw(g)
 
     # Second, a surface model
 
-    clear()
-    flat()
+    pg.clear()
+    pg.flat()
     base = pf.Formex([[[0, 0, 0], [1, 0, 0], [1, 1, 0]],
                     [[1, 1, 0], [0, 1, 0], [0, 0, 0]]],
                    [1, 3])
-    draw(base)
+    pg.draw(base)
 
     f = base.replicm((nx, ny))
-    draw(f)
+    pg.draw(f)
 
     h = f.translate([0, a, 1]).spherical(scale=[360./nx, bot/(ny+a), rd])
-    clear()
-    draw(h)
+    pg.clear()
+    pg.draw(h)
 
     # Both
 
     g = g.translate([-rd, 0, 0])
     h = h.translate([rd, 0, 0])
-    clear()
+    pg.clear()
     bb = bbox([g, h])
-    draw(g, bbox=bb)
-    draw(h, bbox=bb)
+    pg.draw(g, bbox=bb)
+    pg.draw(h, bbox=bb)
 
 
     ##if ack('Do you want to see the spheres with smooth rendering?'):
-    ##    smooth()
+    ##    pg.smooth()
     ##    pf.canvas.update()
 
 if __name__ == '__draw__':

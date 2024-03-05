@@ -35,7 +35,6 @@ _level = 'normal'
 _topics = ['geometry']
 _techniques = ['image', 'icon']
 
-from pyformex.gui.draw import *
 from pyformex.gui.image import saveIcon
 from pyformex.simple import rectangle
 from pyformex.examples.Cube import cube_quad
@@ -43,16 +42,16 @@ from pyformex.examples.Cube import cube_quad
 def icon_smooth():
     view('iso')
     F = cube_quad(color='Face')
-    draw(F)
-    smooth()
+    pg.draw(F)
+    pg.smooth()
     zoom(0.8)
 
 
 def icon_wirenone():
     view('front')
     F = rectangle(2, 2)
-    draw(F, color=red)
-    smooth()
+    pg.draw(F, color=red)
+    pg.smooth()
     zoomAll()
     zoomIn()
     zoomIn()
@@ -61,10 +60,10 @@ def icon_wirenone():
 def icon_wireborder():
     view('front')
     F = rectangle(2, 2)
-    draw(F, color=red)
+    pg.draw(F, color=red)
     B = F.toMesh().getBorderMesh()
-    draw(B, color=black, linewidth=2, ontop=True, opak=True, nolight=True)
-    smooth()
+    pg.draw(B, color=black, linewidth=2, ontop=True, opak=True, nolight=True)
+    pg.smooth()
     zoomAll()
     zoomIn()
     zoomIn()
@@ -74,12 +73,12 @@ def icon_wirefeature():
     global B
     view('front')
     F = rectangle(2, 2)
-    draw(F, color=red)
+    pg.draw(F, color=red)
     B = F.toMesh().getBorderMesh(compact=False)
     B1 = Mesh(B.coords, [[4, 5]], eltype=B.eltype)
     B = Mesh.concatenate([B, B1])
-    draw(B, color=black, linewidth=2, ontop=True, opak=True, nolight=True)
-    smooth()
+    pg.draw(B, color=black, linewidth=2, ontop=True, opak=True, nolight=True)
+    pg.smooth()
     zoomAll()
     zoomIn()
     zoomIn()
@@ -88,8 +87,8 @@ def icon_wirefeature():
 def icon_wireall():
     view('front')
     F = rectangle(2, 2)
-    draw(F, color=red, linewidth=2)
-    smoothwire()
+    pg.draw(F, color=red, linewidth=2)
+    pg.smoothwire()
     zoomAll()
     zoomIn()
     zoomIn()
@@ -106,7 +105,7 @@ def icon_clock():
 def icon_run():
     view('front')
     F = pf.Formex('3:016045').trl([-0.3, 0., 0.])
-    draw(F)
+    pg.draw(F)
 
 
 def icon_rerun():
@@ -116,25 +115,25 @@ def icon_rerun():
     MA = A.approx().toMesh()
     MB = B.approx().toMesh()
     C = MA.connect(MB)
-    draw(C)
+    pg.draw(C)
     D = F.scale(0.7).rotate(-45).setProp(1).trl(A.coords[0].scale(0.9))
-    draw(D)
+    pg.draw(D)
     E = C.rotate(180)
     F = D.rotate(180)
-    draw([E, F])
+    pg.draw([E, F])
     zoomAll()
 
 
 def icon_reset():
     T = pf.Formex([[(0, 0), (-3, 0), (-3, 3)]])
-    draw(T, color='steelblue')
+    pg.draw(T, color='steelblue')
     x = Coords([(-2, 2), (-1, 3), (3, 3), (3, 0)])
-    draw(x)
+    pg.draw(x)
     P = BezierSpline(control=x)
     x = Coords([(3, 0), (3, -1), (3, -2), (1, -3)])
-    draw(x)
+    pg.draw(x)
     P1 = BezierSpline(control=x)
-    draw([P, P1], color='indianred')
+    pg.draw([P, P1], color='indianred')
     zoomAll()
 
 
@@ -142,7 +141,7 @@ def icon_script():
     icon_run()
     from pyformex.examples import FontForge
     okfonts = [f for f in FontForge.fonts if 'Sans' in f and 'Oblique' in f]
-    res = askItems([
+    res = pg.askItems([
         _I('fontname', None, choices=okfonts),
         ])
     if res:
@@ -166,11 +165,11 @@ def available_icons():
 def run():
 
     resetAll()
-    flat()
+    pg.flat()
     bgcolor('white')  # Make sure we have a one color background
 
 
-    res = askItems([
+    res = pg.askItems([
         _I('icon', 'wirefeature', text='Icon Name', choices=_avail_icons),
         _I('save', False, text='Save Icon'),
         ])

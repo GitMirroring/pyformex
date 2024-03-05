@@ -32,7 +32,6 @@ _level = 'normal'
 _topics = []
 _techniques = ['dialog']
 
-from pyformex.gui.draw import *
 
 # BV
 # not working correctly:

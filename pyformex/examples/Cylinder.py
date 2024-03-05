@@ -35,7 +35,6 @@ _level = 'beginner'
 _topics = ['geometry', 'surface', 'cylinder']
 _techniques = ['import']
 
-from pyformex.gui.draw import *
 from pyformex import simple
 
 def run():
@@ -47,10 +46,10 @@ def run():
     S = TriSurface(C)
     pf.PF.update({'surface': S})
 
-    clear()
-    smoothwire()
+    pg.clear()
+    pg.smoothwire()
     view('iso')
-    draw(S, color=red, bkcolor=black)
+    pg.draw(S, color=red, bkcolor=black)
 
 if __name__ == '__draw__':
     run()

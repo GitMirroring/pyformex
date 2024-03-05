@@ -37,7 +37,6 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color', 'random']
 
-from pyformex.gui.draw import *
 
 nstars = 200  # number of stars
 minpoints = 5  # minimum number of points in the stars
@@ -74,9 +73,9 @@ def run():
     Stars = pf.Formex.concatenate([star(n, noise, i).rotate(a, r).translate(t) for i, n, a, r, t in zip(np.arange(nstars), npts, ang, rot, trl)])
     # draw them with random colors
     colors = np.random.random((nstars, 3))
-    clear()
-    flat()
-    draw(Stars, colormap=colors)
+    pg.clear()
+    pg.flat()
+    pg.draw(Stars, colormap=colors)
 
 if __name__ == '__draw__':
     run()

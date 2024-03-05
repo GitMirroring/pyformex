@@ -38,11 +38,10 @@ _name = 'SpiralSweep'
 import re
 import random
 
-from pyformex.gui.draw import *
 from pyformex import simple
 
 linewidth(2)
-clear()
+pg.clear()
 
 rfuncs = [
     'linear (Archimedes)',
@@ -101,8 +100,8 @@ def drawSpiralCurve(PL, nwires, color1, color2=None):
     PL = PL.toFormex()
     if nwires > 1:
         PL = PL.rosette(nwires, 360./nwires)
-    draw(PL, color=color1)
-    draw(PL.coords, color=color2, marksize=5, ontop=True)
+    pg.draw(PL, color=color1)
+    pg.draw(PL.coords, color=color2, marksize=5, ontop=True)
 
 
 def createCrossSection():
@@ -140,7 +139,7 @@ def show():
     """Accept the data and draw according to them"""
     if not dialog.validate():
         return
-    clear()
+    pg.clear()
     globals().update(dialog.results)
 
     PL = createSpiralCurve(turns, nmod)
@@ -150,27 +149,27 @@ def show():
         at = PL.atLength(PL.nparts)
         X = PL.pointsAt(at)
         PL = PolyLine(X)
-        clear()
+        pg.clear()
         drawSpiralCurve(PL, nwires, green, blue)
 
 
     if sweep:
 
         CS = createCrossSection()
-        clear()
+        pg.clear()
         #draw(CS)
         #return
 
-        draw(CS)
-        wait()
+        pg.draw(CS)
+        pg.wait()
         structure = CS.sweep(PL, normal=[1., 0., 0.], upvector=eval(cross_upvector), avgdir=True)
-        clear()
-        smoothwire()
-        draw(structure, color='red', bkcolor='cyan')
+        pg.clear()
+        pg.smoothwire()
+        pg.draw(structure, color='red', bkcolor='cyan')
 
         if nwires > 1:
             structure = structure.toFormex().rosette(nwires, 360./nwires).toMesh()
-            draw(structure, color='orange')
+            pg.draw(structure, color='orange')
 
     if flyalong:
         flyAlong(PL.scale(1.1).trl([0.0, 0.0, 0.2]), upvector=[0., 0., 1.], sleeptime=0.1)
@@ -216,8 +215,8 @@ def createDialog():
 
 def run():
     # Show the dialog and let the user have fun
-    linewidth(2)
-    clear()
+    pg.linewidth(2)
+    pg.clear()
     createDialog()
     dialog.show(timeoutfunc=timeOut)
     pf.script.scriptLock(__file__)

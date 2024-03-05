@@ -33,13 +33,12 @@ _level = 'beginner'
 _topics = ['surface']
 _techniques = ['color']
 
-from pyformex.gui.draw import *
 from pyformex.opengl.actors import Actor
 
 
 def run():
-    reset()
-    smooth()
+    pg.reset()
+    pg.smooth()
     lights(False)
 
     Rendermode = ['wireframe', 'flat', 'smooth']
@@ -50,16 +49,16 @@ def run():
     color1 = 'red'   # single color
     color2 = ['red', 'green', 'blue']  # 3 colors: will be repeated
 
-    delay(0)
+    pg.delay(0)
     i=0
     for shape in Shapes:
         F = pf.Formex(shape).replicm((4, 2))
         color3 = np.resize(color2, F.shape[:2])  # full color
         for c in [color0, color1, color2, color3]:
             for mode in Rendermode:
-                clear()
+                pg.clear()
                 renderMode(mode)
-                #### draw(F,color=c) does not work for some modes!!
+                #### pg.draw(F,color=c) does not work for some modes!!
                 FA = Actor(F, color=c)
                 drawActor(FA)
                 #### TODO: test if this is still the case
@@ -68,7 +67,7 @@ def run():
                     lights(light)
                     print("%s: color %s, mode %s, lights %s" % (i, str(c), mode, light))
                     i += 1
-                    pause()
+                    pg.pause()
 
 
 if __name__ == '__draw__':

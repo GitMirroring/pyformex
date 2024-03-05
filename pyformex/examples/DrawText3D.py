@@ -35,7 +35,6 @@ _level = 'normal'
 _topics = ['text']
 _techniques = ['dialog', 'font', 'text']
 
-from pyformex.gui.draw import *
 from pyformex.gui import QtGui
 from pyformex.opengl.textext import FontTexture
 
@@ -66,16 +65,16 @@ def draw3DText(text, font=None, ftsize=10, color=None, texmode=2, ontop=True):
     tc = ft.texCoords(text)
     if color is None:
         color = pf.canvas.settings.bgcolor
-    draw(G, color=color, texture=ft, texcoords=tc, texmode=texmode, ontop=ontop)
+    pg.draw(G, color=color, texture=ft, texcoords=tc, texmode=texmode, ontop=ontop)
     zoom(2)
 
 
 def run():
-    clear()
-    flat()
+    pg.clear()
+    pg.flat()
     fonts = utils.listMonoFonts()
     center = (pf.canvas.width()//2, pf.canvas.height()//2)
-    res = askItems([
+    res = pg.askItems([
         _I('text', 'pyFormex\nrules\nthe world!', itemtype='text'),
         _I('font', choices=fonts),
         ])

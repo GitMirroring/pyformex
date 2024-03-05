@@ -35,7 +35,6 @@ _topics = ['Text']
 _techniques = ['texture']
 
 import pyformex as pf
-from pyformex.gui.draw import *
 from pyformex.opengl.textext import *
 from pyformex.plugins.imagearray import image2array
 
@@ -45,9 +44,9 @@ def run():
     # caused by reset Viewport
     # add a viewport + reset layout does fix it
     #resetAll()
-    clear()
+    pg.clear()
     view('front')
-    smooth()
+    pg.smooth()
     #ft = FontTexture.default()
     ft = FontTexture('NotoSansMono-Condensed.3x32.png', 24)
     ftrows, ftcols = FontTexture.layout
@@ -57,7 +56,7 @@ def run():
     # - the font textures are currently upside down, therefore we need
     #   to specify texcoords to flip the image
     F = pf.Formex('4:0123').centered().scale(10).scale([ftcols, ftrows, 1]).toMesh()
-    A = draw(F, color='yellow', texture=ft,
+    A = pg.draw(F, color='yellow', texture=ft,
              texcoords=np.array([[0, 1], [1, 1], [1, 0], [0, 0]]), texmode=2)
 
     # - draw 10x2 squares
@@ -68,7 +67,7 @@ def run():
     text = text[1] + text[0]
     #tc = FontTexture.default().texCoords(text)
     tc = ft.texCoords(text)
-    draw(G, color='pyformex_pink', texture=ft, texcoords=tc, texmode=2, ontop=True)
+    pg.draw(G, color='pyformex_pink', texture=ft, texcoords=tc, texmode=2, ontop=True)
 
 
     # draw a cross at the center of the square
@@ -93,7 +92,7 @@ def run():
     image = image2array(imagefile, 'RGBA')
     X = pf.Formex('4:0123').scale(40).toMesh().align('000')
     # at the upper left corner using direct texture drawing techniques
-    draw(X, texture=image, texcoords=np.array([[0, 1], [1, 1], [1, 0], [0, 0]]), texmode=0, rendertype=-1, opak=False, ontop=True, offset3d=[corners[3], corners[3], corners[3], corners[3]])
+    pg.draw(X, texture=image, texcoords=np.array([[0, 1], [1, 1], [1, 0], [0, 0]]), texmode=0, rendertype=-1, opak=False, ontop=True, offset3d=[corners[3], corners[3], corners[3], corners[3]])
     # at the upper right corner, using a Mark
     drawActor(Mark(corners[2], image, size=40, color='red'))
 

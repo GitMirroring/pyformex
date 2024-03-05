@@ -32,7 +32,6 @@ _level = 'normal'
 _topics = ['geometry']
 _techniques = ['color', 'geomfile']
 
-from pyformex.gui.draw import *
 from pyformex.examples.Cube import cube_quad
 
 
@@ -44,12 +43,12 @@ def run():
     layout(2*n, 4)
     for vp, color in enumerate(colormode):
         viewport(vp)
-        clear()
-        reset()
-        smooth()
+        pg.clear()
+        pg.reset()
+        pg.smooth()
         view('iso')
         obj[str(color)] = o = cube_quad(color)
-        draw(o)
+        pg.draw(o)
 
     if checkWorkdir():
         indir = pf.cfg['workdir']
@@ -62,11 +61,11 @@ def run():
     oobj = readGeometry(indir / 'test.pgf')
     for vp, color in enumerate(colormode[:4]):
         viewport(vp+n)
-        clear()
-        reset()
-        smooth()
+        pg.clear()
+        pg.reset()
+        pg.smooth()
         view('iso')
-        draw(oobj[str(color)])
+        pg.draw(oobj[str(color)])
 
 
 if __name__ == '__draw__':

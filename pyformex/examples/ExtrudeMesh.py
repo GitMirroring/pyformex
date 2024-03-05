@@ -40,12 +40,11 @@ _level = 'beginner'
 _topics = ['mesh']
 _techniques = ['extrude', 'quadratic']
 
-from pyformex.gui.draw import *
 
 
 
 def run():
-    clear()
+    pg.clear()
 
     nx, ny, nz = 5, 3, 4
     #nx,ny,nz = 3,2,2
@@ -56,27 +55,27 @@ def run():
     sleep = 0
     central = nx//2 + ny//2 * nx + nz//2 * ny * nx
 
-    smoothwire()
+    pg.smoothwire()
     view('iso')
-    delay(0)
+    pg.delay(0)
 
     a = pf.Formex([0., 0., 0.]).toMesh()   # a point at the origin
     print(a.elName())
-    draw(a, color='black')
+    pg.draw(a, color='black')
 
-    delay(sleep)
+    pg.delay(sleep)
 
     b = a.extrude(nx, 0, degree=degree)  # point extruded to quadratic line
     print(b.elName())
-    draw(b.coords, wait=False)
-    draw(b, color='red')
+    pg.draw(b.coords, wait=False)
+    pg.draw(b, color='red')
 
     c = b.extrude(ny, 1, degree=degree)  # line extruded to quadratic surface
     if serendipity:
         c = c.convert('quad8')  # .compact()
     print(c.elName())
-    draw(c.coords, wait=False)
-    draw(c, color='blue')
+    pg.draw(c.coords, wait=False)
+    pg.draw(c, color='blue')
     #return
 
     #c1 = c.trl(2,1.)
@@ -86,15 +85,15 @@ def run():
     d = c.extrude(nz, 2, degree=degree)  # surface extruded to quadratic volume
     d = d.compact()
     print(d.elName())
-    clear()
-    draw(d.coords, wait=False)
+    pg.clear()
+    pg.draw(d.coords, wait=False)
     #drawNumbers(d.coords)
-    draw(d, color='yellow', bkcolor='black')
+    pg.draw(d, color='yellow', bkcolor='black')
 
     if noise:
         e = d.addNoise(noise)
-        draw(e.coords, wait=False, clear=True)
-        draw(e, color=cyan)
+        pg.draw(e.coords, wait=False, clear=True)
+        pg.draw(e, color=cyan)
 
     drawNumbers(d)
     print("central = %s" % central)
@@ -113,8 +112,8 @@ def run():
     a = adj[0].symdiff(adj[1])[central]
     a = a[a>=0]
     d.prop[a] = 1
-    clear()
-    draw(d.getBorderMesh())
+    pg.clear()
+    pg.draw(d.getBorderMesh())
     pf.PF.update({'ExtrudeMesh': d})
 
 if __name__ == '__draw__':

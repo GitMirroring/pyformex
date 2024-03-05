@@ -44,11 +44,10 @@ _level = 'normal'
 _topics = ['Mesh', 'Geometry', 'Sphere']
 _techniques = ['subdivide', 'projection', 'animation']
 
-from pyformex.gui.draw import *
 smooth()
 
 def run():
-    clear()
+    pg.clear()
 
     from pyformex.arraytools import golden_ratio as phi
     s = np.sqrt(1.+phi*phi)
@@ -58,26 +57,26 @@ def run():
     M = I.subdivide(10)
     S = M.projectOnSphere()
 
-    delay(0)
-    draw(S, color='red')
+    pg.delay(0)
+    pg.draw(S, color='red')
 
     a0 = 1./a
     a1 = 1./s - a0
-    A = draw(I.scale(a0), color='yellow')
+    A = pg.draw(I.scale(a0), color='yellow')
     zoomAll()
     n = 100
-    delay(0.05)
+    pg.delay(0.05)
     with busyCursor():
         for i in np.arange(n+1)/float(n):
-            B = draw(I.scale(a0+i*a1), color='yellow', bbox='last')
-            undraw(A)
+            B = pg.draw(I.scale(a0+i*a1), color='yellow', bbox='last')
+            pg.undraw(A)
             A = B
 
-    delay(2)
-    wait()
-    draw(I.scale(1./phi), color='yellow')
-    undraw(A)
-    delay(0)
+    pg.delay(2)
+    pg.wait()
+    pg.draw(I.scale(1./phi), color='yellow')
+    pg.undraw(A)
+    pg.delay(0)
 
 if __name__ == '__draw__':
     run()

@@ -43,21 +43,20 @@ _level = 'normal'
 _topics = ['mesh']
 _techniques = ['fuse']
 
-from pyformex.gui.draw import *
 from pyformex import arraytools as at
 
 
 def run():
-    clear()
+    pg.clear()
     # create 9 elements with a gap
     M = pf.Formex('4:1234').toMesh().scale(0.9)
     M = Mesh.concatenate([M.trl([i*1., j*1., 0.]) for i in range(3) for j in range(3)], fuse=False)
     M.setProp([1, 2, 3])
     print(M.coords)
     print(M.elems)
-    draw(M)
+    pg.draw(M)
     drawNumbers(M)
-    draw(M.coords)
+    pg.draw(M.coords)
     drawNumbers(M.coords)
     sleep(1)
 
@@ -66,8 +65,8 @@ def run():
     M = M.fuse(parts=M.prop, atol=0.2)
     print(M.coords)
     print(M.elems)
-    draw(M)
-    draw(M.coords)
+    pg.draw(M)
+    pg.draw(M.coords)
     drawNumbers(M.coords)
     sleep(1)
 
@@ -79,8 +78,8 @@ def run():
     M = M.fuse(nodes=w, atol=0.2)
     print(M.coords)
     print(M.elems)
-    draw(M)
-    draw(M.coords)
+    pg.draw(M)
+    pg.draw(M.coords)
     drawNumbers(M.coords)
     sleep(1)
 
@@ -90,14 +89,14 @@ def run():
     M.coords = M.coords.adjust(atol=0.2)
     print(M.coords)
     print(M.elems)
-    draw(M)
-    draw(M.coords)
+    pg.draw(M)
+    pg.draw(M.coords)
 
 
 if __name__ == '__draw__':
-    clear()
+    pg.clear()
     resetAll()
-    smoothwire()
+    pg.smoothwire()
     lights(True)
     run()
 

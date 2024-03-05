@@ -34,14 +34,13 @@ _level = 'normal'
 _topics = ['save']
 _techniques = ['PzfFile', 'field']
 
-from pyformex.gui.draw import *
 from pyformex.simple import cylinder
 from pyformex.mesh import rectangleWithHole
 from pyformex.examples.Spirals import createSpiral
 
 def run():
-    clear()
-    smoothwire()
+    pg.clear()
+    pg.smoothwire()
     view('xz')
 
     F = cylinder(3, 4, 12, 2)
@@ -67,7 +66,7 @@ def run():
     X[-1].y -= 5
     C = BezierSpline(X, degree=3, closed=True)
     C.attrib(linewidth=2, color=pyformex_pink)
-    draw([F, M, T, PL, C, X])
+    pg.draw([F, M, T, PL, C, X])
     CS = CoordSys()
     drawAxes(CS, size=0.5, psize=0.0)
 
@@ -100,7 +99,7 @@ model to.
 
     pzf = PzfFile(fn)
     pzf.save(F=F, M=M, T=T, spiral=PL, CS=CS, curve=C, X=X, _canvas=True)
-    clear()
+    pg.clear()
     F = M = T = PL = CS = C = X = None
     print("Archive contents:")
     print(pzf.files())
@@ -119,7 +118,7 @@ from the saved file, and display it again.
     elif '_canvas' in d:
         pf.GUI.viewports.loadConfig(d['_canvas'])
     print("Loaded %s objects" % len(d))
-    drawn = draw(d.values())
+    drawn = pg.draw(d.values())
     print("Drawn %s objects" % len(drawn))
     print(pzf.objects())
     # currently, CoordSys can not be drawn directly

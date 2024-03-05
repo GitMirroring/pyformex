@@ -33,18 +33,17 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['inertia']
 
-from pyformex.gui.draw import *
 from pyformex.simple import sphere, Cube
 from pyformex import inertia
 
 def run():
-    smoothwire()
+    pg.smoothwire()
 
     print("======================")
     print("A cube with side = 1.0")
     F = Cube(3).convert('tet4').toFormex()
-    clear()
-    draw(F.toMesh().getBorderMesh())
+    pg.clear()
+    pg.draw(F.toMesh().getBorderMesh())
     print("Number of tetrahedrons: %s" % F.shape[0])
     print("Bounding box: %s" % F.bbox())
     V, M, C, I = inertia.tetrahedral_inertia(F.coords)
@@ -58,7 +57,7 @@ def run():
     print("Center of mass = %s (corr. %s)" % (C, Ca))
     print("Inertia tensor = %s (corr. %s)" % (I, Ia))
 
-    pause()
+    pg.pause()
     print("======================")
     print("A sphere with radius = 1.0")
     # Increase the quality to better approximate the sphere
@@ -68,8 +67,8 @@ def run():
         return
 
     F = sphere(quality).tetgen().toFormex()
-    clear()
-    draw(F.toMesh().getBorderMesh())
+    pg.clear()
+    pg.draw(F.toMesh().getBorderMesh())
     print("Number of tetrahedrons: %s" % F.shape[0])
     print("Bounding box: %s" % F.bbox())
     V, M, C, I = inertia.tetrahedral_inertia(F.coords)

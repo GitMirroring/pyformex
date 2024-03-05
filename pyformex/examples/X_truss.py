@@ -33,7 +33,6 @@ _level = 'normal'
 _topics = ['geometry']
 _techniques = ['color']
 
-from pyformex.gui.draw import *
 
 class X_truss():
     """An X-shaped truss girder.
@@ -134,9 +133,9 @@ class X_truss():
 
 def run():
     """This is the application main function."""
-    wireframe()
-    reset()
-    delay(1)
+    pg.wireframe()
+    pg.reset()
+    pg.delay(1)
     def example(diag=True, vert=True):
         truss = X_truss(12, 2.35, 2.65, diag, vert)
 
@@ -146,9 +145,9 @@ def run():
         truss.dia1.setProp(1)
         truss.dia2.setProp(1)
 
-        clear()
-        draw(truss.allNodes(), wait=False)
-        draw(truss.allBars())
+        pg.clear()
+        pg.draw(truss.allNodes(), wait=False)
+        pg.draw(truss.allBars())
 
     for diag in [True, False]:
         for vert in [True, False]:

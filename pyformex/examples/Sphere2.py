@@ -39,17 +39,16 @@ _level = 'normal'
 _topics = ['geometry', 'surface', 'sphere']
 _techniques = ['color']
 
-from pyformex.gui.draw import *
 from pyformex.simple import sphere2, sphere3
 
 def run():
-    reset()
+    pg.reset()
     nx = 4   # initial value for number of modules
     ny = 4
     m = 1.6  # refinement at each step
     ns = 6   # number of steps
 
-    smooth()
+    pg.smooth()
     setView('front')
     for i in range(ns):
         print("nx=%s, ny=%s" % (nx, ny))
@@ -57,10 +56,10 @@ def run():
         s = sphere3(nx, ny, bot=-90, top=90)
         s = s.translate(0, 1.0)
         s.setProp(3)
-        clear()
+        pg.clear()
         bb = bbox([b, s])
-        draw(b, bbox=bb, wait=False)
-        draw(s, bbox=bb)  # ,color='random')
+        pg.draw(b, bbox=bb, wait=False)
+        pg.draw(s, bbox=bb)  # ,color='random')
         nx = int(m*nx)
         ny = int(m*ny)
         sleep(2)

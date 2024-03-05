@@ -41,13 +41,12 @@ _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = []
 
-from pyformex.gui.draw import *
 from pyformex.plugins.nurbs import pointsOnBezierCurve
 
 def run():
     predefined = ['514', '1234', '51414336', 'custom']
 
-    res = askItems([
+    res = pg.askItems([
         dict(name='pattern', choices=predefined),
         dict(name='custom', value=''),
         ])
@@ -63,19 +62,19 @@ def run():
         s = 'l:' + s
     C = pf.Formex(s).toCurve()
 
-    clear()
-    linewidth(2)
-    flat()
+    pg.clear()
+    pg.linewidth(2)
+    pg.flat()
 
-    draw(C, bbox='auto', view='front')
-    draw(C.coords)
+    pg.draw(C, bbox='auto', view='front')
+    pg.draw(C.coords)
     drawNumbers(C.coords)
 
     setDrawOptions({'bbox': None})
     n = 100
     u = np.arange(n+1)*1.0/n
     P = pointsOnBezierCurve(C.coords, u)
-    draw(P)
+    pg.draw(P)
 
 
 

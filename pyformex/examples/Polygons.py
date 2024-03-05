@@ -27,22 +27,20 @@
 """Polygons
 
 Example of using the Polygons class.
-
 """
-
 _level = 'normal'
 _topics = ['geometry', 'polygons']
 _techniques = ['polygons']
 
-from pyformex.gui.draw import *
+from pyformex.gui.guicore import *
 from pyformex.polygons import Polygons
 
 def run():
-    smoothwire()
-    clear()
+    pg.smoothwire()
+    pg.clear()
     # Create a grid of 10x3 points
     X = pf.Formex([0,0,0]).replic2(10,3).coords.reshape(-1,3)
-    draw(X)
+    pg.draw(X)
     drawNumbers(X)
     # Create Polygons
     PS = Polygons(X, [
@@ -56,7 +54,7 @@ def run():
     # add it to the first
     PS += PS1
     # draw
-    draw(PS)
+    pg.draw(PS)
     print(PS.elems)
 
 

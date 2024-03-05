@@ -43,41 +43,40 @@ _level = 'normal'
 _topics = ['mesh']
 _techniques = ['revolve', 'degenerate']
 
-from pyformex.gui.draw import *
 from pyformex import simple
 
 delay(1)
 
 def run():
-    clear()
-    smoothwire()
+    pg.clear()
+    pg.smoothwire()
     view('iso')
 
     # create a 2D xy mesh
     nx, ny = 6, 2
     G = simple.rectangle(1, 1, 1., 1.).replicm((nx, ny)).setProp(np.arange(nx))
     M = G.toMesh()
-    draw(M)
+    pg.draw(M)
 
     # create a 3D axial-symmetric mesh by REVOLVING
     n, a = 8, 45.
     R = M.revolve(n, angle=a, axis=1, around=[1., 0., 0.])
-    draw(R)
+    pg.draw(R)
 
     # reduce the degenerate elements to WEDGE6
-    clear()
+    pg.clear()
     ML = R.fuse().splitDegenerate()
     # keep only the non-empty meshes
     ML = [m for m in ML if m.nelems() > 0]
     print("After splitting: %s meshes:" % len(ML))
     for m in ML:
         print("  %s elements of type %s" % (m.nelems(), m.elName()))
-    draw(ML)
+    pg.draw(ML)
 
     # show wedge elements in other color
     ML = [Mi.setProp(i+4) for i, Mi in enumerate(ML)]
-    clear()
-    draw(ML)
+    pg.clear()
+    pg.draw(ML)
 
 if __name__ == '__draw__':
     run()

@@ -33,10 +33,9 @@ _level = 'normal'
 _topics = ['geometry', 'surface']
 _techniques = ['connect', 'spherical', 'dialog', 'persistence', 'color']
 
-from pyformex.gui.draw import *
 
 def run():
-    clear()
+    pg.clear()
     top = 0.
     bot = -90.
     r = 1.
@@ -50,7 +49,7 @@ def run():
         dx = 360./(m+i)
         f = pf.Formex([[[j*dx, (i+1)*dy, 0]] for j in range(m+i+1)])
         F.append(f)
-        draw(F)
+        pg.draw(F)
 
     # Create Lines
     if ack("Create Line model?"):
@@ -65,12 +64,12 @@ def run():
             f.setProp(i)
         G = pf.Formex.concatenate(G)
 
-        clear()
-        draw(G)
+        pg.clear()
+        pg.draw(G)
         print(G.bbox())
         L = G.translate([0, bot, r]).spherical()
-        clear()
-        draw(L)
+        pg.clear()
+        pg.draw(L)
 
     # Create Triangles
     if ack("Create Surface model?"):
@@ -84,18 +83,18 @@ def run():
            f.setProp(i+1)
         G = pf.Formex.concatenate(G)
 
-        clear()
-        draw(G)
+        pg.clear()
+        pg.draw(G)
 
-        smoothwire()
+        pg.smoothwire()
         #pf.canvas.update()
         T = G.translate([0, bot, r]).spherical()
-        clear()
-        draw(T)
+        pg.clear()
+        pg.draw(T)
 
         T += T.reflect(dir=2)
-        clear()
-        draw(T)
+        pg.clear()
+        pg.draw(T)
 
         if ack('Export this model in STL format?', default='No'):
             fn = askFilename(pf.cfg['workdir'], "Stl files (*.stl)")

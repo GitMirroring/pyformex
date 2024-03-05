@@ -32,31 +32,30 @@ _level = 'normal'
 _topics = ['draw', 'camera', 'image']
 _techniques = ['image', 'delay', 'boolean']
 
-from pyformex.gui.draw import *
 import pyformex as pf
 from pyformex.simple import cylinder
 from pyformex.plugins.imagearray import image2array
 
 def run():
 
-    clear()
+    pg.clear()
     perspective(True)
     bgcolor('white')
-    flat()
+    pg.flat()
     view('-zy')
 
-    delay(2)
+    pg.delay(2)
     F = cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered().toSurface()
     F = F.close(method='planar').fuse().compact().fixNormals('internal')
-    draw(F, color=red)
+    pg.draw(F, color=red)
     #create the geometry
     G = F.rotate(57., 0).rotate(12., 1).trl([1., 0., 2.])
-    draw(G, color=green)
+    pg.draw(G, color=green)
     I = F.boolean(G, '-')
     p = I.partitionByAngle(35)
     I.setProp(p+1)
-    clear()
-    draw(I)
+    pg.clear()
+    pg.draw(I)
 
     #set the camera focus to the center of the cut and the eye set in the z direction with distance D
     focus = I.selectProp(2).compact().center()
@@ -65,7 +64,7 @@ def run():
     pf.canvas.camera.lookAt(focus=focus, eye=focus+dir*D)
     #ensure that the object is between the camera clipping planes
     pf.canvas.camera.setClip(D*1e-5, D*10000)
-    wait()
+    pg.wait()
     pf.canvas.update()
 
     # Get the canvas as rgb array
@@ -77,7 +76,7 @@ def run():
     cnt = np.bincount(ind)
     for col, npx in zip(pal, cnt):
         print ('The image has color RGB %s in %d pixels (%2.0f%%)' % (col, npx, 100*npx/npixels))
-    delay(0)
+    pg.delay(0)
 
 
 if __name__ == '__draw__':

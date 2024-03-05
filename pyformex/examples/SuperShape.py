@@ -43,7 +43,6 @@ _level = 'advanced'
 _topic = ['geometry']
 _techniques = ['dialog', 'persistence']
 
-from pyformex.gui.draw import *
 from pyformex.simple import rectangle
 from pyformex.utils import NameSequence
 from pyformex.plugins.imagearray import *
@@ -96,17 +95,17 @@ def createSuperShape():
 
 def drawGrid():
     """Show the last created grid"""
-    clear()
-    wireframe()
+    pg.clear()
+    pg.wireframe()
     view('front')
-    draw(B, color=grid_color)
+    pg.draw(B, color=grid_color)
 
 
 def drawSuperShape():
     """Show the last created super shape"""
     global color, colormap
-    clear()
-    smoothwire()
+    pg.clear()
+    pg.smoothwire()
     if isinstance(color, str) and color.startswith('file:'):
         print("trying to convert color")
         im = QImage('Elevation-800.jpg')
@@ -116,7 +115,7 @@ def drawSuperShape():
         color, colormap = qimage2glcolor(im.scaled(nx, ny))[0]
         print(color.shape)
 
-    draw(F, color=color, colormap=colormap, bkcolor=bkcolor)
+    pg.draw(F, color=color, colormap=colormap, bkcolor=bkcolor)
 
 
 def acceptData():
@@ -259,8 +258,8 @@ def createDialog():
 def run():
     """Show the dialog"""
     resetAll()
-    clear()
-    smoothwire()
+    pg.clear()
+    pg.smoothwire()
     lights(True)
     transparent(False)
     createDialog()

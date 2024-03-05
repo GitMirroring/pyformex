@@ -32,14 +32,14 @@ discrete geometrical models consisting of polygons.
 """
 import numpy as np
 
-from pyformex import utils
-from pyformex import arraytools as at
-from pyformex import geomtools as gt
-from pyformex.coords import Coords
-from pyformex.mesh import Mesh
-from pyformex.varray import Varray
-from pyformex.geometry import Geometry
-from pyformex.elements import Elems, ElementType
+from . import utils
+from . import arraytools as at
+from . import geomtools as gt
+from .coords import Coords
+from .mesh import Mesh
+from .varray import Varray
+from .geometry import Geometry
+from .elements import Elems, ElementType
 
 # These are here for the read/write functions
 # from pyformex.path import Path

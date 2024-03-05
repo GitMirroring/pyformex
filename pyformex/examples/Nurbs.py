@@ -47,7 +47,6 @@ _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['nurbs']
 
-from pyformex.gui.draw import *
 from pyformex.plugins.nurbs import NurbsCurve
 
 resetAll()
@@ -72,7 +71,7 @@ custom = ''
 
 def run():
 
-    res = askItems([
+    res = pg.askItems([
         dict(name='pattern', value=pattern, choices=predefined),
         dict(name='custom', value=custom),
         ], enablers=[('pattern', 'custom', 'custom')])
@@ -90,11 +89,11 @@ def run():
         pat = 'l:' + pat
     C = pf.Formex(pat).toCurve()
 
-    clear()
-    linewidth(2)
-    flat()
+    pg.clear()
+    pg.linewidth(2)
+    pg.flat()
 
-    draw(C.coords)
+    pg.draw(C.coords)
     drawNumbers(C.coords)
     setDrawOptions({'bbox': None})
 
@@ -106,16 +105,16 @@ def run():
         c = cmap[(d-1) % len(cmap)]  # wrap around if color map is too short
         N = NurbsCurve(C.coords, degree=d)
         if d <= dmax:
-            draw(N, color=c)
-            draw(N.knotPoints(), color=c, marksize=10)
+            pg.draw(N, color=c)
+            pg.draw(N.knotPoints(), color=c, marksize=10)
         else:
-            draw(N.approx(), color=c)
-            draw(N.knotPoints(), color=c, marksize=5)
+            pg.draw(N.approx(), color=c)
+            pg.draw(N.knotPoints(), color=c, marksize=5)
 
     n = 100
     u = np.arange(n+1)*1.0/n
     x = N.pointsAt(u)
-    draw(x)
+    pg.draw(x)
 
 if __name__ == '__draw__':
     run()

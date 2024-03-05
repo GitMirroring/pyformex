@@ -41,7 +41,6 @@ _level = 'normal'
 _topics = ['export']
 _techniques = ['webgl']
 
-from pyformex.gui.draw import *
 
 from pyformex import simple
 from pyformex.mydict import Dict
@@ -115,9 +114,9 @@ def createGeometry():
 
 
 def run():
-    reset()
-    clear()
-    smooth()
+    pg.reset()
+    pg.clear()
+    pg.smooth()
     transparent()
     bgcolor(white)
     view('right')
@@ -129,7 +128,7 @@ def run():
     pf.PF.update([(obj.attrib.name, obj) for obj in objects])
 
     # draw the objects
-    draw(objects)
+    pg.draw(objects)
     zoomAll()
 
     # export to WebGL

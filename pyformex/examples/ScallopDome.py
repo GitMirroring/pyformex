@@ -31,7 +31,6 @@ _level = 'normal'
 _topics = ['geometry', 'domes']
 _techniques = ['dialog', 'color']
 
-from pyformex.gui.draw import *
 
 def run():
     # This example is fully annotated with comments in the message board
@@ -39,8 +38,8 @@ def run():
     # to click the Step button
     def show(F, view='front', clearscr=True):
         if clearscr:
-            clear()
-        draw(F, view=view)
+            pg.clear()
+        pg.draw(F, view=view)
         pf.canvas.update()
 
     # Here we go
@@ -57,7 +56,7 @@ def run():
     f1.setProp(1)
     f2.setProp(2)
     show(f1+f2)
-    clear()
+    pg.clear()
     #draw(f2)
 
     #
@@ -115,7 +114,7 @@ def run():
     elif howmany == 'Custom':
        # Customized version
        while True:
-           res = askItems([['n', n], ['f', f], ['c', c], ['r', r]])
+           res = pg.askItems([['n', n], ['f', f], ['c', c], ['r', r]])
            n = int(res['n'])
            f = int(res['f'])
            c = float(res['c'])

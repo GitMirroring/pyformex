@@ -37,12 +37,11 @@ _topics = ['geometry']
 _techniques = ['transform']
 _author = 'gianluca'
 
-from pyformex.gui.draw import *
 from pyformex import simple
 
 
 def atExit():
-    delay(savewait)
+    pg.delay(savewait)
 
 line_inc = -40
 line = pf.canvas.height()+line_inc
@@ -60,15 +59,15 @@ def createScene(text=None, caged=True, color=None, move=0):
         H, C, CS = [i.rotate(30, 1).rotate(-10., 2).translate([0., -move*0.1, 0.]) for i in [H, C, CS]]
 
     if caged:
-        cage = draw(C, mode='wireframe', wait=False,)
+        cage = pg.draw(C, mode='wireframe', wait=False,)
     else:
         cage = None
     if color is None:
         color = 1 + np.random.randint(6)
     H.setProp(color)
-    horse = draw(H)
+    horse = pg.draw(H)
     if text:
-        drawText(text, (20, line), size=20)
+        pg.drawText(text, (20, line), size=20)
         line += line_inc * len(text.split('\n'))
     drawAxes(CS, size=0.5, psize=0.0)
     zoomAll()
@@ -78,13 +77,13 @@ def createScene(text=None, caged=True, color=None, move=0):
 
 def run():
     global line, H, C, CS, savewait
-    savewait = delay(0.5)
-    clear()
+    savewait = pg.delay(0.5)
+    pg.clear()
     lights(True)
     view('iso')
-    smooth()
+    pg.smooth()
     transparent(state=False)
-    linewidth(2)
+    pg.linewidth(2)
     setDrawOptions({'bbox': None})
 
     # read the model of the horse
@@ -126,29 +125,29 @@ def run():
     T = 'Finally the horse managed to escape from the cage.\nIt wanted to go back home and turned black,\nso it would not be seen in the night.'
     escape = script[-1]
     script += [createScene(text=T, color=0, caged=False)]
-    undraw(escape)
+    pg.undraw(escape)
     sleep(3)
 
     # The problem
     T = "But alas, it couldn't remember how it got there!!!"
-    drawText(T, (20, line), size=20)
+    pg.drawText(T, (20, line), size=20)
     line += line_inc
     for s in script[:-2]:
         sleep(0.1)
-        undraw(s)
+        pg.undraw(s)
     sleep(3)
 
     # The solution
     T = "But thanks to pyFormex's orientation,\nit could go back in a single step,\nstraight through the bushes."
-    drawText(T, (20, line), size=20)
+    pg.drawText(T, (20, line), size=20)
     line += 3*line_inc
     H = H.transformCS(CS0, CS)
-    draw(Formex([[CS.points()[3], CS0.points()[3]]]))
+    pg.draw(Formex([[CS.points()[3], CS0.points()[3]]]))
     sleep(3)
 
     T = "And the horse lived happily ever after."
     script += [createScene(text=T, color=7, caged=False)]
-    undraw(script[-2])
+    pg.undraw(script[-2])
 
 
 if __name__ == '__draw__':

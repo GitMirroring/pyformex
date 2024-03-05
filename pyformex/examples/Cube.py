@@ -37,7 +37,6 @@ _level = 'normal'
 _topics = ['geometry', 'surface']
 _techniques = ['color', 'elements', 'reverse']
 
-from pyformex.gui.draw import *
 #from pyformex.elements import Hex8
 #from pyformex import simple
 
@@ -74,7 +73,7 @@ def showCube(base, color):
         cube = cube_tri(color)
     else:
         cube = cube_quad(color)
-    draw(cube, clear=True)
+    pg.draw(cube, clear=True)
     pf.PF.update({f'Cube_{base}_{color}': cube})
 #    zoomAll()
 
@@ -106,9 +105,9 @@ def run():
     """Show the dialog"""
     global dialog
 
-    clear()
-    reset()
-    smooth()
+    pg.clear()
+    pg.reset()
+    pg.smooth()
     view('iso')
 
     dialog = Dialog(caption=_name, store=_name+'_data', items=[

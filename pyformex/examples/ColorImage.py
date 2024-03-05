@@ -41,7 +41,6 @@ _level = 'normal'
 _topics = ['image']
 _techniques = ['color', 'image']
 
-from pyformex.gui.draw import *
 from pyformex.gui.widgets import ImageView
 from pyformex.plugins.imagearray import *
 
@@ -81,7 +80,7 @@ def loadImage(fn):
 
 def run():
     global image, scaled_image, viewer
-    flat()
+    pg.flat()
     lights(False)
     transparent(False)
     view('front')
@@ -104,7 +103,7 @@ def run():
         'projected_on_cylinder': lambda F: F.projectOnCylinder(2*R, 1),
         }
 
-    res = askItems([
+    res = pg.askItems([
         _I('filename', filename, text='Image file', itemtype='push',
            func=selectImage),
         viewer,   # image previewing widget
@@ -144,10 +143,10 @@ def run():
         print("Transforming grid")
         trf = transforms[transform]
         G = trf(F)
-        clear()
+        pg.clear()
         print("Drawing Colored grid")
-        draw(G, color=color, colormap=colortable)
-        drawText('Created with pyFormex', (20, 40), size=24)
+        pg.draw(G, color=color, colormap=colortable)
+        pg.drawText('Created with pyFormex', (20, 40), size=24)
 
     drawTransform(transform)
     zoomAll()

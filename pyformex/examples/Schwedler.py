@@ -43,7 +43,6 @@ _level = 'normal'
 _topics = ['geometry', 'domes']
 _techniques = ['color', 'align', 'withprop']
 
-from pyformex.gui.draw import *
 
 
 def schwedler():
@@ -62,11 +61,11 @@ def schwedler():
 
 
 def run():
-    clear()
-    wireframe()
+    pg.clear()
+    pg.wireframe()
     g = schwedler()
     h = g.selectProp([0, 3])  # only horizontals and meridionals
-    draw(align([g, h], '|0-'))
+    pg.draw(align([g, h], '|0-'))
 
 if __name__ == '__draw__':
     run()

@@ -61,7 +61,6 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['viewport', 'color', 'symmetry']
 
-from pyformex.gui.draw import *
 
 def run():
     layout(4)
@@ -72,11 +71,11 @@ def run():
 
     for i, F in enumerate([F0, F1, F2, F3]):
         viewport(i)
-        flat()
-        clear()
+        pg.flat()
+        pg.clear()
         #vp(i)
-        draw(F)
-        drawText("F%s"%i, (10, 20), size=18)
+        pg.draw(F)
+        pg.drawText("F%s"%i, (10, 20), size=18)
         pf.canvas.update()
 
 

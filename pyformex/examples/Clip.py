@@ -33,15 +33,14 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color']
 
-from pyformex.gui.draw import *
 from pyformex import simple
 
 
 def run():
     resetAll()
-    smoothwire()
+    pg.smoothwire()
     setDrawOptions({'clear': True, 'shrink': True})
-    delay(1)
+    pg.delay(1)
 
 
     # A square domain of triangles
@@ -90,7 +89,7 @@ def run():
             f'3 nodes closer than 2.2 from line ({line_p}, {line_n})',
             ]
 
-    draw(F)
+    pg.draw(F)
 
     color = pf.cfg['canvas/colormap']
     prop = np.zeros(F.nelems(), dtype=at.Int)
@@ -99,15 +98,15 @@ def run():
         prop[s] = i
         F.setProp(prop)
         print('%s (%s): %s' % (color[i], sum(s), t))
-        draw(F,mode='flat')
+        pg.draw(F,mode='flat')
         i += 1
 
-    delay(2)
+    pg.delay(2)
     print('Clip Formex to last selection')
-    draw(F.clip(s), view=None)
+    pg.draw(F.clip(s), view=None)
 
     print('Clip complement')
-    draw(F.cclip(s))
+    pg.draw(F.cclip(s))
 
 if __name__ == '__draw__':
     run()

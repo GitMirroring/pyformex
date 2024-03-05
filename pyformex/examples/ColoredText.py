@@ -51,7 +51,6 @@ _level = 'normal'
 _topics = ['text']
 _techniques = ['color', 'random', 'animation']
 
-from pyformex.gui.draw import *
 from pyformex.opengl.textext import *
 
 def run():
@@ -72,7 +71,7 @@ def run():
     t = (R[:, 6] * len(T)).astype(int)
     f = (R[:, 7] * len(fonts) - 0.5).astype(int).clip(0, len(fonts)-1)
     rot = rotmin + R[:, 8] * (rotmax-rotmin)
-    clear()
+    pg.clear()
 
     bgcolor(white)
     lights(False)
@@ -81,7 +80,7 @@ def run():
 
     for i in range(n):
         print(fonts[f[i]])
-        TB = drawText(T[t[i]], a[i], font=fonts[f[i]], size=size[i],
+        TB = pg.drawText(T[t[i]], a[i], font=fonts[f[i]], size=size[i],
                       color=list(colors[i]), rotate=rot[i])
         sleep(0.4)
         pf.script.breakpt()

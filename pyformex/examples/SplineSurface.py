@@ -56,7 +56,6 @@ _level = 'advanced'
 _topics = ['geometry', 'surface']
 _techniques = ['spline']
 
-from pyformex.gui.draw import *
 
 
 ##
@@ -168,7 +167,7 @@ class SplineSurface():
 
     def approx(self, nu, nv):
         CL = self.vCurves()
-        draw(CL, color='red')
+        pg.draw(CL, color='red')
 
 
     def actor(self, **kargs):
@@ -282,12 +281,12 @@ def area(C, nroll=0):
 ###############################################################
 
 def run():
-    clear()
-    smoothwire()
+    pg.clear()
+    pg.smoothwire()
 
     from pyformex.gui.widgets import simpleInputItem as I
 
-    res = askItems([
+    res = pg.askItems([
         I('base', itemtype='vradio', choices=[
             'Circles and Ellipses',
             'Power Curves',
@@ -335,14 +334,14 @@ def run():
     if align:
         #view('left')
         for Ci in CL:
-            #clear()
+            #pg.clear()
             alignCurvePoints(Ci, aligndir, alignmax)
-            draw(Ci.pointsOn()[0], color='green')
+            pg.draw(Ci.pointsOn()[0], color='green')
             #zoomAll()
-            #pause()
+            #pg.pause()
             #return
 
-    draw(CL)
+    pg.draw(CL)
     pf.PF.update({'splines': CL})
     print("Number of points in the curves:", [Ci.coords.shape[0] for Ci in CL])
 
@@ -351,22 +350,22 @@ def run():
     createPL = False
     if createPL:
         pf.PF.update({'polylines': PL})
-        draw(PL, color='red')
+        pg.draw(PL, color='red')
         print("Number of points in the PolyLines:", [Ci.coords.shape[0] for Ci in PL])
 
 
     S = SplineSurface(CL, nu)
     M = gridToMesh(S.grid, closed = S.uclosed)
     M.attrib(name='quadsurface', color='yellow', bkcolor='steelblue')
-    draw(M)
+    pg.draw(M)
     pf.PF.update({'quadsurface': M})
 
     if refine:
-        clear()
+        pg.clear()
         print("Refining to %s" % nv)
         S = SplineSurface(S.vCurves(), nv)
         N = gridToMesh(S.grid, closed = S.uclosed)
-        draw(N, color='magenta', bkcolor='olive')
+        pg.draw(N, color='magenta', bkcolor='olive')
         pf.PF.update({'quadsurface-1': N})
 
     zoomAll()

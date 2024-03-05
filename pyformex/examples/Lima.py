@@ -43,7 +43,6 @@ _level = 'normal'
 _topics = ['illustration']
 _techniques = ['dialog', 'lima']
 
-from pyformex.gui.draw import *
 from pyformex.plugins import lima, turtle
 
 # return standard Turtle rules
@@ -99,12 +98,12 @@ def show(i, L, turtle_cmds, clear=True, text=True, color=0, lw=1.):
     turtle_script = L.translate(turtle_cmds)
     coords = turtle.play("reset();" + turtle_script)
     if len(coords) > 0:
-        FB = draw(Formex(coords), color=color, linewidth=lw)
+        FB = pg.draw(Formex(coords), color=color, linewidth=lw)
         if clear:
-            undraw(FA)
+            pg.undraw(FA)
         FA = FB
         if text:
-            TB = drawText("Generation %d"%i, (40, 40))
+            TB = pg.drawText("Generation %d"%i, (40, 40))
             undecorate(TA)
             TA = TB
 
@@ -116,12 +115,12 @@ def grow(rule='', clearing=True, text=True, ngen=-1,
     FA = None
     TA = None
     viewport(0)
-    clear()
+    pg.clear()
     if not rule in limas.keys():
         return
 
     if text:
-        drawText(rule, (40, 60), size=24)
+        pg.drawText(rule, (40, 60), size=24)
 
     a, r, g, t = limas[rule]
     if ngen >= 0:
@@ -138,9 +137,9 @@ def grow(rule='', clearing=True, text=True, ngen=-1,
     for i in range(g):
         if viewports:
             viewport(i+1)
-            clear()
+            pg.clear()
         L.grow()
-        linewidth((g-i)*1.0)
+        pg.linewidth((g-i)*1.0)
         show(i+1, L, t, clearing, text, color=i if colors else 0, lw=(g-i)*1.0)
 
 
@@ -154,16 +153,16 @@ def setDefaultGenerations(fld):
 
 
 def run():
-    delay(1)
+    pg.delay(1)
     layout(1)
     viewport(0)
-    clear()
-    wireframe()
-    linewidth(2)
+    pg.clear()
+    pg.wireframe()
+    pg.linewidth(2)
     keys = list(limas.keys())
     choices = ['__all__', '__custom__'] + keys
 
-    res = askItems(caption=_name, store=_name+'_data', items=[
+    res = pg.askItems(caption=_name, store=_name+'_data', items=[
         _I('rule', text='Production rule',
            choices=choices, func=setDefaultGenerations),
         _I('ngen', -1, text='Number of generations (-1 = default)'),

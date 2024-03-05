@@ -36,7 +36,6 @@ _level = 'normal'
 _topics = ['geometry', 'surface']
 _techniques = ['color', 'sweep', 'extrude', 'connect', 'revolve', 'timer']
 
-from pyformex.gui.draw import *
 from pyformex import curve
 from pyformex import simple
 
@@ -71,9 +70,9 @@ def run():
     Full = Half + Half.reflect(0).reverse()
     Section = Full.toMesh()
 
-    clear()
-    smoothwire()
-    draw(Section, name='Section', color='red')
+    pg.clear()
+    pg.smoothwire()
+    pg.draw(Section, name='Section', color='red')
     methods = ['Cancel', 'Sweep', 'Connect', 'Extrude', 'ExtrudeQuadratic', 'Revolve', 'RevolveLoop', 'All']
 
     method = ask("Choose extrude method:", methods)
@@ -111,10 +110,10 @@ def run():
                 Beam = Section.revolve(el, axis=1, angle=240., around=[-l, 0., 0.], loop=True)
 
         # viewport(i)
-        # smoothwire()
+        # pg.smoothwire()
         with t.newtag("Drawing"):
-            clear()
-            draw(Beam.getBorderMesh(), name='Beam', color='red', linewidth=2)
+            pg.clear()
+            pg.draw(Beam.getBorderMesh(), name='Beam', color='red', linewidth=2)
         pf.PF.update({f'Beam_{method}': Beam})
 
 

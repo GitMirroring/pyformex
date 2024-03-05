@@ -35,15 +35,14 @@ _level = 'beginner'
 _topics = ['illustration']
 _techniques = ['draw']
 
-from pyformex.gui.draw import *
 
 
 def drawAxis(len, dir, text):
     """Draw an axis of given length and direction annotated with text."""
     F = pf.Formex('l:1').scale(len).rotate(dir)
     #T = F[0][1].scale(1.1)
-    draw(F, linewidth=2.0)
-    drawText(text, F[0][1]+(2., -0.5, 0.), size=18)
+    pg.draw(F, linewidth=2.0)
+    pg.drawText(text, F[0][1]+(2., -0.5, 0.), size=18)
     return F
 
 def drawFrame(P):
@@ -53,11 +52,11 @@ def drawFrame(P):
     v = h.rotate(-90).replic(4, -e, 1)
     h = h.replic(6, e, 0)
     frame = (h + v).trl(P)
-    draw(frame, linewidth=1.0, bbox=None)
+    pg.draw(frame, linewidth=1.0, bbox=None)
 
 def run():
-    clear()
-    reset()
+    pg.clear()
+    pg.reset()
 
     drawAxis(30, 0, 'axis 2: coordinates (x,y,z): length = 3')
     drawAxis(30, -90, 'axis 1: points: length = self.nplex()')

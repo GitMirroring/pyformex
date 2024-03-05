@@ -33,10 +33,9 @@ _level = 'normal'
 _topics = ['geometry', 'surface', 'domes']
 _techniques = ['dialog', 'color', 'boolean']
 
-from pyformex.gui.draw import *
 
 _name = 'Manantiales'
-clear()
+pg.clear()
 view('front')
 from pyformex import simple
 from pyformex.trisurface import *
@@ -78,9 +77,9 @@ def projectOnXY(F):
 
 
 def Draw(F, G):
-    clear()
-    draw(F, wait=False, bkcolor=black)
-    draw(G, marksize=10, nolight=True, bbox=None)
+    pg.clear()
+    pg.draw(F, wait=False, bkcolor=black)
+    pg.draw(G, marksize=10, nolight=True, bbox=None)
 
 
 
@@ -113,12 +112,12 @@ def do_manant(narcs, radius, ypowr, celev, relev, nmod, mmod):
     # Project on the xy plane to form the base
     dome = F
     base = projectOnXY(dome).reverse().setProp(8-dome.prop)
-    draw(base, bkcolor=black)
+    pg.draw(base, bkcolor=black)
 
     # Close dome and base
     F = projectOnXY(G)
     wall = pf.formex.connect([F, F, G], bias=[0, 1, 1])+connect([F, G, G], bias=[0, 1, 0])
-    draw(wall, color=yellow, bkcolor=black)
+    pg.draw(wall, color=yellow, bkcolor=black)
 
     # Create a closed surface
     S = TriSurface(dome+base+wall)
@@ -141,8 +140,8 @@ def do_manant(narcs, radius, ypowr, celev, relev, nmod, mmod):
 ##################
 
 def run():
-    reset()
-    clear()
+    pg.reset()
+    pg.clear()
 
     # parameters
     defaults = dict(
@@ -158,7 +157,7 @@ def run():
     nmod = 8      # number of modules in radial direction
     mmod = 8      # number of modules over 1 arcade in tangential direction
 
-    res = askItems(caption=_name, store=_name+'_data', items=[
+    res = pg.askItems(caption=_name, store=_name+'_data', items=[
         _I('narcs', 8, text='Number of arcades (>=6)'),
         _I('radius', 16.0, text='Maximal radius of the dome'),
         _I('ypowr', 2.0, text='Power of the elevation curves (1=sharp, 2=smooth)'),

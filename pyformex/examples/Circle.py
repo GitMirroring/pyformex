@@ -31,20 +31,19 @@ _level = 'normal'
 _topics = ['geometry']
 _techniques = ['connect', 'dialog', 'animation']
 
-from pyformex.gui.draw import *
 
 from pyformex.simple import circle
 from pyformex.geomtools import rotationAngle
 
 def run():
     resetAll()
-    delay(1)
-    C = draw(circle(1., 1.), color='red', sticky=True)
+    pg.delay(1)
+    C = pg.draw(circle(1., 1.), color='red', sticky=True)
     lockCamera()
     for i in [3, 4, 5, 6, 8, 12, 20, 60, 180]:
-        draw(circle(360./i, 360./i), clear=True, linewidth=3)
-        draw(circle(360./i, 2*360./i), clear=True, linewidth=3)
-        draw(circle(360./i, 360./i, 180.), clear=True, linewidth=3)
+        pg.draw(circle(360./i, 360./i), clear=True, linewidth=3)
+        pg.draw(circle(360./i, 2*360./i), clear=True, linewidth=3)
+        pg.draw(circle(360./i, 360./i, 180.), clear=True, linewidth=3)
     unlockCamera()
 
     # Example of the use
@@ -54,8 +53,8 @@ def run():
     line = pf.Formex('l:'+'1'*n).scale(2./n).translate([-1., 0., 0.])
     curve = line.bump(1, [0., h, 0.], lambda x: 1.-x**2)
     curve.setProp(1)
-    draw(line)
-    draw(curve)
+    pg.draw(line)
+    pg.draw(curve)
 
 
     # Create circles in the middle of each segment, with normal along the segment
@@ -74,11 +73,11 @@ def run():
     # finally, here are the circles:
     circles = [circle().scale(d).rotate(a, r).translate(c) for d, r, a, c in zip(diam, rot, ang, C)]
     F = pf.Formex.concatenate(circles).setProp(3)
-    draw(F)
+    pg.draw(F)
 
     # And now something more fancy: connect 1 out of 15 points of the circles
 
-    res = askItems([
+    res = pg.askItems([
         _I('Connect circles', True),
         _I('Create Triangles', True),
         _I('Fly Through', True),
@@ -91,21 +90,21 @@ def run():
 
         if res['Connect circles']:
             G = pf.Formex.concatenate([pf.connect([c1.select(conn), c2.select(conn)]) for c1, c2 in zip(circles[:-1], circles[1:])])
-            draw(G)
+            pg.draw(G)
 
         if res['Create Triangles']:
             conn1 = np.concatenate([conn[1:], conn[:1]])
             G = pf.Formex.concatenate([pf.connect([c1.select(conn), c2.select(conn), c2.select(conn1)]) for c1, c2 in zip(circles[:-1], circles[1:])])
-            smooth()
-            draw(G)
+            pg.smooth()
+            pg.draw(G)
 
         if res['Fly Through']:
             flyAlong(curve, sleeptime=0.1)
-            clear()
-            flat()
-            draw(line)
-            draw(curve)
-            draw(F)
+            pg.clear()
+            pg.flat()
+            pg.draw(line)
+            pg.draw(curve)
+            pg.draw(F)
 
 
 

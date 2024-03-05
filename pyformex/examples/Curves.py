@@ -33,7 +33,6 @@ _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['widgets', 'persistence', 'import', 'spline', 'frenet']
 
-from pyformex.gui.draw import *
 from pyformex import curve
 from pyformex.plugins import nurbs
 
@@ -67,8 +66,8 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
     text = "%s %s with %s points" % (open_or_closed[closed], ctype.lower(), len(P))
     if TA is not None:
         undecorate(TA)
-    TA = drawText(text, (10, 20), size=20)
-    draw(P, color='black', nolight=True)
+    TA = pg.drawText(text, (10, 20), size=20)
+    pg.draw(P, color='black', nolight=True)
     drawNumbers(P)
     if ctype == 'PolyLine':
         S = pf.curve.PolyLine(P, closed=closed)
@@ -92,7 +91,7 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
 
     im = curvetypes.index(ctype)
     print("%s control points" % S.coords.shape[0])
-    draw(S.approx(), color=color)
+    pg.draw(S.approx(), color=color)
 
     if approx:
         print(method)
@@ -103,11 +102,11 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
 
         if cutWP:
             PC = PL.cutWithPlane([0., 0.42, 0.], [0., 1., 0.])
-            draw(PC[0], color=red)
-            draw(PC[1], color=green)
+            pg.draw(PC[0], color=red)
+            pg.draw(PC[1], color=green)
         else:
-            draw(PL, color=ctype_color[im])
-        draw(PL.pointsOn(), color=black)
+            pg.draw(PL, color=ctype_color[im])
+        pg.draw(PL.pointsOn(), color=black)
 
     if approx:
         C = PL
@@ -128,10 +127,10 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
 
     if sweep and isinstance(C, Curve):
         F = pf.Formex('l:b').mirror(2)
-        draw(F)
+        pg.draw(F)
         F = C.sweep(F.scale(0.05*C.dsize()))
-        smoothwire()
-        draw(F, color=red, mode='smoothwire')
+        pg.smoothwire()
+        pg.draw(F, color=red, mode='smoothwire')
 
 coordset = {
     'gianluca': ((-1., 1., -4.), (1., 1., 2.), (2.6, 2., -4.), (2.9,  3.5, 4.),
@@ -202,7 +201,7 @@ _enablers = [
     ]
 
 
-clear()
+pg.clear()
 setDrawOptions({'bbox': 'auto', 'view': 'front'})
 linewidth(2)
 flat()
@@ -229,7 +228,7 @@ def show(w=None, all=False):
     if res.pop('autoup'):
         res['upvector'] = None
     if res.pop('clear'):
-        clear()
+        pg.clear()
     setDrawOptions({'bbox': 'auto'})
     if all:
         res.pop('ctype')
@@ -245,7 +244,7 @@ def showAll():
 
 def timeOut():
     showAll()
-    wait()
+    pg.wait()
     close()
 
 

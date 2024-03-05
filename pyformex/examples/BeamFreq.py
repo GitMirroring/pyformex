@@ -36,7 +36,6 @@ _level = 'normal'
 _topics = ['FEA', 'curve', 'drawing']
 _techniques = ['external', 'viewport']
 
-from pyformex.gui.draw import *
 from pyformex.fe.eigen import *
 from pyformex.fe.beam2d import *
 
@@ -75,12 +74,12 @@ def drawBeam(x, u, d=None, color='black'):
     d: [2,3] tangents at endpoints
     """
     C = pf.BezierSpline(x+u, tangents=d, degree=3)
-    draw(C.approx(ndiv=10), color=color, linewidth=2)
-    draw(C.pointsOn(), color=color)
+    pg.draw(C.approx(ndiv=10), color=color, linewidth=2)
+    pg.draw(C.pointsOn(), color=color)
 
 
 def run():
-    clear()
+    pg.clear()
 
     lt = 5.
     nel = 40
@@ -124,7 +123,7 @@ def run():
                                 for ri in vi[:, 1]/at.DEG])
         if separate:
             viewport(i)
-            clear()
+            pg.clear()
         drawBeam(x, u=0., d=None, color='black')
         drawBeam(x, u, d, color=pf.canvas.settings.colormap[i+1])
 
