@@ -114,5 +114,12 @@ def _finalize_gui_startup():
     if __debug__:
         print(f"FINALIZE_GUI_STARTUP {pf.publicKeys(guicore)=}")
     globals().update(pf.publicVars(guicore))
+    globals().update({
+        '_I': guicore._I,
+        '_G': guicore._G,
+        '_C': guicore._C,
+        '_T': guicore._T,
+        })
+
 
 # End

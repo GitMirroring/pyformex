@@ -431,7 +431,7 @@ def openScript(fn=None, exist=False, create=False):
             if template.exists():
                 template.copy(fn)
         updateSettings({'workdir': fn.parent}, save=True)
-        pg.chdir(fn)
+        pf.chdir(fn)
         pf.GUI.setcurfile(fn)
         pf.GUI.scripthistory.add(fn)
         if create:

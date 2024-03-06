@@ -67,7 +67,7 @@ def run():
     step = n*180./nsteps/l
     for i in np.arange(nsteps+1):
         a = i*step
-        torded = strip.map(lambda x, y, z: [x, y*at.cosd(x*a), y*at.sind(x*a)])
+        torded = strip.map(lambda x, y, z: [x, y*pf.cosd(x*a), y*pf.sind(x*a)])
         TB = pg.draw(torded, color='orange', bkcolor='red', texture=ft, texcoords=tc, texmode=2)
         pg.undraw(TA)
         TA = TB

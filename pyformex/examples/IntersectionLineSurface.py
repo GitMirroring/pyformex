@@ -68,7 +68,7 @@ def run():
 
 
     colors = ['red', 'green', 'blue', 'cyan']
-    [draw(Formex([[p0, p1]]), color=c, linewidth=2, alpha=0.7)
+    [pg.draw(pf.Formex([[p0, p1]]), color=c, linewidth=2, alpha=0.7)
      for p0, p1, c in zip(L0, L1, colors)]
 
     id=0

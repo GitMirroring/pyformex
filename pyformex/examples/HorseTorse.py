@@ -38,7 +38,7 @@ _techniques = ['animation', 'color']
 def drawSurf(F, surface=False, **kargs):
     """Draw a Formex as surface or not."""
     if surface:
-        F = TriSurface(F)
+        F = pf.TriSurface(F)
     return pg.draw(F, **kargs)
 
 
@@ -57,7 +57,7 @@ def run():
 
     angle = 360.
     n = 120
-    da = angle*at.DEG/n
+    da = angle*pf.DEG/n
 
     F.setProp(1)
     for i in range(n+1):

@@ -32,6 +32,12 @@ _level = 'normal'
 _topics = []
 _techniques = ['dialog']
 
+import pyformex as pf
+import pyformex.gui as pg
+_I = pf.gui._I
+_G = pf.gui._G
+_C = pf.gui._C
+_T = pf.gui._T
 
 # BV
 # not working correctly:
@@ -89,7 +95,7 @@ input_numerical = [
 
 input_special = [
     _I('file', __file__, itemtype='filename'),
-    _I('color', colors.pyformex_pink, itemtype='color', text="Color", tooltip="An inputfield allowing to select a color. The current color is pyFormex pink."),
+    _I('color', pf.color.pyformex_pink, itemtype='color', text="Color", tooltip="An inputfield allowing to select a color. The current color is pyFormex pink."),
     _I('font', '', itemtype='font'),
     _I('point', [0., 0., 0.], itemtype='point'),
     _C('column1', [
@@ -134,7 +140,7 @@ input_enablers = [
 def show():
     """Accept the data and show the results"""
     if dialog.validate():
-        showText(utils.formatDict(dialog.results))
+        pg.showText(pf.utils.formatDict(dialog.results))
 
 
 def close():

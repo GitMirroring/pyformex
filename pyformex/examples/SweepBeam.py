@@ -85,7 +85,7 @@ def run():
 
     n = len(methods)
     # pg.layout(n,3)
-    t = Timing(auto=True)
+    t = pf.Timing(auto=True)
     for i, method in enumerate(methods):
         with t.newtag(f"Computing ({method})"):
             if method == 'Sweep':

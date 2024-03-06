@@ -27,26 +27,24 @@
 """Inertia
 
 """
-
+import pyformex as pf
+import pyformex.gui as pg
 
 _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['inertia']
-
-from pyformex.simple import sphere, Cube
-from pyformex import inertia
 
 def run():
     pg.smoothwire()
 
     print("======================")
     print("A cube with side = 1.0")
-    F = Cube(3).convert('tet4').toFormex()
+    F = pf.simple.Cube(3).convert('tet4').toFormex()
     pg.clear()
     pg.draw(F.toMesh().getBorderMesh())
     print("Number of tetrahedrons: %s" % F.shape[0])
     print("Bounding box: %s" % F.bbox())
-    V, M, C, I = inertia.tetrahedral_inertia(F.coords)
+    V, M, C, I = pf.inertia.tetrahedral_inertia(F.coords)
     # Analytical
     Va = 1.
     Ma = Va
@@ -66,12 +64,12 @@ def run():
         warning("Skipping the remainder because 'tetgen' is missing")
         return
 
-    F = sphere(quality).tetgen().toFormex()
+    F = pf.simple.sphere(quality).tetgen().toFormex()
     pg.clear()
     pg.draw(F.toMesh().getBorderMesh())
     print("Number of tetrahedrons: %s" % F.shape[0])
     print("Bounding box: %s" % F.bbox())
-    V, M, C, I = inertia.tetrahedral_inertia(F.coords)
+    V, M, C, I = pf.inertia.tetrahedral_inertia(F.coords)
     # Analytical
     Va = 4*np.pi/3
     Ma = Va

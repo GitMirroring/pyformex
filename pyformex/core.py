@@ -51,6 +51,7 @@ from . import fileread
 from . import filewrite
 from . import formex
 from . import geomtools
+from . import inertia
 from . import mesh
 from . import software
 from . import script

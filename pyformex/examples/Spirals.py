@@ -43,7 +43,7 @@ def createLine(nseg, turns):
 def createSpiral(nseg=100, turns=1., phi=30., alpha=70., c=0.):
     X = pf.simple.grid1(nseg+1).scale(turns*2*np.pi/nseg)
     a = pf.tand(phi)
-    b = pf.tand(phi) / ph.at.tand(alpha)
+    b = pf.tand(phi) / ph.pf.tand(alpha)
     zf = lambda x: c * np.exp(b*x)
     rf = lambda x: a * np.exp(b*x)
     Y = X.spiral((1,0,2), rfunc=rf, zfunc=zf, angle_spec=pf.RAD)

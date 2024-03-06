@@ -53,7 +53,7 @@ def run():
     n = 6  # number of generations
 
     # We use the lima module to create six generations of the Koch line
-    F = [Formex(lima("F", {"F": "F*F//F*F"}, i,
+    F = [pf.Formex(lima("F", {"F": "F*F//F*F"}, i,
                       {'F': 'fd();', '*': 'ro(60);', '/': 'ro(-60);'}), i)
           for i in range(n)]
 

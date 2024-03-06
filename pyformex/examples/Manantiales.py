@@ -119,7 +119,7 @@ def do_manant(narcs, radius, ypowr, celev, relev, nmod, mmod):
     pg.draw(wall, color='yellow', bkcolor=black)
 
     # Create a closed surface
-    S = TriSurface(dome+base+wall)
+    S = pf.TriSurface(dome+base+wall)
 
     # Create a reversed cone
 

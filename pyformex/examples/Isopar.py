@@ -119,11 +119,11 @@ def run():
         print('This is the set of nodes in natural coordinates')
         pg.draw(x0, color='blue', nolights=True, marksize=5)
         pg.drawNumbers(x0, color='blue')
-        pg.pg.pause()
+        pg.pause()
         print('This is the set of nodes in cartesian coordinates')
         pg.draw(x1, color='yellow', nolights=True, marksize=10)
         pg.drawNumbers(x1, color='red')
-        pg.pg.pause()
+        pg.pause()
 
     G = F.isopar(eltype.lname, x1.points(), x0.points())
     G.setProp(1)
@@ -131,7 +131,7 @@ def run():
     print('This is the transformed Formex')
     pg.draw(G)
 
-    pg.pg.pause()
+    pg.pause()
     pg.undraw(FA)
     pg.transparent(False)
 

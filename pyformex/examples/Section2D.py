@@ -42,7 +42,7 @@ from pyformex.mydict import CDict
 
 
 def showaxes(C, angle, size, color):
-    H = pf.simple.shape('plus').scale(0.6*size).rot(angle/at.DEG).trl(C)
+    H = pf.simple.shape('plus').scale(0.6*size).rot(angle/pf.DEG).trl(C)
     pg.draw(H, color=color)
 
 

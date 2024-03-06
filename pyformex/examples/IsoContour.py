@@ -44,7 +44,7 @@ def run():
     # Set default image filename
     filename = pf.cfg['datadir'] / 'butterfly.png'
     # Give user a change to change it
-    viewer = widgets.ImageView(filename, maxheight=200)
+    viewer = pg.widgets.ImageView(filename, maxheight=200)
     res = pg.askItems([
         _I('filename', filename, text='Image file', itemtype='filename', filter='img', mode='exist', preview=viewer),
         viewer,

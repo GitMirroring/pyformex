@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Icosahedron
 
 Draws an icosahedron and its projection on a sphere.
@@ -38,15 +37,12 @@ is repeatedly shown while it is shrinking, until it completely
 disappears inside the red sphere. Finally, an intermediate configuration
 is shown.
 """
-
-
 _level = 'normal'
 _topics = ['Mesh', 'Geometry', 'Sphere']
 _techniques = ['subdivide', 'projection', 'animation']
 
-smooth()
-
 def run():
+    pg.smooth()
     pg.clear()
 
     from pyformex.arraytools import golden_ratio as phi

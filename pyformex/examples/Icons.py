@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Icons
 
 Create an icon file from a pyFormex model rendering.
@@ -53,8 +52,8 @@ def icon_wirenone():
     pg.draw(F, color='red')
     pg.smooth()
     pg.zoomAll()
-    zoomIn()
-    zoomIn()
+    pg.zoomIn()
+    pg.zoomIn()
 
 
 def icon_wireborder():
@@ -65,8 +64,8 @@ def icon_wireborder():
     pg.draw(B, color='black', linewidth=2, ontop=True, opak=True, nolight=True)
     pg.smooth()
     pg.zoomAll()
-    zoomIn()
-    zoomIn()
+    pg.zoomIn()
+    pg.zoomIn()
 
 
 def icon_wirefeature():
@@ -76,12 +75,12 @@ def icon_wirefeature():
     pg.draw(F, color='red')
     B = F.toMesh().getBorderMesh(compact=False)
     B1 = pf.Mesh(B.coords, [[4, 5]], eltype=B.eltype)
-    B = Mesh.concatenate([B, B1])
+    B = pf.Mesh.concatenate([B, B1])
     pg.draw(B, color='black', linewidth=2, ontop=True, opak=True, nolight=True)
     pg.smooth()
     pg.zoomAll()
-    zoomIn()
-    zoomIn()
+    pg.zoomIn()
+    pg.zoomIn()
 
 
 def icon_wireall():
@@ -90,8 +89,8 @@ def icon_wireall():
     pg.draw(F, color='red', linewidth=2)
     pg.smoothwire()
     pg.zoomAll()
-    zoomIn()
-    zoomIn()
+    pg.zoomIn()
+    pg.zoomIn()
 
 
 def icon_clock():

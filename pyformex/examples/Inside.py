@@ -28,6 +28,8 @@
 
 This example shows how to find out if points are inside a closed surface.
 """
+import pyformex as pf
+
 _name = 'Inside'
 _level = 'normal'
 _topics = ['surface', 'vtk']
@@ -72,7 +74,7 @@ def create():
 
     # Create surface
     if surface == 'file':
-        S = TriSurface.read(filename).centered()
+        S = pf.TriSurface.read(filename).centered()
     elif surface == 'sphere':
         S = pf.simple.sphere(ndiv=grade)
 
@@ -107,15 +109,15 @@ def testInside(S, P, method, atol, multi):
 
     print("Testing %s points against %s faces" % (P.nelems(), S.nelems()))
 
-    bb = bboxIntersection(S, P)
-    drawBbox(bb, color=np.array(red), linewidth=2)
+    bb = pf.bboxIntersection(S, P)
+    pg.drawBbox(bb, color='red', linewidth=2)
     P = pf.Coords(P).points()
 
     if method == 'vtk' and not pf.utils.Module.has('vtk'):
         warning("You need to install python-vtk!")
         return
 
-    with Timing() as t:
+    with pf.Timing() as t:
         ind = S.inside(P, method=method, tol=atol, multi=multi)
 
     print(f"{method}_inside: {P.shape[0]} points / {S.nelems()} faces:"

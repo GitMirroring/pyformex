@@ -141,13 +141,13 @@ def run():
 
     # Compute the isosurface
     with pg.busyCursor():
-        with Timing() as t:
+        with pf.Timing() as t:
             tri = sf.isosurface(data, level, nproc=4, tet=tet)
         ntri = len(tri)
         print(f"Got {ntri} triangles in {t.mem:.6f} seconds")
         if ntri > 0:
-            S = TriSurface(tri).scale(scale[::-1])
-            pg.draw(S, color='blue', bkcolor=red)
+            S = pf.TriSurface(tri).scale(scale[::-1])
+            pg.draw(S, color='blue', bkcolor='red')
             pf.PF.update({'isosurf': S})
 
 
