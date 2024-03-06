@@ -1898,7 +1898,7 @@ class Coords(np.ndarray):
          [2. 1. 0.]
          [1. 1. 0.]]
         """
-        if at.isInt(n) and at.isFloat(P):
+        if at.isInt(n) and np.isscalar(P):
             p = origin()
             p[n] = P
             P = p

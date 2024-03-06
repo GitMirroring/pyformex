@@ -2287,8 +2287,8 @@ class Mesh(Geometry):
                                   eltype=self.eltype)
 
 
-    def reflect(self, dir=0, pos=0.0, reverse=True, **kargs):
-        """Reflect the coordinates in one of the coordinate directions.
+    def reflect(self, n, P=(0., 0., 0.), reverse=True, **kargs):
+        """Reflect the Mesh with respect to the plane (n,P).
 
         This applies the :meth:`~coords.Coords.reflect` transformation
         on the coords of the Mesh, and then by default does a reversal
@@ -2296,10 +2296,13 @@ class Mesh(Geometry):
 
         Parameters
         ----------
-        dir: int (0,1,2)
-            Global axis direction of the reflection (default 0 or x-axis).
-        pos: float
-            Offset of the mirror plane from origin (default 0.0)
+        n: int (0,1,2) or float :term:`array_like` (3,)
+            The normal direction to the plane on which to project the Coords.
+            If an int, it is a global axis.
+        P: float :term:`array_like` (3,)
+            A point in the projection plane, by default the global origin. As
+            a convenience, if **n** is an int, then P may be a single float
+            to designate the abscis of the point along the global axis **n**.
         reverse: bool,optional
             If True (default), the :meth:`reverse` method is called after
             the reflection to undo the element reversal caused by the
@@ -2310,7 +2313,7 @@ class Mesh(Geometry):
         if reverse is None:
             reverse = True
 
-        M = Geometry.reflect(self, dir=dir, pos=pos)
+        M = Geometry.reflect(self, n, P)
         if reverse:
             # do not reverse inplace, or you'll reverse the input as well!
             M = M.reverse(inplace=False)
