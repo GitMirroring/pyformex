@@ -153,6 +153,8 @@ class Geometry(ABC):
     :meth:`rotate`,
     :meth:`shear`,
     :meth:`reflect`,
+    :meth:`reflectLine`,
+    :meth:`reflectPoint`,
     :meth:`affine`,
     :meth:`toCS`,
     :meth:`fromCS`,
@@ -175,6 +177,7 @@ class Geometry(ABC):
     :meth:`permuteAxes`,
     :meth:`rollAxes`,
     :meth:`projectOnPlane`,
+    :meth:`projectOnLine`,
     :meth:`projectOnSphere`,
     :meth:`projectOnCylinder`,
     :meth:`isopar`,
@@ -599,6 +602,14 @@ class Geometry(ABC):
         pass
 
     @_coords_transform
+    def reflectLine(self, *args, **kargs):
+        pass
+
+    @_coords_transform
+    def reflectPoint(self, *args, **kargs):
+        pass
+
+    @_coords_transform
     def affine(self, *args, **kargs):
         pass
 
@@ -684,6 +695,10 @@ class Geometry(ABC):
 
     @_coords_transform
     def projectOnPlane(self, *args, **kargs):
+        pass
+
+    @_coords_transform
+    def projectOnLine(self, *args, **kargs):
         pass
 
     @_coords_transform

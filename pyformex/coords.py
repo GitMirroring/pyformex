@@ -1906,6 +1906,92 @@ class Coords(np.ndarray):
         return xp + xp - self
 
 
+    def reflectLine(self, n, P=(0., 0., 0.)):
+        """Reflect the Coords with respect to a line.
+
+        Parameters
+        ----------
+        n: int (0,1,2) or float :term:`array_like` (3,)
+            The direction vector of the mirror line.
+            If an int, it is a global axis.
+        P: float :term:`array_like` (3,)
+            A point on the mirror line.
+
+        Returns
+        -------
+        :Coords
+            The coordinates reflected with respect to the line with direction
+            vector **n** and going through point **P**.
+
+        Examples
+        --------
+        >>> X = Coords('12I')
+        >>> print(X)
+        [[1. 0. 0.]
+         [1. 1. 0.]
+         [1. 1. 1.]]
+        >>> print(X.reflectLine(0))
+        [[ 1.  0.  0.]
+         [ 1. -1.  0.]
+         [ 1. -1. -1.]]
+        >>> print(X.reflectLine(1, (0.5, 0., 0.5)))
+        [[0. 0. 1.]
+         [0. 1. 1.]
+         [0. 1. 0.]]
+        >>> print(X.reflectLine((-1.,1.,0.)))
+        [[-0. -1.  0.]
+         [-1. -1.  0.]
+         [-1. -1. -1.]]
+        >>> print(X.reflectLine((-1.,1.,0.), (1.,1.,0.)))
+        [[ 2.  1.  0.]
+         [ 1.  1.  0.]
+         [ 1.  1. -1.]]
+
+        Note: reflectLine is equivalent to rotation over 180 degrees
+        around the line
+
+        >>> print(X.rotate(180., axis=(-1.,1.,0.), around=(1.,1.,0.)))
+        [[ 2.  1.  0.]
+         [ 1.  1.  0.]
+         [ 1.  1. -1.]]
+        """
+        xp = self.projectOnLine(n, P)
+        return xp + xp - self
+
+
+    def reflectPoint(self, P=(0., 0., 0.)):
+        """Reflect the Coords with respect to a point.
+
+        Parameters
+        ----------
+        P: float :term:`array_like` (3,)
+            The mirror point, by default the global origin
+
+        Returns
+        -------
+        :Coords
+            The coordinates reflected with respect to the point P.
+
+        Examples
+        --------
+        >>> X = Coords('01B')
+        >>> print(X)
+        [[0. 0. 0.]
+         [1. 0. 0.]
+         [1. 1. 1.]]
+        >>> print(X.reflectPoint())
+        [[ 0.  0.  0.]
+         [-1.  0.  0.]
+         [-1. -1. -1.]]
+        >>> print(X.reflectPoint((1.,1.,0.)))
+        [[ 2.  2.  0.]
+         [ 1.  2.  0.]
+         [ 1.  1. -1.]]
+        """
+        P = Coords(P)
+        return P + P - self
+
+
     def affine(self, mat, vec=None):
         """Perform a general affine transformation.
 
@@ -3197,7 +3283,7 @@ class Coords(np.ndarray):
     def projectOnPlane(self, n=2, P=(0., 0., 0.)):
         """Project a :class:`Coords` on a plane.
 
-        Creates a parallel projection of the Coords on a plane.
+        Creates an orthogonal projection of the Coords on a plane.
 
         Parameters
         ----------
@@ -3242,6 +3328,57 @@ class Coords(np.ndarray):
             n = at.normalize(Coords(n).reshape(-1, 3))
             d = at.dotpr(n, x-P).reshape(-1, 1)
             x -= d * n
+        return x.reshape(self.shape)
+
+
+    def projectOnLine(self, n=0, P=(0., 0., 0.)):
+        """Project a :class:`Coords` on a line.
+
+        Creates an orthogonal projection of the Coords on a line.
+
+        Parameters
+        ----------
+        n: int (0,1,2) or float :term:`array_like` (3,)
+            A direction vector of the line on which to project the Coords.
+            If an int, it is a global axis.
+        P: float :term:`array_like` (3,)
+            A point on the projection line, by default the global origin.
+
+        Returns
+        -------
+        Coords
+            The points of the Coords projected on the specified line.
+
+        Notes
+        -----
+        For projection on a line parallel to a coordinate axis,
+        it is far more efficient to specify the normal by an axis
+        number rather than by a three component vector.
+
+        This method will also work if any or both of P and n have
+        the same shape as self, or can be reshaped to the same shape.
+        This will project each point on its individual line.
+
+        Examples
+        --------
+        >>> X = Coords(np.arange(6).reshape(2,3))
+        >>> X.projectOnLine(0,P=[2.5,3.5,4.5])
+        Coords([[0. , 3.5, 4.5],
+                [3. , 3.5, 4.5]])
+        >>> X.projectOnLine([1.,1.,0.])
+        Coords([[0.5, 0.5, 0. ],
+                [3.5, 3.5, 0. ]])
+        """
+        x = self.reshape(-1, 3)
+        P = Coords(P).reshape(-1, 3)
+        if at.isInt(n):
+            x = x.copy()
+            o = otherAxes(n)
+            x[:, o] = P[:, o]
+        else:
+            n = at.normalize(Coords(n).reshape(-1, 3))
+            d = at.dotpr(n, x-P).reshape(-1, 1)
+            x = P + d * n
         return x.reshape(self.shape)
 
 
