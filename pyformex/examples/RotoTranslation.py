@@ -136,7 +136,7 @@ def run():
     pg.drawText(T, (20, line), size=20)
     line += 3*line_inc
     H = H.transformCS(CS0, CS)
-    pg.draw(Formex([[CS.points()[3], CS0.points()[3]]]))
+    pg.draw(pf.Formex([[CS.points()[3], CS0.points()[3]]]))
     pg.sleep(3)
 
     T = "And the horse lived happily ever after."

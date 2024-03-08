@@ -227,7 +227,7 @@ class Project(TrackedDict):
       contents: ['a', 'b', 'c', 'd', 'e']
     >>> print(repr(P))
     {'a': 1, 'b': 2, 'c': 3, 'd': [1, 2, 3], 'e': ...}
-    >>> from .utils import TempFile
+    >>> from .filetools import TempFile
     >>> with TempFile() as tmp:
     ...     P.save(filename=tmp.path, quiet=True)
     ...     P.clear()

@@ -49,15 +49,15 @@ def createRoof():
     ncy = ny//m + 1  # and in y-direction
 
 
-    bot = (Formex('l:1').replicm((nx, ny+1)) + pf.Formex('l:2').replicm((nx+1, ny))).scale(dx)
+    bot = (pf.Formex('l:1').replicm((nx, ny+1)) + pf.Formex('l:2').replicm((nx+1, ny))).scale(dx)
     bot.setProp(3)
-    top = (Formex('l:1').replicm((nx+1, ny+2)) + pf.Formex('l:2').replicm((nx+2, ny+1))).scale(dx).translate([-dx/2, -dx/2, ht])
+    top = (pf.Formex('l:1').replicm((nx+1, ny+2)) + pf.Formex('l:2').replicm((nx+2, ny+1))).scale(dx).translate([-dx/2, -dx/2, ht])
     top.setProp(0)
     T0 = pf.Formex(4*[[[0, 0, 0]]])  # 4 times the corner of the bottom deck
     T4 = top.select([0, 1, nx+1, nx+2])  # 4 nodes of corner module of top deck
     dia = pf.formex.connect([T0, T4]).replicm((nx+1, ny+1), (dx, dx))
     dia.setProp(1)
-    col = (Formex([[[0, 0, -colht], [0, 0, 0]]]).replicm((ncx, 2), (m, ny)) + pf.Formex([[[0, m, -colht], [0, m, 0]]]).replicm((2, ncy-2), (nx, m))).scale([dx, dx, 1])
+    col = (pf.Formex([[[0, 0, -colht], [0, 0, 0]]]).replicm((ncx, 2), (m, ny)) + pf.Formex([[[0, m, -colht], [0, m, 0]]]).replicm((2, ncy-2), (nx, m))).scale([dx, dx, 1])
     col.setProp(2)
 
     roof = top+bot+dia+col
@@ -75,13 +75,13 @@ def run():
     F = roof.rotate(-90, 0)  # put the structure upright
     pg.draw(F)
 
-    createView('myview1', (30., 0., 0.), True)
+    pg.createView('myview1', (30., 0., 0.), True)
     pg.view('myview1', True)
 
 
     pg.setDrawOptions({'bbox': 'last'})
     for i in range(19):
-        createView('myview2', (i*10., 20., 0.), True)
+        pg.createView('myview2', (i*10., 20., 0.), True)
         pg.view('myview2', True)
         pg.delay(0.1)
 
@@ -102,7 +102,7 @@ def run():
         pg.draw(B, color='slategrey')
         # Fly at reasonable height
         bb[0, 1] = bb[1, 1] = 170.
-        ends = pf.Formex([[bb[0]]]).interpolate(Formex([[bb[1]]]), [-0.5, 0.6])
+        ends = pf.Formex([[bb[0]]]).interpolate(pf.Formex([[bb[1]]]), [-0.5, 0.6])
         path = pf.Formex(ends.coords.reshape(-1, 2, 3)).subdivide(nsteps)
         pg.linewidth(2)
         pg.draw(path)

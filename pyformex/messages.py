@@ -32,7 +32,7 @@
 _message_replace = []
 
 _messages = {
-    'camera_save': "The old format of saving the camera/canvas is deprecated. Use the menus or gui.draw.saveCamera and gui.draw.saveCanvas to save the camera/canvas in the new PZF format. The old format can still be loaded with gui.draw.loadCamera or gui.draw.loadCanvas, but it is recommended to immediately save it again in the new format.",
+    'camera_save': "The old format of saving the camera/canvas is deprecated. Use the menus or gui.guiscript.saveCamera and gui.guiscript.saveCanvas to save the camera/canvas in the new PZF format. The old format can still be loaded with gui.guiscript.loadCamera or gui.guiscript.loadCanvas, but it is recommended to immediately save it again in the new format.",
     'depr_asknewfilename': "The use of askNewFilename is deprecated. Use askFilename instead. It allows picking existing files as well as creating new files.",
     'depr_bezierspline_deriv': "The 'deriv' parameter of BezierSpline is deprecated. Use 'tangents' instead",
     'depr_cardinalspline': "CardinalSpline is deprecated. Use BezierSpline with ``curl=(1.-tension)/3.``",

@@ -72,7 +72,7 @@ def run():
             return
 
         if len(fn) == 1:
-            files = pf.Path(utils.NameSequence(fn[0])).glob()
+            files = pf.Path(pf.NameSequence(fn[0])).glob()
         else:
             files = fn
 

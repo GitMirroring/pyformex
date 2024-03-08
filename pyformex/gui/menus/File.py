@@ -641,7 +641,7 @@ def recordSession():
     """Record the current pyFormex session"""
     if pf.debugon(pf.DEBUG.IMAGE):
         print(f"RECORDING with {pf.options.dri=}")
-    pf.utils.External.require('ffmpeg')
+    pf.External.require('ffmpeg')
     dia = dialogs.RecordSessionDialog(pf.cfg['workdir'])
     res = dia.getResults()
     if res:

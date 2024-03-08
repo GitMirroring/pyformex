@@ -70,6 +70,7 @@ def banner():
     """Return the program banner"""
     return f"{pf.fullVersion()}  (C) Benedict Verhegghe\n" + _license_
 
+
 messages = []
 
 # Fatal errors
@@ -241,6 +242,7 @@ def detect_installtype():
         if os.getuid() != 0 and (pyformexdir / 'doc').is_writable_dir():
             installtype = 'U'
     return pyformexdir, installtype
+
 
 pyformexdir, _installtype = detect_installtype()
 if messages:

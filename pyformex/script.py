@@ -108,8 +108,10 @@ def warning(message):
         exit()
 
 
+# TODO: replace this with a real warn function
 # Error printing in nongui mode
 def _print_err(*args, **kargs):
+    kargs.pop('uplevel')
     kargs.setdefault('file', sys.stderr)
     pf.print(*args, color='red', **kargs)
 
@@ -138,7 +140,7 @@ def busy(state=True):
         _busy(state)
 
 
-def scriptGlobals():
+def Globals():
     g = {
         'np': np,
         'pf': pf,
@@ -152,6 +154,7 @@ def scriptGlobals():
             '_T': pg._T,
         })
     return g
+
 
 ########################### PLAYING SCRIPTS ##############################
 
@@ -199,7 +202,7 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
     exitrequested = False
 
     # Get the globals
-    g = scriptGlobals()
+    g = Globals()
     g.update({
         '__name__': '__draw__' if pf.GUI else '__script__',
         '__file__': filename,
@@ -404,8 +407,8 @@ def run_app(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
         pf.GUI.startRun()
         pf.GUI.apphistory.add(appname)
     pf.print(f"Running application '{appname}' from {app.__file__}",
-        color='darkgreen')
-    g = scriptGlobals()
+             color='darkgreen')
+    g = Globals()
     app.__dict__.update(g)
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Passing arguments: {argv}")
@@ -569,7 +572,7 @@ def raiseExit():
     if pf.GUI:
         pf.GUI.drawlock.release()
     # raise SystemExit("Exit requested from script")
-    #raise ScriptExit("Exit requested from script")
+    # raise ScriptExit("Exit requested from script")
 
 
 def enableBreak(mode=True):

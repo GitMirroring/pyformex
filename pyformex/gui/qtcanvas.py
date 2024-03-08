@@ -1189,10 +1189,10 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
 
     def add_point(self):
-        from pyformex.gui import draw as gs
+        from . import guicore as pg
         self.drawing = self.drawing.append(self.drawn)
         self.removeHighlight()
-        gs.draw(self.drawing, highlight=True, color=0, marksize=10,
+        pg.draw(self.drawing, highlight=True, color=0, marksize=10,
                 ontop=True)
 
     def on_mouse_move(self):

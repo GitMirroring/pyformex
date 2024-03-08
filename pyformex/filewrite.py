@@ -106,7 +106,7 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
         nobj = len(obj)
 
     elif ftype == 'pyf':
-        Project(filename, data=obj).save()
+        pf.Project(filename, data=obj).save()
         nobj = len(obj)
 
     elif ftype == 'pgf':
@@ -116,18 +116,18 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
         nobj = writePGF(filename, obj, sep=sep, shortlines=shortlines)
 
     elif ftype in ('obj', 'off', 'ply'):
-        for name in obj: # There is only one and it's a Mesh or Polygons
+        for name in obj:  # There is only one and it's a Mesh or Polygons
             M = obj[name]
-            if not isinstance(M, (Mesh, Polygons)):
+            if not isinstance(M, (pf.Mesh, pf.Polygons)):
                 raise ValueError(
                     f"Can only export Mesh or Polygon type to {ftype.upper()}")
-            writer = getattr(filewrite, 'write'+ftype.upper())
+            writer = globals()['write'+ftype.upper()]
             writer(filename, M, name=name)
             nobj += 1
             break
 
     elif ftype in ('neu'):
-        for name in obj: # There is only one and it's a Mesh
+        for name in obj:  # There is only one and it's a Mesh
             M = obj[name]
             writeNEU(filename, M)
             nobj += 1
@@ -146,14 +146,14 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
             nobj += 1
 
     elif ftype in ('gts', 'neu', 'smesh', 'vtp', 'vtk'):
-        for name in obj: # There is only one and it's a TriSurface
+        for name in obj:  # There is only one and it's a TriSurface
             S = obj[name]
             S.write(filename, ftype)
             nobj += 1
 
     elif ftype == 'inp':
         from .plugins import fe_abq
-        for name in obj: # There is only one and it's a Mesh
+        for name in obj:  # There is only one and it's a Mesh
             M = obj[name]
             fe_abq.exportMesh(filename, M, eltype=kargs['eltype'])
             nobj += 1

@@ -86,7 +86,7 @@ class HttpServer:
 
     def __init__(self, path, port=None):
         """Initialize the HttpServer"""
-        path = Path(path)
+        path = pf.Path(path)
         if not path.is_dir():
             raise ValueError("path should be a directory")
         os.chdir(path)
@@ -188,7 +188,7 @@ def showHtml(path):
         The path of the file to be displayed. This should normally be a
         file with suffix ``.html``.
     """
-    path = Path(path)
+    path = pf.Path(path)
     if path.is_dir():
         name = ''
     else:

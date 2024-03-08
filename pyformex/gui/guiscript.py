@@ -47,10 +47,11 @@ from ..opengl import actors
 from ..opengl import decors
 from ..opengl import camera
 
-from .widgets import _I, _T, _G, _C, Dialog
-
 utils = pf.utils
+at = pf.arraytools
 Attributes = pf.attributes.Attributes
+_I = widgets._I
+Dialog = widgets.Dialog
 
 
 #################### Interacting with the user ###############################
@@ -587,7 +588,7 @@ def checkWorkdir():
     Returns True if the current workdir is writable.
     """
     try:
-        _ = utils.TempFile(dir='.')
+        _ = pf.TempFile(dir='.')
     except (FileNotFoundError, PermissionError):
         pf.warning(
             f"Your current working directory {pf.cfg['workdir']} does not exist "
@@ -595,7 +596,7 @@ def checkWorkdir():
             f"existing path where you have write permission.")
         askDirname()   # this also changes the current workdir
         try:
-            _ = utils.TempFile(dir='.')
+            _ = pf.TempFile(dir='.')
         except (FileNotFoundError, PermissionError):
             return False
     return True
@@ -1456,7 +1457,7 @@ def draw(F, clear=None, **kargs):    # noqa: C901
     The first are the drawing options, which modify the way the draw
     function operates. If not specified, or a value None is specified,
     they are filled in from the current viewport drawing options, which
-    can be changed using the :func:`~gui.draw.setDrawOptions` function.
+    can be changed using the :func:`setDrawOptions` function.
     The initial defaults are: clear=False, view='last', bbox='auto',
     shrink=False, shrinkfactor=0.8, wait=True, silent=True, single=False.
 

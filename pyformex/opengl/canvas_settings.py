@@ -378,7 +378,7 @@ class CanvasSettings(Dict):
                     print(f"Error in setting {k} with func {func}")
                     raise
 
-    __str__ = utils.formatDict
+    __str__ = pf.formatDict
 
 
     @staticmethod

@@ -33,9 +33,6 @@ from time import strftime, gmtime
 import numpy as np
 
 import pyformex as pf
-from pyformex import utils
-from pyformex import arraytools as at
-from pyformex.path import Path
 
 # Gambit starts counting at 1 for elements and nodes
 # this defines the offset for nodes (nofs), elements (eofs) and faces (fofs)
@@ -213,7 +210,7 @@ def writeNEU(filename, M, bcsets={}, heading=None):
     Examples
     --------
     >>> from pyformex.mesh import Mesh
-    >>> f = Path('test_filewrite.neu')
+    >>> f = pf.Path('test_filewrite.neu')
     >>> M = Mesh(eltype='quad4')
     >>> writeNEU(f, M)
     >>> print(f.read_text())
@@ -243,7 +240,7 @@ def writeNEU(filename, M, bcsets={}, heading=None):
 
     >>> f.remove()
     """
-    filename = Path(filename)
+    filename = pf.Path(filename)
     if pf.verbosity(1):
         print(f"Write NEU file {filename.absolute()}")
     if heading is None:
@@ -260,7 +257,7 @@ def writeNEU(filename, M, bcsets={}, heading=None):
     if nplex != M.nplex():
         raise pf.ImplementationError("Non-matching plexitude!")
     if elname in neu_pyf_order:
-        order = at.inverseUniqueIndex(neu_pyf_order[elname])
+        order = pf.at.inverseUniqueIndex(neu_pyf_order[elname])
         elems = M.elems[:, order]
     else:
         elems = M.elems
@@ -268,14 +265,14 @@ def writeNEU(filename, M, bcsets={}, heading=None):
         groups = {0: np.arange(nelems)}
     else:
         groups = M.propDict()
-    with utils.File(filename, 'w') as fil:
+    with pf.File(filename, 'w') as fil:
         writeHeading(fil, ncoords, nelems, len(groups), len(bcsets), heading)
         writeNodes(fil, M.coords)
         writeElems(fil, elems, eltyp, nplex)
         writeGroups(fil, groups)
         if bcsets:
             try:
-                order = np.array(pyf_neu_faces[elname], dtype=at.Int)
+                order = np.array(pyf_neu_faces[elname], dtype=pf.Int)
             except KeyError:
                 order = None
             writeBCsets(fil, bcsets, eltyp, order)

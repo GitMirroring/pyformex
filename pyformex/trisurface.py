@@ -474,7 +474,7 @@ class TriSurface(Mesh):
         Examples
         --------
         >>> S = Mesh(eltype='quad4').convert('tri3-u').toSurface()
-        >>> with utils.TempDir() as dir:
+        >>> with pf.TempDir() as dir:
         ...     fn = dir / 'test.off'
         ...     S.write(fn, name='Square')
         ...     print(fn.read_text())
@@ -2624,7 +2624,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         See :meth:`fixNormals`.
         """
         from . import fileread
-        with utils.TempDir() as tmpdir:
+        with pf.TempDir() as tmpdir:
             tmp = tmpdir / 'surface.stl'
             tmp1 = tmpdir / 'surface.off'
             if pf.verbosity(2):
@@ -2680,7 +2680,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
             is False).
 
         """
-        with utils.TempDir() as tmpdir:
+        with pf.TempDir() as tmpdir:
             tmp = tmpdir / 'surface.gts'
             self.write(tmp, 'gts')
             P = utils.system("gtscheck -v", stdin=tmp)
@@ -2721,7 +2721,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         This method creates a series of files with given base name,
         each file contains a single connected manifold.
         """
-        with utils.TempDir() as tmpdir:
+        with pf.TempDir() as tmpdir:
             tmp = tmpdir / 'surface.gts'
             print(f"Writing surface to file {tmp}")
             self.write(tmp, 'gts')
@@ -2799,7 +2799,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
             cmd += " -L"
         if verbose:
             cmd += " -v"
-        with utils.TempDir() as tmpdir:
+        with pf.TempDir() as tmpdir:
             tmp = tmpdir / "surface.gts"
             tmp1 = tmpdir / "surface1.gts"
             print(f"Writing temp file {tmp}")
@@ -2852,7 +2852,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         #     cmd += " -L"
         if verbose:
             cmd += " -v"
-        with utils.TempDir() as tmpdir:
+        with pf.TempDir() as tmpdir:
             tmp = tmpdir / "surface.gts"
             tmp1 = tmpdir / "surface1.gts"
             print(f"Writing temp file {tmp}")
@@ -2890,7 +2890,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         cmd += f" {lamb} {niter}"
         if verbose:
             cmd += " -v"
-        with utils.TempDir() as tmpdir:
+        with pf.TempDir() as tmpdir:
             tmp = tmpdir / "surface.gts"
             tmp1 = tmpdir / "surface1.gts"
             print(f"Writing temp file {tmp}")
@@ -3286,7 +3286,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         """
         from pyformex.plugins import tetgen
         if filename is None:
-            tmpdir = utils.TempDir()
+            tmpdir = pf.TempDir()
             fn = Path(tmpdir.name) / 'surface.off'
         else:
             filename = Path(filename)
@@ -3560,7 +3560,7 @@ def instant_meshes(infile, outfile=None, **kargs):
     # This is currently not useful
     # knn: int
     #    Point cloud mode: number of adjacent points to consider.
-    utils.External.require('instant-meshes')
+    pf.External.require('instant-meshes')
     infile = Path(infile)
     if outfile:
         outfile = Path(outfile)
@@ -3625,12 +3625,12 @@ def remesh_instant(S, *, infile=None, outfile=None, nplex=None, **kargs):
     As a side effect, if file names were specified, the .obj files
     with the original TriSurface and remeshed surface remain available.
     """
-    utils.External.require('instant-meshes')
+    pf.External.require('instant-meshes')
     from pyformex.core import readGeometry
     if infile:
         infile = Path(infile)
     else:
-        fil = utils.TempFile(prefix='pyformex-', suffix='.obj')
+        fil = pf.TempFile(prefix='pyformex-', suffix='.obj')
         infile = fil.path
     S.write(infile)
     if outfile:
@@ -3639,7 +3639,7 @@ def remesh_instant(S, *, infile=None, outfile=None, nplex=None, **kargs):
         if infile:
             outfile = infile.with_suffix('_remesh.obj')
         else:
-            fil2 = utils.TempFile(prefix='pyformex-', suffix='.obj')
+            fil2 = pf.TempFile(prefix='pyformex-', suffix='.obj')
             outfile = fil2.path
     # Currently force dominant=False
     if nplex == 3:

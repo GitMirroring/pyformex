@@ -33,6 +33,7 @@ _level = 'normal'
 _topics = ['save']
 _techniques = ['PzfFile', 'field']
 
+import pyformex as pf
 from pyformex.simple import cylinder
 from pyformex.mesh import rectangleWithHole
 from pyformex.examples.Spirals import createSpiral
@@ -46,7 +47,7 @@ def run():
     M = rectangleWithHole(10, 10, 3, 6, 3)
     M += M.reflect(0)
     M += M.reflect(1)
-    T = TriSurface.read(pf.cfg['datadir'] / 'man.off')
+    T = pf.TriSurface.read(pf.cfg['datadir'] / 'man.off')
     T = T.scale(4).align('00-', [0., 0., 0.])
     PL = createSpiral(nseg=100, turns=1.8, phi=30., alpha=70., c=0.8)
     PL.attrib(linewidth=3)
@@ -64,7 +65,7 @@ def run():
     X = pf.Coords('263374').scale(5).rotate(-90., 0).trl([10., 10., 10.])
     X[-1].y -= 5
     C = pf.BezierSpline(X, degree=3, closed=True)
-    C.attrib(linewidth=2, color=pyformex_pink)
+    C.attrib(linewidth=2, color='pyformex_pink')
     pg.draw([F, M, T, PL, C, X])
     CS = pf.CoordSys()
     pg.drawAxes(CS, size=0.5, psize=0.0)
@@ -87,16 +88,16 @@ When you hit the PLAY button, we will ask you for a .pzf filename to save the
 model to.
 """)
 
-    if checkWorkdir():
+    if pg.checkWorkdir():
         indir = pf.cfg['workdir']
     else:
-        tmpdir = pf.utils.TempDir()
+        tmpdir = pf.pf.TempDir()
         indir = tmpdir.path
     fn = pg.askFilename(indir / 'saveload_1.pzf', 'pzf')
     if not fn:
         return
 
-    pzf = PzfFile(fn)
+    pzf = pf.PzfFile(fn)
     pzf.save(F=F, M=M, T=T, spiral=PL, CS=CS, curve=C, X=X, _canvas=True)
     pg.clear()
     F = M = T = PL = CS = C = X = None

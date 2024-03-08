@@ -102,7 +102,7 @@ class Database(dict):
         }
     }
     >>> print(type(db1['john']))
-    <class 'pyformex.database.Record'>
+    <class 'pyformex.plugins.database.Record'>
 
     """
     format = 'pyfdb 1.0'

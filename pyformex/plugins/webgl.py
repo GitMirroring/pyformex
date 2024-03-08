@@ -39,7 +39,6 @@ import numpy as np
 
 import pyformex as pf
 from pyformex import utils
-from pyformex import Path
 from pyformex.olist import List, intersection
 from pyformex.mydict import Dict
 from pyformex.arraytools import checkFloat, checkArray, checkInt
@@ -200,7 +199,7 @@ class WebGL:
                     scripts.append(pf.cfg['webgl/guiscript'])
         self.scripts = scripts
         print("WebGL scripts: %s" % self.scripts)
-        self.name = Path(name)
+        self.name = pf.Path(name)
         if title is None:
             title = 'WebGL model %s, created by pyFormex' % name
         if description is None:
@@ -691,7 +690,7 @@ def createWebglHtml(name, scripts=[], bgcolor='white', body='',
 </html>
 """ % (pf.Color(bgcolor).web, body)
 
-    htmlfile = Path(name)
+    htmlfile = pf.Path(name)
     htmlfile.write_text(s)
     return htmlfile.resolve()
 
@@ -712,12 +711,12 @@ def surface2webgl(S, name, caption=None):
 
 def createMultiWebGL():
     """Creates a multimodel WebGL from single WebGL models"""
-    from pyformex.gui.draw import askFilename, ack, showHtml
-    models = askFilename(filter=['html', 'js'], mode='multi')
+    pg = pf.gui.guicore
+    models = pg.askFilename(filter=['html', 'js'], mode='multi')
     if not models:
         return
-    combined = askFilename(filter=['html', 'js'],
-                           caption="Enter name of the combined model")
+    combined = pg.askFilename(filter=['html', 'js'],
+                              caption="Enter name of the combined model")
     if not combined:
         return
 
@@ -729,7 +728,7 @@ def createMultiWebGL():
     window.onload = function() {
     show%s()
     }
-    """ % (pf.fullVersion(), utils.projectName(models[0])), file=fout)
+    """ % (pf.fullVersion(), pf.utils.projectName(models[0])), file=fout)
 
         body = createdBy()
         body += "<div style='position:absolute;top:150px;left:10px;'>"
@@ -773,7 +772,7 @@ def createMultiWebGL():
         body=body
     )
 
-    if ack("Show the scene in your browser?"):
-        showHtml(fn)
+    if pg.ack("Show the scene in your browser?"):
+        pg.showHtml(fn)
 
 # End

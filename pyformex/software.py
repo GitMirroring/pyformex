@@ -36,7 +36,7 @@ import re
 import operator
 
 import pyformex as pf
-from pyformex import process
+
 
 # We have included this source here because distutils will be removed
 # from Python, the replacement setuptools.distutils does not contain
@@ -700,7 +700,7 @@ class External(Software):
         """
         if pf.debugon(pf.DEBUG.DETECT):
             print(f"Check {self.name}\n{self.command}")
-        P = process.run(self.command)
+        P = pf.process.run(self.command)
         if pf.debugon(pf.DEBUG.DETECT):
             print(f"returncode: {P.returncode}\n"
                   f"stdout:\n{P.stdout}\nstderr:\n{P.stderr}")
@@ -742,8 +742,7 @@ External('zip', 'zip -h', r'.*\nZip (\S+)')
 
 def listLibraries():
     """Return a list with the acceleration libraries"""
-    from pyformex import lib
-    return [m.__name__ for m in lib.accelerated]
+    return [m.__name__ for m in pf.lib.accelerated]
 
 
 def listShaders():
@@ -836,10 +835,10 @@ def reportSoftware(soft='probe', header=None, sort=False):
         the already detected software or 'probe' to probe all registered
         software.
     """
-    from pyformex import utils
-    from .color import ansi
+    import utils
+    import color
     notprobed = '-- Not probed --'
-    notfound = ansi.fg(255,0,0) + '** Not found **' + ansi.reset_all
+    notfound = color.ansi.fg(255, 0, 0) + '** Not found **' + color.ansi.reset_all
 
     def format_dict(d, sort):
         keys = sorted(d.keys()) if sort else d
@@ -1038,7 +1037,7 @@ def readSoftware(fn):
 #### execute as pyFormex script for testing ########
 
 if __name__ in ["__draw__", "__script__"]:
-
+    pg = pf.gui.guicore
     Required = {
         'System': {
             'pyFormex_installtype': 'R',
@@ -1053,8 +1052,7 @@ if __name__ in ["__draw__", "__script__"]:
             'admesh': '>= 0.95',
         },
     }
-
-    with busyCursor():
+    with pg.busyCursor():
         soft = detectedSoftware()
         print((reportSoftware(header="Detected Software")))
         print('\n ')

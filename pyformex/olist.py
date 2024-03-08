@@ -219,7 +219,7 @@ class List(list):
 
     def __radd__(self, other, /):
         """Implements list + List"""
-        return List(other) +  self
+        return List(other) + self
 
     def __iadd__(self, other, /):
         """Implements List += List/list"""

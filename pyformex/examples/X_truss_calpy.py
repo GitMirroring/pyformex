@@ -46,7 +46,7 @@ from calpy.truss3d import *
 
 
 def run():
-    # if not checkWorkdir():
+    # if not pg.checkWorkdir():
     #     error("No writable path: I can not execute the simulation.\nCopy the script to a writable path and try running from there.")
     #     return
 
@@ -131,11 +131,11 @@ def run():
 
     # Running calpy analysis
     print("Performing analysis: this may take some time")
-    if checkWorkdir():
+    if pg.checkWorkdir():
         wrkdir = pf.cfg['workdir']
         print(f"Using workdir {wrkdir}")
     else:
-        tmpdir = pf.utils.TempDir()
+        tmpdir = pf.pf.TempDir()
         wrkdir = tmpdir.path
         print(f"Created tempdir {wrkdir}")
     # USe a filename with same name as script
@@ -182,7 +182,7 @@ def run():
     pg.linewidth(3)
     pg.drawText('Normal force in the truss members', (400, 100), size=12)
     CLA = ColorLegend(CS, 256, 10, 20, 30, 200)
-    decorate(CLA)
+    pg.decorate(CLA)
 
     # and a deformed plot
     dscale = 10000.
@@ -199,7 +199,7 @@ def run():
     pg.drawText('Deformed geometry (scale %.2f)' % dscale, (400, 130), size=12)
 
     if pg.ack("Show the output file?"):
-        showFile(outfile)
+        pg.showFile(outfile)
 
 
 if __name__ == '__draw__':

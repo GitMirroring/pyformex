@@ -52,11 +52,11 @@ from pyformex.opengl.decors import Grid
 
 draw_modes = ('point', 'polyline', 'curve', 'nurbs', 'circle')
 autoname = {
-    'point': utils.autoName('coords'),
-    'polyline': utils.autoName('polyline'),
-    'curve': utils.autoName('bezierspline'),
-    'nurbs': utils.autoName('nurbscurve'),
-    'circle': utils.autoName('circle'),
+    'point': pf.autoName('coords'),
+    'polyline': pf.autoName('polyline'),
+    'curve': pf.autoName('bezierspline'),
+    'nurbs': pf.autoName('nurbscurve'),
+    'circle': pf.autoName('circle'),
 }
 obj_params = {}
 

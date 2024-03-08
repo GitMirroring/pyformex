@@ -47,7 +47,7 @@ def astInputNames(job):
     The jobname is the basename without the suffix and the directory part.
     The filename is the abspath of the job with extension.
     """
-    job = Path(job)
+    job = pf.Path(job)
     suffix = job.suffix
     if suffix not in ['.mail', '.comm']:
         raise ValueError("Suffix should be .mail or .comm")

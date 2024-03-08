@@ -35,8 +35,8 @@ _techniques = ['voxelize', 'image']
 _name = 'Voxelize'
 _data = _name + '_data'
 
+import pyformex as pf
 from pyformex.plugins.imagearray import saveGreyImage, array2image
-from pyformex import simple
 
 filename = pf.cfg['datadir'] / 'horse.off'
 
@@ -46,14 +46,14 @@ def createSurface(surface, filename, grade, **kargs):
 
     """
     if surface == 'file':
-        S = TriSurface.read(filename).centered()
+        S = pf.TriSurface.read(filename).centered()
     elif surface == 'sphere':
         S = pf.simple.sphere(ndiv=grade)
 
     pg.draw(S)
 
     if not S.isClosedManifold():
-        warning("This is not a closed manifold surface. Try another.")
+        pf.warning("This is not a closed manifold surface. Try another.")
         return None
     return S
 
@@ -87,11 +87,11 @@ def saveGreyImage(a, f, flip=True):
 
 def saveScan(scandata, surface, filename, showimages=False, **kargs):
     """Save the scandata for the surface"""
-    dirname = askDirname(caption="Directory where to store the images")
+    dirname = pg.askDirname(caption="Directory where to store the images")
     if not dirname:
         return
     pf.chdir(dirname)
-    if not checkWorkdir():
+    if not pg.checkWorkdir():
         print("Could not open directory for writing. I have to stop here")
         return
 
@@ -99,7 +99,7 @@ def saveScan(scandata, surface, filename, showimages=False, **kargs):
         name = 'sphere'
     else:
         name = pf.utils.projectName(filename)
-    fs = pf.utils.NameSequence(name, '.png')
+    fs = pf.NameSequence(name, '.png')
 
     if showimages:
         pg.clear()

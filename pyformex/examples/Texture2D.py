@@ -69,7 +69,7 @@ Limitations
 Currently there can only be one texture in a scene.
 
 """
-
+import pyformex as pf
 
 _level = 'beginner'
 _topics = ['color']
@@ -91,21 +91,22 @@ def run():
     pg.clear()
     pg.flat()
 
-    imagefile = askImageFile(imagefile)
+    imagefile = pg.askImageFile(imagefile)
     if not imagefile:
         return
 
-    image = image2array(imagefile, 'RGBA')
+    image = image2array(imagefile, 'RGBA', flip=False)
     if image is None:
         return
 
     image = np.flipud(image)
 
-    palette = pf.canvas.settings.colormap
+    palette = pf.canvas.settings.colormap[:8]
     ncolors = len(palette)
     F = pf.Formex('4:0123').replicm((ncolors, 1)).setProp(np.arange(ncolors)).toMesh()
-    G = [F.trl(1, (1+i)*F.sizes()[1]) for i in range(4)]
-    for i in range(4):
+    ntexmodes = 4
+    G = [F.trl(1, (1+i)*F.sizes()[1]) for i in range(ntexmodes)]
+    for i in range(ntexmodes):
         G[i].attrib(name='G%s'%i, texture=image, texmode=i, alpha=0.5)
     drawNames(G)
     pg.draw([F, G])

@@ -2973,8 +2973,9 @@ class PolyLine(BezierSpline):
         T = at.normalize(T)
         B = at.normalize(B)
 
-        if self.closed and compensate:
-            from pyformex.gui.draw import drawVectors
+        if self.closed and compensate and pf.GUI:
+            # TODO: This is development code!!
+            pg = pf.gui.guicore
             print(len(T))
             print(T[0], B[0])
             print(T[-1], B[-1])
@@ -2985,9 +2986,9 @@ class PolyLine(BezierSpline):
                 T0 = T[-1]
             B0 = np.cross(T0, np.cross(B[-1], T0))
             N0 = np.cross(B0, T0)
-            drawVectors(P0, T0, size=2., nolight=True, color='magenta')
-            drawVectors(P0, N0, size=2., nolight=True, color='yellow')
-            drawVectors(P0, B0, size=2., nolight=True, color='cyan')
+            pg.drawVectors(P0, T0, size=2., nolight=True, color='magenta')
+            pg.drawVectors(P0, N0, size=2., nolight=True, color='yellow')
+            pg.drawVectors(P0, B0, size=2., nolight=True, color='cyan')
             print("DIFF", B[0], B0)
             if at.length(np.cross(B[0], B0)) < 1.e-5:
                 print("NO NEED FOR COMPENSATION")

@@ -52,19 +52,19 @@ def run():
     #Creating the model
     ###################
 
-    top = (Formex('l:1').replicm((nx-1, ny)) + pf.Formex('l:2').replicm((nx, ny-1))).scale(dx)
+    top = (pf.Formex('l:1').replicm((nx-1, ny)) + pf.Formex('l:2').replicm((nx, ny-1))).scale(dx)
     top.setProp(3)
-    bottom = (Formex('l:1').replicm((nx, ny+1)) + pf.Formex('l:2').replicm((nx+1, ny))).scale(dx).translate([-dx/2, -dx/2, -ht])
+    bottom = (pf.Formex('l:1').replicm((nx, ny+1)) + pf.Formex('l:2').replicm((nx+1, ny))).scale(dx).translate([-dx/2, -dx/2, -ht])
     bottom.setProp(0)
     T0 = pf.Formex(4*[[[0, 0, 0]]]) 	   # 4 times the corner of the top deck
     T4 = bottom.select([0, 1, nx, nx+1])  # 4 nodes of corner module of bottom deck
-    dia = pf.formex.connect([T0, T4]).replicm((nx, ny), (dx, dx))
+    dia = pf.connect([T0, T4]).replicm((nx, ny), (dx, dx))
     dia.setProp(1)
 
     F = (top+bottom+dia)
 
     # Show upright
-    createView('myview1', (0., -90., 0.))
+    pg.createView('myview1', (0., -90., 0.))
     pg.clear()
     pg.linewidth(1)
     pg.draw(F, view='myview1')
@@ -146,7 +146,7 @@ def run():
         )
     model = FEModel(M)
 
-    if not checkWorkdir():
+    if not pg.checkWorkdir():
         return
 
     AbqData(model, P, [step], eprop=F.prop).write('SpaceTruss')

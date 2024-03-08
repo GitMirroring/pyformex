@@ -1,4 +1,4 @@
-# flake8: noqa
+#
 ##
 ##  SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
@@ -33,7 +33,10 @@ PhD research by Gianluca De Santis at bioMMeda (Ghent University).
 """
 
 import pyformex as pf
+import pyformex.gui.guicore as pg
+
 from pyformex import olist
+from pyformex.formex import Formex
 
 from pyformex.plugins import (
     bifmesh as vsm,
@@ -43,10 +46,8 @@ from pyformex.plugins import (
     )
 from pyformex.gui import menu
 
-from pyformex.gui.draw import *
 from pyformex.plugins.fe import FEModel
 from pyformex.trisurface import fillBorder
-from pyformex.curve import *
 
 # keys for global data
 
@@ -55,7 +56,9 @@ _slice_data_name = _name_ + '_slice_data'
 _draw_options_name = _name_ + '_draw_options'
 
 _surface = None
-named = pf.PF.named
+
+def named(key):
+    return pf.PF[key]
 
 
 ##################### Functions ####################################
@@ -72,7 +75,7 @@ def positionGeometry():
 
 
 def inputCentralPoint():
-    clear()
+    pg.clear()
     view('front')
     smooth()
     #transparent()
@@ -152,7 +155,7 @@ def cutPart(M, x0, x1):
 
     meshlist = [meshToPolyLine2(m) for m in meshlist]
     #meshlist = [ p.cutWithPlane(x0,x1-x0,side='+') for p in meshlist ]
-    draw(meshlist, flat=True, alpha=1, linewidth=3)
+    pg.draw(meshlist, flat=True, alpha=1, linewidth=3)
 
 
     # print erf
@@ -246,15 +249,15 @@ def slicer(S, s0, s1, cutat=-1, visual=False):
     sections = [S.intersectionWithPlane(p0, n0) for p0, n0 in zip(s0, ncut)]
 
     if visual:
-        clear()
-        draw(sections, color='magenta')
+        pg.clear()
+        pg.draw(sections, color='magenta')
 
 
     sections = [getPart(s, x0, x1, cutat=cutat) for s, x0, x1 in zip(sections, s0, s1)]
 
     if visual:
-        clear()
-        draw(sections, color='cyan')
+        pg.clear()
+        pg.draw(sections, color='cyan')
 
     # Orient all PolyLines so that first points is at max. z-value
     for i, s in enumerate(sections):
@@ -285,12 +288,12 @@ def sliceBranch(S, cp, s0, s1, cl, nslices):
 
     h0 = slicer(S, s0, cl, cutat=-1, visual=visual)
     if visual:
-        clear()
-        draw(h0, color='black')
+        pg.clear()
+        pg.draw(h0, color='black')
     h1 = slicer(S, cl, s1, cutat=-1, visual=visual)
 #    if visual:
-#        draw(h0,color='red')
-#        draw(h1,color='blue')
+#        pg.draw(h0,color='red')
+#        pg.draw(h1,color='blue')
     return [h0, h1]
 
 
@@ -330,7 +333,7 @@ def sliceIt():
 
         pf.PF.update({'cross_sections': olist.flatten(h)})
         pf.PF.update({'cross_sections_backup': olist.flatten(h)})  # to recover from overwriting when creating the outer cross sections
-        clear()
+        pg.clear()
         drawCenterLines()
         drawCrossSections()
 
@@ -355,7 +358,7 @@ def splineIt():
     # cross splines
     spc = [[ci.approx(nseg=niso) for ci in c] for c in cs]
     pf.PF.update({'cross_splines': spc})
-    clear()
+    pg.clear()
     drawCrossSplines()
 
     # axis spline
@@ -428,7 +431,7 @@ def seeding3zones(nseeds=[10, 10], zonesizes=[0.3, 0.3]):
     xtrans= near0*array([(powertrans**i) for i in range(1, napproxseeds+1)])
     xtrans= cumsum(xtrans)
     xtrans=xtrans[:-1]*transzone/xtrans[-1]
-    #if  len(xtrans)==0: warning('There is not enough space to fit a transition zone!')
+    #if  len(xtrans)==0: pf.warning('There is not enough space to fit a transition zone!')
     seedingarray=[seed0, xtrans+seed0[-1], seed1]
     return seedingarray  # concatenate(seedingarray)
 
@@ -475,9 +478,9 @@ def inputLongitudinalSeeds():
     def help():
         showInfo("Set the seeding parameters for the 3 branches. Each branch is divided in 3 parts: close to the bifurcation, far from the bifurcation and the central part between these two. Only the data for the first two need to be entered. The 3rd (central) is calculated as transition.")
 
-    clear()
+    pg.clear()
     long_splines=named('long_splines')
-    draw(long_splines, linewidth=1, color='gray', flat=True, alpha=1)
+    pg.draw(long_splines, linewidth=1, color='gray', flat=True, alpha=1)
     drawNumbers(Formex([long_splines[i][0].subPoints(1)[-1]  for i in  [0, 2, 4]]))
 
     nseeds = '[5,3 ]'
@@ -582,7 +585,7 @@ def seedLongitudinalSplines():
     try:
         seeds = named('sat')
     except Exception:
-        warning("You need to set the longitudinal seeds first")
+        pf.warning("You need to set the longitudinal seeds first")
         return
 
     seededBif = seedLongSplines(named('long_splines'), seeds,  curvedSection=curvedsecs, nPushedSections=numpushed, napproxlong=splineapprox, napproxcut=splineapprox)
@@ -684,12 +687,12 @@ def sweepingMesher():
         M = FEModel(Vmesh)
         pf.PF.update({'CFD_lumen_model': M})
         pf.PF.update({'inner_surface_mesh': Smesh})
-        clear()
+        pg.clear()
         drawLumenMesh()
 
     if domain == 'Wall':
         pf.PF.update({'outer_surface_mesh': Smesh})
-        clear()
+        pg.clear()
         [draw(Formex(smesh), linewidth=3, color='red') for smesh in named('outer_surface_mesh')]
 
 
@@ -698,7 +701,7 @@ def writeMeshFile():
     n, E = cfd.coords, cfd.elems
     cfdmesh = Mesh(n, concatenate(E)).reverse()  # all elements had negative volume!
     types = ['pgf', 'neu', 'inp']
-    fn = askFilename(pf.cfg['workdir'], types)
+    fn = pf.askFilename(pf.cfg['workdir'], types)
     if fn:
         ftype = fn.ftype
         print("Exporting surface model to %s (%s)" % (fn, ftype))
@@ -717,7 +720,7 @@ def surfMesh():
     spc = getData('cross_splines')
     Fspc = [[ci.toFormex() for ci in c] for c in spc]
     surf = [[connect([Fi, Fi, Fj, Fj], nodid=[0, 1, 1, 0]) for Fi, Fj in zip(f[:-1], f[1:])] for f in Fspc]
-    draw(surf)
+    pg.draw(surf)
     pf.PF.update({'surface_mesh': surf})
 
 
@@ -758,8 +761,8 @@ def centerline2D(S, s0, s1):
     """
     sections = slicer(S, s0, s1, visual=False)
     ## if drawOption('visual'):
-    ##     draw(sections,color='red', alpha=1, flat=True)
-    draw(sections, color='black', alpha=1, flat=True)
+    ##     pg.draw(sections,color='red', alpha=1, flat=True)
+    pg.draw(sections, color='black', alpha=1, flat=True)
     cl = PolyLine([center2D(s.coords, x0, x1) for s, x0, x1 in zip(sections, s0.coords, s1.coords)])
     return cl
 
@@ -876,7 +879,7 @@ def inputControlLines():
         createBranches(branch)
         zoomAll()
     else:
-        warning("Incorrect definition of helper lines")
+        pf.warning("Incorrect definition of helper lines")
 
 ####################### DRAWING ######################################
 
@@ -884,28 +887,28 @@ color_half_branch = ['red', 'cyan', 'green', 'magenta', 'blue', 'yellow']
 
 def drawSurface():
     S = named('surface')
-    draw(S, color='red', alpha=0.3)
+    pg.draw(S, color='red', alpha=0.3)
     zoomAll()
 
 def drawHelperLines():
      branch = named('branch')
      for i in range(3):
-        draw(branch[2*i:2*i+2], color=['red', 'green', 'blue'][i], flat=True, alpha=1, linewidth=3)
+        pg.draw(branch[2*i:2*i+2], color=['red', 'green', 'blue'][i], flat=True, alpha=1, linewidth=3)
 
 def drawControlLines():
     hl = named('control_lines')
-    draw(hl, color='red', flat=True, alpha=1, linewidth=3)
+    pg.draw(hl, color='red', flat=True, alpha=1, linewidth=3)
     if drawOption('numbers'):
         [drawNumbers(h.coords) for h in hl]
 
 def drawCentralPoint():
     cp = named('central_point')
     print("Central Point = %s" % cp)
-    draw(cp, bbox='last', color='black', marksize=8, flat=True, alpha=1, ontop=True)
+    pg.draw(cp, bbox='last', color='black', marksize=8, flat=True, alpha=1, ontop=True)
 
 def drawCenterLines():
     cl = named('center_lines')
-    draw(cl, color='blue', flat=True, alpha=1, linewidth=3)
+    pg.draw(cl, color='blue', flat=True, alpha=1, linewidth=3)
     if drawOption('numbers'):
         [drawNumbers(li.coords) for li in cl]
 
@@ -913,8 +916,8 @@ def drawCrossSections():
     cs = named('cross_sections')
     #draw(cs[0:6:2],color='red')
     #draw(cs[1:6:2],color='blue')
-    draw(Mesh.concatenate([i.toMesh() for i in olist.flatten(cs[0:6:2])]), color='red', flat=True, alpha=1, linewidth=3)
-    draw(Mesh.concatenate([i.toMesh() for i in olist.flatten(cs[1:6:2])]), color='blue', flat=True, alpha=1, linewidth=3)
+    pg.draw(Mesh.concatenate([i.toMesh() for i in olist.flatten(cs[0:6:2])]), color='red', flat=True, alpha=1, linewidth=3)
+    pg.draw(Mesh.concatenate([i.toMesh() for i in olist.flatten(cs[1:6:2])]), color='blue', flat=True, alpha=1, linewidth=3)
 
 def drawSeededBranch(branchsections, branchcl, propbranch=0):
     [draw(PolyLine(sec, closed=True), flat=True, alpha=1, linewidth=3) for sec in branchsections]
@@ -924,8 +927,8 @@ def drawSeededBranch(branchsections, branchcl, propbranch=0):
 #from plugins.objects import *
 def drawOuterCrossSections():
     cs = named('cross_sections')
-    draw(cs[0:6:2], color='red', linewidth=4, flat=True, alpha=1)
-    draw(cs[1:6:2], color='blue', linewidth=4, flat=True, alpha=1)
+    pg.draw(cs[0:6:2], color='red', linewidth=4, flat=True, alpha=1)
+    pg.draw(cs[1:6:2], color='blue', linewidth=4, flat=True, alpha=1)
 
 def drawSurfaceMesh():
     [draw(Formex(smesh), linewidth=3, color='green') for smesh in named('inner_surface_mesh')]
@@ -954,12 +957,12 @@ def drawLongSplines():
 
 def drawAxisSplines():
     sp = getData('axis_splines')
-    draw(sp, color='black', flat=True, alpha=1)
-    #drawNumbers( Formex( [i.coords[-1] for i in sp]  ).scale(1.1)  )
+    pg.draw(sp, color='black', flat=True, alpha=1)
+    #drawNumbers( pf.Formex( [i.coords[-1] for i in sp]  ).scale(1.1)  )
 
 def drawSurfMesh():
     surf = getData('surface_mesh')
-    draw(surf, color='black')
+    pg.draw(surf, color='black')
 
 
 def drawCSys(ax=Formex([[[1., 0., 0.]], [[0., 1., 0.]], [[0., 0., 1.]], [[0., 0., 0.]]]), color='black'):
@@ -967,7 +970,7 @@ def drawCSys(ax=Formex([[[1., 0., 0.]], [[0., 1., 0.]], [[0., 0., 1.]], [[0., 0.
     assex=array([ax[3], ax[0]])
     assey=array([ax[3], ax[1]])
     assez=array([ax[3], ax[2]])
-    for asse in [assex, assey, assez]: draw(Formex(asse.reshape(1, 2, 3)), color=color)
+    for asse in [assex, assey, assez]: pg.draw(Formex(asse.reshape(1, 2, 3)), color=color)
     drawNumbers(Formex([assex[1], assey[1], assez[1]]))
 
 def flyThru():
@@ -1002,7 +1005,7 @@ def example():
     global stepwise
     stepwise = True
 
-    clear()
+    pg.clear()
     wireframe()
     view('front')
     if not nextStep("This example guides you through the subsequent steps to create a hexahedral mesh in a bifurcation. At each step you can opt to execute a single step, continue the whole procedure, or quit the example.\n\n1. Input the bifurcation surface model"):
@@ -1087,7 +1090,7 @@ def resetData():
 
 
 def resetDraw():
-    clear()
+    pg.clear()
     smooth()
     transparent(False)
     lights(True)

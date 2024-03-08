@@ -47,14 +47,14 @@ def detect(trypaths=None):
     # print("DETECTING CALPY")
     global calpy_path
 
-    calpy = utils.External.has('calpy')
+    calpy = pf.External.has('calpy')
     if not calpy:
         return
 
     print("You have calpy version %s" % calpy)
     path = ''
     calpy = calpy.split('-')[0]  # trim the version trailer
-    if utils.External.check('calpy', '0.3.4-rev3') >= 0:
+    if pf.External.check('calpy', '0.3.4-rev3') >= 0:
         P = utils.command('calpy3 --whereami')
         if not P.returncode:
             path = P.stdout.splitlines()[0]

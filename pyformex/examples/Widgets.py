@@ -33,15 +33,12 @@ _techniques = []
 
 
 def run():
-    print(error("This is a simulated error, to demonstrate how an error message would be shown to the user.\nJust click OK and the error will go away."))
+    pf.error("This is a simulated error, to demonstrate how an error message would be shown to the user.\nJust click OK and the error will go away.")
 
-    print(warning("""
-<h1>This is a warning.</h1>
-A warning draws attention of the user on special conditions.<br/>
-Remark that we can use plain text or html.
-"""))
 
-    print(showInfo("""..
+    pf.warning("This is a warning. A warning draws attention of the user on special conditions.")
+
+    pg.showInfo("""..
 
 A text in ReST
 ==============
@@ -50,12 +47,18 @@ A text in ReST
   It just displays information for the user.
 - ReST text is automatically detected if it starts with '..'.
 
-"""))
+""")
 
-    print(ask("Answer this question with yes or no", ['Yes', 'No']))
+    pg.showInfo("""
+<h1>A text in html.</h1>
+Indeed, pg.showInfo can display plain text, ReST, markdown and html.<br/>
+This should therefore start on a new line.
+""")
+
+    pg.ask("Answer this question with yes or no", ['Yes', 'No'])
 
 
-    print(selectItems(["a", "ccc", "bb", "dddd"], sort=True))
+    pg.selectItems(["a", "ccc", "bb", "dddd"], sort=True)
 
 if __name__ == '__draw__':
     run()

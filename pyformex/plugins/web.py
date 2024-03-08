@@ -29,13 +29,9 @@
 This module provides some convenience functions to access files from the
 web. It is currently highly biased to downloading 3D models from archive3d.net,
 unzipping the files, and displaying the .3ds models included.
-
 """
-
 import pyformex as pf
-from pyformex import utils
-from pyformex import Path
-from pyformex.gui.draw import busyCursor
+pg = pf.gui.guicore
 
 
 def download(url, tgt):
@@ -49,7 +45,7 @@ def download(url, tgt):
 
 def find3ds(fn):
     """List the .3ds files in a zip file"""
-    files = [Path(f) for f in utils.zipList(fn)]
+    files = [pf.Path(f) for f in pf.utils.zipList(fn)]
     return [f for f in files if f.lsuffix == '.3ds']
 
 
@@ -58,12 +54,11 @@ def show3ds(fn):
 
     Import a 3ds file, render it, and export it to the GUI
     """
-    fn = Path(fn)
+    fn = pf.Path(fn)
     from pyformex.plugins.vtk_itf import import3ds
-    from pyformex.gui.draw import draw, export
     name = fn.stem
     geom = import3ds(fn)
-    draw(geom)
+    pg.draw(geom)
     pf.PF.update({name: geom})
 
 
@@ -75,7 +70,7 @@ def show3dzip(fn):
     print("Zip file %s" % fn)
     for f in find3ds(fn):
         print("Extracting %s" % f)
-        utils.zipExtract(fn, members=[f])
+        pf.utils.zipExtract(fn, members=[f])
         show3ds(f)
 
 
@@ -94,7 +89,7 @@ def show3d(fid):
     path.mkdir(exist_ok=True)
     fn = path / fid
     if not fn.exists():
-        with busyCursor():
+        with pg.busyCursor():
             download3d(fid, fn)
     show3dzip(fn)
 

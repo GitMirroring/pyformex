@@ -140,7 +140,7 @@ input_enablers = [
 def show():
     """Accept the data and show the results"""
     if dialog.validate():
-        pg.showText(pf.utils.formatDict(dialog.results))
+        pg.showText(pf.pf.formatDict(dialog.results))
 
 
 def close():

@@ -1,4 +1,4 @@
-# flake8: noqa
+#
 ##
 ##  SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
@@ -28,8 +28,8 @@
 
 """
 import numpy as np
-
-from pyformex.gui.draw import *
+import pyformex as pf
+pg = pf.gui.guicore
 
 _prop_ = 0
 _name_ = "_dummy_"
@@ -49,9 +49,9 @@ def IndexedFaceSet(coords, faces=None):
     _prop_ += 1
     coords = np.asarray(coords).reshape(-1, 3)
     print(coords.shape, _prop_)
-    F = Formex(coords, _prop_)
+    F = pf.Formex(coords, _prop_)
     print(F.prop)
-    draw(F)
+    pg.draw(F)
     pf.PF.update({"%s-%s" % (_name_, 'coords'): F})
     if faces is None:
         return
@@ -60,14 +60,14 @@ def IndexedFaceSet(coords, faces=None):
 def IndexedLineSet(coords, lines):
     coords = np.asarray(coords).reshape(-1, 3)
     print(coords.shape)
-    F = Formex(coords, _prop_)
-    draw(F)
+    F = pf.Formex(coords, _prop_)
+    pg.draw(F)
     pf.PF.update({"%s-%s" % (_name_, 'coords'): F})
     lines = np.column_stack([lines[:-1], lines[1:]])
     print(lines.shape)
-    G = Formex(coords[lines], _prop_)
+    G = pf.Formex(coords[lines], _prop_)
     pf.PF.update({_name_: G})
-    draw(G)
+    pg.draw(G)
 
 
 

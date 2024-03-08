@@ -562,7 +562,7 @@ def main(args=[]):  # noqa: C901
         # Display the startup warnings
         if pf._startup.messages:
             pf.warning('\n\n'.join(pf._startup.messages))
-            #pf._startup.messages = [] # keep to show later?
+            # pf._startup.messages = [] # keep to show later?
         #
         # Qt may have changed the locale.
         # Since a LC_NUMERIC setting other than C may cause lots of troubles

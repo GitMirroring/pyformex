@@ -37,7 +37,7 @@ import pyformex as pf
 pg = pf.gui.guicore
 _I = pg._I
 from pyformex.plugins import nurbs
-AN = pf.utils.autoName('Nurbscurve')
+AN = pf.autoName('Nurbscurve')
 
 
 def drawThePoints(N, n, color=None):

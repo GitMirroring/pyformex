@@ -464,8 +464,8 @@ def readInpFile(fn, tempdir=None):
     :func:`fileread.readINP`: read an INP file and return FEModel objects.
     """
     global line, part, log, model, datadir
-    fn = Path(fn)
-    logname = Path('.') / fn.stem + '_ccxinp.log'
+    fn = pf.Path(fn)
+    logname = pf.Path('.') / fn.stem + '_ccxinp.log'
     model = InpModel()
     model.parts = []
     startPart('DEFAULT')
@@ -473,7 +473,7 @@ def readInpFile(fn, tempdir=None):
     if tempdir is None:
         datadir = None
     else:
-        datadir = Path(tempdir)
+        datadir = pf.Path(tempdir)
         datadir.mkdir(exist_ok=True)
 
 

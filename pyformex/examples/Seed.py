@@ -28,6 +28,7 @@
 
 Graphical feedback to the creeation of non-uniform seeds.
 """
+import pyformex as pf
 
 _level = 'normal'
 _topics = ['meshing']

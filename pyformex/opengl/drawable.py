@@ -469,7 +469,7 @@ class Drawable(Attributes):
         keys = sorted(set(self.keys()) - set(('_default_dict_',)))
         d = utils.selectDict(self, keys)
         _show_buffers(d)
-        return utils.formatDict(d)
+        return pf.formatDict(d)
 
 
 ########################################################################
@@ -584,7 +584,7 @@ class Actor(BaseActor):
 
     """
     # default names for the actors
-    defaultname = utils.NameSequence('object_0')
+    defaultname = pf.NameSequence('object_0')
 
     def __init__(self, obj, **kargs):
 
@@ -1442,7 +1442,7 @@ class Actor(BaseActor):
         keys = sorted(set(self.keys()) - set(('drawable',)))
         d = utils.selectDict(self, keys)
         _show_buffers(d)
-        s = utils.formatDict(d)
+        s = pf.formatDict(d)
         for i, d in enumerate(self.drawable):
             s += f"\n** Drawable {i} **\n"
             s += d.report()

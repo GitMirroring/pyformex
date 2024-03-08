@@ -38,9 +38,7 @@ import numpy as np
 
 import pyformex as pf
 from pyformex import utils
-from pyformex import warning
 from pyformex import arraytools as at
-from pyformex.path import Path
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh
 from pyformex.coords import Coords
@@ -533,7 +531,7 @@ def writeVTP(fn, mesh, fielddata={}, celldata={}, pointdata={}, checkMesh=True,
     def warn_writevtp_shape(a, b):
         return f"The number of array {a} should be equal to the number of {b}"
 
-    fn = Path(fn)
+    fn = pf.Path(fn)
     if checkMesh:
         if not checkClean(mesh):
             pf.warning("Mesh is not clean: vtk will alter the nodes."
@@ -604,7 +602,7 @@ def writeVTPmany(fn, items):
 
     This is experimental!
     """
-    fn = Path(fn)
+    fn = pf.Path(fn)
     ftype = fn.lsuffix
 
     if ftype=='.vtp':
@@ -644,7 +642,7 @@ def readVTKObject(fn, samePlex=True, readernm=None):
     Returns None for the missing data.
     The dictionary of arrays can include the elements ids (e.g. properties).
     """
-    fn = Path(fn)
+    fn = pf.Path(fn)
     allreadernames = (
         'vtkXMLPolyDataReader', 'vtkDataSetReader', 'vtkUnstructuredGridReader',
         'vtkPolyDataReader', 'vtkStructuredPointsReader',
@@ -1040,8 +1038,8 @@ def _vtkPlanes(p, n):
 def _vtkSurfacePlanes(self):
     """ Convert a convex closed manifold surface into vtkPlanes"""
     if self.isClosedManifold() and self.isConvexManifold():
-        raise warning('The input should be a convex closed manifold TriSurface.'
-                      ' Results may be incorrect.')
+        raise pf.warning('The input should be a convex closed manifold'
+                         ' TriSurface. Results may be incorrect.')
     return _vtkPlanes(p=self.centroids(), n=self.normals())
 
 
@@ -1381,7 +1379,6 @@ def octree(surf, tol=0.0, npts=1, return_levels=False):
     containing the location of all the hehahedroons of each level.
 
     """
-    from pyformex.formex import Formex
     from pyformex.connectivity import Connectivity
     from pyformex.simple import cuboid
 
@@ -1407,7 +1404,7 @@ def octree(surf, tol=0.0, npts=1, return_levels=False):
         ptsinregion.append(loc.GetPointsInRegion(lf).GetNumberOfTuples())
         regions.append(region.coords[0])
 
-    regions = Formex(regions).toMesh().setProp(ptsinregion)
+    regions = pf.Formex(regions).toMesh().setProp(ptsinregion)
     if not return_levels:
         loc.FreeSearchStructure()
         del loc

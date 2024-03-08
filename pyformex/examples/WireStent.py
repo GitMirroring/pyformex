@@ -33,6 +33,9 @@ _techniques = ['dialog', 'persistence', 'color']
 _name = 'WireStent'
 _data = _name + '_data'
 
+import numpy as np
+import pyformex as pf
+pg = pf.gui
 
 def drawFull(M):
     pg.draw(M)

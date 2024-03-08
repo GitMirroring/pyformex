@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Texture
 
 Shows how to draw with textures and how to set a background image.
@@ -34,7 +33,7 @@ _level = 'normal'
 _topics = ['Image', 'Geometry']
 _techniques = ['texture']
 
-from pyformex import simple
+import pyformex as pf
 
 def run():
     pg.clear()

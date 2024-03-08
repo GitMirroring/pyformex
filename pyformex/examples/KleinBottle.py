@@ -39,6 +39,8 @@ _level = 'beginner'
 _topics = ['geometry', 'surface', 'mesh']
 _techniques = ['dialog', 'bkcolor', 'transparency']
 
+import numpy as np
+import pyformex as pf
 from pyformex.elements import Quad4
 
 # TODO: we should add a fuse parameter and make fuse=True the default

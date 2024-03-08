@@ -31,7 +31,7 @@ This module provides access to GTS from inside pyFormex.
 import re
 
 import numpy as np
-
+import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex.coords import bboxIntersection
@@ -66,7 +66,7 @@ def read_intersectioncurve(fn):
         if m:
             r.append(m.group('data'))
     x = np.fromstring('\n'.join(r), sep=' ').reshape(-1, 2, 3)
-    return Formex(x).toMesh()
+    return pf.Formex(x).toMesh()
 
 
 def gtsset(surf1, surf2, op, filt='', ext='', curve=False, check=False,
@@ -131,7 +131,7 @@ def gtsset(surf1, surf2, op, filt='', ext='', curve=False, check=False,
     :meth:`TriSurface.intersection`.
 
     """
-    utils.External.require('gts-extra')
+    pf.External.require('gts-extra')
 
     # import here to avoid circular import
     from pyformex.trisurface import TriSurface
@@ -148,7 +148,7 @@ def gtsset(surf1, surf2, op, filt='', ext='', curve=False, check=False,
         options += ' -s'
     if verbose:
         options += ' -v'
-    with utils.TempDir() as tmpdir:
+    with pf.TempDir() as tmpdir:
         tmp = tmpdir / 'surface1.gts'
         tmp1 = tmpdir / 'surface2.gts'
         tmp2 = tmpdir / ('result'+ext)
@@ -210,7 +210,7 @@ def gtsinside(surf, pts, dir, keep=False):
     # roll, because the external always shoots in x-direction
     S = surf.rollAxes(dir)
     P = pts.rollAxes(dir)
-    with utils.TempDir(keep=keep) as tmpdir:
+    with pf.TempDir(keep=keep) as tmpdir:
         if keep:
             print(f"Using temp dir {tmpdir}")
         tmp0 = tmpdir / 'surface.gts'
@@ -272,11 +272,11 @@ def inside(surf, pts, atol='auto', multi=True, keep=False):
     --------
     TriSurface.inside: the prefered way to call this function
     """
-    utils.External.require('gts-extra')
+    pf.External.require('gts-extra')
 
     # We use a Formex so that we can use the prop for keeping the indices
     if not isinstance(pts, Formex):
-        pts = Formex(pts)
+        pts = pf.Formex(pts)
 
     if atol == 'auto':
         atol = pts.dsize()*0.001
@@ -303,7 +303,7 @@ def inside(surf, pts, atol='auto', multi=True, keep=False):
             # find inside points shooting in direction i
             ok = gtsinside(surf, pts.coords, i)
             # tmpdir = None if tmpdir is None else
-            # Path(tmpdir)/f"gtsinside-{i}")
+            # pf.Path(tmpdir)/f"gtsinside-{i}")
             ins[i, ok] = True
     else:
         tasks = [(gtsinside, (surf, pts.coords, i)) for i in range(3)]

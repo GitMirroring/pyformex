@@ -128,16 +128,16 @@ def run():
     # export to WebGL
     camera = pf.canvas.camera
     print("Camera focus: %s; eye: %s" % (camera.focus, camera.eye))
-    if not checkWorkdir():
+    if not pg.checkWorkdir():
         # Use the user's home as a last resort for a writable directory.
         pf.chdir(pf.Path.home())
     print(pf.Path.cwd())
-    fn = exportWebGL('Scene1',
-                     title='Two spheres and a cone',
-                     jsheader='// Created by pyFormex WebGL example',
-                     cleanup=True)
+    fn = pg.exportWebGL('Scene1',
+                        title='Two spheres and a cone',
+                        jsheader='// Created by pyFormex WebGL example',
+                        cleanup=True)
     if fn and pg.ack("Show the model in your browser?"):
-        showHtml(fn)
+        pg.showHtml(fn)
 
 
 if __name__ == '__draw__':

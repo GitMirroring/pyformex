@@ -30,17 +30,15 @@
 This module defines a class to work with files in the native
 pyFormex Geometry File (PGF) format.
 """
-
 import re
-
 import numpy as np
-
 import pyformex as pf
 from pyformex.software import SaneVersion as Version
-from pyformex import Path
 from pyformex import utils
-from pyformex import filewrite
 from pyformex import arraytools as at
+from pyformex import filewrite
+from pyformex.path import Path
+from pyformex.filetools import File
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh
 # We need to import the Mesh subclasses that can be read !
@@ -64,10 +62,10 @@ class GeometryFile():
     store some attributes of the objects, like names and colors.
     Future versions will also allow to store field variables.
 
-    The GeometryFile class uses the utils.File class to access the files,
-    and thus provides for transparent compression and decompression of the
-    files. When making use of the compression, the PGF files will remain small
-    even for complex models.
+    GeometryFile uses the :class:`~pyformex.filetools.File` class to access
+    the files, and thus provides for transparent compression and decompression
+    of the files. When making use of the compression, the PGF files will
+    remain small even for complex models.
 
     A PGF file starts with a specific header identifying the format and
     version. When opening a file for reading, the PGF header is read
@@ -84,7 +82,7 @@ class GeometryFile():
     As a reminder, warning is written when opening the file in append mode.
 
     The `filename`, `mode`, `compr`, `level` and `delete_temp` arguments are
-    passed to the utils.File class. See :class:`utils.File` for more
+    passed to the File class. See :class:`~pyformex.filetools.File` for more
     details.
 
     Parameters
@@ -92,7 +90,7 @@ class GeometryFile():
     filename: :term:`path_like`
         The name of the file to open. If the file name ends with '.gz' or
         '.bz2', transparent (de)compression will be used, as provided by
-        the :class:`utils.File` class.
+        the :class:`~pyformex.filetools.File` class.
     mode: 'rb', 'wb' or 'ab'
         Specifies that the file should be opened in read, write or append mode
         respectively. If omitted, an existing file will be opened in read mode
@@ -131,7 +129,6 @@ class GeometryFile():
         '1.9', '2.0', '2.1'. The default is '2.1'.
 
     """
-
     _version_ = '2.1'
 
     # Changes in 2.1:
@@ -164,7 +161,7 @@ class GeometryFile():
 
         if pf.debugon(pf.DEBUG.PGF):
             print(f"Opening PGF file {filename} in {mode} mode")
-        self.file = utils.File(filename, mode, compr, level, delete_temp)
+        self.file = File(filename, mode, compr, level, delete_temp)
         self._autoname = None
 
         if self.writing:
@@ -197,7 +194,7 @@ class GeometryFile():
     @property
     def autoname(self):
         if self._autoname is None:
-            self._autoname = utils.autoName(utils.projectName(self.file.name))
+            self._autoname = pf.autoName(utils.projectName(self.file.name))
         return self._autoname
 
 

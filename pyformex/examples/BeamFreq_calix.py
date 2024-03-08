@@ -42,7 +42,7 @@ from pyformex import curve
 
 def check_calix(version='>= 1.5-a8'):
     """Check that we have the required calix version"""
-    ok = pf.utils.External.check('calix', version)
+    ok = pf.External.check('calix', version)
     if not ok:
         showText("""..
 
@@ -147,7 +147,7 @@ file close $17
 stop
 """
     savedir = pf.Path.cwd()
-    with pf.utils.TempDir() as tmpdir:
+    with pf.pf.TempDir() as tmpdir:
         pf.chdir(tmpdir)
         print("Using a temporary directory: %s" % tmpdir)
 

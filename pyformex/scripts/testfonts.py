@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Test the fonts on the system for use in text drawing.
 
 The script will loop over all detected monotype fonts and
@@ -34,7 +33,7 @@ The save option should probably be refined (overwrite existing?)
 and put into the dialog.
 
 """
-from pyformex.gui.draw import *
+from pyformex.gui.guicore import *
 from pyformex.opengl.actors import *
 from pyformex.opengl.textext import *
 

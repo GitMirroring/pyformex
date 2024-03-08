@@ -77,10 +77,10 @@ def analysis(stent):
     """Perform a stent analysis."""
     global outfilename
 
-    if checkWorkdir():
+    if pg.checkWorkdir():
         workdir = pf.cfg['workdir']
     else:
-        tmpdir = pf.utils.TempDir()
+        tmpdir = pf.pf.TempDir()
         workdir = tmpdir.path
     outfilename = workdir / 'WireStent_calpy.out'
     outfile = open(outfilename, 'w')
@@ -88,7 +88,7 @@ def analysis(stent):
     stdout_saved = sys.stdout
     sys.stdout = outfile
     print("# File created by pyFormex on %s" % time.ctime())
-    print("# Script name: %s" % pf.script.ame)
+    print("# Script name: %s" % pf.script.scriptname)
 
     nel = stent.nelems()
     print("Number of elements: %s" % nel)
@@ -220,7 +220,7 @@ def postproc(coords, elements, displ, frc):
     # vector val.
     val = frc[:, 0, 0]
     # create a colorscale
-    CS = ColorScale([blue, yellow, red], val.min(), val.max(), 0., 2., 2.)
+    CS = ColorScale(['blue', 'yellow', 'red'], val.min(), val.max(), 0., 2., 2.)
     cval = np.array([CS.color(v) for v in val])
     #aprint(cval,header=['Red','Green','Blue'])
     pg.clear()
@@ -231,7 +231,7 @@ def postproc(coords, elements, displ, frc):
     x = pf.canvas.width()//2
     TA = pg.drawText('Normal force in the members', (x, 100), size=32)
     CLA = ColorLegend(CS, 100, 10, 20, 30, 200)
-    decorate(CLA)
+    pg.decorate(CLA)
     pg.sleep(3)
 
     # and a deformed plot on multiple scales
@@ -240,8 +240,8 @@ def postproc(coords, elements, displ, frc):
     for dscale in dscales:
         dcoords = coords + dscale * displ[:, 0:3, loadcase]
         pg.clear()
-        decorate(CLA)
-        decorate(TA)
+        pg.decorate(CLA)
+        pg.decorate(TA)
         pg.linewidth(1)
         pg.draw(results, color='darkgreen', wait=False)
         pg.linewidth(3)
@@ -269,7 +269,7 @@ def run():
          postproc(*results)
 
          if pg.ack("Show the analysis output file?"):
-             showFile(outfilename)
+             pg.showFile(outfilename)
 
 
 if __name__ == '__draw__':

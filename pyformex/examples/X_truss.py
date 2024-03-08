@@ -31,6 +31,7 @@ _level = 'normal'
 _topics = ['geometry']
 _techniques = ['color']
 
+import pyformex as pf
 
 class X_truss():
     """An X-shaped truss girder.
@@ -91,7 +92,7 @@ class X_truss():
         if interior_verticals:
             vert = pf.connect([bot_nodes, top_nodes])
         else:
-            vert1 = pf.connect([Formex(bot_nodes[:1]), pf.Formex(top_nodes[:1])])
+            vert1 = pf.connect([pf.Formex(bot_nodes[:1]), pf.Formex(top_nodes[:1])])
             vert2 = vert1.translate([total_length, 0., 0.])
             vert = vert1+vert2
         if diagonals_connected:

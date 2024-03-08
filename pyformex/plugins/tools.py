@@ -33,8 +33,9 @@ these tools can be invoked from the Tools menu.
 import numpy as np
 import pyformex as pf
 from pyformex.collection import Collection
-from ..gui import guicore as gs
-from ..gui.widgets import _T, _I
+pg = pf.gui.guicore
+_I = pg._I
+_T = pg._T
 
 ########################### Labels ####################################
 
@@ -89,7 +90,7 @@ class Label:
 
     def print(self, prefix=''):
         """Print a Label to the console"""
-        gs.printc(f"{prefix}{self}", color=self.color)
+        pg.printc(f"{prefix}{self}", color=self.color)
 
     def edit(self, xactions=[]):
         """Interactively edit a Label.
@@ -99,7 +100,7 @@ class Label:
         be specified to add extra action buttons on the Dialog.
         The default has a Cancen and an OK button.
         """
-        res = gs.askItems(caption='Edit Label', items=[
+        res = pg.askItems(caption='Edit Label', items=[
             _I('point', self.point, itemtype='point'),
             _I('text', self.text),
             _I('color', self.color),
@@ -147,7 +148,7 @@ class Labels:
         if callable(gentext):
             self.gentext = staticmethod(gentext)
         else:
-            self.gentext = pf.utils.autoName('point')
+            self.gentext = pf.autoName('point')
         if callable(gencolor):
             self.gencolor = staticmethod(gencolor)
         else:
@@ -202,7 +203,7 @@ class Labels:
         if header:
             print(header)
         for l in self.labellist:
-            gs.printc(f"{indent}{l}", color=l.color)
+            pg.printc(f"{indent}{l}", color=l.color)
 
     def add(self, labels):
         """Add one or more labels
@@ -313,18 +314,18 @@ class Labels:
         """
         color = self.colors
         A = [
-            gs.draw(self.points, color=color, pointsize=self.pointsize,
+            pg.draw(self.points, color=color, pointsize=self.pointsize,
                     ontop=True, rendertype=4, bbox='last', view=None),
-            gs.drawMarks(self.points, self.texts, colors=color,
+            pg.drawMarks(self.points, self.texts, colors=color,
                          gravity=self.gravity, size=self.fontsize)
         ]
-        gs.drawActor(self.actors[2:])
-        gs.undraw(self.actors[:2])
+        pg.drawActor(self.actors[2:])
+        pg.undraw(self.actors[:2])
         self.actors[:2] = A
 
     def undraw(self):
         """Remove the labels from the rendering"""
-        gs.undraw(self.actors)
+        pg.undraw(self.actors)
 
 
 def labelPoints(labels=None, gentext=None, edit=False):
@@ -410,7 +411,7 @@ def labelPoints(labels=None, gentext=None, edit=False):
         labels.draw()
     else:
         labels = Labels(gentext=gentext)
-    gs.pick('point', func=label_points_func)
+    pg.pick('point', func=label_points_func)
     return labels
 
 
@@ -556,12 +557,12 @@ def labelPoints2D(query='point', *,
         R = RR.fromCS(cs)
         # S = SS.fromCS(cs)
         if abs(style) == 1:
-            F = Formex([[P, Q]]).setProp(color)
+            F = pf.Formex([[P, Q]]).setProp(color)
         elif abs(style) == 2:
-            F = Formex([[P, R], [R, Q]]).setProp(color)
+            F = pf.Formex([[P, R], [R, Q]]).setProp(color)
         elif abs(style) == 3:
             F = pf.PolyLine([P, (Q.x, P.y, P.z), (Q.x, Q.y, P.z), Q]).setProp(color)
-        A = gs.draw(F, color='prop', linewidth=linewidth, ontop=True)
+        A = pg.draw(F, color='prop', linewidth=linewidth, ontop=True)
         # labels.actors.append(A)
         return A
 
@@ -603,11 +604,11 @@ def labelPoints2D(query='point', *,
     canvas = pf.canvas
     cam = canvas.camera
     _save_perspective = cam.perspective
-    gs.perspective(False)
+    pg.perspective(False)
     cam.lock()  # Needed to ensure unproject
     cs = cam.coordsys()
     if surface == '_merged_':
-        surface = mergedSurface(*[a.object for a in canvas.actors])
+        surface = pf.mergedSurface(*[a.object for a in canvas.actors])
     if isinstance(surface, pf.TriSurface):
         # Use a z value guaranteeing the closest point to the viewer
         zvalue = surface.center().toCS(cs)[2] + 0.5 * surface.dsize()
@@ -620,7 +621,7 @@ def labelPoints2D(query='point', *,
     canvas.idraw(zplane=zplane, func=add_point, mouseline=False)
     canvas.removeHighlight()
     cam.unlock()
-    gs.perspective(_save_perspective)
+    pg.perspective(_save_perspective)
     labels.actors.append(drawn)
     return labels
 
@@ -880,7 +881,6 @@ def exportObjects(obj, name, single=False):
     as a single item. The items will be given the names name-0, name-1, etc.
     Else, the obj is exported as is under the name.
     """
-    from pyformex.script import export
     if single and isinstance(obj, list):
         pf.PF.update(dict([(f"name-{i}", v) for i, v in enumerate(obj)]))
     else:
@@ -893,7 +893,7 @@ def actorDialog(actorids):
     """
     print("actorDialog %s" % actorids)
     actors = [pf.canvas.actors[i] for i in actorids]
-    res = gs.askItems([_T("actor_%s" % i, [
+    res = pg.askItems([_T("actor_%s" % i, [
         _I('name', str(a.name)),
         _I('type', str(a.getType()), readonly=True),
         _I('visible', bool(a.visible)),

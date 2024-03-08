@@ -502,7 +502,7 @@ class PzfFile:
 
         Examples
         --------
-        >>> with utils.TempDir() as d:
+        >>> with pf.TempDir() as d:
         ...     pzf = PzfFile(d / 'myzip.pzf')
 
         See also example SaveLoad.
@@ -896,7 +896,7 @@ class PzfFile:
             if pf.verbosity(1):
                 print(f"{self.filename} is already version {_pzf_version}")
             return
-        with utils.TempDir() as tmpdir:
+        with pf.TempDir() as tmpdir:
             self.extract(tmpdir)
             if compress is None:
                 compress=self.meta['compress']
@@ -909,10 +909,9 @@ class PzfFile:
 
     def removeFiles(self, *files):
         """Remove selected files from the archive"""
-        from .software import External
         if not files:
             return
-        External.require('zip')
+        pf.External.require('zip')
         args = ('zip', '-d', self.filename) + files
         P = utils.command(args)
         return P

@@ -33,17 +33,15 @@ menu is just a convenient way to call and use that tool.
 import numpy as np
 
 import pyformex as pf
-from pyformex import arraytools as at
-from pyformex import geomtools as gt
 from pyformex import utils
 from pyformex.gui import menu
-from pyformex.gui import guicore as pg
 from pyformex.gui import toolbar
-from pyformex.gui.menus import Globals
 from pyformex.plugins import objects
 from pyformex.plugins import tools
-
-from pyformex.gui.guicore import _I, Dialog
+from pyformex.plugins.tools import Plane
+pg = pf.gui.guicore
+_I = pg._I
+Dialog = pg.Dialog
 
 
 ##################### Create Points and Labels ###################
@@ -60,6 +58,7 @@ def labelPointsDialog():
     """Present the dialog for labeling existing points"""
     _name = 'Label Points'
     LABELS.draw()
+
     def func(item):
         txt = item.value()
         if txt in utils._autoname:
@@ -68,10 +67,11 @@ def labelPointsDialog():
             start = 0
         dia = item.dialog()
         dia['start'].setValue(start)
+
     # check gentext for existing autoname:
     update = {}
     gentext = LABELS.gentext
-    if isinstance(gentext, utils.NameSequence):
+    if isinstance(gentext, pf.NameSequence):
         # check that it is an autoname:
         stem = None
         for k in utils._autoname:
@@ -91,15 +91,15 @@ def labelPointsDialog():
         _I('color', 0, text="First color number"),
         _I('colorstep', 1, text="Color number step"),
         _I('edit', True, text="Edit each label at creation"),
-        ])
+    ])
     dia.updateData(update)
     res = dia.getResults()
     if res:
-        gentext = utils.autoName(res.pop('autoname'))
+        gentext = pf.autoName(res.pop('autoname'))
         gentext.nr = res.pop('start')
         LABELS.gentext = gentext
         LABELS.gencolor = utils.Counter(res.pop('color'), res.pop('colorstep'))
-        labelPoints(edit = res['edit'])
+        labelPoints(edit=res['edit'])
 
 
 def labelPoints2DDialog(default='point'):
@@ -112,7 +112,7 @@ def labelPoints2DDialog(default='point'):
     """
     # print(f"{default=}")
     _name = "Label Points 2D"
-    surfaces = ['_merged_'] + pf.PF.contents(clas=TriSurface)
+    surfaces = ['_merged_'] + pf.PF.contents(clas=pf.TriSurface)
     dia = Dialog(caption=_name, store=_name+'_ data', items=[
         _I('query', default, choices=['point', 'coords', 'dist', 'angle'],
            itemtype='radio'),
@@ -126,9 +126,8 @@ def labelPoints2DDialog(default='point'):
     ], enablers=[
         ('target', 'surface', 'surface', 'missing'),
         ('target', 'plane', 'zvalue'),
-        ]
-    )
-    dia.updateData({'query':default})
+    ])
+    dia.updateData({'query': default})
     res = dia.getResults()
     if res:
         target = res.pop('target')
@@ -177,7 +176,7 @@ def setpropCollection(K, prop):
             o = a.object
             if hasattr(o, 'setProp'):
                 o.setProp(prop)
-                a.changeColor(color = 'prop')
+                a.changeColor(color='prop')
     elif K.obj_type == 'element':
         for k in K.keys():
             a = pf.canvas.actors[k]
@@ -189,7 +188,7 @@ def setpropCollection(K, prop):
                     if not hasattr(o, 'prop') or o.prop is None:
                         o.setProp(0)
                     o.prop[K[k]] = prop
-                a.changeColor(color = 'prop')
+                a.changeColor(color='prop')
     pg.removeHighlight()
 
 
@@ -203,9 +202,9 @@ def setprop_selection():
         pf.warning("You need to pick something first.")
         return
     print(pf.canvas.selection)
-    res = pg.askItems(
-        [_I('property', 0)],
-        caption = 'Set Property Number for Selection (negative value to remove)')
+    res = pg.askItems(caption="Set Property Number", items=[
+        _I('property', 0),
+    ], message="Property number for Selection (negative value to remove")
     if res:
         prop = int(res['property'])
         if prop < 0:
@@ -236,7 +235,7 @@ def focus_selection(K=None):
         o = a.object
         x = o.coords[K[k]]
         X.append(x.center())
-    X = Coords(X).center()
+    X = pf.Coords(X).center()
     pg.focus(X)
 
 
@@ -273,14 +272,14 @@ def partition_selection():
     if pf.canvas.selection is None:
         pf.warning("You need to pick something first.")
         return
-    if not pf.canvas.selection.obj_type in ['actor', 'element']:
+    if pf.canvas.selection.obj_type not in ['actor', 'element']:
         pf.warning("You need to pick actors or elements.")
         return
     for A in pf.canvas.actors:
-        if not A.getType() == TriSurface:
+        if not A.getType() == pf.TriSurface:
             pf.warning("Currently I can only partition TriSurfaces.")
             return
-    tools.partitionCollection(pf,canvas.selection)
+    tools.partitionCollection(pf.canvas.selection)
     pf.canvas.highlightSelection(pf.canvas.selection)
 
 
@@ -289,14 +288,15 @@ def get_partition():
     if pf.canvas.selection is None:
         pf.warning("You need to pick something first.")
         return
-    if not pf.canvas.selection.obj_type in ['partition']:
+    if pf.canvas.selection.obj_type not in ['partition']:
         pf.warning("You need to partition the selection first.")
         return
-    res = pg.askItems([_I('property', [1])],
-                 caption='Partition property')
+    res = pg.askItems(caption='Partition property', items=[
+        _I('property', [1]),
+    ])
     if res:
         prop = res['property']
-        getPartition(pf.canvas.selection, prop)
+        tools.getPartition(pf.canvas.selection, prop)
         pf.canvas.highlightSelection(pf.canvas.selection)
 
 
@@ -313,19 +313,20 @@ def actor_dialog():
 
 ##################### planes ##########################
 
-from pyformex.plugins.tools import Plane
 planes = objects.DrawableObjects(clas=Plane)
-pname = utils.autoName(Plane)
+pname = pf.autoName(Plane)
 
 def editPlane(plane, name):
-    res = pg.askItems([_I('Point', list(plane.point())),
-                         _I('Normal', list(plane.normal())),
-                         _I('Size', list(plane.size()))],
-                        caption = 'Edit Plane')
+    res = pg.askItems(aption='Edit Plane', items=[
+        _I('Point', list(plane.point())),
+        _I('Normal', list(plane.normal())),
+        _I('Size', list(plane.size())),
+    ])
     if res:
         plane.P = res['Point']
         plane.n = res['Normal']
         plane.s = res['Size']
+
 
 Plane.edit = editPlane
 
@@ -336,11 +337,12 @@ def exportDrawPlane(P, name):
 
 
 def createPlaneCoordsPointNormal():
-    res = pg.askItems([_I('Name', next(pname)),
-                         _I('Point', (0., 0., 0.)),
-                         _I('Normal', (1., 0., 0.)),
-                         _I('Size', (1., 1.))],
-                        caption = 'Create a new Plane')
+    res = pg.askItems(caption='Create a new Plane', items=[
+        _I('Name', next(pname)),
+        _I('Point', (0., 0., 0.)),
+        _I('Normal', (1., 0., 0.)),
+        _I('Size', (1., 1.)),
+    ])
     if res:
         name = res['Name']
         p = res['Point']
@@ -351,12 +353,13 @@ def createPlaneCoordsPointNormal():
 
 
 def createPlaneCoords3Points():
-    res = pg.askItems([_I('Name', next(pname)),
-                         _I('Point 1', (0., 0., 0.)),
-                         _I('Point 2', (0., 1., 0.)),
-                         _I('Point 3', (0., 0., 1.)),
-                         _I('Size', (1., 1.))],
-                        caption = 'Create a new Plane')
+    res = pg.askItems(caption='Create a new Plane', items=[
+        _I('Name', next(pname)),
+        _I('Point 1', (0., 0., 0.)),
+        _I('Point 2', (0., 1., 0.)),
+        _I('Point 3', (0., 0., 1.)),
+        _I('Size', (1., 1.)),
+    ])
     if res:
         name = res['Name']
         p1 = res['Point 1']
@@ -369,16 +372,17 @@ def createPlaneCoords3Points():
 
 
 def createPlaneVisual3Points():
-    res = pg.askItems([_I('Name', next(pname)),
-                         _I('Size', (1., 1.))],
-                        caption = 'Create a new Plane')
+    res = pg.askItems(caption='Create a new Plane', items=[
+        _I('Name', next(pname)),
+        _I('Size', (1., 1.)),
+    ])
     if res:
         name = res['Name']
         s = res['Size']
         picked = pg.pick('point')
         pts = tools.getCollection(picked)
         print(pts)
-        pts = Coords.concatenate(pts).reshape(-1, 3)
+        pts = pf.Coords.concatenate(pts).reshape(-1, 3)
         if len(pts) == 3:
             P = Plane(pts, size=s)
             exportDrawPlane(P, name)
@@ -416,7 +420,7 @@ def sendMail():
         _I('cc', '', text="Cc:"),
         _I('subject', '', text="Subject:"),
         _I('text', '', itemtype='text', text="Message:"),
-       ])
+    ])
     if not res:
         return
 
@@ -444,7 +448,7 @@ def selectImage(extra_items=[]):
     filename = pf.cfg['datadir'] / 'butterfly.png'
     w, h = 200, 200
     image = None  # the loaded image
-    diag = None  # the image dialog
+    # diag = None  # the image dialog
 
     # construct the image previewer widget
     viewer = ImageView(filename, maxheight=h)
@@ -468,7 +472,7 @@ def selectImage(extra_items=[]):
         w, h = image.width(), image.height()
         print("size = %sx%s" % (w, h))
 
-        diag = currentDialog()
+        diag = pg.currentDialog()
         if diag:
             diag.updateData({'nx': w, 'ny': h})
 
@@ -484,7 +488,7 @@ def selectImage(extra_items=[]):
         _I('viewer', viewer, itemtype='widget'),  # the image previewing widget
         _I('nx', w, text='width'),
         _I('ny', h, text='height'),
-        ] + extra_items)
+    ] + extra_items)
 
     if not res:
         return None, None
@@ -498,16 +502,16 @@ def selectImage(extra_items=[]):
 
 
 def showImage():
-    clear()
+    pg.clear()
     im, res = selectImage()
     if im:
-        drawImage(im)
+        pg.drawImage(im)
 
 def showImage3D():
-    clear()
+    pg.clear()
     im, res = selectImage([_I('pixel cell', choices=['dot', 'quad'])])
     if im:
-        drawImage3D(im, pixel=res['pixel cell'])
+        pg.drawImage3D(im, pixel=res['pixel cell'])
 
 
 ################### menu #################
@@ -523,25 +527,25 @@ def create_menu(before='help'):
             ('Show Labels', LABELS.draw),
             ('Clear Labels', LABELS.clear),
             ('Print Labels', LABELS.printc),
-            ]),
+        ]),
         ('Query/Label 2D', [
             ('Point', labelPoints2DDialog, {'data': 'point'}),
             ('Coords', labelPoints2DDialog, {'data': 'coords'}),
             ('Distance', labelPoints2DDialog, {'data': 'dist'}),
             ('Angle', labelPoints2DDialog, {'data': 'angle'}),
-            ]),
+        ]),
         ('Query', [
             ('Actors', toolbar.query, {'data': 'actor'}),
             ('Elements', toolbar.query, {'data': 'element'}),
             ('Points', toolbar.query, {'data': 'point'}),
             ('Distance', toolbar.query_distance),
             ('Angle', toolbar.query_angle),
-            ]),
+        ]),
         ('Pick', [
             ("Actors", toolbar.picksel, {'data': 'actor'}),
             ("Elements", toolbar.picksel, {'data': 'element'}),
             ("Points", toolbar.picksel, {'data': 'point'}),
-            ]),
+        ]),
         ('With picked', [
             ('Show Report', report_selection),
             ('Set Property', setprop_selection),
@@ -552,31 +556,32 @@ def create_menu(before='help'):
             # ('Export', export_selection),
             ('Focus', focus_selection),
             ('Actor dialog', actor_dialog),
-            ]),
+        ]),
         ("Remove Highlights", pg.removeHighlight),
         ("---", None),
         ("Create Plane", [
             ("Coordinates",
-                [("Point and normal", createPlaneCoordsPointNormal),
-                ("Three points", createPlaneCoords3Points),
-                ]),
+             [("Point and normal", createPlaneCoordsPointNormal),
+              ("Three points", createPlaneCoords3Points),
+              ]),
             ("Visually",
-                [("Three points", createPlaneVisual3Points),
-                ]),
-            ]),
+             [("Three points", createPlaneVisual3Points),
+              ]),
+        ]),
         ('Planes', [
             ("Select", planes.ask),
             ("Draw Selection", planes.draw),
             ("Forget Selection", planes.forget),
-            ]),
+        ]),
         ("---", None),
         ("Show an Image file on the canvas", showImage),
         ("Show an Image file as Formex", showImage3D),
-        ("DOS to Unix", dos2unix, dict(tooltip="Convert a text file from DOS to Unix line terminators")),
+        ("DOS to Unix", dos2unix, dict(
+            tooltip="Convert a text file from DOS to Unix line terminators")),
         ("Unix to DOS", unix2dos),
         ("Send Mail", sendMail),
         ("---", None),
-        ]
+    ]
     return menu.Menu('Tools', items=MenuData, parent=pf.GUI.menu, before=before)
 
 

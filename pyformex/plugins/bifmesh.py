@@ -1,4 +1,4 @@
-# flake8: noqa
+#
 ##
 ##  SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
@@ -24,52 +24,27 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-#
-##
-##  SPDX-FileCopyrightText: © 2007-2023 Benedict Verhegghe <bverheg@gmail.com>
-##  SPDX-License-Identifier: GPL-3.0-or-later
-##
-##  This file is part of pyFormex 3.4  (Thu Nov 16 18:07:39 CET 2023)
-##  pyFormex is a tool for generating, manipulating and transforming 3D
-##  geometrical models by sequences of mathematical operations.
-##  Home page: https://pyformex.org
-##  Project page: https://savannah.nongnu.org/projects/pyformex/
-##  Development: https://gitlab.com/bverheg/pyformex
-##  Distributed under the GNU General Public License version 3 or later.
-##
-##  This program is free software: you can redistribute it and/or modify
-##  it under the terms of the GNU General Public License as published by
-##  the Free Software Foundation, either version 3 of the License, or
-##  (at your option) any later version.
-##
-##  This program is distributed in the hope that it will be useful,
-##  but WITHOUT ANY WARRANTY; without even the implied warranty of
-##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-##  GNU General Public License for more details.
-##
-##  You should have received a copy of the GNU General Public License
-##  along with this program.  If not, see http://www.gnu.org/licenses/.
-##
-
-"""Vascular Sweeping Mesher
+"""Vascular Bifurcation Sweeping Mesher
 
 """
 import numpy as np
 
-from pyformex.trisurface import *
-from pyformex.core import *
-from pyformex.simple import *
-from pyformex.connectivity import *
-from pyformex.curve import *
-from pyformex.plugins.isopar import *
-from pyformex.elements import *
+import pyformex as pf
+pg = pf.gui.guicore
 
-from pyformex.plugins.fe import *
-from pyformex.mesh import *
-from pyformex.project import *
-from pyformex.geomtools import triangleCircumCircle
+# from pyformex.trisurface import *
+# from pyformex.core import *
+# from pyformex.simple import *
+# from pyformex.connectivity import *
+# from pyformex.curve import *
+# from pyformex.plugins.isopar import *
+# from pyformex.elements import *
 
-from pyformex.gui.draw import draw, zoomAll, sleep, undraw
+# from pyformex.plugins.fe import *
+# from pyformex.mesh import *
+# from pyformex.project import *
+# from pyformex.geomtools import triangleCircumCircle
+
 
 
 def structuredQuadMeshGrid(sgx=3, sgy=3, isopquad=None):
@@ -106,11 +81,11 @@ def findBisectrixUsingPlanes(cpx, centx):
     """it returns a bisectrix-points at each point of a Polygon (unit vector of the bisectrix). All the bisectrix-points are on the side of centx (inside the Polygon), regardless to the concavity or convexity of the angle, thus avoiding the problem of collinear or concave segments. The points will point toward the centx if the centx is offplane. It uses the lines from intersection of 2 planes."""
     cx = np.concatenate([cpx, [cpx[0]]], axis=0)
     cx = np.concatenate([cx[:-1], cx[1:]], axis=-1).reshape(-1, 2, 3)
-#    draw(Formex(cx))
+#    pg.draw(Formex(cx))
 #    drawNumbers(Formex(cx))
 #    drawNumbers(Formex(cx[0]))
     if centx is None: centx=cx.reshape(-1, 3).mean(axis=0)
-    #draw(Formex(centx))
+    #pg.draw(Formex(centx))
     nx0=[]
     for i in range(cx.shape[0]):
         v0=cx[i, 1]-cx[i, 0]
@@ -125,7 +100,7 @@ def findBisectrixUsingPlanes(cpx, centx):
     nx1 = np.roll(nx1, 1, 0)
     nx = 0.5*(nx0+nx1)
     nx = at.normalize(nx)  # new added
-    #[draw(Formex([[cpx[i], cpx[i]+nx[i]]])) for i in range(cpx[:].shape[0])]
+    #[pg.draw(Formex([[cpx[i], cpx[i]+nx[i]]])) for i in range(cpx[:].shape[0])]
     return nx
 
 
@@ -137,7 +112,7 @@ def cpBoundaryLayer(BS,  centr, issection0=False,  bl_rel=0.2):
     if BS.shape[0]%2!=0: raise ValueError("BE CAREFUL: the number of points along each circular section need to be even to split a vessel in 2 halves with the same connectivity!")
     bllength=length(BS-centr).reshape(-1, 1)*bl_rel
     blvecn=findBisectrixUsingPlanes(BS, centr)  # unit vectors similar to bisectrix but obtained as intersection of planes
-    #draw(Formex(centr))
+    #pg.draw(Formex(centr))
     # print bisbs
     if issection0:  # inside the bifurcation center the 3 half sections need to touch each others on 1 single line. Thus, because the control points on this line (the bifurcation axis) needs to be the same, these 2 special points are defined differently, but only at the first section of each branches.
         blvecn[0]=normalize(centr-BS[0])
@@ -146,7 +121,7 @@ def cpBoundaryLayer(BS,  centr, issection0=False,  bl_rel=0.2):
     blvec=blvecn*bllength
     cpblayer=array([BS+blvec*i for i in [1., 2/3., 1/3., 0.]])
     cpblayer=swapaxes(cpblayer, 0, 1)
-    #draw(Formex(cpblayer[:].reshape(-1, 3)))
+    #pg.draw(Formex(cpblayer[:].reshape(-1, 3)))
     #drawNumbers(Formex(cpblayer[0]))
     r4= np.concatenate([i*3+np.arange(4) for i in np.arange(cpblayer.shape[0]//3)])
     r4[-1]=0
@@ -177,11 +152,11 @@ def cpQuarterLumen(lumb, centp, edgesq=0.75, diag=0.6*2**0.5, verbos=False):
     if verbos: print('---one Quarter of section is submapped in %d internal and %d transitional quad regions---'%(gridint.shape[0], gridext.shape[0]))
 #    gridG=concatenate([gridint, gridext], axis=0)
 #    print '---one Quarter of section is submapped in %d quad regions---'%gridG.shape[0]
-#    [draw(Formex(fo).setProp(i)) for  i, fo in enumerate(gridG) ]
+#    [pg.draw(Formex(fo).setProp(i)) for  i, fo in enumerate(gridG) ]
 #    for i in gridG:
 #        di= [drawNumbers(Formex(i))]
-#        zoomAll()
-#        undraw(di)
+#        pg.zoomAll()
+#        pg.undraw(di)
 #    exit()
     return gridint, gridext
 
@@ -193,14 +168,14 @@ def visualizeSubmappingQuadRegion(sqr, timewait=None):
     for  i, f in enumerate(sqr):
         sqr0=Formex(sqrn3).isopar('quad16', f, sqr3)[:].reshape(-1, 3)
         sqr0=Formex(sqr0[sqre3])
-        draw(Formex(f).setProp(i+1))
-        draw(sqr0.setProp(i+1))
+        pg.draw(Formex(f).setProp(i+1))
+        pg.draw(sqr0.setProp(i+1))
         di= [drawNumbers(Formex(f))]
-        zoomAll()
+        pg.zoomAll()
         ###here check quality of G0: if it is not good enough, change the parameters of the cpQuarterLumen(quartsec[0], oc, edgesq= ..., diag= ...)
         if timewait!=None:
-            sleep(timewait)
-        undraw(di)
+            pg.sleep(timewait)
+        pg.undraw(di)
 
 
 def cpOneSection(hc, oc=None, isBranchingSection=False, verbos=False):

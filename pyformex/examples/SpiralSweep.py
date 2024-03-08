@@ -37,10 +37,12 @@ _name = 'SpiralSweep'
 
 import re
 import random
+import pyformex as pf
+pg = pf.gui.guicore
+_I = pg._I
+_G = pg._G
 
-from pyformex import simple
-
-linewidth(2)
+pg.linewidth(2)
 pg.clear()
 
 rfuncs = [
@@ -131,7 +133,7 @@ def createSpiralCurve(turns, nseg):
         zf = lambda x: 0.0
 
     X = pf.simple.grid1(nseg+1).scale(turns*2*np.pi/nseg)
-    Y = X.spiral((1,0,2), rfunc=rf, zfunc=zf, angle_spec=at.RAD)
+    Y = X.spiral((1,0,2), rfunc=rf, zfunc=zf, angle_spec=pf.RAD)
     return pf.PolyLine(Y)
 
 
@@ -143,14 +145,14 @@ def show():
     globals().update(dialog.results)
 
     PL = createSpiralCurve(turns, nmod)
-    drawSpiralCurve(PL, nwires, red, blue)
+    drawSpiralCurve(PL, nwires, 'red', 'blue')
 
     if spread:
         at = PL.atLength(PL.nparts)
         X = PL.pointsAt(at)
         PL = pf.PolyLine(X)
         pg.clear()
-        drawSpiralCurve(PL, nwires, green, blue)
+        drawSpiralCurve(PL, nwires, 'green', 'blue')
 
 
     if sweep:

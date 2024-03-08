@@ -30,10 +30,6 @@ This module allows to import and export some simple geometrical items
 in DXF format.
 """
 import pyformex as pf
-from pyformex import curve
-from pyformex import utils
-from pyformex.core import Formex
-
 
 # Avoid compilation problems
 def execSource(s, g):
@@ -80,16 +76,16 @@ def readDXF(filename):
     type 'Arc', 'Line', 'Polyline', 'Vertex'.
     """
     print(filename)
-    if utils.External.has('dxfparser'):
+    if pf.External.has('dxfparser'):
         cmd = 'pyformex-dxfparser %s 2>/dev/null' % filename
         print(cmd)
-        P = utils.command(cmd, shell=True)
+        P = pf.utils.command(cmd, shell=True)
         if P.returncode==0:
             return P.stdout
         else:
             return ''
     else:
-        utils.warn('warn_dxf_noparser')
+        pf.utils.warn('warn_dxf_noparser')
         return ''
 
 
@@ -156,7 +152,7 @@ def convertDXF(text):
     def Arc(x0, y0, z0, r, a0, a1):
         global Entities, Vertices
         count = len(Entities)
-        part = curve.Arc(center=[x0, y0, z0], radius=r, angles=[a0, a1]).setProp(count)
+        part = pf.curve.Arc(center=[x0, y0, z0], radius=r, angles=[a0, a1]).setProp(count)
         part.dxftype = 'Arc'
         Entities.append(part)
 
@@ -166,7 +162,7 @@ def convertDXF(text):
     def Line(x0, y0, z0, x1, y1, z1):
         global Entities, Vertices
         count = len(Entities)
-        part = curve.PolyLine([[x0, y0, z0], [x1, y1, z1]]).setProp(count)
+        part = pf.PolyLine([[x0, y0, z0], [x1, y1, z1]]).setProp(count)
         part.dxftype = 'Line'
         Entities.append(part)
 
@@ -179,7 +175,7 @@ def convertDXF(text):
     def EndPolyline():
         global Entities, Vertices
         count = len(Entities) - 1
-        part = curve.PolyLine(Vertices).setProp(count)
+        part = pf.PolyLine(Vertices).setProp(count)
         part.dxftype = 'Polyline'
         Entities[-1] = part
         Vertices = []
@@ -223,7 +219,7 @@ def toLines(coll, chordal=0.01, arcdiv=None):
             Lines.extend([a.toFormex() for a in v])
         elif k == 'Arc':
             Lines.extend([a.toFormex(chordal=chordal, ndiv=arcdiv) for a in v])
-    return Formex.concatenate(Lines)
+    return pf.Formex.concatenate(Lines)
 
 
 class DxfExporter():
@@ -370,11 +366,11 @@ def exportDxf(filename, coll):
     dxf.entities()
     for ent in coll:
         print(type(ent), ent)
-        if isinstance(ent, curve.Line):
+        if isinstance(ent, pf.curve.Line):
             dxf.line(ent.coords)
-        elif isinstance(ent, curve.Arc):
+        elif isinstance(ent, pf.curve.Arc):
             dxf.arc(ent.getCenter(), ent.radius, ent.angles)
-        elif isinstance(ent, curve.PolyLine):
+        elif isinstance(ent, pf.PolyLine):
             dxf.polyline(ent.coords)
         else:
             pf.warning(f"{type(ent)} objects can not yet be exported to DXF file")
@@ -387,17 +383,17 @@ def dxftext(obj):
     """
     Examples
     --------
-    >>> L = curve.Line([[0.,0.,0.], [0.,1.,0.]])
+    >>> L = pf.curve.Line([[0.,0.,0.], [0.,1.,0.]])
     >>> print(dxftext(L))
     Line(0.0, 0.0, 0.0, 0.0, 1.0, 0.0)
-    >>> A = curve.Arc(center=[0.,0.,0.], radius=1., angles=(-90., 90.))
+    >>> A = pf.curve.Arc(center=[0.,0.,0.], radius=1., angles=(-90., 90.))
     >>> print(dxftext(A))
     Arc(0.0, 0.0, 0.0, 1.0, 270.0, 450.0)
     """
-    if isinstance(obj, curve.Line):
+    if isinstance(obj, pf.curve.Line):
         d = tuple(obj.coords.ravel())
         s = f"Line{d}"
-    elif isinstance(obj, curve.Arc):
+    elif isinstance(obj, pf.curve.Arc):
         d = (*obj.center, obj.radius, *obj.angles)
         s = f"Arc{d}"
     return s
@@ -413,11 +409,9 @@ def exportDxfText(filename, parts):
 # An example
 
 if __name__ == '__draw__':
-    # pf.chdir(__file__)
-    from pyformex.simple import circle
-    from pyformex.gui.draw import draw
-    c = circle(360./20., 360./20., 360.)
-    draw(c)
+    pg = pf.gui.guicore
+    c = pf.simple.circle(360./20., 360./20., 360.)
+    pg.draw(c)
     exportDXF('circle1.dxf', c)
 
 # End

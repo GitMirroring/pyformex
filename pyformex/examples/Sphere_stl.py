@@ -44,7 +44,7 @@ def run():
 
     # Create points
     dy = float(top-bot) / n
-    F = [Formex(np.zeros((m+1, 1, 3)))]
+    F = [pf.Formex(np.zeros((m+1, 1, 3)))]
     for i in range(n):
         dx = 360./(m+i)
         f = pf.Formex([[[j*dx, (i+1)*dy, 0]] for j in range(m+i+1)])
@@ -55,10 +55,10 @@ def run():
     if pg.ack("Create Line model?"):
         G = [[], [], []]
         for i, f in enumerate(F[1:]):
-            G[0].append(connect([f, f], bias=[0, 1]))
-            G[1].append(connect([F[i], f], bias=[0, 0]))
+            G[0].append(pf.connect([f, f], bias=[0, 1]))
+            G[1].append(pf.connect([F[i], f], bias=[0, 0]))
             if i > 0:
-                G[2].append(connect([F[i], f], bias=[0, 1]))
+                G[2].append(pf.connect([F[i], f], bias=[0, 1]))
         G = [pf.Formex.concatenate(Gi) for Gi in G]
         for i, f in enumerate(G):
             f.setProp(i)
@@ -75,9 +75,9 @@ def run():
     if pg.ack("Create Surface model?"):
         G = [[], []]
         for i, f in enumerate(F[1:]):
-           G[0].append(connect([F[i], f, f], bias=[0, 1, 0]))
+           G[0].append(pf.connect([F[i], f, f], bias=[0, 1, 0]))
            if i > 0:
-               G[1].append(connect([F[i], F[i], f], bias=[0, 1, 1]))
+               G[1].append(pf.connect([F[i], F[i], f], bias=[0, 1, 1]))
         G = [pf.Formex.concatenate(Gi) for Gi in G]
         for i, f in enumerate(G):
            f.setProp(i+1)

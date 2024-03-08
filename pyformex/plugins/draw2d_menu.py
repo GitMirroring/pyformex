@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """2D drawing menu
 
 This pyFormex plugin menu provides some interactive 2D drawing functions.
@@ -33,9 +32,8 @@ on a plane with any orientation in space. The constructed geometry always
 has 3D coordinates in the global cartesian coordinate system.
 """
 import pyformex as pf
-from pyformex.gui import draw
-from pyformex.gui import menu
 from . import draw2d
+pg = pf.gui.guicore
 
 ################################## Menu #############################
 
@@ -54,7 +52,7 @@ def create_menu(before='help'):
         ("&Split Curve", draw2d.split_curve),
         ("---", None),
     ]
-    w = menu.Menu('Draw2d', items=MenuData, parent=pf.GUI.menu, before=before)
+    w = pg.menu.Menu('Draw2d', items=MenuData, parent=pf.GUI.menu, before=before)
     return w
 
 def on_reload():

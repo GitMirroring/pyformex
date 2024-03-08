@@ -530,30 +530,30 @@ def colorArray(colors):
 
 # predefined pyFormex colors
 PF_COLORS = {
-    'darkgrey'       : Color.grey(0.4),
-    'red'            : Color(1.0, 0.0, 0.0),
-    'green'          : Color(0.0, 1.0, 0.0),
-    'blue'           : Color(0.2, 0.5, 1.0),
-    'cyan'           : Color(0.0, 1.0, 1.0),
-    'magenta'        : Color(1.0, 0.0, 1.0),
-    'yellow'         : Color(1.0, 1.0, 0.0),
-    'white'          : Color.grey(1.0),
-    'black'          : Color.grey(0.0),
-    'darkred'        : Color(0.6, 0.0, 0.0),
-    'darkgreen'      : Color(0.0, 0.5, 0.0),
-    'darkblue'       : Color(0.1, 0.2, 0.6),
-    'darkcyan'       : Color(0.0, 0.6, 0.6),
-    'darkmagenta'    : Color(0.6, 0.0, 0.6),
-    'darkyellow'     : Color(0.6, 0.6, 0.0),
-    'lightgrey'      : Color.grey(0.8),
-    'mediumgrey'     : Color.grey(0.6),
-    'pyformex_pink'  : Color(1.0, 0.2, 0.4),
-    'orange'         : Color(1.0, 0.5, 0.0),
-    'purple'         : Color(0.6, 0.2, 1.0),
-    'brown'          : Color(0.6, 0.4, 0.2),
-    'gold'           : Color(1.0, 0.8, 0.0),
-    'orchid'         : Color(0.8, 0.4, 0.9),
-    'lightlightgrey' : Color.grey(0.9),
+    'darkgrey'       : Color.grey(0.4),       # noqa: E203
+    'red'            : Color(1.0, 0.0, 0.0),  # noqa: E203
+    'green'          : Color(0.0, 1.0, 0.0),  # noqa: E203
+    'blue'           : Color(0.2, 0.5, 1.0),  # noqa: E203
+    'cyan'           : Color(0.0, 1.0, 1.0),  # noqa: E203
+    'magenta'        : Color(1.0, 0.0, 1.0),  # noqa: E203
+    'yellow'         : Color(1.0, 1.0, 0.0),  # noqa: E203
+    'white'          : Color.grey(1.0),       # noqa: E203
+    'black'          : Color.grey(0.0),       # noqa: E203
+    'darkred'        : Color(0.6, 0.0, 0.0),  # noqa: E203
+    'darkgreen'      : Color(0.0, 0.5, 0.0),  # noqa: E203
+    'darkblue'       : Color(0.1, 0.2, 0.6),  # noqa: E203
+    'darkcyan'       : Color(0.0, 0.6, 0.6),  # noqa: E203
+    'darkmagenta'    : Color(0.6, 0.0, 0.6),  # noqa: E203
+    'darkyellow'     : Color(0.6, 0.6, 0.0),  # noqa: E203
+    'lightgrey'      : Color.grey(0.8),       # noqa: E203
+    'mediumgrey'     : Color.grey(0.6),       # noqa: E203
+    'pyformex_pink'  : Color(1.0, 0.2, 0.4),  # noqa: E203
+    'orange'         : Color(1.0, 0.5, 0.0),  # noqa: E203
+    'purple'         : Color(0.6, 0.2, 1.0),  # noqa: E203
+    'brown'          : Color(0.6, 0.4, 0.2),  # noqa: E203
+    'gold'           : Color(1.0, 0.8, 0.0),  # noqa: E203
+    'orchid'         : Color(0.8, 0.4, 0.9),  # noqa: E203
+    'lightlightgrey' : Color.grey(0.9),       # noqa: E203
 }
 
 # make the PF-colors available as names
@@ -567,7 +567,7 @@ Palette = {
 }
 
 # Set the default Color.palette
-#Color.palette = colorArray(list(PF_COLORS.values()))
+# Color.palette = colorArray(list(PF_COLORS.values()))
 Color.setPalette(PF_COLORS.values())
 
 
@@ -1011,7 +1011,6 @@ def printc(*args, sep=' ', end='\n', file=None, flush=False,
 # TODO: can we remove some of these?
 palette = Color.palette
 grey = Color.grey
-#globals().update(colorset('pf'))
 
 ############################
 ## deprecated functions ##

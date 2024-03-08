@@ -71,20 +71,20 @@ def run():
 
     # draw a cross at the center of the square
     # pos is 3D, therefore values are world coordinates
-    decorate(Text('+', pos=(0, 0, 0), gravity='', size=40, color='red'))
+    pg.decorate(Text('+', pos=(0, 0, 0), gravity='', size=40, color='red'))
 
     # draw a string using the default_font texture
     # pos is 2D, therefore values are pixel coordinates
-    decorate(Text("Hegemony!", pos=(40, 60), size=30, offset=(0.0, 0.0, 1)))
-    decorate(Text("Hegemony!", (0, 0), size=20, color='red', gravity='NE'))
-    decorate(Text("Hegemony!", (10, 30), size=20, color='red'))
+    pg.decorate(Text("Hegemony!", pos=(40, 60), size=30, offset=(0.0, 0.0, 1)))
+    pg.decorate(Text("Hegemony!", (0, 0), size=20, color='red', gravity='NE'))
+    pg.decorate(Text("Hegemony!", (10, 30), size=20, color='red'))
 
     # use a TextArray to draw text at the corners of the square
     corners = F.coords[F.elems[0]]
     U = TextArray(["Lower left corner", "Lower right corner"], pos=corners[:2], size=18, gravity='S')
-    decorate(U)
+    pg.decorate(U)
     V = TextArray(["Upper right corner", "Upper left corner"], pos=corners[2:], size=18, gravity='N')
-    decorate(V)
+    pg.decorate(V)
 
     # draw a cross at the upper corners using an image file
     imagefile = pf.cfg['datadir'] / 'mark_cross.png'

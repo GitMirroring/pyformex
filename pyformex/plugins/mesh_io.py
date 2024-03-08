@@ -71,7 +71,7 @@ def writeMesh(fn, M):
     Examples
     --------
     >>> from pyformex.mesh import Mesh
-    >>> f = Path('test_filewrite.off')
+    >>> f = pf.Path('test_filewrite.off')
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeMesh(f, M)
     >>> print(f.read_text())
@@ -89,7 +89,7 @@ def writeMesh(fn, M):
     <BLANKLINE>
     >>> f.remove()
     """
-    fn = Path(fn)
+    fn = pf.Path(fn)
     eltype = M.elName()
     cell_type = pyformex_to_meshio_type.get(eltype, None)
     if cell_type is None:

@@ -47,7 +47,7 @@ def run():
     ns = 6   # number of steps
 
     pg.smooth()
-    setView('front')
+    pg.setView('front')
     for i in range(ns):
         print("nx=%s, ny=%s" % (nx, ny))
         b = sphere2(nx, ny, bot=-90, top=90).translate(0, -1.0)
@@ -55,7 +55,7 @@ def run():
         s = s.translate(0, 1.0)
         s.setProp(3)
         pg.clear()
-        bb = bbox([b, s])
+        bb = pf.bbox([b, s])
         pg.draw(b, bbox=bb, wait=False)
         pg.draw(s, bbox=bb)  # ,color='random')
         nx = int(m*nx)

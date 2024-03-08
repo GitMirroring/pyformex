@@ -37,22 +37,22 @@ resulting structure can be shown. The parameters can also be saved to a
 file. Finally, the GUi also allows to replay the whole set of saved
 structures.
 """
-
-
 _level = 'advanced'
 _topic = ['geometry']
 _techniques = ['dialog', 'persistence']
 
-from pyformex.simple import rectangle
-from pyformex.utils import NameSequence
+import pyformex as pf
 from pyformex.plugins.imagearray import *
+pg = pf.gui.guicore
+_I = pg._I
+_G = pg._G
 
 dialog = None
 savefile = None
 tol = 1.e-4
 
-gname = NameSequence('Grid-0')
-sname = NameSequence('Shape-0')
+gname = pf.NameSequence('Grid-0')
+sname = pf.NameSequence('Shape-0')
 
 color = None
 bkcolor = None
@@ -68,7 +68,7 @@ def createGrid():
         diag = grid_base[-1]
     else:
         diag = ''
-    B = rectangle(nx, ny, b, h, diag=diag, bias=grid_bias).translate([x_range[0], y_range[0], 1.])
+    B = pf.simple.rectangle(nx, ny, b, h, diag=diag, bias=grid_bias).translate([x_range[0], y_range[0], 1.])
     if grid_skewness != 0.0:
         B = B.shear(0, 1, grid_skewness*b*ny/(h*nx))
     if x_clip:
@@ -222,7 +222,7 @@ dialog_items = [
 
 dialog_actions = [
     ('Close', close),
-    ('Reset', reset),
+    ('Reset', pg.reset),
     ('Replay', replay),
     ('Save', save),
     ('Grid', showGrid),
@@ -263,7 +263,7 @@ def run():
     pg.lights(True)
     pg.transparent(False)
     createDialog()
-    setView('eggview', (0., -30., 0.))
+    pg.setView('eggview', (0., -30., 0.))
     pg.view('eggview')
     dialog.show(timeoutfunc=timeOut)
     pf.script.scriptLock(__file__)

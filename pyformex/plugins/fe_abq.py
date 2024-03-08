@@ -87,16 +87,16 @@ def abqInputNames(job):
     --------
     >>> jobname, filename = abqInputNames('myjob.inp')
     >>> jobname, filename.relative_to(Path.cwd())
-    ('myjob', Path('myjob.inp'))
+    ('myjob', pf.Path('myjob.inp'))
     >>> jobname, filename = abqInputNames('/home/user/mydict/myjob.inp')
     >>> print(jobname, filename)
     myjob /home/user/mydict/myjob.inp
     >>> jobname, filename = abqInputNames('mydict/myjob')
     >>> jobname, filename.relative_to(Path.cwd())
-    ('myjob', Path('mydict/myjob.inp'))
+    ('myjob', pf.Path('mydict/myjob.inp'))
 
     """
-    job = Path(job)
+    job = pf.Path(job)
     jobname = job.stem
     filename = job.with_suffix('.inp').resolve()
     return jobname, filename
@@ -3418,7 +3418,7 @@ def exportMesh(filename, mesh, eltype='ELTYPE', header=''):
     Examples
     --------
     >>> from pyformex.mesh import Mesh
-    >>> f = Path('test_filewrite.off')
+    >>> f = pf.Path('test_filewrite.off')
     >>> M = Mesh(eltype='quad4').subdivide(2,2)
     >>> exportMesh(f, M, 'S4')
     >>> print(f.read_text())

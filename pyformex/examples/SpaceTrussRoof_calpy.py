@@ -32,6 +32,7 @@ _level = 'advanced'
 _topics = ['FEA']
 _techniques = ['dialog', 'animation', 'persistence', 'color']
 
+import sys
 import time
 
 from pyformex.plugins.properties import *
@@ -55,7 +56,7 @@ def run():
         pf.warning("Calpy could not be loaded")
         return
 
-    if not checkWorkdir():
+    if not pg.checkWorkdir():
         error("No writable path: I can not execute the simulation.\nCopy the script to a writable path and try running from there.")
         return
 
@@ -75,9 +76,9 @@ def run():
     #Creating the model
     ###################
 
-    top = (Formex('l:1').replicm((nx-1, ny)) + pf.Formex('l:2').replicm((nx, ny-1))).scale(dx)
+    top = (pf.Formex('l:1').replicm((nx-1, ny)) + pf.Formex('l:2').replicm((nx, ny-1))).scale(dx)
     top.setProp(3)
-    bottom = (Formex('l:1').replicm((nx, ny+1)) + pf.Formex('l:2').replicm((nx+1, ny))).scale(dx).translate([-dx/2, -dx/2, -ht])
+    bottom = (pf.Formex('l:1').replicm((nx, ny+1)) + pf.Formex('l:2').replicm((nx+1, ny))).scale(dx).translate([-dx/2, -dx/2, -ht])
     bottom.setProp(0)
     T0 = pf.Formex(4*[[[0, 0, 0]]]) 	   # 4 times the corner of the top deck
     T4 = bottom.select([0, 1, nx, nx+1])  # 4 nodes of corner module of bottom deck
@@ -87,7 +88,7 @@ def run():
     F = (top+bottom+dia)
 
     # Show upright
-    createView('myview1', (0., -90., 0.))
+    pg.createView('myview1', (0., -90., 0.))
     pg.clear()
     pg.linewidth(1)
     pg.draw(F, view='myview1')
@@ -174,10 +175,10 @@ def run():
 
     # Running calpy analysis
     print("Performing analysis: this may take some time")
-    if checkWorkdir():
+    if pg.checkWorkdir():
         indir = pf.cfg['workdir']
     else:
-        tmpdir = pf.utils.TempDir()
+        tmpdir = pf.pf.TempDir()
         indir = tmpdir.path
     outfile = indir / pf.Path(__file__).with_suffix('.out')
     print("Output is written to file '%s'" % outfile.resolve())
@@ -227,7 +228,7 @@ def run():
             pg.draw(M, color=cval)
             pg.drawText('Normal force in the truss members', (300, 50), size=14)
             CLA = ColorLegend(CS, 100, 10, 10, 30, 200, size=14)
-            decorate(CLA)
+            pg.decorate(CLA)
 
 
         # Show a deformed plot

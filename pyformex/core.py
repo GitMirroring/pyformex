@@ -30,19 +30,28 @@ This module defines which symbols are always imported when
 you run a script, and thus constitute the core part
 of the pyFormex scripting language.
 
-In an app, you implicitely import these definitions by adding::
+All the definitions in this module are imported into the pyformex module
+at the end of the pyFormex startup. The recommended way to use the core
+is to use the short 'pf' alias::
 
-  from pyformex.script import *
+  import pyformex as pf
 
-or, if you also need GUI functionality::
+and then prefix everyhing you need with a 'pf.'.
 
-  from pyformex.gui.draw import *
+There is a similar :mod:`gui.guicore` module with the GUI functionality.
+
+Examples
+--------
+>>> import pyformex as pf
+>>> print(pf.Version())
+pyFormex 4...
+>>> print(pf.Color('red'))
+(1.0, 0.0, 0.0)
 
 Warning
 -------
 This module is currently in transient state and subject to future changes.
 """
-#import numpy as np
 from . import arraytools
 from . import candy
 from . import color
@@ -70,7 +79,7 @@ from .curve import BezierSpline, PolyLine, Contour
 from .elements import Elems
 from .field import Field
 from .fileread import readGeometry
-from .filetools import File
+from .filetools import File, TempFile, TempDir, NameSequence, autoName
 from .filewrite import  writeGeometry
 from .formex import Formex, connect
 from .geomfile import GeometryFile
@@ -83,10 +92,11 @@ from .polygons import Polygons
 from .project import Project
 from .pzffile import PzfFile
 from .olist import List
-from .software import Module, External
+from .software import Module, External, formatDict
 from .script import chdir, mkdir, breakpt, exit
 from .timing import Timing
 from .trisurface import TriSurface, mergedSurface, fillBorder
+from .utils import command
 from .varray import Varray
 
 from .plugins.nurbs import NurbsCurve, globalInterpolationCurve, NurbsSurface

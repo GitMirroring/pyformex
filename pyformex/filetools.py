@@ -31,9 +31,7 @@ import os
 import re
 import tempfile
 
-import pyformex as pf
 from pyformex.path import Path
-from pyformex import utils
 
 
 ####################################################################
@@ -376,7 +374,7 @@ def gzip(filename, gzipped=None, remove=True, level=5, compr='gz'):
         bzip2 compression.
     Returns
     -------
-    :class:`Path`
+    :class:`~pyformex.path.Path`
         The path of the compressed file.
 
     Examples
@@ -451,7 +449,7 @@ def gunzip(filename, unzipped=None, remove=True, compr='gz'):
 
     Returns
     -------
-    :class:`Path`
+    :class:`~Path`
         The name of the uncompressed file.
 
     Examples
@@ -507,28 +505,6 @@ def zipExtract(filename, members=None):
     from zipfile import ZipFile
     zfil = ZipFile(filename, 'r')
     zfil.extractall(members=members)
-
-
-###################### file conversion ###################
-
-
-def dos2unix(infile):
-    """Convert a text file to unix line endings."""
-    return utils.system(f"sed -i 's|$|\\r|' {infile}")
-
-
-def unix2dos(infile, outfile=None):
-    """Convert a text file to dos line endings."""
-    return utils.system(f"sed -i 's|\\r||' {infile}")
-
-
-def countLines(fn):
-    """Return the number of lines in a text file."""
-    P = utils.system(["wc", fn])
-    if P.returncode == 0:
-        return int(P.stdout.split()[0])
-    else:
-        return 0
 
 
 
@@ -868,111 +844,6 @@ def autoName(clas):
     if name not in _autoname:
         _autoname[name] = NameSequence(name+'-0')
     return _autoname[name]
-
-
-def listFonts(pattern='', include=None, exclude=None):
-    """List the fonts known to the system.
-
-    This uses the 'fc-list' command from the fontconfig package to find a list
-    of font files installed on the user's system. The list of files can be
-    restricted by three parameters: a pattern to be passed to the fc-list
-    command, an include regexp specifying which of the matching font files
-    should be retained, and an exclude regexp specifying which files
-    should be removed from the remaining list.
-
-    Parameters
-    ----------
-    pattern: str
-        A pattern string to pass to the fc-list command. For example,
-        a pattern 'mono' will only list monospaced fonts. Multiple
-        elements can be combined with a colon as separator. Example:
-        pattern='family=DejaVuSans:style=Bold'. An empty string selects
-        all font files.
-    include: str
-        Regex for grep to select the font files to include in the result.
-        If not specified, the pattern from the configuration variable
-        'fonts/include' is used. Example: the default configured
-        include='\\.ttf$' will only return font files with a .ttf suffix.
-        An empty string will include all files selected by the ``pattern``.
-    exclude: str
-        Regex for grep to select the font files to include in the result.
-        If not specified, the pattern from the configuration variable
-        'fonts/include' is used. Example: the default configured
-        exclude='Emoji' will exclude font files that have 'Emoji' in their name.
-        An empty string will exclude no files.
-
-    Returns
-    -------
-    list of :class:`Path`
-        A list of the font files found on the system. If fontconfig is not
-        installed, produces a warning and returns an empty list.
-
-    Examples
-    --------
-    >>> fonts = listFonts('mono')
-    >>> print(len(fonts) > 0 and fonts[0].is_file())
-    True
-    """
-    if include is None:
-        include = pf.cfg['fonts/include']
-    if exclude is None:
-        exclude = pf.cfg['fonts/exclude']
-    cmd = f"fc-list :{pattern} file | sed 's|.*file=||;s|:.*||;s| ||g'"
-    if include:
-        cmd += f" | grep '{include}'"
-    if exclude:
-        cmd += f" |grep -v '{exclude}'"
-    cmd += " | sort"
-    P = utils.system(cmd, shell=True)
-    if P.returncode:
-        pf.warning("fc-list could not find your font files.\n"
-                   "Maybe you do not have fontconfig installed?")
-        fonts = []
-    else:
-        fonts = [Path(f) for f in P.stdout.split('\n') if f]
-    return fonts
-
-
-def listMonoFonts():
-    """List the monospace fonts found on the system
-
-    This is equivalent to ``listFonts('mono')``
-
-    See Also
-    --------
-    listFonts
-    """
-    return listFonts('mono')
-
-
-def defaultMonoFont():
-    """Return a default monospace font for the system.
-
-    Returns
-    -------
-    :class:`Path`
-        If the configured 'fonts/default' has a matching font file on the
-        system, that  Path is returned. Else, the first file from
-        ``fontList('mono')`` is returned.
-
-    Raises
-    ------
-    ValuerError
-        If no monospace font was found on the system
-
-    Examples
-    --------
-    >>> print(defaultMonoFont())
-    /...DejaVuSansMono.ttf
-    """
-    for pattern in (f"fullname={pf.cfg['fonts/default']}", 'mono'):
-        fonts = listFonts(pattern)
-        if len(fonts) > 0:
-            font = fonts[0]
-            if font.is_file():
-                return font
-    raise ValueError(
-        "I could not find any monospace font file on your system")
 
 
 def diskSpace(path, units=None, ndigits=2):

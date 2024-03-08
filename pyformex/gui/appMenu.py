@@ -491,8 +491,7 @@ class AppMenu(menu.Menu):
         If recursive is True, also the files in submenu are played.
         If random is True, the files in any submenu are shuffled before running.
         """
-        from pyformex.gui.draw import layout, reset, sleep
-        from pyformex.gui import widgets
+        pg = pf.gui.guicore
 
         if self.mode != 'app':
             print("I can only do this in 'App' mode, not 'Script' mode")
@@ -521,14 +520,14 @@ class AppMenu(menu.Menu):
             print(f"Running {len(files)} applications from '{self.title()}'")
             print(files)
             pf.GUI.runallmode = True
-            save = widgets.input_timeout
+            save = pg.widgets.input_timeout
             pf.GUI.drawlock.free()
-            widgets.input_timeout = timeout
+            pg.widgets.input_timeout = timeout
             tcount = 0
             try:
                 for f in files:
-                    layout(1)
-                    reset()
+                    pg.layout(1)
+                    pg.reset()
                     pf.PF.clear()
                     print("Running app", f)
                     self.runApp(f)
@@ -536,9 +535,9 @@ class AppMenu(menu.Menu):
                     if pf.script.exitrequested:
                         break
                     tcount += 1
-                    sleep(pause)
+                    pg.sleep(pause)
             finally:
-                widgets.input_timeout = save
+                pg.widgets.input_timeout = save
                 pf.GUI.drawlock.allow()
                 pf.GUI.runallmode = False
 

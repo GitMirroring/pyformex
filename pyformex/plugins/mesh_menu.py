@@ -1,4 +1,4 @@
-# flake8: noqa
+#
 ##
 ##  SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
@@ -24,17 +24,12 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """mesh_menu.py
 
 Plugin menu with mesh operations.
 """
-
 import pyformex as pf
-from pyformex.gui import menu
-from pyformex.gui import draw as gs
-from pyformex.mesh import Mesh
-from pyformex.gui.draw import *
+pg = pf.gui.guicore
 
 _name_ = 'mesh_menu_'
 
@@ -129,7 +124,7 @@ def smoothMesh():
 
     meshes = [m.smooth(**res) for m in meshes]
     pf.PF.update2(selection.names, meshes)
-    clear()
+    pg.clear()
     selection.draw()
 
 
@@ -144,13 +139,13 @@ def subdivideMesh():
     eltypes = {m.elName() for m in meshes}
     print("eltypes in selected meshes: %s" % eltypes)
     if len(eltypes) > 1:
-        warning("I can only subdivide meshes with the same element type\nPlease narrow your selection before trying conversion.")
+        pf.warning("I can only subdivide meshes with the same element type\nPlease narrow your selection before trying conversion.")
         return
 
     oktypes = ['tri3', 'quad4']
     eltype = eltypes.pop()
     if eltype not in ['tri3', 'quad4']:
-        warning("I can only subdivide meshes of types %s" % ', '.join(oktypes))
+        pf.warning("I can only subdivide meshes of types %s" % ', '.join(oktypes))
         return
 
     if eltype == 'tri3':
@@ -182,13 +177,13 @@ def convertMesh():
     eltypes = {m.eltype for m in meshes}
     print("eltypes in selected meshes: %s" % [str(e) for e in eltypes])
     if len(eltypes) > 1:
-        warning("I can only convert meshes with the same element type\nPlease narrow your selection before trying conversion.")
+        pf.warning("I can only convert meshes with the same element type\nPlease narrow your selection before trying conversion.")
         return
     if len(eltypes) == 1:
         fromtype = eltypes.pop()
         choices = ["%s -> %s" % (fromtype, to) for to in fromtype.conversions]
         if len(choices) == 0:
-            warning("Sorry, can not convert a %s mesh"%fromtype)
+            pf.warning("Sorry, can not convert a %s mesh"%fromtype)
             return
         res = askItems([
             _I('_conversion', itemtype='vradio', text='Conversion Type', choices=choices),
@@ -328,7 +323,7 @@ def create_menu(before='help'):
         ("&Partition By Connection", partitionByConnection),
         ("---", None),
     ]
-    m = menu.Menu('Mesh', items=MenuData, parent=pf.GUI.menu, before=before)
+    m = pg.menu.Menu('Mesh', items=MenuData, parent=pf.GUI.menu, before=before)
     return m
 
 

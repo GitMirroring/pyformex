@@ -28,6 +28,8 @@
 
 This example illustrates remeshing a TriSurface
 """
+import pyformex as pf
+pg = pf.gui.guicore
 
 _level = 'normal'
 _topics = ['surface']
@@ -41,7 +43,7 @@ def run():
     T = S.remesh(npoints=2000, ndiv=3).removeNonManifold().fixNormals('internal')
     print(T)
     out = [S, T]
-    if pf.software.External.has('instant-meshes'):
+    if pf.External.has('instant-meshes'):
         global U, V
         U = S.remesh(method='instant', nplex=3, vertices=2000)
         print(U)

@@ -48,7 +48,7 @@ def run():
     show(f1)
     #
     print("Remove some of the bars")
-    f1 = f1.remove(Formex([[[2, 0], [3, 1]]]).replic(3, 2, 0))
+    f1 = f1.remove(pf.Formex([[[2, 0], [3, 1]]]).replic(3, 2, 0))
     show(f1)
     #
     print("Transform the octant into a circular sector")
@@ -81,7 +81,7 @@ def run():
 
     print("Create a dome from the circular layout")
     f2.setProp(3)
-    viewAngles(0., -45., 0.)
+    pg.viewAngles(0., -45., 0.)
     show(scallop(6, 1, 2, 0), None, False)
 
 

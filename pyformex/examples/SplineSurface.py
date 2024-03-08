@@ -24,7 +24,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""SplineSurfac
+"""SplineSurface
 
 This example illustrates some advanced geometrical modeling tools using
 spline curves and surfaces.
@@ -283,23 +283,22 @@ def area(C, nroll=0):
 def run():
     pg.clear()
     pg.smoothwire()
-
-    from pyformex.gui.widgets import pf.simple.nputItem as I
+    _I = pg._I
 
     res = pg.askItems([
-        I('base', itemtype='vradio', choices=[
+        _I('base', itemtype='vradio', choices=[
             'Circles and Ellipses',
             'Power Curves',
             'Kinked Artery',
             ]),
-        I('ncurve', value=12, text='Number of spline curves'),
-        I('nu', value=36, text='Number of cells along splines'),
-        I('refine', False),
-        I('nv', value=12, text='Number of cells across splines'),
-        I('align', False),
-        I('aligndir', 1),
-        I('alignmax', True),
-        ])
+        _I('ncurve', value=12, text='Number of spline curves'),
+        _I('nu', value=36, text='Number of cells along splines'),
+        _I('refine', False),
+        _I('nv', value=12, text='Number of cells across splines'),
+        _I('align', False),
+        _I('aligndir', 1),
+        _I('alignmax', True),
+    ])
 
     if not res:
         return

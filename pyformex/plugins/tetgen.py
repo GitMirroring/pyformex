@@ -37,12 +37,11 @@ import numpy as np
 import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
-from pyformex import Path
 from pyformex import filewrite
 from pyformex.core import Coords, Mesh, TriSurface
 from pyformex.connectivity import Connectivity
 
-utils.External.require('tetgen')
+pf.External.require('tetgen')
 
 
 def readNodeFile(fn):
@@ -83,7 +82,7 @@ def readSmeshFile(fn):
 
     Returns an array of triangle elements.
     """
-    fn = Path(fn)
+    fn = pf.Path(fn)
     with open(fn, 'r') as fil:
 
         # node section.
@@ -116,7 +115,7 @@ def readPolyFile(fn):
 
     Returns an array of triangle elements.
     """
-    fn = Path(fn)
+    fn = pf.Path(fn)
     with open(fn, 'r') as fil:
 
         # node section.
@@ -149,7 +148,7 @@ def readSurface(fn):
     The given filename is either the .node or .face file.
     Returns a tuple of (nodes,elems).
     """
-    fn = Path(fn)
+    fn = pf.Path(fn)
     nodeInfo = readNodeFile(fn.with_suffix('.node'))
     nodes = nodeInfo[0]
     print("Read %s nodes" % nodes.shape[0])
@@ -403,7 +402,7 @@ def writeSurface(fn, coords, elems):
     elems: array
         The element definitions in function of the vertex numbers.
     """
-    fn = Path(fn)
+    fn = pf.Path(fn)
     writeNodes(fn.with_suffix('.node'), coords)
     writeSmesh(fn.with_suffix('.smesh'), elems)
 
@@ -415,7 +414,7 @@ def writeTetMesh(fn, coords, elems):
     or else it is the basename where .node and .ele extensions will
     be appended.
     """
-    fn = Path(fn)
+    fn = pf.Path(fn)
     writeNodes(fn.with_suffix('.node'), coords)
     writeTmesh(fn.with_suffix('.ele'), elems)
 
@@ -427,7 +426,7 @@ def runTetgen(fn, options=''):
     tetgen will generate a volume tetraeder mesh inside the surface,
     and create a new approximation of the surface as a by-product.
     """
-    if not utils.External.has('tetgen'):
+    if not pf.External.has('tetgen'):
         pf.warning("""..
 
 I could not find the 'tetgen' command.
@@ -437,7 +436,7 @@ tetgen is a quality tetrahedral mesh generator and a 3D Delaunay triangulator.\
 """)
         return
 
-    if Path(fn).exists():
+    if pf.Path(fn).exists():
         P = utils.command('tetgen -z%s %s' % (options, fn))
         return P
 
@@ -467,7 +466,7 @@ def readTetgen(fn):
 
     """
     res = {}
-    fn = Path(fn)
+    fn = pf.Path(fn)
     ext = fn.suffix
     if ext == '.node':
         nodes = readNodeFile(fn)[0]
@@ -504,10 +503,10 @@ def readTetgen(fn):
 #    from pyformex.simple import regularGrid
 #    X = Coords(regularGrid([0., 0., 0.], [1., 1., 1.],
 #        [10, 10, 10]).reshape(-1, 3)).addNoise(rsize=0.05,asize=0.5)
-#    draw(X)
+#    pg.draw(X)
 #    from pyformex.plugins.tetgen import tetgenConvexHull
 #    tch, ch =tetgenConvexHull( X)
-#    draw(ch, color='red', marksize=10)
+#    pg.draw(ch, color='red', marksize=10)
 
 def tetgenConvexHull(pts):
     """Tetralize the convex hull of some points.
@@ -527,7 +526,7 @@ def tetgenConvexHull(pts):
     If all points are on the same plane there is no convex hull.
 
     """
-    with utils.TempDir() as tmpdir:
+    with pf.TempDir() as tmpdir:
         fn = tmpdir / 'convexhull.node'
         writeNodes(fn, coords=pts, offset=0)
         P = utils.command('tetgen %s' % fn)
@@ -547,7 +546,7 @@ def checkSelfIntersectionsWithTetgen(self, verbose=False):
 
     Returns pairs of intersecting triangles
     """
-    with utils.TempDir() as tmpdir:
+    with pf.TempDir() as tmpdir:
         fn = tmpdir / 'surface'
         writeSurface(fn, self.coords, self.elems)
         options = '-V' if verbose else ''
@@ -594,14 +593,14 @@ def tetMesh(surfacefile, quality=2.0, volume=None, outputdir=None):
         options += 'q%f' % quality
     if volume is not None:
         options += 'a%f' % volume
-    surfacefile = Path(surfacefile)
+    surfacefile = pf.Path(surfacefile)
     if not surfacefile.exists() or \
        surfacefile.suffix not in ['.off', '.stl']:
         raise ValueError("Invalid surfacefile %s" % surfacefile)
     if outputdir is None:
         outputdir = surfacefile.parent
     else:
-        outputdir = Path(outputdir)
+        outputdir = pf.Path(outputdir)
         surfacefile.symlink(outputdir)
         surfacefile = outputdir / surfacefile.name
     runTetgen(surfacefile, options)

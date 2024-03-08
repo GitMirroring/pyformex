@@ -39,7 +39,7 @@
 This module defines the Field class, which can be used to describe
 scalar and vectorial field data over a geometrical domain.
 """
-from pyformex import utils
+from pyformex.filetools import autoName
 import pyformex.arraytools as at
 
 ##############################################################
@@ -199,7 +199,7 @@ class Field():
      [1.5 0.5]]
     """
 
-    _autoname = utils.autoName('Field')
+    _autoname = autoName('Field')
 
     def __init__(self, geometry, fldtype, data, fldname=None):
         """Initialize a Field."""

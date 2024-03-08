@@ -37,6 +37,7 @@ _topics = ['geometry']
 _techniques = ['color', 'random']
 
 
+import numpy as np
 nstars = 200  # number of stars
 minpoints = 5  # minimum number of points in the stars
 maxpoints = 15  # maximum number of points in the stars

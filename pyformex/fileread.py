@@ -42,7 +42,9 @@ from .varray import Varray
 from .coords import Coords
 from .elements import Elems
 from .mesh import Mesh
+from .trisurface import TriSurface
 from .polygons import Polygons
+from .project import Project
 from .pzffile import PzfFile
 
 __all__ = ('readGeometry', )
@@ -129,7 +131,7 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
         # if mplex is not None:
         #     poly = poly.reduce(mplex)
         if name is None:
-            name = next(utils.autoName(Polygons))
+            name = next(pf.autoName(Polygons))
         res = {name: poly}
 
     elif filetype == 'neu' and target != 'surface':
@@ -138,11 +140,11 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
 
     # Beware! this should come after 'obj'... poly types, otherwise
     # non-triangles in the files will be skipped
-    elif filetype in utils.fileTypes('surface') or \
-         filetype in utils.fileTypes('tetsurf') or \
-         filetype in utils.fileTypes('vtk'):
+    elif (filetype in utils.fileTypes('surface') or
+          filetype in utils.fileTypes('tetsurf') or
+          filetype in utils.fileTypes('vtk')):
         S = TriSurface.read(filename)
-        name = next(utils.autoName(TriSurface))
+        name = next(pf.autoName(TriSurface))
         res = {name: S}
 
     elif filetype == 'inp':
@@ -865,7 +867,7 @@ def stlConvert(stlname, outname=None, binary=False, options='-d'):
         ftype = 'stlb'
 
     if ftype in ['off', 'stl', 'stla', 'stlb']:
-        utils.External.has('admesh')
+        pf.External.has('admesh')
         cmdopt = {'off': '--write-off', 'stlb': '-b'}.get(ftype, '-a')
         cmd = f"admesh {options} {cmdopt} '{outname}' '{stlname}'"
     elif ftype == 'gts':

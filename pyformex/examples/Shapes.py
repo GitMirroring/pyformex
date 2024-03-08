@@ -37,13 +37,15 @@ pyFormex code.
 Later I added some nice utilities to make it worthwile as a programming example.
 It would be nice a nice exercise to add a GUI to create and position the shapes.
 """
+import pyformex as pf
+
 _level = 'normal'
 _topics = ['illustration']
 _techniques = ['animation']
 
 
 
-class Polygon(Mesh):
+class Polygon(pf.Mesh):
     def __init__(self, coords, *args, **kargs):
         super().__init__(coords, np.arange(len(coords)).reshape(1,-1),
                          eltype='polygon')
@@ -56,7 +58,7 @@ def triangle():
     return Polygon([[0., 0., 0.], [1., 0., 0.], [0.5, 0.5*np.sqrt(3.), 0.]])
 
 def square():
-    return Polygon(Coords('0123'))
+    return Polygon(pf.Coords('0123'))
 
 
 class Shape():
@@ -72,7 +74,7 @@ class Shape():
     def make(self):
         self.F = globals()[self.shape]().scale(self.size).translate(self.position)
 
-    def pg.draw(self):
+    def draw(self):
         self.A = pg.draw(self.F, color=self.color)
 
     def hide(self):

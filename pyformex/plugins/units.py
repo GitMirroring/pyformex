@@ -35,9 +35,9 @@ have a look at http://home.tiscali.be/be052320/Unum.html and make an
 implementation based on unum. If you GPL it and send it to me, I might
 include it in this distribution.
 """
-
 from pyformex import utils
-utils.External.require('units')
+from pyformex.software import External
+External.require('units')
 
 def convertUnits(From, To):
     """Converts between conformable units.

@@ -33,11 +33,14 @@ _level = 'normal'
 _topics = ['geometry', 'mesh', 'drawing']
 _techniques = ['widgets', 'dialog', 'random', 'color']
 
-
+import pyformex as pf
+from pyformex.gui import guicore as pg
+_I = pg._I
 from numpy.random import rand
 
-setDrawOptions({'clear': True, 'bbox': 'auto'})
-linewidth(2)  # The linewidth option is not working nyet
+
+pg.setDrawOptions({'clear': True, 'bbox': 'auto'})
+pg.linewidth(2)  # The linewidth option is not working nyet
 
 geom_mode = ['Formex', 'Mesh']
 plexitude = [1, 2, 3, 4, 5, 6, 8]

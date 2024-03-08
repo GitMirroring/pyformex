@@ -52,8 +52,8 @@ class FEModel():
     Examples
     --------
     >>> from ..formex import Formex
-    >>> M0 = Formex('4:01234412').toMesh().setProp(1)
-    >>> M1 = Formex('3:027138').toMesh().setProp(2)
+    >>> M0 = pf.Formex('4:01234412').toMesh().setProp(1)
+    >>> M1 = pf.Formex('3:027138').toMesh().setProp(2)
     >>> FEM = FEModel([M0,M1])
     Finite Element Model
     Number of nodes: 7

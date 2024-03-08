@@ -250,7 +250,7 @@ def run():
         cmd = None
         if res['run']:
             cmd = {'CalculiX': 'ccx', 'Abaqus': 'abaqus'}[res['format']]
-            if not pf.utils.External.has(res['format'].lower()):
+            if not pf.External.has(res['format'].lower()):
                 ans = pf.warning(
                     "I did not find the command '%s' on your system.\n"
                     "If you continue, I can prepare the model and write "

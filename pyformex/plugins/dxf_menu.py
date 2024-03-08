@@ -1,4 +1,4 @@
-# flake8: noqa
+#
 ##
 ##  SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """DXF tools
 
 This module contains a set of tools for handling models read from DXF files.
@@ -37,13 +36,13 @@ handles import and export of the dxf model. The tools are mostly interactive.
 While they are intende mostly to be imported in other applications, a plugin
 menu is provided for standard tasks.
 """
-
+import pyformex as pf
 from pyformex.gui import menu
 from pyformex.plugins import dxf, geometry_menu
-
 from pyformex.connectivity import Connectivity
-from pyformex.gui.draw import *
-from pyformex.curve import *
+pg = pf.gui.guicore
+# from pyformex.gui.guicore import *
+# from pyformex.curve import *
 
 _name_ = 'dxf_menu'
 
@@ -63,7 +62,7 @@ def importDxf(convert=False, keep=False):
 
     If convert == False, this function returns the list imported DXF entities.
     """
-    fn = askFilename(filter='dxf')
+    fn = pf.askFilename(filter='dxf')
     if not fn:
         return
 
@@ -102,7 +101,7 @@ def importDxfText(text=None):
     """
     import types
     if text is None:
-        fn = askFilename(filter='dxftext')
+        fn = pf.askFilename(filter='dxftext')
         if not fn:
             return
         text = open(fn).read()
@@ -192,7 +191,7 @@ def exportDxfText():
     parts = pf.PF['_dxf_sel_']
     if parts:
         cur = pf.cfg['workdir']
-        fn = askFilename(cur, filter='dxftext')
+        fn = pf.askFilename(cur, filter='dxftext')
         if fn:
             dxf.exportDxfText(fn, parts)
             print("Wrote .dxftext file %s" % fn)
@@ -207,7 +206,7 @@ def exportDxf():
     parts = pf.PF['_dxf_sel_']
     if parts:
         cur = pf.cfg['workdir']
-        fn = askFilename(cur, filter='dxf')
+        fn = pf.askFilename(cur, filter='dxf')
         if fn:
             dxf.exportDxf(fn, parts)
 
@@ -217,7 +216,7 @@ def exportDxf():
 ##     F = pf.PF["_lines_"]
 ##     if F:
 ##         cur = pf.cfg['workdir']
-##         fn = askFilename(cur,filter='dxf')
+##         fn = pf.askFilename(cur,filter='dxf')
 ##         if fn:
 ##             dxf.exportDXF(fn,F)
 ##             print("Wrote .dxf file %s" % fn)
@@ -368,8 +367,8 @@ def convertToFormex():
         print("Number of lines: %s" % lines.nelems())
         pf.PF.update({'_dxf_lines_': lines})
 
-        clear()
-        draw(lines)
+        pg.clear()
+        pg.draw(lines)
 
 
 ##########################################################################
@@ -408,11 +407,11 @@ def drawParts(zoom=True, showpoints=None, shownumbers=None, showbif=None):
         return
     if showpoints is None:
         showpoints = _show_endpoints
-    clear()
+    pg.clear()
     if _show_colors:
-        draw(parts)
+        pg.draw(parts)
     else:
-        draw(parts, color=black)
+        pg.draw(parts, color=black)
     if zoom:
         zoomAll()
     if shownumbers:
@@ -421,7 +420,7 @@ def drawParts(zoom=True, showpoints=None, shownumbers=None, showbif=None):
         drawMarks(X, nrs, color=blue)  # ,color=nrs)
     if showpoints:
         endpoints, ind = endPoints(parts)
-        draw(endpoints)
+        pg.draw(endpoints)
         drawNumbers(endpoints)
     if showbif and 'bifurc' in pf.PF:
         bif = pf.PF['bifurc']
@@ -429,14 +428,14 @@ def drawParts(zoom=True, showpoints=None, shownumbers=None, showbif=None):
         for b in bif:
             for i in b:
                 p = parts[i]
-                draw(p, color=red, linewidth=3)
+                pg.draw(p, color=red, linewidth=3)
 
 
 def drawDxf():
     """Draw the imported dxf model"""
     dxf_parts = pf.PF['_dxf_import_']
     if dxf_parts:
-        draw(dxf_parts, color='black', nolight=True)
+        pg.draw(dxf_parts, color='black', nolight=True)
 
 def drawDxf(zoom=True):
     drawParts(zoom=zoom, showpoints=False, shownumbers=False,)
@@ -451,8 +450,8 @@ def drawCell(zoom=True,):
 
 
 def drawDirs():
-    x = Formex([p.pointsAt([0.5])[0] for p in parts])
-    v = Formex([p.directionsAt([0.5])[0] for p in parts])
+    x = pf.Formex([p.pointsAt([0.5])[0] for p in parts])
+    v = pf.Formex([p.directionsAt([0.5])[0] for p in parts])
     drawVectors(x, v, color=red)
 
 

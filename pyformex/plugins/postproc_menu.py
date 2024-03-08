@@ -1,4 +1,4 @@
-# flake8: noqa
+#
 ##
 ##  SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
@@ -30,15 +30,12 @@
 import numpy as np
 
 import pyformex as pf
-from pyformex import utils
-from pyformex.gui import menu, QtGui, QtCore, QtWidgets
-from pyformex.core import *
-from pyformex.gui.colorscale import ColorScale
-from pyformex.opengl.decors import ColorLegend
-from pyformex.gui.draw import *
-from pyformex.plugins.postproc import *
-from pyformex.plugins.fe_post import FeResult
-from pyformex.plugins.objects import Objects
+from ..gui import menu, QtGui, QtCore, QtWidgets, widgets
+from .. import guicore as pg
+from ..gui.guicore import _I, _T
+from .postproc import frameScale, norm2
+from .fe_post import FeResult
+from .objects import Objects
 
 
 class AttributeModel(QtCore.QAbstractTableModel):
@@ -49,7 +46,7 @@ class AttributeModel(QtCore.QAbstractTableModel):
     def __init__(self, name, dic=None, parent=None, *args):
         QtCore.QAbstractItemModel.__init__(self, parent, *args)
         if dic is None:
-            dic = gobals()
+            dic = globals()
         self.dic = dic
         self.name = name
         self.obj = dic.get(name, None)
@@ -72,7 +69,8 @@ class AttributeModel(QtCore.QAbstractTableModel):
             return self.items[index.row()][index.column()]
         return None
 
-    def headerData(self, col, orientation=QtCore.Qt.Horizontal, role=QtCore.Qt.DisplayRole):
+    def headerData(self, col, orientation=QtCore.Qt.Horizontal,
+                   role=QtCore.Qt.DisplayRole):
         if orientation == QtCore.Qt.Horizontal and role == QtCore.Qt.DisplayRole:
             return AttributeModel.header[col]
         return None
@@ -106,7 +104,8 @@ class DictModel(QtCore.QAbstractTableModel):
 
         return None
 
-    def headerData(self, col, orientation=QtCore.Qt.Horizontal, role=QtCore.Qt.DisplayRole):
+    def headerData(self, col, orientation=QtCore.Qt.Horizontal,
+                   role=QtCore.Qt.DisplayRole):
         if orientation == QtCore.Qt.Horizontal and role == QtCore.Qt.DisplayRole:
             return DictModel.header[col]
         return None
@@ -115,7 +114,8 @@ class DictModel(QtCore.QAbstractTableModel):
 class Table(QtWidgets.QDialog):
     """A dialog widget to show two-dimensional arrays of items."""
 
-    def __init__(self, datamodel, caption="pyFormex - Table", parent=None, actions=[('OK',)], default='OK'):
+    def __init__(self, datamodel, caption="pyFormex - Table", parent=None,
+                 actions=[('OK',)], default='OK'):
         """Create the Table dialog.
 
         data is a 2-D array of items, mith nrow rows and ncol columns.
@@ -142,27 +142,24 @@ class Table(QtWidgets.QDialog):
         self.setLayout(form)
         # print(table.size())
         # print(form.size())
-        #self.resize(table.size())
+        # self.resize(table.size())
         self.table = table
         self.show()
         self.setSizePolicy(QtGui.QSizePolicy.Minimum, QtGui.QSizePolicy.Minimum)
-        #form.setSizePolicy(QtGui.QSizePolicy.Minimum,QtGui.QSizePolicy.Minimum)
+        # form.setSizePolicy(QtGui.QSizePolicy.Minimum,QtGui.QSizePolicy.Minimum)
         table.setSizePolicy(QtGui.QSizePolicy.Minimum, QtGui.QSizePolicy.Minimum)
 
 
-
-
-if 'tbl' in globals():
-    if tbl is not None:
-        tbl.close()
 tbl = None
 
 def showfields():
     """Show the table of field acronyms."""
     global tbl
-    tbl = widgets.Table(result_types.items(), ['acronym', 'description'], actions=[('Cancel',), ('Ok',), ('Print', tblIndex)])
+    if tbl is not None:
+        tbl.close()
+    tbl = widgets.Table(result_types.items(), ['acronym', 'description'],
+                        actions=[('Cancel',), ('Ok',), ('Print', tblIndex)])
     tbl.show()
-
 
 
 def tblIndex():
@@ -172,25 +169,26 @@ def tblIndex():
     # print("(%s,%s)" % (r,c))
     m = tbl.table.model()
     p = m.data(m.index(r, c))
-    # print(p,p.toString(),p.toBool())
+    print(p, p.toString(), p.toBool())
 
 def showattr(name=None, dic=None):
     """Show the table of field acronyms."""
     global tbl
     if dic is None:
         dic = globals()
-    k = dic.keys()
-    sort(k)
-    # print(k)
+    k = sorted(dic.keys())
+    print(k)
     if name is None:
         name = 'dia_full'
-    tbl = AttributeTable(name, dic, actions=[('Cancel',), ('Ok',), ('Print', tblIndex)])
+    # TODO: Define this
+    # tbl = AttributeTable(name, dic, actions=[('Cancel',), ('Ok',), ('Print', tblIndex)])
     tbl.show()
 
 def showdict(dic, name=None):
     global tbl
     model = DictModel(dic, name)
-    tbl = Table(model, caption="Dict '%s'" % name, actions=[('Cancel',), ('Ok',), ('Print', tblIndex)])
+    tbl = Table(model, caption="Dict '%s'" % name,
+                actions=[('Cancel',), ('Ok',), ('Print', tblIndex)])
     tbl.show()
     tbl.table.resizeColumnsToContents()
     tbl.table.updateGeometry()
@@ -211,23 +209,23 @@ def named_item(items, name):
 
 
 def showModel(nodes=True, elems=True):
-    clear()
-    smoothwire()
-    lights(False)
-    transparent(True)
-    clear()
+    pg.clear()
+    pg.smoothwire()
+    pg.lights(False)
+    pg.transparent(True)
+    pg.clear()
     # print(DB.elems)
     for k in DB.elems:
         # TODO: WHY HAS THIS LOST THE ELTYPE coming from EeEx calpy????????
         # print("%s: %s" % (k, len(DB.elems[k])))
         # print(type(DB.elems[k]))
-        DB.elems[k] = Elems(DB.elems[k], eltype='quad%d'%DB.elems[k].shape[1])
-    M = [Mesh(DB.nodes, DB.elems[k], prop=k) for k in DB.elems]
+        DB.elems[k] = pf.Elems(DB.elems[k], eltype=f'quad{DB.elems[k].shape[1]}')
+    M = [pf.Mesh(DB.nodes, DB.elems[k], prop=k) for k in DB.elems]
     if nodes:
-        draw([m.coords for m in M], nolight=True)
+        pg.draw([m.coords for m in M], nolight=True)
     if elems:
-        draw(M)
-    zoomAll()
+        pg.draw(M)
+    pg.zoomAll()
 
 
 def showResults(nodes, elems, displ, text, val, showref=False, dscale=100.,
@@ -245,17 +243,20 @@ def showResults(nodes, elems, displ, text, val, showref=False, dscale=100.,
     subsequent deformation scales, with a sleeptime intermission,
     and the whole cycle will be repeated count times.
     """
-    clear()
+    pg.clear()
 
     if displ is not None:
-    # expand displ if it is smaller than nodes
+        # expand displ if it is smaller than nodes
         # e.g. in 2d returning only 2d displacements
         n = nodes.shape[1] - displ.shape[1]
         if n > 0:
-            displ = growAxis(displ, n, axis=1, fill=0.0)
+            displ = pf.at.growAxis(displ, n, axis=1, fill=0.0)
 
         if nodes.shape != displ.shape:
-            warning("The displacements do not match the mesh: the mesh coords have shape %s; but the displacements have shape %s. I will continue without displacements." % (nodes.shape, displ.shape))
+            pf.warning(
+                f"The displacements do not match the mesh: the mesh coords"
+                f"have shape {nodes.shape}; but the displacements have shape"
+                f" {displ.shape}. I will continue without displacements.")
             displ = None
 
     # print(f"Type of elems is {type(elems)}")
@@ -267,14 +268,18 @@ def showResults(nodes, elems, displ, text, val, showref=False, dscale=100.,
 
     # draw undeformed structure
     if showref:
-        ref = [Mesh(nodes, el, eltype='quad%d'%el.shape[1]) for el in elems]
-        draw(ref, bbox=None, color='green', linewidth=1, mode='wireframe', nolight=True)
+        ref = [pf.Mesh(nodes, el, eltype=f'quad{el.shape[1]}') for el in elems]
+        pg.draw(ref, bbox=None, color='green', linewidth=1, mode='wireframe',
+                nolight=True)
 
     # compute the colors according to the values
     multiplier = 0
     if val is not None:
         if val.shape != (nodes.shape[0],):
-            warning("The values do not match the mesh: there are %s nodes in the mesh, and I got values with shape %s. I will continue without showing values." % (nodes.shape[0], val.shape))
+            pf.warning(
+                f"The values do not match the mesh: there are {nodes.shape[0]}"
+                f" nodes in the mesh, and I got values with shape {val.shape}."
+                f" I will continue without showing values.")
             val = None
 
     if val is not None:
@@ -288,7 +293,7 @@ def showResults(nodes, elems, displ, text, val, showref=False, dscale=100.,
         scalev = [vmin, vmid, vmax]
         if max(scalev) > 0.0:
             logv = [abs(a) for a in scalev if a != 0.0]
-            logs = log10(logv)
+            logs = np.log10(logv)
             logma = int(logs.max())
         else:
             # All data = 0.0
@@ -298,10 +303,10 @@ def showResults(nodes, elems, displ, text, val, showref=False, dscale=100.,
             multiplier = 3 * ((2 - logma) // 3)
             # print("MULTIPLIER %s" % multiplier)
 
-        CS = ColorScale('RAINBOW', vmin, vmax, vmid, 1., 1.)
+        CS = pg.ColorScale('RAINBOW', vmin, vmax, vmid, 1., 1.)
         cval = np.array([CS.color(v) for v in val])
-        CLA = ColorLegend(CS, 100, 20, 20, 30, 200, scale=multiplier)
-        drawActor(CLA)
+        CLA = pg.ColorLegend(CS, 100, 20, 20, 30, 200, scale=multiplier)
+        pg.drawActor(CLA)
 
     # the supplied text
     if text:
@@ -310,35 +315,39 @@ def showResults(nodes, elems, displ, text, val, showref=False, dscale=100.,
         text = text.replace('%I', str(DB.inc))
         if multiplier != 0:
             text = text.replace('%M', ' (* 10**%s)' % -multiplier)
-        drawText(text, (200, 30))
+            pg.drawText(text, (200, 30))
 
-    smooth()
-    lights(False)
-    transparent(False)
+    pg.smooth()
+    pg.lights(False)
+    pg.transparent(False)
 
     # create the frames while displaying them
     dscale = np.array(dscale)
     frames = []   # a place to store the drawn frames
     bboxes = []
     if sleeptime >= 0:
-        delay(sleeptime)
+        pg.delay(sleeptime)
     for dsc in dscale.flat:
 
         if displ is None:
             dnodes = nodes
         else:
             dnodes = nodes + dsc * displ
-        deformed = [Mesh(dnodes, el, eltype='quad%d'%el.shape[1]) for el in elems]
-        bboxes.append(bbox(deformed))
-        # We store the changing parts of the display, so that we can
-        # easily remove/redisplay them
-        # print(val)
+            deformed = [pf.Mesh(dnodes, el, eltype=f'quad{el.shape[1]}')
+                        for el in elems]
+            bboxes.append(pg.bbox(deformed))
+            # We store the changing parts of the display, so that we can
+            # easily remove/redisplay them
+            # print(val)
         if val is None:
-            F = [draw(df, color='blue', view=None, bbox='last', wait=False) for df in deformed]
+            F = [pg.draw(df, color='blue', view=None, bbox='last', wait=False)
+                 for df in deformed]
         else:
-            # print([ df.report() + "\nCOLORS %s" % str(cval[el].shape)  for df,el in zip(deformed,elems) ])
-            F = [draw(df, color=cval[el], view=None, bbox='last', wait=False) for df, el in zip(deformed, elems)]
-        T = drawText('Deformation scale = %s' % dsc, (200, 10))
+            # print([ df.report() + "\nCOLORS %s" % str(cval[el].shape)
+            #     for df,el in zip(deformed,elems) ])
+            F = [pg.draw(df, color=cval[el], view=None, bbox='last', wait=False)
+                 for df, el in zip(deformed, elems)]
+            T = pg.drawText('Deformation scale = %s' % dsc, (200, 10))
 
         # remove the last frame
         # This is a clever trick: we remove the old drawings only after
@@ -347,12 +356,10 @@ def showResults(nodes, elems, displ, text, val, showref=False, dscale=100.,
         if len(frames) > 0:
             pf.canvas.removeActor(frames[-1][0])
             pf.canvas.removeDecoration(frames[-1][2])
-        # add the latest frame to the stored list of frames
+            # add the latest frame to the stored list of frames
         frames.append((F, [], T))
-        wait()
-
-    zoomBbox(bbox(bboxes))
-
+        pg.wait()
+    pg.zoomBbox(pg.bbox(bboxes))
     animateScenes(frames, count, sleeptime)
 
 
@@ -364,7 +371,7 @@ def animateScenes(scenes, count=1, sleeptime=None):
     (possibly empty) list of such items.
     """
     if sleeptime is not None:
-        delay(sleeptime)
+        pg.delay(sleeptime)
 
     # prepare to remove last scene
     FA, AA, TA = scenes[-1]  # !! not None: that would remove everything !!
@@ -386,7 +393,7 @@ def animateScenes(scenes, count=1, sleeptime=None):
             pf.canvas.display()
             pf.canvas.update()
             FA, AA, TA = F, A, T
-            wait()
+            pg.wait()
 
 
 ############################# PostProc #################################
@@ -408,7 +415,7 @@ def animateScenes(scenes, count=1, sleeptime=None):
 ##     def postABQ(self,fn=None):
 ##         """Translate an Abaqus .fil file in a postproc script."""
 ##         types = [ 'Abaqus results file (*.fil)' ]
-##         fn = askFilename(pf.cfg['workdir'],types)
+##         fn = pf.askFilename(pf.cfg['workdir'],types)
 ##         if fn:
 ##             pf.chdir(fn)
 ##             post = fn.with_suffix('.post')
@@ -418,9 +425,7 @@ def animateScenes(scenes, count=1, sleeptime=None):
 ##                 print(P.stdout)
 
 
-
 ################### menu #################
-
 
 ## class PostProcGui(PostProc):
 
@@ -555,7 +560,7 @@ def setDB(db):
         DB = db
     else:
         DB = None
-    pf.PF['PostProcMenu_result'] = DB
+        pf.PF['PostProcMenu_result'] = DB
 
 
 def selectDB(db=None):
@@ -575,7 +580,7 @@ def selectDB(db=None):
             print("Selected results database: %s" % selection.names[0])
     if db:
         setDB(db)
-        clear()
+        pg.clear()
         print(DB.about.get('heading', 'No Heading'))
         print('Stress tensor has %s components' % DB.datasize['S'])
         DB.printSteps()
@@ -597,9 +602,9 @@ def importCalculix(fn=None):
     """
     from pyformex.plugins import ccxdat, ccxinp
     if fn is None:
-        fn = askFilename(pf.cfg['workdir'], 'ccx')
+        fn = pf.askFilename(pf.cfg['workdir'], 'ccx')
     else:
-        fn = Path(fn)
+        fn = pf.Path(fn)
     if fn:
         pf.chdir(fn)
         if fn.lsuffix == '.inp':
@@ -615,7 +620,7 @@ def importCalculix(fn=None):
         # TODO: this does no longer work in py3
         meshes = list(parts.values())[0]
         print(type(meshes))
-        #fem = FEModel(meshes=meshes,fuse=False)
+        # fem = FEModel(meshes=meshes,fuse=False)
         DB = ccxdat.createResultDB(meshes)
         ngp = 8
         ccxdat.readResults(resfile, DB, DB.nnodes, DB.nelems, ngp)
@@ -641,9 +646,9 @@ def importFlavia(fn=None):
     """
     from pyformex.plugins.flavia import readFlavia
     if fn is None:
-        fn = askFilename(pf.cfg['workdir'], ['flavia', 'all'])
+        fn = pf.askFilename(pf.cfg['workdir'], ['flavia', 'all'])
     else:
-        fn = Path(fn)
+        fn = pf.Path(fn)
     if fn:
         pf.chdir(fn)
         if fn.lsuffix == '.msh':
@@ -655,7 +660,7 @@ def importFlavia(fn=None):
 
         db = readFlavia(meshfile, resfile)
         if not isinstance(db, FeResult):
-            warning("!Something went wrong during the import of the flavia database %s" % fn)
+            pf.warning(f"Error during import of flavia database {fn}")
             return
 
         ### ok: export and select the DB
@@ -669,33 +674,30 @@ def importFlavia(fn=None):
         selectDB(db)
 
 
-
 def importDB(fn=None):
     """Import a .post.py database and select it as the current."""
 
     if fn is None:
-        fn = askFilename(pf.cfg['workdir'], 'postproc')
+        fn = pf.askFilename(pf.cfg['workdir'], 'postproc')
     if fn:
         pf.chdir(fn)
-        sizeM = round(os.stat(fn).st_size * 1.e-6, 0)
-        if sizeM > 10.0 and ask("""
-BEWARE!!!
-
-The size of this file is very large: %.1fMB.
-It is unlikely that I will be able to process this file.
-I strongly recommend you to cancel the operation now.
-""" % sizeM, ["Continue", "Cancel"]) != "Continue":
+        sizeM = fn.size * 1.e-6
+        if sizeM > 10.0 and pg.ask(
+                f"The size of this file is very large: {sizeM:.1f}MB."
+                "It is unlikely that I will be able to process this file."
+                "I strongly recommend you to cancel the operation now.",
+                ["Continue", "Cancel"]) != "Continue":
             return
 
         # import the results DB
-        with busyCursor():
+        with pg.busyCursor():
             pf.script.run(fn)
 
         ### check whether the import succeeded
         name = FeResult._name_
         db = pf.PF[name]
         if not isinstance(db, FeResult):
-            warning("!Something went wrong during the import of the database %s" % fn)
+            pf.warning(f"Error during import of database {fn}")
             return
 
         ### ok: select the DB
@@ -725,24 +727,25 @@ def dialog_reset(data=None):
     # data is a dict with short keys/data
     if data is None:
         data = dict((i['name'], i.get('value', None)) for i in input_items)
-    dialog.updateData(data)
+        dialog.updateData(data)
 
 
 def show():
     """Show the results """
     if dialog.validate():
         data = shortkey_results(dialog.results)
-        show_results(data)
+        show_results(**data)
 
 
-def show_results(data):
+def show_results(step, inc, elgroup, autoscale, dscale, resindex,
+                 showref, symmetric_scale,
+                 animate, nframes, cycle, shape, count, sleeptime):
     """Show the current DB results using the settings in data.
 
     Note that while the data may contain a 'step' and 'inc' value,
     the displayed results are those of the step/inc in the database.
     """
-    globals().update(data)
-    DB.setStepInc(int(data['step']), int(data['inc']))
+    DB.setStepInc(int(step), int(inc))
 
     nodes = DB.nodes
     if elgroup == '--ALL--':
@@ -751,14 +754,13 @@ def show_results(data):
     else:
         elems = [DB.elems[elgroup]]
 
-    dscale = data['dscale']
     displ = DB.getres('U')
     if displ is not None:
         displ = displ[:, 0:3]
 
         if autoscale:
-            siz0 = Coords(nodes).sizes()
-            siz1 = Coords(displ).sizes()
+            siz0 = pf.Coords(nodes).sizes()
+            siz1 = pf.Coords(displ).sizes()
             if siz1.max() == 0.:
                 # all displacements are zero
                 dscale = 1.
@@ -768,7 +770,7 @@ def show_results(data):
                 print(w)
                 dscale = 0.5/(siz1[w]/siz0[w]).max()
                 print(dscale)
-                dscale = niceNumber(0.5/(siz1[w]/siz0[w]).max())
+                dscale = pf.at.niceNumber(0.5/(siz1[w]/siz0[w]).max())
 
     if animate:
         dscale = dscale * frameScale(nframes, cycle=cycle, shape=shape)
@@ -781,14 +783,15 @@ def show_results(data):
         key = list(result_types.keys())[resindex]
         if key == 'Computed':
             if askPoint():
-                val = Coords(nodes).distanceFromPoint(point)
+                val = pf.Coords(nodes).distanceFromPoint(point)
         else:
             val = DB.getres(key)
             if key == 'U':
                 val = norm2(val)
     if val is not None:
         txt += list(result_types.values())[resindex]
-    showResults(nodes, elems, displ, txt, val, showref, dscale, count, sleeptime, symmetric_scale)
+        showResults(nodes, elems, displ, txt, val, showref, dscale, count,
+                    sleeptime, symmetric_scale)
     return val
 
 
@@ -802,8 +805,8 @@ def show_DB_results():
         dialog.updateData({
             'step': DB.step,
             'inc': DB.inc,
-            })
-    # This shoud use show_results instead, with the stored data
+        })
+        # This shoud use show_results instead, with the stored data
     show()
 
 
@@ -825,10 +828,11 @@ def next_step():
 
 
 def open_dialog():
-    global dialog
+    global dialog, input_items
     if not checkDB():
-        warning("No results database was selected!")
+        pf.warning("No results database was selected!")
         return
+    _name = 'Results Dialog'
     close_dialog()
 
     def set_inc_choices(item):
@@ -848,22 +852,22 @@ def open_dialog():
             _I('dscale', text='Deformation scale', value=100.),
             _I('symmetric_scale', text='Symmetric scale', value=False),
             _I('showref', text='Show undeformed configuration', value=True),
-            ]),
+        ]),
         _T('Animation', [
             _I('animate', text='Animate results', value=False),
-            _I('shape', text='Amplitude shape', value='linear', itemtype='radio', choices=['linear', 'sine']),
-            _I('cycle', text='Animation cycle', value='updown', itemtype='radio', choices=['up', 'updown', 'revert']),
+            _I('shape', text='Amplitude shape', value='linear', itemtype='radio',
+               choices=['linear', 'sine']),
+            _I('cycle', text='Animation cycle', value='updown', itemtype='radio',
+               choices=['up', 'updown', 'revert']),
             _I('count', text='Number of cycles', value=5),
             _I('nframes', text='Number of frames', value=10),
             _I('sleeptime', text='Animation sleeptime', value=0.1),
-            ]),
-        ]
-
+        ]),
+    ]
     enablers = [
         ('autoscale', False, 'dscale'),
         ('animate', True, 'shape', 'cycle', 'count', 'nframes', 'sleeptime'),
-        ]
-
+    ]
     actions = [
         ('Prev Step', prev_step, 'rew'),
         ('Prev', prev_inc, 'prev'),
@@ -871,19 +875,14 @@ def open_dialog():
         ('Next Step', next_step, 'ff'),
         ('---',),
         ('Close', close_dialog),
-        ('Reset', reset),
+        ('Reset', pg.reset),
         # ('Select DB',selectDB),
         ('Show', show),
         # ('Show Fields',showfields),
         # ('Show Attr',showattr),
-        ]
-    dialog = Dialog(
-        input_items,
-        enablers = enablers,
-        caption='Results Dialog',
-        actions=actions,
-        default='Show',
-        )
+    ]
+    dialog = pg.Dialog(caption=_name, store=_name+'_data', items=input_items,
+                       enablers=enablers, actions=actions, default='Show')
     # Update the data items from saved values
     # try:
     #     newdata = pf.PF['PostProcMenu_data']
@@ -899,7 +898,7 @@ def open_dialog():
     # dialog['step'].setChoices(DB.getSteps())
     # dialog['inc'].setChoices(DB.getIncs(DB.getSteps()[0]))
     dialog.show()
-    #pf.PF['__PostProcMenu_dialog__'] = dialog
+    # pf.PF['__PostProcMenu_dialog__'] = dialog
 
 
 def close_dialog():
@@ -908,15 +907,15 @@ def close_dialog():
         if dialog.validate():
             data = shortkey_results(dialog.results)
             pf.PF['PostProcMenu_data'] = data
-        dialog.close()
-        dialog = None
+            dialog.close()
+            dialog = None
     if tbl:
         tbl.close()
 
 
 def askPoint():
     global point
-    res = askItems([('Point', point)])
+    res = pg.askItems([('Point', point)])
     if res:
         point = res['Point']
         return point
@@ -929,19 +928,19 @@ def askPoint():
 def create_menu(before='help'):
     """Create the Postproc menu."""
     MenuData = [
-#        ("&Translate Abaqus .fil to FeResult database",P.postABQ),
+        # ("&Translate Abaqus .fil to FeResult database",P.postABQ),
         ("&Read FeResult Database", importDB),
         ("&Read CalculiX results", importCalculix),
         ("&Read Flavia Database", importFlavia),
         ("&Select FeResult Data", selectDB),
-#        ("&Forget FeResult Data",P.selection.forget),
+        # ("&Forget FeResult Data",P.selection.forget),
         ("---", None),
         ("Show Geometry", showModel),
-#        ("Select Step/Inc",P.selectStepInc),
-#        ("Show Results",P.postProc),
+        # ("Select Step/Inc",P.selectStepInc),
+        # ("Show Results",P.postProc),
         ("Results Dialog", open_dialog),
         ("---", None),
-        ]
+    ]
     return menu.Menu('PostProc', items=MenuData, parent=pf.GUI.menu, before=before)
 
 

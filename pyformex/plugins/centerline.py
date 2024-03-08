@@ -83,7 +83,7 @@ def voronoi(fn):
     The output are the voronoi nodes and the corresponding radii
     of the voronoi spheres.
     """
-    fn = Path(fn)
+    fn = pf.Path(fn)
     S = TriSurface.read(fn)
     ftype = fn.lsuffix
     if ftype != '.smesh':
@@ -109,7 +109,7 @@ def voronoiInner(fn):
     The output are the voronoi nodes and the corresponding radii
     of the voronoi spheres.
     """
-    fn = Path(fn)
+    fn = pf.Path(fn)
     S = TriSurface.read(fn)
     ftype = fn.lsuffix
     if ftype != '.smesh':

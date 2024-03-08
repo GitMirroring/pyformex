@@ -108,7 +108,7 @@ def get_image_formats_magick():
     >>> len(r) == 0 or 'png' in r
     True
     """
-    if not utils.External.has('imagemagick'):
+    if not pf.External.has('imagemagick'):
         # ImageMagick not installed/detected
         return [], []
     # Detection with external ImageMagick command
@@ -594,7 +594,7 @@ def save_window_rect(filename, format, quality=-1, window='root', crop=None):
     if pf.debugon(pf.DEBUG.IMAGE):
         print(f"save_window_rect({filename!r}, {format!r},"
               f" quality={quality}, window={window!r}, crop={crop})")
-    utils.External.require('imagemagick')
+    pf.External.require('imagemagick')
     format = format.lower()
     cmd = ['import', '-window', window]
     if crop:
@@ -641,7 +641,7 @@ def tool_options(extent):
 def detect_tools():
     """Detect optional image saving tools"""
     global _image_tools_detected
-    if utils.External.has('imagemagick'):
+    if pf.External.has('imagemagick'):
         add_tool_options(
             'magick', ['canvas', 'central', 'window', 'border', 'screen'])
     if utils.Module.has('gl2ps'):
@@ -682,7 +682,7 @@ def saveImage(filename=None,    # noqa: C901
 
     Parameters
     ----------
-    filename: :term:`path_like` or :class:`~utils.NameSequence`
+    filename: :term:`path_like` or :class:`~pyformex.filetools.NameSequence`
         The path where the image is to be saved. If it is a NameSequence,
         the actual filename will be ``next(filename)``.
         If no filename is specified, nothing is saved and multisave mode
@@ -737,7 +737,7 @@ def saveImage(filename=None,    # noqa: C901
         If True and a filename was specified, multisave mode is switched on.
         In multisave mode, images will repeatedly be saved on demand or
         automatically. The filename is turned into a
-        :class:`~utils.NameSequence`
+        :class:`~pf.NameSequence`
         to generate consecutive file names for the images. The images are saved
         with the same format, quality and size. In multisave mode, each call
         to :func:`saveNext` will save an image to the next generated file name.
@@ -751,7 +751,7 @@ def saveImage(filename=None,    # noqa: C901
         be saved by hitting a hotkey (configurable in the settings).
     autosave: bool, optional
         If True, a new image will be saved on each execution of the
-        :func:`~gui.draw` function.
+        :func:`~gui.guiscript.draw` function.
     verbose: True, optional
         If True, additional error or warning messages may be displayed.
 
@@ -774,7 +774,7 @@ def saveImage(filename=None,    # noqa: C901
     if filename is None:
         return
 
-    if isinstance(filename, utils.NameSequence) and not multi:
+    if isinstance(filename, pf.NameSequence) and not multi:
         fileseq = filename
         filename = next(fileseq)
     else:
@@ -800,7 +800,7 @@ def saveImage(filename=None,    # noqa: C901
         crop = (x0 + 1, y0 + 1, x1 - x0 - 1, y1 - y0 - 1)
 
     if multi:  # Start multisave mode
-        fileseq = utils.NameSequence(filename)
+        fileseq = pf.NameSequence(filename)
         while Path(fileseq.peek()).exists():
             next(fileseq)
         print(f"Start multisave mode to files: {fileseq.template} ({format})")
@@ -824,7 +824,7 @@ def saveImage(filename=None,    # noqa: C901
         sta = -1
         if tool == 'magick':
             # Grab from X server buffers (needs external ImageMagick)
-            utils.External.require('imagemagick')
+            pf.External.require('imagemagick')
             windowname = None  # use pyFormex window
             if extent == 'canvas':
                 crop = 'vp'
@@ -846,7 +846,7 @@ def saveImage(filename=None,    # noqa: C901
                               size=size, crop=crop, alpha=alpha)
             elif extent == 'allvps':
                 suffix = filename.lsuffix
-                fileseq = utils.NameSequence(
+                fileseq = pf.NameSequence(
                     filename.with_suffix('_vp0'), suffix)
                 sta = 0
                 for vp in pf.GUI.viewports.all:

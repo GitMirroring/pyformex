@@ -56,7 +56,7 @@ import pyformex as pf
 pg = pf.gui.guicore
 from pyformex.plugins import nurbs
 
-AN = pf.utils.autoName('nurbssurface')
+AN = pf.autoName('nurbssurface')
 
 draw_points = True
 draw_surf = True

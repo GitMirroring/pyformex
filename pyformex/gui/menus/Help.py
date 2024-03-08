@@ -168,7 +168,7 @@ def catchAndDisplay(expression):
     """Catch stdout from a Python expression and display it in a window."""
     save = sys.stdout
     try:
-        with pf.utils.TempFile() as f:
+        with pf.TempFile() as f:
             sys.stdout = f
             eval(expression)
             f.seek(0)
@@ -181,7 +181,7 @@ def opengl():
     """Display the OpenGL format description."""
     from .. import qtgl
     from ...opengl import gl
-    s = pf.utils.formatDict(gl.gl_version()) + '\n'
+    s = pf.pf.formatDict(gl.gl_version()) + '\n'
     s += qtgl.OpenGLFormat(pf.canvas.format())
     pg.showText(s, mono=True)
 
@@ -290,7 +290,7 @@ def install_external(pkgdir, prgname):
     if P.returncode:
         pg.showText(P.stdout + P.stderr)
     else:
-        if pf.utils.External.has(prgname, check=True):
+        if pf.External.has(prgname, check=True):
             info = f"Succesfully installed {prgname}"
         else:
             info ="You should now restart pyFormex!"

@@ -35,15 +35,17 @@ _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['transform', 'spiral']
 
+import numpy as np
+import pyformex as pf
 
 def createLine(nseg, turns):
     """Create a line along x-as with nseg segments and length nturns*360"""
-    return pf.PolyLine(simple.grid1(nseg+1).scale(turns*2*np.pi/nseg))
+    return pf.PolyLine(pf.simple.grid1(nseg+1).scale(turns*2*np.pi/nseg))
 
 def createSpiral(nseg=100, turns=1., phi=30., alpha=70., c=0.):
     X = pf.simple.grid1(nseg+1).scale(turns*2*np.pi/nseg)
     a = pf.tand(phi)
-    b = pf.tand(phi) / ph.pf.tand(alpha)
+    b = pf.tand(phi) / pf.tand(alpha)
     zf = lambda x: c * np.exp(b*x)
     rf = lambda x: a * np.exp(b*x)
     Y = X.spiral((1,0,2), rfunc=rf, zfunc=zf, angle_spec=pf.RAD)

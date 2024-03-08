@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Slice
 
 This example illustrates the 'cutWithPlane' method applied on a
@@ -33,7 +32,7 @@ surface and the animation of the results.
 A model of a horse is repeatedly cut by a plane and the cut-off parts
 are rotated and translated.
 """
-
+import pyformex as pf
 
 _level = 'advanced'
 _topics = ['surface']
@@ -52,7 +51,7 @@ def askSlices(bb):
         xmin, xmax = bb[:, axis]
         dx =  (xmax-xmin) / nslices
         x = np.arange(nslices+1) * dx
-        N = unitVector(axis)
+        N = pf.at.unitVector(axis)
         P = [bb[0]+N*s for s in x]
         return P, N, totalrot
     else:
@@ -64,8 +63,8 @@ def run():
     pg.smooth()
     pg.lights(True)
     pg.transparent(False)
-    setView('horse', [20, 20, 0])
-    S = TriSurface.read(pf.cfg['datadir'] / 'horse.off')
+    pg.setView('horse', [20, 20, 0])
+    S = pf.TriSurface.read(pf.cfg['datadir'] / 'horse.off')
     bb = S.bbox()
 
     t = -0.3
@@ -104,7 +103,7 @@ def run():
         pg.sleep(0.3)
         pg.undecorate(T)
         pg.sleep(0.3)
-        decorate(T)
+        pg.decorate(T)
 
 if __name__ == '__draw__':
     run()

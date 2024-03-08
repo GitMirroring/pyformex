@@ -68,7 +68,7 @@ def drawImage(grid, base, patch):
     Each element of grid will be filled by a kx*ky patch of colors.
     """
     mT = [patch.isopar('quad8', x, base) for x in grid.coords]
-    return [draw(i, color=c, alpha=0.99, bbox='last', nolight=True, wait=False) for i, c in zip(mT, pcolor)]
+    return [pg.draw(i, color=c, alpha=0.99, bbox='last', nolight=True, wait=False) for i, c in zip(mT, pcolor)]
 
 
 def run():
@@ -83,7 +83,7 @@ def run():
     scaled_image = None
 
     # read the teapot surface
-    T = TriSurface.read(pf.cfg['datadir'] / 'teapot1.off')
+    T = pf.TriSurface.read(pf.cfg['datadir'] / 'teapot1.off')
     xmin, xmax = T.bbox()
     T= T.trl(-T.center()).scale(4./(xmax[0]-xmin[0])).setProp(2)
     pg.draw(T)

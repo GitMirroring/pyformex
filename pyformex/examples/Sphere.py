@@ -79,7 +79,7 @@ def run():
     g = g.translate([-rd, 0, 0])
     h = h.translate([rd, 0, 0])
     pg.clear()
-    bb = bbox([g, h])
+    bb = pf.bbox([g, h])
     pg.draw(g, bbox=bb)
     pg.draw(h, bbox=bb)
 

@@ -119,7 +119,7 @@ def _finalize_gui_startup():
         '_G': guicore._G,
         '_C': guicore._C,
         '_T': guicore._T,
-        })
+    })
 
 
 # End

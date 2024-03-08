@@ -53,7 +53,7 @@ def run():
     if pg.checkWorkdir():
         indir = pf.cfg['workdir']
     else:
-        tmpdir = pf.utils.TempDir()
+        tmpdir = pf.pf.TempDir()
         indir = tmpdir.path
 
     pf.writeGeometry(indir / 'test.pgf', obj)

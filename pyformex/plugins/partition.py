@@ -28,12 +28,10 @@
 
 """
 import numpy as np
-
 import pyformex as pf
-from pyformex import Path
 from pyformex import geomtools
 from pyformex.opengl import decors
-from pyformex.gui import draw as ps
+import pyformex.gui.guicore as pg
 
 inverse = np.linalg.linalg.inv
 
@@ -45,7 +43,7 @@ def prepare(V):
     V = V.translate(-V.center())
     P = V.center()
     print("Initial P = %s" % P)
-    VA = ps.draw(V, bbox=None, color='black')
+    VA = pg.draw(V, bbox=None, color='black')
     area, norm = geomtools.areaNormals(V.coords)
     N = norm[0]
     return V, P, N
@@ -65,8 +63,8 @@ def testview(F, V, P):
     V = V.affine(inverse(m[0:3, 0:3])).translate(-P)
     print(V.center())
     print(F.center())
-    ps.undraw(VA)
-    VA = ps.draw(V)
+    pg.undraw(VA)
+    VA = pg.draw(V)
     area, norm = geomtools.areaNormals(V.coords)
     N = np.norm[0]
     return P, N
@@ -142,15 +140,15 @@ def partition(Fin, prop=0):
     F.setProp(prop)
 
     # draw it
-    ps.linewidth(1)
-    ps.perspective(False)
-    ps.clear()
-    FA = ps.draw(F, view='front')
+    pg.linewidth(1)
+    pg.perspective(False)
+    pg.clear()
+    FA = pg.draw(F, view='front')
 
     # create a centered cross plane, large enough
     # bb = F.bbox()
     siz = F.sizes().max()
-    V = ps.Formex([[[0., 0., 0.], [1., 0., 0.], [1., 1., 0.]],
+    V = pg.Formex([[[0., 0., 0.], [1., 0., 0.], [1., 1., 0.]],
                    [[1., 1., 0.], [0., 1., 0.], [0., 0., 0.]]], 0)
     V = V.translate(-V.center()).rotate(90, 1).scale(siz)
 
@@ -158,52 +156,52 @@ def partition(Fin, prop=0):
 
     pf.GUI.signals.WAKEUP.connect(wakeup)
 
-    ps.linewidth(2)
+    pg.linewidth(2)
     w, h = pf.canvas.width(), pf.canvas.height()
-    ps.fgcolor('magenta')
+    pg.fgcolor('magenta')
     SD = decors.Line(w/2, 0, w/2, h)
-    ps.decorate(SD)
-    ps.fgcolor(pf.color.black)
+    pg.decorate(SD)
+    pg.fgcolor(pf.color.black)
 
     V, P, N = prepare(V)
     while True:
-        res = ps.ask("", ["Adjust Cut", "Keep Cut", "Finish"])
+        res = pg.ask("", ["Adjust Cut", "Keep Cut", "Finish"])
         if res == "Adjust Cut":
             P, N = testview(F, V, P)
             print("Plane: point %s, normal %s" % (P, N))
         elif res == "Keep Cut":
-            ps.undraw(FA)
-            # ps.undraw(VA)
+            pg.undraw(FA)
+            # pg.undraw(VA)
             cut_planes.append((P, N))
             prop += 1
             F = colorCut(F, -P, N, prop)
-            FA = ps.draw(F)
-            ps.undraw(VA)
+            FA = pg.draw(F)
+            pg.undraw(VA)
             V, P, N = prepare(V)
         else:
             break
 
     pf.GUI.signals.WAKEUP.disconnect(wakeup)
-    ps.clear()
-    ps.draw(F)
+    pg.clear()
+    pg.draw(F)
     Fin.setProp(F.prop)
     return np.array(cut_planes)
 
 
 def savePartitions(F):
-    print("Current dir is %s" % Path.cwd())
-    if ps.ack("Save the partitioned Formex?"):
-        ps.writeGeometry('partition.pzf', {'partition': F})
-        ps.clear()
+    print("Current dir is %s" % pf.Path.cwd())
+    if pg.ack("Save the partitioned Formex?"):
+        pg.writeGeometry('partition.pzf', {'partition': F})
+        pg.clear()
 
-    if ps.ack("Reread/draw the partitioned Formex?"):
-        F = ps.readGeometry('partition.pzf')['partition']
-        ps.draw(F)
+    if pg.ack("Reread/draw the partitioned Formex?"):
+        F = pf.readGeometry('partition.pzf')['partition']
+        pg.draw(F)
 
     d = splitProp(F, 'part')
 
-    if ps.ack("Save the partitions separately?"):
-        ps.writeGeometry('partitions.pzf', d)
+    if pg.ack("Save the partitions separately?"):
+        pf.writeGeometry('partitions.pzf', d)
 
 
 # End

@@ -98,7 +98,7 @@ def Axes(cs=None, *, size=1.0, psize=0.5, reverse=True,
     col = color[:3]
     if reverse:
         # Add negative axes
-        M = Mesh.concatenate([M, M.reflect(dir=[0, 1, 2], pos=coords[3])])
+        M = Mesh.concatenate([M, M.reflectPoint(coords[3])])
         col = color[:6]
     M.attrib(
         color=col, lighting=False, opak=True, linewidth=linewidth, **kargs

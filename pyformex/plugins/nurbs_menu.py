@@ -28,13 +28,12 @@
 
 """
 import pyformex as pf
-from ..gui import guiscript as pg
-_I = pg._I
-from pyformex import utils
 from pyformex.gui import menu
 from . import draw2d
 from .nurbs import NurbsCurve
 from .objects import DrawableObjects
+pg = pf.gui.guicore
+_I = pg._I
 
 
 # We subclass the DrawableObject to change its toggleAnnotation method
@@ -89,16 +88,16 @@ class _options():
 
 
 def drawNurbs(N):
-    draw.draw(N, color=_options.color, nolight=True)
+    pg.draw(N, color=_options.color, nolight=True)
     if _options.ctrl:
-        draw.draw(N.coords, nolight=True)
+        pg.draw(N.coords, nolight=True)
         if _options.ctrl_numbers:
-            draw.drawNumbers(N.coords, nolight=True)
+            pg.drawNumbers(N.coords, nolight=True)
     if _options.knots:
-        draw.draw(N.knotPoints(), color=_options.color,
-                  marksize=_options.knotsize, nolight=True)
+        pg.draw(N.knotPoints(), color=_options.color,
+                marksize=_options.knotsize, nolight=True)
         if _options.knot_numbers:
-            draw.drawNumbers(N.knotPoints(), nolight=True)
+            pg.drawNumbers(N.knotPoints(), nolight=True)
 
 
 # Override some functions for nurbs
@@ -111,11 +110,11 @@ def createNurbsCurve(N, name=None):
 
     If no name is returned, the curve is not stored.
     """
-    an = utils.autoName('nurbscurve')
+    an = pf.autoName('nurbscurve')
     drawNurbs(N)
     if name is None:
         name = an.peek()
-        res = draw.askItems([
+        res = pg.askItems([
             _I('name', name, text='Name for storing the object'),
         ])
         if not res:
@@ -134,7 +133,7 @@ def createNurbsCurve(N, name=None):
 
 def createInteractive():
     mode='nurbs'
-    res = draw.askItems([('degree', 3), ('closed', False)])
+    res = pg.askItems([('degree', 3), ('closed', False)])
     draw2d.obj_params.update(res)
     print("z value = %s" % draw2d.the_zvalue)
     points = draw2d.draw2D(mode='point', npoints=-1, zvalue=draw2d.the_zvalue,
@@ -155,10 +154,10 @@ def fromControlPolygon():
     if selection_PL.check(single=True):
         n = selection_PL.names[0]
         C = pf.PF[n]
-        res = draw.askItems([('degree', 3)])
+        res = pg.askItems([('degree', 3)])
         N = NurbsCurve(C.coords, degree=res['degree'])
         createNurbsCurve(N, name=None)
-        draw.draw(C)
+        pg.draw(C)
 
 
 def fromPolyLine():

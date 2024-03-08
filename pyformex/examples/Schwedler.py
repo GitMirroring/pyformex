@@ -65,7 +65,7 @@ def run():
     pg.wireframe()
     g = schwedler()
     h = g.selectProp([0, 3])  # only horizontals and meridionals
-    pg.draw(align([g, h], '|0-'))
+    pg.draw(pf.align([g, h], '|0-'))
 
 if __name__ == '__draw__':
     run()

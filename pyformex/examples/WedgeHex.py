@@ -37,17 +37,15 @@ of which some elements are degenerate (those touching the axis). The
 splitDegenerate method is then used to split the mesh in nondegenerat meshes
 of Wedge6 (magenta) and Hex8 (cyan) type.
 """
-
+import pyformex as pf
+pg = pf.gui.guicore
 
 _level = 'normal'
 _topics = ['mesh']
 _techniques = ['revolve', 'degenerate']
 
-from pyformex import simple
-
-delay(1)
-
 def run():
+    pg.delay(1)
     pg.clear()
     pg.smoothwire()
     pg.view('iso')

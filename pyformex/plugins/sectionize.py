@@ -30,8 +30,7 @@ Create, measure and approximate cross section of a Formex.
 """
 import numpy as np
 import pyformex as pf
-from .. import arraytools as at
-from ..gui import draw as pg
+pg = pf.gui.guicore
 
 def connectPoints(F, close=False):
     """Return a Formex with straight segments connecting subsequent points.
@@ -90,7 +89,7 @@ def createSegments(F, ns=None, th=None):
         if res:
             ns = int(res['number of sections'])
             th = float(res['relative thickness'])
-    if at.isInt(ns) and isinstance(th, float):
+    if pf.at.isInt(ns) and isinstance(th, float):
         xmin, ymin, zmin = bb[0]
         xmax, ymax, zmax = bb[1]
         xgem, ygem, zgem = F.center()
@@ -128,7 +127,7 @@ def sectionize(F, segments, th=0.1, visual=True):
     for s in segments:
         c = 0.5 * (s[0]+s[1])
         d = s[1]-s[0]
-        l = at.length(d)
+        l = pf.at.length(d)
         n = d/l
         test = abs(F.distanceFromPlane(c, n)) < th*l
         test = test.sum(axis=-1)

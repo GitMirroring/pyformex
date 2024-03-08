@@ -367,7 +367,7 @@ class InputItem(QtWidgets.QWidget):
     input field on display of the dialog.
     """
 
-    autoname = utils.autoName('item')
+    autoname = pf.autoName('item')
 
     def __init__(self, name, **kargs):    # noqa: C901
         """Create a widget with a horizontal box layout"""
@@ -1673,7 +1673,7 @@ class InputFilename(InputButton):
 
     def changeFilename(self):
         """Pop up a FileDialog to change the filename"""
-        from pyformex.gui.draw import askFilename
+        from pyformex.gui.guicore import askFilename
         # ! Set parent to avoid block if containing dialog is modal
         fn = askFilename(self.value(), filter=self._filter, mode=self._mode,
                          parent=self)
@@ -2075,7 +2075,7 @@ class Dialog(QtWidgets.QDialog):
         Input items are specified as a dict, containing all the required
         keyword arguments to construct one of the :class:`InputItem`
         subclasses. Because these dicts can become quite verbal,
-        the :mod:`gui.draw` module contains some shortcut functions that
+        the :mod:`gui.guicore` module contains some shortcut functions that
         help in reducting the required input.
         Each InputItem at least has an attribute 'name' and a method 'value()'.
         The dialog returns its results as a dict where the value() of each
@@ -2312,7 +2312,7 @@ class Dialog(QtWidgets.QDialog):
                 raise ValueError("Invalid store: not a dict")
         self.store = store
         self.save = store is not None and save is not False
-        self.autoname = utils.autoName('input')
+        self.autoname = pf.autoName('input')
         self.prefix = prefix
         self.autoprefix = autoprefix
         self.flat = self.autoprefix if flat is None else flat

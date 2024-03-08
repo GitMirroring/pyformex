@@ -35,24 +35,26 @@ import importlib
 import datetime
 
 import pyformex as pf
-from . import (QtCore, QtGui, QtWidgets, QPixmap)
-from . import signals
-from . import qtgl
-from . import qtutils
-from . import menu
-from . import appMenu
-from . import toolbar
-from . import viewport
-from . import pyconsole
-from . import guifunc
-from . import guiscript
-from . import widgets
-from . import drawlock
-from . import views
-from .menus import File
-from .menus import Settings
-from .menus import Viewport
-from .menus import Globals
+from pyformex import Path
+from pyformex import process
+from pyformex import utils
+from pyformex import core
+
+from pyformex.gui import (QtCore, QtGui, QtWidgets, QPixmap)
+from pyformex.gui import signals
+from pyformex.gui import qtgl
+from pyformex.gui import qtutils
+from pyformex.gui import menu
+from pyformex.gui import appMenu
+from pyformex.gui import toolbar
+from pyformex.gui import viewport
+from pyformex.gui import pyconsole
+from pyformex.gui import guifunc
+from pyformex.gui import guiscript
+from pyformex.gui import widgets
+from pyformex.gui import drawlock
+from pyformex.gui import views
+from pyformex.gui.menus import (File, Settings, Viewport, Globals)
 from pyformex.opengl import canvas_settings
 from pyformex import plugins
 
@@ -343,7 +345,7 @@ class Gui(QtWidgets.QMainWindow):
 
         ## TESTING SAVE CURRENT VIEW ##
         self.saved_views = {}
-        self.saved_views_name = pf.utils.NameSequence('View')
+        self.saved_views_name = pf.NameSequence('View')
 
         if self.viewsMenu:
             # TODO: doesn't work !
@@ -512,7 +514,7 @@ class Gui(QtWidgets.QMainWindow):
         do not have the name yet.
         """
         if name not in self.viewbtns.names():
-            iconpath = pf.utils.findIcon('userview')
+            iconpath = utils.findIcon('userview')
             self.viewbtns.add(name, iconpath)
         views.setAngles(name, angles)
 
@@ -530,7 +532,7 @@ class Gui(QtWidgets.QMainWindow):
             name = next(self.saved_views_name)
         self.saved_views[name] = (pf.canvas.camera.modelview, None)
         if name not in self.viewbtns.names():
-            iconpath = pf.utils.findIcon('userview')
+            iconpath = utils.findIcon('userview')
             self.viewbtns.add(name, iconpath)
 
 
@@ -609,8 +611,8 @@ class Gui(QtWidgets.QMainWindow):
             print("Toggle between app and script")
         from pyformex import apps
         appname = pf.cfg['curfile']
-        if pf.utils.is_script(appname):
-            path = pf.Path(appname).parent
+        if utils.is_script(appname):
+            path = Path(appname).parent
             appdir = apps.findAppDir(path)
             if appdir:
                 appname = appname.stem
@@ -669,7 +671,7 @@ class Gui(QtWidgets.QMainWindow):
 
     def setcurproj(self, project=''):
         """Show the current project name."""
-        self.curproj.setText(pf.Path(project).name)
+        self.curproj.setText(Path(project).name)
 
 
     def setcurfile(self, appname):
@@ -677,7 +679,7 @@ class Gui(QtWidgets.QMainWindow):
 
         appname is either an application module name or a script file.
         """
-        is_app = appname != '' and not pf.utils.is_script(appname)
+        is_app = appname != '' and not utils.is_script(appname)
         if is_app:
             # application
             label = 'App:'
@@ -701,8 +703,8 @@ class Gui(QtWidgets.QMainWindow):
         else:
             # script file
             label = 'Script:'
-            name = pf.Path(appname).name
-            self.canPlay = self.canEdit = pf.utils.is_script(appname)
+            name = Path(appname).name
+            self.canPlay = self.canEdit = utils.is_script(appname)
 
         pf.prefcfg['curfile'] = appname
         # self.curfile.label.setText(label)
@@ -714,13 +716,13 @@ class Gui(QtWidgets.QMainWindow):
             self.canEdit or self.canPlay))
         self.enableButtons(self.actions, ['Step', 'Continue'], False)
         icon = 'ok' if self.canPlay else 'notok'
-        iconpath = pf.utils.findIcon(icon)
+        iconpath = utils.findIcon(icon)
         self.curfile.setIcon(QtGui.QIcon(QPixmap(iconpath)), 1)
 
 
     def setcurdir(self):
         """Show the current workdir."""
-        dirname = pf.Path.cwd()
+        dirname = Path.cwd()
         shortname = dirname.name
         self.curdir.setText(shortname)
         self.curdir.setToolTip(str(dirname))
@@ -791,16 +793,17 @@ class Gui(QtWidgets.QMainWindow):
         This includes the GUI size and position
         """
         if pf.debugon(pf.DEBUG.CONFIG):
-            print('Store current GUI settings in prefcfg')
+            print('Store current settings')
         # store the history and main window size/pos
         pf.prefcfg['gui/scripthistory'] = self.scripthistory.files
         pf.prefcfg['gui/apphistory'] = self.apphistory.files
         if not pf.options.geometry:
-            # store geometry (unless it was specified on cmdline)
-            pf.prefcfg['gui/size'] = (self.width(), self.height())
-            pf.prefcfg['gui/pos'] = (self.x(), self.y())
-            pf.prefcfg['gui/splitsize'] = (
-                self.central.height(), self.console.height())
+            # if geometry is specified, we do not store it
+            pf.prefcfg.update({
+                'size': (self.width(), self.height()),
+                'pos': (self.x(), self.y()),
+                'splitsize': (self.central.height(), self.console.height()),
+            }, name='gui')
 
 
     def findDialog(self, name):
@@ -956,7 +959,7 @@ class Gui(QtWidgets.QMainWindow):
                 print(f"Setting workdir to {workdir}")
         except Exception:
             # Save the current dir as workdir
-            Settings.updateSettings({'workdir': pf.Path.cwd(), '_save_': True})
+            Settings.updateSettings({'workdir': Path.cwd(), '_save_': True})
         # correctly display the current workdir
         self.setcurdir()
         pf.interactive = True
@@ -1036,9 +1039,6 @@ class Gui(QtWidgets.QMainWindow):
         #    w.move(100, 100)
         if modal:
             return w.getResults()
-        else:
-            w.show()
-            return w
 
 
 def exitDialog():
@@ -1122,7 +1122,7 @@ def xwininfo(*, windowid=None, name=None):
     else:
         raise ValueError("Either windowid or name have to be specified")
 
-    P = pf.process.run(f"xwininfo {args}")
+    P = process.run(f"xwininfo {args}")
     res = {}
     if not P.returncode:
         for line in P.stdout.split('\n'):
@@ -1158,7 +1158,7 @@ def pidofxwin(windowid):
     #
     # We need a new shell here, otherwise we get a 127 exit.
     #
-    P = pf.process.run(f"xprop -id '{windowid}' _NET_WM_PID", shell=True)
+    P = process.run(f"xprop -id '{windowid}' _NET_WM_PID", shell=True)
     m = re.match(r"_NET_WM_PID\(.*\)\s*=\s*(?P<pid>\d+)", P.stdout)
     if m:
         pid = m.group('pid')
@@ -1226,9 +1226,9 @@ does not seem to work, use the KILL(9) signal.
     actions = ['Cancel the operation', 'KILL(9)', 'TERM(15)']
     answer = guiscript.ask(warning, actions)
     if answer == 'TERM(15)':
-        pf.utils.killProcesses(pids, 15)
+        utils.killProcesses(pids, 15)
     elif answer == 'KILL(9)':
-        pf.utils.killProcesses(pids, 9)
+        utils.killProcesses(pids, 9)
 
 ########################
 # Main application
@@ -1257,13 +1257,7 @@ class Application(QtWidgets.QApplication):
         locale.setNumberOptions(QtCore.QLocale.RejectGroupSeparator)
         QtCore.QLocale.setDefault(locale)
         # Initialize the QApplication
-        qapp = QtWidgets.QApplication.instance()
-        if qapp is not None:
-            del qapp
         super().__init__(args)
-        qapp = QtWidgets.QApplication.instance()
-        print(qapp)
-        self.qapp = qapp
         if pf.debugon(pf.DEBUG.INFO):
             print(f"Arguments left after starting QApplication: {args}")
         # Set application attributes"
@@ -1378,8 +1372,6 @@ def createGUI():    # noqa: C901
     A (possibly empty) list of command line options should be provided.
     Qt wil remove the recognized Qt and X11 options.
     """
-    from pyformex import script
-
     pf.app = Application()
     pf.X11 = pf.app.platformName() in ('xcb', )
 
@@ -1432,9 +1424,6 @@ If you trust me enough, you can also have me kill this processes for you.
 """
             actions[2:2] = ['Kill the running processes']
 
-        #TODO: guiscript.ask ...
-        # should be reset when shutting down the gui, so we can
-        # up/down the GUI multiple times.
         if dri:
             answer = guiscript.ask(warning, actions)
         else:
@@ -1481,24 +1470,26 @@ You should seriously consider to bail out now!!!
     pf.GUI = Gui(windowname, size, pos, splitsize)
 
     # update interpreter locals
-    # update pf with the GUI definitions
-    #pf.interpreter.locals.update(script.Globals())
-    pf.gui._finalize_gui_startup()
+    pf.interpreter.locals.update(pf.script.Globals())
 
     # setup the console
     pf.GUI.console.clear()
-    pf.GUI.console.writecolor(pf.banner() + '\n')
+    pf.GUI.console.writecolor(
+        f"{pf.fullVersion()}   (C) Benedict Verhegghe\n"
+        "pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, "
+        "and you are welcome to redistribute it under the conditions of the "
+        "GNU General Public License, version 3 or later. See Help->License "
+        "or the file COPYING for details.")
 
     # Set interaction functions
 
     if pf.cfg['warnings/popup']:
-        pf.utils.set_warnings(nice=True, popup=True)
-        pf.GUI.onExit(pf.utils.reset_warnings)
+        utils.set_warnings(nice=True, popup=True)
+        pf.GUI.onExit(utils.reset_warnings)
 
     pf.print = guiscript.printc
-    pf.warning = pf.utils.warning
-    pf.error = pf.utils.error
-    pf.GUI.onExit(pf.utils.reset_funcs)
+    pf.warning = utils.warning
+    pf.error = utils.error
 
 
     # setup the canvas
@@ -1587,7 +1578,7 @@ You should seriously consider to bail out now!!!
     pf.GUI.update()
 
     if pf.cfg['gui/fortune']:
-        P = pf.process.run(pf.cfg['fortune'])
+        P = process.run(pf.cfg['fortune'])
         if P.returncode == 0:
             guiscript.showInfo(P.stdout)
 
@@ -1601,7 +1592,7 @@ You should seriously consider to bail out now!!!
     # pf.app.setQuitOnLastWindowClosed(False)
     if pf.debugon(pf.DEBUG.GUI):
         print("ProcessEvents")
-    pf._app_started = True
+    pf.app_started = True
     pf.app.processEvents()
 
     ##### GUI ready ########
@@ -1615,7 +1606,7 @@ You should seriously consider to bail out now!!!
     # load last project
     #  TODO
     if pf.cfg['openlastproj'] and pf.cfg['curproj']:
-        fn = pf.Path(pf.cfg['curproj'])
+        fn = Path(pf.cfg['curproj'])
         if fn.exists():
             proj = File.readProjectFile(fn)
             if proj:

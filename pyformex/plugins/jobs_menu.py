@@ -1,4 +1,4 @@
-# flake8: noqa
+#
 ##
 ##  SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
@@ -27,17 +27,11 @@
 """Jobs Menu
 
 """
-
 import pyformex as pf
-from pyformex import utils
-from pyformex.gui import menu
-
-from pyformex.core import *
-from pyformex.gui.draw import *
-
+pg = pf.gui.guicore
 
 def about():
-    showInfo("""Jobs.py
+    pg.showInfo("""Jobs.py
 
 This is pyFormex plugin allowing the user to
 - submit computational jobs to a cluster,
@@ -110,7 +104,7 @@ def getRemoteDirs(host, userdir):
     The userdir is relative to the user's home dir.
     """
     cmd = "ssh %s 'cd %s;ls -F|egrep \".*/\"'" % (host, userdir)
-    P = utils.command(cmd, shell=True)
+    P = pf.command(cmd, shell=True)
     if P.returncode:
         dirs = []
     else:
@@ -125,7 +119,7 @@ def getRemoteDirs(host, userdir):
 ##     The userdir is relative to the user's home dir.
 ##     """
 ##     cmd = "ssh %s 'cd %s;ls -F'" % (host,userdir)
-##     P = utils.command(cmd,shell=True)
+##     P = pf.command(cmd,shell=True)
 ##     if P.returncode:
 ##         P.stdout = ''
 ##     dirs = P.stdout.split('\n')
@@ -140,7 +134,7 @@ def transferFiles(host, userdir, files, targetdir):
     """
     files = ['%s:%s/%s' % (host, userdir.rstrip('/'), f) for f in files]
     cmd = "scp %s %s" % (' '.join(files), targetdir)
-    P = utils.command(cmd)
+    P = pf.command(cmd)
     return P.returncode
 
 
@@ -189,7 +183,7 @@ def rsyncFiles(srcdir, tgtdir, include=['*'], exclude=[], exclude_first=False, r
     if exclude_first:
         include, exclude = exclude, include
     cmd = "rsync -e '%s' --chmod=%s %s %s %s/ %s %s" % (rsh, chmod, include, exclude, srcdir, tgtdir, opts)
-    P = utils.command(cmd, shell=True)
+    P = pf.command(cmd, shell=True)
     return P
 
 
@@ -250,7 +244,7 @@ def remoteCommand(host=None, command=None):
         command = res['command']
 
     if host and command:
-        P = utils.command(['ssh', host, command])
+        P = pf.command(['ssh', host, command])
         print(P.stdout)
         return P.returncode
 
@@ -263,9 +257,9 @@ def runLocalProcessor(filename='', processor='abaqus'):
     it is relative to the current directory.
     """
     if filename:
-        filename = Path(filename)
+        filename = pf.Path(filename)
     else:
-        filename = askFilename(pf.cfg['workdir'], filter="Abaqus input files (*.inp)", mode='exist')
+        filename = pf.askFilename(pf.cfg['workdir'], filter="Abaqus input files (*.inp)", mode='exist')
     cpus = '6'
     if filename:
         jobname = filename.stem
@@ -274,7 +268,7 @@ def runLocalProcessor(filename='', processor='abaqus'):
         cmd = cmd.replace('$F', jobname)
         cmd = cmd.replace('$C', cpus)
         cmd = "cd %s;%s" % (dirname, cmd)
-        P = utils.command(cmd, shell=True)
+        P = pf.command(cmd, shell=True)
         print(P.stdout)
 
 
@@ -288,9 +282,9 @@ def runLocalCalculix(filename=''):
 def submitToCluster(filename=None):
     """Submit an Abaqus job to the cluster."""
     if filename:
-        filename = Path(filename)
+        filename = pf.Path(filename)
     else:
-        filename = askFilename(pf.cfg['workdir'], filter="Abaqus input files (*.inp)", mode='exist')
+        filename = pf.askFilename(pf.cfg['workdir'], filter="Abaqus input files (*.inp)", mode='exist')
     if filename:
         jobname = filename.stem
         dirname = filename.parent
@@ -333,7 +327,7 @@ def killClusterJob(jobname=None):
         cmd = "touch %s/%s.kill" % (reqdir, jobname)
         print(host)
         print(cmd)
-        P = utils.command(['ssh', host, "%s" % cmd])
+        P = pf.command(['ssh', host, "%s" % cmd])
         print(P.stdout)
 
 
@@ -382,8 +376,7 @@ def checkResultsOnServer(host=None, userdir=None):
 
 
 def changeTargetDir(field):
-    from pyformex.gui import draw
-    return draw.askDirname(field.value())
+    return pg.draw.askDirname(field.value())
 
 
 def getResultsFromServer(jobname=None, targetdir=None, ext=['.fil']):

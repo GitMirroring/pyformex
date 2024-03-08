@@ -24,16 +24,15 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Polygonal facets.
 
 """
 import numpy as np
-
+import pyformex as pf
 from pyformex import arraytools as at
 from pyformex.geometry import Geometry
 from pyformex.core import Coords, Formex, PolyLine, TriSurface
-from pyformex.gui import draw
+
 
 ############################################################################
 
@@ -151,8 +150,8 @@ class Polygon(Geometry):
         c = self.internalAngles()
         # loop in order of smallest angles
         itri = 0
-        # draw.draw(x)
-        # draw.drawNumbers(x)
+        # pg.draw(x)
+        # pg.drawNumbers(x)
         while n > 3:
             # print("ANGLES",c)
             # try minimal angle
@@ -185,7 +184,7 @@ class Polygon(Geometry):
                 if not check.any():
                     # Triangle is ok
                     break
-            # draw.draw(TriSurface(x,newtri),bbox='last',color='red')
+            # pg.draw(TriSurface(x,newtri),bbox='last',color='red')
             # accept new triangle
             tri[itri] = newtri
             c = np.roll(np.concatenate([cnew, np.roll(c, 1-j)[3:]]), j-1)
@@ -213,11 +212,12 @@ class Polygon(Geometry):
 
     def toFormex(self):
         x = np.stack([self.coords, np.roll(self.coords, -1, axis=0)], axis=1)
-        return Formex(x)
+        return pf.Formex(x)
 
 
 
 if __name__ == '__draw__':
+    pg = pf.gui.guicore
 
     def randomPL(n=5, r=0.7, noise=0.0):
         x = at.randomNoise((n), r*3., 3.)
@@ -229,7 +229,7 @@ if __name__ == '__draw__':
 
     def readPL(n=5, r=0.7, noise=0.0):
         from pyformex import fileread
-        fn = draw.askFilename()
+        fn = pg.askFilename()
         if not fn:
             return None
         G = fileread.readPGF(fn)
@@ -237,15 +237,15 @@ if __name__ == '__draw__':
 
 
     def run():
-        draw.clear()
+        pg.clear()
 
-        # draw.layout(3,2)
+        # pg.layout(3,2)
         # for i in range(2):
-        #     draw.viewport(i)
-        #     draw.clear()
-        #     draw.smoothwire()
+        #     pg.viewport(i)
+        #     pg.clear()
+        #     pg.smoothwire()
 
-        ans = draw.ask("Read curve or create random?", ["Read", "Random", "Cancel"])
+        ans = pg.ask("Read curve or create random?", ["Read", "Random", "Cancel"])
 
         PL = None
         if ans == "Random":
@@ -257,11 +257,11 @@ if __name__ == '__draw__':
             return
 
         PG = Polygon(PL.coords).reverse()
-        # draw.drawNumbers(PG.coords)
-        draw(PL, color='cyan', linewidth=3)
+        # pg.drawNumbers(PG.coords)
+        pg.draw(PL, color='cyan', linewidth=3)
 
         # v = at.normalize(PG.vectors())
-        # draw.drawVectors(PG.coords, v, color=red, linewidth=2)
+        # pg.drawVectors(PG.coords, v, color=red, linewidth=2)
 
         a = PG.angles()
         ae = PG.externalAngles()
@@ -276,9 +276,9 @@ if __name__ == '__draw__':
 
         # viewport(2)
         S = PG.fill()
-        draw.draw(S, color='red')
-        # draw.drawNumbers(S)
-        draw.drawText(S.check(), (100, 20))
+        pg.draw(S, color='red')
+        # pg.drawNumbers(S)
+        pg.drawText(S.check(), (100, 20))
 
     run()
 
