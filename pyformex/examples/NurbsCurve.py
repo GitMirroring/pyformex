@@ -33,9 +33,10 @@ _level = 'advanced'
 _topics = ['geometry', 'curve']
 _techniques = ['nurbs', 'connect', 'border', 'frenet']
 
-from pyformex import simple
-from pyformex.plugins.nurbs import *
-
+import pyformex as pf
+pg = pf.gui.guicore
+_I = pg._I
+from pyformex.plugins import nurbs
 AN = pf.utils.autoName('Nurbscurve')
 
 
@@ -79,11 +80,11 @@ def drawThePoints(N, n, color=None):
 def drawCurvature(N, ncur):
     """Compute and draw the curvature of Nurbs N at ncur points"""
     umin, umax = N.urange()    # Nurbs parameter range
-    u = uniformParamValues(ncur, umin, umax)   # parameter space for curvature
+    u = nurbs.uniformParamValues(ncur, umin, umax)   # parameter space for curvature
     k = N.curvature(u)        # curvature
     #print(k)
     # Draw as field
-    mline = PolyLine(N.pointsAt(u)).toMesh()
+    mline = pf.PolyLine(N.pointsAt(u)).toMesh()
     mline.addField('node', k, 'curv')
     pg.drawField(mline.getField('curv'), linewidth=10)
 
@@ -92,7 +93,7 @@ def drawNurbs(points, pointtype, degree, strategy, closed, blended, weighted=Fal
     if Clear:
         pg.clear()
 
-    X = pattern(points)
+    X = pf.pattern(points)
     F = pf.Formex(X)
     pg.draw(F, marksize=10, bbox='auto', view='front')
     pg.drawNumbers(F, prefix='P', trl=[0.02, 0.02, 0.])
@@ -102,7 +103,7 @@ def drawNurbs(points, pointtype, degree, strategy, closed, blended, weighted=Fal
         if x.shape[0] == 1:
             X = X[:-1]
         blended=True
-    pg.draw(PolyLine(X, closed=closed))
+    pg.draw(pf.PolyLine(X, closed=closed))
     if not blended:
         nX = ((len(X)-1) // degree) * degree + 1
         X = X[:nX]
@@ -114,12 +115,12 @@ def drawNurbs(points, pointtype, degree, strategy, closed, blended, weighted=Fal
         wts=None
     if pointtype == 'Control':
         try:
-            N = NurbsCurve(X, wts=wts, degree=degree, closed=closed, blended=blended)
+            N = pf.NurbsCurve(X, wts=wts, degree=degree, closed=closed, blended=blended)
         except Exception as e:
-            showError(str(e))
+            pf.error(str(e))
             return
     else:
-        N = globalInterpolationCurve(X, degree=degree, strategy=strategy)
+        N = pf.globalInterpolationCurve(X, degree=degree, strategy=strategy)
     pg.draw(N, color='red')
     pf.PF[next(AN)] = N
     if showpoints:
@@ -221,7 +222,7 @@ def run():
         data_items,
         enablers = input_enablers,
         caption = 'Nurbs parameters',
-        actions = [('Close', close), ('Clear', clear), ('Show All', showAll), ('Show', show)],
+        actions = [('Close', close), ('Clear', pg.clear), ('Show All', showAll), ('Show', show)],
         default = 'Show',
         )
 

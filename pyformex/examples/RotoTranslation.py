@@ -32,16 +32,11 @@ reference system after a number of affine transformations.
 _level = 'advanced'
 _topics = ['geometry']
 _techniques = ['transform']
-_author = 'gianluca'
-
-from pyformex import simple
+_acknowledgement = 'gianluca'
 
 
 def atExit():
     pg.delay(savewait)
-
-line_inc = -40
-line = pf.canvas.height()+line_inc
 
 def createScene(text=None, caged=True, color=None, move=0):
     """Create a scene of the story.
@@ -66,14 +61,16 @@ def createScene(text=None, caged=True, color=None, move=0):
     if text:
         pg.drawText(text, (20, line), size=20)
         line += line_inc * len(text.split('\n'))
-    drawAxes(CS, size=0.5, psize=0.0)
+    pg.drawAxes(CS, size=0.5, psize=0.0)
     pg.zoomAll()
     pg.zoom(0.5)
     return horse, cage
 
 
 def run():
-    global line, H, C, CS, savewait
+    global line, line_inc, H, C, CS, savewait
+    line_inc = -40
+    line = pf.canvas.height() + line_inc
     savewait = pg.delay(0.5)
     pg.clear()
     pg.lights(True)
@@ -91,7 +88,7 @@ def run():
     xmin, xmax = F.bbox()
     H = F.scale(1./(xmax[0]-xmin[0])).rotate(180, 1)
     # create the global coordinate system
-    CS0 = CS = CoordSys()
+    CS0 = CS = pf.CoordSys()
     # some text
 
     # A storage for the scenes

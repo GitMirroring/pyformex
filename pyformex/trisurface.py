@@ -34,8 +34,6 @@ import numpy as np
 
 import pyformex as pf
 from pyformex import arraytools as at
-from pyformex import fileread
-from pyformex import filewrite
 from pyformex import geomtools
 from pyformex import inertia
 from pyformex import utils
@@ -385,6 +383,7 @@ class TriSurface(Mesh):
           Size: [0.1843 0.1542 0.085 ]
           Length: 0.0  Area: 0.03646  Volume: 0.0002634
         """
+        from . import fileread
         fn = Path(fn)
         if ftype is None:
             ftype, compr = fn.ftype_compr()
@@ -492,6 +491,7 @@ class TriSurface(Mesh):
         3 0 1 2
         3 2 3 0
         """
+        from . import filewrite
         fn = Path(fn)
         if ftype is None:
             ftype, compr = fn.ftype_compr()
@@ -2623,6 +2623,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         This is normally invoked as ``fixNormals('admesh')``.
         See :meth:`fixNormals`.
         """
+        from . import fileread
         with utils.TempDir() as tmpdir:
             tmp = tmpdir / 'surface.stl'
             tmp1 = tmpdir / 'surface.off'

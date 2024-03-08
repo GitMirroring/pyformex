@@ -31,28 +31,29 @@ _level = 'beginner'
 _topics = ['geometry']
 _techniques = ['color']
 
-h = 25.   # height of tower
-h1 = 18.  # height at neck of tower
-r = 10.   # radius at base of tower
-r1 = 5.   # radius at neck of tower
-m = 10    # number of sides at the base
-n = 8     # number of levels
-a = (r-r1)/h1**2; b = -2*a*h1; c = r; d = h/n
-g = lambda i: a*(d*i)**2 + b*d*i + c
-f = np.concatenate([
-    [[[g(i), i, i], [g(i+1), i-1, i+1]],
-     [[g(i), i, i], [g(i+1), i+1, i+1]],
-     [[g(i+1), i-1, i+1], [g(i+1), i+1, i+1]]]
-    for i in range(n)])
-F = pf.Formex(f, [3, 0, 1]).replic(m, 2, dir=1)
-T = F.cylindrical(scale=[1, 360./(2*m), d])
-
+def parabolic_tower():
+    h = 25.   # height of tower
+    h1 = 18.  # height at neck of tower
+    r = 10.   # radius at base of tower
+    r1 = 5.   # radius at neck of tower
+    m = 10    # number of sides at the base
+    n = 8     # number of levels
+    a = (r-r1)/h1**2; b = -2*a*h1; c = r; d = h/n
+    g = lambda i: a*(d*i)**2 + b*d*i + c
+    f = np.concatenate([
+        [[[g(i), i, i], [g(i+1), i-1, i+1]],
+         [[g(i), i, i], [g(i+1), i+1, i+1]],
+         [[g(i+1), i-1, i+1], [g(i+1), i+1, i+1]]]
+        for i in range(n)])
+    F = pf.Formex(f, [3, 0, 1]).replic(m, 2, dir=1)
+    T = F.cylindrical(scale=[1, 360./(2*m), d])
+    return T
 
 def run():
     pg.reset()
     pg.clear()
+    T = parabolic_tower()
     pg.draw(T, view='bottom')
-
 
 if __name__ == '__draw__':
     run()

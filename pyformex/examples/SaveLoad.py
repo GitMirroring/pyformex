@@ -63,13 +63,13 @@ def run():
     M.addField('elemc', data, 'dist3c')
     X = pf.Coords('263374').scale(5).rotate(-90., 0).trl([10., 10., 10.])
     X[-1].y -= 5
-    C = BezierSpline(X, degree=3, closed=True)
+    C = pf.BezierSpline(X, degree=3, closed=True)
     C.attrib(linewidth=2, color=pyformex_pink)
     pg.draw([F, M, T, PL, C, X])
-    CS = CoordSys()
-    drawAxes(CS, size=0.5, psize=0.0)
+    CS = pf.CoordSys()
+    pg.drawAxes(CS, size=0.5, psize=0.0)
 
-    pause(msg="""..
+    pg.pause(msg="""..
 
 SaveLoad example
 ----------------
@@ -102,7 +102,7 @@ model to.
     F = M = T = PL = CS = C = X = None
     print("Archive contents:")
     print(pzf.files())
-    pause(msg="""
+    pg.pause(msg="""
 Now we have saved the whole model in PZF format and
 erased it from the screen and from memory.
 When you hit the PLAY button, we will reload the model
@@ -121,7 +121,7 @@ from the saved file, and display it again.
     print("Drawn %s objects" % len(drawn))
     print(pzf.objects())
     # currently, CoordSys can not be drawn directly
-    drawAxes(d['CS'], size=0.5, psize=0.0)
+    pg.drawAxes(d['CS'], size=0.5, psize=0.0)
 
 
 if __name__ == '__draw__':

@@ -64,7 +64,7 @@ gt = geomtools
 
 from .arraytools import Int, Float, DEG, RAD, sind, cosd, tand
 from .color import Color, colorArray, palette
-from .coords import Coords, bbox, bboxIntersection, align, pattern
+from .coords import Coords, bbox, bboxIntersection, align, pattern, origin
 from .coordsys import CoordSys
 from .curve import BezierSpline, PolyLine, Contour
 from .elements import Elems
@@ -89,6 +89,6 @@ from .timing import Timing
 from .trisurface import TriSurface, mergedSurface, fillBorder
 from .varray import Varray
 
-from .plugins.nurbs import NurbsCurve, globalInterpolationCurve
+from .plugins.nurbs import NurbsCurve, globalInterpolationCurve, NurbsSurface
 
 # End

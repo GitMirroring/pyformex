@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """NurbsCurveExamples
 
 A collection of NurbsCurve examples taken from the Nurbs book.
@@ -34,12 +33,13 @@ _level = 'advanced'
 _topics = ['Geometry', 'Curve']
 _techniques = ['nurbs']
 
-from pyformex.plugins.nurbs import *
-from pyformex.plugins.nurbs_menu import _options
+import pyformex as pf
+pg = pf.gui.guicore
+from pyformex.plugins import nurbs
 
 class _options:
-    color = blue
-    pcolor = black
+    color = 'blue'
+    pcolor = 'black'
     ctrl = True
     ctrl_numbers = True
     ctrl_polygon = True
@@ -61,7 +61,7 @@ def clearDecors():
 # TODO: This function should be merged with plugins.nurbs_menu.drawNurbs
 def drawNurbs(N, clear=True, **kargs):
     """Draw the Nurbs curve N, with options"""
-    if not isinstance(N, NurbsCurve):
+    if not isinstance(N, pf.NurbsCurve):
         return
     for k in kargs:
         setattr(_options, k, kargs[k])
@@ -71,7 +71,7 @@ def drawNurbs(N, clear=True, **kargs):
     if _options.ctrl:
         pg.draw(N.coords, color=_options.pcolor, nolight=True)
         if _options.ctrl_polygon:
-            pg.draw(PolyLine(N.coords), color=_options.pcolor, nolight=True)
+            pg.draw(pf.PolyLine(N.coords), color=_options.pcolor, nolight=True)
         if _options.ctrl_numbers:
              _decors.ctrl_numbers = pg.drawNumbers(N.coords)
     if _options.knots:
@@ -79,9 +79,9 @@ def drawNurbs(N, clear=True, **kargs):
 #        if _options.knot_numbers:
 #           _decors.knot_numbers = pg.drawNumbers(N.knotPoints())
         if _options.knot_values:
-           _decors.knot_values = drawMarks(N.knotPoints(), ["%f(%s)"%(v, m) for v, m in zip(N.knotu.val, N.knotu.mul)], prefix='  --> ')
+           _decors.knot_values = pg.drawMarks(N.knotPoints(), ["%f(%s)"%(v, m) for v, m in zip(N.knotu.val, N.knotu.mul)], prefix='  --> ')
 
-    zoomObj(N)
+    pg.zoomObj(N)
 
 
 # Example curves from the Nurbs book; numbers refer to figures
@@ -445,33 +445,32 @@ def createNurbs(curv):
             coords, degree, knots = data
         else:
             coords, degree = data
-        N = NurbsCurve(coords, degree=degree, knots=knots, closed=closed)
+        N = pf.NurbsCurve(coords, degree=degree, knots=knots, closed=closed)
     else:
         C = pf.Formex('l:12141214').toCurve()
         #C = pf.Formex('l:214').toCurve()
         degree = 4
-        N = NurbsCurve(C.coords, degree=degree)
+        N = pf.NurbsCurve(C.coords, degree=degree)
     return N
 
 
 def run():
     global N, dia
+    np.set_printoptions(precision=3)
     pg.clear()
     pg.reset()
     pg.flat()
-
     pg.clear()
     pg.linewidth(1)
 
-
     res = pg.askItems([
-            _I('curv', 'default', choices=utils.hsorted(nurbs_book_examples.keys())),
+            _I('curv', 'default', choices=pf.utils.hsorted(nurbs_book_examples.keys())),
         ])
     if res:
         N = createNurbs(res['curv'])
         print(N)
         drawNurbs(N, linewidth=1, color='magenta', knotsize=5)
-        zoomObj(N)
+        pg.zoomObj(N)
 
 
 if __name__ == '__draw__':

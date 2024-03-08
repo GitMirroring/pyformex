@@ -27,18 +27,16 @@
 """Polyline
 
 Examples of PolyLine approximation of curves and coarsening of PolyLines.
-
 """
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['widgets', 'persistence', 'import', 'polyline', 'coarsening']
 
 
-
 def drawCurve(dset, closed, nseg, chordal, method, coarsen, tol, maxlen, refine, numbers):
     global S
     P = dataset[dset]
-    S = BezierSpline(P, closed=closed)
+    S = pf.BezierSpline(P, closed=closed)
 
     if method == 'chordal':
         nseg = None
@@ -59,55 +57,7 @@ def drawCurve(dset, closed, nseg, chordal, method, coarsen, tol, maxlen, refine,
         pg.draw(PC, color='blue')
         pg.draw(PC.pointsOn(), color='blue', marksize=10)
 
-
-dataset = [
-    pf.Coords([[1., 0., 0.], [0., 1., 0.], [-1., 0., 0.],  [0., -1., 0.]]),
-    pf.Coords([[6., 7., 12.], [9., 5., 6.], [11., -2., 6.],  [9.,  -4., 14.]]),
-    pf.Coords([[-5., -10., -4.], [-3., -5., 2.], [-4., 0., -4.], [-4.,  5, 4.],
-            [6., 3., -1.], [6., -9., -1.]]),
-    pf.Coords([[-1., 7., -14.], [-4., 7., -8.], [-7., 5., -14.], [-8., 2., -14.],
-            [-7.,  0, -6.], [-5., -3., -11.], [-7., -4., -11.]]),
-    pf.Coords([[-1., 1., -4.], [1., 1., 2.], [2.6, 2., -4.], [2.9,  3.5, 4.],
-            [2., 4., -1.], [1., 3., 1.], [0., 0., 0.], [0., -3., 0.],
-            [2., -1.5, -2.], [1.5, -1.5, 2.], [0., -8., 0.], [-1., -8., -1.],
-            [3., -3., 1.]]),
-    pf.Coords([[0., 1., 0.], [0., 0.1, 0.], [0.1, 0., 0.],  [1., 0., 0.]]),
-    pf.Coords([[0., 1., 0.], [0., 0., 0.], [0., 0., 0.], [1., 0., 0.]]),
-    pf.Coords([[0., 0., 0.], [1., 0., 0.], [1., 1., 1.], [0., 1., 0.]]).scale(3),
-    ]
-
-_items = [
-    _I('DataSet', '0', choices=[str(i) for i in range(len(dataset))]),
-    _I('Closed', False),
-    _I('Method', choices=['chordal', 'parametric', 'equidistant'], text='Approximation Method'),
-    _I('Chordal', 0.01),
-    _I('Nseg', 4),
-    _G('Coarsen', [
-        _I('Tol', 0.01),
-        _I('UseMaxlen', False),
-        _I('Maxlen', 0.1),
-        _I('Refine', False),
-        ], check=False),
-    _I('Clear', True),
-    _I('ShowNumbers', True),
-    ]
-
-_enablers = [
-    ('Method', 'chordal', 'Chordal'),
-    ('Method', 'parametric', 'Nseg'),
-    ('Method', 'equidistant', 'Nseg'),
-    ('UseMaxlen', True, 'Maxlen', 'Refine'),
-    ]
-
-
-pg.clear()
-setDrawOptions({'bbox': 'auto', 'view': 'front'})
-linewidth(2)
-flat()
-
 dialog = None
-
-from pyformex import script
 
 #
 # TODO: closing the window (by a button) should also
@@ -147,12 +97,57 @@ def timeOut():
 
 
 def run():
-    global dialog
+    global dialog, dataset
+
+    pg.clear()
+    pg.setDrawOptions({'bbox': 'auto', 'view': 'front'})
+    pg.linewidth(2)
+    pg.flat()
+
+    dataset = [
+        pf.Coords([[1., 0., 0.], [0., 1., 0.], [-1., 0., 0.],  [0., -1., 0.]]),
+        pf.Coords([[6., 7., 12.], [9., 5., 6.], [11., -2., 6.],  [9.,  -4., 14.]]),
+        pf.Coords([[-5., -10., -4.], [-3., -5., 2.], [-4., 0., -4.], [-4.,  5, 4.],
+                [6., 3., -1.], [6., -9., -1.]]),
+        pf.Coords([[-1., 7., -14.], [-4., 7., -8.], [-7., 5., -14.], [-8., 2., -14.],
+                [-7.,  0, -6.], [-5., -3., -11.], [-7., -4., -11.]]),
+        pf.Coords([[-1., 1., -4.], [1., 1., 2.], [2.6, 2., -4.], [2.9,  3.5, 4.],
+                [2., 4., -1.], [1., 3., 1.], [0., 0., 0.], [0., -3., 0.],
+                [2., -1.5, -2.], [1.5, -1.5, 2.], [0., -8., 0.], [-1., -8., -1.],
+                [3., -3., 1.]]),
+        pf.Coords([[0., 1., 0.], [0., 0.1, 0.], [0.1, 0., 0.],  [1., 0., 0.]]),
+        pf.Coords([[0., 1., 0.], [0., 0., 0.], [0., 0., 0.], [1., 0., 0.]]),
+        pf.Coords([[0., 0., 0.], [1., 0., 0.], [1., 1., 1.], [0., 1., 0.]]).scale(3),
+        ]
+
+    _items = [
+        _I('DataSet', '0', choices=[str(i) for i in range(len(dataset))]),
+        _I('Closed', False),
+        _I('Method', choices=['chordal', 'parametric', 'equidistant'], text='Approximation Method'),
+        _I('Chordal', 0.01),
+        _I('Nseg', 4),
+        _G('Coarsen', [
+            _I('Tol', 0.01),
+            _I('UseMaxlen', False),
+            _I('Maxlen', 0.1),
+            _I('Refine', False),
+            ], check=False),
+        _I('Clear', True),
+        _I('ShowNumbers', True),
+        ]
+
+    _enablers = [
+        ('Method', 'chordal', 'Chordal'),
+        ('Method', 'parametric', 'Nseg'),
+        ('Method', 'equidistant', 'Nseg'),
+        ('UseMaxlen', True, 'Maxlen', 'Refine'),
+        ]
+
     dialog = pg.Dialog(
         items=_items,
         enablers=_enablers,
         caption='Curve parameters',
-        actions = [('Close', close), ('Clear', clear), ('Show', show)],
+        actions = [('Close', close), ('Clear', pg.clear), ('Show', show)],
         default='Show')
 
     if '_Curves_data_' in pf.PF:

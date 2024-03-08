@@ -48,7 +48,7 @@ def run():
     FA = pg.draw(F, view='front')
     pg.drawText('Viewport 0', (20, 20), size=20)
 
-    pause(msg='NEXT: Create Empty Viewport 1')
+    pg.pause(msg='NEXT: Create Empty Viewport 1')
     pg.layout(2)
     pg.smooth()
     FA = pg.draw(F, view='front')
@@ -57,23 +57,23 @@ def run():
     pg.pause()
     return
 
-    pause(msg='NEXT: Create Viewport 2 and draw in green')
+    pg.pause(msg='NEXT: Create Viewport 2 and draw in green')
     pg.layout(3)
     pg.draw(F, color='green')
 
-    pause(msg='NEXT: Link Viewport 2 to Viewport 0')
+    pg.pause(msg='NEXT: Link Viewport 2 to Viewport 0')
 
     linkViewport(2, 0)
     pf.GUI.viewports.updateAll()
 
-    pause(msg='NEXT: Create 4 Viewports all linked to Viewport 0')
+    pg.pause(msg='NEXT: Create 4 Viewports all linked to Viewport 0')
 
     pg.layout(4, 2)
     pg.viewport(0)
     for i in range(1, 4):
         linkViewport(i, 0)
 
-    pause(msg='NEXT: Change background colors in the viewports')
+    pg.pause(msg='NEXT: Change background colors in the viewports')
 
     colors=['indianred', 'olive', 'coral', 'yellow']
 
@@ -82,7 +82,7 @@ def run():
         pg.view(v)
         pg.bgcolor(colors[i])
 
-    pause(msg='NEXT: Cut the horse in viewport 3, notice results visible in all')
+    pg.pause(msg='NEXT: Cut the horse in viewport 3, notice results visible in all')
 
     pg.viewport(3)
     G = F.cutWithPlane([0., 0., 0.], [-1., 0., 0.], side='+')
@@ -90,7 +90,7 @@ def run():
     pg.draw(G)  # this draws in the 4 viewports !
     pf.GUI.viewports.updateAll()
 
-    pause(msg='NEXT: DONE')
+    pg.pause(msg='NEXT: DONE')
 
 
 if __name__ == '__draw__':

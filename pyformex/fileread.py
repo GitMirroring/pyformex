@@ -42,6 +42,7 @@ from .varray import Varray
 from .coords import Coords
 from .elements import Elems
 from .mesh import Mesh
+from .polygons import Polygons
 from .pzffile import PzfFile
 
 __all__ = ('readGeometry', )

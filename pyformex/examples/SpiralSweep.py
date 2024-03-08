@@ -132,7 +132,7 @@ def createSpiralCurve(turns, nseg):
 
     X = pf.simple.grid1(nseg+1).scale(turns*2*np.pi/nseg)
     Y = X.spiral((1,0,2), rfunc=rf, zfunc=zf, angle_spec=at.RAD)
-    return PolyLine(Y)
+    return pf.PolyLine(Y)
 
 
 def show():
@@ -148,7 +148,7 @@ def show():
     if spread:
         at = PL.atLength(PL.nparts)
         X = PL.pointsAt(at)
-        PL = PolyLine(X)
+        PL = pf.PolyLine(X)
         pg.clear()
         drawSpiralCurve(PL, nwires, green, blue)
 

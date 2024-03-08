@@ -381,9 +381,9 @@ def run_app(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
                     run_script(fn)
             else:
                 errmsg += "and I can not find the application source file."
-                pg.showError(errmsg)
+                pf.error(errmsg)
         else:
-            error(errmsg)
+            pf.error(errmsg)
 
     global scriptname
     if pf.debugon(pf.DEBUG.APPS):

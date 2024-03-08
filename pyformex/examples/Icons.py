@@ -128,10 +128,10 @@ def icon_reset():
     pg.draw(T, color='steelblue')
     x = pf.Coords([(-2, 2), (-1, 3), (3, 3), (3, 0)])
     pg.draw(x)
-    P = BezierSpline(control=x)
+    P = pf.BezierSpline(control=x)
     x = pf.Coords([(3, 0), (3, -1), (3, -2), (1, -3)])
     pg.draw(x)
-    P1 = BezierSpline(control=x)
+    P1 = pf.BezierSpline(control=x)
     pg.draw([P, P1], color='indianred')
     pg.zoomAll()
 

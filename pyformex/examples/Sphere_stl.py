@@ -92,7 +92,7 @@ def run():
         pg.clear()
         pg.draw(T)
 
-        T += T.reflect(dir=2)
+        T += T.reflect(2)
         pg.clear()
         pg.draw(T)
 

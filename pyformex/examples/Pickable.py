@@ -46,7 +46,7 @@ def run():
     pg.reset()
     pg.clear()
     pg.smoothwire()
-    pg.bgcolor(white)
+    pg.bgcolor('white')
     pg.view('right')
 
     # Create some geometrical objects (sphere, cone, cylinder)
@@ -62,14 +62,14 @@ def run():
     # pick elements
     if pf.GUI.runallmode:
         # Start an autopick function
-        t = Timer(2, simulate_pick)
-    pick('element', prompt="Pick elements and notice that the cone is not pickable")
+        t = pg.Timer(2, simulate_pick)
+    pg.pick('element', prompt="Pick elements and notice that the cone is not pickable")
 
     # force pick from sphere and cone!
     if pf.GUI.runallmode:
         # Start an autopick function
-        t = Timer(2, simulate_pick)
-    pick('element', pickable=actors[:2], prompt="Pick elements and notice that this time the sphere and the cone are the only pickables")
+        t = pg.Timer(2, simulate_pick)
+    pg.pick('element', pickable=actors[:2], prompt="Pick elements and notice that this time the sphere and the cone are the only pickables")
 
 
 if __name__ == '__draw__':

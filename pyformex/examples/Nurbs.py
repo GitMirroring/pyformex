@@ -41,15 +41,10 @@ directly is 7. Higher order curves are approximated by a PolyLine.
 For the last (highest degree) Nurbs curve, also a set of 100 points along
 the curve are shown.
 """
-
-
 _level = 'normal'
 _topics = ['geometry', 'curve']
 _techniques = ['nurbs']
 
-from pyformex.plugins.nurbs import NurbsCurve
-
-resetAll()
 
 # Some strings defining line patterns
 predefined = [
@@ -70,7 +65,7 @@ custom = ''
 
 
 def run():
-
+    pg.resetAll()
     res = pg.askItems([
         dict(name='pattern', value=pattern, choices=predefined),
         dict(name='custom', value=custom),
@@ -97,13 +92,13 @@ def run():
     pg.drawNumbers(C.coords)
     pg.setDrawOptions({'bbox': None})
 
-    cmap = colormap() * 2
+    cmap = pg.colormap() * 2
     n = min(len(C.coords), len(cmap))
     dmax = 7  # maximum Nurbs degree we can draw in OpenGL
     for d in range(1, n):
         print("Degree %s" % d)
         c = cmap[(d-1) % len(cmap)]  # wrap around if color map is too short
-        N = NurbsCurve(C.coords, degree=d)
+        N = pf.NurbsCurve(C.coords, degree=d)
         if d <= dmax:
             pg.draw(N, color=c)
             pg.draw(N.knotPoints(), color=c, marksize=10)

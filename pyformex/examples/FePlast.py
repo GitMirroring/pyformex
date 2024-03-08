@@ -264,7 +264,7 @@ def run():
         data.write(jobname=fn, group_by_group=True)
 
         if cmd:
-            chdir(fn)
+            pf.chdir(fn)
             job = fn.stem
             if cmd == 'ccx':
                 cmd = "ccx -i %s" % job

@@ -763,7 +763,7 @@ def read_tetgen(surface=True, volume=True):
     fn = askFilename(pf.cfg['workdir'], "Tetgen files (%s)" % ftype)
     nodes = elems =surf = None
     if fn:
-        chdir(fn)
+        pf.chdir(fn)
         project = utils.projectName(fn)
         set_project(project)
         nodes, nodenrs = tetgen.readNodes(project+'.node')

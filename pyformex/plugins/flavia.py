@@ -219,7 +219,7 @@ def readFlavia(meshfile, resfile):
 
 if __name__ == '__draw__':
     from pyformex.gui.draw import chdir, Path, draw
-    chdir('/home/bene/prj/pyformex')
+    pf.chdir('/home/bene/prj/pyformex')
     name = 'FeResult-001'
     meshfile = Path(name+'.flavia.msh')
     resfile = meshfile.with_suffix('.res')

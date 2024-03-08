@@ -37,11 +37,11 @@ _techniques = ['remesh']
 def run():
     global S, T
     infile = pf.cfg['datadir'] / 'horse.off'
-    S = TriSurface.read(infile)
+    S = pf.TriSurface.read(infile)
     T = S.remesh(npoints=2000, ndiv=3).removeNonManifold().fixNormals('internal')
     print(T)
     out = [S, T]
-    if software.External.has('instant-meshes'):
+    if pf.software.External.has('instant-meshes'):
         global U, V
         U = S.remesh(method='instant', nplex=3, vertices=2000)
         print(U)

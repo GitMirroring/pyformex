@@ -413,7 +413,7 @@ def exportDxfText(filename, parts):
 # An example
 
 if __name__ == '__draw__':
-    # chdir(__file__)
+    # pf.chdir(__file__)
     from pyformex.simple import circle
     from pyformex.gui.draw import draw
     c = circle(360./20., 360./20., 360.)

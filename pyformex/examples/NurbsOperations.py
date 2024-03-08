@@ -38,9 +38,11 @@ _topics = ['Geometry', 'Curve']
 _techniques = ['nurbs']
 _name = 'NurbsOperations'
 
+import pyformex as pf
+pf = pf.gui.guicore
+
 from pyformex.plugins.nurbs_menu import _options
 from pyformex.examples.NurbsCurveExamples import drawNurbs, nurbs_book_examples, createNurbs
-from pyformex import simple
 
 
 def showCurve(reverse=False):
@@ -144,7 +146,7 @@ def decompose():
     print(N1)
     drawNurbs(N1, color='black', knotsize=10, knot_values=False)
     pg.zoomAll()
-    C = BezierSpline(control=N1.coords, degree=N1.degree)
+    C = pf.BezierSpline(control=N1.coords, degree=N1.degree)
     #draw(C, color='blue')
 
     for i, Ci in enumerate(C.split()):
@@ -223,7 +225,7 @@ def run():
         dialog.close()
     dialog = pg.Dialog(caption=_name, store=_name+'_data', items=[
             _G('Curve Selection', [
-                _I('curv', 'default', choices=utils.hsorted(nurbs_book_examples.keys()),
+                _I('curv', 'default', choices=pf.utils.hsorted(nurbs_book_examples.keys()),
                    buttons=[('Show Curve', showCurve), ('Show Reverse', showReverse)]),
             ]),
             _G('Knot Insertion', [
@@ -243,7 +245,6 @@ def run():
             ]),
         ], actions=[
             ('Close', close),
-            ('Decompose', decompose),
             ('(Un)Clamp', unclamp),
             ('Decompose', decompose),
         ])

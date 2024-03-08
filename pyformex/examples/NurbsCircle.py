@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """NurbsCircle
 
 Draws a number of Nurbs curves that were generated
@@ -52,15 +51,12 @@ line segments approximately on the circumference of a circle with unit radius.
 
 Notice that the curve with weigths equal to sqrt(2)/2 exactly represents a
 circle.
-
 """
-
 _level = 'advanced'
 _topics = ['geometry', 'curve']
 _techniques = ['nurbs', 'border']
 
-from pyformex import simple
-from pyformex.plugins.nurbs import *
+from pyformex.plugins.nurbs import Coords4
 
 def drawThePoints(N, n, color=None):
     umin = N.knots[N.degree]
@@ -79,23 +75,23 @@ def run():
     pg.drawNumbers(F)
     pg.zoomAll()
     pg.setDrawOptions(bbox=None)
-    showDoc()
+    pg.showDoc()
 
     pts = F.coords.reshape(-1, 3)
 
-    pg.draw(simple.circle(2, 4), color='yellow', linewidth=4)
+    pg.draw(pf.simple.circle(2, 4), color='yellow', linewidth=4)
 
-    for degree, c in zip(list(range(1, 4)), [black, red, green]):
-        N = NurbsCurve(pts, degree=degree, closed=True)
+    for degree, c in zip(range(1, 4), range(3)):
+        N = pf.NurbsCurve(pts, degree=degree, closed=True)
         pg.draw(N, color=c)
         drawThePoints(N, 16, color=c)
 
-    for w, c in zip([np.sqrt(2.), np.sqrt(2.)/2., 0.25, 0.], [blue, cyan, magenta, white]):
+    for w, c in zip([np.sqrt(2.), np.sqrt(2.)/2., 0.25, 0.], [3, 4, 5, 7]):
         wts = np.array([1., w] * 4).reshape(8, 1)
         pts4 = Coords4(pts)
         pts4.deNormalize(wts)
         pts4 = Coords4(np.concatenate([pts4, pts4[:1]], axis=0))
-        N = NurbsCurve(pts4, degree=2, closed=False, blended=False)
+        N = pf.NurbsCurve(pts4, degree=2, closed=False, blended=False)
         pg.draw(N, color=c)
         drawThePoints(N, 16, color=c)
 

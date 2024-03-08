@@ -34,8 +34,6 @@ _topics = ['geometry', 'surface', 'domes']
 _techniques = ['dialog', 'color', 'boolean']
 
 _name = 'Manantiales'
-pg.clear()
-view('front')
 from pyformex import simple
 from pyformex.trisurface import *
 
@@ -77,7 +75,7 @@ def projectOnXY(F):
 
 def Draw(F, G):
     pg.clear()
-    pg.draw(F, wait=False, bkcolor=black)
+    pg.draw(F, wait=False, bkcolor='black')
     pg.draw(G, marksize=10, nolight=True, bbox=None)
 
 
@@ -111,12 +109,12 @@ def do_manant(narcs, radius, ypowr, celev, relev, nmod, mmod):
     # Project on the xy plane to form the base
     dome = F
     base = projectOnXY(dome).reverse().setProp(8-dome.prop)
-    pg.draw(base, bkcolor=black)
+    pg.draw(base, bkcolor='black')
 
     # Close dome and base
     F = projectOnXY(G)
-    wall = pf.formex.connect([F, F, G], bias=[0, 1, 1])+connect([F, G, G], bias=[0, 1, 0])
-    pg.draw(wall, color='yellow', bkcolor=black)
+    wall = pf.connect([F, F, G], bias=[0, 1, 1]) + pf.connect([F, G, G], bias=[0, 1, 0])
+    pg.draw(wall, color='yellow', bkcolor='black')
 
     # Create a closed surface
     S = pf.TriSurface(dome+base+wall)

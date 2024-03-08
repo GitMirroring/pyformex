@@ -70,16 +70,16 @@ def run():
     pg.transparent()
 
     n = 3, 2, 5
-    a = pf.Formex(origin())
+    a = pf.Formex(pf.origin())
 
     res = pg.ask("Choose the model:", ["None", "2D", "3D", "Help"])
     if res == "None":
         return
     if res == "Help":
-        showDoc()
+        pg.showDoc()
         return
 
-    showInfo("At each step, press Play/Step to continue")
+    pg.showInfo("At each step, press Play/Step to continue")
 
     ndim = int(res[0])
 
@@ -99,7 +99,7 @@ def run():
     pf.PF.update({'mesh': m})
     pg.draw(m)
     pg.drawNumbers(m)
-    pause(msg="%s elements" % m.nelems())
+    pg.pause(msg="%s elements" % m.nelems())
 
 
     pg.flat()
@@ -107,39 +107,39 @@ def run():
     pg.clear()
     pg.draw(e)
     pg.drawNumbers(e)
-    pause(msg="%s edges" % e.nelems())
+    pg.pause(msg="%s edges" % e.nelems())
 
     e = pf.Mesh(m.coords, m.edges).setProp(2)
     pg.clear()
     pg.draw(e)
     pg.drawNumbers(e)
-    pause(msg="%s unique edges" % e.nelems())
+    pg.pause(msg="%s unique edges" % e.nelems())
 
     pg.smoothwire()
     e = pf.Mesh(m.coords, m.getLowerEntities(2)).setProp(3)
     pg.clear()
     pg.draw(e)
     pg.drawNumbers(e)
-    pause(msg="%s faces" % e.nelems())
+    pg.pause(msg="%s faces" % e.nelems())
 
     e = pf.Mesh(m.coords, m.faces).setProp(3)
     pg.clear()
     pg.draw(e)
     pg.drawNumbers(e)
-    pause(msg="%s unique faces" % e.nelems())
+    pg.pause(msg="%s unique faces" % e.nelems())
 
     e = pf.Mesh(m.coords, m.getBorder()).setProp(4)
     pf.PF.update({'border': e})
     pg.clear()
     pg.draw(e)
     pg.drawNumbers(e)
-    pause(msg="%s border elements" % e.nelems())
+    pg.pause(msg="%s border elements" % e.nelems())
 
     pg.clear()
     m = m.setProp(np.arange(m.nelems()))
     pg.draw(m)
     pg.drawNumbers(m)
-    pause(msg="mesh with properties")
+    pg.pause(msg="mesh with properties")
 
     e = m.getBorderMesh()
     pg.clear()

@@ -34,17 +34,12 @@ and transparency, and exports an equivalent WebGL model in the current
 working directory. Point your WebGL capable browser to the created
 'scene1.html' file to view the WebGL model.
 """
-
-
 _level = 'normal'
 _topics = ['export']
 _techniques = ['webgl']
 
-
-from pyformex import simple
-from pyformex.mydict import Dict
-from pyformex.plugins.webgl import WebGL
-from pyformex.opengl.objectdialog import objectDialog
+import pyformex as pf
+pg = pf.gui.guicore
 
 pf.cfg['render/experimental'] = False
 
@@ -78,14 +73,14 @@ def createGeometry():
     S.attrib(
         name = 'Sphere',
         caption = 'A sphere',
-        color = red,
+        color = 'red',
         alpha = 0.7,
         )
 
     T.attrib(
         name = 'Cone',
         caption = 'A cone',
-        color = blue,
+        color = 'blue',
         alpha = 1.0,
        )
 
@@ -117,7 +112,7 @@ def run():
     pg.clear()
     pg.smooth()
     pg.transparent()
-    pg.bgcolor(white)
+    pg.bgcolor('white')
     pg.view('right')
 
     # Create some geometrical objects
@@ -135,8 +130,8 @@ def run():
     print("Camera focus: %s; eye: %s" % (camera.focus, camera.eye))
     if not checkWorkdir():
         # Use the user's home as a last resort for a writable directory.
-        chdir(Path.home())
-    print(Path.cwd())
+        pf.chdir(pf.Path.home())
+    print(pf.Path.cwd())
     fn = exportWebGL('Scene1',
                      title='Two spheres and a cone',
                      jsheader='// Created by pyFormex WebGL example',

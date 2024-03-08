@@ -41,7 +41,7 @@ def drawObjectWithName(obj, name):
 def drawPointsNumbered(pts, color, prefix):
     """Draw a set of points with their number"""
     pg.draw(pts, color=color, ontop=True, nolight=True)
-    pg.drawNumbers(Coords(pts), prefix=prefix)
+    pg.drawNumbers(pf.Coords(pts), prefix=prefix)
 
 
 def run():
@@ -59,11 +59,11 @@ def run():
     #define matching points
 
     X = A[0, [0, 3, 1]]
-    drawPointsNumbered(X, red, 'X')
+    drawPointsNumbered(X, 'red', 'X')
 
     Y = B[3, [1, 2, 0]]
     Y[2] = Y[0].trl([0., 1., 1.])
-    drawPointsNumbered(Y, green, 'Y')
+    drawPointsNumbered(Y, 'green', 'Y')
     pg.zoomAll()
 
     pg.pause()

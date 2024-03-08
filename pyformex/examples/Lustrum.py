@@ -52,15 +52,15 @@ def run():
     pg.resetAll()
     pg.flat()
     pg.linewidth(2)
-    fgcolor(blue)
+    pg.fgcolor('blue')
     grow('Plant1', ngen=7, clearing=False, text=False)
-    data = readGeometry(pf.cfg['datadir'] / 'blippo.pgf')
+    data = pf.readGeometry(pf.cfg['datadir'] / 'blippo.pgf')
     curve = data['blippo-0']
     bb = curve.coords.bbox()
     ctr = bb.center()
     siz = bb.sizes()
     curve.coords = curve.coords.trl(0, -ctr[0]).scale(50./siz[0])
-    pg.draw(curve, color=pyformex_pink, linewidth=5)
+    pg.draw(curve, color='pyformex_pink', linewidth=5)
 
 if __name__ == '__draw__':
     run()

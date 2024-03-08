@@ -90,7 +90,7 @@ def saveScan(scandata, surface, filename, showimages=False, **kargs):
     dirname = askDirname(caption="Directory where to store the images")
     if not dirname:
         return
-    chdir(dirname)
+    pf.chdir(dirname)
     if not checkWorkdir():
         print("Could not open directory for writing. I have to stop here")
         return

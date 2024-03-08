@@ -32,11 +32,11 @@ _topics = ['illustration', 'geometry']
 _techniques = ['dialog', 'draw', 'persistence', 'random']
 _acknowledgements = ['Tomas Praet']
 
-_name = 'OpticalIllusions'
+_name = 'Optical_Illusions'
 _data = _name + '_data'
 
-from pyformex import simple
-from pyformex.gui import widgets
+import pyformex as pf
+pg = pf.gui.guicore
 
 ################# Illusion definitions #####################
 
@@ -78,7 +78,7 @@ def RotatingCircle():
     sl = ask['Sleep time']
     sc = ask['Zoom']
     box=[[-sc, -sc, -sc], [sc, sc, sc]]
-    pg.draw(simple.shape('plus'), bbox=box)
+    pg.draw(pf.simple.shape('plus'), bbox=box)
     F = pf.simple.sector(r, 360., 1, 16).trl(0, R).rosette(N-1, 360./N)
     pg.delay(sl)
     with pg.busyCursor():
@@ -115,27 +115,25 @@ def ShadesOfGrey():
     Therefore, the figure on the left looks a little darker than the one right.
     The effect can be somewhat subtle though.
     """
-    resetview([0.8, 0.8, 0.8])
+    resetview('grey80')
     sc = 2
-    box = [[-2, 0, -2], [2, 8, 2]]
     back = pf.Formex('4:0123').scale([8, 8, 1])
     back += back.translate([-8, 0, 0])
     back.setProp([0, 7])
     C = pf.simple.circle(a1=11.25).rotate(-90, 2).points()
     F = pf.Formex([[C[i], C[i+1], 2*C[i+1], 2*C[i]] for i in range(0, 32, 2)]).translate([2, 4, 0])
-    n = 40
+    n = 100
     for i in range(n):
         F = F.translate([-2./n, 0, 0])
         G = F.reflect(0)
-        dr1 = pg.draw(F+G, color=[0.6, 0.6, 0.6], bbox=box)
-        dr2 = pg.draw(back, bbox=box)
+        dr1 = pg.draw(F+G, color='grey60')
+        dr2 = pg.draw(back)
         if i>0:
             pg.undraw(DR2)
             pg.undraw(DR1)
-        else:
-            pg.sleep(2)
         DR1 = dr1
         DR2 = dr2
+        pg.sleep(5/n)
 
 
 def RunningInCircles():
@@ -185,10 +183,10 @@ def HowManyColors():
     Lots of zooming might convince you that this is the case.
     """
     resetview()
-    magenta, orange, cyan = np.array([1., 0., 1.]), array([1., 0.6, 0.]), array([0., 1., 0.6])
+    magenta, orange, cyan = np.array([1., 0., 1.]), np.array([1., 0.6, 0.]), np.array([0., 1., 0.6])
     b, h, B, H = 10, 0.5, 11, 99
     F = pf.Formex('4:0123').scale([b, h, 1]).replicm((B, H), (b, h))
-    col = resize(magenta, (H, B, 3))
+    col = np.resize(magenta, (H, B, 3))
     for i in range(H):
         for j in range(B):
             if i%2==0:
@@ -265,7 +263,7 @@ def MotionInducedBlindness():
     if not res:
         return
     nr, res, rot, back, n = res['Number of random points'], res['Resolution'], res['Revolutions'], res['Background'], res['Number of static points']
-    pg.draw(simple.shape('star').scale(0.4), color='red', linewidth=2)
+    pg.draw(pf.simple.shape('star').scale(0.4), color='red', linewidth=2)
     points = pf.Formex([[0, -10, 0]]).rosette(n, 360./n)
     pg.draw(points, color=np.random.rand(3), marksize=10)
     col=np.random.rand(3)
@@ -366,7 +364,7 @@ def Crater():
     deg, rot, col = 5, 3, np.random.rand(2, 3)
     r1, r2, r3, r4, r5, r6, r7, r8 = 1, 1.9, 2.9, 4, 5.1, 6.1, 7, 7.8
     p = pf.simple.circle(a1=5).points()
-    C = PolyLine(p[0:len(p):2])
+    C = pf.PolyLine(p[0:len(p):2])
     C1 = C.scale(r1).translate([0, r1, 0])
     C2 = C.scale(r2).translate([0, r2, 0])
     C3 = C.scale(r3).translate([0, r3, 0])
@@ -406,10 +404,12 @@ def Cussion():
     for i in range(int(b/2)):
         for j in range(int(h/2)):
             if i+j < (int(b/2)+int(b/2))/2-1: F += sq.translate([i+1, j+1, 0])
-    colors=ndarray([0, 0])
+    colors = np.ndarray([0, 0])
     for i in F:
-        if (int(i[0, 0])+int(i[0, 1])-1)%2 == 0: colors=append(colors, col[1])
-        else: colors=append(colors, col[0])
+        if (int(i[0, 0])+int(i[0, 1])-1)%2 == 0:
+            colors = np.append(colors, col[1])
+        else:
+            colors = np.append(colors, col[0])
     colors= colors.reshape(-1, 3)
     F = F.rosette(4, 90)
     pg.draw(F, color=colors.reshape(-1, 3))
@@ -447,8 +447,8 @@ def resetview(bgcol='white'):
     pg.layout(nvps=1)
     pg.bgcolor(bgcol)
     pg.renderMode('flat')
-    toolbar.setProjection()
-    frontView()
+    pg.perspective(False)
+    pg.frontView()
 
 
 ############# Create dialog #################
@@ -458,7 +458,7 @@ explanation = None
 
 functions = [
     ParallelLines,
-    #RotatingCircle,
+    # RotatingCircle,
     SquaresAndCircles,
     ShadesOfGrey,
     RunningInCircles,
@@ -466,13 +466,16 @@ functions = [
     AlignedLines,
     ParallelLinesOverWheel,
     MotionInducedBlindness,
-    ## FlickerInducedBlindness,
+    # FlickerInducedBlindness,
     SineWave,
     CirclesAndLines,
     Crater,
     Cussion,
-    #CrazyCircles,
+    CrazyCircles,
     ]
+import random
+random.shuffle(functions)
+
 keys = [f.__name__ for f in functions]
 illusions = dict(zip(keys, functions))
 
@@ -493,24 +496,24 @@ def close():
 
 def explain():
     """Show the explanation"""
-    #global explanation
+    global dialog, explanation
     if not dialog.validate():
         return
     ill = dialog.results['Illusion']
     text = illusions[ill].__doc__
-    print(text)
-    # if Explain:
-    #     # use a persistent text box
-    #     if explanation:
-    #         explanation.updateText(text)
-    #         explanation.raise_()
-    #     else:
-    #         # create the persistent text box
-    #         explanation = widgets.TextBox(text, actions=[('Close', None)])
-    #         explanation.show()
-    # else:
-    #     # show a non-persistent text
-    #showInfo(text)
+    Explain = True
+    if Explain:
+        # use a persistent text box
+        if explanation:
+            explanation.updateText(text)
+            explanation.raise_()
+        else:
+            # create the persistent text box
+            explanation = pf.GUI.popupMessage(
+                text, actions=['Close'], modal=False)
+    else:
+        # show a non-persistent text
+        pg.showInfo(text)
 
 
 def show():

@@ -34,9 +34,8 @@ _topics = ['geometry', 'curve']
 _techniques = ['nurbs', 'connect', 'border', 'frenet']
 _name = 'NurbsInterpolation'
 
-from pyformex.plugins.nurbs import *
-
-np.set_printoptions(precision=3)
+import pyformex as pf
+from pyformex.plugins import nurbs
 
 point_set = {
 #    'pt_9.1': [
@@ -153,7 +152,7 @@ point_set = {
         ( -5.0, 1.7),
         ( -4.2, 1.7),
     ),
-    'pt_9.38' : PolyLine([
+    'pt_9.38' : pf.PolyLine([
         (-12.3, 4.5),
         (-10.9, 8.2),
         ( -8.7, 8.2),
@@ -191,32 +190,32 @@ def interpolationCurve(Q, p, D, D0, D1, strat):
         raise ValueError("Degree should be 2 or 3")
     if strat == 'c':
         if D0 is None or D1 is None:
-            D = akimTangents(Q) * PolyLine(Q).length()
+            D = nurbs.akimTangents(Q) * pf.PolyLine(Q).length()
             if D0 is None:
                 D0 = D[0]
             if D1 is None:
                 D1 = D[-1]
-        N = cubicSpline(Q, D0, D1)
+        N = nurbs.cubicSpline(Q, D0, D1)
     elif strat == 'g':
         if D0 is None or D1 is None:
-            _D = akimTangents(Q) * PolyLine(Q).length()
+            _D = nurbs.akimTangents(Q) * pf.PolyLine(Q).length()
             if D0 is None:
                 D0 = _D[0]
             if D1 is None:
                 D1 = _D[-1]
-        N = globalInterpolationCurve(Q, degree=p, D=D, D0=D0, D1=D1)
+        N = pf.globalInterpolationCurve(Q, degree=p, D=D, D0=D0, D1=D1)
     else:
         if D0 is not None or D1 is not None:
             if D is None:
-                D = akimTangents(Q)
+                D = nurbs.akimTangents(Q)
             if D0 is not None:
                 D[0] = D0
             if D1 is not None:
                 D[-1] = D1
         if p == 3:
-           N = cubicInterpolate(Q, D)
+           N = nurbs.cubicInterpolate(Q, D)
         elif p == 2:
-            N = quadraticInterpolate(Q, D)
+            N = nurbs.quadraticInterpolate(Q, D)
     return N
 
 
@@ -255,13 +254,13 @@ def doit(points, degree, tangents, endtangents, t0, t1, strategy, tmult,
         return
     drawPoints(Q)
     if strategy != 'local':
-        tmult *= PolyLine(Q).length()
+        tmult *= pf.PolyLine(Q).length()
     if tangents == 'none':
         D = None
     if tangents == 'akim':
-        D = akimTangents(Q) * tmult
+        D = nurbs.akimTangents(Q) * tmult
     elif tangents == 'avg':
-        D = PolyLine(Q).avgDirections() * tmult
+        D = pf.PolyLine(Q).avgDirections() * tmult
     else:
         D = None
     if endtangents or strategy == 'classic':
@@ -332,6 +331,7 @@ def timeOut():
 
 def run():
     global dialog
+    np.set_printoptions(precision=3)
     pg.clear()
     pg.setDrawOptions({'bbox': None})
     pg.linewidth(2)
@@ -357,7 +357,7 @@ def run():
                   ('strategy', 'classic', 't0', 't1'),
                   ('endtangents', True, 't0', 't1'),
                   ),
-        actions=[('Close', close), ('Clear', clear),
+        actions=[('Close', close), ('Clear', pg.clear),
                  ('Show All Point Sets', showAllPoints),
                  ('Show All Strategies', showAllStrats),
                  ('Show', show)],

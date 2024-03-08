@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """ObjectDialog
 
 This example illustrates the interactive modification of object rendering.
@@ -32,17 +31,15 @@ This example illustrates the interactive modification of object rendering.
 The example creates the same geometry as the WebGL example, and then pops up
 a dialog to allow the user to interactively change the rendering of the
 objects. Attributes that can be changed include color, opacity, visibility,
-
 """
 
 _level = 'normal'
 _topics = ['export']
 _techniques = ['webgl']
 
+import pyformex as pf
+pg = pf.gui.guicore
 
-from pyformex.simple import sphere, sector, cylinder
-from pyformex.mydict import Dict
-from pyformex.plugins.webgl import WebGL
 from pyformex.opengl.objectdialog import objectDialog
 from pyformex.examples.WebGL import createGeometry
 
@@ -52,7 +49,7 @@ def run():
     pg.clear()
     pg.smooth()
     pg.transparent()
-    pg.bgcolor(white)
+    pg.bgcolor('white')
     pg.view('right')
 
     # Create some geometrical objects

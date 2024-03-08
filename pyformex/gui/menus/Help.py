@@ -113,7 +113,7 @@ def buildHtmlDocs(builddir=None):
     print(f"BUILDDIR {builddir} ({type(builddir)})")
     builddir.mkdir(parents=True, exist_ok=True)
     if not builddir.is_writable_dir():
-        pg.showError("TODO: !!!!!!")
+        pg.error("TODO: !!!!!!")
     if pg.showInfo(f"""..
 
 Building local documentation

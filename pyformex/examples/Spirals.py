@@ -38,7 +38,7 @@ _techniques = ['transform', 'spiral']
 
 def createLine(nseg, turns):
     """Create a line along x-as with nseg segments and length nturns*360"""
-    return PolyLine(simple.grid1(nseg+1).scale(turns*2*np.pi/nseg))
+    return pf.PolyLine(simple.grid1(nseg+1).scale(turns*2*np.pi/nseg))
 
 def createSpiral(nseg=100, turns=1., phi=30., alpha=70., c=0.):
     X = pf.simple.grid1(nseg+1).scale(turns*2*np.pi/nseg)

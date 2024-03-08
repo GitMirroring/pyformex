@@ -224,7 +224,7 @@ def createPowerCurves(nu, nv):
     y = a*x**b and z = c*y**d.
     """
     X = pf.Formex(origin()).replic(nu+1, 1.).coords.reshape(-1, 3)
-    C = BezierSpline(X)
+    C = pf.BezierSpline(X)
     sx = C.dsize()
     sy = 0.5*sx
     sz = 0.25*sx

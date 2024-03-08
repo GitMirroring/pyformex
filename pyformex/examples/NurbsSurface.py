@@ -47,17 +47,16 @@ Several parts can be drawn on request of the user:
 - isocurves: curves on the surface for given parametric values. These curves
   are actually Nurbs curves with the above curvepoints as control points.
 - randompoints: a set of randomly distributed points on the surface.
-
 """
 _level = 'advanced'
 _topics = ['geometry', 'surface']
 _techniques = ['nurbs']
 
-from pyformex.plugins.nurbs import *
+import pyformex as pf
+pg = pf.gui.guicore
+from pyformex.plugins import nurbs
 
 AN = pf.utils.autoName('nurbssurface')
-
-# Default data
 
 draw_points = True
 draw_surf = True
@@ -67,8 +66,6 @@ draw_isocurves = False
 draw_tangents = False
 draw_randompoints = False
 
-
-
 def run():
 
     global options
@@ -76,7 +73,7 @@ def run():
     pg.clear()
     pg.smoothwire()
 
-    createView('myview', angles=(0, -15, 0), addtogui=True)
+    pg.createView('myview', angles=(0, -15, 0), addtogui=True)
     pg.view('myview')
 
     #############################
@@ -123,7 +120,7 @@ def run():
     ###########################
 
     # create the grid of control points
-    X = pf.Formex(origin()).replicm((nx, ny)).coords.reshape(ny, nx, 3)
+    X = pf.Formex(pf.origin()).replicm((nx, ny)).coords.reshape(ny, nx, 3)
     for x, y, v in peaks:
         X[x, y, 2] = v
 
@@ -137,7 +134,7 @@ def run():
     ###########################
 
     # create the Nurbs surface
-    S = NurbsSurface(X, degree=(px, py))
+    S = pf.NurbsSurface(X, degree=(px, py))
     pf.PF[next(AN)] = S
 
     if draw_surf:
@@ -151,12 +148,12 @@ def run():
     ###########################
 
     # define isoparametric values for the isocurves
-    u = uniformParamValues(kx)  # creates kx+1 u-values
-    v = uniformParamValues(ky)
+    u = pf.at.uniformParamValues(kx)  # creates kx+1 u-values
+    v = pf.at.uniformParamValues(ky)
 
     # create Nurbs curves through 1-d sets of control points, in both directions
-    Cu = [NurbsCurve(X[i], degree=px, knots=S.uknots) for i in range(ny)]
-    Cv = [NurbsCurve(X[:, i], degree=py, knots=S.vknots) for i in range(nx)]
+    Cu = [pf.NurbsCurve(X[i], degree=px, knots=S.uknots) for i in range(ny)]
+    Cv = [pf.NurbsCurve(X[:, i], degree=py, knots=S.vknots) for i in range(nx)]
     if draw_curves:
         # draw the Nurbs curves
         pg.draw(Cu, color='red', nolight=True, ontop=True)

@@ -43,6 +43,8 @@ _level = 'normal'
 _topics = ['illustration']
 _techniques = ['dialog', 'lima']
 
+import pyformex as pf
+pg = pf.gui.guicore
 from pyformex.plugins import lima, turtle
 
 # return standard Turtle rules
@@ -98,7 +100,7 @@ def show(i, L, turtle_cmds, clear=True, text=True, color=0, lw=1.):
     turtle_script = L.translate(turtle_cmds)
     coords = turtle.play("reset();" + turtle_script)
     if len(coords) > 0:
-        FB = pg.draw(Formex(coords), color=color, linewidth=lw)
+        FB = pg.draw(pf.Formex(coords), color=color, linewidth=lw)
         if clear:
             pg.undraw(FA)
         FA = FB

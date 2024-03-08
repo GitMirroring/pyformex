@@ -1124,7 +1124,7 @@ def partitionSelection():
         types = ['Text Files (*.txt)', 'All Files (*)']
         fn = gs.askFilename(pf.cfg['workdir'], types)
         if fn:
-            gs.chdir(fn)
+            pf.chdir(fn)
             fil = open(fn, 'w')
             fil.write("%s\n" % cuts)
             fil.close()
@@ -1149,7 +1149,7 @@ def sectionizeSelection():
         types = ['Text Files (*.txt)', 'All Files (*)']
         fn = askFilename(pf.cfg['workdir'], types)
         if fn:
-            chdir(fn)
+            pf.chdir(fn)
             fil = open(fn, 'w')
             fil.write("%s\n" % ctr)
             fil.write("%s\n" % diam)

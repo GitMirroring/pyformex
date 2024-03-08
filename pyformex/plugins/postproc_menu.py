@@ -410,7 +410,7 @@ def animateScenes(scenes, count=1, sleeptime=None):
 ##         types = [ 'Abaqus results file (*.fil)' ]
 ##         fn = askFilename(pf.cfg['workdir'],types)
 ##         if fn:
-##             chdir(fn)
+##             pf.chdir(fn)
 ##             post = fn.with_suffix('.post')
 ##             cmd = "%s/lib/postabq %s > %s" % (pf.cfg['pyformexdir'],fn,post)
 ##             P = utils.command(cmd,shell=True)
@@ -601,7 +601,7 @@ def importCalculix(fn=None):
     else:
         fn = Path(fn)
     if fn:
-        chdir(fn)
+        pf.chdir(fn)
         if fn.lsuffix == '.inp':
             meshfile = fn
             resfile = fn.with_suffix('.dat')
@@ -645,7 +645,7 @@ def importFlavia(fn=None):
     else:
         fn = Path(fn)
     if fn:
-        chdir(fn)
+        pf.chdir(fn)
         if fn.lsuffix == '.msh':
             meshfile = fn
             resfile = fn.with_suffix('.res')
@@ -676,7 +676,7 @@ def importDB(fn=None):
     if fn is None:
         fn = askFilename(pf.cfg['workdir'], 'postproc')
     if fn:
-        chdir(fn)
+        pf.chdir(fn)
         sizeM = round(os.stat(fn).st_size * 1.e-6, 0)
         if sizeM > 10.0 and ask("""
 BEWARE!!!
