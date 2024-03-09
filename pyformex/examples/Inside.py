@@ -27,13 +27,15 @@
 """Inside
 
 This example shows how to find out if points are inside a closed surface.
+
+.. metadata
+  :name: Inside
+  :level: normal
+  :topics: surface, vtk
+  :techniques: inside, timer, multitask
 """
 import pyformex as pf
 
-_name = 'Inside'
-_level = 'normal'
-_topics = ['surface', 'vtk']
-_techniques = ['inside', 'timer', 'multitask']
 
 filename = pf.cfg['datadir'] / 'horse.off'
 

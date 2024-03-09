@@ -28,11 +28,13 @@
 
 Subdivide a cylindrical mesh in different (radial) layers.
 To every layer a different property is assigned.
+
+.. metadata
+  :level: normal
+  :topics: surface, cylinder
+  :techniques: surface, subdivide, frontwalk, layers, partitioning
 """
 
-_level = 'normal'
-_topics = ['surface', 'cylinder']
-_techniques = ['surface', 'subdivide', 'frontwalk', 'layers', 'partitioning']
 
 from pyformex.simple import cylinder
 

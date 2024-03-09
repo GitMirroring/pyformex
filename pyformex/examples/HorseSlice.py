@@ -35,10 +35,12 @@ dialog pops up where the user can set the parameters to define this planes.
 Finally, the intersection curves are drawn on the surface. The 'ontop' option
 will draw the curves fully visible (like if the surface were transparent).
 The 'remove surface' option removes the surface, leaving only the curves.
+
+.. metadata
+  :level: advanced
+  :topics: geometry, surface, mesh
+  :techniques: intersection, dialog
 """
-_level = 'advanced'
-_topics = ['geometry', 'surface', 'mesh']
-_techniques = ['intersection', 'dialog']
 
 
 def run():

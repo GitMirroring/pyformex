@@ -181,7 +181,7 @@ def opengl():
     """Display the OpenGL format description."""
     from .. import qtgl
     from ...opengl import gl
-    s = pf.pf.formatDict(gl.gl_version()) + '\n'
+    s = pf.formatDict(gl.gl_version()) + '\n'
     s += qtgl.OpenGLFormat(pf.canvas.format())
     pg.showText(s, mono=True)
 

@@ -28,10 +28,12 @@
 """FieldDraw
 
 This example demonstrates how to use field variables and how to render them.
+
+.. metadata
+  :level: advanced
+  :topics: mesh, postprocess
+  :techniques: field, color
 """
-_level = 'advanced'
-_topics = ['mesh', 'postprocess']
-_techniques = ['field', 'color']
 
 def run():
 

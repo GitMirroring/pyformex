@@ -33,12 +33,14 @@ subdivides it with m parts along each edge. The sector is then
 transformex into a circular sector. The circular sector is finally
 rotationally repeated to create a full circle.
 
+
+.. metadata
+  :level: beginner
+  :topics: geometry
+  :techniques: circulize, rosette
 """
 
 
-_level = 'beginner'
-_topics = ['geometry']
-_techniques = ['circulize', 'rosette']
 
 
 def do_example(n, m, nc, nr, s=None):

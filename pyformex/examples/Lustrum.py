@@ -39,12 +39,14 @@ To create this file we use a Python interface to the ftgl library, allowing
 the transformation of a character '5' from a 'blippo' font to be converted
 to an OpenGL model. This functionality is currently not included in pyFormex,
 but we are working on an equivalent using the 'fontforge' library.
+
+.. metadata
+  :level: normal
+  :topics: curve, drawing, illustration
+  :techniques: color, persistence, lima, import
 """
 
 
-_level = 'normal'
-_topics = ['curve', 'drawing', 'illustration']
-_techniques = ['color', 'persistence', 'lima', 'import']
 
 from pyformex.examples.Lima import *
 

@@ -32,11 +32,13 @@ Illustrates some special techniques on Nurbs Curves:
 - removing knots
 - curve decomposing
 - degree elevation
+
+.. metadata
+  :level: advanced
+  :topics: Geometry, Curve
+  :techniques: nurbs
+  :name: NurbsOperations
 """
-_level = 'advanced'
-_topics = ['Geometry', 'Curve']
-_techniques = ['nurbs']
-_name = 'NurbsOperations'
 
 import pyformex as pf
 pf = pf.gui.guicore

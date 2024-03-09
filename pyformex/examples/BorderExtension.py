@@ -28,10 +28,12 @@
 
 This example shows how to create extension tubes on the borders of a
 surface techniques.
+
+.. metadata
+  :level: normal
+  :topics: surface
+  :techniques: extrude, borderfill, cut
 """
-_level = 'normal'
-_topics = ['surface']
-_techniques = ['extrude', 'borderfill', 'cut']
 
 at = pf.at
 gt = pf.geomtools

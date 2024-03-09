@@ -28,10 +28,12 @@
 
 This script creates an image of how coordinates are structures in a Formex.
 It was intended mainly to create an illustration for the manual.
+
+.. metadata
+  :level: beginner
+  :topics: illustration
+  :techniques: draw
 """
-_level = 'beginner'
-_topics = ['illustration']
-_techniques = ['draw']
 
 
 

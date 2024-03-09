@@ -31,10 +31,12 @@ It demonstrates the use of some functions and classes in the fe subpackage.
 
 The example BeamFreq_calix provides comparable functionality, but based on
 the external program calix.
+
+.. metadata
+  :level: normal
+  :topics: FEA, curve, drawing
+  :techniques: external, viewport
 """
-_level = 'normal'
-_topics = ['FEA', 'curve', 'drawing']
-_techniques = ['external', 'viewport']
 
 from pyformex.fe.eigen import *
 from pyformex.fe.beam2d import *

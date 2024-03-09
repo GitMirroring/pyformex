@@ -27,10 +27,12 @@
 """GeomFile
 
 Test the GeomFile export and import
+
+.. metadata
+  :level: normal
+  :topics: geometry
+  :techniques: color, geomfile
 """
-_level = 'normal'
-_topics = ['geometry']
-_techniques = ['color', 'geomfile']
 
 from pyformex.examples.Cube import cube_quad
 
@@ -53,7 +55,7 @@ def run():
     if pg.checkWorkdir():
         indir = pf.cfg['workdir']
     else:
-        tmpdir = pf.pf.TempDir()
+        tmpdir = pf.TempDir()
         indir = tmpdir.path
 
     pf.writeGeometry(indir / 'test.pgf', obj)

@@ -54,12 +54,14 @@ This process is illustrated in this example.
 
 - Finally F3 is obtained by rotating F2 over 180 degrees around the z-axis
   (and adding it to F2).
+
+.. metadata
+  :level: beginner
+  :topics: geometry
+  :techniques: viewport, color, symmetry
 """
 
 
-_level = 'beginner'
-_topics = ['geometry']
-_techniques = ['viewport', 'color', 'symmetry']
 
 
 def run():

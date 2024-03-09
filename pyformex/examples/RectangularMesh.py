@@ -30,10 +30,12 @@
 This example illustrates the use of the mesh.rectangle function
 and the use of seeds in generating Meshes.
 
+
+.. metadata
+  :level: beginner
+  :topics: geometry, mesh
+  :techniques: rectangular, seed, layout
 """
-_level = 'beginner'
-_topics = ['geometry', 'mesh']
-_techniques = ['rectangular', 'seed', 'layout']
 
 from pyformex.mesh import rectangle
 from pyformex.gui.menus.Viewport import clearAll

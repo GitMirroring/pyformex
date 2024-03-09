@@ -36,13 +36,15 @@ cutting the rectangle. The result is a fan shaped volume of hexahedrons,
 of which some elements are degenerate (those touching the axis). The
 splitDegenerate method is then used to split the mesh in nondegenerat meshes
 of Wedge6 (magenta) and Hex8 (cyan) type.
+
+.. metadata
+  :level: normal
+  :topics: mesh
+  :techniques: revolve, degenerate
 """
 import pyformex as pf
 pg = pf.gui.guicore
 
-_level = 'normal'
-_topics = ['mesh']
-_techniques = ['revolve', 'degenerate']
 
 def run():
     pg.delay(1)

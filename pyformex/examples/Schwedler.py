@@ -36,12 +36,14 @@ parameters.
 This function is called creating a dome with diagonals (g).
 The 'selectProp method' is then used to create a copy without the diagonals (h).
 Both are drawn at the same time, juxtaposed by the align function.
+
+.. metadata
+  :level: normal
+  :topics: geometry, domes
+  :techniques: color, align, withprop
 """
 
 
-_level = 'normal'
-_topics = ['geometry', 'domes']
-_techniques = ['color', 'align', 'withprop']
 
 
 

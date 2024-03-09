@@ -28,10 +28,12 @@
 
 This example demonstrates the use of RGBA color model in drawing
 operations.
+
+.. metadata
+  :level: normal
+  :topics: drawing
+  :techniques: color, rgba, transparency
 """
-_level = 'normal'
-_topics = ['drawing']
-_techniques = ['color', 'rgba', 'transparency']
 
 
 def run():

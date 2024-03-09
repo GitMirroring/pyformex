@@ -43,11 +43,13 @@ the 3-plex Formex the elements are formed from point (0,1,2), (1,2,3), and
 so on. Because the loop parameter is set True, the list of points is wrapped
 around when its end is reached, and the number of multiplex elements is thus
 always equal to the number of points.
+
+.. metadata
+  :level: beginner
+  :topics: formex
+  :techniques: color, random, connect
 """
 
-_level = 'beginner'
-_topics = ['formex']
-_techniques = ['color', 'random', 'connect']
 
 
 def run():

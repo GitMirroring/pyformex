@@ -38,10 +38,12 @@ Example showing the use of the PolyLine concatenate method.
 #. The same three Polylines are concatenated with the `smart=True`
    parameter. Notice how the concatenation has selected the closest point
    for the concatenation. (Last row)
+
+.. metadata
+  :level: beginner
+  :topics: geometry, curve
+  :techniques: polyline, concatenate
 """
-_level = 'beginner'
-_topics = ['geometry', 'curve']
-_techniques = ['polyline', 'concatenate']
 
 def run():
     pg.resetAll()

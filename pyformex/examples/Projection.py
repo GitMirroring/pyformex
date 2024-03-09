@@ -33,12 +33,14 @@ The result shows:
 :black: the original rectangle
 :red: the projection on a sphere
 :blue: the projection on a cylinder
+
+.. metadata
+  :level: normal
+  :topics: geometry, surface
+  :techniques: projection
 """
 
 
-_level = 'normal'
-_topics = ['geometry', 'surface']
-_techniques = ['projection']
 
 from pyformex import simple
 

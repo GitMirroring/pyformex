@@ -469,7 +469,7 @@ class AppMenu(menu.Menu):
         """
         self.current = app
         # if self.mode != 'app':
-        pf.GUI.setcurfile(app)
+        #pf.GUI.setcurfile(app)
         if play:
             if self.mode == 'app':
                 appname = self.fullAppName(app)

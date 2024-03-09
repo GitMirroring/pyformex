@@ -28,11 +28,13 @@
 #
 """Hyparcap
 
+
+.. metadata
+  :level: beginner
+  :topics: geometry
+  :techniques: Formex, color
 """
 
-_level = 'beginner'
-_topics = ['geometry']
-_techniques = ['Formex', 'color']
 
 
 def run():

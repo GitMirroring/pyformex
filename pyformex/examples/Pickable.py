@@ -28,10 +28,12 @@
 
 This example illustrates the use of the pickable argument in pick functions
 and the pickable attribute of Actors.
+
+.. metadata
+  :level: normal
+  :topics: pick
+  :techniques: pickable
 """
-_level = 'normal'
-_topics = ['pick']
-_techniques = ['pickable']
 
 from pyformex.examples.WebGL import createGeometry
 

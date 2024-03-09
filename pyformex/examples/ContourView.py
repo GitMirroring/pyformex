@@ -28,10 +28,12 @@
 
 Saves the contour of an object as shown in the viewport.
 
+
+.. metadata
+  :level: normal
+  :topics: geometry, rendering
+  :techniques: outline, contour
 """
-_level = 'normal'
-_topics = ['geometry', 'rendering']
-_techniques = ['outline', 'contour']
 
 import pyformex as pf
 from pyformex.candy import Horse

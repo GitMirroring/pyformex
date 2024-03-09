@@ -27,11 +27,13 @@
 """ClippingBox
 
 Clips a mesh with sheared box without using VTK.
+
+.. metadata
+  :level: normal
+  :topics: surface
+  :techniques: boolean, partition
 """
 
-_level = 'normal'
-_topics = ['surface']
-_techniques = ['boolean', 'partition']
 
 from pyformex.simple import sphere, cuboid
 from pyformex.plugins.gts_itf import gtsset

@@ -28,10 +28,12 @@
 
 Example illustrating the saving to and loading from a file in
 the pyFormex zip format (PZF).
+
+.. metadata
+  :level: normal
+  :topics: save
+  :techniques: PzfFile, field
 """
-_level = 'normal'
-_topics = ['save']
-_techniques = ['PzfFile', 'field']
 
 import pyformex as pf
 from pyformex.simple import cylinder
@@ -91,7 +93,7 @@ model to.
     if pg.checkWorkdir():
         indir = pf.cfg['workdir']
     else:
-        tmpdir = pf.pf.TempDir()
+        tmpdir = pf.TempDir()
         indir = tmpdir.path
     fn = pg.askFilename(indir / 'saveload_1.pzf', 'pzf')
     if not fn:

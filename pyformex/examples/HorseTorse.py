@@ -27,12 +27,14 @@
 """HorseTorse
 
 Torsing a horse is like horsing a torse.
+
+.. metadata
+  :level: advanced
+  :topics: geometry, surface
+  :techniques: animation, color
 """
 
 
-_level = 'advanced'
-_topics = ['geometry', 'surface']
-_techniques = ['animation', 'color']
 
 
 def drawSurf(F, surface=False, **kargs):

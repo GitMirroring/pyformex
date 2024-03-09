@@ -36,12 +36,14 @@ pyFormex code.
 
 Later I added some nice utilities to make it worthwile as a programming example.
 It would be nice a nice exercise to add a GUI to create and position the shapes.
+
+.. metadata
+  :level: normal
+  :topics: illustration
+  :techniques: animation
 """
 import pyformex as pf
 
-_level = 'normal'
-_topics = ['illustration']
-_techniques = ['animation']
 
 
 

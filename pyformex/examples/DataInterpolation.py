@@ -41,10 +41,12 @@ than the GP or need to be interpolated at other points.
 The application shows two viewports. In the left viewport element per
 element interpolation is shown. The right viewport shows the result of the
 nodal averaging.
+
+.. metadata
+  :level: advanced
+  :topics: mesh, postprocess
+  :techniques: calpy, color
 """
-_level = 'advanced'
-_topics = ['mesh', 'postprocess']
-_techniques = ['calpy', 'color']
 
 
 # First, we need to import calpy. If you do not have calpy,

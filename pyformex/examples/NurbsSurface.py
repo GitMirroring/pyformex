@@ -47,10 +47,12 @@ Several parts can be drawn on request of the user:
 - isocurves: curves on the surface for given parametric values. These curves
   are actually Nurbs curves with the above curvepoints as control points.
 - randompoints: a set of randomly distributed points on the surface.
+
+.. metadata
+  :level: advanced
+  :topics: geometry, surface
+  :techniques: nurbs
 """
-_level = 'advanced'
-_topics = ['geometry', 'surface']
-_techniques = ['nurbs']
 
 import pyformex as pf
 pg = pf.gui.guicore

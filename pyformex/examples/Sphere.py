@@ -26,10 +26,12 @@
 ##
 """Sphere
 
+
+.. metadata
+  :level: normal
+  :topics: geometry, surface, sphere
+  :techniques: dialog, color
 """
-_level = 'normal'
-_topics = ['geometry', 'surface', 'sphere']
-_techniques = ['dialog', 'color']
 
 
 def run():

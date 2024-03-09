@@ -304,8 +304,7 @@ def showDoc(obj=None, rst=True, modal=False):
         obj = pf.prefcfg['curfile']
         if utils.is_script(obj):
             # print "obj is a script"
-            from pyformex.utils import getDocString
-            text = getDocString(obj)
+            text = pf.getDocString(obj)
             obj = None
         else:
             from pyformex import apps

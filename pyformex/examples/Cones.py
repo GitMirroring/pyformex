@@ -26,10 +26,12 @@
 ##
 """Cones
 
+
+.. metadata
+  :level: normal
+  :topics: geometry
+  :techniques: connect, dialog
 """
-_level = 'normal'
-_topics = ['geometry']
-_techniques = ['connect', 'dialog']
 
 
 def cone(r0, r1, h, t=360., nr=1, nt=24, diag=None):

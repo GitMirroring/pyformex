@@ -26,10 +26,12 @@
 ##
 """TrussBridge
 
+
+.. metadata
+  :level: normal
+  :topics: geometry
+  :techniques: color
 """
-_level = 'normal'
-_topics = ['geometry']
-_techniques = ['color']
 
 
 L = 12000  # Nominal length of the bridge

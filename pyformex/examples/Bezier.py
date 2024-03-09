@@ -26,10 +26,12 @@
 ##
 """Bezier
 
+
+.. metadata
+  :level: beginner
+  :topics: geometry, curve
+  :techniques: connect, color, solve
 """
-_level = 'beginner'
-_topics = ['geometry', 'curve']
-_techniques = ['connect', 'color', 'solve']
 
 
 def build_matrix(atoms, vars):

@@ -26,10 +26,12 @@
 ##
 """Wire stent analysis
 
+
+.. metadata
+  :level: advanced
+  :topics: FEA
+  :techniques: color
 """
-_level = 'advanced'
-_topics = ['FEA']
-_techniques = ['color']
 
 import math
 import time
@@ -80,7 +82,7 @@ def analysis(stent):
     if pg.checkWorkdir():
         workdir = pf.cfg['workdir']
     else:
-        tmpdir = pf.pf.TempDir()
+        tmpdir = pf.TempDir()
         workdir = tmpdir.path
     outfilename = workdir / 'WireStent_calpy.out'
     outfile = open(outfilename, 'w')

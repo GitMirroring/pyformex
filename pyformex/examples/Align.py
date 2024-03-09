@@ -27,10 +27,12 @@
 """Align
 
 Create some objects and align them.
+
+.. metadata
+  :level: beginner
+  :topics: drawing
+  :techniques: align, attrib, Formex
 """
-_level = 'beginner'
-_topics = ['drawing']
-_techniques = ['align', 'attrib', 'Formex']
 
 def run():
     X = pf.Formex('4:0123')

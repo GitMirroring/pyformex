@@ -36,10 +36,12 @@ The result is shown constant in red color. The orginal Icosahedron
 is repeatedly shown while it is shrinking, until it completely
 disappears inside the red sphere. Finally, an intermediate configuration
 is shown.
+
+.. metadata
+  :level: normal
+  :topics: Mesh, Geometry, Sphere
+  :techniques: subdivide, projection, animation
 """
-_level = 'normal'
-_topics = ['Mesh', 'Geometry', 'Sphere']
-_techniques = ['subdivide', 'projection', 'animation']
 
 def run():
     pg.smooth()

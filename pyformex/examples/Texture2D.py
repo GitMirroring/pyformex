@@ -68,12 +68,14 @@ Limitations
 ...........
 Currently there can only be one texture in a scene.
 
+
+.. metadata
+  :level: beginner
+  :topics: color
+  :techniques: texture, image
 """
 import pyformex as pf
 
-_level = 'beginner'
-_topics = ['color']
-_techniques = ['texture', 'image']
 
 from pyformex.plugins.imagearray import image2array
 

@@ -26,10 +26,12 @@
 ##
 """Parabolic Tower
 
+
+.. metadata
+  :level: beginner
+  :topics: geometry
+  :techniques: color
 """
-_level = 'beginner'
-_topics = ['geometry']
-_techniques = ['color']
 
 def parabolic_tower():
     h = 25.   # height of tower

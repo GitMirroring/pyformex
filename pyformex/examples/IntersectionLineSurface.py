@@ -29,10 +29,12 @@
 Find the intersection points of a set lines with a TriSurface.
 This example teaches how to recognize the intersection points
 with a specific line.
+
+.. metadata
+  :level: normal
+  :topics: surface
+  :techniques: intersection
 """
-_level = 'normal'
-_topics = ['surface']
-_techniques = ['intersection']
 
 from pyformex.trisurface import *
 from pyformex.simple import sphere, regularGrid

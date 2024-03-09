@@ -28,11 +28,13 @@
 
 This examples shows how to interactively change the colors displayed
 on an object.
+
+.. metadata
+  :level: normal
+  :topics: image
+  :techniques: color, field, field color, slider
 """
 
-_level = 'normal'
-_topics = ['image']
-_techniques = ['color', 'field', 'field color', 'slider']
 
 from pyformex.plugins.imagearray import *
 

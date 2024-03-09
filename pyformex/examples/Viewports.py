@@ -27,10 +27,12 @@
 """Viewports.py
 
 Demonstrate multiple viewports.
+
+.. metadata
+  :level: advanced
+  :topics: surface
+  :techniques: viewport, color
 """
-_level = 'advanced'
-_topics = ['surface']
-_techniques = ['viewport', 'color']
 
 def atExit():
     print("EXITING")

@@ -26,12 +26,14 @@
 ##
 """Inertia
 
+
+.. metadata
+  :level: beginner
+  :topics: geometry
+  :techniques: color, axes
 """
 
 
-_level = 'beginner'
-_topics = ['geometry']
-_techniques = ['color', 'axes']
 
 
 def unitAxes():

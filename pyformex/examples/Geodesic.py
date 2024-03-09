@@ -26,12 +26,14 @@
 ##
 """Geodesic Dome
 
+
+.. metadata
+  :level: beginner
+  :topics: geometry, domes
+  :techniques: dialog, color
 """
 
 
-_level = 'beginner'
-_topics = ['geometry', 'domes']
-_techniques = ['dialog', 'color']
 
 
 def run():

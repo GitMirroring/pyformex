@@ -27,10 +27,12 @@
 """Analytical Curves
 
 Play with analytical curves.
+
+.. metadata
+  :level: normal
+  :topics: curve
+  :techniques: function, extrude
 """
-_level = 'normal'
-_topics = ['curve']
-_techniques = ['function', 'extrude']
 
 
 from pyformex.plugins.nurbs import *

@@ -28,11 +28,13 @@
 
 This example illustrates the creation of NurbsCurves interpolating or
 approximating a given point set.
+
+.. metadata
+  :level: advanced
+  :topics: geometry, curve
+  :techniques: nurbs, connect, border, frenet
+  :name: NurbsInterpolation
 """
-_level = 'advanced'
-_topics = ['geometry', 'curve']
-_techniques = ['nurbs', 'connect', 'border', 'frenet']
-_name = 'NurbsInterpolation'
 
 import pyformex as pf
 from pyformex.plugins import nurbs

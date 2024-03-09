@@ -31,10 +31,12 @@ points. The points used are the corners and midside points of a unit square.
 The user is asked for a number of points to use.
 The image shows open (left) and closed (right) BezierSpline curves of
 degrees 1(red), 2(magenta) and 3(blue).
+
+.. metadata
+  :level: normal
+  :topics: geometry, curve
+  :techniques: spline, dialog
 """
-_level = 'normal'
-_topics = ['geometry', 'curve']
-_techniques = ['spline', 'dialog']
 
 import pyformex as pf
 pg = pf.gui.guicore

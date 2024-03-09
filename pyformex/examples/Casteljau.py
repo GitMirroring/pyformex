@@ -46,10 +46,12 @@ the Bezier Spline for the given parametric value.
 
 Finally it also draws a whole set of points on the Bezier Spline. These points
 are computed from Bernstein polynomials, just like in example BezierCurve.
+
+.. metadata
+  :level: normal
+  :topics: geometry, curve
+  :techniques: pattern, delay
 """
-_level = 'normal'
-_topics = ['geometry', 'curve']
-_techniques = ['pattern', 'delay']
 
 import numpy as np
 

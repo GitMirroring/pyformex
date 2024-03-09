@@ -33,11 +33,13 @@ The surface is self intersecting.
 The geometry is created by computing the position of the nodes from
 mathematical formulas.
 
+
+.. metadata
+  :name: KleinBottle
+  :level: beginner
+  :topics: geometry, surface, mesh
+  :techniques: dialog, bkcolor, transparency
 """
-_name = 'KleinBottle'
-_level = 'beginner'
-_topics = ['geometry', 'surface', 'mesh']
-_techniques = ['dialog', 'bkcolor', 'transparency']
 
 import numpy as np
 import pyformex as pf

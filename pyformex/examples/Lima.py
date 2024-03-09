@@ -37,11 +37,13 @@ turtle
 ------
 The turtle plugin allows the creation of line drawings through Turtle
 graphics.
+
+.. metadata
+  :name: Lima
+  :level: normal
+  :topics: illustration
+  :techniques: dialog, lima
 """
-_name = 'Lima'
-_level = 'normal'
-_topics = ['illustration']
-_techniques = ['dialog', 'lima']
 
 import pyformex as pf
 pg = pf.gui.guicore

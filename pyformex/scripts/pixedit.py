@@ -84,11 +84,13 @@ Trivia
 pixedit was created especially to create icons for the quick query and pick
 buttons in the toolbar.
 """
+import pyformex as pf
+pg = pf.gui.guicore
 from pyformex.gui import QtGui
 from pyformex.plugins.imagearray import *
 from PIL import Image
 from pyformex.gui.qtcanvas import SHIFT, CTRL
-clear()
+pg.clear()
 
 import re
 
@@ -113,7 +115,7 @@ class PixelEditor:
 
     def read_xpm(self, fn):
         self.clear()
-        self.filename = Path(fn)
+        self.filename = pf.Path(fn)
         with open(fn, 'r') as fil:
             self.width = self.height = self.ncolors = self.bpp = None
             line = fil.readline()
@@ -193,8 +195,8 @@ class PixelEditor:
 
     def save_xpm(self, fn=None):
         """Save the image in xpm format"""
-        fn = Path(fn) if fn else self.filename
-        fn = askFilename(fn, 'xpm')
+        fn = pf.Path(fn) if fn else self.filename
+        fn = pg.askFilename(fn, 'xpm')
         if not fn:
             return
         if fn.exists():
@@ -227,7 +229,7 @@ PixelEditor: {self.filename=}
 
     def drawImage(self):
         qim = QtGui.QImage(self.filename)
-        self.actor_im = drawImage(qim, x=20, y=20)
+        self.actor_im = pg.drawImage(qim, x=20, y=20)
 
     def to_gl(self):
         """Convert xpm colors to opengl colors"""
@@ -243,13 +245,13 @@ PixelEditor: {self.filename=}
         """Draw the pixel editor"""
         pf.canvas.camera.unlock()
         ny, nx = self.color.shape
-        self.mesh = Mesh(eltype='quad4').subdivide(nx, ny)
+        self.mesh = pf.Mesh(eltype='quad4').subdivide(nx, ny)
         self.to_gl()
-        flatwire()
-        transparent(self.glcolormap.shape[1] == 4)
+        pg.flatwire()
+        pg.transparent(self.glcolormap.shape[1] == 4)
         self.mesh.attrib(color=self.glcolor, colormap=self.glcolormap)
-        self.actor = draw(self.mesh)
-        view('front')
+        self.actor = pg.draw(self.mesh)
+        pg.view('front')
         pf.canvas.camera.lockview()
 
     def change_pixel(self, canvas):
@@ -264,20 +266,20 @@ PixelEditor: {self.filename=}
             print(self.glcolor.shape)
             self.glcolor[sel] = color
             newactor = draw(self.mesh)
-            undraw(self.actor)
+            pg.undraw(self.actor)
             self.actor = newactor
 
     def edit(self):
-        pick('element', func=self.change_pixel)
+        pg.pick('element', func=self.change_pixel)
 
     def done(self):
-        clear()
+        pg.clear()
         pf.canvas.camera.unlock()
 
 
 if 'pixfile' not in globals():
     pixfile = pf.cfg['icondir']
-pixfile = askFilename(pixfile, 'xpm')
+pixfile = pg.askFilename(pixfile, 'xpm')
 if not pixfile:
     exit()
 pixed = PixelEditor()

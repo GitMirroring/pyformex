@@ -27,10 +27,12 @@
 """Polygons
 
 Example of using the Polygons class.
+
+.. metadata
+  :level: normal
+  :topics: geometry, polygons
+  :techniques: polygons
 """
-_level = 'normal'
-_topics = ['geometry', 'polygons']
-_techniques = ['polygons']
 
 from pyformex.gui.guicore import *
 from pyformex.polygons import Polygons

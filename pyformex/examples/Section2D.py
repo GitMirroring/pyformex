@@ -29,12 +29,14 @@
 
 Computing geometrical properties of plane sections.
 
+
+.. metadata
+  :level: normal
+  :topics: geometry, section2d
+  :techniques: 
 """
 
 
-_level = 'normal'
-_topics = ['geometry', 'section2d']
-_techniques = []
 
 from pyformex.plugins.section2d import *
 from pyformex import simple

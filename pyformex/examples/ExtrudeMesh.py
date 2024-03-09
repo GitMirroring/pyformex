@@ -33,12 +33,14 @@ First, a Mesh is created consisting of a single point.
 The point is extruded in the x-direction, resulting in a line.
 The line is further extruded in y-direction to yield a quadratic surface.
 A final extrusion in the z-direction delivers a quadratic volume.
+
+.. metadata
+  :level: beginner
+  :topics: mesh
+  :techniques: extrude, quadratic
 """
 
 
-_level = 'beginner'
-_topics = ['mesh']
-_techniques = ['extrude', 'quadratic']
 
 
 

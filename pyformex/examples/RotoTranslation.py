@@ -28,11 +28,13 @@
 
 This example illustrates the use of transformCS() to return to an original
 reference system after a number of affine transformations.
+
+.. metadata
+  :level: advanced
+  :topics: geometry
+  :techniques: transform
+  :acknowledgement: gianluca
 """
-_level = 'advanced'
-_topics = ['geometry']
-_techniques = ['transform']
-_acknowledgement = 'gianluca'
 
 
 def atExit():

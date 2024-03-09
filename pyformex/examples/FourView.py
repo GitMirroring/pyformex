@@ -33,10 +33,12 @@ viewport has a completely free camera.
 
 Note: This is a feature under development. Currently you need to construct
 the scene first and then set/lock the layout.
+
+.. metadata
+  :level: advanced
+  :topics: surface
+  :techniques: viewport, frontview, camera
 """
-_level = 'advanced'
-_topics = ['surface']
-_techniques = ['viewport', 'frontview', 'camera']
 
 def fourview():
     pg.layout(4)

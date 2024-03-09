@@ -26,12 +26,14 @@
 ##
 """Diamatic dome
 
+
+.. metadata
+  :level: beginner
+  :topics: structure, domes
+  :techniques: color, circulize
 """
 
 
-_level = 'beginner'
-_topics = ['structure', 'domes']
-_techniques = ['color', 'circulize']
 
 
 

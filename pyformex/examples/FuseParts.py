@@ -35,10 +35,12 @@ to fuse a Mesh by parts and adjust the nonfused nodes.
   the parts together, but not fuse between parts.
 - Finally the Coords.adjust operation is used to give the nodes on the
   part boundaries identical coordinates.
+
+.. metadata
+  :level: normal
+  :topics: mesh
+  :techniques: fuse
 """
-_level = 'normal'
-_topics = ['mesh']
-_techniques = ['fuse']
 
 def run():
     pg.clear()

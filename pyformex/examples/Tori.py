@@ -27,11 +27,13 @@
 #
 """Torus variants
 
+
+.. metadata
+  :level: normal
+  :topics: geometry
+  :techniques: programming, widgets, globals
 """
 
-_level = 'normal'
-_topics = ['geometry']
-_techniques = ['programming', 'widgets', 'globals']
 
 
 

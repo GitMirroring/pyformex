@@ -27,10 +27,12 @@
 """ColorScale
 
 Example showing the use of the 'colorscale' plugin.
+
+.. metadata
+  :level: normal
+  :topics: FEA
+  :techniques: dialog, color
 """
-_level = 'normal'
-_topics = ['FEA']
-_techniques = ['dialog', 'color']
 
 import pyformex as pf
 from pyformex.gui.colorscale import ColorScale, Palette

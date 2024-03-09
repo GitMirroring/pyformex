@@ -26,10 +26,12 @@
 ##
 """X-shaped truss
 
+
+.. metadata
+  :level: normal
+  :topics: geometry
+  :techniques: color
 """
-_level = 'normal'
-_topics = ['geometry']
-_techniques = ['color']
 
 import pyformex as pf
 

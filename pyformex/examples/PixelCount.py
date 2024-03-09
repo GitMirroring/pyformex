@@ -27,10 +27,12 @@
 """PixelCount
 
 Count the pixels from a snapshot of the pyFormex canvas
+
+.. metadata
+  :level: normal
+  :topics: draw, camera, image
+  :techniques: image, delay, boolean
 """
-_level = 'normal'
-_topics = ['draw', 'camera', 'image']
-_techniques = ['image', 'delay', 'boolean']
 
 import pyformex as pf
 from pyformex.simple import cylinder

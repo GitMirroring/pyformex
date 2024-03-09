@@ -32,12 +32,14 @@ First, two lines are created, each one consisting of two line segments.
 Then new lines are created by interpolating between the two.
 Next, an interpolation is created with the element order swapped.
 Finally, the lines are subdivided in smaller segments.
+
+.. metadata
+  :level: beginner
+  :topics: geometry
+  :techniques: color, interpolate, subdivide
 """
 
 
-_level = 'beginner'
-_topics = ['geometry']
-_techniques = ['color', 'interpolate', 'subdivide']
 
 
 def run():

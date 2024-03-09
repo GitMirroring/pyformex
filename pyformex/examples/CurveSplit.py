@@ -28,10 +28,12 @@
 
 Examples showing the use of the 'curve' plugin
 
+
+.. metadata
+  :level: normal
+  :topics: geometry, curve
+  :techniques: widgets, persistence, import, spline, frenet
 """
-_level = 'normal'
-_topics = ['geometry', 'curve']
-_techniques = ['widgets', 'persistence', 'import', 'spline', 'frenet']
 
 def run():
 

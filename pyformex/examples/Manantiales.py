@@ -28,12 +28,14 @@
 
 A building with a scallop dome roof, inspired by the shape of
 Los Manantiales by Felix Candela.
-"""
-_level = 'normal'
-_topics = ['geometry', 'surface', 'domes']
-_techniques = ['dialog', 'color', 'boolean']
 
-_name = 'Manantiales'
+.. metadata
+  :level: normal
+  :topics: geometry, surface, domes
+  :techniques: dialog, color, boolean
+  :name: Manantiales
+"""
+
 from pyformex import simple
 from pyformex.trisurface import *
 

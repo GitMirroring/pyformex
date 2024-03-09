@@ -79,7 +79,8 @@ from .curve import BezierSpline, PolyLine, Contour
 from .elements import Elems
 from .field import Field
 from .fileread import readGeometry
-from .filetools import File, TempFile, TempDir, NameSequence, autoName
+from .filetools import (File, TempFile, TempDir, NameSequence, autoName,
+                        getDocString, metadoc)
 from .filewrite import  writeGeometry
 from .formex import Formex, connect
 from .geomfile import GeometryFile

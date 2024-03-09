@@ -30,10 +30,12 @@ This example shows how to create a spiral curve and how to spread points
 evenly along a curve.
 
 See also the Sweep example for a more sophisticated application of spirals.
+
+.. metadata
+  :level: normal
+  :topics: geometry, curve
+  :techniques: transform, spiral
 """
-_level = 'normal'
-_topics = ['geometry', 'curve']
-_techniques = ['transform', 'spiral']
 
 import numpy as np
 import pyformex as pf

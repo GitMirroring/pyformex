@@ -28,10 +28,12 @@
 
 This example illustrates the use of the Mesh conversion techniques and the
 creation of colored value plots on surfaces.
+
+.. metadata
+  :level: normal
+  :topics: mesh, illustration, surface
+  :techniques: color, random, image, movie, extrude
 """
-_level = 'normal'
-_topics = ['mesh', 'illustration', 'surface']
-_techniques = ['color', 'random', 'image', 'movie', 'extrude']
 
 from pyformex.gui import image
 from pyformex.plugins import surface_menu

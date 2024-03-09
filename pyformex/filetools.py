@@ -33,7 +33,6 @@ import tempfile
 
 from pyformex.path import Path
 
-
 ####################################################################
 ##  File compression ##
 #######################
@@ -957,6 +956,57 @@ def getDocString(pyfile):
             if j >= i+3:
                 return s[i+3:j]
     return ''
+
+
+re_meta = re.compile(' +:([a-z]+): ([a-zA-Z0-9_, ]*)')
+
+def metadoc(docstring):
+    """Get metadata from a docstring
+
+    A pyFormex script/app docstring can contain metadata in an ReST comments
+    block of the following format::
+
+        .. metadata
+          :key: value
+          :key: value, value, value
+
+    The '.. metadata' line starts the block, the first blank line after it enda
+    the block. Each line in the block starts with a ``:key:``. The key should
+    be all lower case. There can be a single value or multiple
+    comma-separated values.
+
+    Parameters
+    ----------
+    docstring: str
+        A multiline string, normally the docstring from a pyFormex script/app.
+
+    Returns
+    -------
+    dict
+        A dict with the key, value pairs from the metadata block in the
+        docstring. A single value will be come a str, multiple values
+        are returned as a list of str. A default key 'name' is added
+        with value equal to the first line of the docstring.
+    """
+    meta = {}
+    mode = 0
+    name = None
+    for line in docstring.split('\n'):
+        if mode == 0:
+            if name is None:
+                name = line
+            elif line.startswith('.. metadata'):
+                mode = 1
+        elif mode == 1:
+            if len(line) == 0:
+                break
+            if m := re_meta.match(line):
+                key, val = m.groups()
+                if key in ['topics', 'techniques']:
+                    val = splitstring(val)
+                meta[key] = val
+        meta.setdefault('name', name)
+    return meta
 
 
 # selftest

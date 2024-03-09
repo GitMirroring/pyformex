@@ -31,11 +31,13 @@ This example illustrates the interactive modification of object rendering.
 The example creates the same geometry as the WebGL example, and then pops up
 a dialog to allow the user to interactively change the rendering of the
 objects. Attributes that can be changed include color, opacity, visibility,
+
+.. metadata
+  :level: normal
+  :topics: export
+  :techniques: webgl
 """
 
-_level = 'normal'
-_topics = ['export']
-_techniques = ['webgl']
 
 import pyformex as pf
 pg = pf.gui.guicore

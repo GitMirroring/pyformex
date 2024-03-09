@@ -28,10 +28,12 @@
 
 This example tests all combinations of rendermode and color modes,
 on a triangle and a quad.
+
+.. metadata
+  :level: beginner
+  :topics: surface
+  :techniques: color
 """
-_level = 'beginner'
-_topics = ['surface']
-_techniques = ['color']
 
 from pyformex.opengl.actors import Actor
 

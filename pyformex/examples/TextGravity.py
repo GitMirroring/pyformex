@@ -27,12 +27,14 @@
 """TextGravity
 
 Show the use of the text gravity parameter.
+
+.. metadata
+  :level: beginner
+  :topics: 
+  :techniques: text
 """
 
 
-_level = 'beginner'
-_topics = []
-_techniques = ['text']
 
 from pyformex.opengl.actors import *
 from pyformex.opengl.textext import *

@@ -36,11 +36,13 @@ smoothing (in blue).
 The user can choose the element type (quadrilateral, triangular, hexahedral
 or tetrahedral), the number of elements in the regular grid, the amount of
 noise to be added, and the number of smoothing iterations
+
+.. metadata
+  :name: MeshSmoothing
+  :level: normal
+  :topics: geometry, mesh
+  :techniques: dialog, smooth, noise, convert, extrude
 """
-_name = 'MeshSmoothing'
-_level = 'normal'
-_topics = ['geometry', 'mesh']
-_techniques = ['dialog', 'smooth', 'noise', 'convert', 'extrude']
 
 
 def createMesh(eltype, n):

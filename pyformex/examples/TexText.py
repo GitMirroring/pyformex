@@ -28,10 +28,12 @@
 
 This example illustrates some of the possibilities of text drawing
 using textures.
+
+.. metadata
+  :level: normal
+  :topics: Text
+  :techniques: texture
 """
-_level = 'normal'
-_topics = ['Text']
-_techniques = ['texture']
 
 import pyformex as pf
 from pyformex.opengl.textext import *

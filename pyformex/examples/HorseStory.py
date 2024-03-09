@@ -28,10 +28,12 @@
 
 This script reads horse.pgf, transforms it into a surface,
 loads the surface plugin and cuts the horse in a number of surfaces.
+
+.. metadata
+  :level: normal
+  :topics: surface
+  :techniques: animation, colors
 """
-_level = 'normal'
-_topics = ['surface']
-_techniques = ['animation', 'colors']
 
 def run():
     global y

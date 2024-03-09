@@ -26,10 +26,12 @@
 ##
 """Double Layer Flat Space Truss Roof
 
+
+.. metadata
+  :level: advanced
+  :topics: FEA
+  :techniques: color
 """
-_level = 'advanced'
-_topics = ['FEA']
-_techniques = ['color']
 
 from pyformex.plugins.properties import *
 from pyformex.plugins.fe_abq import *

@@ -27,10 +27,12 @@
 """Polyline
 
 Examples of PolyLine approximation of curves and coarsening of PolyLines.
+
+.. metadata
+  :level: normal
+  :topics: geometry, curve
+  :techniques: widgets, persistence, import, polyline, coarsening
 """
-_level = 'normal'
-_topics = ['geometry', 'curve']
-_techniques = ['widgets', 'persistence', 'import', 'polyline', 'coarsening']
 
 
 def drawCurve(dset, closed, nseg, chordal, method, coarsen, tol, maxlen, refine, numbers):

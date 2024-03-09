@@ -31,12 +31,14 @@ surface and the animation of the results.
 
 A model of a horse is repeatedly cut by a plane and the cut-off parts
 are rotated and translated.
+
+.. metadata
+  :level: advanced
+  :topics: surface
+  :techniques: color, widgets, animation
 """
 import pyformex as pf
 
-_level = 'advanced'
-_topics = ['surface']
-_techniques = ['color', 'widgets', 'animation']
 
 
 def askSlices(bb):

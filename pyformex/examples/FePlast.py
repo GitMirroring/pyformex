@@ -31,12 +31,13 @@ This example shows how to create a Finite Element model of a rectangular
 steel plate, how to add material properties, boundary conditions and loads,
 and how to export the resulting model as an input file for Abaqus(tm) or
 Calculix.
+
+.. metadata
+  :level: advanced
+  :topics: FEA
+  :techniques: properties, export, extrude
+  :name: FePlast
 """
-_level = 'advanced'
-_topics = ['FEA']
-_techniques = ['properties', 'export', 'extrude']
-_name = 'FePlast'
-_data = _name + '_data'
 
 
 from pyformex.plugins.fe import FEModel
@@ -80,7 +81,7 @@ def run():
 
 
     # User input
-    res = pg.askItems(caption=_name, store=_data, items=[
+    res = pg.askItems(caption=_name, store=_name_+'_data', items=[
         _I('geometry', choices=['Plain rectangle', 'Rectangle with hole'], text='Plate geometry'),
         _I('material', choices=['Elastic', 'Plastic'], text='Material model'),
         _I('eltype', choices=['quad4', 'quad8', 'hex8', 'hex20'], text='Element type'),

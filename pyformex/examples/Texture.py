@@ -27,11 +27,13 @@
 """Texture
 
 Shows how to draw with textures and how to set a background image.
+
+.. metadata
+  :level: normal
+  :topics: Image, Geometry
+  :techniques: texture
 """
 
-_level = 'normal'
-_topics = ['Image', 'Geometry']
-_techniques = ['texture']
 
 import pyformex as pf
 

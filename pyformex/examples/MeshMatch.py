@@ -34,12 +34,14 @@ squares. The matching node numbers from the two meshes are printed out.
 
 Then, after a pause, the parts of both meshes that are connected to the
 common nodes are drawn.
+
+.. metadata
+  :level: normal
+  :topics: mesh
+  :techniques: draw, replicate, match, cselect
 """
 
 
-_level = 'normal'
-_topics = ['mesh']
-_techniques = ['draw', 'replicate', 'match', 'cselect']
 
 
 def run():

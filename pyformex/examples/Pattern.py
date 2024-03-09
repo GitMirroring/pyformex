@@ -27,12 +27,14 @@
 """Pattern
 
 This example shows the predefined geometries from pf.simple.shape.
+
+.. metadata
+  :level: beginner
+  :topics: geometry
+  :techniques: color, pattern
 """
 
 
-_level = 'beginner'
-_topics = ['geometry']
-_techniques = ['color', 'pattern']
 
 from pyformex import simple
 from pyformex.opengl.decors import Grid

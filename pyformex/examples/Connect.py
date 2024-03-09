@@ -27,10 +27,12 @@
 """Connect
 
 Illustrates the possibilities of the pf.connect function
+
+.. metadata
+  :level: normal
+  :topics: formex, surface
+  :techniques: connect, color
 """
-_level = 'normal'
-_topics = ['formex', 'surface']
-_techniques = ['connect', 'color']
 
 from pyformex import simple
 

@@ -26,11 +26,13 @@
 ##
 """Novation
 
+
+.. metadata
+  :level: normal
+  :topics: geometry, surface
+  :techniques: dialog, persistence, color
 """
 
-_level = 'normal'
-_topics = ['geometry', 'surface']
-_techniques = ['dialog', 'persistence', 'color']
 
 
 def run():

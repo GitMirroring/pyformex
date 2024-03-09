@@ -27,10 +27,12 @@
 """Dialog
 
 Example demonstrating the components of input dialogs.
+
+.. metadata
+  :level: normal
+  :topics: 
+  :techniques: dialog
 """
-_level = 'normal'
-_topics = []
-_techniques = ['dialog']
 
 import pyformex as pf
 import pyformex.gui as pg
@@ -140,7 +142,7 @@ input_enablers = [
 def show():
     """Accept the data and show the results"""
     if dialog.validate():
-        pg.showText(pf.pf.formatDict(dialog.results))
+        pg.showText(pf.formatDict(dialog.results))
 
 
 def close():

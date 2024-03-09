@@ -26,20 +26,14 @@
 ##
 """BezierCurve
 
-level = 'normal'
-topics = ['geometry', 'curve']
-techniques = []
-
-.. Description
-
-BezierCurve
-===========
 This example illustrates the use of Bernstein polynomials to evaluate points
 on a Bezier curve.
+
+.. metadata
+  :level: normal
+  :topics: geometry, curve
+  :techniques:
 """
-_level = 'normal'
-_topics = ['geometry', 'curve']
-_techniques = []
 
 from pyformex.plugins.nurbs import pointsOnBezierCurve
 

@@ -26,12 +26,14 @@
 ##
 """Torus
 
+
+.. metadata
+  :level: beginner
+  :topics: geometry
+  :techniques: color
 """
 
 
-_level = 'beginner'
-_topics = ['geometry']
-_techniques = ['color']
 
 
 def run():

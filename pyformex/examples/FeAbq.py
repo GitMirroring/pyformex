@@ -26,10 +26,12 @@
 ##
 """FeAbq
 
+
+.. metadata
+  :level: advanced
+  :topics: FEA
+  :techniques: persistence, dialog, color
 """
-_level = 'advanced'
-_topics = ['FEA']
-_techniques = ['persistence', 'dialog', 'color']
 
 # THESE ARE NEEDED if we use pf/pg during the loading phase (init code)
 import pyformex as pf

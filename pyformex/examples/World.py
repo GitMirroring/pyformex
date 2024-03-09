@@ -35,12 +35,14 @@ image and can possibly be transformed to a sphere or a half sphere.
 
 .. note::
   This example is slow when using high resolution images.
+
+.. metadata
+  :level: normal
+  :topics: image
+  :techniques: color, filename
 """
 
 
-_level = 'normal'
-_topics = ['image']
-_techniques = ['color', 'filename']
 
 from pyformex.plugins.imagearray import *
 

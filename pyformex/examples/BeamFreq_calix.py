@@ -33,10 +33,12 @@ ftp://bumps.ugent.be/pub/calix/
 Make sure you have version 1.5-a8 or higher.
 
 See example BeamFreq for a version that does not require calix.
+
+.. metadata
+  :level: normal
+  :topics: FEA, curve, drawing
+  :techniques: external, viewport
 """
-_level = 'normal'
-_topics = ['FEA', 'curve', 'drawing']
-_techniques = ['external', 'viewport']
 
 from pyformex import curve
 
@@ -147,7 +149,7 @@ file close $17
 stop
 """
     savedir = pf.Path.cwd()
-    with pf.pf.TempDir() as tmpdir:
+    with pf.TempDir() as tmpdir:
         pf.chdir(tmpdir)
         print("Using a temporary directory: %s" % tmpdir)
 

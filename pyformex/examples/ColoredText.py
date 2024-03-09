@@ -44,12 +44,14 @@ The texts are shown one by one, with a small pause between.
 During the display of the first half of the set of texts,
 the previous text is removed after each new one is shown.
 During the second half, all texts remain on the canvas.
+
+.. metadata
+  :level: normal
+  :topics: text
+  :techniques: color, random, animation
 """
 
 
-_level = 'normal'
-_topics = ['text']
-_techniques = ['color', 'random', 'animation']
 
 from pyformex.opengl.textext import *
 

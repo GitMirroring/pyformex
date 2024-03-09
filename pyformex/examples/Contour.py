@@ -30,10 +30,12 @@ This example demonstrates the use of the freetype library to render text
 as 3D objects. Most Linux installations have freetype installed.
 The Python bindings to freetype by Nicolas P. Rougier are included
 with pyFormex.
+
+.. metadata
+  :level: advanced
+  :topics: text
+  :techniques: contour, font
 """
-_level = 'advanced'
-_topics = ['text']
-_techniques = ['contour', 'font']
 
 from pyformex import freetype as ft
 

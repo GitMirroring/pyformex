@@ -26,10 +26,12 @@
 ##
 """Double Layer Flat Space Truss Roof
 
+
+.. metadata
+  :level: normal
+  :topics: geometry
+  :techniques: dialog, animation, color, import, connect, interpolate
 """
-_level = 'normal'
-_topics = ['geometry']
-_techniques = ['dialog', 'animation', 'color', 'import', 'connect', 'interpolate']
 
 from pyformex import simple
 

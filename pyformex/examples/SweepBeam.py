@@ -30,11 +30,13 @@
 This example demonstrates several ways to construct 3D geometry from a
 2D section. The cross section of an H-beam is converted to a 3D beam by
 sweeping, extruding, revolving or connecting.
+
+.. metadata
+  :level: normal
+  :topics: geometry, surface
+  :techniques: color, sweep, extrude, connect, revolve, timer
 """
 
-_level = 'normal'
-_topics = ['geometry', 'surface']
-_techniques = ['color', 'sweep', 'extrude', 'connect', 'revolve', 'timer']
 
 from pyformex import curve
 from pyformex import simple

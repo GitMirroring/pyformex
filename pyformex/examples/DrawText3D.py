@@ -29,11 +29,13 @@
 This example illustrates the drawing of a text in full 3D. The text is
 displayed on a Formex grid and can be manipulated and transformed by
 the usual pyFormex methods.
+
+.. metadata
+  :level: normal
+  :topics: text
+  :techniques: dialog, font, text
 """
 
-_level = 'normal'
-_topics = ['text']
-_techniques = ['dialog', 'font', 'text']
 
 from pyformex.gui import QtGui
 from pyformex.opengl.textext import FontTexture

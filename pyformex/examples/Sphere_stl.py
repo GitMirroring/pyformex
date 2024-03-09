@@ -26,12 +26,14 @@
 ##
 """Sphere_stl
 
+
+.. metadata
+  :level: normal
+  :topics: geometry, surface
+  :techniques: connect, spherical, dialog, persistence, color
 """
 
 
-_level = 'normal'
-_topics = ['geometry', 'surface']
-_techniques = ['connect', 'spherical', 'dialog', 'persistence', 'color']
 
 
 def run():

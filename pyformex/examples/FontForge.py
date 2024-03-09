@@ -32,11 +32,13 @@ installed. On Debian GNU/Linux you can achieve this by installing the package
 'python3-fontforge'.
 
 See also: examples.Contour
+
+.. metadata
+  :name: FontForge
+  :level: advanced
+  :topics: curve, font
+  :techniques: bezier, borderfill
 """
-_name = 'FontForge'
-_level = 'advanced'
-_topics = ['curve', 'font']
-_techniques = ['bezier', 'borderfill']
 
 import sys
 

@@ -27,11 +27,13 @@
 """IsoContour
 
 This example illustrates how to create isocontours through pixel data.
+
+.. metadata
+  :level: expert
+  :topics: image, curve
+  :techniques: isoline
 """
 
-_level = 'expert'
-_topics = ['image', 'curve']
-_techniques = ['isoline', ]
 
 from pyformex.plugins.isosurface import isoline
 from pyformex.color import lightness, luminance

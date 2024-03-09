@@ -26,10 +26,12 @@
 ##
 """Scallop Dome
 
+
+.. metadata
+  :level: normal
+  :topics: geometry, domes
+  :techniques: dialog, color
 """
-_level = 'normal'
-_topics = ['geometry', 'domes']
-_techniques = ['dialog', 'color']
 
 
 def run():

@@ -28,12 +28,13 @@
 
 This example illustrates the use of the gtsinside program to create a
 voxelization of a closed surface.
+
+.. metadata
+  :level: advanced
+  :topics: surface
+  :techniques: voxelize, image
+  :name: Voxelize
 """
-_level = 'advanced'
-_topics = ['surface']
-_techniques = ['voxelize', 'image']
-_name = 'Voxelize'
-_data = _name + '_data'
 
 import pyformex as pf
 from pyformex.plugins.imagearray import saveGreyImage, array2image
@@ -120,7 +121,7 @@ def run():
     pg.smooth()
     pg.lights(True)
 
-    res = pg.askItems(caption=_name, store=_data, items=[
+    res = pg.askItems(caption=_name, store=_name+'_data', items=[
         _G('Model', [
             _I('surface', choices=['file', 'sphere']),
             _I('filename', filename, text='Image file', itemtype='filename',

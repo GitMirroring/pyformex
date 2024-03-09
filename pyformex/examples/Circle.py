@@ -26,10 +26,12 @@
 ##
 """Circle
 
+
+.. metadata
+  :level: normal
+  :topics: geometry
+  :techniques: connect, dialog, animation
 """
-_level = 'normal'
-_topics = ['geometry']
-_techniques = ['connect', 'dialog', 'animation']
 
 
 from pyformex.simple import circle

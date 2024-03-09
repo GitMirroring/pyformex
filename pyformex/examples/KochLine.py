@@ -36,12 +36,14 @@ ways:
 - as radii of an n-pointed star
 
 The actual draw method is choosen randomly. Execute again to see another one.
+
+.. metadata
+  :level: beginner
+  :topics: illustration
+  :techniques: color, lime
 """
 
 
-_level = 'beginner'
-_topics = ['illustration']
-_techniques = ['color', 'lime']
 
 from pyformex.plugins.lima import lima
 

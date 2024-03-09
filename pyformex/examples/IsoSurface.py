@@ -28,10 +28,12 @@
 
 This example illustrates the use of the isosurface plugin to construct
 isosurface through a set of data
+
+.. metadata
+  :level: beginner
+  :topics: surface
+  :techniques: isosurface, timer
 """
-_level = 'beginner'
-_topics = ['surface']
-_techniques = ['isosurface', 'timer']
 
 from pyformex import elements
 from pyformex.plugins import isosurface as sf

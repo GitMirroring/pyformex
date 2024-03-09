@@ -33,10 +33,12 @@ The example creates a sphere, a cylinder and a cone, draws them with color
 and transparency, and exports an equivalent WebGL model in the current
 working directory. Point your WebGL capable browser to the created
 'scene1.html' file to view the WebGL model.
+
+.. metadata
+  :level: normal
+  :topics: export
+  :techniques: webgl
 """
-_level = 'normal'
-_topics = ['export']
-_techniques = ['webgl']
 
 import pyformex as pf
 pg = pf.gui.guicore

@@ -27,10 +27,12 @@
 """LineIntersection
 
 Find the intersection points of polylines
+
+.. metadata
+  :level: normal
+  :topics: curve
+  :techniques: intersection
 """
-_level = 'normal'
-_topics = ['curve']
-_techniques = ['intersection']
 
 from pyformex.simple import circle
 

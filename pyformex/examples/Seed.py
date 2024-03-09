@@ -27,12 +27,14 @@
 """Seed
 
 Graphical feedback to the creeation of non-uniform seeds.
+
+.. metadata
+  :level: normal
+  :topics: meshing
+  :techniques: seed, dialog, fslider, undraw
 """
 import pyformex as pf
 
-_level = 'normal'
-_topics = ['meshing']
-_techniques = ['seed', 'dialog', 'fslider', 'undraw']
 
 
 # globals

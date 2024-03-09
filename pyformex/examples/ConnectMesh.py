@@ -27,12 +27,14 @@
 
 """ConnectMesh
 
+
+.. metadata
+  :level: normal
+  :topics: mesh
+  :techniques: connect, color
 """
 
 
-_level = 'normal'
-_topics = ['mesh']
-_techniques = ['connect', 'color']
 
 
 from pyformex import simple

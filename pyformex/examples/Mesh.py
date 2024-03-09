@@ -59,10 +59,12 @@ Exercises
 .........
 1. Make this script also work for the 1D case.
 
+
+.. metadata
+  :level: beginner
+  :topics: geometry, mesh
+  :techniques: extrude, border, pause
 """
-_level = 'beginner'
-_topics = ['geometry', 'mesh']
-_techniques = ['extrude', 'border', 'pause']
 
 def run():
     pg.clear()

@@ -28,12 +28,14 @@
 
 This example illustrates the creation of spiral curves and the sweeping
 of a plane cross section along thay curve.
+
+.. metadata
+  :level: normal
+  :topics: geometry, curve, mesh
+  :techniques: sweep, spiral
+  :name: SpiralSweep
 """
 
-_level = 'normal'
-_topics = ['geometry', 'curve', 'mesh']
-_techniques = ['sweep', 'spiral']
-_name = 'SpiralSweep'
 
 import re
 import random

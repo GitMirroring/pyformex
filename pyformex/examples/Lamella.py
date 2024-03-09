@@ -29,12 +29,14 @@
 The lamella dome is a framed dome that has no meridional nor horizontal bars,
 but only diagonal bars spiraling downward from the top ring to the bottom
 ring.
+
+.. metadata
+  :level: beginner
+  :topics: geometry, domes
+  :techniques: color
 """
 
 
-_level = 'beginner'
-_topics = ['geometry', 'domes']
-_techniques = ['color']
 
 
 def run():

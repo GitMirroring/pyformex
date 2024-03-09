@@ -26,16 +26,15 @@
 ##
 """Wire Stent
 
+.. metadata
+  :level: normal
+  :topics: geometry
+  :techniques: dialog, persistence, color
 """
-_level = 'normal'
-_topics = ['geometry']
-_techniques = ['dialog', 'persistence', 'color']
-_name = 'WireStent'
-_data = _name + '_data'
-
 import numpy as np
 import pyformex as pf
 pg = pf.gui
+_name = pf.Path(__file__).stem
 
 def drawFull(M):
     pg.draw(M)
@@ -134,7 +133,7 @@ def run():
     pg.wireframe()
     pg.reset()
 
-    dia = pg.Dialog(caption=_name, store=_data, items=[
+    dia = pg.Dialog(caption=_name, store=_name+'_data', items=[
         _I('De', 10., text='External diameter of the stent'),
         _I('L', 80., text='Length of the stent'),
         _I('nx', 6, min=1, text='Number of wires in a single winding direction '),

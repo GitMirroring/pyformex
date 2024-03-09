@@ -41,12 +41,13 @@ First the points defining the isoparametric transformation are shown.
 Then, the original and the transformed structure are first shown
 superimposed, in black and red respectively. Transparency is set on.
 After the pause, the original structure is removed, and transparency is set off.
+
+.. metadata
+  :level: normal
+  :topics: geometry
+  :techniques: dialog, color, isopar, undraw
+  :name: Isopar
 """
-_level = 'normal'
-_topics = ['geometry']
-_techniques = ['dialog', 'color', 'isopar', 'undraw']
-_name = 'Isopar'
-_data = _name+'_data'
 
 from pyformex import elements
 from pyformex.plugins import isopar
@@ -58,7 +59,7 @@ elems2 = [elements.Line3, elements.Quad9, elements.Hex27]
 
 def run():
     pg.clear()
-    res = pg.askItems(caption=_name, store=_data, items=[
+    res = pg.askItems(caption=_name, store='_name+'_data', items=[
         _I('geometry', '3D', itemtype='radio', choices=['1D', '2D', '3D']),
         _I('transformation', '3D', itemtype='radio', choices=['1D', '2D', '3D']),
         _I('Show trf points', True),

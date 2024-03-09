@@ -35,11 +35,13 @@ The individual elements of the grid are attributed colors corresponding with
 the image pixel values.
 Finally, before the result is drawn, the geometry can be transformed into some
 other shape or be projected on a another surface.
+
+.. metadata
+  :level: normal
+  :topics: image
+  :techniques: color, image
 """
 
-_level = 'normal'
-_topics = ['image']
-_techniques = ['color', 'image']
 
 from pyformex.gui.widgets import ImageView
 from pyformex.plugins.imagearray import *

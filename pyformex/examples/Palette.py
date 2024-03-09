@@ -28,11 +28,13 @@
 
 This example displays all the colors in the default palette on a grid
 of (ncolors+1) x (ncolors-1) squares.
+
+.. metadata
+  :level: beginner
+  :topics: color
+  :techniques: palette, align
 """
 
-_level = 'beginner'
-_topics = ['color']
-_techniques = ['palette', 'align']
 
 
 def run():

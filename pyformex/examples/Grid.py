@@ -26,10 +26,12 @@
 ##
 """Grid
 
+
+.. metadata
+  :level: beginner
+  :topics: geometry
+  :techniques: dialog, actor
 """
-_level = 'beginner'
-_topics = ['geometry']
-_techniques = ['dialog', 'actor']
 
 from pyformex.opengl.decors import Grid
 

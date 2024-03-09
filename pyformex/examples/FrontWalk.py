@@ -27,10 +27,12 @@
 """FrontWalk
 
 Show applications of the front walk method of a Mesh.
+
+.. metadata
+  :level: normal
+  :topics: mesh
+  :techniques: frontwalk
 """
-_level = 'normal'
-_topics = ['mesh']
-_techniques = ['frontwalk']
 
 
 def gradColor(n):

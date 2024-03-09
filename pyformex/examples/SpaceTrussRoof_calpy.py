@@ -26,11 +26,13 @@
 ##
 """Double Layer Flat Space Truss Roof
 
+
+.. metadata
+  :level: advanced
+  :topics: FEA
+  :techniques: dialog, animation, persistence, color
 """
 
-_level = 'advanced'
-_topics = ['FEA']
-_techniques = ['dialog', 'animation', 'persistence', 'color']
 
 import sys
 import time
@@ -178,7 +180,7 @@ def run():
     if pg.checkWorkdir():
         indir = pf.cfg['workdir']
     else:
-        tmpdir = pf.pf.TempDir()
+        tmpdir = pf.TempDir()
         indir = tmpdir.path
     outfile = indir / pf.Path(__file__).with_suffix('.out')
     print("Output is written to file '%s'" % outfile.resolve())

@@ -28,10 +28,12 @@
 
 This example illustrates the use of the NurbsCurve class from the nurbs
 plugin.
+
+.. metadata
+  :level: advanced
+  :topics: geometry, curve
+  :techniques: nurbs, connect, border, frenet
 """
-_level = 'advanced'
-_topics = ['geometry', 'curve']
-_techniques = ['nurbs', 'connect', 'border', 'frenet']
 
 import pyformex as pf
 pg = pf.gui.guicore

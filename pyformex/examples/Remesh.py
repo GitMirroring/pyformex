@@ -27,13 +27,15 @@
 """Remesh
 
 This example illustrates remeshing a TriSurface
+
+.. metadata
+  :level: normal
+  :topics: surface
+  :techniques: remesh
 """
 import pyformex as pf
 pg = pf.gui.guicore
 
-_level = 'normal'
-_topics = ['surface']
-_techniques = ['remesh']
 
 
 def run():

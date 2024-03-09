@@ -40,10 +40,12 @@ directly is 7. Higher order curves are approximated by a PolyLine.
 
 For the last (highest degree) Nurbs curve, also a set of 100 points along
 the curve are shown.
+
+.. metadata
+  :level: normal
+  :topics: geometry, curve
+  :techniques: nurbs
 """
-_level = 'normal'
-_topics = ['geometry', 'curve']
-_techniques = ['nurbs']
 
 
 # Some strings defining line patterns

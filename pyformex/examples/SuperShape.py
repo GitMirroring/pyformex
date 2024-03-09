@@ -36,10 +36,12 @@ transformation can be set from a modeless GUI. The grid as well as the
 resulting structure can be shown. The parameters can also be saved to a
 file. Finally, the GUi also allows to replay the whole set of saved
 structures.
+
+.. metadata
+  :level: advanced
+  :topic: geometry
+  :techniques: dialog, persistence
 """
-_level = 'advanced'
-_topic = ['geometry']
-_techniques = ['dialog', 'persistence']
 
 import pyformex as pf
 from pyformex.plugins.imagearray import *

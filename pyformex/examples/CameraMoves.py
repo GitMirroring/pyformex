@@ -39,10 +39,12 @@ initial display. Three different methods are offered:
 
 Notice how the first two methods change the perspective, while the last one
 doesn't.
+
+.. metadata
+  :level: beginner
+  :topics: camera
+  :techniques: color, bump
 """
-_level = 'beginner'
-_topics = ['camera']
-_techniques = ['color', 'bump']
 
 import pyformex as pf
 from pyformex.gui.guicore import *

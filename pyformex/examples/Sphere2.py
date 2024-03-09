@@ -32,10 +32,12 @@ one a triangulated surface (simple.sphere3).
 
 Remark that pf.simple.sphere3 may contain degenerate triangles at the north and
 south pole.
+
+.. metadata
+  :level: normal
+  :topics: geometry, surface, sphere
+  :techniques: color
 """
-_level = 'normal'
-_topics = ['geometry', 'surface', 'sphere']
-_techniques = ['color']
 
 from pyformex.simple import sphere2, sphere3
 

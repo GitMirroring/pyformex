@@ -27,10 +27,12 @@
 """PentaTile
 
 This example shows the tiling of a plane with different kind of pentagons.
+
+.. metadata
+  :level: advanced
+  :topics: geometry
+  :techniques: formex
 """
-_level = 'advanced'
-_topics = ['geometry']
-_techniques = ['formex']
 
 #from pyformex.gui import guicore as pg
 from pyformex.gui.guicore import *

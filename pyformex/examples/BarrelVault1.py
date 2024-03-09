@@ -26,10 +26,12 @@
 ##
 """Barrel Vault Shell
 
+
+.. metadata
+  :level: beginner
+  :topics: frame
+  :techniques: dialog
 """
-_level = 'beginner'
-_topics = ['frame']
-_techniques = ['dialog']
 
 
 def run():

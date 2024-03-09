@@ -51,10 +51,12 @@ line segments approximately on the circumference of a circle with unit radius.
 
 Notice that the curve with weigths equal to sqrt(2)/2 exactly represents a
 circle.
+
+.. metadata
+  :level: advanced
+  :topics: geometry, curve
+  :techniques: nurbs, border
 """
-_level = 'advanced'
-_topics = ['geometry', 'curve']
-_techniques = ['nurbs', 'border']
 
 from pyformex.plugins.nurbs import Coords4
 

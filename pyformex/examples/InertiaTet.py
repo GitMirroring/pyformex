@@ -26,13 +26,15 @@
 ##
 """Inertia
 
+
+.. metadata
+  :level: beginner
+  :topics: geometry
+  :techniques: inertia
 """
 import pyformex as pf
 import pyformex.gui as pg
 
-_level = 'beginner'
-_topics = ['geometry']
-_techniques = ['inertia']
 
 def run():
     pg.smoothwire()

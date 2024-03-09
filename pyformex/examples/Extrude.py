@@ -32,12 +32,14 @@ First a point is created (black). It is extruded in the x-direction
 to yield a line (red). The line is extruded in y-direction, resulting in
 a rectangle (blue). Finally, an extrusion in the z-direction gives a
 cuboid (yellow).
+
+.. metadata
+  :level: beginner
+  :topics: formex
+  :techniques: extrude
 """
 
 
-_level = 'beginner'
-_topics = ['formex']
-_techniques = ['extrude']
 
 
 def run():

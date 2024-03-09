@@ -27,11 +27,13 @@
 """TestDraw
 
 Example for testing the low level drawing functions
+
+.. metadata
+  :level: normal
+  :topics: geometry, mesh, drawing
+  :techniques: widgets, dialog, random, color
 """
 
-_level = 'normal'
-_topics = ['geometry', 'mesh', 'drawing']
-_techniques = ['widgets', 'dialog', 'random', 'color']
 
 import pyformex as pf
 from pyformex.gui import guicore as pg

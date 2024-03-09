@@ -28,10 +28,12 @@
 
 Position an object A thus that its three points X are aligned with the
 three points X of object B.
+
+.. metadata
+  :level: beginner
+  :topics: geometry
+  :techniques: position
 """
-_level = 'beginner'
-_topics = ['geometry']
-_techniques = ['position']
 
 def drawObjectWithName(obj, name):
     """Draw an object and show its name at the center"""

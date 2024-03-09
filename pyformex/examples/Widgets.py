@@ -26,10 +26,12 @@
 ##
 """Widgets
 
+
+.. metadata
+  :level: beginner
+  :topics: dialog
+  :techniques: 
 """
-_level = 'beginner'
-_topics = ['dialog']
-_techniques = []
 
 
 def run():

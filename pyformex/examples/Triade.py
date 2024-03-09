@@ -27,11 +27,13 @@
 """SetTriade.py
 
 This example shows how to use a customized Triade
+
+.. metadata
+  :level: advanced
+  :topics: decors
+  :techniques: setTriade
 """
 
-_level = 'advanced'
-_topics = ['decors']
-_techniques = ['setTriade']
 
 from pyformex.opengl.drawable import Actor
 

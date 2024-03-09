@@ -26,11 +26,13 @@
 ##
 """X-shaped truss analysis
 
+
+.. metadata
+  :level: advanced
+  :topics: FEA
+  :techniques: color, persistence
 """
 
-_level = 'advanced'
-_topics = ['FEA']
-_techniques = ['color', 'persistence']
 
 import time
 
@@ -135,7 +137,7 @@ def run():
         wrkdir = pf.cfg['workdir']
         print(f"Using workdir {wrkdir}")
     else:
-        tmpdir = pf.pf.TempDir()
+        tmpdir = pf.TempDir()
         wrkdir = tmpdir.path
         print(f"Created tempdir {wrkdir}")
     # USe a filename with same name as script

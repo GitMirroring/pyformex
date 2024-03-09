@@ -26,14 +26,15 @@
 ##
 """Optical Illusions
 
-"""
-_level = 'normal'
-_topics = ['illustration', 'geometry']
-_techniques = ['dialog', 'draw', 'persistence', 'random']
-_acknowledgements = ['Tomas Praet']
 
-_name = 'Optical_Illusions'
-_data = _name + '_data'
+.. metadata
+  :level: normal
+  :topics: illustration, geometry
+  :techniques: dialog, draw, persistence, random
+  :acknowledgements: Tomas Praet
+  :name: Optical_Illusions
+"""
+
 
 import pyformex as pf
 pg = pf.gui.guicore
@@ -551,16 +552,12 @@ def openDialog():
     """Create and display the dialog"""
     global dialog, explanation, Explain
 
-    dialog = pg.Dialog(caption='Optical Illusions',
-        items=[
-            _I('Illusion', choices=keys),
-#            _I('Explain', Explain, text='Show explanation'),
-        ], store=pf.PF.get(_data, {}), save=_data, actions = [
-            ('Done', close),
-            ('Next', shownext),
-            ('Explain', explain),
-            ('Show', show)], default='Show'
-    )
+    dialog = pg.Dialog(caption=_name, store=_name+'_data', items=[
+        _I('Illusion', choices=keys),
+        # _I('Explain', Explain, text='Show explanation'),
+    ], actions = [
+        ('Done', close), ('Next', shownext), ('Explain', explain), ('Show', show)
+    ], default='Show')
     dialog.show(timeoutfunc=timeOut)
 
 

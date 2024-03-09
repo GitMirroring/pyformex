@@ -26,10 +26,12 @@
 ##
 """FeBol
 
+
+.. metadata
+  :level: advanced
+  :topics: FEA
+  :techniques: properties, export
 """
-_level = 'advanced'
-_topics = ['FEA']
-_techniques = ['properties', 'export']
 
 
 from pyformex.plugins.fe import FEModel

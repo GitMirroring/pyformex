@@ -28,10 +28,12 @@
 
 A collection of NurbsCurve examples taken from the Nurbs book.
 
+
+.. metadata
+  :level: advanced
+  :topics: Geometry, Curve
+  :techniques: nurbs
 """
-_level = 'advanced'
-_topics = ['Geometry', 'Curve']
-_techniques = ['nurbs']
 
 import pyformex as pf
 pg = pf.gui.guicore

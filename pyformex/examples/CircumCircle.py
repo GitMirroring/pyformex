@@ -26,11 +26,13 @@
 ##
 """CircumCircle
 
+
+.. metadata
+  :level: beginner
+  :topics: geometry
+  :techniques: function, import, dialog, viewport
 """
 
-_level = 'beginner'
-_topics = ['geometry']
-_techniques = ['function', 'import', 'dialog', 'viewport']
 
 from pyformex import simple
 from pyformex.examples.Cube import cube_tri

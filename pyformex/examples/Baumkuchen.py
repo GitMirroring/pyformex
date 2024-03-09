@@ -30,10 +30,12 @@ This example creates and displays a Baumkuchen vault.
 The Baumkuchen structure in created in a parametric function, so it
 can be imported and used in other applications.
 
+
+.. metadata
+  :level: beginner
+  :topics: structure
+  :techniques: color, bump
 """
-_level = 'beginner'
-_topics = ['structure']
-_techniques = ['color', 'bump']
 
 import pyformex as pf
 from pyformex.gui.guicore import *

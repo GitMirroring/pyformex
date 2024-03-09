@@ -28,12 +28,13 @@
 
 This example is intended for testing the drawing functions for each of the
 implemented element types.
+
+.. metadata
+  :level: normal
+  :topics: geometry, mesh
+  :techniques: dialog, elements
+  :name: Elements
 """
-_level = 'normal'
-_topics = ['geometry', 'mesh']
-_techniques = ['dialog', 'elements']
-_name = 'Elements'
-_data = _name+'_data'
 
 
 from pyformex.elements import ElementType
@@ -175,7 +176,7 @@ def change_eltype(item):
 
 def run():
     global dialog
-    dialog = pg.Dialog(caption=_name, store=_data, items=[
+    dialog = pg.Dialog(caption=_name, store=_name+'_data', items=[
         _I('Element Type', choices=['All', ]+eltypes, func=change_eltype),
         _C('',[_I('Reverse', False, itemtype='bool'),]),
         _C('',[_I('Deform', False, itemtype='bool'),]),

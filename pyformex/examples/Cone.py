@@ -31,12 +31,14 @@ level = 'beginner'
 topics = ['geometry','surface']
 techniques = ['dialog', 'color']
 
+
+.. metadata
+  :level: beginner
+  :topics: geometry, surface
+  :techniques: dialog, color
 """
 
 
-_level = 'beginner'
-_topics = ['geometry', 'surface']
-_techniques = ['dialog', 'color']
 
 from pyformex import simple
 

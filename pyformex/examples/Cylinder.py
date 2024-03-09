@@ -28,10 +28,12 @@
 
 This example illustrates the use of pf.simple.sector() and simple.cylinder()
 to create a parametric cylindrical surface.
+
+.. metadata
+  :level: beginner
+  :topics: geometry, surface, cylinder
+  :techniques: import
 """
-_level = 'beginner'
-_topics = ['geometry', 'surface', 'cylinder']
-_techniques = ['import']
 
 from pyformex import simple
 

@@ -31,10 +31,12 @@ of stars with random number of points (between 5 and 15). A random noise is
 applied on the geometry and the stars are place with random position and
 orientation in a confined space. Finally, the stars are drawn with random
 RGB colors.
+
+.. metadata
+  :level: beginner
+  :topics: geometry
+  :techniques: color, random
 """
-_level = 'beginner'
-_topics = ['geometry']
-_techniques = ['color', 'random']
 
 
 import numpy as np

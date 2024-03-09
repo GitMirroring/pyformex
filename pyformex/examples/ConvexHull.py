@@ -36,10 +36,12 @@ convex hulls of the points projected on each of the coordinate planes.
 
 Switch off perspective and look along one of the global axis directions
 to see the 2D hulls matching.
+
+.. metadata
+  :level: beginner
+  :topics: geometry
+  :techniques: convexhull, random
 """
-_level = 'beginner'
-_topics = ['geometry']
-_techniques = ['convexhull', 'random']
 
 at = pf.at
 

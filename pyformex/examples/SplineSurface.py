@@ -50,11 +50,13 @@ The set of splines are then used to create a QuadSurface (a surface
 consisting of quadrilaterals). The number of elements along the
 splines can be chosen. The number of elements across the splines is
 currently unused.
+
+.. metadata
+  :level: advanced
+  :topics: geometry, surface
+  :techniques: spline
 """
 
-_level = 'advanced'
-_topics = ['geometry', 'surface']
-_techniques = ['spline']
 
 
 

@@ -28,10 +28,12 @@
 
 This example shows a custom colormap and allows the user to pick a color
 and retrieve its name and value. Currently it only
+
+.. metadata
+  :level: normal
+  :topics: color
+  :techniques: color, colormap, pick
 """
-_level = 'normal'
-_topics = ['color']
-_techniques = ['color', 'colormap', 'pick']
 
 import math
 

@@ -28,12 +28,14 @@
 
 This example illustrates the detection of non-manifold nodes and edges in a
 Mesh.
+
+.. metadata
+  :level: normal
+  :topics: mesh
+  :techniques: 
 """
 
 
-_level = 'normal'
-_topics = ['mesh']
-_techniques = ['']
 
 from pyformex import simple
 

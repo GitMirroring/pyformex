@@ -28,12 +28,14 @@
 """ConnectClosest
 
 This example connects each point in a set with the closest other point.
+
+.. metadata
+  :level: beginner
+  :topics: formex, mesh
+  :techniques: connect, closest, regularGrid, addNoise
 """
 
 
-_level = 'beginner'
-_topics = ['formex', 'mesh']
-_techniques = ['connect', 'closest', 'regularGrid', 'addNoise']
 
 
 from pyformex import geomtools

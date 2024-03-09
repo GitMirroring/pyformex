@@ -28,11 +28,13 @@
 
 This example dynamically illustrates the creation of a Möbius ring.
 See also :func:`simple.Moebius' for the final result.
+
+.. metadata
+  :level: advanced
+  :topics: geometry, surface
+  :techniques: dialog, animation, color
 """
 
-_level = 'advanced'
-_topics = ['geometry', 'surface']
-_techniques = ['dialog', 'animation', 'color']
 
 from pyformex.opengl.textext import *
 

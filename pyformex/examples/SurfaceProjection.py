@@ -31,11 +31,13 @@ This example illustrates the use of Coords.projectOnSurface and
 trisurface.intersectSurfaceWithLines as a method to render a 2D image
 onto a 3D surface.
 
+
+.. metadata
+  :level: normal
+  :topics: surface
+  :techniques: transform, projection, dialog, image, isopar
 """
 
-_level = 'normal'
-_topics = ['surface']
-_techniques = ['transform', 'projection', 'dialog', 'image', 'isopar']
 
 from pyformex import elements
 from pyformex.gui.widgets import ImageView

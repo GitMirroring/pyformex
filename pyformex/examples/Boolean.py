@@ -27,10 +27,12 @@
 """Boolean
 
 Perform boolean operations on surfaces
+
+.. metadata
+  :level: normal
+  :topics: surface, gts
+  :techniques: boolean, intersection
 """
-_level = 'normal'
-_topics = ['surface', 'gts']
-_techniques = ['boolean', 'intersection']
 
 import pyformex as pf
 pg = pf.gui.guicore

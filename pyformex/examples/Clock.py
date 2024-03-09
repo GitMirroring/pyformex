@@ -27,10 +27,12 @@
 """Clock
 
 Shows an analog clock running for a short time
+
+.. metadata
+  :level: advanced
+  :topics: 
+  :techniques: timer
 """
-_level = 'advanced'
-_topics = []
-_techniques = ['timer']
 
 from pyformex import simple
 from datetime import datetime
