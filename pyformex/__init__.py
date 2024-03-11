@@ -121,15 +121,21 @@ def publicVars(module=None, skip='_'):
         _dict = globals()
     else:
         _dict = vars(module)
-    return [item for item in _dict.items() if not item[0].startswith(skip)]
+    return [item for item in _dict.items() if (
+        not item[0].startswith(skip) or item[0] in _dict.get('_aliases_',[]))]
 
-# Import the remaining pyFormex core functionality can only be done after
-# loading all the required modules.
-def _finalize_startup():
-    from . import core
+# Import the public vars from a module into the pyFormex language
+def _import_language(module):
     if __debug__:
-        print(f"FINALIZE_STARTUP {publicKeys(core)=}")
-    globals().update(publicVars(core))
+        print(f"FINALIZE_STARTUP {publicKeys(module)=}")
+    globals().update(publicVars(module))
+
+
+# def _finalize_gui_startup():
+#     from .gui import guicore
+#     if __debug__:
+#         print(f"FINALIZE_GUI_STARTUP {publicKeys(guicore)=}")
+#     globals().update(publicVars(guicore))
 
 
 if __debug__:

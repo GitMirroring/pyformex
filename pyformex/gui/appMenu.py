@@ -86,22 +86,24 @@ def classify(appdir, pkg, nmax=0):
             app = failed
             print("Failed to load app", fullname)
 
+        meta = pf.metadoc(app.__doc__)
         for k in kat:
-            if hasattr(app, '_'+k):
-                v = getattr(app, '_'+k)
-                if isinstance(v, list):
-                    v = [vi.lower() for vi in v]
-                else:
-                    v = v.lower()
-                if k in ['level']:
-                    v = [v]
-                else:
-                    cat[k].update(v)
-                for i in v:
-                    ki = '%s/%s' % (k, i)
-                    if ki not in col:
-                        col[ki] = set()
-                    col[ki].update([appname])
+            v = meta.get(k, None)
+            if isinstance(v, str):
+                v = v.lower()
+            elif isinstance(v, list):
+                v = [vi.lower() for vi in v]
+            else:
+                continue  # no such key
+            if k in ['level']:
+                v = [v]
+            else:
+                cat[k].update(v)
+            for i in v:
+                ki = '%s/%s' % (k, i)
+                if ki not in col:
+                    col[ki] = set()
+                col[ki].update([appname])
 
     sortSets(cat)
     sortSets(col)

@@ -96,10 +96,12 @@ sourcedirs = ['gui', 'menus', 'plugins', 'apps', 'scripts', 'examples', 'lib', '
 # searchdirs are the paths outside pyformex also searched with --search option
 searchdirs = []
 
+aggregate = True   # import guicore language into pf
 autoglobals = True
 showapploaderrors = False
 openlastproj = False
 uselib = True
+
 # prefered system for creating 2d plots
 plot2d = 'matplotlib'
 

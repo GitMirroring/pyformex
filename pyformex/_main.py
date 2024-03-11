@@ -431,8 +431,9 @@ def main(args=[]):  # noqa: C901
     pf.warning = utils.warning
     pf.error = utils.error
 
-    pf._finalize_startup()
-
+    # Import core pyformex language into pf
+    from . import core
+    pf._import_language(core)
 
     # Process the cmdtools options (depend upon pf.options being set)
     from .cmdtools import processOptions

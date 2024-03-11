@@ -15,6 +15,11 @@ re_meta = re.compile(' +:([a-z]+): ([a-zA-Z0-9_, ]*)')
 re_meta1 = re.compile('_([a-z]+) = ([a-zA-Z0-9_, \[\]\'"]+)')
 
 
+def splitstring(s):
+    """Split a string at commas and strip blanks"""
+    return [i.strip() for i in s.strip(' ,').split(',')]
+
+
 def metadoc(docstring):
     """Get metadata from a docstring"""
     meta = {}
@@ -48,9 +53,6 @@ def name():
         # print(e)
         return '<unknown>'
 
-print(metadoc(__doc__)['name'])
-exit()
-
 
 def metadoc_from_file(filename):
     """Find metadoc from source file"""
@@ -71,11 +73,6 @@ def metadoc_from_file(filename):
                 val = eval(val)
                 meta[key] = val
     return meta
-
-
-def splitstring(s):
-    """Split a string at commas and strip blanks"""
-    return [i.strip() for i in s.strip(' ,').split(',')]
 
 default_values = {
     'level': 'normal',
@@ -169,5 +166,60 @@ def convert_examples():
             outfilename.remove()
             print(f"{filename} could not be converted")
 
+default_imports = """\
+import numpy as np
+import pyformex as pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+"""
+remove_lines = default_imports.split('\n')[:-1] + [
+    'import pyformex.gui.guicore as pg',
+    'pg = pf.gui'
+    'pg = pf.gui.guicore'
+]
 
-convert_examples()
+print(remove_lines)
+
+def sanitize_example(filename):
+    """Sanitize the imports of the example"""
+    outfilename = pf.Path(filename).without_suffix + '_converted.py'
+    with open(filename, 'r') as fil, open(outfilename, 'w') as out:
+        mode = 0
+        for line in fil:
+            if line.startswith('"""'):
+                mode += 1
+                if mode == 2:
+                    out.write(line)
+                    out.write(default_imports)
+                    continue
+            if mode == 2 and (sline:=line.strip('\n')) in remove_lines:
+                print(f"Removing: {sline}")
+                continue
+            out.write(line)
+    return outfilename
+
+
+def sanitize_examples():
+    files = pf.cfg['examplesdir'].listTree(includefile=[r'[A-Z].*[.]py$'],
+                                           excludefile=[r'.*_converted[.]py$'])
+    ans = None
+    for filename in files:
+        outfilename = sanitize_example(filename)
+        if ans != 'All':
+            ans = pg.ask(f"{filename.name}\n\n"
+                         "Overwrite old source with the converted?",
+                     ["Yes", "No", "Delete", "Cancel"])
+        if ans == 'Cancel':
+            break
+        elif ans in ('Yes', 'All'):
+            dest = outfilename.move(filename)
+            print(f"{dest} has been converted")
+        elif ans == 'Delete':
+            outfilename.remove()
+            print(f"Conversion has been deleted")
+        else:
+            print(f"Conversion kept on {outfilename}")
+
+
+pf.chdir(pf.cfg['examplesdir'])
+sanitize_examples()

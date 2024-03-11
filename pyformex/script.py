@@ -145,14 +145,14 @@ def Globals():
         'np': np,
         'pf': pf,
     }
-    if pf.GUI:
-        g['pg'] = pg = pf.gui.guicore
-        g.update({
-            '_I': pg._I,
-            '_G': pg._G,
-            '_C': pg._C,
-            '_T': pg._T,
-        })
+    # if pf.GUI:
+    #     g['pg'] = pg = pf.gui
+    #     g.update({
+    #         '_I': pf.gui.guicore._I,
+    #         '_G': pf.gui.guicore._G,
+    #         '_C': pf.gui.guicore._C,
+    #         '_T': pf.gui.guicore._T,
+    #     })
     return g
 
 

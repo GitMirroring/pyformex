@@ -33,7 +33,7 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf.gui
+from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def drawFull(M):

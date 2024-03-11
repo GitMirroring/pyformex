@@ -40,15 +40,15 @@ For other systems, a warning will be printed that some things may not work.
 """
 import pyformex as pf
 
-BINDINGS = ('pyside2', 'pyqt5', 'pyside6', 'pyqt6')
+known_bindings = ('pyside2', 'pyqt5', 'pyside6', 'pyqt6')
 bindings = pf.cfg['gui/bindings'].lower()
 
-if bindings in BINDINGS:
+if bindings in known_bindings:
     pf.Module.require(bindings)
 else:
     # Try using any existing bindings
     bindings = ''
-    for b in BINDINGS:
+    for b in known_bindings:
         if pf.Module.has(b):
             bindings = b
             break
@@ -107,19 +107,6 @@ class QImage(QtGui.QImage):
         if isinstance(args[0], pf.Path):
             args = (str(args[0]),) + args[1:]
         QtGui.QImage.__init__(self, *args)
-
-
-def _finalize_gui_startup():
-    from . import guicore
-    if __debug__:
-        print(f"FINALIZE_GUI_STARTUP {pf.publicKeys(guicore)=}")
-    globals().update(pf.publicVars(guicore))
-    globals().update({
-        '_I': guicore._I,
-        '_G': guicore._G,
-        '_C': guicore._C,
-        '_T': guicore._T,
-    })
 
 
 # End

@@ -1540,12 +1540,6 @@ You should seriously consider to bail out now!!!
         splash.showMessage("Loading plugins")
     plugins.loadConfiguredPlugins()
 
-    # show current application/file
-    if splash is not None:
-        splash.showMessage("Load current application")
-    appname = pf.cfg['curfile']
-    pf.GUI.setcurfile(appname)
-
     # Last minute menu modifications can go here
 
     # cleanup
@@ -1568,6 +1562,17 @@ You should seriously consider to bail out now!!!
              qtutils.sizeReport(pf.GUI.console, 'console'),
              )
         ))
+
+    # finalize imports
+    from . import guicore
+    if pf.cfg['aggregate']:
+        pf._import_language(guicore)
+
+    # show current application/file
+    if splash is not None:
+        splash.showMessage("Load current application")
+    appname = pf.cfg['curfile']
+    pf.GUI.setcurfile(appname)
 
     if splash is not None:
         # remove the splash window
