@@ -39,15 +39,13 @@ the scene first and then set/lock the layout.
   :topics: surface
   :techniques: viewport, frontview, camera
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def fourview():
     pf.layout(4)
-    for i in range(1,4):
-        pf.GUI.viewports.linkScene(i,0)
+    for i in range(1, 4):
+        pf.GUI.viewports.linkScene(i, 0)
     pf.viewport(0)
     pf.view('front')
     pf.canvas.update()
@@ -60,7 +58,7 @@ def fourview():
     pf.canvas.camera.lockview()
     pf.viewport(3)
     pf.view('iso0')
-    for i in range(1,4):
+    for i in range(1, 4):
         pf.GUI.viewports[i].redrawAll()
         pf.GUI.viewports[i].zoomAll()
 
@@ -75,4 +73,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End

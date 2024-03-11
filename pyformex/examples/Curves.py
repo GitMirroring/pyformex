@@ -34,15 +34,9 @@ Examples showing the use of the 'curve' plugin
   :topics: geometry, curve
   :techniques: widgets, persistence, import, spline, frenet
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I, _G
 _name = pf.Path(__file__).stem
-
-_I = pf._I
-_G = pf._G
-from pyformex import curve
-from pyformex.plugins import nurbs
 
 
 ctype_color = ['red', 'green', 'blue', 'cyan', 'magenta', 'yellow', 'white']
@@ -65,13 +59,15 @@ all_curves = (
     ('PolyLine', None),
     ('NaturalSpline', 3),
     ('NurbsCurve', 3),
-    )
+)
 
-def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method, approx, extend, scale=None, cutWP=False, frenet=False, avgdir=True, upvector=None, sweep=False):
+def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
+              approx, extend, scale=None, cutWP=False, frenet=False,
+              avgdir=True, upvector=None, sweep=False):
     global S, TA
     dset = coordset.get(dset, dset)
     P = pf.Coords(dset)
-    text = "%s %s with %s points" % (open_or_closed[closed], ctype.lower(), len(P))
+    text = f" {open_or_closed[closed]} {ctype.lower()} with {len(P)} points"
     if TA is not None:
         pf.undecorate(TA)
     TA = pf.drawText(text, (10, 20), size=20)
@@ -86,19 +82,19 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
     elif ctype == 'NaturalSpline':
         S = pf.curve.NaturalSpline(P, closed=closed, endzerocurv=(endcond, endcond))
         color = 3
-        directions = False
+        # directions = False
     elif ctype == 'NurbsCurve':
         S = pf.nurbs.globalInterpolationCurve(P, degree=degree)
         color = 4
         scale = None
-        directions = False
-        drawtype = 'Curve'
+        # directions = False
+        # drawtype = 'Curve'
 
     if scale:
         S = S.scale(scale)
 
     im = curvetypes.index(ctype)
-    print("%s control points" % S.coords.shape[0])
+    print(f"{S.coords.shape[0]} control points")
     pf.draw(S.approx(), color=color)
 
     if approx:
@@ -126,30 +122,31 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
         pf.drawVectors(X, T, size=1., nolight=True, color='red')
         pf.drawVectors(X, N, size=1., nolight=True, color='green')
         pf.drawVectors(X, B, size=1., nolight=True, color='blue')
-        if  C.closed:
+        if C.closed:
             X, T, N, B = C.frenet(upvector=upvector, avgdir=avgdir,
                                   compensate=True)[:4]
             pf.drawVectors(X, T, size=1., nolight=True, color='magenta')
             pf.drawVectors(X, N, size=1., nolight=True, color='yellow')
             pf.drawVectors(X, B, size=1., nolight=True, color='cyan')
 
-    if sweep and isinstance(C, Curve):
+    if sweep and isinstance(C, pf.Curve):
         F = pf.Formex('l:b').mirror(2)
         pf.draw(F)
         F = C.sweep(F.scale(0.05*C.dsize()))
         pf.smoothwire()
         pf.draw(F, color='red', mode='smoothwire')
 
+
 coordset = {
-    'gianluca': ((-1., 1., -4.), (1., 1., 2.), (2.6, 2., -4.), (2.9,  3.5, 4.),
-            (2., 4., -1.), (1., 3., 1.), (0., 0., 0.), (0., -3., 0.),
-            (2., -1.5, -2.), (1.5, -1.5, 2.), (0., -8., 0.), (-1., -8., -1.),
-                 (3., -3., 1.)),
-    'strange': ((1.49626994, 30.21483994,  17.10247993),
+    'gianluca': ((-1., 1., -4.), (1., 1., 2.), (2.6, 2., -4.), (2.9, 3.5, 4.),
+                 (2., 4., -1.), (1., 3., 1.), (0., 0., 0.), (0., -3., 0.),
+                 (2., -1.5, -2.), (1.5, -1.5, 2.), (0., -8., 0.),
+                 (-1., -8., -1.), (3., -3., 1.)),
+    'strange': ((1.49626994, 30.21483994, 17.10247993),
                 (9.15044022, 27.19248009, 15.05076027),
                 (15.75351048, 24.26766014, 12.36573982),
-                (13.35517025, 17.80452919,  9.27042007),
-                (31.15517044, 18.58106995,  0.63323998),
+                (13.35517025, 17.80452919, 9.27042007),
+                (31.15517044, 18.58106995, 0.63323998),
                 (27.05437088, -0.60475999, -2.6461401),
                 (7.66548014, -12.33625031, 17.51568985),
                 (-3.34934998, -12.35941029, 28.64728928),
@@ -171,7 +168,7 @@ dataset = (
     '0/4/4/4/4/4/4/4/448/1/1/1/1/1/1/1/11',
     '04.1',
     'strange',
-    )
+)
 
 _items = [
     _I('dset', text='DataSet', choices=dataset),
@@ -184,7 +181,7 @@ _items = [
         _I('method', text='Method', choices=['chordal', 'parametric', 'equidistant']),
         _I('chordal', 0.01, text='Chordal'),
         _I('nseg', 4, text='Nseg'),
-        ], check=False),
+    ], check=False),
     _I('extend0', 0.0, text='ExtendAtStart'),
     _I('extend1', 0.0, text='ExtendAtEnd'),
     _I('scale', [1.0, 1.0, 1.0], text='Scale'),
@@ -194,9 +191,9 @@ _items = [
         _I('avgdir', True, text='AvgDirections'),
         _I('autoup', True, text='AutoUpVector'),
         _I('upvector', [0., 0., 1.], text='UpVector'),
-        ], check=False),
+    ], check=False),
     _I('sweep', False, text='Sweep'),
-    ]
+]
 
 _enablers = [
     ('ctype', 'BezierSpline', 'degree', 'curl',),
@@ -206,8 +203,7 @@ _enablers = [
     ('method', 'parametric', 'nseg'),
     ('method', 'equidistant', 'nseg'),
     ('autoup', False, 'upvector'),
-    ]
-
+]
 
 pf.clear()
 pf.setDrawOptions({'bbox': 'auto', 'view': 'front'})
@@ -258,16 +254,13 @@ def timeOut():
 
 def run():
     global dialog
-    dialog = pf.Dialog(caption=_name, store=_name+'_data',
-        items=_items,
-        enablers=_enablers,
-        actions = [('Close', close), ('Clear', pf.clear), ('Show All', showAll), ('Show', show)],
-        default='Show')
-
+    dialog = pf.Dialog(
+        caption=_name, store=_name+'_data', items=_items, enablers=_enablers,
+        actions=[('Close', close), ('Clear', pf.clear), ('Show All', showAll),
+                 ('Show', show)], default='Show')
     dialog.show(timeoutfunc=timeOut)
     # Block other scripts
     pf.script.scriptLock(__file__)
-
 
 
 if __name__ == '__draw__':

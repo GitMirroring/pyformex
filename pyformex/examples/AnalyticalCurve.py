@@ -35,11 +35,8 @@ Play with analytical curves.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-
-from pyformex.plugins.nurbs import *
 
 class AnalyticalCurve():
     """Analytical curve
@@ -108,15 +105,14 @@ def Lissajous(t, a, d):
 
 def Hypocycloid(t, k):
     return [(k-1)*np.cos(t) + np.cos((k-1)*t),
-             (k-1)*np.sin(t) - np.sin((k-1)*t),
-             0*t]
-
+            (k-1)*np.sin(t) - np.sin((k-1)*t),
+            0*t]
 
 
 def Epicycloid(t, k):
     return [(k+1)*np.cos(t) - np.cos((k+1)*t),
-             (k+1)*np.sin(t) - np.sin((k+1)*t),
-             0*t]
+            (k+1)*np.sin(t) - np.sin((k+1)*t),
+            0*t]
 
 
 def Trochoid(t, l):
@@ -129,8 +125,8 @@ def Cycloid(t):
 
 def Spirograph(t, k, l):
     return [(1-k)*np.cos(t) + k*l*np.cos((1-k)/k*t),
-             (1-k)*np.sin(t) - k*l*np.sin((1-k)/k*t),
-             0*t]
+            (1-k)*np.sin(t) - k*l*np.sin((1-k)/k*t),
+            0*t]
 
 
 def Involute(t):
@@ -145,7 +141,7 @@ def Curve(func, trange, args, closed, degree, npoints):
     """
     A = AnalyticalCurve(func, trange, args, closed)
     X = A.points(npoints)
-    N = globalInterpolationCurve(X, degree=degree)
+    N = pf.globalInterpolationCurve(X, degree=degree)
     pf.drawText(func.__name__, (80, y0), size=18)
     return N
 
@@ -162,10 +158,14 @@ def run():
     pf.linewidth(3)
     pf.delay(1)
     y0=80
-    pf.draw(Curve(Tschirnhausen, (-3., 3.), (), False, 3, 10), view='front', clear=True)
-    pf.draw(Curve(Viviani, (0, 4*np.pi), (), True, 4, 10), view='right', clear=True)
-    pf.draw(Curve(Lemniscate, (-np.pi, 3*np.pi), (), True, 4, 10), view='front', clear=True)
-    pf.draw(Curve(Lemniscate, (-np.pi, 3*np.pi), (), True, 4, 12), view='front', color='red')
+    pf.draw(Curve(Tschirnhausen, (-3., 3.), (), False, 3, 10),
+            view='front', clear=True)
+    pf.draw(Curve(Viviani, (0, 4*np.pi), (), True, 4, 10),
+            view='right', clear=True)
+    pf.draw(Curve(Lemniscate, (-np.pi, 3*np.pi), (), True, 4, 10),
+            view='front', clear=True)
+    pf.draw(Curve(Lemniscate, (-np.pi, 3*np.pi), (), True, 4, 12),
+            view='front', color='red')
 
     NB = None
     n = 100 if not pf.GUI.runallmode else 10
@@ -173,7 +173,8 @@ def run():
     pf.clear()
     for a in np.arange(n+1)/float(n):
         print(a)
-        NA = pf.draw(Curve(Lissajous, (0, 12*np.pi), (a, 0), True, 4, 120), color='red')
+        NA = pf.draw(Curve(Lissajous, (0, 12*np.pi), (a, 0), True, 4, 120),
+                     color='red')
         if NB:
             pf.undraw(NB)
         NB = NA
@@ -181,12 +182,16 @@ def run():
 
     pf.delay(1)
     pf.wait()
-    pf.draw(Curve(Spirograph, (0, 40*np.pi), (2*0.12345678, 0.5), True, 4, 800), clear=True)
-    drawCurve(Spirograph, (0, 40*np.pi), (2*0.12345678, 1.0), True, 4, 800, clear=True)
+    pf.draw(Curve(Spirograph, (0, 40*np.pi), (2*0.12345678, 0.5), True, 4, 800),
+            clear=True)
+    drawCurve(Spirograph, (0, 40*np.pi), (2*0.12345678, 1.0), True, 4, 800,
+              clear=True)
     y0 = 60
-    drawCurve(Hypocycloid, (0, 40*np.pi), (300/99.,), True, 4, 800, color='blue', clear=True)
+    drawCurve(Hypocycloid, (0, 40*np.pi), (300/99.,), True, 4, 800,
+              color='blue', clear=True)
     y0 = 40
-    drawCurve(Epicycloid, (0, 40*np.pi), (300/99.,), True, 4, 800, color='red')
+    drawCurve(Epicycloid, (0, 40*np.pi), (300/99.,), True, 4, 800,
+              color='red')
 
 
     # extrude curve

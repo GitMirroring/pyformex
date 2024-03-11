@@ -36,12 +36,11 @@ with pyFormex.
   :topics: text
   :techniques: contour, font
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
+from pyformex import freetype as ft
 _name = pf.Path(__file__).stem
 
-from pyformex import freetype as ft
 
 # TODO: put this is a separate module
 # TODO: make a Contours class, having multiple Contour objects with same Coords
@@ -151,7 +150,7 @@ def on_char_change(item):
 
 
 def run():
-    fonts = pf.utils.listMonoFonts() + [ pf.cfg['datadir'] / 'blippok.ttf' ]
+    fonts = pf.utils.listMonoFonts() + [pf.cfg['datadir'] / 'blippok.ttf']
     default = pf.utils.defaultMonoFont()
     setFont(default)
 
@@ -160,13 +159,12 @@ def run():
         _I('font', choices=fonts, value=default, func=on_font_change),
         _I('char', choices=choices, itemtype='push', value='@',
            func=on_char_change, count=16),
-        ])
-    if not res:
-        return
-    default = res['font']
-    setFont(default)
-    c = res['char']
-    drawChar(the_font, c)
+    ])
+    if res:
+        default = res['font']
+        setFont(default)
+        c = res['char']
+        drawChar(the_font, c)
 
 
 if __name__ == '__draw__':

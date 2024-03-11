@@ -26,18 +26,15 @@
 ##
 """Grid
 
-
 .. metadata
   :level: beginner
   :topics: geometry
   :techniques: dialog, actor
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
-_name = pf.Path(__file__).stem
-
+from pyformex import _I
 from pyformex.opengl.decors import Grid
+_name = pf.Path(__file__).stem
 
 
 def run():
@@ -48,7 +45,7 @@ def run():
         _I('nz', 2),
         _I('Grid type', itemtype='radio', choices=['Box', 'Plane']),
         _I('alpha', 0.3)
-        ])
+    ])
 
     if not res:
         return
@@ -62,6 +59,7 @@ def run():
 
     pf.smooth()
     pf.draw(G)
+
 
 if __name__ == '__draw__':
     run()

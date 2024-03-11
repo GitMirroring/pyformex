@@ -34,21 +34,19 @@ and retrieve its name and value. Currently it only
   :topics: color
   :techniques: color, colormap, pick
 """
+import math
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
-
-import math
-
-from pyformex.globalformat import *
 
 twosquares = "\u2B1B" * 2 + ' '
 
 def print_color(i):
-    name = colornames[i]
-    c = Color(colormap[i])
-    printc(twosquares, color=c, end='')
+    print(f"print_color {i=}")
+    name = pf.color.colornames[i]
+    c = pf.Color(colormap[i])
+    pf.printc(twosquares, color=c, end='')
     print(c.report('GRW'), end='')
     print(f", {name!r}")
 
@@ -81,7 +79,7 @@ def run():
     cset = res['coll']
     colornames = pf.color.colornames(cset)
     colormap = pf.color.colorArray(list(pf.color.colorset(cset).values()))
-    maxlen = max(len(color) for color in colornames)
+    # maxlen = max(len(color) for color in colornames)
     ncolors = len(colornames)
     if cset == 'pf':
         nx = 8
@@ -93,13 +91,13 @@ def run():
     # Remove the cells > ncolors
     M = M.cselect(np.arange(ncolors, nx*ny))
     M.setProp('range')
-    iblack = colornames.index('black')
+    # iblack = colornames.index('black')
     pf.draw(M, colormap=colormap)
     if pf.GUI.runallmode:
         # Start an autopick function
-        t = pf.Timer(2, simulate_pick)
-    pf.pick('element', func=report_color, prompt=
-         'Pick any color to show its name and value (ESC or right mouse to stop)')
+        _ = pf.Timer(2, simulate_pick)
+    pf.pick('element', func=report_color, prompt='Pick any color to show'
+            ' its name and value (ESC or right mouse to stop)')
 
 
 if __name__ == '__draw__':

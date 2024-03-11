@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Extrude
 
 This example shows the repeated extrusion of a Geometry.
@@ -38,12 +37,8 @@ cuboid (yellow).
   :topics: formex
   :techniques: extrude
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
 
 
 def run():
@@ -56,17 +51,15 @@ def run():
     a = pf.Formex([0., 0., 0.])
     pf.draw(a, color='black')
 
-
     b = a.extrude(8, 0)
     pf.draw(b, color='red')
-
 
     c = b.extrude(8, 1)
     pf.draw(c, color='blue')
 
-
     d = c.extrude(7, 2, -1.)
     pf.draw(d, color='yellow')
+
 
 if __name__ == '__draw__':
     run()

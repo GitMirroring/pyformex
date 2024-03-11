@@ -24,9 +24,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """ConnectMesh
-
 
 .. metadata
   :level: normal
@@ -35,13 +33,8 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-
-
-
-from pyformex import simple
 
 def run():
     pf.clear()
@@ -70,6 +63,7 @@ def run():
     m = m1.connect(m2, nz)
     pf.clear()
     pf.draw(m, color='red', view=None)
+
 
 if __name__ == '__draw__':
     run()

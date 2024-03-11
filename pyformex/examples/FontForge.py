@@ -41,20 +41,17 @@ See also: examples.Contour
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
-import sys
-
-
 pf.utils.Module.require('fontforge')
-import fontforge
+import fontforge  # noqa: 402
 
 debug_on = False
 
 def intersection(self, other):
     """Find the intersection points of two plane curves"""
-    X = np.stack([self.coords, roll(self.coords, -1, axis=0)], axis=1)
+    # X = np.stack([self.coords, np.roll(self.coords, -1, axis=0)], axis=1)
     # print(X.shape)
     F = self.toMesh().toFormex()
     # create planes // z
@@ -63,19 +60,17 @@ def intersection(self, other):
     return pf.gt.intersectSegmentWithPlane(F, P, N)
 
 
-def partitionByContour(self, contour):
+def partitionByContour(self, contour, angle, sort):
     """Partition the surface by splitting it at a contour on the surface.
 
     """
-    #edg = self.edges
+    # edg = self.edges
     feat = self.featureEdges(angle=angle)
     p = self.maskedEdgeFrontWalk(mask=~feat, frontinc=0)
-
     if sort == 'number':
-        p = sortSubsets(p)
+        p = pf.at.sortSubsets(p)
     elif sort == 'area':
-        p = sortSubsets(p, self.areas())
-
+        p = pf.at.sortSubsets(p, self.areas())
     return p
 
 
@@ -129,9 +124,9 @@ def glyphCurve(c):
 def contourCurve(c):
     """Convert a fontforge contour to a pyFormex curve"""
     points, control = glyphCurve(c)
-    #print(points)
+    # print(points)
     Q = pf.at.interleave(points, control)
-    #print(Q)
+    # print(Q)
     return pf.BezierSpline(control=Q, degree=2, closed=True)
 
 
@@ -139,29 +134,25 @@ def charContours(fontfile, character):
     font = fontforge.open(fontfile, 5)
     if debug_on:
         print("FONT INFO: %s" % font)
-    #print(dir(font))
-    #print(font.gpos_lookups)
+    # print(dir(font))
+    # print(font.gpos_lookups)
     g = font[ord(character)]
     if debug_on:
         print("GLYPH INFO: %s" % g)
-    #print(dir(g))
-    #print(g.getPosSub)
-
-
+    # print(dir(g))
+    # print(g.getPosSub)
     l = g.layers[1]
     print("Number of curves: %s" % len(l))
-    ## c = l[0]
-    ## print(c)
-    ## #print(dir(c))
-    ## print(c.closed)
-    ## print(c.is_quadratic)
-    ## print(c.isClockwise())
-    ## print(len(c))
-    ## #print(c.reverseDirection())
-
-    ## #if c.isClockwise():
-    ## #    c = c.reverseDirection()
-
+    # c = l[0]
+    # print(c)
+    # print(dir(c))
+    # print(c.closed)
+    # print(c.is_quadratic)
+    # print(c.isClockwise())
+    # print(len(c))
+    # print(c.reverseDirection())
+    # if c.isClockwise():
+    #     c = c.reverseDirection()
     return l
 
 
@@ -177,12 +168,12 @@ def charCurves(fontfile, character):
     l = charContours(fontfile, character)
     c = [contourCurve(li) for li in l]
     fontname = pf.utils.projectName(fontfile)
-    pf.PF.update({'%s-%s'%(fontname, character): c})
+    pf.PF[f"{fontname}-{character}"] = c
     return c
 
 
 def drawCurve(curve, color, fill=None, with_border=True, with_points=True):
-    #print("CURVE", curve)
+    # print("CURVE", curve)
     if fill is not None:
         border = curve.approx()
         if with_border:
@@ -190,25 +181,25 @@ def drawCurve(curve, color, fill=None, with_border=True, with_points=True):
         pf.drawNumbers(border.coords, color='red')
         pf.clear()
         pf.draw(border)
-        #t,x,wl,wt = intersection(P,P)
-        #print(x.shape)
-        #draw(Formex(x),color=red)
-        #return
+        # t,x,wl,wt = intersection(P,P)
+        # print(x.shape)
+        # draw(Formex(x),color=red)
+        # return
         if fill == 'polygonfill':
-            #print("POLYGONFILL")
-            #print(border)
+            # print("POLYGONFILL")
+            # print(border)
             surface = pf.fillBorder(border, 'planar')
         else:
             # Test importing voronoi
             try:
-                #from voronoi import voronoi
+                # from voronoi import voronoi
                 surface = delaunay(border.coords)
             except Exception:
-                #print(sys.path)
+                # print(sys.path)
                 pf.warning("DELAUNAY fill is not available")
                 surface = []
         pf.draw(surface, color=color)
-        #drawNumbers(surface)
+        # drawNumbers(surface)
     else:
         pf.draw(curve, color=color)
     if with_points:
@@ -229,7 +220,7 @@ def show(fontname, character, fill=None):
     """Show a character from a font"""
     print("Char '%s' from font '%s'" % (character, fontname))
     curve = charCurves(fontname, character)
-    size = curve[0].pointsOn().bbox().dsize()
+    # size = curve[0].pointsOn().bbox().dsize()
     pf.clear()
 
     if fill:
@@ -249,21 +240,20 @@ def show(fontname, character, fill=None):
 my_fonts = (
     pf.cfg['datadir'] / 'blippok.ttf',
 )
-fonts =  [f for f in my_fonts if f.exists()] + pf.utils.listFonts()
-print(
-    f"There are {len(fonts)} fonts",
-    f"The default font is {fonts[0]}",
-    sep='\n')
+fonts = [f for f in my_fonts if f.exists()] + pf.utils.listFonts()
+print(f"There are {len(fonts)} fonts",
+      f"The default font is {fonts[0]}",
+      sep='\n')
 
 store = _name + '_data'
 pf.PF.setdefault(store, {
     'fontname': fonts[0],
     'character': 'S',
-    })
+})
 
 def run():
     global debug_on
-    choices = ['None', 'polygonfill'] #, 'delaunay']
+    choices = ['None', 'polygonfill']  # 'delaunay']
     import random
     random.shuffle(choices)
     res = pf.askItems(caption=_name, store=_name+'_data', items=[
@@ -272,13 +262,11 @@ def run():
         _I('fill', itemtype='combo', choices=choices),
         _I('debug', False),
     ])
-    if not res:
-        return
-
-    debug_on = res.pop('debug')
-    if res['fill'] == 'None':
-        del res['fill']
-    show(**res)
+    if res:
+        debug_on = res.pop('debug')
+        if res['fill'] == 'None':
+            del res['fill']
+        show(**res)
 
 
 if __name__ == '__draw__':

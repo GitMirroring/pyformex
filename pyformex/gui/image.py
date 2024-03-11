@@ -812,8 +812,7 @@ def saveImage(filename=None,    # noqa: C901
                     f" the image will be saved to the next numbered file.")
         multisave = {'filename': fileseq, 'tool': tool, 'extent': extent,
                      'format': format, 'quality': quality, 'size': size,
-                     'crop': crop, 'alpha': alpha,
-                     'hotkey': hotkey, 'autosave': autosave}
+                     'alpha': alpha, 'hotkey': hotkey, 'autosave': autosave}
         # verbosity 2
         if pf.verbosity(2):
             print(f"Multisave params: {multisave}")

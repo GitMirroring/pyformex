@@ -26,15 +26,13 @@
 ##
 """Cones
 
-
 .. metadata
   :level: normal
   :topics: geometry
   :techniques: connect, dialog
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
 
@@ -89,14 +87,15 @@ def cone1(r0, r1, h, t=360., nr=1, nt=24, diag=None):
     diagonal and a plex-3 Formex results.
     """
     r0, r1, h, t = [float(f) for f in (r0, r1, h, t)]
-    p = pf.Formex(pf.simple.regularGrid([r0, 0., 0.], [r1, h, 0.], [0, nr, 0]).reshape(-1, 3))
-    #draw(p,color=red)
+    p = pf.Formex(pf.simple.regularGrid(
+        [r0, 0., 0.], [r1, h, 0.], [0, nr, 0]).reshape(-1, 3))
+    # draw(p,color=red)
     a = (r1-r0)/h
     if a != 0.:
         p = p.shear(0, 1, a)
-    #draw(p)
+    # draw(p)
     q = p.rotate(t/nt, axis=1)
-    #draw(q,color=green)
+    # draw(q,color=green)
     if diag == 'u':
         F = pf.connect([p, p, q], bias=[0, 1, 1]) + \
             pf.connect([p, q, q], bias=[1, 2, 1])
@@ -121,9 +120,9 @@ diag=''
 def run():
     items = [
         _I(n, globals()[n]) for n in ['r0', 'r1', 'h', 't', 'nr', 'nt']
-        ] + [
+    ] + [
         _I('diag', diag, itemtype='radio', choices=['', 'u', 'd'])
-        ]
+    ]
     dialog = pf.Dialog(items)
 
     while not dialog.result() == pf.Dialog.TIMEOUT:

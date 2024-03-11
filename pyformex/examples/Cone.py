@@ -31,20 +31,13 @@ level = 'beginner'
 topics = ['geometry','surface']
 techniques = ['dialog', 'color']
 
-
 .. metadata
   :level: beginner
   :topics: geometry, surface
   :techniques: dialog, color
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
-
-from pyformex import simple
 
 def run():
     global Cone, B1, B2, B3
@@ -53,11 +46,10 @@ def run():
     r=3.
     h=15.
     n=64
-
     Cone = pf.simple.sector(r, 360., n, n, h=h, diag=None)
-    #C.setProp(0)
+    # C.setProp(0)
     pf.draw(Cone, view='bottom')
-    #setDrawOptions({'bbox':None})
+    # setDrawOptions({'bbox':None})
 
     print([str(i) for i in range(4)])
     ans = pf.ask('How many balls do you want?', ['0', '1', '2', '3'])

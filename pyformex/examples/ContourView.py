@@ -28,18 +28,13 @@
 
 Saves the contour of an object as shown in the viewport.
 
-
 .. metadata
   :level: normal
   :topics: geometry, rendering
   :techniques: outline, contour
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-from pyformex.candy import Horse
 
 
 def outlineBox(F, axis, dmin, dmax):
@@ -62,9 +57,9 @@ def run():
     pf.resetAll()
     pf.smooth()
     pf.clear()
-    S = Horse()
+    S = pf.candy.Horse()
     pf.perspective(False)
-    SA = pf.draw(S, color='black')   # Default fgcolor (darkgrey) doesn't work
+    pf.draw(S, color='black')   # Default fgcolor (darkgrey) doesn't work
     pf.setDrawOptions(view='cur', bbox=None)
     pf.pause()
 

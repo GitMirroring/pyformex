@@ -54,21 +54,21 @@ are computed from Bernstein polynomials, just like in example BezierCurve.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
 
 # Some strings defining line patterns
 predefined = [
-    '2584',
-    '58',
-    '214',
-    '184',
-    '514',
-    '1234',
-    '51414336',
-    '5858585858',
-    '12345678',
+    '02584',
+    '058',
+    '0214',
+    '0184',
+    '0514',
+    '01234',
+    '051414336',
+    '05858585858',
+    '012345678',
     'custom']
 
 # Default values
@@ -76,53 +76,58 @@ pattern = None    # The chosen pattern
 custom = ''       # The custom pattern
 value = 0.5   # Parametric value of the point to construct
 
-def run():
 
-    res = pf.askItems([
-        dict(name='pattern', value=pattern, choices=predefined),
-        dict(name='custom', value=custom),
-        dict(name='value', value=value),
-        ], enablers=[('pattern', 'custom', 'custom')])
+def show_decasteljau(x, t):
+    """Show the deCasteljau construction of a point on a
 
-    if not res:
-        return
-
-    globals().update(res)
-    if pattern == 'custom':
-        pat = custom
-    else:
-        pat = pattern
-
-    if not pat.startswith('l:'):
-        pat = 'l:' + pat
-
-    pf.clear()
-    pf.linewidth(2)
-    pf.flat()
-    pf.delay(0)
-
-    # Construct and show a polyline through the points
-    C = pf.Formex(pat).toCurve()
-    pf.draw(C, bbox='auto', view='front')
-    pf.draw(C.coords)
-    pf.drawNumbers(C.coords)
-
+    Parameters
+    ----------
+    x: Coords
+        The coordinates of the control points of the curve
+    t: float
+        The parametric value for which to construct a point
+    """
+    # Construct and show a polyline through the points x
+    pf.draw(x)
+    pf.drawNumbers(x)
+    pf.draw(pf.PolyLine(x), bbox='auto', view='front')
     pf.setDrawOptions({'bbox': None})
-
     # Compute and show the deCasteljau construction
-    Q = pf.curve.deCasteljau(C.coords, value)
-    pf.delay(1)
+    Q = pf.curve.deCasteljau(x, t)
+    pf.delay(0.8)
     pf.wait()
     for q in Q[1:-1]:
         pf.draw(pf.PolyLine(q), color='red')
     pf.draw(Q[-1], marksize=10)
-
     # Compute and show many points on the Bezier
     pf.delay(0)
     n = 100
     u = np.arange(n+1)*1.0/n
-    P = pf.nurbs.pointsOnBezierCurve(C.coords, u)
+    P = pf.nurbs.pointsOnBezierCurve(x, u)
     pf.draw(pf.Coords(P))
+
+
+def run():
+    pf.flat()
+    pf.clear()
+    pf.linewidth(2)
+    res = pf.askItems(store=_name+'_data', items=[
+        _I('pattern', choices=predefined),  # Selected pattern
+        _I('custom', ''),  # Custom pattern
+        _I('value', 0.5),  # Parametric value of the point
+    ], enablers=[('pattern', 'custom', 'custom')])
+
+    if not res:
+        return
+
+    pattern = res['pattern']
+    if pattern == 'custom':
+        pat = res['custom']
+    else:
+        pat = pattern
+    x = pf.Coords(pat)
+    show_decasteljau(x, res['value'])
+
 
 if __name__ == '__draw__':
     run()

@@ -36,11 +36,9 @@ on an object.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
+from pyformex.plugins.imagearray import image2array
 _name = pf.Path(__file__).stem
-
-
-from pyformex.plugins.imagearray import *
 
 
 def changeColorDirect(i):
@@ -52,7 +50,7 @@ def changeColorDirect(i):
         color = color.convert('elemn')
     color = color.data
     print("Color shape = %s" % str(color.shape))
-    #print("Drawables: %s:" % len(FA.drawable))
+    # print("Drawables: %s:" % len(FA.drawable))
     for dr in FA.drawable[:2]:
         dr.changeVertexColor(color)
     pf.canvas.update()
@@ -70,16 +68,12 @@ def run():
     pf.view('front')
 
     # read an image from pyFormex data
-    filename = pf.cfg['datadir'] / 'butterfly'
+    filename = pf.cfg['datadir'] / 'butterfly.png'
     print(filename)
-    im = QImage(filename)
-    if im.isNull():
-        warning("Could not load image '%s'" % fn)
-        return
-    nx, ny = im.width(), im.height()
+    color = (image2array(filename)/ 255).astype(np.float32)
+    print(color.shape, color.dtype, color.min(), color.max())
+    ny, nx = color.shape[:2]
     print("Image size: %s x %s" % (nx, ny))
-    ntot = nx*ny
-    print("Total cells = %s" % ntot)
 
     # Create a 2D grid of nx*ny elements
     res = pf.askItems([_I('model', itemtype='hradio', choices=['Dots', 'Quads'])])
@@ -94,20 +88,13 @@ def run():
         base = '4:0123'
     F = pf.Formex(base).replicm((nx, ny)).toMesh()
 
-
-    # Draw the image
-    color, colormap = qimage2glcolor(im)
-    if colormap is not None:
-        print("This image is not fit for our purposes.")
-        return
-
     # Currently, Field Color changes will only work with VertexColor.
     # Therefore, when using Quads, multiplex the color to vertexcolor.
-#    if model == 'Quads':
-#        color = multiplex(color,4,axis=-2)
-
+    # if model == 'Quads':
+    #       color = multiplex(color,4,axis=-2)
+    color = color.reshape(F.nelems(), 3)  # makes sure we got it right
     print("Color shape = %s" % str(color.shape))
-    FA = pf.draw(F, color=color, colormap=None, marksize=dotsize, name='image')
+    FA = pf.draw(F, color=color, marksize=dotsize, name='image')
 
     # Create some color fields
     # The color fields consist of the original image with one of
@@ -116,7 +103,7 @@ def run():
     mix = [0.7, 0.3]
     for i in range(nframes):
         fld = mix[0] * color + mix[1] * pf.canvas.settings.colormap[i]
-        #fldtype = 'node' if model == 'Dots' else 'elemc'
+        # fldtype = 'node' if model == 'Dots' else 'elemc'
         fldtype = 'elemc'
         F.addField(fldtype, fld, 'color_%s' % i)
 
@@ -125,7 +112,7 @@ def run():
         _I('frame', frame, itemtype='slider', min=0, max=nframes-1, ticks=1,
            func=setFrame, tooltip="Move the slider to see one of the color"
            "fields displayed on the original Actor"),
-        ])
+    ])
     dialog.setMinimumWidth(500)
     dialog.show()
 

@@ -52,12 +52,8 @@ During the second half, all texts remain on the canvas.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-
-
-from pyformex.opengl.textext import *
 
 def run():
     n = 40
@@ -87,12 +83,13 @@ def run():
     for i in range(n):
         print(fonts[f[i]])
         TB = pf.drawText(T[t[i]], a[i], font=fonts[f[i]], size=size[i],
-                      color=list(colors[i]), rotate=rot[i])
+                         color=list(colors[i]), rotate=rot[i])
         pf.sleep(0.4)
         pf.script.breakpt()
         if i < n//2:
             pf.undecorate(TA)
         TA = TB
+
 
 if __name__ == '__draw__':
     run()

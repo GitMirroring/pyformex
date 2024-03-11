@@ -28,21 +28,16 @@
 
 Examples showing the use of the 'curve' plugin
 
-
 .. metadata
   :level: normal
   :topics: geometry, curve
   :techniques: widgets, persistence, import, spline, frenet
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def run():
-
     pf.clear()
-
     X = pf.pattern('0214412214')
     print(X)
 
@@ -55,20 +50,15 @@ def run():
     drawCurveWithPoints(C)
 
     if pf.ack('Split?'):
-
         CL = C.splitAt([0.3, 1.7, 2.5])
-        for i, c in  enumerate(CL):
+        for i, c in enumerate(CL):
             drawCurveWithPoints(c, color=i+1, linewidth=3)
             print("======= PART %s ========" % i)
             print(c.coords)
-
     else:
-
         D = C.insertPointsAt([0.3, 1.7, 2.5])
         drawCurveWithPoints(D, color='red', linewidth=3)
         print(D.coords)
-
-
 
 
 if __name__ == '__draw__':

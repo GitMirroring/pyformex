@@ -33,9 +33,7 @@ Create some objects and align them.
   :topics: drawing
   :techniques: align, attrib, Formex
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def run():
@@ -69,6 +67,7 @@ def run():
     pf.clear()
     L1 = pf.align(L, '|--', offset=(0.2, 1., -2.))
     pf.draw(L1)
+
 
 if __name__ == '__draw__':
     run()

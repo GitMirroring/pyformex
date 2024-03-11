@@ -26,19 +26,17 @@
 ##
 """Flare
 
-
 .. metadata
   :level: beginner
   :topics: geometry
   :techniques: color, dialog, transform, function
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
 
-def addFlares(F, dir=[0, 2]):
+def addFlares(F, m, dir=[0, 2]):
     """Adds flares at both ends of the structure.
 
     The flare parameters are hardcoded, a real-life example would
@@ -49,46 +47,46 @@ def addFlares(F, dir=[0, 2]):
     F = F.flare(m/4., 1.5, dir, 1, 2.)
     return F
 
+
+def draw_flared_structure(m, n, f0, f1, f2, geom, color0, color1):
+    # Construct the geometry
+    F = pf.Formex('3:.12.34', [0, 1]).replicm((m, n))
+    if f0:
+        F = addFlares(F, m)
+    if geom != 'rectangle':
+        F = F.translate(2, 1).cylindrical([2, 1, 0], [1., 360./n, 1.])
+        if f1:
+            F = addFlares(F, m, dir=[2, 0])
+        if geom == 'torus':
+            F = F.translate(0, 5).cylindrical([0, 2, 1], [1., 360./m, 1.])
+            if f2:
+                F = addFlares(F, m)
+    # Draw the structure
+    pf.clear()
+    pf.view('iso')
+    pf.draw(F, colormap=[color0, color1])
+
+
 def run():
     # Some named colors (they should exist in /etc/X11/rgb.txt)
-    color_choice = ['red', 'blue', 'orange', 'indianred', 'gold', 'pink', 'orchid', 'steelblue', 'turquoise', 'aquamarine', 'aquamarine1', 'aquamarine2', 'aquamarine3', 'aquamarine4', 'navy blue', 'royal blue']
-
-    # Ask data from the user
-    data = [
+    color_choice = (
+        'red', 'blue', 'orange', 'indianred', 'gold', 'pink', 'orchid',
+        'steelblue', 'turquoise', 'aquamarine', 'aquamarine1', 'aquamarine2',
+        'aquamarine3', 'aquamarine4', 'navy blue', 'royal blue')
+    res = pf.askItems(items=[
         _I('m', 36, text='number of cells in longest grid direction'),
         _I('n', 12, text='number of cells in shortes grid direction'),
         _I('f0', True, text='add flares on rectangle'),
         _I('f1', False, text='add flares on cylinder'),
         _I('f2', False, text='add flares on torus'),
-        _I('geom', 'cylinder', itemtype='radio', choices=['rectangle', 'cylinder', 'torus'], text='geometry'),
+        _I('geom', 'cylinder', itemtype='radio',
+           choices=['rectangle', 'cylinder', 'torus'], text='geometry'),
         _I('color0', 'red', choices=color_choice),
         _I('color1', 'blue', choices=color_choice),
-        ]
-    res = pf.askItems(data)
-    if not res:
-        return
+    ])
+    if res:
+        draw_flared_structure(**res)
 
-    # Add the returned data to the global variables
-    globals().update(res)
-
-    # Construct the geometry
-    F = pf.Formex('3:.12.34', [0, 1]).replicm((m, n))
-    if f0:
-        F = addFlares(F)
-
-    if geom != 'rectangle':
-        F = F.translate(2, 1).cylindrical([2, 1, 0], [1., 360./n, 1.])
-        if f1:
-            F = addFlares(F, dir=[2, 0])
-        if geom == 'torus':
-            F = F.translate(0, 5).cylindrical([0, 2, 1], [1., 360./m, 1.])
-            if f2:
-                F = addFlares(F)
-
-    # Draw the structure
-    pf.clear()
-    pf.view('iso')
-    pf.draw(F, colormap=[color0, color1])
 
 if __name__ == '__draw__':
     run()

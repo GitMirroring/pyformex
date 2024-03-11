@@ -26,29 +26,25 @@
 ##
 """Default imports in the GUI scripting language.
 
-When pyFormex is started with GUI, this module is imported in the
-main pyformex module. It is then convenient to define a short alias 'pg'
-for the 'pf.gui.guicore' module::
+When pyFormex is started with GUI, the contents of this module is imported
+in the main pyformex module. It thus becomes part of the pyFormex scripting
+language and everyhing can be access easily by a single import::
 
-  import pyformes as pf
-  pg = pf.gui.guicore
-
-or, alternatively::
-
-  from pyformex.gui import guicore as pg
+  import pyformex as pf
 
 """
 _aliases_ = ['_I', '_G', '_C', '_T']
 
-# TODO: check what is already in guiscript
+# TODO: check what is already in guiscript (need more modules here?)
 from . import menu
 
 from .guiscript import *
 from .widgets import _I, _G, _C, _T, Dialog
 from .dialogs import FileDialog
+from .image import saveImage
 from .toolbar import pick
 from .timer import Timer
-# from .colorscale import ColorScale   # already imported from guiscript
+from .colorscale import ColorScale, Palette
 from ..opengl.decors import ColorLegend
 
 # End

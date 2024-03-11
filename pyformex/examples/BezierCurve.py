@@ -27,27 +27,27 @@
 """BezierCurve
 
 This example illustrates the use of Bernstein polynomials to evaluate points
-on a Bezier curve.
+on an n-th degree Bezier curve. See also Casteljau.
 
 .. metadata
   :level: normal
   :topics: geometry, curve
-  :techniques:
+  :techniques: pattern, bezier
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
-from pyformex.plugins.nurbs import pointsOnBezierCurve
 
 def run():
+    # predefined control point patterns
     predefined = ['514', '1234', '51414336', 'custom']
 
     res = pf.askItems([
-        dict(name='pattern', choices=predefined),
-        dict(name='custom', value=''),
-        ])
+        _I(name='pattern', choices=predefined),
+        _I(name='custom', value=''),
+    ])
 
     if not res:
         return
@@ -71,7 +71,7 @@ def run():
     pf.setDrawOptions({'bbox': None})
     n = 100
     u = np.arange(n+1)*1.0/n
-    P = pointsOnBezierCurve(C.coords, u)
+    P = pf.nurbs.pointsOnBezierCurve(C.coords, u)
     pf.draw(P)
 
 

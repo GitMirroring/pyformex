@@ -33,11 +33,26 @@ Create a parametric barrel vault.
   :topics: frame
   :techniques: dialog
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
+
+def create_barrel_beams(m, n, r, a, l):
+    """Construct a barrel vault with beam elements
+
+    See source below for meaning of parameters
+    """
+    # Longitudinals
+    h = pf.Formex('l:1', 3).replicm((2*m, 2*n+1))
+    # End bars
+    e = pf.Formex('l:2', 0).replicm((2, 2*n), (2*m, 1))
+    # Diagonals
+    d = pf.Formex('l:5', 1).rosette(4, 90).translate([1, 1, 0]).replicm((m, n), (2, 2))
+    # Create barrel
+    barrel = (d+h+e).rotate(90, 1).translate(0, r).scale(
+        [1., a/(2*n), l/(2*m)]).cylindrical()
+    return barrel
 
 
 def run():
@@ -46,27 +61,16 @@ def run():
     pf.wireframe()
 
     res = pf.askItems([
-        dict(name='m', value=10, text='number of modules in axial direction'),
-        dict(name='n', value=8, text='number of modules in tangential direction'),
-        dict(name='r', value=10., text='barrel radius'),
-        dict(name='a', value=180., text='barrel opening angle'),
-        dict(name='l', value=30., text='barrel length'),
-        ])
-    if not res:
-        return
+        _I(name='m', value=10, text='number of modules in axial direction'),
+        _I(name='n', value=8, text='number of modules in tangential direction'),
+        _I(name='r', value=10., text='barrel radius'),
+        _I(name='a', value=180., text='barrel opening angle'),
+        _I(name='l', value=30., text='barrel length'),
+    ])
+    if res:
+        barrel = create_barrel_beams(**res)
+        pf.draw(barrel, linewidth=2)
 
-    globals().update(res)
-
-    # Diagonals
-    d = pf.Formex('l:5', 1).rosette(4, 90).translate([1, 1, 0]).replicm((m, n), (2, 2))
-    # Longitudinals
-    h = pf.Formex('l:1', 3).replicm((2*m, 2*n+1))
-    # End bars
-    e = pf.Formex('l:2', 0).replicm((2, 2*n), (2*m, 1))
-    # Create barrel
-    barrel = (d+h+e).rotate(90, 1).translate(0, r).scale([1., a/(2*n), l/(2*m)]).cylindrical()
-
-    pf.draw(barrel)
 
 if __name__ == '__draw__':
     run()

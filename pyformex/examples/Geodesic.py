@@ -26,7 +26,6 @@
 ##
 """Geodesic Dome
 
-
 .. metadata
   :level: beginner
   :topics: geometry, domes
@@ -34,10 +33,8 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
-
-
 
 
 def run():
@@ -77,6 +74,7 @@ def run():
     g = e.mapd(2, lambda d: f*np.sqrt((m+1)**2-d**2), e.center(), [0, 1])
     pf.clear()
     pf.draw(g)
+
 
 if __name__ == '__draw__':
     run()

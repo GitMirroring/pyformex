@@ -26,6 +26,15 @@
 ##
 """Bezier
 
+The example shows how to define and draw a parametric curve.
+A Bezier curve is defined by its two end points and two intermediate control
+points. For drawing, an approximation is constructed by computing a high
+number of on-curve points and connecting them with straight segments.
+Four different curves and there end tangents are shown, all the same end points
+but different internal control points.
+
+See also example BezierCurve for the use of a built-in function to compute
+points on a Bezier Curve.
 
 .. metadata
   :level: beginner
@@ -34,7 +43,6 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
@@ -53,7 +61,6 @@ def build_matrix(atoms, vars):
     nval = len(vars[keys[0]])
     aa = np.zeros((nval, len(atoms)), pf.Float)
     for k, a in enumerate(atoms):
-        res = eval(a, vars)
         aa[:, k] = eval(a, vars)
     return aa
 
@@ -65,7 +72,7 @@ class Bezier():
         1: ('1-t', 't'),
         2: ('(1-t)**2', '2*t*(1-t)', 't**2'),
         3: ('(1-t)**3', '3*t*(1-t)**2', '3*t**2*(1-t)', 't**3'),
-        }
+    }
 
     def __init__(self, pts):
         """Create a bezier curve.
@@ -84,24 +91,28 @@ class Bezier():
 
 
 def drawNumberedPoints(x, color):
-    x = pf.Formex(x)
+    """Draw numbered point in color"""
     pf.draw(x, color=color)
     pf.drawNumbers(x, color=color)
 
 def run():
     pf.resetAll()
-    n = 100
-    t = np.arange(n+1)/float(n)
-
+    n = 100  # number of segments to draw along the curve
+    t = np.arange(n+1)/float(n)  # parametric values for the curve approximation
+    # create and draw 4 curves
     for d in np.arange(4) * 0.2:
+        # the control points
         x = pf.Coords([[0., 0.], [1./3., d], [2./3., 4*d**2], [1., 0.]])
         drawNumberedPoints(x, 'red')
+        # the end tangents
         H = pf.Formex(x.reshape(2, 2, 3))
         pf.draw(H, color='red')
+        # the curve
         curve = Bezier(x)
-        F = pf.Formex(curve.at(t))
-        G = pf.formex.connect([F, F], bias=[0, 1])
+        F = pf.Formex(curve.at(t))  # points on the curve
+        G = pf.connect([F, F], bias=[0, 1])  # curve approximation
         pf.draw(G)
+
 
 if __name__ == '__draw__':
     run()

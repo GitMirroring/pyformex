@@ -272,8 +272,8 @@ class AppMenu(menu.Menu):
     """
 
     def __init__(self, title, dir=None, files=None, mode='app', ext=None,
-                 recursive=None, max=0, autoplay=False, toplevel=True,
-                 parent=None, before=None, maxsize=0):
+                 recursive=None, max=0, autoplay=pf.cfg['autoplay'],
+                 toplevel=True, parent=None, before=None, maxsize=0):
         """Create a menu with pyFormex apps/scripts to play."""
         if pf.debugon(pf.DEBUG.APPS):
             print(f"New AppMenu {title}: {dir=}; {files=}")
@@ -440,7 +440,7 @@ class AppMenu(menu.Menu):
 
 
     def listApps(self, recursive=True):
-        """Returns the full AppNAme of all apps under this menu.
+        """Returns the full AppName of all apps under this menu.
 
         The default recursive=True includes all apps under submenus as well.
 
@@ -470,13 +470,12 @@ class AppMenu(menu.Menu):
         and run it if play==True.
         """
         self.current = app
-        # if self.mode != 'app':
-        #pf.GUI.setcurfile(app)
+        if self.mode == 'app':
+            appname = self.fullAppName(app)
+        else:
+            appname = self.fileName(app)
+        pf.GUI.setcurfile(appname)
         if play:
-            if self.mode == 'app':
-                appname = self.fullAppName(app)
-            else:
-                appname = self.fileName(app)
             if pf.debugon(pf.DEBUG.APPS | pf.DEBUG.MENU):
                 print(f"Running application {appname}")
             pf.script.runAny(appname)
@@ -558,7 +557,6 @@ class AppMenu(menu.Menu):
 
         pf.GUI.enableButtons(pf.GUI.actions, ['Stop'], False)
         return tcount
-
 
 
     def reload(self):
@@ -665,15 +663,16 @@ def createAppMenu(mode='app', parent=None, before=None, maxsize=0):
     replaced.
     """
     Mode = mode.capitalize()
-    appmenu = menu.Menu('&'+Mode, parent=parent, before=before)
-    appmenu.mode = mode
+    appm = menu.Menu('&'+Mode, parent=parent, before=before)
+    appm.mode = mode
     if mode == 'app':
         appdirs = [(d.name, d.path) for d in pf.apps._appdirs]
     else:
         appdirs = pf.cfg['scriptdirs']
 
     history = AppMenu('History', files=pf.cfg[f'gui/{mode}history'],
-                      max=pf.cfg['gui/history_max'], mode=mode, parent=appmenu)
+                      max=pf.cfg['gui/history_max'], mode=mode,
+                      autoplay=pf.cfg['autoplay'], parent=appm)
 
     # Fill in missing default locations : this enables the user
     # to keep the pyFormex installed examples in his config
@@ -682,28 +681,28 @@ def createAppMenu(mode='app', parent=None, before=None, maxsize=0):
     for name, path in appdirs:
         if pf.debugon(pf.DEBUG.APPS | pf.DEBUG.MENU):
             print("Loading menu %s from %s" % (name, path))
-        _m = AppMenu(name, path, mode=mode, autoplay=True, parent=appmenu,
-                     maxsize=pf.cfg['gui/scripts_max'])
+        _m = AppMenu(name, path, mode=mode, autoplay=pf.cfg['autoplay'],
+                     parent=appm, maxsize=pf.cfg['gui/scripts_max'])
         _m.split(pf.cfg['gui/scripts_max'])
 
     setattr(pf.GUI, f"{mode}history", history)
 
-    appmenu.insertItems([
+    appm.insertItems([
         ('---', None),
         (f'Show {Mode} Info', pg.showDoc),
         (f'Configure {Mode} Paths', Settings.setDirs, {'data': f'{mode}dirs'}),
         (f'Reload {Mode} Menu', reloadMenu, {'data': mode}),
     ])
     if mode == 'app':
-        appmenu.insertItems([
+        appm.insertItems([
             ('List loaded Apps', pf.script.printLoadedApps),
             ('Unload Current App', unloadCurrentApp),
         ])
     if mode == 'script':
-        appmenu.insertItems([
+        appm.insertItems([
             ('Force Finish Script', pf.script.force_finish),
         ])
-    return appmenu
+    return appm
 
 
 def reloadMenu(mode='app'):

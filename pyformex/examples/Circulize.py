@@ -33,18 +33,13 @@ subdivides it with m parts along each edge. The sector is then
 transformex into a circular sector. The circular sector is finally
 rotationally repeated to create a full circle.
 
-
 .. metadata
   :level: beginner
   :topics: geometry
   :techniques: circulize, rosette
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
 
 
 def do_example(n, m, nc, nr, s=None):
@@ -67,7 +62,6 @@ def run():
     m = 8
     for n in range(3, 9):
         do_example(n, m, n, n)
-
     pf.clear()
 
     # Examples with different n for polygonSector en circulize

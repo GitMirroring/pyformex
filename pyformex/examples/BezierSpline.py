@@ -39,26 +39,12 @@ degrees 1(red), 2(magenta) and 3(blue).
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
-_I = pf._I
-
 # Predefined set of points
-_pts = pf.Coords([
-    [1., 0., 0.],
-    [1., 1., 0.],
-    [0., 1., 0.],
-    [-1., 1., 0.],
-    [-1., 0., 0.],
-    [-1., -1., 0.],
-    [0., -1., 0.],
-    [1., -1., 0.],
-    [1., 0., 0.],
-    ])
-
-# Number of points to actually use
-npts = 5
+_pts = pf.Coords('123344112')
+npts = 5  # actual number of points used
 
 def run():
     global npts  # makes this value persistent
@@ -67,7 +53,9 @@ def run():
     pf.linewidth(2)
 
     # Ask the user how many points he wants to use
-    res = pf.askItems([_I('npts', npts, text='How many points to use (2..%s)' % len(_pts))])
+    res = pf.askItems([
+        _I('npts', npts, text=f"How many points to use (2..{len(_pts)})")
+    ])
     if not res:
         return
 
@@ -95,7 +83,6 @@ def run():
             pf.drawVectors(ipts, 0.2*idir)
         # Translate the points to the right
         pts = pts.trl(0, 2.5)  # [:-1]
-
     pf.zoomAll()
     pf.PF.update(collection)
 

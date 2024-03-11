@@ -39,11 +39,10 @@ the external program calix.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex.fe.eigen import subspace, lanczos, inverse  # noqa: F401
+from pyformex.fe.beam2d import (createBeam, cantilever_frequencies,
+                                IPE100, steel)
 _name = pf.Path(__file__).stem
-
-from pyformex.fe.eigen import *
-from pyformex.fe.beam2d import *
 
 
 def header(s):
@@ -51,7 +50,7 @@ def header(s):
     print('='*10 + s + '='*10)
 
 
-def eigen(K, M, neig, method='subspace'):
+def eigensolver(K, M, neig, method='subspace'):
     """Compute first neig eigensolutions of (K,M)
 
     K: stiffness matrix (n,n)
@@ -92,7 +91,6 @@ def run():
     neig = 4
     maxu = 0.1*lt  # max deflexion
 
-    F = pf.Formex('l:1')
     x = pf.Formex('l:1').scale(lt).toCurve().approx(nel).coords
     u = np.zeros((nel+1, 3))
     d = np.zeros((nel+1, 3))
@@ -100,7 +98,7 @@ def run():
     # Create the stiffness and mass matrix
     K, M = createBeam(lt, nel, addbc=True)
     # Compute the eigenfrequencies and modes
-    f, v = eigen(K, M, neig, method='subspace')
+    f, v = eigensolver(K, M, neig, method='subspace')
 
     # Compute the theoretical eigenfrequencies (for comparison)
     fth = cantilever_frequencies(IPE100.rho, IPE100.A, lt, steel.E, IPE100.I)
@@ -111,26 +109,30 @@ def run():
 
     if separate:
         ncol = int(np.ceil(np.sqrt(neig)))
-        pf.layout(neig,ncol)
+        pf.layout(neig, ncol)
 
     for i in range(neig):
         # split deflections and rotations
-        vi = asarray(v[:, i].reshape(-1, 2))
+        vi = np.asarray(v[:, i].reshape(-1, 2))
         # find maximum deflection ( in absolute value)
-        ind = argmax(abs(vi[:, 0]))
+        ind = np.argmax(abs(vi[:, 0]))
         # scale to make maximum = maxu
         scale = maxu / vi[ind, 0]
-        #print("scale = %s" % scale)
+        # print("scale = %s" % scale)
         vi *= scale
         # store deflections in u
         u[:, 1] = vi[:, 0]
         # compute direction vectors
         d = pf.Coords.concatenate([pf.Coords([1.0, 0.0, 0.0]).rotate(ri)
-                                for ri in vi[:, 1]/pf.DEG])
+                                   for ri in vi[:, 1]/pf.DEG])
         if separate:
             pf.viewport(i)
             pf.clear()
         drawBeam(x, u=0., d=None, color='black')
         drawBeam(x, u, d, color=pf.canvas.settings.colormap[i+1])
+
+
+if __name__ == '__draw__':
+    run()
 
 # End

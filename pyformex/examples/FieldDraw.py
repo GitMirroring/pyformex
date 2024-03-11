@@ -34,29 +34,23 @@ This example demonstrates how to use field variables and how to render them.
   :topics: mesh, postprocess
   :techniques: field, color
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-def run():
 
+def run():
     pf.clear()
     pf.view('front')
     pf.smoothwire()
-    pf.layout(4,2)
-
+    pf.layout(4, 2)
     F = pf.simple.rectangle(4, 3)
     M = F.toMesh()
-    #M.attrib(color=yellow)
-
+    # M.attrib(color=yellow)
     # add some fields
 
     # 1. distance from point 7, defined at nodes
-
     data = pf.at.length(M.coords - M.coords[7])
     M.addField('node', data, 'dist')
-
 
     # 2. convert to field defined at element nodes
     M.convertField('dist', 'elemn', 'distn')
@@ -86,4 +80,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End

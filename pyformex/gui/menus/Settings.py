@@ -189,6 +189,9 @@ def settings():
         _I('appdirs', text='Applicationt Paths',
            tooltip='pyFormex will look for applications in these directories',
            buttons=[('Edit', changeAppDirs)]),
+        _I('autoplay', text='Auto Play',
+           tooltip="If checked, Scripts/Applications are automatically run "
+           "when selected from the menus (including history)"),
         _I('autoglobals', text='Auto Globals',
            tooltip="If checked, global Application variables of any Geometry "
            "type will automatically be copied to the pyFormex global variable "
@@ -206,7 +209,7 @@ def settings():
     cur = pf.cfg['gui/splash']
     if not cur.exists():
         pf.cfg['gui/splash'] = cur = pf.refcfg['gui/splash']
-    splashviewer = pg.ImageView(cur, maxheight=200)
+    splashviewer = pf.widgets.ImageView(cur, maxheight=200)
     bindings_choices = ('any',) + pf.gui.known_bindings
     bindings_current = pf.cfg['gui/bindings'].lower()
     console_options = [
@@ -253,6 +256,9 @@ def settings():
         _I('gui/shrinkbutton', pf.cfg['gui/shrinkbutton']),
         _I('gui/timeoutbutton', pf.cfg['gui/timeoutbutton']),
         _I('gui/timeoutvalue', pf.cfg['gui/timeoutvalue']),
+        _I('gui/exitconfirm', pf.cfg['gui/exitconfirm'],
+           choices=['never', 'smart', 'always']),
+        _I('gui/dooze', pf.cfg['gui/dooze']),
         _I('gui/buttonsattop', pf.cfg['gui/buttonsattop']),
         _I('gui/smart_placement', pf.cfg['gui/showfocus']),
         _I('gui/allow_old_dialog_items', pf.cfg['gui/allow_old_dialog_items']),
@@ -270,8 +276,8 @@ def settings():
         ]),
         _G('_Options', [
             _C('col1', gui_options[:4],),
-            _C('col2', gui_options[4:5], spacer='l'),
-            _C('col2', gui_options[5:], spacer='l'),
+            _C('col2', gui_options[4:7], spacer='l'),
+            _C('col2', gui_options[7:], spacer='l'),
         ]),
     ]
 
@@ -566,7 +572,7 @@ def setRendering():
 
 def addAppdir(path, name=None, dircfg='appdirs'):
     """Add a path to the appdirs"""
-    from pyformex.gui import appMenu
+    from pyformex.gui import appmenu
     if path.is_dir():
         p = path
     else:
@@ -577,7 +583,7 @@ def addAppdir(path, name=None, dircfg='appdirs'):
     if name is None:
         name = p.name.capitalize()
     pf.prefcfg[dircfg].append((name, p))
-    appMenu.reloadMenu(mode=dircfg[:-4])
+    appmenu.reloadMenu(mode=dircfg[:-4])
 
 
 def setDirs(dircfg):
@@ -626,8 +632,8 @@ def setDirs(dircfg):
             pf.prefcfg[dircfg] = pf.cfg[dircfg] = [tuple(d) for d in data]
             if pf.debugon(pf.DEBUG.CONFIG):
                 print(f"Set {dircfg} to {pf.prefcfg[dircfg]}")
-            from pyformex.gui import appMenu
-            appMenu.reloadMenu(mode=mode)
+            from pyformex.gui import appmenu
+            appmenu.reloadMenu(mode=mode)
 
     def close():
         _dia.close()

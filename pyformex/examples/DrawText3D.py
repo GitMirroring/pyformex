@@ -35,14 +35,11 @@ the usual pyFormex methods.
   :topics: text
   :techniques: dialog, font, text
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
+from pyformex.opengl.textext import FontTexture
 _name = pf.Path(__file__).stem
 
-
-from pyformex.gui import QtGui
-from pyformex.opengl.textext import FontTexture
 
 def sameLength(text):
     """Make sure all strings hat the same length
@@ -63,8 +60,8 @@ def draw3DText(text, font=None, ftsize=10, color=None, texmode=2, ontop=True):
     nrows = len(text)
     ncols = len(text[0])
     text = ''.join(text)
-    #print(text, ncols, nrows)
-    G = pf.Formex('4:0123').replicm((ncols,nrows))
+    # print(text, ncols, nrows)
+    G = pf.Formex('4:0123').replicm((ncols, nrows))
     if font is None:
         font = 'NotoSansMono-Condensed.3x32.png'
     ft = FontTexture(font, 24)
@@ -79,14 +76,15 @@ def run():
     pf.clear()
     pf.flat()
     fonts = pf.utils.listMonoFonts()
-    center = (pf.canvas.width()//2, pf.canvas.height()//2)
+    # center = (pf.canvas.width()//2, pf.canvas.height()//2)
     res = pf.askItems([
         _I('text', 'pyFormex\nrules\nthe world!', itemtype='text'),
         _I('font', choices=fonts),
-        ])
+    ])
     if res:
         print(res)
         draw3DText(**res)
+
 
 if __name__ == '__draw__':
     run()

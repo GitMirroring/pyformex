@@ -36,11 +36,8 @@ normal.
   :topics: surface
   :techniques: extrude, borderfill, cut
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
 
 
 def cutBorderClose(S, P, N):
@@ -61,14 +58,13 @@ def run():
     SA = pf.draw(S)
 
     p = 0
-    for P, N, L, div in [
-        #
+    for P, N, L, div in (
         # Each line contains a point, a normal, an extrusion length
         # and the number of elements along this length
         ((0.6, 0., 0.), (1., 0., 0.), 2.5, 5),
         ((-0.6, 0.6, 0.), (-1., 1., 0.), 4., (16, 1.0, 1.0)),
         ((-0.6, -0.6, 0.), (-1., -1., 0.), 3., 2),
-        ]:
+    ):
         B, S = cutBorderClose(S, P, N)
         pf.draw(B)
         p += 1

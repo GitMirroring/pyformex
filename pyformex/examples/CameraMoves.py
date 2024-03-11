@@ -45,14 +45,10 @@ doesn't.
   :topics: camera
   :techniques: color, bump
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-from pyformex.gui.guicore import *
-from functools import partial
-from pyformex.examples.Baumkuchen import Baumkuchen
+from pyformex.examples.Baumkuchen import Baumkuchen  # noqa: E402
 
 def do_step(func, nsteps, inc):
     for i in range(nsteps):
@@ -64,7 +60,7 @@ def do_2step(func, nsteps, inc):
     do_step(func, nsteps, inc)
     do_step(func, nsteps, -inc)
 
-def do_4step(func, nsteps, args, kargs):
+def do_4step(func, nsteps, inc):
     do_step(func, nsteps, inc)
     do_step(func, 2*nsteps, -inc)
     do_step(func, nsteps, inc)
@@ -87,22 +83,24 @@ def run():
         method = pf.ask("Pan method?", options, default=options[default])
         default += 1
         if method == 'Digital':
-            printc("Digital: move the camera image over the viewport", color='darkgreen')
-            func = panLeft
+            pf.printc("Digital: move the camera image over the viewport",
+                      color='darkgreen')
+            func = pf.panLeft
             inc = 1 / nsteps
         elif method == 'Truck':
-            printc("Truck: move the camera along the x-axis", color='darkcyan')
+            pf.printc("Truck: move the camera along the x-axis",
+                      color='darkcyan')
             func = cam.truck
             inc = B.sizes()[0] / nsteps
         elif method == 'Pan':
-            printc("Pan: rotate the camera around its vertical axis", color='darkmagenta')
+            pf.printc("Pan: rotate the camera around its vertical axis",
+                      color='darkmagenta')
             func = cam.pan
             inc = 30. / nsteps
         else:
             break
         do_2step(func, nsteps, inc)
         pf.script.breakpt("CameraMoves breakpoint")
-
 
 
 if __name__ == '__draw__':

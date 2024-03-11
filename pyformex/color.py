@@ -47,7 +47,7 @@ RGB values in 0..1 range and luminance.
        darkgrey = (0.4, 0.4, 0.4) -> 0.133 (0.432)
             red = (1.0, 0.0, 0.0) -> 0.213 (0.532)
           green = (0.0, 1.0, 0.0) -> 0.715 (0.877)
-           blue = (0.2, 0.5, 1.0) -> 0.232 (0.553)
+           blue = (0.1, 0.1, 0.8) -> 0.232 (0.553)
            cyan = (0.0, 1.0, 1.0) -> 0.787 (0.911)
         magenta = (1.0, 0.0, 1.0) -> 0.285 (0.603)
          yellow = (1.0, 1.0, 0.0) -> 0.928 (0.971)
@@ -533,7 +533,7 @@ PF_COLORS = {
     'darkgrey'       : Color.grey(0.4),       # noqa: E203
     'red'            : Color(1.0, 0.0, 0.0),  # noqa: E203
     'green'          : Color(0.0, 1.0, 0.0),  # noqa: E203
-    'blue'           : Color(0.2, 0.5, 1.0),  # noqa: E203
+    'blue'           : Color(0.1, 0.1, 0.8),  # noqa: E203
     'cyan'           : Color(0.0, 1.0, 1.0),  # noqa: E203
     'magenta'        : Color(1.0, 0.0, 1.0),  # noqa: E203
     'yellow'         : Color(1.0, 1.0, 0.0),  # noqa: E203

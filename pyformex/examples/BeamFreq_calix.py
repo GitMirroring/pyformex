@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """BeamFreq_calix
 
 This example shows the first natural vibration modes of an elastic beam.
@@ -41,16 +40,14 @@ See example BeamFreq for a version that does not require calix.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
-
-from pyformex import curve
 
 def check_calix(version='>= 1.5-a8'):
     """Check that we have the required calix version"""
     ok = pf.External.check('calix', version)
     if not ok:
-        showText("""..
+        pf.showText("""..
 
 Error
 -----
@@ -70,6 +67,7 @@ Calix is a free program and you can install it as follows:
 """ % (version, version))
     return ok
 
+
 n = 16
 nshow = 4
 bcons = ['cantilever', 'simply supported']
@@ -87,7 +85,7 @@ def geometry():
         _I('bcon', bcon, text='beam boundary conditions', choices=bcons),
         _I('keep', keep, text='keep data and result files'),
         _I('verbose', verbose, text='show intermediate information'),
-        ])
+    ])
     if not res:
         return
 
@@ -115,12 +113,12 @@ endtext
     s += " %s %s %s %s\n" % (nnod+1, nel, nmat, iout)
     # nodes
     for i, x in enumerate(M.coords):
-        s += "%5d%10.3e%10.3e%10.3e\n" %  ((i+1,)+tuple(x))
+        s += "%5d%10.3e%10.3e%10.3e\n" % ((i+1,)+tuple(x))
     # orientation node
-    s += "%5d%10.3e%10.3e%10.3e\n\n" %  (nnod+1, 0.0, 0.0, 1.0)
+    s += "%5d%10.3e%10.3e%10.3e\n\n" % (nnod+1, 0.0, 0.0, 1.0)
 
     # boundary conditions
-    s += "%5s    0    1    1    1    1    0%5s    1\n" %  (2, nnod-2)
+    s += "%5s    0    1    1    1    1    0%5s    1\n" % (2, nnod-2)
     s += "%5s    1    1    1    1    1    1\n" % (nnod+1)
     if bcon == 'cantilever':
         # boundary conditions for cantilever
@@ -161,7 +159,7 @@ stop
 
         if verbose:
             # show calix input data
-            showFile('temp.dta')
+            pf.showFile('temp.dta')
 
         # run calix
         cmd = "calix temp.dta temp.res"
@@ -171,9 +169,9 @@ stop
 
         if verbose:
             # show calix output
-            showText(P.stdout)
-            showFile('temp.res')
-            showFile('test.out')
+            pf.showText(P.stdout, mono=True)
+            pf.showFile('temp.res')
+            pf.showFile('test.out')
 
         # read results from eigenvalue analysis
         with open('test.out', 'r') as fil:
@@ -181,7 +179,6 @@ stop
             eig = np.fromfile(fil, sep=' ', count=4*ndof).reshape(ndof, 4)
             nshow = min(nshow, ndof)
             freq = eig[:nshow, 2]
-            basefreq = freq[0]
             print("Frequencies: %s" % freq)
             print("Multipliers: %s" % (freq/freq[0]))
 
@@ -196,7 +193,7 @@ stop
 def drawDeformed(M, u, r):
     xd = M.coords.copy()
     xd[:, 0] += u
-    c = curve.NaturalSpline(xd)
+    c = pf.curve.NaturalSpline(xd)
     pf.draw(c, color='red')
     pf.draw(c.pointsOn())
 
@@ -234,7 +231,8 @@ def run():
     if M:
         compute()
         pf.layout(nshow, ncols=4)
-        showResults(hscale = 0.5)
+        showResults(hscale=0.5)
+
 
 if __name__ == '__draw__':
     run()

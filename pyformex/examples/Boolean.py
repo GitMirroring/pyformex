@@ -33,12 +33,9 @@ Perform boolean operations on surfaces
   :topics: surface, gts
   :techniques: boolean, intersection
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
-
-_I = pf._I
 
 def drawResults(**res):
     op = res['op'].split()[0]
@@ -51,13 +48,12 @@ def drawResults(**res):
     if op == 'I':
         R = F.intersection(G, verbose=verbose)
     else:
-        R = F.gts_set(G, op, prop=[2,2,1,1], verbose=verbose)
+        R = F.gts_set(G, op, prop=[2, 2, 1, 1], verbose=verbose)
     pf.clear()
     pf.draw(R)
     if op == 'I':
         if pf.ack('Create a surface inside the curve ?'):
             R = R.toMesh()
-            e = R.elems.chained()
             R = pf.Mesh(R.coords, R.elems.chained()[0])
             pf.clear()
             pf.draw(R, color='red', linewidth=3)
@@ -92,24 +88,20 @@ def run():
     G = F.rotate(90., 0).trl(0, 1.).setProp(1)
     pf.PF.update({'F': F, 'G': G})
     pf.draw([F, G])
-    _items =\
-        [_I('op', text='Operation', choices=[
+    dialog = pf.Dialog(items=[
+        _I('op', text='Operation', choices=[
             '- (Difference 1-2)',
             '* (Intersection)',
             '+ (Union)',
             '2- (Difference 2-1)',
             '^ (Symmetric difference)',
             'I (Intersection curve)',
-            ]),
-         _I('verbose', False, text='Verbose'),
-         _I('scale 2', 1.0),
-         _I('rot 2', 90.),
-         _I('trl 2', 1.),
-        ]
-    dialog = pf.Dialog(
-        items=_items,
-        actions=[('Close', close), ('Show', show)],
-        default='Show')
+        ]),
+        _I('verbose', False, text='Verbose'),
+        _I('scale 2', 1.0),
+        _I('rot 2', 90.),
+        _I('trl 2', 1.),
+    ], actions=[('Close', close), ('Show', show)], default='Show')
     dialog.show(timeoutfunc=timeOut)
 
 

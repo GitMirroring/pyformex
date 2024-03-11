@@ -26,7 +26,6 @@
 ##
 """Diamatic dome
 
-
 .. metadata
   :level: beginner
   :topics: structure, domes
@@ -34,11 +33,7 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
-
 
 
 def run():
@@ -67,7 +62,7 @@ def run():
     angle = 360./m
     a = np.sqrt(3.)/2
     D = T.shear(0, 1, 0.5).scale([1, a, 1])
-    #D = T.replic2(n,n,1,a,0,1,0.5,-1)
+    # D = T.replic2(n,n,1,a,0,1,0.5,-1)
     D = D.scale(u).circulize(m)
     D = D.mapd(2, lambda d: np.sqrt(r**2-d**2), [0, 0, 0], [0, 1])
     dome2=D.rosette(m, angle)
@@ -107,8 +102,11 @@ def run():
 
     pf.clear()
     d=1.1*r
-    pf.draw(dome1+dome2.translate([d, 0, 0])+dome3.translate([0, -d, 0])+dome4.translate([d, -d, 0]))
+    pf.draw(dome1 + dome2.translate([d, 0, 0]) +
+            dome3.translate([0, -d, 0]) + dome4.translate([d, -d, 0]))
+
 
 if __name__ == '__draw__':
     run()
+
 # End

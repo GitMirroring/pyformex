@@ -43,19 +43,15 @@ other shape or be projected on a another surface.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
-_name = pf.Path(__file__).stem
-
-
+from pyformex import _I
 from pyformex.gui.widgets import ImageView
-from pyformex.plugins.imagearray import *
-
-resetAll()
+from pyformex.plugins.imagearray import QImage, qimage2glcolor
+_name = pf.Path(__file__).stem
 
 viewer = None
 
 def selectImage(field):
-    fn = askImageFile(field.value())
+    fn = pf.askImageFile(field.value())
     if fn:
         viewer.showImage(fn)
         loadImage(fn)
@@ -66,13 +62,13 @@ def loadImage(fn):
     global image, scaled_image
     image = QImage(fn)
     if image.isNull():
-        warning("Could not load image '%s'" % fn)
+        pf.warning("Could not load image '%s'" % fn)
         return None
 
     w, h = image.width(), image.height()
     print("size = %sx%s" % (w, h))
 
-    dialog = currentDialog()
+    dialog = pf.currentDialog()
     if dialog:
         dialog.updateData({'nx': w, 'ny': h})
 
@@ -84,50 +80,10 @@ def loadImage(fn):
     return w, h
 
 
-def run():
-    global image, scaled_image, viewer
-    pf.flat()
-    pf.lights(False)
-    pf.transparent(False)
-    pf.view('front')
-
-    # default image file
-    filename = pf.cfg['datadir'] / 'butterfly.png'
-    image = None
-    scaled_image = None
-    w, h = 200, 200
-
-    # image viewer widget
-    viewer = ImageView(filename)
-
-    transforms = {
-        'flat': lambda F: F,
-        'cylindrical': lambda F: F.cylindrical(
-            [2, 0, 1], [2., 90./float(nx), 1.]).rollAxes(-1),
-        'spherical': lambda F: F.spherical(
-            scale=[1., 90./float(nx), 2.]).rollAxes(-1),
-        'projected_on_cylinder': lambda F: F.projectOnCylinder(2*R, 1),
-        }
-
-    res = pf.askItems([
-        _I('filename', filename, text='Image file', itemtype='push',
-           func=selectImage),
-        viewer,   # image previewing widget
-        _I('nx', w, text='width'),
-        _I('ny', h, text='height'),
-        _I('transform', itemtype='hradio', choices=list(transforms.keys())),
-        ])
-
-
-    if not res:
-        return
-
-    globals().update(res)
-
+def drawTransformedImage(filename, nx, ny, transform):
     if image is None:
         print("Loading image")
         loadImage(filename)
-
     if image is None:
         return
 
@@ -140,22 +96,23 @@ def run():
     # Create a 2D grid of nx*ny elements
     print("Creating grid")
     R = float(nx)/np.pi
-    L = float(ny)
+    # L = float(ny)
     F = pf.Formex('4:0123').replicm((nx, ny)).centered()
     F = F.translate(2, R)
 
-    # Transform grid and draw
-    def drawTransform(transform):
-        print("Transforming grid")
-        trf = transforms[transform]
-        G = trf(F)
-        pf.clear()
-        print("Drawing Colored grid")
-        pf.draw(G, color=color, colormap=colortable)
-        pf.drawText('Created with pyFormex', (20, 40), size=24)
-
-    drawTransform(transform)
-    pf.zoomAll()
+    # Transform grid
+    if transform == 'cylindrical':
+        F = F.cylindrical([2, 0, 1], [2., 90./float(nx), 1.]).rollAxes(-1)
+    elif transform == 'spherical':
+        F = F.spherical(scale=[1., 90./float(nx), 2.]).rollAxes(-1)
+    elif transform == 'projected_on_cylinder':
+        F = F.projectOnCylinder(2*R, 1)
+    pf.clear()
+    print("Drawing Colored grid")
+    pf.draw(F, color=color, colormap=colortable)
+    # pf.drawText('Created with pyFormex', (20, 40), size=24)
+    pf.view('iso0')
+    # pf.zoomAll()
 
 
     ## pf.layout(2)
@@ -166,6 +123,34 @@ def run():
     ## pf.viewport(1)
     ## drawTransform('spherical')
     ## pf.zoomAll()
+
+
+def run():
+    global image, scaled_image, viewer
+    if viewer:
+        viewer.close()
+    pf.resetAll()
+    pf.flat()
+    pf.lights(False)
+    pf.transparent(False)
+    # default image file
+    filename = pf.cfg['datadir'] / 'butterfly.png'
+    image = None
+    scaled_image = None
+    w, h = 200, 200
+    viewer = ImageView(filename)  # image viewer widget
+    res = pf.askItems(modal=False, items=[
+        _I('filename', filename, text='Image file', itemtype='push',
+           func=selectImage),
+        viewer,   # image previewing widget
+        _I('nx', w, text='width'),
+        _I('ny', h, text='height'),
+        _I('transform', itemtype='hradio', choices=(
+            'flat', 'cylindrical', 'spherical', 'projected_on_cylinder')),
+    ])
+    if res:
+        drawTransformedImage(**res)
+
 
 if __name__ == '__draw__':
     run()

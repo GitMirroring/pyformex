@@ -33,14 +33,9 @@ Clips a mesh with sheared box without using VTK.
   :topics: surface
   :techniques: boolean, partition
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
-
-
-from pyformex.simple import sphere, cuboid
-from pyformex.plugins.gts_itf import gtsset
 
 
 def run():
@@ -48,13 +43,15 @@ def run():
     pf.smooth()
 
     # Create two surfaces
-    S1 = sphere(10).setProp(1)
-    S2 = cuboid(*S1.bbox()).toMesh().scale([0.8, 0.8, 1]).rot(30, 1).rot(20, 0).shear(2, 1, 0.3).toSurface().setProp(6)
-    pf.draw(S1,alpha=1)
+    S1 = pf.simple.sphere(10).setProp(1)
+    S2 = pf.simple.cuboid(*S1.bbox()).toMesh().scale(
+        [0.8, 0.8, 1]).rot(30, 1).rot(20, 0).shear(
+            2, 1, 0.3).toSurface().setProp(6)
+    pf.draw(S1, alpha=1)
     pf.draw(S2)
 
     # Create all the set operations
-    S = S1.gts_set(S2, 'a', prop=[1,1,6,6], verbose=True)
+    S = S1.gts_set(S2, 'a', prop=[1, 1, 6, 6], verbose=True)
 
     # Collect everything in a nice dialog to present
     result = dict(zip(

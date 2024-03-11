@@ -45,7 +45,7 @@ from pyformex.gui import signals
 from pyformex.gui import qtgl
 from pyformex.gui import qtutils
 from pyformex.gui import menu
-from pyformex.gui import appMenu
+from pyformex.gui import appmenu
 from pyformex.gui import toolbar
 from pyformex.gui import viewport
 from pyformex.gui import pyconsole
@@ -459,7 +459,7 @@ class Gui(QtWidgets.QMainWindow):
     def saveConsoleHistory(self):
         """Save the console history"""
         if pf.debugon(pf.DEBUG.GUI):
-            print("Save console history")
+            print(f"Save console history to{pf.cfg['console/histfile']}")
         self.console.editline.savehistory(
             pf.cfg['console/histfile'], pf.cfg['console/histmax'])
 
@@ -559,7 +559,7 @@ class Gui(QtWidgets.QMainWindow):
 
 
     def updateAppdirs(self):
-        appMenu.reloadMenu()
+        appmenu.reloadMenu()
 
 
     def updateToolBars(self):
@@ -918,12 +918,19 @@ class Gui(QtWidgets.QMainWindow):
         # menu for testing. At the end of the file helpMenu.py there is an
         # example (commented out). Or set a gui/dooze value in the config.
         #
-        from pyformex import script
         self.cleanup()
+        # TODO: does this make sense?
         if pf.options.gui:
-            script.force_finish()
-        if exitDialog():
+            pf.script.force_finish()
+
+        res = exitDialog()
+        if res:
             self.drawlock.free()
+            # redirect stdout/stdin back to original
+            # sys.stdout.flush()
+            # sys.stderr.flush()
+            # sys.stdout = sys.__stdout__
+            # sys.stderr = sys.__stderr__
             if pf.debugon(pf.DEBUG.GUI):
                 print("Executing registered exit functions")
             for f in self.on_exit:
@@ -936,12 +943,7 @@ class Gui(QtWidgets.QMainWindow):
             dooze = pf.cfg['gui/dooze']
             if dooze > 0:
                 print(f"Exiting in {dooze} seconds")
-                guiscript.sleep(dooze)
-            # redirect stdout/stdin back to original
-            sys.stdout.flush()
-            sys.stderr.flush()
-            sys.stdout = sys.__stdout__
-            sys.stderr = sys.__stderr__
+                pf.sleep(dooze)
             event.accept()
         else:
             event.ignore()
@@ -1044,14 +1046,16 @@ class Gui(QtWidgets.QMainWindow):
 def exitDialog():
     """Show the exit dialog to the user.
 
+    Returns True if the shutdown can proceed
     """
-    from .draw import askItems, _I
+    from .guicore import askItems, _I
     confirm = pf.cfg['gui/exitconfirm']
-
     if confirm == 'never':
+        # Always shutdown without
         return True
 
     if confirm == 'smart' and (pf.PF.filename is None or pf.PF.hits == 0):
+        # shutdown if no project to save
         return True
 
     print(f"Project variable changes: {pf.PF.hits}")
@@ -1525,9 +1529,9 @@ You should seriously consider to bail out now!!!
     # Script/App menu
     if splash is not None:
         splash.showMessage("Loading script/app menu")
-    pf.GUI.scriptmenu = appMenu.createAppMenu(
+    pf.GUI.scriptmenu = appmenu.createAppMenu(
         parent=pf.GUI.menu, before='help', mode='script')
-    pf.GUI.appmenu = appMenu.createAppMenu(
+    pf.GUI.appmenu = appmenu.createAppMenu(
         parent=pf.GUI.menu, before='help')
 
     # Create databases

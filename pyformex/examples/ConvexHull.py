@@ -42,12 +42,8 @@ to see the 2D hulls matching.
   :topics: geometry
   :techniques: convexhull, random
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-at = pf.at
 
 
 def run():
@@ -55,20 +51,17 @@ def run():
     pf.reset()
     pf.smoothwire()
     pf.transparent()
-
     n = 100
-    X = pf.Coords(at.randomNoise((n, 3)))
+    X = pf.Coords(pf.at.randomNoise((n, 3)))
     pf.draw(X)
-
     try:
         ch = X.convexHull(return_mesh=True)
     except Exception:
         return
-    pf.draw(ch, color='yellow')
 
+    pf.draw(ch, color='yellow')
     ch2 = [X.convexHull(i, return_mesh=True).setProp(1+i) for i in range(3)]
     pf.draw(ch2, linewidth=3)
-
 
 
 if __name__ == '__draw__':

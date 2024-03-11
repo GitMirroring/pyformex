@@ -34,30 +34,35 @@ bars (in red and green) connected by diagonals (blue).
   :topics: structure
   :techniques: color
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-at = pf.at
-from pyformex.plugins import formian
 
 def run():
     pf.clear()
     pf.wireframe()
-    n=10; a=2./3.; d=1./n;
-    e1 = pf.Formex([[[0, 0, d], [2, 0, d]], [[2, 0, d], [1, 1, d]], [[1, 1, d], [0, 0, d]]], prop=1)
-    e2 = pf.Formex([[[0, 0, d], [1, 1-a, 0]], [[2, 0, d], [1, 1-a, 0]], [[1, 1, d], [1, 1-a, 0]]], prop=3)
+    n=10
+    a=2./3.
+    d=1./n
+    e1 = pf.Formex([[[0, 0, d], [2, 0, d]], [[2, 0, d], [1, 1, d]],
+                    [[1, 1, d], [0, 0, d]]], prop=1)
+    e2 = pf.Formex([[[0, 0, d], [1, 1-a, 0]], [[2, 0, d], [1, 1-a, 0]],
+                    [[1, 1, d], [1, 1-a, 0]]], prop=3)
     # top and bottom layers
-    e4 = e1.replic2(n, n, 2, 1, bias=1, taper=-1).bb(1./(2*n), 1./(2*n)/pf.tand(30))
-    e5 = e1.replic2(n-1, n-1, 2, 1, bias=1, taper=-1).translate([1, 1-a, -d]).bb(1./(2*n), 1./(2*n)/pf.tand(30))
+    e4 = e1.replic2(n, n, 2, 1, bias=1, taper=-1).scale(
+        [1./(2*n), 1./(2*n)/pf.tand(30), 1.])
+    e5 = e1.replic2(n-1, n-1, 2, 1, bias=1, taper=-1).translate(
+        [1, 1-a, -d]).scale([1./(2*n), 1./(2*n)/pf.tand(30), 1.])
     # diagonals
-    e6 = e2.replic2(n, n, 2, 1, bias=1, taper=-1).bb(1./(2*n), 1./(2*n)/pf.tand(30))
+    e6 = e2.replic2(n, n, 2, 1, bias=1, taper=-1).scale(
+        [1./(2*n), 1./(2*n)/pf.tand(30), 1.])
     e5.setProp(2)
     # full structure
     out = (e4+e5+e6).translate(2, -d)
     pf.draw(out)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

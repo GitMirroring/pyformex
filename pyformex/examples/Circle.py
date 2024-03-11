@@ -26,7 +26,6 @@
 ##
 """Circle
 
-
 .. metadata
   :level: normal
   :topics: geometry
@@ -34,12 +33,9 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
-
-
-from pyformex.simple import circle
-from pyformex.geomtools import rotationAngle
+circle = pf.simple.circle
 
 def run():
     pf.resetAll()
@@ -73,11 +69,12 @@ def run():
     # vector initially normal to circle defined above
     nuc = np.array([0., 0., 1.])
     # rotation angles and vectors
-    ang, rot = rotationAngle(nuc, D)
+    ang, rot = pf.gt.rotationAngle(nuc, D)
     # diameters varying linearly with the |x| coordinate
     diam = 0.1*h*(2.-abs(C[:, 0]))
     # finally, here are the circles:
-    circles = [circle().scale(d).rotate(a, r).translate(c) for d, r, a, c in zip(diam, rot, ang, C)]
+    circles = [circle().scale(d).rotate(a, r).translate(c)
+               for d, r, a, c in zip(diam, rot, ang, C)]
     F = pf.Formex.concatenate(circles).setProp(3)
     pf.draw(F)
 
@@ -87,7 +84,7 @@ def run():
         _I('Connect circles', True),
         _I('Create Triangles', True),
         _I('Fly Through', True),
-        ])
+    ])
 
     if res:
 
@@ -95,12 +92,16 @@ def run():
             conn = np.arange(0, 180, 15)
 
         if res['Connect circles']:
-            G = pf.Formex.concatenate([pf.connect([c1.select(conn), c2.select(conn)]) for c1, c2 in zip(circles[:-1], circles[1:])])
+            G = pf.Formex.concatenate([
+                pf.connect([c1.select(conn), c2.select(conn)])
+                for c1, c2 in zip(circles[:-1], circles[1:])])
             pf.draw(G)
 
         if res['Create Triangles']:
             conn1 = np.concatenate([conn[1:], conn[:1]])
-            G = pf.Formex.concatenate([pf.connect([c1.select(conn), c2.select(conn), c2.select(conn1)]) for c1, c2 in zip(circles[:-1], circles[1:])])
+            G = pf.Formex.concatenate([
+                pf.connect([c1.select(conn), c2.select(conn), c2.select(conn1)])
+                for c1, c2 in zip(circles[:-1], circles[1:])])
             pf.smooth()
             pf.draw(G)
 
@@ -111,7 +112,6 @@ def run():
             pf.draw(line)
             pf.draw(curve)
             pf.draw(F)
-
 
 
 if __name__ == '__draw__':

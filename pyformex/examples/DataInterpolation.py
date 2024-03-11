@@ -49,7 +49,6 @@ nodal averaging.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
@@ -75,8 +74,9 @@ def run():
     nplex = 4
     pf.clear()
     pf.flatwire()
-    M = pf.Formex('4:0123').replicm((nx, ny)).toMesh().convert('quad%s'%nplex, fuse=True)
-    #draw(M,color=yellow)
+    M = pf.Formex('4:0123').replicm((nx, ny)).toMesh().convert(
+        'quad%s'%nplex, fuse=True)
+    # draw(M,color=yellow)
 
     # Create the Mesh interpolator
     gprule = (3, 1)  # integration rule: minimum (1,1),  maximum (5,5)
@@ -115,6 +115,8 @@ def run():
     pf.drawNumbers(M.coords)
     pf.drawText("Averaged nodal values", (20, 20))
 
+
 if __name__ == '__draw__':
     run()
+
 # End

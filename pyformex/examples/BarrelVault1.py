@@ -26,19 +26,31 @@
 ##
 """Barrel Vault Shell
 
+Like BarrelVault example, but using shell elements
 
 .. metadata
   :level: beginner
   :topics: frame
   :techniques: dialog
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
 
+def create_barrel_shell(m, n, r, a, l, eltype):
+    """Construct a barrel vault with shell elements
+
+    See source below for meaning of parameters
+    """
+    # Grid
+    g = pf.Formex('4:0123').replicm((m, n)).toMesh().convert(eltype)
+    # Create barrel
+    return g.rotate(90, 1).translate(0, r).scale([1., a/n, l/m]).cylindrical()
+
+
 def run():
+    global barrel
     pf.reset()
     pf.smoothwire()
 
@@ -50,22 +62,11 @@ def run():
         _I('l', 30., text='barrel length'),
         _I('eltype', 'quad8', text='element type', itemtype='radio',
            choices=['tri3', 'quad4', 'quad8', 'quad9']),
-        ])
-    print(res)
-    if not res:
-        return
+    ])
+    if res:
+        barrel = create_barrel_shell(**res)
+        pf.draw(barrel, color='red', bkcolor='blue')
 
-    globals().update(res)
-
-    # Grid
-    g = pf.Formex('4:0123').replicm((m, n)).toMesh().convert(eltype)
-
-    # Create barrel
-    barrel = g.rotate(90, 1).translate(0, r).scale([1., a/n, l/m]).cylindrical()
-
-    pf.draw(barrel, color='red', bkcolor='blue')
-
-    pf.PF.update({'Barrel': barrel})
 
 if __name__ == '__draw__':
     run()

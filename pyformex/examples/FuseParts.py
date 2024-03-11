@@ -43,14 +43,16 @@ to fuse a Mesh by parts and adjust the nonfused nodes.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def run():
-    pf.clear()
+    pf.resetAll()
+    pf.smoothwire()
+    pf.lights(True)
     # create 9 elements with a gap
     M = pf.Formex('4:1234').toMesh().scale(0.9)
-    M = pf.Mesh.concatenate([M.trl([i*1., j*1., 0.]) for i in range(3) for j in range(3)], fuse=False)
+    M = pf.Mesh.concatenate([M.trl([i*1., j*1., 0.])
+                             for i in range(3) for j in range(3)], fuse=False)
     M.setProp([1, 2, 3])
     print(M.coords)
     print(M.elems)
@@ -94,10 +96,6 @@ def run():
 
 
 if __name__ == '__draw__':
-    pf.clear()
-    pf.resetAll()
-    pf.smoothwire()
-    pf.lights(True)
     run()
 
 

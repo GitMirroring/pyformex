@@ -34,9 +34,7 @@ operations.
   :topics: drawing
   :techniques: color, rgba, transparency
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
@@ -50,8 +48,8 @@ def run():
     G = F.scale((1.1, 0.6, 0))
     F1 = F.trl(0, 1.2)
     G1 = G.trl(0, 1.2)
-    F.attrib(color = [[(1., 0, 0), (1, 0, 0), (0, 0, 1), (0, 0, 1)]])
-    F1.attrib(color = [[(1., 0, 0, 0), (1, 0, 0, 1), (0, 0, 1, 1), (0, 0, 1, 0)]])
+    F.attrib(color=[[(1., 0, 0), (1, 0, 0), (0, 0, 1), (0, 0, 1)]])
+    F1.attrib(color=[[(1., 0, 0, 0), (1, 0, 0, 1), (0, 0, 1, 1), (0, 0, 1, 0)]])
     FA = pf.draw(F, ontop=True)
     FB = pf.draw(F1, ontop=True)
     pf.draw(G, color='black', alpha=1.0)
@@ -60,7 +58,7 @@ def run():
     print(FA.color)
     print("Colors of the right square:")
     print(FB.color)
-    showInfo("""..
+    pf.showInfo("""..
 
 These two colored squares were drawn with RGBA color mode. The RGB
 components are the same for both squares. The squares hide a black
@@ -76,6 +74,7 @@ range horizontally over the square from fully transparent to opaque.
 To see the effect, click the 'OK' button.
 """, caption='Example info')
     pf.transparent(True)
+
 
 if __name__ == '__draw__':
     run()

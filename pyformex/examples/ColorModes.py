@@ -24,10 +24,10 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""Colored
+"""ColorModes
 
 This example tests all combinations of rendermode and color modes,
-on a triangle and a quad.
+on a triangle and a quad Mesh
 
 .. metadata
   :level: beginner
@@ -36,10 +36,7 @@ on a triangle and a quad.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-from pyformex.opengl.actors import Actor
 
 
 def run():
@@ -64,14 +61,11 @@ def run():
             for mode in Rendermode:
                 pf.clear()
                 pf.renderMode(mode)
-                #### pf.draw(F,color=c) does not work for some modes!!
-                FA = Actor(F, color=c)
-                pf.drawActor(FA)
-                #### TODO: test if this is still the case
+                pf.draw(F, color=c)
                 pf.zoomAll()
                 for light in Lights:
                     pf.lights(light)
-                    print("%s: color %s, mode %s, lights %s" % (i, str(c), mode, light))
+                    print(f"{i}: color={c}, {mode=}, {light=}")
                     i += 1
                     pf.pause()
 

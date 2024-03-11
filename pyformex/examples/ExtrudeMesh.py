@@ -39,24 +39,18 @@ A final extrusion in the z-direction delivers a quadratic volume.
   :topics: mesh
   :techniques: extrude, quadratic
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
-
-
 
 
 def run():
     pf.clear()
 
     nx, ny, nz = 5, 3, 4
-    #nx,ny,nz = 3,2,2
+    # nx,ny,nz = 3,2,2
     degree = 2           # create quadratic extrusions, change to 1 for linear
     serendipity = False
-    show3Dbyborder = False
+    # show3Dbyborder = False
     noise = 0.0          # set nonzero to add some noise to the coordinates
     sleep = 0
     central = nx//2 + ny//2 * nx + nz//2 * ny * nx
@@ -82,18 +76,17 @@ def run():
     print(c.elName())
     pf.draw(c.coords, wait=False)
     pf.draw(c, color='blue')
-    #return
+    # return
 
-    #c1 = c.trl(2,1.)
-    #d = c.connect(c1,degree=2)
-
-    #d = d.convert('hex20')
+    # c1 = c.trl(2,1.)
+    # d = c.connect(c1,degree=2)
+    # d = d.convert('hex20')
     d = c.extrude(nz, 2, degree=degree)  # surface extruded to quadratic volume
     d = d.compact()
     print(d.elName())
     pf.clear()
     pf.draw(d.coords, wait=False)
-    #drawNumbers(d.coords)
+    # drawNumbers(d.coords)
     pf.draw(d, color='yellow', bkcolor='black')
 
     if noise:
@@ -121,6 +114,7 @@ def run():
     pf.clear()
     pf.draw(d.getBorderMesh())
     pf.PF.update({'ExtrudeMesh': d})
+
 
 if __name__ == '__draw__':
     run()

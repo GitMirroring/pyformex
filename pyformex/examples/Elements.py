@@ -35,29 +35,20 @@ implemented element types.
   :techniques: dialog, elements
   :name: Elements
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I, _C
+from pyformex.elements import ElementType
 _name = pf.Path(__file__).stem
 
-
-from pyformex.elements import ElementType
-from pyformex.mesh import Mesh
-from pyformex import utils
 
 eltypes = ElementType.list()
 notype = '-----'
 colors = ['black', 'blue', 'yellow', 'red']
 
-
 def nextEltype(eltype):
     try:
-        ind = eltypes.index(eltype)
-        if ind < len(eltypes)-1:
-            ind += 1
-        else:
-            ind = 0
-    except:
+        ind = eltypes.index(eltype) % len(eltypes)
+    except IndexError:
         ind = 0
     return eltypes[ind]
 
@@ -74,14 +65,14 @@ def showElement(eltype, options):
 
     if ndim == 3:
         pf.view('iso')
-        #smoothwire()
+        # smoothwire()
     else:
         pf.view('front')
-        #smoothwire()
+        # smoothwire()
 
     if options['Reverse']:
         M = M.reverse()
-        msg += f"\nReversed"
+        msg += "\nReversed"
 
     i = 'xyz'.find(options['Mirror'])
     if i >= 0:
@@ -96,16 +87,16 @@ def showElement(eltype, options):
         #         M.coords[..., 2] = 0.0
         #     if ndim < 2:
         #         M.coords[..., 1:] = 0.0
-        msg += f"\nDeformed"
+        msg += "\nDeformed"
 
     if options['Subdivide'] != 'No' and ndim > 0:
         if options['Subdivide'] == 'Uniform':
             ndiv = options['Subdivide_uni']
         else:
             ndiv = options['Subdivide_nonuni']
-            #print(ndiv)
+            # print(ndiv)
         ndiv = (ndiv,) * ndim
-        #draw(M, color='yellow')
+        # draw(M, color='yellow')
         M = M.subdivide(*ndiv, fuse=False)
         msg += f"\nSubdivided {ndiv}"
 
@@ -182,8 +173,8 @@ def run():
     global dialog
     dialog = pf.Dialog(caption=_name, store=_name+'_data', items=[
         _I('Element Type', choices=['All', ]+eltypes, func=change_eltype),
-        _C('',[_I('Reverse', False, itemtype='bool'),]),
-        _C('',[_I('Deform', False, itemtype='bool'),]),
+        _C('', [_I('Reverse', False, itemtype='bool'),]),
+        _C('', [_I('Deform', False, itemtype='bool'),]),
         _I('Mirror', itemtype='radio', choices=['No', 'x', 'y', 'z']),
         _I('Subdivide', choices=['No', 'Uniform', 'Non-uniform']),
         _I('Subdivide_uni', 1, min=1),
@@ -193,7 +184,7 @@ def run():
         _I('Show nodes', True),
         _I('Color setting', itemtype='radio', choices=['direct', 'prop']),
         _I('Show report', False, itemtype='bool'),
-    ], enablers = [
+    ], enablers=[
         ('Subdivide', 'Uniform', 'Subdivide_uni'),
         ('Subdivide', 'Non-uniform', 'Subdivide_nonuni'),
     ], actions=[

@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """ConnectClosest
 
 This example connects each point in a set with the closest other point.
@@ -34,30 +33,25 @@ This example connects each point in a set with the closest other point.
   :topics: formex, mesh
   :techniques: connect, closest, regularGrid, addNoise
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-
-
-
-from pyformex import geomtools
-from pyformex.simple import regularGrid
 
 def run():
     pf.clear()
     # Create a grid of points with
-    X = pf.Coords(regularGrid([0., 0., 0.], [1., 1., 0.], [3, 3, 0]).reshape(-1, 3))
+    X = pf.Coords(pf.simple.regularGrid(
+        [0., 0., 0.], [1., 1., 0.], [3, 3, 0]).reshape(-1, 3))
     X = X.addNoise(rsize=0.05, asize=0.0)
     pf.draw(X)
     pf.drawNumbers(X)
-    ind = geomtools.closest(X)
+    ind = pf.geomtools.closest(X)
     M = pf.formex.connect([X, X[ind]]).toMesh().removeDuplicate()
     # Hint: the pf.formex.connect() function transforms all items in the first
     # argument to Formices. Thus it also works directly with Coords objects.
     pf.draw(M)
     pf.drawNumbers(M, color='red')
+
 
 if __name__ == '__draw__':
     run()

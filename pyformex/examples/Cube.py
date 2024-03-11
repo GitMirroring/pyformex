@@ -40,11 +40,8 @@ face, or a color gradient over the faces.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
-
-# We need to import everything because this module is imported by others
-import pyformex.gui as pg
 
 
 def cube_quad(color):
@@ -68,8 +65,9 @@ def cube_tri(color=None):
     elif color == 'Face':
         color = np.arange(1, 7).repeat(2)
     elif color == 'Full':
-        color = np.array([[4, 5, 7], [7, 6, 4], [7, 3, 2], [2, 6, 7], [7, 5, 1], [1, 3, 7],
-                       [3, 1, 0], [0, 2, 3], [0, 1, 5], [5, 4, 0], [0, 4, 6], [6, 2, 0]])
+        color = np.array([[4, 5, 7], [7, 6, 4], [7, 3, 2], [2, 6, 7], [7, 5, 1],
+                          [1, 3, 7], [3, 1, 0], [0, 2, 3], [0, 1, 5], [5, 4, 0],
+                          [0, 4, 6], [6, 2, 0]])
     cube.attrib(color=color)
     return cube
 

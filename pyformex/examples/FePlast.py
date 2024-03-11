@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """FePlast
 
 This example shows how to create a Finite Element model of a rectangular
@@ -40,23 +39,22 @@ Calculix.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
 
 from pyformex.plugins.fe import FEModel
-from pyformex.plugins.properties import *
-from pyformex.plugins.fe_abq import Step, Output, Result, AbqData
+from pyformex.plugins.properties import PropertyDB, ElemSection, ElemLoad
+from pyformex.plugins.fe_abq import Step, Result, AbqData
 from pyformex.plugins import ccxdat
 from pyformex.plugins import postproc_menu
-from pyformex.mesh import *
 
 
 def run():
     pf.reset()
     pf.clear()
 
-    processor = 'abq'   # set to 'ccx' for calculix
+    # processor = 'abq'   # set to 'ccx' for calculix
 
     # Create a thin rectangular plate.
     # Because it is thin, we use a 2D model (in the xy plane.
@@ -71,47 +69,33 @@ def run():
     r = D/2
     e0 = 0.3
 
-
-    if not 'FePlast_diag' in pf.PF:
-        print("Initializing")
-        pf.PF['FePlast_diag'] = dict(
-            geometry = None,
-            material = None,
-            eltype = None,
-            interpolation = None,
-            format = None,
-            run = False,
-            )
-
-
     # User input
-    res = pf.askItems(caption=_name, store=_name_+'_data', items=[
-        _I('geometry', choices=['Plain rectangle', 'Rectangle with hole'], text='Plate geometry'),
+    res = pf.askItems(caption=_name, store=_name+'_data', items=[
+        _I('geometry', choices=['Plain rectangle', 'Rectangle with hole'],
+           text='Plate geometry'),
         _I('material', choices=['Elastic', 'Plastic'], text='Material model'),
-        _I('eltype', choices=['quad4', 'quad8', 'hex8', 'hex20'], text='Element type'),
-        _I('interpolation', choices=['Linear', 'Quadratic'], text='Degree of interpolation'),
+        _I('eltype', choices=['quad4', 'quad8', 'hex8', 'hex20'],
+           text='Element type'),
+        _I('interpolation', choices=['Linear', 'Quadratic'],
+           text='Degree of interpolation'),
         _I('format', choices=['CalculiX', 'Abaqus'], text='FEA input format'),
         _I('run', False, text='Run simulation'),
-        ])
+    ])
 
     if not res:
         return
 
-    pf.PF['FePlast_diag'] = res
-
-
     # Create geometry
     if res['geometry'] == 'Plain rectangle':
-        plate = rectangle(L2, B2, nl, nb)
+        plate = pf.mesh.rectangle(L2, B2, nl, nb)
     else:
-        plate = rectangleWithHole(L2, B2, r, (nl,e0), nb)
+        plate = pf.mesh.rectangleWithHole(L2, B2, r, (nl,e0), nb)
 
 
     if res['eltype'].startswith('hex'):
         plate = plate.extrude(1, dir=2, length=1.0)
 
     plate = plate.convert(res['eltype'])
-
     pf.draw(plate)
 
     # model is completely shown, keep camera bbox fixed

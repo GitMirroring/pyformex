@@ -34,17 +34,14 @@ It was intended mainly to create an illustration for the manual.
   :topics: illustration
   :techniques: draw
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
 
 
 def drawAxis(len, dir, text):
     """Draw an axis of given length and direction annotated with text."""
     F = pf.Formex('l:1').scale(len).rotate(dir)
-    #T = F[0][1].scale(1.1)
+    # T = F[0][1].scale(1.1)
     pf.draw(F, linewidth=2.0)
     pf.drawText(text, F[0][1]+(2., -0.5, 0.), size=18)
     return F
@@ -71,6 +68,8 @@ def run():
 
     pf.zoomAll()
 
+
 if __name__ == '__draw__':
     run()
+
 # End

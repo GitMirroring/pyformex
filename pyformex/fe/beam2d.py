@@ -27,8 +27,7 @@
 """beam2d: A 2d beam finite element
 
 """
-
-from numpy import *
+import numpy as np
 
 class Beam2d:
 
@@ -36,7 +35,7 @@ class Beam2d:
     def mass(rho,A,l):
         l = float(l)
         l2 = l*l
-        M = array([
+        M = np.array([
             [ 156  , 22*l ,  54  , -13*l  ],
             [  22*l,  4*l2,  13*l,  -3*l2 ],
             [  54  , 13*l , 156  , -22*l  ],
@@ -52,7 +51,7 @@ class Beam2d:
         b3 = 2 * b4
         b2 = 3 * b4 / l
         b1 = 2 * b2 / l
-        K = array([
+        K = np.array([
             [  b1,  b2, -b1,  b2 ],
             [  b2,  b3, -b2,  b4 ],
             [ -b1, -b2,  b1, -b2 ],
@@ -75,22 +74,22 @@ def cantilever_frequencies(rho,A,l,E,I):
 
     These are high precision results from analytical formulas.
     """
-    c = sqrt(E*I/(rho*A)) / (l*l)
-    coeffs = array([
+    c = np.sqrt(E*I/(rho*A)) / (l*l)
+    coeffs = np.array([
         1.875104069,
         4.694091133,
         7.854757438,
         10.99554073,
         14.13716839,
         17.27875953])
-    return c * coeffs**2 / 2 / pi
+    return c * coeffs**2 / 2 / np.pi
 
 
 def assemble(Ke,Me,ne):
     """Assemble beam of ne identical elements Ke,Me"""
     n = 2*(ne+1)
-    K = zeros((n,n))
-    M = zeros((n,n))
+    K = np.zeros((n,n))
+    M = np.zeros((n,n))
     for ie in range(ne):
         i = 2*ie
         K[i:i+4,i:i+4] += Ke

@@ -30,7 +30,6 @@ This example creates and displays a Baumkuchen vault.
 The Baumkuchen structure in created in a parametric function, so it
 can be imported and used in other applications.
 
-
 .. metadata
   :level: beginner
   :topics: structure
@@ -38,10 +37,8 @@ can be imported and used in other applications.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-from pyformex.gui.guicore import *
 
 def Baumkuchen(m, n, k, e1, e2, beam=False, return_intermediate=False):
     """Create a Baumkuchen vault
@@ -80,15 +77,14 @@ def Baumkuchen(m, n, k, e1, e2, beam=False, return_intermediate=False):
     if beam:
         # Create a grid of beam elements
         a1 = pf.Formex('l:2').replicm((m+1, n)) + \
-             pf.Formex('l:1').replicm((m, n+1))
+            pf.Formex('l:1').replicm((m, n+1))
     else:
         # Create a grid of quad elements
         a1 = pf.Formex('4:0123').replicm((m, n))
     # Add a z-bump varying in x-direction
     p = np.array(a1.center())
     p[2] = e1
-    f = lambda x: 1-(x/18)**2/2
-    a2 = a1.bump(2, p, f, 1)
+    a2 = a1.bump(2, p, lambda x: 1-(x/18)**2/2, 1)
     # Add another z-bump varying in y-direction
     p[2] = e2
     a3 = a2.bump(2, p, lambda x: 1-(x/6)**2/2, 0)
@@ -110,6 +106,7 @@ def run():
     pf.draw(a3, view='xz', color='green')
     pf.draw(a4, view='xz', color='blue')
     pf.delay(0)
+
 
 if __name__ == '__draw__':
     run()

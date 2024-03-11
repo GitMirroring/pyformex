@@ -33,12 +33,9 @@ Illustrates the possibilities of the pf.connect function
   :topics: formex, surface
   :techniques: connect, color
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-from pyformex import simple
 
 def main():
     pf.clear()
@@ -55,28 +52,25 @@ def main():
     print([Gi.nelems() for Gi in G])
 
     def annot(char):
-        [pf.drawText("%s%s"%(char, i), G[i][0, 0]+[-0.5, 0., 0.]) for i, Gi in enumerate(G)]
+        [pf.drawText(f"{char}{i}", G[i][0, 0]+[-0.5, 0., 0.])
+         for i, Gi in enumerate(G)]
 
     # Apply a general mapping function : x,y,x -> [ newx, newy, newz ]
-    G = [Gi.map(lambda x, y, z:[x, y+0.01*float(i+1)**1.5*x**2, z]) for i, Gi in enumerate(G)]
+    G = [Gi.map(lambda x, y, z:[x, y+0.01*float(i+1)**1.5*x**2, z])
+         for i, Gi in enumerate(G)]
     pf.clear()
     pf.draw(G)
     annot('G')
-
     pf.setDrawOptions({'bbox': 'last'})
-
     # Connect G0 with G1
     H1 = pf.connect([G[0], G[1]])
     pf.draw(H1, color='blue')
-
     # Connect G1 with G2 with a 2-element bias
     H2 = pf.connect([G[1], G[2]], bias=[0, 2])
     pf.draw(H2, color='green')
-
     # Connect G3 with G4 with a 1-element bias plus loop
     H2 = pf.connect([G[3], G[4]], bias=[1, 0], loop=True)
     pf.draw(H2, color='red')
-
     # Create a triangular grid of bars
     pf.clear()
     pf.draw(G)
@@ -84,25 +78,20 @@ def main():
     # Connect Gi[j] with Gi[j+1] to create horizontals
     K1 = [pf.connect([i, i], bias=[0, 1]) for i in G]
     pf.draw(K1, color='blue')
-
     # Connect Gi[j] with Gi+1[j] to create verticals
     K2 = [pf.connect([i, j]) for i, j in zip(G[:-1], G[1:])]
     pf.draw(K2, color='red')
-
     # Connect Gi[j+1] with Gi+1[j] to create diagonals
     K3 = [pf.connect([i, j], bias=[1, 0]) for i, j in zip(G[:-1], G[1:])]
     pf.draw(K3, color='green')
-
     # Create triangles
     pf.clear()
     pf.draw(G)
     annot('G')
-
     L1 = [pf.connect([i, i, j], bias=[0, 1, 0]) for i, j in zip(G[:-1], G[1:])]
     pf.draw(L1, color='red')
     L2 = [pf.connect([i, j, j], bias=[1, 0, 1]) for i, j in zip(G[:-1], G[1:])]
     pf.draw(L2, color='green')
-
     # Connecting multiplex Formices using bias
     pf.clear()
     annot('K')
@@ -111,7 +100,6 @@ def main():
     pf.draw(L1, color='red')
     L2 = [pf.connect([i, j, j], bias=[1, 0, 1]) for i, j in zip(K1[:-1], K1[1:])]
     pf.draw(L2, color='green')
-
     # Connecting multiplex Formices using nodid
     pf.clear()
     pf.draw(K1)
@@ -120,31 +108,30 @@ def main():
     pf.draw(L1, color='red')
     L2 = [pf.connect([i, j, j], nodid=[1, 0, 1]) for i, j in zip(K1[:-1], K1[1:])]
     pf.draw(L2, color='green')
-
     # Add the missing end triangles
-    L3 = [pf.connect([i, i, j], nodid=[0, 1, 1], bias=[i.nelems()-1, i.nelems()-1, j.nelems()-1])  for i, j in zip(K1[:-1], K1[1:])]
+    L3 = [pf.connect([i, i, j], nodid=[0, 1, 1],
+                     bias=[i.nelems()-1, i.nelems()-1, j.nelems()-1])
+          for i, j in zip(K1[:-1], K1[1:])]
     pf.draw(L3, color='magenta')
-
     # Collect all triangles in a single Formex
-    L = (pf.Formex.concatenate(L1)+pf.Formex.concatenate(L3)).setProp(1) + pf.Formex.concatenate(L2).setProp(2)
+    L = ((pf.Formex.concatenate(L1) + pf.Formex.concatenate(L3)).setProp(1) +
+         pf.Formex.concatenate(L2).setProp(2))
     pf.clear()
     pf.draw(L)
-
     # Convert to a Mesh
-    print("nelems = %s, nplex = %s, coords = %s" % (L.nelems(), L.nplex(), L.coords.shape))
+    print(f"{L.nelems()=}, {L.nplex()=}, {L.coords.shape=}")
     M = L.toMesh()
-    print("nelems = %s, nplex = %s, coords = %s" % (M.nelems(), M.nplex(), M.coords.shape))
+    print(f"{M.nelems()=}, {M.nplex()=}, {M.coords.shape=}")
     pf.clear()
     pf.draw(M, color='yellow', mode='flatwire')
     pf.drawNumbers(M)
     pf.draw(M.getBorderMesh(), color='black', linewidth=6)
-
     # Convert to a surface
     S = pf.TriSurface(M)
-    print("nelems = %s, nplex = %s, coords = %s" % (S.nelems(), S.nplex(), S.coords.shape))
+    print(f"{S.nelems()=}, {S.nplex()=}, {S.coords.shape=}")
     pf.clear()
     pf.draw(S)
-    print("Total surface area: %s" % S.area())
+    print(f"Total surface area: {S.area()}")
     pf.PF.update({'surface-1': S})
     pf.setDrawOptions({'bbox': 'auto'})
 

@@ -96,6 +96,7 @@ sourcedirs = ['gui', 'menus', 'plugins', 'apps', 'scripts', 'examples', 'lib', '
 # searchdirs are the paths outside pyformex also searched with --search option
 searchdirs = []
 
+autoplay = True    # start script/app when selected from menu
 aggregate = True   # import guicore language into pf
 autoglobals = True
 showapploaderrors = False

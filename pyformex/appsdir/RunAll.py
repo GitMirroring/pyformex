@@ -115,7 +115,7 @@ def run():
 
 
 if __name__ == "__draw__":
-
-    pf.warning("This can only be run as an App, not as a Script!")
+    run()
+    #pf.warning("This can only be run as an App, not as a Script!")
 
 # End
