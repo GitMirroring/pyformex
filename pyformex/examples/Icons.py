@@ -35,6 +35,11 @@ This application was used to create some of the toolbar icons for pyFormex
   :topics: geometry
   :techniques: image, icon
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 from pyformex.gui.image import saveIcon
 from pyformex.simple import rectangle

@@ -34,8 +34,12 @@ the pyFormex zip format (PZF).
   :topics: save
   :techniques: PzfFile, field
 """
-
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
 from pyformex.simple import cylinder
 from pyformex.mesh import rectangleWithHole
 from pyformex.examples.Spirals import createSpiral

@@ -34,6 +34,11 @@ creation of colored value plots on surfaces.
   :topics: mesh, illustration, surface
   :techniques: color, random, image, movie, extrude
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 from pyformex.gui import image
 from pyformex.plugins import surface_menu

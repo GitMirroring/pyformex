@@ -32,6 +32,11 @@
   :topics: geometry
   :techniques: color, dialog, transform, function
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 def addFlares(F, dir=[0, 2]):

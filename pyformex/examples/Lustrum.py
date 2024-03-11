@@ -45,6 +45,11 @@ but we are working on an equivalent using the 'fontforge' library.
   :topics: curve, drawing, illustration
   :techniques: color, persistence, lima, import
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 

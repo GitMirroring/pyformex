@@ -37,8 +37,12 @@ degrees 1(red), 2(magenta) and 3(blue).
   :topics: geometry, curve
   :techniques: spline, dialog
 """
-
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
 pg = pf.gui.guicore
 _I = pg._I
 

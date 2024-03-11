@@ -33,6 +33,11 @@ Shows an analog clock running for a short time
   :topics: 
   :techniques: timer
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 from pyformex import simple
 from datetime import datetime

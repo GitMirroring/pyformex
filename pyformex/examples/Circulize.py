@@ -39,6 +39,11 @@ rotationally repeated to create a full circle.
   :topics: geometry
   :techniques: circulize, rosette
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 

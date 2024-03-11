@@ -39,6 +39,11 @@ A final extrusion in the z-direction delivers a quadratic volume.
   :topics: mesh
   :techniques: extrude, quadratic
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 

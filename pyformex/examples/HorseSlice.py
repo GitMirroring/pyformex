@@ -41,6 +41,11 @@ The 'remove surface' option removes the surface, leaving only the curves.
   :topics: geometry, surface, mesh
   :techniques: intersection, dialog
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 def run():

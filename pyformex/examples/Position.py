@@ -34,6 +34,11 @@ three points X of object B.
   :topics: geometry
   :techniques: position
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 def drawObjectWithName(obj, name):
     """Draw an object and show its name at the center"""

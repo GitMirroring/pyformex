@@ -34,6 +34,11 @@ This example demonstrates how to use field variables and how to render them.
   :topics: mesh, postprocess
   :techniques: field, color
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 def run():
 

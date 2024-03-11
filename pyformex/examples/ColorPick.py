@@ -34,10 +34,14 @@ and retrieve its name and value. Currently it only
   :topics: color
   :techniques: color, colormap, pick
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 import math
 
-import pyformex as pf
 from pyformex.globalformat import *
 
 twosquares = "\u2B1B" * 2 + ' '

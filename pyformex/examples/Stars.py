@@ -37,9 +37,13 @@ RGB colors.
   :topics: geometry
   :techniques: color, random
 """
-
-
 import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
+
 nstars = 200  # number of stars
 minpoints = 5  # minimum number of points in the stars
 maxpoints = 15  # maximum number of points in the stars

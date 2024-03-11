@@ -33,8 +33,12 @@ Example showing the use of the 'colorscale' plugin.
   :topics: FEA
   :techniques: dialog, color
 """
-
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
 from pyformex.gui.colorscale import ColorScale, Palette
 from pyformex.opengl.decors import ColorLegend
 

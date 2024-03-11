@@ -50,6 +50,11 @@ During the second half, all texts remain on the canvas.
   :topics: text
   :techniques: color, random, animation
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 

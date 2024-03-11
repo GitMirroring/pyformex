@@ -33,6 +33,11 @@ Create some objects and align them.
   :topics: drawing
   :techniques: align, attrib, Formex
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 def run():
     X = pf.Formex('4:0123')

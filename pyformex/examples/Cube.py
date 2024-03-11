@@ -38,10 +38,13 @@ face, or a color gradient over the faces.
   :topics: geometry, surface
   :techniques: color, elements, reverse
 """
-
-# We need to import everything because this module is imported by others
 import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
+# We need to import everything because this module is imported by others
 import pyformex.gui as pg
 
 

@@ -39,8 +39,12 @@ Illustrates some special techniques on Nurbs Curves:
   :techniques: nurbs
   :name: NurbsOperations
 """
-
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
 pf = pf.gui.guicore
 
 from pyformex.plugins.nurbs_menu import _options

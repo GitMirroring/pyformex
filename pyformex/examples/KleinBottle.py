@@ -40,9 +40,12 @@ mathematical formulas.
   :topics: geometry, surface, mesh
   :techniques: dialog, bkcolor, transparency
 """
-
 import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
 from pyformex.elements import Quad4
 
 # TODO: we should add a fuse parameter and make fuse=True the default

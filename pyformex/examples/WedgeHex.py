@@ -42,7 +42,11 @@ of Wedge6 (magenta) and Hex8 (cyan) type.
   :topics: mesh
   :techniques: revolve, degenerate
 """
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 pg = pf.gui.guicore
 
 

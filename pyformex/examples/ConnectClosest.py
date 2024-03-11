@@ -34,6 +34,11 @@ This example connects each point in a set with the closest other point.
   :topics: formex, mesh
   :techniques: connect, closest, regularGrid, addNoise
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 

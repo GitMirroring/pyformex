@@ -39,10 +39,14 @@ See also: examples.Contour
   :topics: curve, font
   :techniques: bezier, borderfill
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 import sys
 
-import pyformex as pf
 
 pf.utils.Module.require('fontforge')
 import fontforge

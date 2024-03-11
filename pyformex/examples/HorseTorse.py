@@ -33,6 +33,11 @@ Torsing a horse is like horsing a torse.
   :topics: geometry, surface
   :techniques: animation, color
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 

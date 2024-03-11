@@ -38,6 +38,11 @@ Finally, the lines are subdivided in smaller segments.
   :topics: geometry
   :techniques: color, interpolate, subdivide
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 

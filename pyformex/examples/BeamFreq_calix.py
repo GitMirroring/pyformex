@@ -39,6 +39,11 @@ See example BeamFreq for a version that does not require calix.
   :topics: FEA, curve, drawing
   :techniques: external, viewport
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 from pyformex import curve
 

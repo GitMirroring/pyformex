@@ -32,6 +32,11 @@
   :topics: geometry
   :techniques: connect, dialog
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 def cone(r0, r1, h, t=360., nr=1, nt=24, diag=None):

@@ -33,8 +33,12 @@ Example demonstrating the components of input dialogs.
   :topics: 
   :techniques: dialog
 """
-
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
 import pyformex.gui as pg
 _I = pf.gui._I
 _G = pf.gui._G

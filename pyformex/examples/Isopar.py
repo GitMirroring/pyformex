@@ -48,6 +48,11 @@ After the pause, the original structure is removed, and transparency is set off.
   :techniques: dialog, color, isopar, undraw
   :name: Isopar
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 from pyformex import elements
 from pyformex.plugins import isopar

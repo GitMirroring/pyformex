@@ -150,7 +150,7 @@ def convert_examples():
         print(f"Converting {filename}")
         outfilename = filename.without_suffix + '_converted.py'
         if convert_meta(filename, outfilename):
-            ans = pg.ask(f"{filename.name}\n\nOverwrite old source with the converted?",
+            ans = pf.ask(f"{filename.name}\n\nOverwrite old source with the converted?",
                          ["Yes", "No", "Delete", "Cancel"])
             if ans == 'Cancel':
                 break
@@ -169,6 +169,7 @@ def convert_examples():
 default_imports = """\
 import numpy as np
 import pyformex as pf
+pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 """
@@ -206,9 +207,9 @@ def sanitize_examples():
     for filename in files:
         outfilename = sanitize_example(filename)
         if ans != 'All':
-            ans = pg.ask(f"{filename.name}\n\n"
+            ans = pf.ask(f"{filename.name}\n\n"
                          "Overwrite old source with the converted?",
-                     ["Yes", "No", "Delete", "Cancel"])
+                     ["Yes", "No", "Delete", "Cancel", "All"])
         if ans == 'Cancel':
             break
         elif ans in ('Yes', 'All'):

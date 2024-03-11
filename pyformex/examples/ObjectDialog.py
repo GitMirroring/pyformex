@@ -37,9 +37,13 @@ objects. Attributes that can be changed include color, opacity, visibility,
   :topics: export
   :techniques: webgl
 """
-
-
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
+
 pg = pf.gui.guicore
 
 from pyformex.opengl.objectdialog import objectDialog

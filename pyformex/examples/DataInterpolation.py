@@ -47,6 +47,11 @@ nodal averaging.
   :topics: mesh, postprocess
   :techniques: calpy, color
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 # First, we need to import calpy. If you do not have calpy,

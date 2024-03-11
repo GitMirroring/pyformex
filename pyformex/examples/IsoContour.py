@@ -33,6 +33,11 @@ This example illustrates how to create isocontours through pixel data.
   :topics: image, curve
   :techniques: isoline
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 from pyformex.plugins.isosurface import isoline

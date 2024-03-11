@@ -44,6 +44,11 @@ Example showing the use of the PolyLine concatenate method.
   :topics: geometry, curve
   :techniques: polyline, concatenate
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 def run():
     pg.resetAll()

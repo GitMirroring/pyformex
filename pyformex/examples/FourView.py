@@ -39,6 +39,11 @@ the scene first and then set/lock the layout.
   :topics: surface
   :techniques: viewport, frontview, camera
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 def fourview():
     pg.layout(4)

@@ -35,11 +35,15 @@ of a plane cross section along thay curve.
   :techniques: sweep, spiral
   :name: SpiralSweep
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 import re
 import random
-import pyformex as pf
 pg = pf.gui.guicore
 _I = pg._I
 _G = pg._G

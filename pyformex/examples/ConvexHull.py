@@ -42,6 +42,11 @@ to see the 2D hulls matching.
   :topics: geometry
   :techniques: convexhull, random
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 at = pf.at
 

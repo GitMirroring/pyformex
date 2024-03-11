@@ -34,7 +34,11 @@ This example shows how to find out if points are inside a closed surface.
   :topics: surface, vtk
   :techniques: inside, timer, multitask
 """
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 filename = pf.cfg['datadir'] / 'horse.off'

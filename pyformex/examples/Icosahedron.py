@@ -42,6 +42,11 @@ is shown.
   :topics: Mesh, Geometry, Sphere
   :techniques: subdivide, projection, animation
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 def run():
     pg.smooth()

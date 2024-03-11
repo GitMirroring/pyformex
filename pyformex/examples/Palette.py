@@ -34,6 +34,11 @@ of (ncolors+1) x (ncolors-1) squares.
   :topics: color
   :techniques: palette, align
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 

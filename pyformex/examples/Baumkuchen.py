@@ -36,8 +36,12 @@ can be imported and used in other applications.
   :topics: structure
   :techniques: color, bump
 """
-
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
 from pyformex.gui.guicore import *
 
 def Baumkuchen(m, n, k, e1, e2, beam=False, return_intermediate=False):

@@ -36,6 +36,11 @@ and the use of seeds in generating Meshes.
   :topics: geometry, mesh
   :techniques: rectangular, seed, layout
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 from pyformex.mesh import rectangle
 from pyformex.gui.menus.Viewport import clearAll

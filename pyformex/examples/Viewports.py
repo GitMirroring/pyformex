@@ -33,6 +33,11 @@ Demonstrate multiple viewports.
   :topics: surface
   :techniques: viewport, color
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 def atExit():
     print("EXITING")

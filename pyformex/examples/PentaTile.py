@@ -33,6 +33,11 @@ This example shows the tiling of a plane with different kind of pentagons.
   :topics: geometry
   :techniques: formex
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 #from pyformex.gui import guicore as pg
 from pyformex.gui.guicore import *

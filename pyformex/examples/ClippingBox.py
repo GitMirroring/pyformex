@@ -33,6 +33,11 @@ Clips a mesh with sheared box without using VTK.
   :topics: surface
   :techniques: boolean, partition
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 from pyformex.simple import sphere, cuboid

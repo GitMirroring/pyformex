@@ -35,8 +35,12 @@ voxelization of a closed surface.
   :techniques: voxelize, image
   :name: Voxelize
 """
-
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
 from pyformex.plugins.imagearray import saveGreyImage, array2image
 
 filename = pf.cfg['datadir'] / 'horse.off'

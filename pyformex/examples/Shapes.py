@@ -42,7 +42,11 @@ It would be nice a nice exercise to add a GUI to create and position the shapes.
   :topics: illustration
   :techniques: animation
 """
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 

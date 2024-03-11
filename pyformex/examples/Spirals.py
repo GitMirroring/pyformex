@@ -36,9 +36,12 @@ See also the Sweep example for a more sophisticated application of spirals.
   :topics: geometry, curve
   :techniques: transform, spiral
 """
-
 import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
 
 def createLine(nseg, turns):
     """Create a line along x-as with nseg segments and length nturns*360"""

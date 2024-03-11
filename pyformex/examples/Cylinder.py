@@ -34,6 +34,11 @@ to create a parametric cylindrical surface.
   :topics: geometry, surface, cylinder
   :techniques: import
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 from pyformex import simple
 

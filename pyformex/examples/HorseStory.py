@@ -34,6 +34,11 @@ loads the surface plugin and cuts the horse in a number of surfaces.
   :topics: surface
   :techniques: animation, colors
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 def run():
     global y

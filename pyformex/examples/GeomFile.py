@@ -33,6 +33,11 @@ Test the GeomFile export and import
   :topics: geometry
   :techniques: color, geomfile
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 from pyformex.examples.Cube import cube_quad
 

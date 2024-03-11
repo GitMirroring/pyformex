@@ -33,6 +33,11 @@ Examples of PolyLine approximation of curves and coarsening of PolyLines.
   :topics: geometry, curve
   :techniques: widgets, persistence, import, polyline, coarsening
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 def drawCurve(dset, closed, nseg, chordal, method, coarsen, tol, maxlen, refine, numbers):

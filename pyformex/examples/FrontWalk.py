@@ -33,6 +33,11 @@ Show applications of the front walk method of a Mesh.
   :topics: mesh
   :techniques: frontwalk
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 def gradColor(n):

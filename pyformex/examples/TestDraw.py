@@ -33,9 +33,13 @@ Example for testing the low level drawing functions
   :topics: geometry, mesh, drawing
   :techniques: widgets, dialog, random, color
 """
-
-
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
+
 from pyformex.gui import guicore as pg
 _I = pg._I
 from numpy.random import rand

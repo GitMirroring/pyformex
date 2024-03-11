@@ -43,6 +43,11 @@ noise to be added, and the number of smoothing iterations
   :topics: geometry, mesh
   :techniques: dialog, smooth, noise, convert, extrude
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 def createMesh(eltype, n):

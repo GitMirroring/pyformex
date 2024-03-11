@@ -74,7 +74,11 @@ Currently there can only be one texture in a scene.
   :topics: color
   :techniques: texture, image
 """
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 from pyformex.plugins.imagearray import image2array

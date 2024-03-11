@@ -35,8 +35,12 @@ approximating a given point set.
   :techniques: nurbs, connect, border, frenet
   :name: NurbsInterpolation
 """
-
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
 from pyformex.plugins import nurbs
 
 point_set = {

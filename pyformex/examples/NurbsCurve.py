@@ -34,8 +34,12 @@ plugin.
   :topics: geometry, curve
   :techniques: nurbs, connect, border, frenet
 """
-
+import numpy as np
 import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
+
 pg = pf.gui.guicore
 _I = pg._I
 from pyformex.plugins import nurbs

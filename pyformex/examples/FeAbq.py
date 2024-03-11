@@ -32,10 +32,13 @@
   :topics: FEA
   :techniques: persistence, dialog, color
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 # THESE ARE NEEDED if we use pf/pg during the loading phase (init code)
-import pyformex as pf
-import pyformex.gui.guicore as pg
 
 from pyformex.plugins.fe import FEModel
 from pyformex.plugins.properties import PropertyDB, ElemSection, Eset

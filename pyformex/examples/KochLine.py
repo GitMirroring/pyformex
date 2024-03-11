@@ -42,6 +42,11 @@ The actual draw method is choosen randomly. Execute again to see another one.
   :topics: illustration
   :techniques: color, lime
 """
+import numpy as np
+import pyformex as pf
+pg = pf
+from pyformex import _I, _G, _C, _T
+_name = pf.Path(__file__).stem
 
 
 
