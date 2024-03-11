@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -45,7 +44,7 @@ def run():
 
     pf.warning("This is a warning. A warning draws attention of the user on special conditions.")
 
-    pg.showInfo("""..
+    pf.showInfo("""..
 
 A text in ReST
 ==============
@@ -56,16 +55,16 @@ A text in ReST
 
 """)
 
-    pg.showInfo("""
+    pf.showInfo("""
 <h1>A text in html.</h1>
-Indeed, pg.showInfo can display plain text, ReST, markdown and html.<br/>
+Indeed, pf.showInfo can display plain text, ReST, markdown and html.<br/>
 This should therefore start on a new line.
 """)
 
-    pg.ask("Answer this question with yes or no", ['Yes', 'No'])
+    pf.ask("Answer this question with yes or no", ['Yes', 'No'])
 
 
-    pg.selectItems(["a", "ccc", "bb", "dddd"], sort=True)
+    pf.selectItems(["a", "ccc", "bb", "dddd"], sort=True)
 
 if __name__ == '__draw__':
     run()

@@ -40,7 +40,6 @@ cuboid (yellow).
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -48,26 +47,26 @@ _name = pf.Path(__file__).stem
 
 
 def run():
-    pg.clear()
+    pf.clear()
 
-    pg.smoothwire()
-    pg.view('iso')
-    pg.delay(1)
+    pf.smoothwire()
+    pf.view('iso')
+    pf.delay(1)
 
     a = pf.Formex([0., 0., 0.])
-    pg.draw(a, color='black')
+    pf.draw(a, color='black')
 
 
     b = a.extrude(8, 0)
-    pg.draw(b, color='red')
+    pf.draw(b, color='red')
 
 
     c = b.extrude(8, 1)
-    pg.draw(c, color='blue')
+    pf.draw(c, color='blue')
 
 
     d = c.extrude(7, 2, -1.)
-    pg.draw(d, color='yellow')
+    pf.draw(d, color='yellow')
 
 if __name__ == '__draw__':
     run()

@@ -39,7 +39,6 @@ onto a 3D surface.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -75,16 +74,16 @@ def drawImage(grid, base, patch):
     Each element of grid will be filled by a kx*ky patch of colors.
     """
     mT = [patch.isopar('quad8', x, base) for x in grid.coords]
-    return [pg.draw(i, color=c, alpha=0.99, bbox='last', nolight=True, wait=False) for i, c in zip(mT, pcolor)]
+    return [pf.draw(i, color=c, alpha=0.99, bbox='last', nolight=True, wait=False) for i, c in zip(mT, pcolor)]
 
 
 def run():
     global viewer, pcolor, px, py
-    pg.clear()
-    pg.smooth()
-    pg.lights(True)
-    pg.transparent(False)
-    pg.view('iso')
+    pf.clear()
+    pf.smooth()
+    pf.lights(True)
+    pf.transparent(False)
+    pf.view('iso')
 
     image = None
     scaled_image = None
@@ -93,13 +92,13 @@ def run():
     T = pf.TriSurface.read(pf.cfg['datadir'] / 'teapot1.off')
     xmin, xmax = T.bbox()
     T= T.trl(-T.center()).scale(4./(xmax[0]-xmin[0])).setProp(2)
-    pg.draw(T)
+    pf.draw(T)
 
     # default image file
     dfilename = pf.cfg['datadir'] / 'benedict_6.jpg'
     viewer = ImageView(dfilename, maxheight=200)
 
-    res = pg.askItems([
+    res = pf.askItems([
         _I('filename', dfilename, text='Image file', itemtype='filename', filter='img', mode='exist', preview=viewer),
         viewer,
         _I('px', 4, text='Number of patches in x-direction'),
@@ -144,9 +143,9 @@ def run():
 
     mH0 = mH.scale(scale).translate(trl)
 
-    dg0 = pg.draw(mH0, mode='wireframe')
-    pg.zoomAll()
-    pg.zoom(0.5)
+    dg0 = pf.draw(mH0, mode='wireframe')
+    pf.zoomAll()
+    pf.zoom(0.5)
     print("Create %s x %s patches" % (px, py))
 
     # Create the transforms
@@ -167,23 +166,23 @@ def run():
         x[ind] = pts
         pts = x
 
-    dp = pg.draw(pts, marksize=6, color='white')
+    dp = pf.draw(pts, marksize=6, color='white')
     mH2 = pf.Formex(pts.reshape(-1, 8, 3))
 
     x = pf.formex.connect([mH0.points(), mH2.points()])
-    dx = pg.draw(x)
+    dx = pf.draw(x)
 
     print("Create projection mapping using the grid points")
     d2 = drawImage(mH2.trl([0., 0., 0.01]), base, patch)
     # small translation to make sure the image is above the surface, not cutting it
 
     print("Finally show the finished image")
-    pg.undraw(dp);
-    pg.undraw(dx);
-    pg.undraw(d0);
-    pg.undraw(dg0);
-    pg.view('front')
-    pg.zoomAll()
+    pf.undraw(dp);
+    pf.undraw(dx);
+    pf.undraw(d0);
+    pf.undraw(dg0);
+    pf.view('front')
+    pf.zoomAll()
 
 if __name__ == '__draw__':
     run()

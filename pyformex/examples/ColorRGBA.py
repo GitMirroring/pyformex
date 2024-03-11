@@ -36,16 +36,15 @@ operations.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
 def run():
-    pg.reset()
-    pg.clear()
-    pg.transparent(False)
-    pg.flat()
+    pf.reset()
+    pf.clear()
+    pf.transparent(False)
+    pf.flat()
     nx, ny = 1, 1
     F = pf.Formex('4:0123').replicm((nx, ny)).centered()
     G = F.scale((1.1, 0.6, 0))
@@ -53,10 +52,10 @@ def run():
     G1 = G.trl(0, 1.2)
     F.attrib(color = [[(1., 0, 0), (1, 0, 0), (0, 0, 1), (0, 0, 1)]])
     F1.attrib(color = [[(1., 0, 0, 0), (1, 0, 0, 1), (0, 0, 1, 1), (0, 0, 1, 0)]])
-    FA = pg.draw(F, ontop=True)
-    FB = pg.draw(F1, ontop=True)
-    pg.draw(G, color='black', alpha=1.0)
-    pg.draw(G1, color='black', alpha=1.0)
+    FA = pf.draw(F, ontop=True)
+    FB = pf.draw(F1, ontop=True)
+    pf.draw(G, color='black', alpha=1.0)
+    pf.draw(G1, color='black', alpha=1.0)
     print("Colors of the left square:")
     print(FA.color)
     print("Colors of the right square:")
@@ -76,7 +75,7 @@ range horizontally over the square from fully transparent to opaque.
 
 To see the effect, click the 'OK' button.
 """, caption='Example info')
-    pg.transparent(True)
+    pf.transparent(True)
 
 if __name__ == '__draw__':
     run()

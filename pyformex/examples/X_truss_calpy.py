@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -53,15 +52,15 @@ from calpy.truss3d import *
 
 
 def run():
-    # if not pg.checkWorkdir():
+    # if not pf.checkWorkdir():
     #     error("No writable path: I can not execute the simulation.\nCopy the script to a writable path and try running from there.")
     #     return
 
     # ###########################
 
-    pg.reset()
-    pg.clear()
-    pg.bgcolor('lightgrey')
+    pf.reset()
+    pf.clear()
+    pf.bgcolor('lightgrey')
 
     # create a truss (Vandepitte, Chapter 1, p.16)
     n = 5
@@ -70,9 +69,9 @@ def run():
     truss = X_truss(n, l, h)
 
     # draw it
-    pg.clear()
-    pg.draw(truss.allNodes(), wait=False)
-    pg.draw(truss.allBars())
+    pf.clear()
+    pf.draw(truss.allNodes(), wait=False)
+    pf.draw(truss.allBars())
 
     # assign property numbers
     truss.bot.setProp(0)
@@ -107,9 +106,9 @@ def run():
     props = model.prop
     propset = model.propSet()
 
-    pg.clear()
-    pg.draw(pf.Formex(reshape(coords, (coords.shape[0], 1, coords.shape[1]))), wait=False)
-    pg.draw(model)
+    pf.clear()
+    pf.draw(pf.Formex(reshape(coords, (coords.shape[0], 1, coords.shape[1]))), wait=False)
+    pf.draw(model)
 
 
     ############################################
@@ -138,7 +137,7 @@ def run():
 
     # Running calpy analysis
     print("Performing analysis: this may take some time")
-    if pg.checkWorkdir():
+    if pf.checkWorkdir():
         wrkdir = pf.cfg['workdir']
         print(f"Using workdir {wrkdir}")
     else:
@@ -182,31 +181,31 @@ def run():
     CS = ColorScale(['blue', 'yellow', 'red'], val.min(), val.max(), 0., 2., 2.)
     cval = np.array([CS.color(v) for v in val])
     #aprint(cval,header=['Red','Green','Blue'])
-    pg.clear()
-    pg.draw(results, color=cval)
+    pf.clear()
+    pf.draw(results, color=cval)
 
-    pg.bgcolor('lightgreen')
-    pg.linewidth(3)
-    pg.drawText('Normal force in the truss members', (400, 100), size=12)
+    pf.bgcolor('lightgreen')
+    pf.linewidth(3)
+    pf.drawText('Normal force in the truss members', (400, 100), size=12)
     CLA = ColorLegend(CS, 256, 10, 20, 30, 200)
-    pg.decorate(CLA)
+    pf.decorate(CLA)
 
     # and a deformed plot
     dscale = 10000.
     dcoords = coords + dscale * displ[:, :, 0]
     # first load case
     deformed = pf.Formex(dcoords[elems], np.arange(nelems))
-    pg.clear()
+    pf.clear()
     pf.canvas.addDecoration(CLA)
-    pg.linewidth(1)
-    pg.draw(results, color='darkgreen')
-    pg.linewidth(3)
-    pg.draw(deformed, color=cval)
-    pg.drawText('Normal force in the truss members', (400, 100), size=14)
-    pg.drawText('Deformed geometry (scale %.2f)' % dscale, (400, 130), size=12)
+    pf.linewidth(1)
+    pf.draw(results, color='darkgreen')
+    pf.linewidth(3)
+    pf.draw(deformed, color=cval)
+    pf.drawText('Normal force in the truss members', (400, 100), size=14)
+    pf.drawText('Deformed geometry (scale %.2f)' % dscale, (400, 130), size=12)
 
-    if pg.ack("Show the output file?"):
-        pg.showFile(outfile)
+    if pf.ack("Show the output file?"):
+        pf.showFile(outfile)
 
 
 if __name__ == '__draw__':

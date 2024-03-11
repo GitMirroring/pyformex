@@ -43,7 +43,6 @@ other shape or be projected on a another surface.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -87,10 +86,10 @@ def loadImage(fn):
 
 def run():
     global image, scaled_image, viewer
-    pg.flat()
-    pg.lights(False)
-    pg.transparent(False)
-    pg.view('front')
+    pf.flat()
+    pf.lights(False)
+    pf.transparent(False)
+    pf.view('front')
 
     # default image file
     filename = pf.cfg['datadir'] / 'butterfly.png'
@@ -110,7 +109,7 @@ def run():
         'projected_on_cylinder': lambda F: F.projectOnCylinder(2*R, 1),
         }
 
-    res = pg.askItems([
+    res = pf.askItems([
         _I('filename', filename, text='Image file', itemtype='push',
            func=selectImage),
         viewer,   # image previewing widget
@@ -150,23 +149,23 @@ def run():
         print("Transforming grid")
         trf = transforms[transform]
         G = trf(F)
-        pg.clear()
+        pf.clear()
         print("Drawing Colored grid")
-        pg.draw(G, color=color, colormap=colortable)
-        pg.drawText('Created with pyFormex', (20, 40), size=24)
+        pf.draw(G, color=color, colormap=colortable)
+        pf.drawText('Created with pyFormex', (20, 40), size=24)
 
     drawTransform(transform)
-    pg.zoomAll()
+    pf.zoomAll()
 
 
-    ## pg.layout(2)
-    ## pg.viewport(0)
+    ## pf.layout(2)
+    ## pf.viewport(0)
     ## drawTransform('cylindrical')
-    ## pg.zoomAll()
+    ## pf.zoomAll()
 
-    ## pg.viewport(1)
+    ## pf.viewport(1)
     ## drawTransform('spherical')
-    ## pg.zoomAll()
+    ## pf.zoomAll()
 
 if __name__ == '__draw__':
     run()

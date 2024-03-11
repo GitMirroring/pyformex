@@ -40,34 +40,33 @@ south pole.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 from pyformex.simple import sphere2, sphere3
 
 def run():
-    pg.reset()
+    pf.reset()
     nx = 4   # initial value for number of modules
     ny = 4
     m = 1.6  # refinement at each step
     ns = 6   # number of steps
 
-    pg.smooth()
-    pg.setView('front')
+    pf.smooth()
+    pf.setView('front')
     for i in range(ns):
         print("nx=%s, ny=%s" % (nx, ny))
         b = sphere2(nx, ny, bot=-90, top=90).translate(0, -1.0)
         s = sphere3(nx, ny, bot=-90, top=90)
         s = s.translate(0, 1.0)
         s.setProp(3)
-        pg.clear()
+        pf.clear()
         bb = pf.bbox([b, s])
-        pg.draw(b, bbox=bb, wait=False)
-        pg.draw(s, bbox=bb)  # ,color='random')
+        pf.draw(b, bbox=bb, wait=False)
+        pf.draw(s, bbox=bb)  # ,color='random')
         nx = int(m*nx)
         ny = int(m*ny)
-        pg.sleep(2)
+        pf.sleep(2)
 
 if __name__ == '__draw__':
     run()

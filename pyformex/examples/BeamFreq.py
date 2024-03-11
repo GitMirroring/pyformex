@@ -39,7 +39,6 @@ the external program calix.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -81,12 +80,12 @@ def drawBeam(x, u, d=None, color='black'):
     d: [2,3] tangents at endpoints
     """
     C = pf.BezierSpline(x+u, tangents=d, degree=3)
-    pg.draw(C.approx(ndiv=10), color=color, linewidth=2)
-    pg.draw(C.pointsOn(), color=color)
+    pf.draw(C.approx(ndiv=10), color=color, linewidth=2)
+    pf.draw(C.pointsOn(), color=color)
 
 
 def run():
-    pg.clear()
+    pf.clear()
 
     lt = 5.
     nel = 40
@@ -112,7 +111,7 @@ def run():
 
     if separate:
         ncol = int(np.ceil(np.sqrt(neig)))
-        pg.layout(neig,ncol)
+        pf.layout(neig,ncol)
 
     for i in range(neig):
         # split deflections and rotations
@@ -129,8 +128,8 @@ def run():
         d = pf.Coords.concatenate([pf.Coords([1.0, 0.0, 0.0]).rotate(ri)
                                 for ri in vi[:, 1]/pf.DEG])
         if separate:
-            pg.viewport(i)
-            pg.clear()
+            pf.viewport(i)
+            pf.clear()
         drawBeam(x, u=0., d=None, color='black')
         drawBeam(x, u, d, color=pf.canvas.settings.colormap[i+1])
 

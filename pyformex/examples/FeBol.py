@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -72,8 +71,8 @@ def groupCentralPoint(M, group):
 
 
 def run():
-    pg.reset()
-    pg.clear()
+    pf.reset()
+    pf.clear()
 
     # Property numbers used
     pbol = 1  # Bol
@@ -89,17 +88,17 @@ def run():
         Bol = BolSurface.tetgen(quality=True).setProp(pbol)
     except Exception:
         return
-    pg.draw(Bol)
-    pg.view('xz')
+    pf.draw(Bol)
+    pf.view('xz')
 
     # Create top and bottom plates
     plate = pf.simple.rectangle(4, 4).toMesh().centered()
     topplate = plate.setProp(ptop).trl(2, 1.).scale(scale)
     botplate = plate.setProp(pbot).trl(2, -1.).scale(scale)
-    pg.draw([topplate, botplate])
+    pf.draw([topplate, botplate])
 
     # model is completely drawn, keep fixed bbox
-    pg.setDrawOptions({'bbox': 'last', 'marksize': 8})
+    pf.setDrawOptions({'bbox': 'last', 'marksize': 8})
 
     # Assemble the model
     FEM = FEModel(meshes=[Bol, topplate, botplate])
@@ -159,7 +158,7 @@ def run():
         # e.g. pbref = FEM.elems[1][0][0], the very first node in the group
         reftop = groupCentralPoint(FEM, 1)
         print("Top plate refnode: %s" % reftop)
-        pg.draw(FEM.coords[reftop], color='green')
+        pf.draw(FEM.coords[reftop], color='green')
         PDB.elemProp(set=eset[ptop], name='TopPlate', eltype='R3D4', section=ElemSection(sectiontype='rigid', refnode=reftop))
     else:
         PDB.elemProp(set=eset[ptop], name='TopPlate', eltype='CPS4', section=ElemSection(section=steel_plate, material=steel))
@@ -168,7 +167,7 @@ def run():
     # Bottom plate is rigid or elasto-plastic
     refbot = groupCentralPoint(FEM, 2)
     print("Bottom plate refnode: %s" % refbot)
-    pg.draw(FEM.coords[refbot], color='blue')
+    pf.draw(FEM.coords[refbot], color='blue')
     PDB.elemProp(set=eset[pbot], name='BottomPlate', eltype='R3D4', section=ElemSection(sectiontype='rigid', refnode=refbot))
 
     # Set the boundary conditions
@@ -222,8 +221,8 @@ def run():
 
     data = AbqData(FEM, prop=PDB, steps=[step1], res=res, initial=['init'])
 
-    if pg.ack('Export this model in ABAQUS input format?', default='No'):
-        fn = pg.askFilename(filter='inp')
+    if pf.ack('Export this model in ABAQUS input format?', default='No'):
+        fn = pf.askFilename(filter='inp')
         if fn:
             data.write(jobname=fn, group_by_group=True)
 

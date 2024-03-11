@@ -35,7 +35,6 @@ Examples of PolyLine approximation of curves and coarsening of PolyLines.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -49,10 +48,10 @@ def drawCurve(dset, closed, nseg, chordal, method, coarsen, tol, maxlen, refine,
         nseg = None
 
     PL = S.approx(nseg=nseg, chordal=chordal, equidistant=method=='equidistant')
-    pg.draw(PL, color='red')
-    pg.draw(PL.pointsOn(), color='black')
+    pf.draw(PL, color='red')
+    pf.draw(PL.pointsOn(), color='black')
     if numbers:
-        pg.drawNumbers(PL.pointsOn(), color='black')
+        pf.drawNumbers(PL.pointsOn(), color='black')
 
     if coarsen:
         PC = PL.coarsen(tol, maxlen)
@@ -61,8 +60,8 @@ def drawCurve(dset, closed, nseg, chordal, method, coarsen, tol, maxlen, refine,
             print(PC)
             PC = PC.refine(maxlen)
             print(PC)
-        pg.draw(PC, color='blue')
-        pg.draw(PC.pointsOn(), color='blue', marksize=10)
+        pf.draw(PC, color='blue')
+        pf.draw(PC.pointsOn(), color='blue', marksize=10)
 
 dialog = None
 
@@ -90,10 +89,10 @@ def show():
         Maxlen = None
     pf.PF.update({'_Curves_data_': res})
     if Clear:
-        pg.clear()
-    pg.setDrawOptions({'bbox': 'auto'})
+        pf.clear()
+    pf.setDrawOptions({'bbox': 'auto'})
     drawCurve(int(DataSet), Closed, Nseg, Chordal, Method, Coarsen, Tol, Maxlen, Refine, ShowNumbers)
-    pg.setDrawOptions({'bbox': None})
+    pf.setDrawOptions({'bbox': None})
 
 
 def timeOut():
@@ -106,10 +105,10 @@ def timeOut():
 def run():
     global dialog, dataset
 
-    pg.clear()
-    pg.setDrawOptions({'bbox': 'auto', 'view': 'front'})
-    pg.linewidth(2)
-    pg.flat()
+    pf.clear()
+    pf.setDrawOptions({'bbox': 'auto', 'view': 'front'})
+    pf.linewidth(2)
+    pf.flat()
 
     dataset = [
         pf.Coords([[1., 0., 0.], [0., 1., 0.], [-1., 0., 0.],  [0., -1., 0.]]),
@@ -150,11 +149,11 @@ def run():
         ('UseMaxlen', True, 'Maxlen', 'Refine'),
         ]
 
-    dialog = pg.Dialog(
+    dialog = pf.Dialog(
         items=_items,
         enablers=_enablers,
         caption='Curve parameters',
-        actions = [('Close', close), ('Clear', pg.clear), ('Show', show)],
+        actions = [('Close', close), ('Clear', pf.clear), ('Show', show)],
         default='Show')
 
     if '_Curves_data_' in pf.PF:

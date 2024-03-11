@@ -37,7 +37,6 @@ voxelization of a closed surface.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -55,7 +54,7 @@ def createSurface(surface, filename, grade, **kargs):
     elif surface == 'sphere':
         S = pf.simple.sphere(ndiv=grade)
 
-    pg.draw(S)
+    pf.draw(S)
 
     if not S.isClosedManifold():
         pf.warning("This is not a closed manifold surface. Try another.")
@@ -67,7 +66,7 @@ def createSurface(surface, filename, grade, **kargs):
 def showGreyImage(a):
     """Draw pixel array on the canvas"""
     F = pf.Formex('4:0123').repm([a.shape[1], a.shape[0]], [0, 1], [1., 1.]).setProp(a)
-    return pg.draw(F)
+    return pf.draw(F)
 
 def saveGreyImage(a, f, flip=True):
     """Save a 2D int array as a grey image.
@@ -92,11 +91,11 @@ def saveGreyImage(a, f, flip=True):
 
 def saveScan(scandata, surface, filename, showimages=False, **kargs):
     """Save the scandata for the surface"""
-    dirname = pg.askDirname(caption="Directory where to store the images")
+    dirname = pf.askDirname(caption="Directory where to store the images")
     if not dirname:
         return
     pf.chdir(dirname)
-    if not pg.checkWorkdir():
+    if not pf.checkWorkdir():
         print("Could not open directory for writing. I have to stop here")
         return
 
@@ -107,25 +106,25 @@ def saveScan(scandata, surface, filename, showimages=False, **kargs):
     fs = pf.NameSequence(name, '.png')
 
     if showimages:
-        pg.clear()
-        pg.flat()
+        pf.clear()
+        pf.flat()
         A = None
     for frame in scandata:
         if showimages:
             B = showGreyImage(frame*7)
-            pg.undraw(A)
+            pf.undraw(A)
             A = B
 
         saveGreyImage(frame*255, next(fs))
 
 
 def run():
-    pg.resetAll()
-    pg.clear()
-    pg.smooth()
-    pg.lights(True)
+    pf.resetAll()
+    pf.clear()
+    pf.smooth()
+    pf.lights(True)
 
-    res = pg.askItems(caption=_name, store=_name+'_data', items=[
+    res = pf.askItems(caption=_name, store=_name+'_data', items=[
         _G('Model', [
             _I('surface', choices=['file', 'sphere']),
             _I('filename', filename, text='Image file', itemtype='filename',
@@ -145,7 +144,7 @@ def run():
     S = createSurface(**res)
     if S:
         nmax = res['resolution']
-        with pg.busyCursor():
+        with pf.busyCursor():
             vox, P = S.voxelize(nmax, return_formex=True)
         scale = P.sizes() / np.array(vox.shape)
         origin = P.bbox()[0]
@@ -153,8 +152,8 @@ def run():
         print("Data size: %s " % np.array(vox.shape))
         print("Scale: %s" % scale)
         print("Origin: %s" % P.bbox()[0])
-        pg.draw(P, marksize=5)
-        pg.transparent()
+        pf.draw(P, marksize=5)
+        pf.transparent()
         saveScan(vox, showimages=True, **res)
 
 

@@ -41,7 +41,6 @@ The result shows:
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -50,22 +49,22 @@ _name = pf.Path(__file__).stem
 from pyformex import simple
 
 def run():
-    pg.reset()
-    pg.smoothwire()
-    pg.transparent()
-    pg.lights(True)
+    pf.reset()
+    pf.smoothwire()
+    pf.transparent()
+    pf.lights(True)
 
     nx, ny = 20, 10
 
     F = pf.simple.rectangle(nx, ny)
     F = F.trl(-F.center()+[0., 0., nx/2])
-    pg.draw(F)
+    pf.draw(F)
 
     G = F.projectOnSphere(ny)
-    pg.draw(G, color='red')
+    pf.draw(G, color='red')
 
     H = F.rotate(30).projectOnCylinder(ny)
-    pg.draw(H, color='blue')
+    pf.draw(H, color='blue')
 
 if __name__ == '__draw__':
     run()

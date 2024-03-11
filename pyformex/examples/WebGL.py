@@ -41,11 +41,9 @@ working directory. Point your WebGL capable browser to the created
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-pg = pf.gui.guicore
 
 pf.cfg['render/experimental'] = False
 
@@ -114,12 +112,12 @@ def createGeometry():
 
 
 def run():
-    pg.reset()
-    pg.clear()
-    pg.smooth()
-    pg.transparent()
-    pg.bgcolor('white')
-    pg.view('right')
+    pf.reset()
+    pf.clear()
+    pf.smooth()
+    pf.transparent()
+    pf.bgcolor('white')
+    pf.view('right')
 
     # Create some geometrical objects
     objects = createGeometry()
@@ -128,22 +126,22 @@ def run():
     pf.PF.update([(obj.attrib.name, obj) for obj in objects])
 
     # draw the objects
-    pg.draw(objects)
-    pg.zoomAll()
+    pf.draw(objects)
+    pf.zoomAll()
 
     # export to WebGL
     camera = pf.canvas.camera
     print("Camera focus: %s; eye: %s" % (camera.focus, camera.eye))
-    if not pg.checkWorkdir():
+    if not pf.checkWorkdir():
         # Use the user's home as a last resort for a writable directory.
         pf.chdir(pf.Path.home())
     print(pf.Path.cwd())
-    fn = pg.exportWebGL('Scene1',
+    fn = pf.exportWebGL('Scene1',
                         title='Two spheres and a cone',
                         jsheader='// Created by pyFormex WebGL example',
                         cleanup=True)
-    if fn and pg.ack("Show the model in your browser?"):
-        pg.showHtml(fn)
+    if fn and pf.ack("Show the model in your browser?"):
+        pf.showHtml(fn)
 
 
 if __name__ == '__draw__':

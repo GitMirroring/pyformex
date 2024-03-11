@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -42,12 +41,12 @@ _name = pf.Path(__file__).stem
 
 
 def run():
-    pg.clear()
-    pg.view('front')
+    pf.clear()
+    pf.view('front')
 
     m=n=6
     f=0.8
-    res = pg.askItems([
+    res = pf.askItems([
         _I('m', m),
         _I('n', n),
         _I('f', f),
@@ -62,22 +61,22 @@ def run():
     v=0.5*np.sqrt(3.)
     a = pf.Formex([[[0, 0], [1, 0], [0.5, v]]], 1)
     aa = pf.Formex([[[1, 0], [1.5, v], [0.5, v]]], 2)
-    pg.draw(a+aa)
-    pg.sleep(1)
+    pf.draw(a+aa)
+    pf.sleep(1)
 
     d = a.replic2(m, min(m, n), 1., v, bias=0.5, taper=-1)
     dd = aa.replic2(m-1, min(m-1, n), 1., v, bias=0.5, taper=-1)
-    pg.clear()
-    pg.draw(d+dd)
-    pg.sleep(1)
+    pf.clear()
+    pf.draw(d+dd)
+    pf.sleep(1)
 
     e = (d+dd).rosette(6, 60, around=[m*0.5, m*v, 0])
-    pg.draw(e)
-    pg.sleep(1)
+    pf.draw(e)
+    pf.sleep(1)
 
     g = e.mapd(2, lambda d: f*np.sqrt((m+1)**2-d**2), e.center(), [0, 1])
-    pg.clear()
-    pg.draw(g)
+    pf.clear()
+    pf.draw(g)
 
 if __name__ == '__draw__':
     run()

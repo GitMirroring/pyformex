@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -57,10 +56,10 @@ def parabolic_tower():
     return T
 
 def run():
-    pg.reset()
-    pg.clear()
+    pf.reset()
+    pf.clear()
     T = parabolic_tower()
-    pg.draw(T, view='bottom')
+    pf.draw(T, view='bottom')
 
 if __name__ == '__draw__':
     run()

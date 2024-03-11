@@ -44,7 +44,6 @@ Both are drawn at the same time, juxtaposed by the align function.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -68,11 +67,11 @@ def schwedler():
 
 
 def run():
-    pg.clear()
-    pg.wireframe()
+    pf.clear()
+    pf.wireframe()
     g = schwedler()
     h = g.selectProp([0, 3])  # only horizontals and meridionals
-    pg.draw(pf.align([g, h], '|0-'))
+    pf.draw(pf.align([g, h], '|0-'))
 
 if __name__ == '__draw__':
     run()

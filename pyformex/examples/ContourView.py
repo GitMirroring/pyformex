@@ -36,7 +36,6 @@ Saves the contour of an object as shown in the viewport.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -54,33 +53,33 @@ def outlineBox(F, axis, dmin, dmax):
     """
     G1 = F.trl(axis, dmin)
     G2 = F.trl(axis, dmax)
-    pg.draw([G1, G2], color='green')
+    pf.draw([G1, G2], color='green')
     H = pf.formex.connect([G1, G1, G2, G2], nodid=[0, 1, 1, 0])
-    pg.draw(H, color='orange')
+    pf.draw(H, color='orange')
 
 
 def run():
-    pg.resetAll()
-    pg.smooth()
-    pg.clear()
+    pf.resetAll()
+    pf.smooth()
+    pf.clear()
     S = Horse()
-    pg.perspective(False)
-    SA = pg.draw(S, color='black')   # Default fgcolor (darkgrey) doesn't work
-    pg.setDrawOptions(view='cur', bbox=None)
-    pg.pause()
+    pf.perspective(False)
+    SA = pf.draw(S, color='black')   # Default fgcolor (darkgrey) doesn't work
+    pf.setDrawOptions(view='cur', bbox=None)
+    pf.pause()
 
     G = pf.canvas.outline(size=[-1, 2000])
-    pg.draw(G, color='red', ontop=True)
-    pg.pause()
+    pf.draw(G, color='red', ontop=True)
+    pf.pause()
 
     axis = G.attrib.axis
     dmin, dmax = S.directionalSize(axis)
     outlineBox(G, axis, dmin, dmax)
-    pg.perspective()
+    pf.perspective()
 
 
 if __name__ == '__draw__':
     run()
-    pg.perspective(True)
+    pf.perspective(True)
 
 # End

@@ -49,7 +49,6 @@ nodal averaging.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -74,8 +73,8 @@ def run():
     nx, ny = 4, 3
     # plexitude
     nplex = 4
-    pg.clear()
-    pg.flatwire()
+    pf.clear()
+    pf.flatwire()
     M = pf.Formex('4:0123').replicm((nx, ny)).toMesh().convert('quad%s'%nplex, fuse=True)
     #draw(M,color=yellow)
 
@@ -98,23 +97,23 @@ def run():
     # extract the colors per element
     colors = nodata[M.elems]
     print("Color data: %s" % str(colors.shape))
-    pg.layout(2)
+    pf.layout(2)
 
-    pg.viewport(0)
-    pg.clear()
-    pg.smoothwire()
-    pg.lights(False)
-    pg.draw(M, color=endata)
-    pg.drawNumbers(M.coords)
-    pg.drawText("Per element interpolation", (20, 20))
+    pf.viewport(0)
+    pf.clear()
+    pf.smoothwire()
+    pf.lights(False)
+    pf.draw(M, color=endata)
+    pf.drawNumbers(M.coords)
+    pf.drawText("Per element interpolation", (20, 20))
 
-    pg.viewport(1)
-    pg.clear()
-    pg.smoothwire()
-    pg.lights(False)
-    pg.draw(M, color=colors)
-    pg.drawNumbers(M.coords)
-    pg.drawText("Averaged nodal values", (20, 20))
+    pf.viewport(1)
+    pf.clear()
+    pf.smoothwire()
+    pf.lights(False)
+    pf.draw(M, color=colors)
+    pf.drawNumbers(M.coords)
+    pf.drawText("Averaged nodal values", (20, 20))
 
 if __name__ == '__draw__':
     run()

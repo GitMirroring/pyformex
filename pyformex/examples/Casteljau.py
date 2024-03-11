@@ -54,7 +54,6 @@ are computed from Bernstein polynomials, just like in example BezierCurve.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -79,7 +78,7 @@ value = 0.5   # Parametric value of the point to construct
 
 def run():
 
-    res = pg.askItems([
+    res = pf.askItems([
         dict(name='pattern', value=pattern, choices=predefined),
         dict(name='custom', value=custom),
         dict(name='value', value=value),
@@ -97,33 +96,33 @@ def run():
     if not pat.startswith('l:'):
         pat = 'l:' + pat
 
-    pg.clear()
-    pg.linewidth(2)
-    pg.flat()
-    pg.delay(0)
+    pf.clear()
+    pf.linewidth(2)
+    pf.flat()
+    pf.delay(0)
 
     # Construct and show a polyline through the points
     C = pf.Formex(pat).toCurve()
-    pg.draw(C, bbox='auto', view='front')
-    pg.draw(C.coords)
-    pg.drawNumbers(C.coords)
+    pf.draw(C, bbox='auto', view='front')
+    pf.draw(C.coords)
+    pf.drawNumbers(C.coords)
 
-    pg.setDrawOptions({'bbox': None})
+    pf.setDrawOptions({'bbox': None})
 
     # Compute and show the deCasteljau construction
     Q = pf.curve.deCasteljau(C.coords, value)
-    pg.delay(1)
-    pg.wait()
+    pf.delay(1)
+    pf.wait()
     for q in Q[1:-1]:
-        pg.draw(pf.PolyLine(q), color='red')
-    pg.draw(Q[-1], marksize=10)
+        pf.draw(pf.PolyLine(q), color='red')
+    pf.draw(Q[-1], marksize=10)
 
     # Compute and show many points on the Bezier
-    pg.delay(0)
+    pf.delay(0)
     n = 100
     u = np.arange(n+1)*1.0/n
     P = pf.nurbs.pointsOnBezierCurve(C.coords, u)
-    pg.draw(pf.Coords(P))
+    pf.draw(pf.Coords(P))
 
 if __name__ == '__draw__':
     run()

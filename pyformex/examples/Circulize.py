@@ -41,7 +41,6 @@ rotationally repeated to create a full circle.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -53,23 +52,23 @@ def do_example(n, m, nc, nr, s=None):
     T = pf.simple.polygonSector(n).toMesh().subdivide(m)
     G = T.circulize(nc)
     R = G.toFormex().rosette(nr, 360./nr)
-    pg.clear()
-    pg.draw(pf.align([T, G, R], '|+-', offset=(1., 0., 0.)), color='red')
+    pf.clear()
+    pf.draw(pf.align([T, G, R], '|+-', offset=(1., 0., 0.)), color='red')
     if s is None:
         s = "npolygon = %s, ncirculize=%s" % (n, nc)
-    pg.drawText(s, (100, 100), size=24)
-    pg.pause()
+    pf.drawText(s, (100, 100), size=24)
+    pf.pause()
 
 
 def run():
-    pg.clear()
-    pg.smoothwire()
+    pf.clear()
+    pf.smoothwire()
 
     m = 8
     for n in range(3, 9):
         do_example(n, m, n, n)
 
-    pg.clear()
+    pf.clear()
 
     # Examples with different n for polygonSector en circulize
     do_example(4, 8, 8, 4)
@@ -78,9 +77,9 @@ def run():
     # And an extra with quads
     T = pf.Formex('4:0123').replic2(18, 18).centered().rotate(45)
     G = T.circulize(4)
-    pg.clear()
-    pg.draw(pf.align([T, G], '|--', offset=(1., 0., 0.)), color='red')
-    pg.drawText("quads", (100, 100), size=22)
+    pf.clear()
+    pf.draw(pf.align([T, G], '|--', offset=(1., 0., 0.)), color='red')
+    pf.drawText("quads", (100, 100), size=22)
 
 
 if __name__ == '__draw__':

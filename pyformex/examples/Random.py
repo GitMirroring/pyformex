@@ -51,28 +51,27 @@ always equal to the number of points.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
 
 def run():
-    pg.resetAll()
-    pg.flat()
-    pg.delay(2)
-    pg.setDrawOptions({'clear': True})
+    pf.resetAll()
+    pf.flat()
+    pf.delay(2)
+    pf.setDrawOptions({'clear': True})
     npoints = 30
     p = np.random.randint(0, 7, (npoints,))
     P = pf.Formex(np.random.random((npoints, 1, 3)), p)
-    pg.draw(P)
-    pg.smooth()
+    pf.draw(P)
+    pf.smooth()
     for n in range(1, 5):
         F = pf.formex.connect([P] * n,
                     bias=[i*(n-1) for i in range(n)],
                     loop=True)
         F.setProp(p)
-        pg.draw(F)
+        pf.draw(F)
 
 if __name__ == '__draw__':
     run()

@@ -36,16 +36,15 @@ This example demonstrates how to use field variables and how to render them.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def run():
 
-    pg.clear()
-    pg.view('front')
-    pg.smoothwire()
-    pg.layout(4,2)
+    pf.clear()
+    pf.view('front')
+    pf.smoothwire()
+    pf.layout(4,2)
 
     F = pf.simple.rectangle(4, 3)
     M = F.toMesh()
@@ -71,18 +70,18 @@ def run():
     print(M.fieldReport())
 
     # draw the fields
-    pg.viewport(0)
-    pg.drawField(M.getField('dist'))
-    pg.zoomAll()
-    pg.viewport(1)
-    pg.drawField(M.getField('distn'))
-    pg.zoomAll()
-    pg.viewport(2)
-    pg.drawField(M.getField('distc'))
-    pg.zoomAll()
-    pg.viewport(3)
-    pg.drawField(fld)
-    pg.zoomAll()
+    pf.viewport(0)
+    pf.drawField(M.getField('dist'))
+    pf.zoomAll()
+    pf.viewport(1)
+    pf.drawField(M.getField('distn'))
+    pf.zoomAll()
+    pf.viewport(2)
+    pf.drawField(M.getField('distc'))
+    pf.zoomAll()
+    pf.viewport(3)
+    pf.drawField(fld)
+    pf.zoomAll()
 
 
 if __name__ == '__draw__':

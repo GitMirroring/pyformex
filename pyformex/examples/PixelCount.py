@@ -35,7 +35,6 @@ Count the pixels from a snapshot of the pyFormex canvas
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -44,24 +43,24 @@ from pyformex.plugins.imagearray import image2array
 
 def run():
 
-    pg.clear()
-    pg.perspective(True)
-    pg.bgcolor('white')
-    pg.flat()
-    pg.view('-zy')
+    pf.clear()
+    pf.perspective(True)
+    pf.bgcolor('white')
+    pf.flat()
+    pf.view('-zy')
 
-    pg.delay(2)
+    pf.delay(2)
     F = cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered().toSurface()
     F = F.close(method='planar').fuse().compact().fixNormals('internal')
-    pg.draw(F, color='red')
+    pf.draw(F, color='red')
     #create the geometry
     G = F.rotate(57., 0).rotate(12., 1).trl([1., 0., 2.])
-    pg.draw(G, color='green')
+    pf.draw(G, color='green')
     I = F.boolean(G, '-')
     p = I.partitionByAngle(35)
     I.setProp(p+1)
-    pg.clear()
-    pg.draw(I)
+    pf.clear()
+    pf.draw(I)
 
     #set the camera focus to the center of the cut and the eye set in the z direction with distance D
     focus = I.selectProp(2).compact().center()
@@ -70,11 +69,11 @@ def run():
     pf.canvas.camera.lookAt(focus=focus, eye=focus+dir*D)
     #ensure that the object is between the camera clipping planes
     pf.canvas.camera.setClip(D*1e-5, D*10000)
-    pg.wait()
+    pf.wait()
     pf.canvas.update()
 
     # Get the canvas as rgb array
-    pg.perspective(False)
+    pf.perspective(False)
     img = pf.canvas.rgb()
     npixels = img.shape[0] * img.shape[1]
     uniq, ind = pf.at.uniqueRowsIndex(img.reshape(-1, 3))
@@ -82,9 +81,9 @@ def run():
     cnt = np.bincount(ind)
     for col, npx in zip(pal, cnt):
         print ('The image has color RGB %s in %d pixels (%2.0f%%)' % (col, npx, 100*npx/npixels))
-    pg.delay(0)
+    pf.delay(0)
 
 
 if __name__ == '__draw__':
     run()
-    pg.perspective(True)
+    pf.perspective(True)

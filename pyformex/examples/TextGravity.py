@@ -35,7 +35,6 @@ Show the use of the text gravity parameter.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -45,28 +44,28 @@ from pyformex.opengl.actors import *
 from pyformex.opengl.textext import *
 
 def run():
-    pg.clear()
-    pg.lights(False)
+    pf.clear()
+    pf.lights(False)
     x, y = pf.canvas.width()//2, pf.canvas.height()//2
     H = Grid2D(x-200, y-200, x+200, y+200, 2, 2, rendertype=2, color='red', linewidth=2)
-    pg.drawActor(H)
+    pf.drawActor(H)
 
 
-    pg.delay(2)
+    pf.delay(2)
     for g in ['NW', 'N', 'NE', 'W', 'C', 'E', 'SW', 'S', 'SE']:
-        T = pg.drawText("XXX  %s  XXX"%g, (x, y), gravity=g, size=24)
-        pg.wait()
-        pg.undecorate(T)
+        T = pf.drawText("XXX  %s  XXX"%g, (x, y), gravity=g, size=24)
+        pf.wait()
+        pf.undecorate(T)
 
-    pg.delay(1)
+    pf.delay(1)
     for f in pf.utils.listMonoFonts():
         print(f)
         font = FontTexture(f, 24)
-        S = pg.drawText(f, (20, 20), font=font, size=24)
-        T = pg.drawText('X', (x, y), font=font, size=48, gravity='')
-        pg.wait()
-        pg.undecorate(S)
-        pg.undecorate(T)
+        S = pf.drawText(f, (20, 20), font=font, size=24)
+        T = pf.drawText('X', (x, y), font=font, size=48, gravity='')
+        pf.wait()
+        pf.undecorate(S)
+        pf.undecorate(T)
 
 if __name__ == '__draw__':
     run()

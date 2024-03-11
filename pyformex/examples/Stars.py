@@ -39,7 +39,6 @@ RGB colors.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -79,9 +78,9 @@ def run():
     Stars = pf.Formex.concatenate([star(n, noise, i).rotate(a, r).translate(t) for i, n, a, r, t in zip(np.arange(nstars), npts, ang, rot, trl)])
     # draw them with random colors
     colors = np.random.random((nstars, 3))
-    pg.clear()
-    pg.flat()
-    pg.draw(Stars, colormap=colors)
+    pf.clear()
+    pf.flat()
+    pf.draw(Stars, colormap=colors)
 
 if __name__ == '__draw__':
     run()

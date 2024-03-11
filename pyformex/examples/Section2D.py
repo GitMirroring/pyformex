@@ -37,7 +37,6 @@ Computing geometrical properties of plane sections.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -50,7 +49,7 @@ from pyformex.mydict import CDict
 
 def showaxes(C, angle, size, color):
     H = pf.simple.shape('plus').scale(0.6*size).rot(angle/pf.DEG).trl(C)
-    pg.draw(H, color=color)
+    pf.draw(H, color=color)
 
 
 def square_example(scale=[1., 1., 1.]):
@@ -67,9 +66,9 @@ def close_loop_example():
     # one more example, originally not a closed loop curve
     F = pf.Formex('l:11').replic(2, 1, 1) + pf.Formex('l:2').replic(2, 2, 0)
     M = F.toMesh()
-    pg.draw(M, color='green')
-    pg.drawNumbers(M, color='red')
-    pg.drawNumbers(M.coords, color='blue')
+    pf.draw(M, color='green')
+    pf.drawNumbers(M, color='red')
+    pf.drawNumbers(M.coords, color='blue')
 
     print("Original elements:", M.elems)
     conn = M.elems.chained()
@@ -81,34 +80,34 @@ def close_loop_example():
     print("Sorted elements:", sorted)
 
     showInfo('Click to continue')
-    pg.clear()
+    pf.clear()
     M = pf.Mesh(M.coords, sorted)
-    pg.drawNumbers(M)
+    pf.drawNumbers(M)
     return M.toFormex()
 
 def run():
-    pg.clear()
-    pg.flat()
-    pg.reset()
+    pf.clear()
+    pf.flat()
+    pf.reset()
     examples = {'Square': square_example,
                  'Rectangle': rectangle_example,
                  'Circle': circle_example,
                  'CloseLoop': close_loop_example,
                  }
 
-    res = pg.askItems([
+    res = pf.askItems([
         _I('example', text='Select an example', choices=list(examples.keys())),
         ])
     if res:
         F = examples[res['example']]()
         if F is None:
             return
-        pg.draw(F)
+        pf.draw(F)
         S = sectionChar(F)
         S.update(extendedSectionChar(S))
         print(CDict(S))
         G = pf.Formex([[[S['xG'], S['yG']]]])
-        pg.draw(G, bbox='last')
+        pf.draw(G, bbox='last')
         showaxes([S['xG'], S['yG'], 0.], S['alpha'], F.dsize(), 'red')
 
 if __name__ == '__draw__':

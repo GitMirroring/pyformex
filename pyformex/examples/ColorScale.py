@@ -35,7 +35,6 @@ Example showing the use of the 'colorscale' plugin.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -99,8 +98,8 @@ def show():
 
     if not dialog.validate():
         return
-    pg.clear()
-    pg.lights(False)
+    pf.clear()
+    pf.lights(False)
     pf.PF['_ColorScale_data_'] = dialog.results
 
     res = dialog.results
@@ -133,7 +132,7 @@ def drawColorScale(palet, minval, maxval, medval, maxexp, minexp, ncolors, dec, 
     """Draw a color scale with the specified parameters"""
     CS = ColorScale(palet, minval, maxval, midval=medval, exp=maxexp, exp2=minexp)
     CLA = ColorLegend(CS, ncolors, x, y, w, h, ngrid=ngrid, linewidth=linewidth, nlabel=nlabel, size=textsize, dec=dec, scale=scale, lefttext=lefttext, textcolor=textcolor)
-    pg.drawActor(CLA)
+    pf.drawActor(CLA)
 
 
 def close():
@@ -169,10 +168,10 @@ def run():
     if dialog:
         return
 
-    pg.clear()
+    pf.clear()
 
     # Create the modeless dialog widget
-    dialog = pg.Dialog(input_data, enablers=input_enablers, caption='ColorScale Dialog', actions = [('Close', close), ('Show', show)], default='Show')
+    dialog = pf.Dialog(input_data, enablers=input_enablers, caption='ColorScale Dialog', actions = [('Close', close), ('Show', show)], default='Show')
 
     # Update its data from stored values
     if '_ColorScale_data_' in pf.PF:

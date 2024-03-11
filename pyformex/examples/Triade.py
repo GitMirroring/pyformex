@@ -35,7 +35,6 @@ This example shows how to use a customized Triade
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -46,38 +45,38 @@ from pyformex.opengl.drawable import Actor
 def run():
     global _triade_geometry
 
-    pg.clear()
-    pg.resetAll()
-    pg.smoothwire()
+    pf.clear()
+    pf.resetAll()
+    pf.smoothwire()
 
     print('Draw something')
     F = pf.Formex.read(pf.cfg['datadir'] / 'horse.pgf').scale(10)
-    pg.draw(F)
-    pg.pause()
+    pf.draw(F)
+    pf.pause()
 
     print('Set default Triade on')
-    pg.setTriade(on=True)
-    pg.pause()
+    pf.setTriade(on=True)
+    pf.pause()
 
     print('Set Triade off')
-    pg.setTriade(False)
-    pg.pause()
+    pf.setTriade(False)
+    pf.pause()
 
     print('Set a man as triade, right bottom')
-    pg.setTriade(triade='man', pos='rb')
-    pg.pause()
+    pf.setTriade(triade='man', pos='rb')
+    pf.pause()
 
     print('Set a cube as triade, left top')
     cube = pf.simple.shape('cube').setProp([1, 2, 1, 2, 3, 3, 3, 3, 1, 2, 1, 2]).centered()
-    pg.setTriade(on=True, pos='lt', triade=cube)
-    pg.pause()
+    pf.setTriade(on=True, pos='lt', triade=cube)
+    pf.pause()
 
     print('Use the displayed geometry (F) itself as Triade, left center')
-    pg.setTriade(on=True, pos='lc', triade=F)
-    pg.pause()
+    pf.setTriade(on=True, pos='lc', triade=F)
+    pf.pause()
 
     print('Reset the original Triade, center top')
-    pg.setTriade(on=True, pos='ct', triade='axes')
+    pf.setTriade(on=True, pos='ct', triade='axes')
 
 
 if __name__ == '__draw__':

@@ -41,7 +41,6 @@ Illustrates some special techniques on Nurbs Curves:
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -77,7 +76,7 @@ def insertKnot():
         N = N.insertKnots(u)
         print(N)
         drawNurbs(N, color='red', knotsize=5)
-        pg.zoomAll()
+        pf.zoomAll()
 
 
 def removeKnot():
@@ -92,7 +91,7 @@ def removeKnot():
         N = N.removeKnot(ur, m, tol)
         print(N)
         drawNurbs(N, color='blue', knotsize=5)
-        pg.zoomAll()
+        pf.zoomAll()
 
 
 def removeAllKnots():
@@ -105,7 +104,7 @@ def removeAllKnots():
         N = N.removeAllKnots(tol=tol)
         print(N)
         drawNurbs(N, color='blue')
-        pg.zoomAll()
+        pf.zoomAll()
 
 
 def distance(self, N, ndiv=100):
@@ -129,19 +128,19 @@ def elevateDegree():
             M = N
             N = N.reduceDegree(-nd)
             P = distance(M,N,10)
-            pg.draw(P)
+            pf.draw(P)
             Q = pf.Coords([M.projectPoint(Pi)[1] for Pi in P])
             #Q = distance(M,M,10)
-            pg.draw(Q, color='blue')
+            pf.draw(Q, color='blue')
             d = pf.at.length(P-Q)
-            pg.draw(Formex(np.stack([P,Q]).transpose(1,0,2)))
+            pf.draw(Formex(np.stack([P,Q]).transpose(1,0,2)))
             print(f"Distances: {d}")
             print(f"Max: {d.max()}")
         else:
             return
         print(N)
-        pg.draw(N, color='cyan', linewidth=3)
-        pg.zoomAll()
+        pf.draw(N, color='cyan', linewidth=3)
+        pf.zoomAll()
 
 
 def decompose():
@@ -151,14 +150,14 @@ def decompose():
     N1 = N.decompose()
     print(N1)
     drawNurbs(N1, color='black', knotsize=10, knot_values=False)
-    pg.zoomAll()
+    pf.zoomAll()
     C = pf.BezierSpline(control=N1.coords, degree=N1.degree)
     #draw(C, color='blue')
 
     for i, Ci in enumerate(C.split()):
         print(Ci)
         Ci.setProp(i)
-        pg.draw(Ci, color=i, linewidth=5)
+        pf.draw(Ci, color=i, linewidth=5)
 
 
 def unclamp():
@@ -184,13 +183,13 @@ def projectPoints():
         show_distance = res['show_distance']
 
         X = pf.simple.randomPoints(npts, N.bbox())
-        pg.draw(X, marksize=5)
+        pf.draw(X, marksize=5)
 
         for Xi in X:
             u, P, d = N.projectPoint(Xi)
-            pg.draw(Formex([[P, Xi]]), color='red')
+            pf.draw(Formex([[P, Xi]]), color='red')
             if show_distance:
-                pg.drawText(f"{d}", 0.5*(P+Xi))
+                pf.drawText(f"{d}", 0.5*(P+Xi))
 
 
 def close():
@@ -214,11 +213,11 @@ dialog = None
 
 def run():
     global N, dialog
-    pg.clear()
-    pg.flat()
+    pf.clear()
+    pf.flat()
 
-    pg.clear()
-    pg.linewidth(1)
+    pf.clear()
+    pf.linewidth(1)
     _options.ctrl = True
     _options.ctrl_numbers = True
     _options.ctrl_polygon = True
@@ -229,7 +228,7 @@ def run():
 
     if dialog:
         dialog.close()
-    dialog = pg.Dialog(caption=_name, store=_name+'_data', items=[
+    dialog = pf.Dialog(caption=_name, store=_name+'_data', items=[
             _G('Curve Selection', [
                 _I('curv', 'default', choices=pf.utils.hsorted(nurbs_book_examples.keys()),
                    buttons=[('Show Curve', showCurve), ('Show Reverse', showReverse)]),

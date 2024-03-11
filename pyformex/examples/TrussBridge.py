@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -55,12 +54,12 @@ n = N//2  # number of modules for half bridge
 b = B/2
 
 def run():
-    pg.delay(1)
-    pg.clear()
+    pf.delay(1)
+    pf.clear()
 
     # We start with the bottom girder, and copy it to the top
     nodes = pf.Formex([[[0, 0, b]]]).replic(n+1, Lm)
-    pg.draw(nodes, view='iso')
+    pf.draw(nodes, view='iso')
     bot_gird = pf.formex.connect([nodes, nodes], bias=[0, 1])
     top_gird = bot_gird.translate([0, H, 0])
 
@@ -83,7 +82,7 @@ def run():
     # Wind bracing
     nodes1 = nodes.select([2*i for i in range(n//2+1)]).translate([0, 0, -Bi])
     nodes2 = nodes.select([2*i+1 for i in range(n//2)]).translate([0, 0, -Bi]).reflect(2)
-    pg.draw(nodes1+nodes2)
+    pf.draw(nodes1+nodes2)
     wind_bracing = pf.formex.connect([nodes1, nodes2]) + pf.formex.connect([nodes2, nodes1], bias=[0, 1])
     wind_bracing.setProp(5)
 
@@ -93,14 +92,14 @@ def run():
     half_truss = bot_gird + top_gird + verticals + diagonals
     quarter = half_truss + braces
     half_bridge = quarter + quarter.reflect(2) + deck_girders + wind_bracing
-    pg.draw(half_bridge+central)
+    pf.draw(half_bridge+central)
 
 
     # And a full bridge
     bridge = half_bridge + half_bridge.reflect(0) + central
 
-    pg.clear()
-    pg.draw(bridge)
+    pf.clear()
+    pf.draw(bridge)
 
 if __name__ == '__draw__':
     run()

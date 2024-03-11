@@ -36,7 +36,6 @@ bars (in red and green) connected by diagonals (blue).
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -44,8 +43,8 @@ at = pf.at
 from pyformex.plugins import formian
 
 def run():
-    pg.clear()
-    pg.wireframe()
+    pf.clear()
+    pf.wireframe()
     n=10; a=2./3.; d=1./n;
     e1 = pf.Formex([[[0, 0, d], [2, 0, d]], [[2, 0, d], [1, 1, d]], [[1, 1, d], [0, 0, d]]], prop=1)
     e2 = pf.Formex([[[0, 0, d], [1, 1-a, 0]], [[2, 0, d], [1, 1-a, 0]], [[1, 1, d], [1, 1-a, 0]]], prop=3)
@@ -57,7 +56,7 @@ def run():
     e5.setProp(2)
     # full structure
     out = (e4+e5+e6).translate(2, -d)
-    pg.draw(out)
+    pf.draw(out)
 
 if __name__ == '__draw__':
     run()

@@ -35,7 +35,6 @@ Graphical feedback to the creeation of non-uniform seeds.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -63,12 +62,12 @@ def create_globals():
 
 def show_base():
     """Draw the fixed base and lock camera"""
-    pg.unlockCamera()
-    pg.clear()
-    pg.linewidth(2)
-    pg.view('front')
-    pg.draw(base)
-    pg.lockCamera()
+    pf.unlockCamera()
+    pf.clear()
+    pf.linewidth(2)
+    pf.view('front')
+    pf.draw(base)
+    pf.lockCamera()
 
 
 def redraw(e0, e1=None):
@@ -80,8 +79,8 @@ def redraw(e0, e1=None):
     seeds = pf.at.unitAttractor(x, e0, e1)
     print("e0=%s, e1=%s: %s" % (e0, e1, seeds))
     seed_ticks.coords.x = seeds.reshape(-1, 1)
-    SB = pg.draw(seed_ticks, color='red')
-    pg.undraw(SA)
+    SB = pf.draw(seed_ticks, color='red')
+    pf.undraw(SA)
     SA = SB
 
 
@@ -107,7 +106,7 @@ def close():
     if dialog:
         dialog.close()
         dialog = None
-    pg.unlockCamera()
+    pf.unlockCamera()
     print("Releasing lock")
     pf.script.scriptRelease(__file__)
 
@@ -124,7 +123,7 @@ def create_dialog():
     if dialog is not None:
         return
 
-    dialog = pg.Dialog(caption = 'Seed parameters', items = [
+    dialog = pf.Dialog(caption = 'Seed parameters', items = [
         _I('e0', 0.0, itemtype='fslider', min=-1.0, max=1.0, dec=1, scale=0.02,
             func=do_slider, tooltip='Attractor force to 0.0'),
         _I('e1', 0.0, itemtype='fslider', min=-1.0, max=1.0, dec=1, scale=0.02,

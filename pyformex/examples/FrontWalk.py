@@ -35,7 +35,6 @@ Show applications of the front walk method of a Mesh.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -48,9 +47,9 @@ def gradColor(n):
 
 def run():
     from pyformex.mesh import rectangle
-    pg.clear()
+    pf.clear()
     M = rectangle(L=1, W=1, nl=50, nw=50)
-    pg.draw(M)
+    pf.draw(M)
 
     # Walk 0: start at elements 10 and 600
     e0 = [10, 600]
@@ -76,23 +75,23 @@ def run():
     c = [p0, p1, p2, p3]
     cm = [gradColor(ci.max()) for ci in c]
 
-    pg.smoothwire()
-    pg.view('front')
+    pf.smoothwire()
+    pf.view('front')
     nc = len(c)
-    pg.layout(nc)
+    pf.layout(nc)
 
     for i in range(nc):
-        pg.viewport(i)
-        pg.clear()
-        pg.view('front')
-        pg.draw(M, color=c[i])
+        pf.viewport(i)
+        pf.clear()
+        pf.view('front')
+        pf.draw(M, color=c[i])
 
 
-    if pg.ack("Redraw with smooth colors?"):
+    if pf.ack("Redraw with smooth colors?"):
         for i in range(nc):
-            pg.viewport(i)
-            pg.clear()
-            pg.draw(M, color=c[i], colormap=cm[i])
+            pf.viewport(i)
+            pf.clear()
+            pf.draw(M, color=c[i], colormap=cm[i])
 
 
 if __name__ == '__draw__':

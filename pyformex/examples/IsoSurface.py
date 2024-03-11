@@ -36,7 +36,6 @@ isosurface through a set of data
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -61,11 +60,11 @@ def loadImages(files, glmode=True):
 
 
 def run():
-    pg.clear()
-    pg.smooth()
+    pf.clear()
+    pf.smooth()
 
     options = ["Cancel", "Image files", "DICOM files", "Generated from function"]
-    ans = pg.ask("This IsoSurface example can either reconstruct a surface from a series of 2D images, or it can use data generated from a function. Use which data?", options)
+    ans = pf.ask("This IsoSurface example can either reconstruct a surface from a series of 2D images, or it can use data generated from a function. Use which data?", options)
     ans = options.index(ans)
 
     tet = False
@@ -74,7 +73,7 @@ def run():
         return
 
     elif ans in [1, 2]:
-        fn = pg.askFilename(mode='multi')
+        fn = pf.askFilename(mode='multi')
         if not fn:
             return
 
@@ -86,7 +85,7 @@ def run():
         print(files)
 
         # skip some files?
-        res = pg.askItems([('file_step', 1)])
+        res = pf.askItems([('file_step', 1)])
         if not res:
             return
 
@@ -95,7 +94,7 @@ def run():
             files = files[::step]
             print(files)
 
-        with pg.busyCursor():
+        with pf.busyCursor():
             if ans == 1:
                 data = loadImages(files)
                 scale = ones(3)
@@ -107,7 +106,7 @@ def run():
                 data = (data-dmin).astype(float32)/(dmax-dmin)
 
         # level at which the isosurface is computed
-        res = pg.askItems([
+        res = pf.askItems([
             _I('isolevel', 0.5),
             _I('algorithm', itemtype='hradio', choices=['cubes', 'tetrahedrons']),
             ])
@@ -122,7 +121,7 @@ def run():
 
     else:
         # data space: create a grid to visualize
-        if pg.ack("Large model (takes some time)?"):
+        if pf.ack("Large model (takes some time)?"):
             nx, ny, nz = 100, 150, 200  # for time testing
         else:
             nx, ny, nz = 6, 8, 10
@@ -147,14 +146,14 @@ def run():
     fast = True
 
     # Compute the isosurface
-    with pg.busyCursor():
+    with pf.busyCursor():
         with pf.Timing() as t:
             tri = sf.isosurface(data, level, nproc=4, tet=tet)
         ntri = len(tri)
         print(f"Got {ntri} triangles in {t.mem:.6f} seconds")
         if ntri > 0:
             S = pf.TriSurface(tri).scale(scale[::-1])
-            pg.draw(S, color='blue', bkcolor='red')
+            pf.draw(S, color='blue', bkcolor='red')
             pf.PF.update({'isosurf': S})
 
 

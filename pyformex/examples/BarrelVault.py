@@ -35,7 +35,6 @@ Create a parametric barrel vault.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -43,10 +42,10 @@ _name = pf.Path(__file__).stem
 
 def run():
     global barrel
-    pg.reset()
-    pg.wireframe()
+    pf.reset()
+    pf.wireframe()
 
-    res = pg.askItems([
+    res = pf.askItems([
         dict(name='m', value=10, text='number of modules in axial direction'),
         dict(name='n', value=8, text='number of modules in tangential direction'),
         dict(name='r', value=10., text='barrel radius'),
@@ -67,7 +66,7 @@ def run():
     # Create barrel
     barrel = (d+h+e).rotate(90, 1).translate(0, r).scale([1., a/(2*n), l/(2*m)]).cylindrical()
 
-    pg.draw(barrel)
+    pf.draw(barrel)
 
 if __name__ == '__draw__':
     run()

@@ -37,7 +37,6 @@ with a specific line.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -47,8 +46,8 @@ from pyformex.simple import sphere, regularGrid
 
 def run():
 
-    pg.clear()
-    pg.transparent()
+    pf.clear()
+    pf.transparent()
 
     nquad = 1
     nsphere = 5
@@ -75,16 +74,16 @@ def run():
 
 
     colors = ['red', 'green', 'blue', 'cyan']
-    [pg.draw(pf.Formex([[p0, p1]]), color=c, linewidth=2, alpha=0.7)
+    [pf.draw(pf.Formex([[p0, p1]]), color=c, linewidth=2, alpha=0.7)
      for p0, p1, c in zip(L0, L1, colors)]
 
     id=0
     for icolor, nhits in enumerate(Nhitsxline):
         for i in range(nhits):
-            pg.draw(P[ptsok][id], color=colors[icolor], marksize=5, alpha=1)
-            pg.draw(S.select([hittriangles[id]]), ontop=True, color=colors[icolor])
+            pf.draw(P[ptsok][id], color=colors[icolor], marksize=5, alpha=1)
+            pf.draw(S.select([hittriangles[id]]), ontop=True, color=colors[icolor])
             id+=1
-    pg.draw(S, alpha=0.3)
+    pf.draw(S, alpha=0.3)
 
 
 

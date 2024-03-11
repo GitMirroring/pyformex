@@ -35,15 +35,14 @@ Shows how to draw with textures and how to set a background image.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
 
 def run():
-    pg.clear()
-    pg.smooth()
+    pf.clear()
+    pf.smooth()
 
     image = pf.cfg['pyformexdir'] / 'data' / 'butterfly.png'
 
@@ -53,14 +52,14 @@ def run():
     H = G.replicm((3, 2)).toMesh().setProp(np.arange(1, 7)).centered()
     K = G.scale(200).toMesh()
     K.attrib(color='yellow', rendertype=2, texture=image)
-    pg.draw([F, H, K], texture=image)
-    pg.drawText(image, (200, 20), size=20)
+    pf.draw([F, H, K], texture=image)
+    pf.drawText(image, (200, 20), size=20)
 
-    pg.view('iso')
-    pg.zoomAll()
-    pg.zoom(0.5)
+    pf.view('iso')
+    pf.zoomAll()
+    pf.zoom(0.5)
 
-    pg.bgcolor(color=['white', 'yellow', 'yellow', 'white'], image=image)
+    pf.bgcolor(color=['white', 'yellow', 'yellow', 'white'], image=image)
 
 if __name__ == '__draw__':
     run()

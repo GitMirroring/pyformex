@@ -42,7 +42,6 @@ mathematical formulas.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -127,12 +126,12 @@ def KleinBottle(nu=128, nv=64, ru=(0.,1.), rv=(0.,1.)):
 
 def run():
     """Main script"""
-    pg.clear()
-    pg.smooth()
-    pg.view('front')
-    pg.transparent()
+    pf.clear()
+    pf.smooth()
+    pf.view('front')
+    pf.transparent()
 
-    res = pg.askItems(caption=_name, store=_name+'_data', items=[
+    res = pf.askItems(caption=_name, store=_name+'_data', items=[
         _I('nu', 128, text="#elements (longitudinal)"),
         _I('nv', 64, text="#elements (circumferential)"),
         _I('bottle', text="Geometry", itemtype='hradio',
@@ -146,7 +145,7 @@ def run():
             nu = res['nu'], nv=res['nv'],
             rv = (0.0, 1.0) if res['bottle'].startswith('full') else (0.5, 1.0),
         )
-        pg.draw(M, color=res['color'], bkcolor=res['bkcolor'])
+        pf.draw(M, color=res['color'], bkcolor=res['bkcolor'])
         pf.PF.update({_name:M})
 
 

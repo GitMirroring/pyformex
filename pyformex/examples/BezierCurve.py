@@ -36,7 +36,6 @@ on a Bezier curve.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -45,7 +44,7 @@ from pyformex.plugins.nurbs import pointsOnBezierCurve
 def run():
     predefined = ['514', '1234', '51414336', 'custom']
 
-    res = pg.askItems([
+    res = pf.askItems([
         dict(name='pattern', choices=predefined),
         dict(name='custom', value=''),
         ])
@@ -61,19 +60,19 @@ def run():
         s = 'l:' + s
     C = pf.Formex(s).toCurve()
 
-    pg.clear()
-    pg.linewidth(2)
-    pg.flat()
+    pf.clear()
+    pf.linewidth(2)
+    pf.flat()
 
-    pg.draw(C, bbox='auto', view='front')
-    pg.draw(C.coords)
-    pg.drawNumbers(C.coords)
+    pf.draw(C, bbox='auto', view='front')
+    pf.draw(C.coords)
+    pf.drawNumbers(C.coords)
 
-    pg.setDrawOptions({'bbox': None})
+    pf.setDrawOptions({'bbox': None})
     n = 100
     u = np.arange(n+1)*1.0/n
     P = pointsOnBezierCurve(C.coords, u)
-    pg.draw(P)
+    pf.draw(P)
 
 
 

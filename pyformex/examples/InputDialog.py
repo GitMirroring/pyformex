@@ -35,7 +35,6 @@ Example demonstrating the components of input dialogs.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -146,7 +145,7 @@ input_enablers = [
 def show():
     """Accept the data and show the results"""
     if dialog.validate():
-        pg.showText(pf.formatDict(dialog.results))
+        pf.showText(pf.formatDict(dialog.results))
 
 
 def close():
@@ -173,7 +172,7 @@ def run():
     global dialog
 
     # Create the modeless dialog widget
-    dialog = pg.Dialog(input_data, enablers=input_enablers, autoprefix=True,
+    dialog = pf.Dialog(input_data, enablers=input_enablers, autoprefix=True,
                     caption='Dialog',
                     actions = [('Close', close), ('Show', show)],
                     default='Show',

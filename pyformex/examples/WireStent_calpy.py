@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -84,7 +83,7 @@ def analysis(stent):
     """Perform a stent analysis."""
     global outfilename
 
-    if pg.checkWorkdir():
+    if pf.checkWorkdir():
         workdir = pf.cfg['workdir']
     else:
         tmpdir = pf.TempDir()
@@ -215,8 +214,8 @@ def postproc(coords, elements, displ, frc):
     # Creating a formex for displaying results is fairly easy
     elems = elements[:, :2]-1
     results = pf.Formex(coords[elems])
-    pg.clear()
-    pg.draw(results, color='black')
+    pf.clear()
+    pf.draw(results, color='black')
 
     # Now try to give the formex some meaningful colors.
     # The frc array returns element forces and has shape
@@ -230,31 +229,31 @@ def postproc(coords, elements, displ, frc):
     CS = ColorScale(['blue', 'yellow', 'red'], val.min(), val.max(), 0., 2., 2.)
     cval = np.array([CS.color(v) for v in val])
     #aprint(cval,header=['Red','Green','Blue'])
-    pg.clear()
-    pg.draw(results, color=cval)
+    pf.clear()
+    pf.draw(results, color=cval)
 
-    pg.bgcolor('lightgreen')
-    pg.linewidth(3)
+    pf.bgcolor('lightgreen')
+    pf.linewidth(3)
     x = pf.canvas.width()//2
-    TA = pg.drawText('Normal force in the members', (x, 100), size=32)
+    TA = pf.drawText('Normal force in the members', (x, 100), size=32)
     CLA = ColorLegend(CS, 100, 10, 20, 30, 200)
-    pg.decorate(CLA)
-    pg.sleep(3)
+    pf.decorate(CLA)
+    pf.sleep(3)
 
     # and a deformed plot on multiple scales
     dscales = np.arange(1, 6) * 1.0
     loadcase = 0
     for dscale in dscales:
         dcoords = coords + dscale * displ[:, 0:3, loadcase]
-        pg.clear()
-        pg.decorate(CLA)
-        pg.decorate(TA)
-        pg.linewidth(1)
-        pg.draw(results, color='darkgreen', wait=False)
-        pg.linewidth(3)
+        pf.clear()
+        pf.decorate(CLA)
+        pf.decorate(TA)
+        pf.linewidth(1)
+        pf.draw(results, color='darkgreen', wait=False)
+        pf.linewidth(3)
         deformed = pf.Formex(dcoords[elems])
-        pg.draw(deformed, color=cval)
-        pg.drawText('Deformed geometry (scale %.2f)' % dscale, (x, 70))
+        pf.draw(deformed, color=cval)
+        pf.drawText('Deformed geometry (scale %.2f)' % dscale, (x, 70))
 
 
 def run():
@@ -266,17 +265,17 @@ def run():
     stent = geometry()
 
     if pf.options.gui:
-        pg.reset()
-        pg.clear()
-        pg.draw(stent, view='iso')
+        pf.reset()
+        pf.clear()
+        pf.draw(stent, view='iso')
 
     results = analysis(stent)
 
     if pf.options.gui:
          postproc(*results)
 
-         if pg.ack("Show the analysis output file?"):
-             pg.showFile(outfilename)
+         if pf.ack("Show the analysis output file?"):
+             pf.showFile(outfilename)
 
 
 if __name__ == '__draw__':

@@ -52,7 +52,6 @@ During the second half, all texts remain on the canvas.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -78,21 +77,21 @@ def run():
     t = (R[:, 6] * len(T)).astype(int)
     f = (R[:, 7] * len(fonts) - 0.5).astype(int).clip(0, len(fonts)-1)
     rot = rotmin + R[:, 8] * (rotmax-rotmin)
-    pg.clear()
+    pf.clear()
 
-    pg.bgcolor('white')
-    pg.lights(False)
+    pf.bgcolor('white')
+    pf.lights(False)
     TA = None
 
 
     for i in range(n):
         print(fonts[f[i]])
-        TB = pg.drawText(T[t[i]], a[i], font=fonts[f[i]], size=size[i],
+        TB = pf.drawText(T[t[i]], a[i], font=fonts[f[i]], size=size[i],
                       color=list(colors[i]), rotate=rot[i])
-        pg.sleep(0.4)
+        pf.sleep(0.4)
         pf.script.breakpt()
         if i < n//2:
-            pg.undecorate(TA)
+            pf.undecorate(TA)
         TA = TB
 
 if __name__ == '__draw__':

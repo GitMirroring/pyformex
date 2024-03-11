@@ -38,7 +38,6 @@ sweeping, extruding, revolving or connecting.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -77,12 +76,12 @@ def run():
     Full = Half + Half.reflect(0).reverse()
     Section = Full.toMesh()
 
-    pg.clear()
-    pg.smoothwire()
-    pg.draw(Section, name='Section', color='red')
+    pf.clear()
+    pf.smoothwire()
+    pf.draw(Section, name='Section', color='red')
     methods = ['Cancel', 'Sweep', 'Connect', 'Extrude', 'ExtrudeQuadratic', 'Revolve', 'RevolveLoop', 'All']
 
-    method = pg.ask("Choose extrude method:", methods)
+    method = pf.ask("Choose extrude method:", methods)
     if method == 'All':
         methods = methods[1:-1]
     elif method != 'Cancel':
@@ -91,7 +90,7 @@ def run():
         return
 
     n = len(methods)
-    # pg.layout(n,3)
+    # pf.layout(n,3)
     t = pf.Timing(auto=True)
     for i, method in enumerate(methods):
         with t.newtag(f"Computing ({method})"):
@@ -116,11 +115,11 @@ def run():
             elif method == 'RevolveLoop':
                 Beam = Section.revolve(el, axis=1, angle=240., around=[-l, 0., 0.], loop=True)
 
-        # pg.viewport(i)
-        # pg.smoothwire()
+        # pf.viewport(i)
+        # pf.smoothwire()
         with t.newtag("Drawing"):
-            pg.clear()
-            pg.draw(Beam.getBorderMesh(), name='Beam', color='red', linewidth=2)
+            pf.clear()
+            pf.draw(Beam.getBorderMesh(), name='Beam', color='red', linewidth=2)
         pf.PF.update({f'Beam_{method}': Beam})
 
 

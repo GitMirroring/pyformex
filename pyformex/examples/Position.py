@@ -36,24 +36,23 @@ three points X of object B.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def drawObjectWithName(obj, name):
     """Draw an object and show its name at the center"""
-    pg.drawText(name, obj.center(), size=40)
-    pg.draw(obj)
+    pf.drawText(name, obj.center(), size=40)
+    pf.draw(obj)
 
 def drawPointsNumbered(pts, color, prefix):
     """Draw a set of points with their number"""
-    pg.draw(pts, color=color, ontop=True, nolight=True)
-    pg.drawNumbers(pf.Coords(pts), prefix=prefix)
+    pf.draw(pts, color=color, ontop=True, nolight=True)
+    pf.drawNumbers(pf.Coords(pts), prefix=prefix)
 
 
 def run():
-    pg.clear()
-    pg.smoothwire()
+    pf.clear()
+    pf.smoothwire()
 
     # The object to reposition
     A = pf.Formex('4:0123', 1).replic2(6, 3)
@@ -71,14 +70,14 @@ def run():
     Y = B[3, [1, 2, 0]]
     Y[2] = Y[0].trl([0., 1., 1.])
     drawPointsNumbered(Y, 'green', 'Y')
-    pg.zoomAll()
+    pf.zoomAll()
 
-    pg.pause()
+    pf.pause()
 
     # Reposition A so that X are aligned with Y
     C = A.position(X, Y)
-    pg.draw(C, color='blue')
-    pg.zoomAll()
+    pf.draw(C, color='blue')
+    pf.zoomAll()
 
 if __name__ == '__draw__':
     run()

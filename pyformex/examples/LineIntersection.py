@@ -35,7 +35,6 @@ Find the intersection points of polylines
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -84,9 +83,9 @@ def intersection(F1, F2):
 
 def run():
 
-    pg.reset()
-    pg.clear()
-    pg.flat()
+    pf.reset()
+    pf.clear()
+    pf.flat()
 
     line1 = circle(30.)
     line2 = line1.trl(0, 0.4)
@@ -98,8 +97,8 @@ def run():
     line1.setProp(1).prop[w1] = 5
     line2.setProp(3).prop[w2] = 4
 
-    pg.draw([line1, line2], linewidth=3)
-    pg.draw(X, marksize=10, ontop=True)
+    pf.draw([line1, line2], linewidth=3)
+    pf.draw(X, marksize=10, ontop=True)
 
 
 if __name__ == '__draw__':

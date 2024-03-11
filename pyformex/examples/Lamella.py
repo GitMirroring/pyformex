@@ -37,7 +37,6 @@ ring.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -45,7 +44,7 @@ _name = pf.Path(__file__).stem
 
 
 def run():
-    pg.clear()
+    pf.clear()
     nx=12   # number of modules in circumferential direction
     ny=8    # number of modules in meridional direction
     rd=100  # radius of the sphere cap
@@ -60,12 +59,12 @@ def run():
     else:
         f2 = e2.replicm((nx, 2), (2, 2*ny))
     g = (f1+f2).translate([0, a, 1]).spherical(scale=[180./nx, t/(2*ny+a), rd], colat=True)
-    pg.draw(e1+e2)
+    pf.draw(e1+e2)
 
-    pg.draw(f1+f2)
+    pf.draw(f1+f2)
 
-    pg.clear()
-    pg.draw(g)
+    pf.clear()
+    pf.draw(g)
 
 if __name__ == '__draw__':
     run()

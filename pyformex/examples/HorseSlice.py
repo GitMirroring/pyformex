@@ -43,20 +43,19 @@ The 'remove surface' option removes the surface, leaving only the curves.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
 def run():
-    pg.reset()
-    pg.smooth()
-    pg.lights(True)
+    pf.reset()
+    pf.smooth()
+    pf.lights(True)
 
     S = pf.TriSurface.read(pf.cfg['datadir'] / 'horse.off')
-    SA = pg.draw(S)
+    SA = pf.draw(S)
 
-    res = pg.askItems([
+    res = pf.askItems([
         _I('direction', [1., 0., 0.]),
         _I('number of sections', 20),
         _I('color', 'red'),
@@ -71,14 +70,14 @@ def run():
     c = res['color']
 
     slices = S.slice(dir=d, nplanes=n)
-    pg.linewidth(2)
-    pg.draw(slices, color=c, view=None, bbox='last', nolight=True, ontop=res['ontop'])
+    pf.linewidth(2)
+    pf.draw(slices, color=c, view=None, bbox='last', nolight=True, ontop=res['ontop'])
     pf.PF.update({'_HorseSlice_slices': slices})
 
     if res['remove surface']:
-        pg.undraw(SA)
+        pf.undraw(SA)
 
-    pg.zoomAll()
+    pf.zoomAll()
 
 
 if __name__ == '__draw__':

@@ -38,7 +38,6 @@ normal.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -55,11 +54,11 @@ def cutBorderClose(S, P, N):
 
 
 def run():
-    pg.smooth()
-    pg.linewidth(2)
-    pg.clear()
+    pf.smooth()
+    pf.linewidth(2)
+    pf.clear()
     S = pf.simple.sphere()
-    SA = pg.draw(S)
+    SA = pf.draw(S)
 
     p = 0
     for P, N, L, div in [
@@ -71,14 +70,14 @@ def run():
         ((-0.6, -0.6, 0.), (-1., -1., 0.), 3., 2),
         ]:
         B, S = cutBorderClose(S, P, N)
-        pg.draw(B)
+        pf.draw(B)
         p += 1
         E = B.extrude(div, dir=pf.at.normalize(N), length=L, eltype='tri3').setProp(p)
-        pg.draw(E)
+        pf.draw(E)
 
-    pg.draw(S)
-    pg.undraw(SA)
-    pg.zoomAll()
+    pf.draw(S)
+    pf.undraw(SA)
+    pf.zoomAll()
 
 
 if __name__ == '__draw__':

@@ -47,7 +47,6 @@ but we are working on an equivalent using the 'fontforge' library.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -56,10 +55,10 @@ _name = pf.Path(__file__).stem
 from pyformex.examples.Lima import *
 
 def run():
-    pg.resetAll()
-    pg.flat()
-    pg.linewidth(2)
-    pg.fgcolor('blue')
+    pf.resetAll()
+    pf.flat()
+    pf.linewidth(2)
+    pf.fgcolor('blue')
     grow('Plant1', ngen=7, clearing=False, text=False)
     data = pf.readGeometry(pf.cfg['datadir'] / 'blippo.pgf')
     curve = data['blippo-0']
@@ -67,7 +66,7 @@ def run():
     ctr = bb.center()
     siz = bb.sizes()
     curve.coords = curve.coords.trl(0, -ctr[0]).scale(50./siz[0])
-    pg.draw(curve, color='pyformex_pink', linewidth=5)
+    pf.draw(curve, color='pyformex_pink', linewidth=5)
 
 if __name__ == '__draw__':
     run()

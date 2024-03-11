@@ -35,7 +35,6 @@ Clips a mesh with sheared box without using VTK.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -45,14 +44,14 @@ from pyformex.plugins.gts_itf import gtsset
 
 
 def run():
-    pg.clear()
-    pg.smooth()
+    pf.clear()
+    pf.smooth()
 
     # Create two surfaces
     S1 = sphere(10).setProp(1)
     S2 = cuboid(*S1.bbox()).toMesh().scale([0.8, 0.8, 1]).rot(30, 1).rot(20, 0).shear(2, 1, 0.3).toSurface().setProp(6)
-    pg.draw(S1,alpha=1)
-    pg.draw(S2)
+    pf.draw(S1,alpha=1)
+    pf.draw(S2)
 
     # Create all the set operations
     S = S1.gts_set(S2, 'a', prop=[1,1,6,6], verbose=True)
@@ -65,11 +64,11 @@ def run():
 
     def show(item):
         key = item.value()
-        pg.clear()
+        pf.clear()
         if key in result:
-            pg.draw(result[key])
+            pf.draw(result[key])
 
-    dialog = pg.Dialog(caption="ClippingBox", items=[
+    dialog = pf.Dialog(caption="ClippingBox", items=[
         _I('info', "Which surface to display?", itemtype='label', text=''),
         _I('key', choices=list(result.keys()), itemtype='hpush', func=show,
            text=''),

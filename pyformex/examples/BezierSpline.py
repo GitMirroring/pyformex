@@ -39,12 +39,10 @@ degrees 1(red), 2(magenta) and 3(blue).
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-pg = pf.gui.guicore
-_I = pg._I
+_I = pf._I
 
 # Predefined set of points
 _pts = pf.Coords([
@@ -64,12 +62,12 @@ npts = 5
 
 def run():
     global npts  # makes this value persistent
-    pg.resetAll()
-    pg.clear()
-    pg.linewidth(2)
+    pf.resetAll()
+    pf.clear()
+    pf.linewidth(2)
 
     # Ask the user how many points he wants to use
-    res = pg.askItems([_I('npts', npts, text='How many points to use (2..%s)' % len(_pts))])
+    res = pf.askItems([_I('npts', npts, text='How many points to use (2..%s)' % len(_pts))])
     if not res:
         return
 
@@ -82,23 +80,23 @@ def run():
     colors = ['red', 'green', 'blue']
     collection = {}
     for closed in [False, True]:
-        pg.draw(pts)
-        pg.drawNumbers(pts)
+        pf.draw(pts)
+        pf.drawNumbers(pts)
         for d, c in zip(degrees, colors):
             print("Degree %s, %s" % (d, closed))
             B = pf.BezierSpline(pts, closed=closed, degree=d)
             collection["BezierSpline-degree:%s-closed:%s" % (d, closed)] = B
-            pg.draw(B, color=c)
+            pf.draw(B, color=c)
 
             t = np.arange(2*B.nparts)*0.5
             ipts = B.pointsAt(t)
-            pg.draw(ipts, color=c, marksize=10)
+            pf.draw(ipts, color=c, marksize=10)
             idir = B.directionsAt(t)
-            pg.drawVectors(ipts, 0.2*idir)
+            pf.drawVectors(ipts, 0.2*idir)
         # Translate the points to the right
         pts = pts.trl(0, 2.5)  # [:-1]
 
-    pg.zoomAll()
+    pf.zoomAll()
     pf.PF.update(collection)
 
 

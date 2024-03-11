@@ -36,7 +36,6 @@ to create a parametric cylindrical surface.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -51,10 +50,10 @@ def run():
     S = pf.TriSurface(C)
     pf.PF.update({'surface': S})
 
-    pg.clear()
-    pg.smoothwire()
-    pg.view('iso')
-    pg.draw(S, color='red', bkcolor='black')
+    pf.clear()
+    pf.smoothwire()
+    pf.view('iso')
+    pf.draw(S, color='red', bkcolor='black')
 
 if __name__ == '__draw__':
     run()

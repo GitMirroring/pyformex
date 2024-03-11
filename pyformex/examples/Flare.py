@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -65,7 +64,7 @@ def run():
         _I('color0', 'red', choices=color_choice),
         _I('color1', 'blue', choices=color_choice),
         ]
-    res = pg.askItems(data)
+    res = pf.askItems(data)
     if not res:
         return
 
@@ -87,9 +86,9 @@ def run():
                 F = addFlares(F)
 
     # Draw the structure
-    pg.clear()
-    pg.view('iso')
-    pg.draw(F, colormap=[color0, color1])
+    pf.clear()
+    pf.view('iso')
+    pf.draw(F, colormap=[color0, color1])
 
 if __name__ == '__draw__':
     run()

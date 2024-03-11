@@ -41,36 +41,35 @@ the scene first and then set/lock the layout.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def fourview():
-    pg.layout(4)
+    pf.layout(4)
     for i in range(1,4):
         pf.GUI.viewports.linkScene(i,0)
-    pg.viewport(0)
-    pg.view('front')
+    pf.viewport(0)
+    pf.view('front')
     pf.canvas.update()
     pf.canvas.camera.lockview()
-    pg.viewport(1)
-    pg.view('right')
+    pf.viewport(1)
+    pf.view('right')
     pf.canvas.camera.lockview()
-    pg.viewport(2)
-    pg.view('top')
+    pf.viewport(2)
+    pf.view('top')
     pf.canvas.camera.lockview()
-    pg.viewport(3)
-    pg.view('iso0')
+    pf.viewport(3)
+    pf.view('iso0')
     for i in range(1,4):
         pf.GUI.viewports[i].redrawAll()
         pf.GUI.viewports[i].zoomAll()
 
 def run():
-    pg.resetAll()
-    pg.frontview('xz')
-    pg.setTriade()
+    pf.resetAll()
+    pf.frontview('xz')
+    pf.setTriade()
     S = pf.Formex.read(pf.cfg['datadir'] / 'man.pgf')
-    pg.draw(S)
+    pf.draw(S)
     fourview()
 
 

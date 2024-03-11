@@ -43,7 +43,6 @@ image and can possibly be transformed to a sphere or a half sphere.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -57,14 +56,14 @@ ncol = 4
 
 
 def run():
-    pg.resetAll()
-    pg.flat()
-    pg.clear()
+    pf.resetAll()
+    pf.flat()
+    pf.clear()
     # Set default image filename
     filename = pf.cfg['datadir'] / 'butterfly.png'
     # Give user a change to change it
-    viewer = pg.widgets.ImageView(filename, maxheight=200)
-    res = pg.askItems([
+    viewer = pf.widgets.ImageView(filename, maxheight=200)
+    res = pf.askItems([
         _I('filename', filename, text='Image file', itemtype='filename',
            filter='img', mode='exist', preview=viewer),
         viewer,
@@ -81,7 +80,7 @@ def run():
     color = color.reshape(-1, 3)
     print(color.dtype, color.shape)
     F = pf.Formex('1:0').replicm((nx, ny))
-    FA = pg.draw(F, color=color, nolight=True)
+    FA = pf.draw(F, color=color, nolight=True)
 
     def channel(ch):
         color = np.zeros((ny,nx,3), dtype=np.float32)
@@ -112,7 +111,7 @@ def run():
     for i, ch in enumerate(channels):
         t = trl(i+1)
         color=channel(ch)
-        pg.draw(F.trl(t), color=channel(ch), nolight=True)
+        pf.draw(F.trl(t), color=channel(ch), nolight=True)
 
 
 if __name__ == '__draw__':

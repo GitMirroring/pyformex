@@ -35,7 +35,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -45,32 +44,32 @@ _name = pf.Path(__file__).stem
 from pyformex import simple
 
 def run():
-    pg.clear()
-    pg.smoothwire()
+    pf.clear()
+    pf.smoothwire()
 
     nx = 4
     ny = 3
     nz = 7
 
-    pg.delay(2)
+    pf.delay(2)
 
     # A rectangular mesh
     M1 = pf.simple.rectangle(nx, ny).toMesh().setProp(1)
     # Same mesh, rotated and translated
     M2 = M1.rotate(45, 0).translate([1., -1., nz]).setProp(3)
-    pg.draw([M1, M2])
+    pf.draw([M1, M2])
 
     # Leave out the first and the last two elements
     sel = np.arange(M1.nelems())[1:-2]
     m1 = M1.select(sel)
     m2 = M2.select(sel)
-    pg.clear()
-    pg.draw([m1, m2], view=None)
+    pf.clear()
+    pf.draw([m1, m2], view=None)
 
     # Connect both meshes to a hexaeder mesh
     m = m1.connect(m2, nz)
-    pg.clear()
-    pg.draw(m, color='red', view=None)
+    pf.clear()
+    pf.draw(m, color='red', view=None)
 
 if __name__ == '__draw__':
     run()

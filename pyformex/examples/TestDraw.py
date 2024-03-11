@@ -35,18 +35,17 @@ Example for testing the low level drawing functions
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
 from pyformex.gui import guicore as pg
-_I = pg._I
+_I = pf._I
 from numpy.random import rand
 
 
-pg.setDrawOptions({'clear': True, 'bbox': 'auto'})
-pg.linewidth(2)  # The linewidth option is not working nyet
+pf.setDrawOptions({'clear': True, 'bbox': 'auto'})
+pf.linewidth(2)  # The linewidth option is not working nyet
 
 geom_mode = ['Formex', 'Mesh']
 plexitude = [1, 2, 3, 4, 5, 6, 8]
@@ -127,7 +126,7 @@ def show():
     if C is not None:
         print("COLORS: shape=%s" % str(C.shape))
         print(C)
-    pg.draw(G, color=C, clear=True)
+    pf.draw(G, color=C, clear=True)
 
 
 def close():
@@ -150,10 +149,10 @@ def timeOut():
 
 def run():
     global dialog
-    pg.clear()
-    pg.lights(False)
+    pf.clear()
+    pf.lights(False)
     # Create the non-modal dialog widget and show it
-    dialog = pg.Dialog(items, caption='Drawing parameters', actions = [('Close', close), ('Show', show)], default='Show')
+    dialog = pf.Dialog(items, caption='Drawing parameters', actions = [('Close', close), ('Show', show)], default='Show')
     dialog.show(timeoutfunc=timeOut)
     pf.script.scriptLock(__file__)
 

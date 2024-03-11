@@ -35,7 +35,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -44,10 +43,10 @@ from pyformex import simple
 
 
 def run():
-    pg.resetAll()
-    pg.smoothwire()
-    pg.setDrawOptions({'clear': True, 'shrink': True})
-    pg.delay(1)
+    pf.resetAll()
+    pf.smoothwire()
+    pf.setDrawOptions({'clear': True, 'shrink': True})
+    pf.delay(1)
 
 
     # A square domain of triangles
@@ -96,7 +95,7 @@ def run():
             f'3 nodes closer than 2.2 from line ({line_p}, {line_n})',
             ]
 
-    pg.draw(F)
+    pf.draw(F)
 
     color = pf.cfg['canvas/colormap']
     prop = np.zeros(F.nelems(), dtype=pf.Int)
@@ -105,15 +104,15 @@ def run():
         prop[s] = i
         F.setProp(prop)
         print('%s (%s): %s' % (color[i], sum(s), t))
-        pg.draw(F,mode='flat')
+        pf.draw(F,mode='flat')
         i += 1
 
-    pg.delay(2)
+    pf.delay(2)
     print('Clip Formex to last selection')
-    pg.draw(F.clip(s), view=None)
+    pf.draw(F.clip(s), view=None)
 
     print('Clip complement')
-    pg.draw(F.cclip(s))
+    pf.draw(F.cclip(s))
 
 if __name__ == '__draw__':
     run()

@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -45,8 +44,8 @@ def run():
     # to click the Step button
     def show(F, view='front', clearscr=True):
         if clearscr:
-            pg.clear()
-        pg.draw(F, view=view)
+            pf.clear()
+        pf.draw(F, view=view)
         pf.canvas.update()
 
     # Here we go
@@ -63,7 +62,7 @@ def run():
     f1.setProp(1)
     f2.setProp(2)
     show(f1+f2)
-    pg.clear()
+    pf.clear()
     #draw(f2)
 
     #
@@ -88,11 +87,11 @@ def run():
 
     print("Create a dome from the circular layout")
     f2.setProp(3)
-    pg.viewAngles(0., -45., 0.)
+    pf.viewAngles(0., -45., 0.)
     show(scallop(6, 1, 2, 0), None, False)
 
 
-    howmany = pg.ask("How many / Which domes do you want?",
+    howmany = pf.ask("How many / Which domes do you want?",
                   ['One', 'Sequence', 'Custom', 'None'])
 
     n, f, c, r = [6, 1, 2., 0.]
@@ -121,13 +120,13 @@ def run():
     elif howmany == 'Custom':
        # Customized version
        while True:
-           res = pg.askItems([['n', n], ['f', f], ['c', c], ['r', r]])
+           res = pf.askItems([['n', n], ['f', f], ['c', c], ['r', r]])
            n = int(res['n'])
            f = int(res['f'])
            c = float(res['c'])
            r = float(res['r'])
            show(scallop(n, f, c, r), None)
-           if not pg.ack("Want to try another one?"):
+           if not pf.ack("Want to try another one?"):
                return
 
 if __name__ == '__draw__':

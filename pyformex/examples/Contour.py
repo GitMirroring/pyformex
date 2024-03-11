@@ -38,7 +38,6 @@ with pyFormex.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -128,11 +127,11 @@ def glyphCurves(font, c):
 def drawChar(font, c):
     CO = font.outline(c)
     O = outlineToCurves(CO)
-    pg.clear()
-    pg.draw(O.approx(chordal=0.001), clear=True)
+    pf.clear()
+    pf.draw(O.approx(chordal=0.001), clear=True)
     X = pf.Coords(CO.points)
-    pg.draw(X)
-    pg.drawNumbers(X)
+    pf.draw(X)
+    pf.drawNumbers(X)
 
 
 def setFont(font, size=24):
@@ -157,7 +156,7 @@ def run():
     setFont(default)
 
     choices = [chr(i) for i in range(32, 127)]
-    res = pg.askItems([
+    res = pf.askItems([
         _I('font', choices=fonts, value=default, func=on_font_change),
         _I('char', choices=choices, itemtype='push', value='@',
            func=on_char_change, count=16),
@@ -171,10 +170,10 @@ def run():
 
 
 if __name__ == '__draw__':
-    pg.clear()
-    pg.reset()
-    pg.smooth()
-    pg.lights(False)
+    pf.clear()
+    pf.reset()
+    pf.smooth()
+    pf.lights(False)
     run()
 
 

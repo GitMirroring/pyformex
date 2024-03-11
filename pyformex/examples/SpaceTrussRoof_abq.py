@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -71,10 +70,10 @@ def run():
     F = (top+bottom+dia)
 
     # Show upright
-    pg.createView('myview1', (0., -90., 0.))
-    pg.clear()
-    pg.linewidth(1)
-    pg.draw(F, view='myview1')
+    pf.createView('myview1', (0., -90., 0.))
+    pf.clear()
+    pf.linewidth(1)
+    pf.draw(F, view='myview1')
 
     ############
     #Creating FE-model
@@ -153,7 +152,7 @@ def run():
         )
     model = FEModel(M)
 
-    if not pg.checkWorkdir():
+    if not pf.checkWorkdir():
         return
 
     AbqData(model, P, [step], eprop=F.prop).write('SpaceTruss')

@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -86,11 +85,11 @@ class Bezier():
 
 def drawNumberedPoints(x, color):
     x = pf.Formex(x)
-    pg.draw(x, color=color)
-    pg.drawNumbers(x, color=color)
+    pf.draw(x, color=color)
+    pf.drawNumbers(x, color=color)
 
 def run():
-    pg.resetAll()
+    pf.resetAll()
     n = 100
     t = np.arange(n+1)/float(n)
 
@@ -98,11 +97,11 @@ def run():
         x = pf.Coords([[0., 0.], [1./3., d], [2./3., 4*d**2], [1., 0.]])
         drawNumberedPoints(x, 'red')
         H = pf.Formex(x.reshape(2, 2, 3))
-        pg.draw(H, color='red')
+        pf.draw(H, color='red')
         curve = Bezier(x)
         F = pf.Formex(curve.at(t))
         G = pf.formex.connect([F, F], bias=[0, 1])
-        pg.draw(G)
+        pf.draw(G)
 
 if __name__ == '__draw__':
     run()

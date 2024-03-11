@@ -36,7 +36,6 @@ and the pickable attribute of Actors.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -50,11 +49,11 @@ def simulate_pick(rect=None):
 
 
 def run():
-    pg.reset()
-    pg.clear()
-    pg.smoothwire()
-    pg.bgcolor('white')
-    pg.view('right')
+    pf.reset()
+    pf.clear()
+    pf.smoothwire()
+    pf.bgcolor('white')
+    pf.view('right')
 
     # Create some geometrical objects (sphere, cone, cylinder)
     objects = createGeometry()
@@ -63,20 +62,20 @@ def run():
     objects[1].attrib(pickable=False)
 
     # draw the objects
-    actors = pg.draw(objects)
-    pg.zoomAll()
+    actors = pf.draw(objects)
+    pf.zoomAll()
 
     # pick elements
     if pf.GUI.runallmode:
         # Start an autopick function
-        t = pg.Timer(2, simulate_pick)
-    pg.pick('element', prompt="Pick elements and notice that the cone is not pickable")
+        t = pf.Timer(2, simulate_pick)
+    pf.pick('element', prompt="Pick elements and notice that the cone is not pickable")
 
     # force pick from sphere and cone!
     if pf.GUI.runallmode:
         # Start an autopick function
-        t = pg.Timer(2, simulate_pick)
-    pg.pick('element', pickable=actors[:2], prompt="Pick elements and notice that this time the sphere and the cone are the only pickables")
+        t = pf.Timer(2, simulate_pick)
+    pf.pick('element', pickable=actors[:2], prompt="Pick elements and notice that this time the sphere and the cone are the only pickables")
 
 
 if __name__ == '__draw__':

@@ -41,7 +41,6 @@ A final extrusion in the z-direction delivers a quadratic volume.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -51,7 +50,7 @@ _name = pf.Path(__file__).stem
 
 
 def run():
-    pg.clear()
+    pf.clear()
 
     nx, ny, nz = 5, 3, 4
     #nx,ny,nz = 3,2,2
@@ -62,27 +61,27 @@ def run():
     sleep = 0
     central = nx//2 + ny//2 * nx + nz//2 * ny * nx
 
-    pg.smoothwire()
-    pg.view('iso')
-    pg.delay(0)
+    pf.smoothwire()
+    pf.view('iso')
+    pf.delay(0)
 
     a = pf.Formex([0., 0., 0.]).toMesh()   # a point pf.at.the origin
     print(a.elName())
-    pg.draw(a, color='black')
+    pf.draw(a, color='black')
 
-    pg.delay(sleep)
+    pf.delay(sleep)
 
     b = a.extrude(nx, 0, degree=degree)  # point extruded to quadratic line
     print(b.elName())
-    pg.draw(b.coords, wait=False)
-    pg.draw(b, color='red')
+    pf.draw(b.coords, wait=False)
+    pf.draw(b, color='red')
 
     c = b.extrude(ny, 1, degree=degree)  # line extruded to quadratic surface
     if serendipity:
         c = c.convert('quad8')  # .compact()
     print(c.elName())
-    pg.draw(c.coords, wait=False)
-    pg.draw(c, color='blue')
+    pf.draw(c.coords, wait=False)
+    pf.draw(c, color='blue')
     #return
 
     #c1 = c.trl(2,1.)
@@ -92,17 +91,17 @@ def run():
     d = c.extrude(nz, 2, degree=degree)  # surface extruded to quadratic volume
     d = d.compact()
     print(d.elName())
-    pg.clear()
-    pg.draw(d.coords, wait=False)
+    pf.clear()
+    pf.draw(d.coords, wait=False)
     #drawNumbers(d.coords)
-    pg.draw(d, color='yellow', bkcolor='black')
+    pf.draw(d, color='yellow', bkcolor='black')
 
     if noise:
         e = d.addNoise(noise)
-        pg.draw(e.coords, wait=False, clear=True)
-        pg.draw(e, color='cyan')
+        pf.draw(e.coords, wait=False, clear=True)
+        pf.draw(e, color='cyan')
 
-    pg.drawNumbers(d)
+    pf.drawNumbers(d)
     print("central = %s" % central)
     d.setProp(7)
     d.prop[central] = 0
@@ -119,8 +118,8 @@ def run():
     a = adj[0].symdiff(adj[1])[central]
     a = a[a>=0]
     d.prop[a] = 1
-    pg.clear()
-    pg.draw(d.getBorderMesh())
+    pf.clear()
+    pf.draw(d.getBorderMesh())
     pf.PF.update({'ExtrudeMesh': d})
 
 if __name__ == '__draw__':

@@ -35,7 +35,6 @@ This example illustrates how to create isocontours through pixel data.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -46,13 +45,13 @@ from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
 
 def run():
     global filename  # because we set it before updating globals
-    pg.resetAll()
-    pg.clear()
+    pf.resetAll()
+    pf.clear()
     # Set default image filename
     filename = pf.cfg['datadir'] / 'butterfly.png'
     # Give user a change to change it
-    viewer = pg.widgets.ImageView(filename, maxheight=200)
-    res = pg.askItems([
+    viewer = pf.widgets.ImageView(filename, maxheight=200)
+    res = pf.askItems([
         _I('filename', filename, text='Image file', itemtype='filename', filter='img', mode='exist', preview=viewer),
         viewer,
         _I('value', None, choices=['lightness', 'luminance', 'red', 'green', 'blue']),
@@ -78,7 +77,7 @@ def run():
     ny, nx = color.shape[:2]   # pixels move fastest in x-direction!
     color = color.reshape(-1, 3)
     F = pf.Formex('1:0').replicm((nx, ny))
-    FA = pg.draw(F, color=color, colormap=colortable, nolight=True)
+    FA = pf.draw(F, color=color, colormap=colortable, nolight=True)
     FA.alpha = 0.5
 
     if value == 'lightness':
@@ -96,14 +95,14 @@ def run():
     levels = levelmin + np.arange(1, n) * (levelmax-levelmin) / n  # change levels to adjust number and position of contours
     #print(levels)
     pf.canvas.settings.colormap = pf.refcfg['canvas/colormap'][:npalette]
-    pg.transparent()
+    pf.transparent()
     for col, level in enumerate(levels):
         seg = isoline(data, level, nproc=-1)
         C = pf.Formex(seg)
-        pg.draw(C, color=col, linewidth=3)
+        pf.draw(C, color=col, linewidth=3)
 
     if alpha == 0.0:
-        pg.undraw(FA)
+        pf.undraw(FA)
     else:
         FA.alpha = alpha
 

@@ -59,7 +59,6 @@ circle.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -70,27 +69,27 @@ def drawThePoints(N, n, color=None):
     umax = N.knots[-N.degree-1]
     u = umin + np.arange(n+1) * (umax-umin) / float(n)
     P = N.pointsAt(u)
-    pg.draw(P, color=color, marksize=5)
+    pf.draw(P, color=color, marksize=5)
 
 def run():
-    pg.clear()
-    pg.linewidth(2)
-    pg.flat()
+    pf.clear()
+    pf.linewidth(2)
+    pf.flat()
 
     F = pf.Formex([[[1., 0., 0.]], [[1., 1., 0.]]]).rosette(4, 90.)
-    pg.draw(F)
-    pg.drawNumbers(F)
-    pg.zoomAll()
-    pg.setDrawOptions(bbox=None)
-    pg.showDoc()
+    pf.draw(F)
+    pf.drawNumbers(F)
+    pf.zoomAll()
+    pf.setDrawOptions(bbox=None)
+    pf.showDoc()
 
     pts = F.coords.reshape(-1, 3)
 
-    pg.draw(pf.simple.circle(2, 4), color='yellow', linewidth=4)
+    pf.draw(pf.simple.circle(2, 4), color='yellow', linewidth=4)
 
     for degree, c in zip(range(1, 4), range(3)):
         N = pf.NurbsCurve(pts, degree=degree, closed=True)
-        pg.draw(N, color=c)
+        pf.draw(N, color=c)
         drawThePoints(N, 16, color=c)
 
     for w, c in zip([np.sqrt(2.), np.sqrt(2.)/2., 0.25, 0.], [3, 4, 5, 7]):
@@ -99,7 +98,7 @@ def run():
         pts4.deNormalize(wts)
         pts4 = Coords4(np.concatenate([pts4, pts4[:1]], axis=0))
         N = pf.NurbsCurve(pts4, degree=2, closed=False, blended=False)
-        pg.draw(N, color=c)
+        pf.draw(N, color=c)
         drawThePoints(N, 16, color=c)
 
 

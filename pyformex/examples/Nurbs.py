@@ -48,7 +48,6 @@ the curve are shown.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -72,8 +71,8 @@ custom = ''
 
 
 def run():
-    pg.resetAll()
-    res = pg.askItems([
+    pf.resetAll()
+    res = pf.askItems([
         dict(name='pattern', value=pattern, choices=predefined),
         dict(name='custom', value=custom),
         ], enablers=[('pattern', 'custom', 'custom')])
@@ -91,15 +90,15 @@ def run():
         pat = 'l:' + pat
     C = pf.Formex(pat).toCurve()
 
-    pg.clear()
-    pg.linewidth(2)
-    pg.flat()
+    pf.clear()
+    pf.linewidth(2)
+    pf.flat()
 
-    pg.draw(C.coords)
-    pg.drawNumbers(C.coords)
-    pg.setDrawOptions({'bbox': None})
+    pf.draw(C.coords)
+    pf.drawNumbers(C.coords)
+    pf.setDrawOptions({'bbox': None})
 
-    cmap = pg.colormap() * 2
+    cmap = pf.colormap() * 2
     n = min(len(C.coords), len(cmap))
     dmax = 7  # maximum Nurbs degree we can draw in OpenGL
     for d in range(1, n):
@@ -107,16 +106,16 @@ def run():
         c = cmap[(d-1) % len(cmap)]  # wrap around if color map is too short
         N = pf.NurbsCurve(C.coords, degree=d)
         if d <= dmax:
-            pg.draw(N, color=c)
-            pg.draw(N.knotPoints(), color=c, marksize=10)
+            pf.draw(N, color=c)
+            pf.draw(N.knotPoints(), color=c, marksize=10)
         else:
-            pg.draw(N.approx(), color=c)
-            pg.draw(N.knotPoints(), color=c, marksize=5)
+            pf.draw(N.approx(), color=c)
+            pf.draw(N.knotPoints(), color=c, marksize=5)
 
     n = 100
     u = np.arange(n+1)*1.0/n
     x = N.pointsAt(u)
-    pg.draw(x)
+    pf.draw(x)
 
 if __name__ == '__draw__':
     run()

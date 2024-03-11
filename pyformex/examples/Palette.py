@@ -36,20 +36,19 @@ of (ncolors+1) x (ncolors-1) squares.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
 
 def run():
-    pg.clear()
-    pg.flat()
+    pf.clear()
+    pf.flat()
     palette = pf.canvas.settings.colormap
     ncolors = len(palette)
     F = pf.Formex('4:0123').replicm((ncolors//2, 2)).setProp(np.arange(ncolors))
     G = pf.Formex('4:0123').replicm((ncolors+1, ncolors-1)).setProp(np.arange(ncolors))
-    pg.draw(pf.align([F, G], '|00', offset=[1., 0., 0.]))
+    pf.draw(pf.align([F, G], '|00', offset=[1., 0., 0.]))
 
 
 if __name__ == '__draw__':

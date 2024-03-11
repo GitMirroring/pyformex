@@ -44,14 +44,12 @@ structures.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 from pyformex.plugins.imagearray import *
-pg = pf.gui.guicore
-_I = pg._I
-_G = pg._G
+_I = pf._I
+_G = pf._G
 
 dialog = None
 savefile = None
@@ -101,17 +99,17 @@ def createSuperShape():
 
 def drawGrid():
     """Show the last created grid"""
-    pg.clear()
-    pg.wireframe()
-    pg.view('front')
-    pg.draw(B, color=grid_color)
+    pf.clear()
+    pf.wireframe()
+    pf.view('front')
+    pf.draw(B, color=grid_color)
 
 
 def drawSuperShape():
     """Show the last created super shape"""
     global color, colormap
-    pg.clear()
-    pg.smoothwire()
+    pf.clear()
+    pf.smoothwire()
     if isinstance(color, str) and color.startswith('file:'):
         print("trying to convert color")
         im = QImage('Elevation-800.jpg')
@@ -121,7 +119,7 @@ def drawSuperShape():
         color, colormap = qimage2glcolor(im.scaled(nx, ny))[0]
         print(color.shape)
 
-    pg.draw(F, color=color, colormap=colormap, bkcolor=bkcolor)
+    pf.draw(F, color=color, colormap=colormap, bkcolor=bkcolor)
 
 
 def acceptData():
@@ -168,7 +166,7 @@ def save():
     global savefile
     show()
     if savefile is None:
-        filename = pg.askFilename(filter="Text files (*.txt)")
+        filename = pf.askFilename(filter="Text files (*.txt)")
         if filename:
             savefile = open(filename, 'a')
     if savefile:
@@ -188,7 +186,7 @@ def replay():
         savefile.close()
     else:
         filename = pf.cfg['datadir'] / 'supershape.txt'
-        filename = pg.askFilename(filename, filter="Text files (*.txt)")
+        filename = pf.askFilename(filename, filter="Text files (*.txt)")
     if filename:
         savefile = open(filename, 'r')
         for line in savefile:
@@ -228,7 +226,7 @@ dialog_items = [
 
 dialog_actions = [
     ('Close', close),
-    ('Reset', pg.reset),
+    ('Reset', pf.reset),
     ('Replay', replay),
     ('Save', save),
     ('Grid', showGrid),
@@ -249,7 +247,7 @@ def createDialog():
     global dialog
 
     # Create the dialog
-    dialog = pg.Dialog(
+    dialog = pf.Dialog(
         caption = 'SuperShape parameters',
         items = dialog_items,
         actions = dialog_actions,
@@ -263,14 +261,14 @@ def createDialog():
 
 def run():
     """Show the dialog"""
-    pg.resetAll()
-    pg.clear()
-    pg.smoothwire()
-    pg.lights(True)
-    pg.transparent(False)
+    pf.resetAll()
+    pf.clear()
+    pf.smoothwire()
+    pf.lights(True)
+    pf.transparent(False)
     createDialog()
-    pg.setView('eggview', (0., -30., 0.))
-    pg.view('eggview')
+    pf.setView('eggview', (0., -30., 0.))
+    pf.view('eggview')
     dialog.show(timeoutfunc=timeOut)
     pf.script.scriptLock(__file__)
 

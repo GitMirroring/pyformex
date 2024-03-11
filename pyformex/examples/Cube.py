@@ -40,7 +40,6 @@ face, or a color gradient over the faces.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -80,9 +79,9 @@ def showCube(base, color):
         cube = cube_tri(color)
     else:
         cube = cube_quad(color)
-    pg.draw(cube, clear=True)
+    pf.draw(cube, clear=True)
     pf.PF.update({f'Cube_{base}_{color}': cube})
-#    pg.zoomAll()
+#    pf.zoomAll()
 
 
 def show():
@@ -97,7 +96,7 @@ def showAll():
     for base in baseshape:
         for color in colormode:
             showCube(base, color)
-            pg.sleep(1)
+            pf.sleep(1)
 
 
 def timeout():
@@ -112,12 +111,12 @@ def run():
     """Show the dialog"""
     global dialog
 
-    pg.clear()
-    pg.reset()
-    pg.smooth()
-    pg.view('iso')
+    pf.clear()
+    pf.reset()
+    pf.smooth()
+    pf.view('iso')
 
-    dialog = pg.Dialog(caption=_name, store=_name+'_data', items=[
+    dialog = pf.Dialog(caption=_name, store=_name+'_data', items=[
         _I('Base', 'Quad', choices=baseshape),
         _I('Color', 'Full', choices=colormode),
     ], actions=[('Close', None), ('ShowAll', showAll), ('Show', show)])

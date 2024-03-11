@@ -36,7 +36,6 @@ This example shows how to find out if points are inside a closed surface.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -46,7 +45,7 @@ filename = pf.cfg['datadir'] / 'horse.off'
 
 def getData():
     """Ask input data from the user."""
-    dia = pg.Dialog(caption=_name, store=_name+'_data', items=[
+    dia = pf.Dialog(caption=_name, store=_name+'_data', items=[
         _G('Surface', [
             _I('surface', 'file', choices=['file', 'sphere']),
             _I('filename', filename, text='Image file', itemtype='filename', filter='surface', mode='exist'),
@@ -87,7 +86,7 @@ def create():
     if refine > S.nedges():
         S = S.refine(refine)
 
-    pg.draw(S, color='red')
+    pf.draw(S, color='red')
 
     if not S.isClosedManifold():
         warning("This is not a closed manifold surface. Try another.")
@@ -104,8 +103,8 @@ def create():
     siz = np.array(S.sizes())
     tr = np.array(trl)
     P = pf.Formex(P.reshape(-1, 3)).resized(sc*siz).centered().translate(tr*siz)
-    pg.draw(P, marksize=1, color='black')
-    pg.zoomAll()
+    pf.draw(P, marksize=1, color='black')
+    pf.zoomAll()
 
     return S, P
 
@@ -116,7 +115,7 @@ def testInside(S, P, method, atol, multi):
     print("Testing %s points against %s faces" % (P.nelems(), S.nelems()))
 
     bb = pf.bboxIntersection(S, P)
-    pg.drawBbox(bb, color='red', linewidth=2)
+    pf.drawBbox(bb, color='red', linewidth=2)
     P = pf.Coords(P).points()
 
     if method == 'vtk' and not pf.utils.Module.has('vtk'):
@@ -130,13 +129,13 @@ def testInside(S, P, method, atol, multi):
           f" found {len(ind)} inside points in {t.mem:.6f} seconds")
 
     if len(ind) > 0:
-        pg.draw(P[ind], color='green', marksize=3, ontop=True, nolight=True, bbox='last')
+        pf.draw(P[ind], color='green', marksize=3, ontop=True, nolight=True, bbox='last')
 
 
 def run():
-    pg.resetAll()
-    pg.clear()
-    pg.smooth()
+    pf.resetAll()
+    pf.clear()
+    pf.smooth()
 
     if getData():
         S, P = create()

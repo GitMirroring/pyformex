@@ -37,7 +37,6 @@ the usual pyFormex methods.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -72,16 +71,16 @@ def draw3DText(text, font=None, ftsize=10, color=None, texmode=2, ontop=True):
     tc = ft.texCoords(text)
     if color is None:
         color = pf.canvas.settings.bgcolor
-    pg.draw(G, color=color, texture=ft, texcoords=tc, texmode=texmode, ontop=ontop)
-    pg.zoom(2)
+    pf.draw(G, color=color, texture=ft, texcoords=tc, texmode=texmode, ontop=ontop)
+    pf.zoom(2)
 
 
 def run():
-    pg.clear()
-    pg.flat()
+    pf.clear()
+    pf.flat()
     fonts = pf.utils.listMonoFonts()
     center = (pf.canvas.width()//2, pf.canvas.height()//2)
-    res = pg.askItems([
+    res = pf.askItems([
         _I('text', 'pyFormex\nrules\nthe world!', itemtype='text'),
         _I('font', choices=fonts),
         ])

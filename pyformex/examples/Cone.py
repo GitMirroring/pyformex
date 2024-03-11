@@ -39,7 +39,6 @@ techniques = ['dialog', 'color']
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -49,19 +48,19 @@ from pyformex import simple
 
 def run():
     global Cone, B1, B2, B3
-    pg.reset()
-    pg.smooth()
+    pf.reset()
+    pf.smooth()
     r=3.
     h=15.
     n=64
 
     Cone = pf.simple.sector(r, 360., n, n, h=h, diag=None)
     #C.setProp(0)
-    pg.draw(Cone, view='bottom')
+    pf.draw(Cone, view='bottom')
     #setDrawOptions({'bbox':None})
 
     print([str(i) for i in range(4)])
-    ans = pg.ask('How many balls do you want?', ['0', '1', '2', '3'])
+    ans = pf.ask('How many balls do you want?', ['0', '1', '2', '3'])
 
     try:
         nb = int(ans)
@@ -72,19 +71,19 @@ def run():
         B = pf.simple.sphere3(n, n, r=0.9*r, bot=-90, top=90)
         B1 = B.translate([0., 0., 0.95*h])
         B1.setProp(1)
-        pg.draw(B1)
+        pf.draw(B1)
 
         if nb > 1:
             B2 = B.translate([0.2*r, 0., 1.15*h])
             B2.setProp(2)
-            pg.draw(B2)
+            pf.draw(B2)
 
         if nb > 2:
             B3 = B.translate([-0.2*r, 0.1*r, 1.25*h])
             B3.setProp(6)
-            pg.draw(B3)
+            pf.draw(B3)
 
-        pg.zoomAll()
+        pf.zoomAll()
 
 
 if __name__ == '__draw__':

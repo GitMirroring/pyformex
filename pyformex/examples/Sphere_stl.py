@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -42,7 +41,7 @@ _name = pf.Path(__file__).stem
 
 
 def run():
-    pg.clear()
+    pf.clear()
     top = 0.
     bot = -90.
     r = 1.
@@ -56,10 +55,10 @@ def run():
         dx = 360./(m+i)
         f = pf.Formex([[[j*dx, (i+1)*dy, 0]] for j in range(m+i+1)])
         F.append(f)
-        pg.draw(F)
+        pf.draw(F)
 
     # Create Lines
-    if pg.ack("Create Line model?"):
+    if pf.ack("Create Line model?"):
         G = [[], [], []]
         for i, f in enumerate(F[1:]):
             G[0].append(pf.connect([f, f], bias=[0, 1]))
@@ -71,15 +70,15 @@ def run():
             f.setProp(i)
         G = pf.Formex.concatenate(G)
 
-        pg.clear()
-        pg.draw(G)
+        pf.clear()
+        pf.draw(G)
         print(G.bbox())
         L = G.translate([0, bot, r]).spherical()
-        pg.clear()
-        pg.draw(L)
+        pf.clear()
+        pf.draw(L)
 
     # Create Triangles
-    if pg.ack("Create Surface model?"):
+    if pf.ack("Create Surface model?"):
         G = [[], []]
         for i, f in enumerate(F[1:]):
            G[0].append(pf.connect([F[i], f, f], bias=[0, 1, 0]))
@@ -90,21 +89,21 @@ def run():
            f.setProp(i+1)
         G = pf.Formex.concatenate(G)
 
-        pg.clear()
-        pg.draw(G)
+        pf.clear()
+        pf.draw(G)
 
-        pg.smoothwire()
+        pf.smoothwire()
         #pf.canvas.update()
         T = G.translate([0, bot, r]).spherical()
-        pg.clear()
-        pg.draw(T)
+        pf.clear()
+        pf.draw(T)
 
         T += T.reflect(2)
-        pg.clear()
-        pg.draw(T)
+        pf.clear()
+        pf.draw(T)
 
-        if pg.ack('Export this model in STL format?', default='No'):
-            fn = pg.askFilename(pf.cfg['workdir'], "Stl files (*.stl)")
+        if pf.ack('Export this model in STL format?', default='No'):
+            fn = pf.askFilename(pf.cfg['workdir'], "Stl files (*.stl)")
             if fn:
                 from pyformex.filewrite import writeSTL
                 writeSTL(fn, T.coords)

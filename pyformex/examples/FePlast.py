@@ -40,7 +40,6 @@ Calculix.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -54,8 +53,8 @@ from pyformex.mesh import *
 
 
 def run():
-    pg.reset()
-    pg.clear()
+    pf.reset()
+    pf.clear()
 
     processor = 'abq'   # set to 'ccx' for calculix
 
@@ -86,7 +85,7 @@ def run():
 
 
     # User input
-    res = pg.askItems(caption=_name, store=_name_+'_data', items=[
+    res = pf.askItems(caption=_name, store=_name_+'_data', items=[
         _I('geometry', choices=['Plain rectangle', 'Rectangle with hole'], text='Plate geometry'),
         _I('material', choices=['Elastic', 'Plastic'], text='Material model'),
         _I('eltype', choices=['quad4', 'quad8', 'hex8', 'hex20'], text='Element type'),
@@ -113,10 +112,10 @@ def run():
 
     plate = plate.convert(res['eltype'])
 
-    pg.draw(plate)
+    pf.draw(plate)
 
     # model is completely shown, keep camera bbox fixed
-    pg.setDrawOptions({'bbox': 'last', 'marksize': 8})
+    pf.setDrawOptions({'bbox': 'last', 'marksize': 8})
 
     # Assemble the FEmodel (this may renumber the nodes!)
     FEM = FEModel(meshes=[plate])
@@ -178,8 +177,8 @@ def run():
     nxz = FEM.coords.test(dir=1, max=tol)  # test for points in the xz plane
     nyz = np.where(nyz)[0]  # the node numbers passing the above test
     nxz = np.where(nxz)[0]
-    pg.draw(FEM.coords[nyz], color='cyan')
-    pg.draw(FEM.coords[nxz], color='green')
+    pf.draw(FEM.coords[nyz], color='cyan')
+    pf.draw(FEM.coords[nxz], color='green')
 
     # Define the boundary conditions
     # For Abaqus, we could define it like follows
@@ -194,12 +193,12 @@ def run():
     # First we detect the border
     brd, ind = FEM.meshes()[0].getBorder(return_indices=True)
     BRD = pf.Mesh(FEM.coords, brd).compact()
-    pg.draw(BRD, color='red', linewidth=2)
+    pf.draw(BRD, color='red', linewidth=2)
     xmax = BRD.bbox()[1][0]   # the maximum x coordinate
     loaded = BRD.test(dir=0, min=xmax-tol)
     # The loaded border elements
     loaded = np.where(loaded)[0]
-    pg.draw(BRD.select(loaded), color='blue', linewidth=4)
+    pf.draw(BRD.select(loaded), color='blue', linewidth=4)
     # sort the load elements by the local loaded edge number
     lind = ind[loaded]
     samefacerows = pf.at.collectRowsByColumnValue(ind[loaded], 1)
@@ -250,7 +249,7 @@ def run():
     tmpdir = pf.cfg['workdir']
     if not tmpdir.is_writable_dir():
         tmpdir = pf.cfg['tmpdir']
-    fn = pg.askFilename(tmpdir / 'feplast1.inp', filter='inp')
+    fn = pf.askFilename(tmpdir / 'feplast1.inp', filter='inp')
 
     if fn:
         cmd = None
@@ -279,7 +278,7 @@ def run():
             P = pf.utils.command("ccx -i %s" % job)
             print(P.stdout)
 
-            if pg.ack('Create the result database?'):
+            if pf.ack('Create the result database?'):
                 DB = ccxdat.createResultDB(FEM)
                 ngp = 8
                 fn = fn.with_suffix('.dat')
@@ -297,7 +296,7 @@ You can now use the postproc menu to display results""", actions=['Cancel', 'OK'
 
 
 if __name__ == '__draw__':
-    pg.smoothwire()
+    pf.smoothwire()
     run()
 
 # End

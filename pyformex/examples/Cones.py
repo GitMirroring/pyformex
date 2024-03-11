@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -125,9 +124,9 @@ def run():
         ] + [
         _I('diag', diag, itemtype='radio', choices=['', 'u', 'd'])
         ]
-    dialog = pg.Dialog(items)
+    dialog = pf.Dialog(items)
 
-    while not dialog.result() == pg.Dialog.TIMEOUT:
+    while not dialog.result() == pf.Dialog.TIMEOUT:
         res = dialog.getResults()
         if not res:
             break
@@ -137,9 +136,9 @@ def run():
         G = cone1(r0, r1, h, t, nr, nt, diag).swapAxes(1, 2).trl(0, 2*max(r0, r1))
         G.setProp(1)
         H = F+G
-        pg.clear()
-        pg.smoothwire()
-        pg.draw(H)
+        pf.clear()
+        pf.smoothwire()
+        pf.draw(H)
         return
 
 

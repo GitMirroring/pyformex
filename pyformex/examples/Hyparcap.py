@@ -36,15 +36,14 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
 
 def run():
-    pg.clear()
-    pg.wireframe()
+    pf.clear()
+    pf.wireframe()
 
     a = 5  # verdeelparameter
     x = -((1-np.sqrt(5))/2)  # gulden getal
@@ -72,7 +71,7 @@ def run():
     j=vlakblad2.map(lambda x, y, z: [x, y, k1*x*y])
     #overige bladen genereren
     hyparcap=j.translate([c, c, 0]).rosette(m, 360./m, 2, [0., 0., 0.])
-    pg.draw(hyparcap)
+    pf.draw(hyparcap)
 
 
 if __name__ == '__draw__':

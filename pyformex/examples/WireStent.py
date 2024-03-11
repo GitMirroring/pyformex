@@ -33,15 +33,14 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def drawFull(M):
-    pg.draw(M)
-    pg.drawNumbers(M, color='red')
-    pg.draw(M.coords)
-    pg.drawNumbers(M.coords, gravity='NE')
+    pf.draw(M)
+    pf.drawNumbers(M, color='red')
+    pf.draw(M.coords)
+    pf.drawNumbers(M.coords, gravity='NE')
 
 class DoubleHelixStent():
     """Constructs a double helix wire stent.
@@ -131,10 +130,10 @@ class DoubleHelixStent():
 
 def run():
     """Ask the user for data and show the corresponding Wire Stent."""
-    pg.wireframe()
-    pg.reset()
+    pf.wireframe()
+    pf.reset()
 
-    dia = pg.Dialog(caption=_name, store=_name+'_data', items=[
+    dia = pf.Dialog(caption=_name, store=_name+'_data', items=[
         _I('De', 10., text='External diameter of the stent'),
         _I('L', 80., text='Length of the stent'),
         _I('nx', 6, min=1, text='Number of wires in a single winding direction '),
@@ -149,21 +148,21 @@ def run():
 
     show = res.pop('show')
     H = DoubleHelixStent(**res)
-    pg.clear()
-    pg.smooth()
-    pg.view('iso')
+    pf.clear()
+    pf.smooth()
+    pf.view('iso')
 
     if show=='Curves':
         wires = H.getWireAxes()
         # Draw the clockwise and anticlockwise wires with different color
-        pg.draw(wires[0], color='black')
-        pg.draw(wires[1], color='magenta')
+        pf.draw(wires[0], color='black')
+        pf.draw(wires[1], color='magenta')
         pf.PF[_name+'_curves'] = wires[0]
     else:
         F = H.getFormex()
         if show=='Mesh':
             F = F.toMesh()
-        pg.draw(F)
+        pf.draw(F)
         pf.PF[_name] = F
 
 if __name__ == '__draw__':

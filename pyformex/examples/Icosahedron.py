@@ -44,13 +44,12 @@ is shown.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def run():
-    pg.smooth()
-    pg.clear()
+    pf.smooth()
+    pf.clear()
 
     from pyformex.arraytools import golden_ratio as phi
     s = np.sqrt(1.+phi*phi)
@@ -60,26 +59,26 @@ def run():
     M = I.subdivide(10)
     S = M.projectOnSphere()
 
-    pg.delay(0)
-    pg.draw(S, color='red')
+    pf.delay(0)
+    pf.draw(S, color='red')
 
     a0 = 1./a
     a1 = 1./s - a0
-    A = pg.draw(I.scale(a0), color='yellow')
-    pg.zoomAll()
+    A = pf.draw(I.scale(a0), color='yellow')
+    pf.zoomAll()
     n = 100
-    pg.delay(0.05)
-    with pg.busyCursor():
+    pf.delay(0.05)
+    with pf.busyCursor():
         for i in np.arange(n+1)/float(n):
-            B = pg.draw(I.scale(a0+i*a1), color='yellow', bbox='last')
-            pg.undraw(A)
+            B = pf.draw(I.scale(a0+i*a1), color='yellow', bbox='last')
+            pf.undraw(A)
             A = B
 
-    pg.delay(2)
-    pg.wait()
-    pg.draw(I.scale(1./phi), color='yellow')
-    pg.undraw(A)
-    pg.delay(0)
+    pf.delay(2)
+    pf.wait()
+    pf.draw(I.scale(1./phi), color='yellow')
+    pf.undraw(A)
+    pf.delay(0)
 
 if __name__ == '__draw__':
     run()

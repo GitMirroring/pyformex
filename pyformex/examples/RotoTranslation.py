@@ -37,13 +37,12 @@ reference system after a number of affine transformations.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
 def atExit():
-    pg.delay(savewait)
+    pf.delay(savewait)
 
 def createScene(text=None, caged=True, color=None, move=0):
     """Create a scene of the story.
@@ -58,19 +57,19 @@ def createScene(text=None, caged=True, color=None, move=0):
         H, C, CS = [i.rotate(30, 1).rotate(-10., 2).translate([0., -move*0.1, 0.]) for i in [H, C, CS]]
 
     if caged:
-        cage = pg.draw(C, mode='wireframe', wait=False,)
+        cage = pf.draw(C, mode='wireframe', wait=False,)
     else:
         cage = None
     if color is None:
         color = 1 + np.random.randint(6)
     H.setProp(color)
-    horse = pg.draw(H)
+    horse = pf.draw(H)
     if text:
-        pg.drawText(text, (20, line), size=20)
+        pf.drawText(text, (20, line), size=20)
         line += line_inc * len(text.split('\n'))
-    pg.drawAxes(CS, size=0.5, psize=0.0)
-    pg.zoomAll()
-    pg.zoom(0.5)
+    pf.drawAxes(CS, size=0.5, psize=0.0)
+    pf.zoomAll()
+    pf.zoom(0.5)
     return horse, cage
 
 
@@ -78,14 +77,14 @@ def run():
     global line, line_inc, H, C, CS, savewait
     line_inc = -40
     line = pf.canvas.height() + line_inc
-    savewait = pg.delay(0.5)
-    pg.clear()
-    pg.lights(True)
-    pg.view('iso')
-    pg.smooth()
-    pg.transparent(state=False)
-    pg.linewidth(2)
-    pg.setDrawOptions({'bbox': None})
+    savewait = pf.delay(0.5)
+    pf.clear()
+    pf.lights(True)
+    pf.view('iso')
+    pf.smooth()
+    pf.transparent(state=False)
+    pf.linewidth(2)
+    pf.setDrawOptions({'bbox': None})
 
     # read the model of the horse
     F = pf.Formex.read(pf.cfg['datadir'] / 'horse.pgf')
@@ -104,7 +103,7 @@ def run():
     # Scene 0: The story starts idyllic
     T = 'There once was a white horse running free in the forest.'
     script += [createScene(text=T, caged=False, color=7)]
-    pg.sleep(3)
+    pf.sleep(3)
 
     # Scene 1: Things turn out badly
     T = 'Some wicked pyFormex user caged the horse and transported it around.'
@@ -112,7 +111,7 @@ def run():
     H, CS = [i.translate([0., 3., 6.]) for i in [H, CS]]
     C = pf.simple.cuboid(*H.bbox())
     script += [createScene(text=T)]
-    pg.sleep(2)
+    pf.sleep(2)
 
     # Scene 2..n: caged movements
     T = 'The angry horse randomly changed colour at each step.'
@@ -120,35 +119,35 @@ def run():
     m = len(script)
     n = 16
     script += [createScene(move=i) for i in range(m, n, 1)]
-    pg.sleep(2)
+    pf.sleep(2)
 
     # Scene n+1: the escape
     T = 'Finally the horse managed to escape from the cage.\nIt wanted to go back home and turned black,\nso it would not be seen in the night.'
     escape = script[-1]
     script += [createScene(text=T, color=0, caged=False)]
-    pg.undraw(escape)
-    pg.sleep(3)
+    pf.undraw(escape)
+    pf.sleep(3)
 
     # The problem
     T = "But alas, it couldn't remember how it got there!!!"
-    pg.drawText(T, (20, line), size=20)
+    pf.drawText(T, (20, line), size=20)
     line += line_inc
     for s in script[:-2]:
-        pg.sleep(0.1)
-        pg.undraw(s)
-    pg.sleep(3)
+        pf.sleep(0.1)
+        pf.undraw(s)
+    pf.sleep(3)
 
     # The solution
     T = "But thanks to pyFormex's orientation,\nit could go back in a single step,\nstraight through the bushes."
-    pg.drawText(T, (20, line), size=20)
+    pf.drawText(T, (20, line), size=20)
     line += 3*line_inc
     H = H.transformCS(CS0, CS)
-    pg.draw(pf.Formex([[CS.points()[3], CS0.points()[3]]]))
-    pg.sleep(3)
+    pf.draw(pf.Formex([[CS.points()[3], CS0.points()[3]]]))
+    pf.sleep(3)
 
     T = "And the horse lived happily ever after."
     script += [createScene(text=T, color=7, caged=False)]
-    pg.undraw(script[-2])
+    pf.undraw(script[-2])
 
 
 if __name__ == '__draw__':

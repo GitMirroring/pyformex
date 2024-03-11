@@ -36,11 +36,9 @@ A collection of NurbsCurve examples taken from the Nurbs book.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-pg = pf.gui.guicore
 from pyformex.plugins import nurbs
 
 class _options:
@@ -60,8 +58,8 @@ class _decors:
 
 
 def clearDecors():
-    pg.undraw(_decors.ctrl_numbers)
-    pg.undraw(_decors.knot_values)
+    pf.undraw(_decors.ctrl_numbers)
+    pf.undraw(_decors.knot_values)
 
 
 # TODO: This function should be merged with plugins.nurbs_menu.drawNurbs
@@ -73,21 +71,21 @@ def drawNurbs(N, clear=True, **kargs):
         setattr(_options, k, kargs[k])
 
     clearDecors()
-    pg.draw(N, clear=clear, color=_options.color, nolight=True)
+    pf.draw(N, clear=clear, color=_options.color, nolight=True)
     if _options.ctrl:
-        pg.draw(N.coords, color=_options.pcolor, nolight=True)
+        pf.draw(N.coords, color=_options.pcolor, nolight=True)
         if _options.ctrl_polygon:
-            pg.draw(pf.PolyLine(N.coords), color=_options.pcolor, nolight=True)
+            pf.draw(pf.PolyLine(N.coords), color=_options.pcolor, nolight=True)
         if _options.ctrl_numbers:
-             _decors.ctrl_numbers = pg.drawNumbers(N.coords)
+             _decors.ctrl_numbers = pf.drawNumbers(N.coords)
     if _options.knots:
-        pg.draw(N.knotPoints(), color=_options.color, marksize=_options.knotsize)
+        pf.draw(N.knotPoints(), color=_options.color, marksize=_options.knotsize)
 #        if _options.knot_numbers:
-#           _decors.knot_numbers = pg.drawNumbers(N.knotPoints())
+#           _decors.knot_numbers = pf.drawNumbers(N.knotPoints())
         if _options.knot_values:
-           _decors.knot_values = pg.drawMarks(N.knotPoints(), ["%f(%s)"%(v, m) for v, m in zip(N.knotu.val, N.knotu.mul)], prefix='  --> ')
+           _decors.knot_values = pf.drawMarks(N.knotPoints(), ["%f(%s)"%(v, m) for v, m in zip(N.knotu.val, N.knotu.mul)], prefix='  --> ')
 
-    pg.zoomObj(N)
+    pf.zoomObj(N)
 
 
 # Example curves from the Nurbs book; numbers refer to figures
@@ -463,20 +461,20 @@ def createNurbs(curv):
 def run():
     global N, dia
     np.set_printoptions(precision=3)
-    pg.clear()
-    pg.reset()
-    pg.flat()
-    pg.clear()
-    pg.linewidth(1)
+    pf.clear()
+    pf.reset()
+    pf.flat()
+    pf.clear()
+    pf.linewidth(1)
 
-    res = pg.askItems([
+    res = pf.askItems([
             _I('curv', 'default', choices=pf.utils.hsorted(nurbs_book_examples.keys())),
         ])
     if res:
         N = createNurbs(res['curv'])
         print(N)
         drawNurbs(N, linewidth=1, color='magenta', knotsize=5)
-        pg.zoomObj(N)
+        pf.zoomObj(N)
 
 
 if __name__ == '__draw__':

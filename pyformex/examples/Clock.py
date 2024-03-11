@@ -35,7 +35,6 @@ Shows an analog clock running for a short time
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -65,9 +64,9 @@ class AnalogClock():
 
     def draw(self):
         """Draw the clock (without hands)"""
-        pg.draw(self.circle, color='black', linewidth=self.linewidth)
-        pg.draw(self.mainmark.rosette(4, 90), color='black', linewidth=self.linewidth)
-        pg.draw(self.hourmark.rot(30).rosette(2, 30).rosette(4, 90),
+        pf.draw(self.circle, color='black', linewidth=self.linewidth)
+        pf.draw(self.mainmark.rosette(4, 90), color='black', linewidth=self.linewidth)
+        pf.draw(self.hourmark.rot(30).rosette(2, 30).rosette(4, 90),
              color='black', linewidth=0.5*self.linewidth)
 
     def drawTime(self, hrs, min, sec=None):
@@ -77,14 +76,14 @@ class AnalogClock():
         """
         hrot = - hrs*30. - min*0.5
         mrot = - min*6.
-        MH = pg.draw(self.mainhand.rot(mrot), bbox=None, color='red', linewidth=self.linewidth)
-        HH = pg.draw(self.hourhand.rot(hrot), bbox=None, color='red', linewidth=self.linewidth)
+        MH = pf.draw(self.mainhand.rot(mrot), bbox=None, color='red', linewidth=self.linewidth)
+        HH = pf.draw(self.hourhand.rot(hrot), bbox=None, color='red', linewidth=self.linewidth)
         self.hands = [MH, HH]
         if self.secshand and sec:
             srot = - sec*6.
-            SH = pg.draw(self.secshand.rot(srot), bbox=None, color='orange', linewidth=0.5*self.linewidth)
+            SH = pf.draw(self.secshand.rot(srot), bbox=None, color='orange', linewidth=0.5*self.linewidth)
             self.hands.append(SH)
-        pg.undraw(self.actor)
+        pf.undraw(self.actor)
         self.actor = self.hands
 
     def drawNow(self):
@@ -96,9 +95,9 @@ class AnalogClock():
     def run(self, granularity=1, runtime=100):
         """Run the clock for runtime seconds, updating every granularity."""
         if granularity > 0.0:
-            self.timer = pg.Timer(granularity, self.drawNow, repeat=True)
+            self.timer = pf.Timer(granularity, self.drawNow, repeat=True)
         if runtime > 0.0:
-            self.timeout = pg.Timer(runtime, self.stop)
+            self.timeout = pf.Timer(runtime, self.stop)
 
     def stop(self):
         """Stop a running clock."""
@@ -125,9 +124,9 @@ class DigitalClock():
         if self.seconds:
             text += f":{sec:02d}"
         tc = self.ft.texCoords(text)
-        A = pg.draw(self.F, color=pyformex_pink, texture=self.ft, texcoords=tc,
+        A = pf.draw(self.F, color=pyformex_pink, texture=self.ft, texcoords=tc,
              texmode=2, ontop=True)
-        pg.undraw(self.actor)
+        pf.undraw(self.actor)
         self.actor = A
 
     def drawNow(self):
@@ -153,9 +152,9 @@ class DigitalClock():
 
 
 def run():
-    print(__name__, pf, pg, pg._I)
-    pg.reset()
-    res = pg.askItems(items=[
+    print(__name__, pf, pg, pf._I)
+    pf.reset()
+    res = pf.askItems(items=[
         _I('Clock type', choices=['Analog', 'Digital'], itemtype='radio'),
         _I('runtime', 15, text='Run time (seconds)'),
     ])
@@ -165,10 +164,10 @@ def run():
         else:
             C = DigitalClock()
         C.draw()
-        pg.setDrawOptions({'bbox': None, 'view': None})
+        pf.setDrawOptions({'bbox': None, 'view': None})
         C.drawNow()
         C.run()
-        pg.sleep(res['runtime'])
+        pf.sleep(res['runtime'])
         C.stop()
 
 if __name__ == '__draw__':

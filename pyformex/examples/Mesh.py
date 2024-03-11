@@ -67,91 +67,90 @@ Exercises
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def run():
-    pg.clear()
-    pg.smoothwire()
-    pg.transparent()
+    pf.clear()
+    pf.smoothwire()
+    pf.transparent()
 
     n = 3, 2, 5
     a = pf.Formex(pf.origin())
 
-    res = pg.ask("Choose the model:", ["None", "2D", "3D", "Help"])
+    res = pf.ask("Choose the model:", ["None", "2D", "3D", "Help"])
     if res == "None":
         return
     if res == "Help":
-        pg.showDoc()
+        pf.showDoc()
         return
 
-    pg.showInfo("At each step, press Play/Step to continue")
+    pf.showInfo("At each step, press Play/Step to continue")
 
     ndim = int(res[0])
 
     if ndim == 2:
-        pg.view('front')
+        pf.view('front')
     else:
-        pg.view('iso')
+        pf.view('iso')
 
     for i in range(ndim):
         a = a.extrude(n[i], i)
 
-    pg.draw(a)
-    pg.drawNumbers(a)
+    pf.draw(a)
+    pf.drawNumbers(a)
 
-    pg.clear()
+    pf.clear()
     m = a.toMesh().setProp(1)
     pf.PF.update({'mesh': m})
-    pg.draw(m)
-    pg.drawNumbers(m)
-    pg.pause(msg="%s elements" % m.nelems())
+    pf.draw(m)
+    pf.drawNumbers(m)
+    pf.pause(msg="%s elements" % m.nelems())
 
 
-    pg.flat()
+    pf.flat()
     e = pf.Mesh(m.coords, m.getLowerEntities(1)).setProp(2)
-    pg.clear()
-    pg.draw(e)
-    pg.drawNumbers(e)
-    pg.pause(msg="%s edges" % e.nelems())
+    pf.clear()
+    pf.draw(e)
+    pf.drawNumbers(e)
+    pf.pause(msg="%s edges" % e.nelems())
 
     e = pf.Mesh(m.coords, m.edges).setProp(2)
-    pg.clear()
-    pg.draw(e)
-    pg.drawNumbers(e)
-    pg.pause(msg="%s unique edges" % e.nelems())
+    pf.clear()
+    pf.draw(e)
+    pf.drawNumbers(e)
+    pf.pause(msg="%s unique edges" % e.nelems())
 
-    pg.smoothwire()
+    pf.smoothwire()
     e = pf.Mesh(m.coords, m.getLowerEntities(2)).setProp(3)
-    pg.clear()
-    pg.draw(e)
-    pg.drawNumbers(e)
-    pg.pause(msg="%s faces" % e.nelems())
+    pf.clear()
+    pf.draw(e)
+    pf.drawNumbers(e)
+    pf.pause(msg="%s faces" % e.nelems())
 
     e = pf.Mesh(m.coords, m.faces).setProp(3)
-    pg.clear()
-    pg.draw(e)
-    pg.drawNumbers(e)
-    pg.pause(msg="%s unique faces" % e.nelems())
+    pf.clear()
+    pf.draw(e)
+    pf.drawNumbers(e)
+    pf.pause(msg="%s unique faces" % e.nelems())
 
     e = pf.Mesh(m.coords, m.getBorder()).setProp(4)
     pf.PF.update({'border': e})
-    pg.clear()
-    pg.draw(e)
-    pg.drawNumbers(e)
-    pg.pause(msg="%s border elements" % e.nelems())
+    pf.clear()
+    pf.draw(e)
+    pf.drawNumbers(e)
+    pf.pause(msg="%s border elements" % e.nelems())
 
-    pg.clear()
+    pf.clear()
     m = m.setProp(np.arange(m.nelems()))
-    pg.draw(m)
-    pg.drawNumbers(m)
-    pg.pause(msg="mesh with properties")
+    pf.draw(m)
+    pf.drawNumbers(m)
+    pf.pause(msg="mesh with properties")
 
     e = m.getBorderMesh()
-    pg.clear()
-    pg.draw(e)
-    pg.drawNumbers(e)
+    pf.clear()
+    pf.draw(e)
+    pf.drawNumbers(e)
     print("border elements inherit the properties")
 
 if __name__ == '__draw__':

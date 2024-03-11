@@ -39,24 +39,22 @@ objects. Attributes that can be changed include color, opacity, visibility,
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
-pg = pf.gui.guicore
 
 from pyformex.opengl.objectdialog import objectDialog
 from pyformex.examples.WebGL import createGeometry
 
 
 def run():
-    pg.reset()
-    pg.clear()
-    pg.smooth()
-    pg.transparent()
-    pg.bgcolor('white')
-    pg.view('right')
+    pf.reset()
+    pf.clear()
+    pf.smooth()
+    pf.transparent()
+    pf.bgcolor('white')
+    pf.view('right')
 
     # Create some geometrical objects
     objects = createGeometry()
@@ -65,8 +63,8 @@ def run():
     pf.PF.update([(obj.attrib.name, obj) for obj in objects])
 
     # draw the objects
-    drawn_objects = pg.draw(objects)
-    pg.zoomAll()
+    drawn_objects = pf.draw(objects)
+    pf.zoomAll()
 
     # create an object dialog
     dialog = objectDialog(drawn_objects)

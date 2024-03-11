@@ -36,7 +36,6 @@ To every layer a different property is assigned.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -44,14 +43,14 @@ _name = pf.Path(__file__).stem
 from pyformex.simple import cylinder
 
 def run():
-    pg.clear()
+    pf.clear()
     cyl = cylinder(L=8., D=2., nt=36, nl=20, diag='').centered().toMesh()
     cyl = cyl.connect(cyl.scale([1.2, 1.2, 1]))
     cyl = cyl.subdivide(1, 1, [0, 0.1, 0.3, 0.6, 1])
     # drawing the border mesh for hex Meshes gives nicer graphics
-    pg.draw(cyl.getBorderMesh(), color='red')
-    pg.pause()
-    pg.clear()
+    pf.draw(cyl.getBorderMesh(), color='red')
+    pf.pause()
+    pf.clear()
 
     cylbrd = cyl.getBorderMesh()
     cyledgs = cyl.getFreeEntitiesMesh(level=1)
@@ -64,7 +63,7 @@ def run():
 
     play = cyl.frontWalk(startat=inelems)
     cyl = cyl.setProp(play)
-    pg.draw(cyl.getBorderMesh(), color='prop')
+    pf.draw(cyl.getBorderMesh(), color='prop')
 
 
 if __name__ == '__draw__':

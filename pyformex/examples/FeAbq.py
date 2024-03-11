@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -75,19 +74,19 @@ def printModel(M):
 
 def drawFEModel(M, nodes=True, elems=True, nodenrs=True, elemnrs=True):
     """draw the model M"""
-    pg.clear()
+    pf.clear()
     if nodes or nodenrs:
         if nodes:
-            pg.draw(M.coords)
+            pf.draw(M.coords)
         if nodenrs:
-            pg.drawNumbers(M.coords)
+            pf.drawNumbers(M.coords)
     if elems or elemnrs:
         meshes = [pf.Mesh(M.coords, e, prop=i+1) for i, e in enumerate(M.elems)]
         if elems:
-            pg.draw(meshes)
+            pf.draw(meshes)
         if elemnrs:
-            [pg.drawNumbers(i, color='red') for i in meshes]
-    pg.zoomAll()
+            [pf.drawNumbers(i, color='red') for i in meshes]
+    pf.zoomAll()
 
 
 def run():
@@ -101,7 +100,7 @@ def run():
     pbc, pld = 1, 6  # Properties corresponding to boundary/loaded nodes
 
     _choices = ["A mixture of tri3 and quad4", "Only quad4", "Only quad8"]
-    ans = _choices.index(pg.ask("What kind of elements do you want?", _choices))
+    ans = _choices.index(pf.ask("What kind of elements do you want?", _choices))
     if ans == 0:
         baseA = pf.Formex(base(3))
         baseB = pf.Formex(base(4))
@@ -116,7 +115,7 @@ def run():
     print(B.prop)
     C = A.rotate(90).setProp(pc)
     parts = [A, B, C]
-    pg.draw(parts)
+    pf.draw(parts)
 
     # First convert parts to Meshes
     parts = [p.toMesh() for p in parts]
@@ -201,7 +200,7 @@ def run():
     for p in P.getProp('n'):
         print(p)
 
-    while pg.ack("Renumber nodes?"):
+    while pf.ack("Renumber nodes?"):
         # renumber the nodes randomly
         print([e.eltype  for e in M.elems])
         old, new = M.renumber()
@@ -209,7 +208,7 @@ def run():
         print([e for e in M.elems])
         print([e.eltype  for e in M.elems])
         drawFEModel(M)
-        if pg.widgets.input_timeout > 0:
+        if pf.widgets.input_timeout > 0:
             break
 
     # Request default output plus output of S in elements of part B.
@@ -245,17 +244,17 @@ def run():
     #
     data = AbqData(M, prop=P, steps=[step1, step2], initial=['init'])
 
-    if pg.ack('Export this model in ABAQUS input format?', default='No'):
-        fn = pg.askFilename(filter='inp')
+    if pf.ack('Export this model in ABAQUS input format?', default='No'):
+        fn = pf.askFilename(filter='inp')
         if fn:
             data.write(jobname=fn, group_by_group=True)
 
 
 # Initialize
-pg.smoothwire()
-pg.lights(False)
-pg.transparent()
-pg.clear()
+pf.smoothwire()
+pf.lights(False)
+pf.transparent()
+pf.clear()
 
 if __name__ == '__draw__':
     run()

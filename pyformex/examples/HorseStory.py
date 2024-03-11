@@ -36,21 +36,20 @@ loads the surface plugin and cuts the horse in a number of surfaces.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def run():
     global y
-    pg.reset()
-    pg.smooth()
+    pf.reset()
+    pf.smooth()
 
     x = 20
     y = pf.canvas.height()-100
 
     def say(text):
         global y
-        pg.drawText(text, (x, y))
+        pf.drawText(text, (x, y))
         y -=20
 
     print('Click Step to continue')
@@ -58,45 +57,45 @@ def run():
     say('A Horse Story...')
     y -= 10
     F = pf.Formex.read(pf.cfg['datadir'] / 'horse.pgf')
-    A = pg.draw(F)
-    pg.pause()
+    A = pf.draw(F)
+    pf.pause()
 
     say('It\'s rather sad, but')
-    pg.pause()
+    pf.pause()
 
 
     say('the horse was badly cut;')
     T = F.cutWithPlane([0., 0., 0.], [-1., 0., 0.], '+')
-    pg.undraw(A)
-    A = pg.draw(T)
-    pg.pause()
+    pf.undraw(A)
+    A = pf.draw(T)
+    pf.pause()
 
 
     say('to keep it stable,')
-    pg.undraw(A)
-    A = pg.draw(T.rotate(-80))
-    pg.pause()
+    pf.undraw(A)
+    A = pf.draw(T.rotate(-80))
+    pf.pause()
 
 
     say('the doctors were able')
-    pg.undraw(A)
-    A = pg.draw(T)
-    pg.pause()
+    pf.undraw(A)
+    A = pf.draw(T)
+    pf.pause()
 
 
     say('to add a mirrored clone:')
     T += T.reflect(0)
-    pg.undraw(A)
-    A = pg.draw(T)
-    pg.pause()
+    pf.undraw(A)
+    A = pf.draw(T)
+    pf.pause()
 
     say('A method as yet unknown!')
     colors = 0.5 * np.random.random((10, 3))
     for color in colors:
-        B = pg.draw(T, color=color)
-        pg.undraw(A)
+        B = pf.draw(T, color=color)
+        pf.undraw(A)
         A = B
-        pg.sleep(0.5)
+        pf.sleep(0.5)
 
 if __name__ == '__draw__':
     run()

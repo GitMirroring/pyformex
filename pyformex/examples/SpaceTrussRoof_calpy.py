@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -63,7 +62,7 @@ def run():
         pf.warning("Calpy could not be loaded")
         return
 
-    if not pg.checkWorkdir():
+    if not pf.checkWorkdir():
         error("No writable path: I can not execute the simulation.\nCopy the script to a writable path and try running from there.")
         return
 
@@ -95,10 +94,10 @@ def run():
     F = (top+bottom+dia)
 
     # Show upright
-    pg.createView('myview1', (0., -90., 0.))
-    pg.clear()
-    pg.linewidth(1)
-    pg.draw(F, view='myview1')
+    pf.createView('myview1', (0., -90., 0.))
+    pf.clear()
+    pf.linewidth(1)
+    pf.draw(F, view='myview1')
 
     ############
     #Creating FE-model
@@ -182,7 +181,7 @@ def run():
 
     # Running calpy analysis
     print("Performing analysis: this may take some time")
-    if pg.checkWorkdir():
+    if pf.checkWorkdir():
         indir = pf.cfg['workdir']
     else:
         tmpdir = pf.TempDir()
@@ -230,12 +229,12 @@ def run():
             # create a colorscale
             CS = ColorScale([blue, yellow, red], val.min(), val.max(), 0., 2., 2.)
             cval = np.array([CS.color(v) for v in val])
-            pg.clear()
-            pg.linewidth(3)
-            pg.draw(M, color=cval)
-            pg.drawText('Normal force in the truss members', (300, 50), size=14)
+            pf.clear()
+            pf.linewidth(3)
+            pf.draw(M, color=cval)
+            pf.drawText('Normal force in the truss members', (300, 50), size=14)
             CLA = ColorLegend(CS, 100, 10, 10, 30, 200, size=14)
-            pg.decorate(CLA)
+            pf.decorate(CLA)
 
 
         # Show a deformed plot
@@ -244,44 +243,44 @@ def run():
             # deformed structure
             dnodes = M.coords + dscale * displ[:, :, 0]
             deformed = pf.Mesh(dnodes, M.elems, M.prop)
-            FA = pg.draw(deformed, bbox='last', view=None, wait=False)
-            TA = pg.drawText('Deformed geometry (scale %.2f)' % dscale, (300, 50), size=24)
+            FA = pf.draw(deformed, bbox='last', view=None, wait=False)
+            TA = pf.drawText('Deformed geometry (scale %.2f)' % dscale, (300, 50), size=24)
             return FA, TA
 
         def animate_deformed_plot(amplitude, sleeptime=1, count=1):
             """Shows an animation of the deformation plot using nframes."""
             FA = TA = None
-            pg.clear()
+            pf.clear()
             while count > 0:
                 count -= 1
                 for s in amplitude:
                     F, T = deformed_plot(s)
-                    pg.undraw([FA, TA])
+                    pf.undraw([FA, TA])
                     TA, FA = T, F
-                    pg.sleep(sleeptime)
+                    pf.sleep(sleeptime)
 
         def getOptimscale():
             """Determine an optimal scale for displaying the deformation"""
             siz0 = F.sizes()
             dF = pf.Formex(displ[:, :, 0][M.elems])
-            #pg.clear(); pg.draw(dF,color=black)
+            #pf.clear(); pf.draw(dF,color=black)
             siz1 = dF.sizes()
             return pf.at.niceNumber(1./(siz1/siz0).max())
 
 
         def showDeformation():
-            pg.clear()
-            pg.linewidth(1)
-            pg.draw(F, color='black')
-            pg.linewidth(3)
+            pf.clear()
+            pf.linewidth(1)
+            pf.draw(F, color='black')
+            pf.linewidth(3)
             deformed_plot(optimscale)
-            pg.view('last', True)
+            pf.view('last', True)
 
 
         def showAnimatedDeformation():
             """Show animated deformation"""
             nframes = 10
-            res = pg.askItems([
+            res = pf.askItems([
                 _I('scale', optimscale),
                 _I('nframes', nframes),
                 _I('form', 'revert', choices=['up', 'updown', 'revert']),
@@ -304,7 +303,7 @@ def run():
         cnt = 0
         while True and cnt < 1000:
             cnt += 1
-            ans = pg.ask("Which results do you want to see?", options)
+            ans = pf.ask("Which results do you want to see?", options)
             ind = options.index(ans)
             if ind <= 0:
                 break

@@ -40,7 +40,6 @@ Finally, the lines are subdivided in smaller segments.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -48,40 +47,40 @@ _name = pf.Path(__file__).stem
 
 
 def run():
-    pg.clear()
-    pg.flat()
+    pf.clear()
+    pf.flat()
 
     a = pf.Formex([[[0, 0, 0], [1, 0, 0]], [[1, 0, 0], [2, 0, 0]]]).setProp([1, 2])
     b = pf.Formex([[[0, 1, 0], [1, 1, 0]], [[1, 1, 0], [2, 1, 0]]]).setProp([3, 4])
     print("Two lines")
-    pg.draw([a, b])
-    pg.drawNumbers(a)
-    pg.drawNumbers(b)
+    pf.draw([a, b])
+    pf.drawNumbers(a)
+    pf.drawNumbers(b)
 
     n = 5
 
-    pg.pause()
+    pf.pause()
     c = a.interpolate(b, n)
     print("Interpolate between the two")
-    pg.clear()
-    pg.draw(c)
-    pg.drawNumbers(c)
+    pf.clear()
+    pf.draw(c)
+    pf.drawNumbers(c)
 
-    pg.pause()
+    pf.pause()
     d = a.interpolate(b, n, swap=True)
-    pg.clear()
+    pf.clear()
     print("Interpolate again with swapped order")
-    pg.draw(d)
-    pg.drawNumbers(d)
+    pf.draw(d)
+    pf.drawNumbers(d)
     #return
 
-    pg.pause()
+    pf.pause()
     f = c.subdivide(n)
     f.setProp((1, 3))
-    pg.clear()
+    pf.clear()
     print("Subdivide the set of lines")
-    pg.draw(f)
-    pg.drawNumbers(f)
+    pf.draw(f)
+    pf.drawNumbers(f)
 
 
 if __name__ == '__draw__':

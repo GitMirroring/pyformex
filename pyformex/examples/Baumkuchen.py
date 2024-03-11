@@ -38,7 +38,6 @@ can be imported and used in other applications.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -102,15 +101,15 @@ def Baumkuchen(m, n, k, e1, e2, beam=False, return_intermediate=False):
 
 def run():
     global a1, a2, a3, a4
-    pg.clear()
-    pg.smoothwire()
+    pf.clear()
+    pf.smoothwire()
     a1, a2, a3, a4 = Baumkuchen(12, 36, 7, 30, 5, False, True)
-    pg.delay(1)
-    pg.draw(a1, view='xy')
-    pg.draw(a2, view='xz', color='red')
-    pg.draw(a3, view='xz', color='green')
-    pg.draw(a4, view='xz', color='blue')
-    pg.delay(0)
+    pf.delay(1)
+    pf.draw(a1, view='xy')
+    pf.draw(a2, view='xz', color='red')
+    pf.draw(a3, view='xz', color='green')
+    pf.draw(a4, view='xz', color='blue')
+    pf.delay(0)
 
 if __name__ == '__draw__':
     run()

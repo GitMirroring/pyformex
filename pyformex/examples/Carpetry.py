@@ -36,7 +36,6 @@ creation of colored value plots on surfaces.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -48,9 +47,9 @@ def atExit():
 
 
 def drawMesh(M):
-    pg.clear()
-    pg.draw(M)
-    pg.drawText("%s %s elements" % (M.nelems(), M.elName()), (20, 20), size=20)
+    pf.clear()
+    pf.draw(M)
+    pf.drawText("%s %s elements" % (M.nelems(), M.elName()), (20, 20), size=20)
 
 def run():
     # make sure this is a good aspect ratio if you want a movie
@@ -60,11 +59,11 @@ def run():
 
     pf.cfg['gui/autozoomfactor'] = 2.0
 
-    pg.clear()
-    pg.view('front')
-    pg.smooth()
-    pg.transparent()
-    pg.linewidth(1)
+    pf.clear()
+    pf.view('front')
+    pf.smooth()
+    pf.transparent()
+    pf.linewidth(1)
 
     M = pf.Mesh(eltype='quad4').subdivide(nx,ny).scale([nx,ny,0.]).setProp(1)
 
@@ -106,19 +105,19 @@ def run():
         surface_menu.selection.set(['surface'])
         surface_menu.showSurfaceValue(S, str(conversions), val, False)
         for a in pf.canvas.scene.decorations+pf.canvas.scene.annotations:
-            pg.undraw(a)
+            pf.undraw(a)
 
-    pg.clear()
-    pg.flat()
-    pg.lights(True)
-    pg.transparent(False)
+    pf.clear()
+    pf.flat()
+    pf.lights(True)
+    pf.transparent(False)
 
     if pf.interactive:
-        pg.canvasSize(nx*200, ny*200)
+        pf.canvasSize(nx*200, ny*200)
         #canvasSize(720,576)
         print("running interactively")
         print(pf.Path.cwd())
-        res = pg.askItems([
+        res = pf.askItems([
             _I('n', 1, text='Number of carpets'),
             _I('save', False, text='Save images'),
             ])
@@ -134,11 +133,11 @@ def run():
 
         A = None
         for i in range(n):
-            with pg.busyCursor():
+            with pf.busyCursor():
                 carpet(M)
             B = pf.canvas.actors[-1:]
             if A:
-                pg.undraw(A)
+                pf.undraw(A)
             A = B
             if save:
                 image.saveNext()
@@ -152,10 +151,10 @@ def run():
         import sys
         print(sys.argv)
         print(argv)
-        pg.canvasSize(nx*200, ny*200)
+        pf.canvasSize(nx*200, ny*200)
         print("just saving image")
         from pyformex.gui import guimain
-        with pg.busyCursor():
+        with pf.busyCursor():
             carpet(M)
         image.saveImage('testje2.png')
         #return(all=True)

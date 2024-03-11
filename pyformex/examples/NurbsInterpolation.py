@@ -37,7 +37,6 @@ approximating a given point set.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -226,17 +225,17 @@ def interpolationCurve(Q, p, D, D0, D1, strat):
 
 
 def drawPoints(Q):
-    pg.draw(Q, marksize=10, bbox='auto', view='front')
-    pg.drawNumbers(Q, prefix='Q', gravity='ne')
+    pf.draw(Q, marksize=10, bbox='auto', view='front')
+    pf.drawNumbers(Q, prefix='Q', gravity='ne')
 
 def drawNurbs(N, color, show_control):
     print(N)
-    pg.draw(N, color=color)
+    pf.draw(N, color=color)
     if show_control:
         P = N.coords
-        pg.draw(PolyLine(P))
-        pg.drawNumbers(P, gravity='se')
-    pg.zoomAll()
+        pf.draw(PolyLine(P))
+        pf.drawNumbers(P, gravity='se')
+    pf.zoomAll()
 
 
 color = 1
@@ -246,7 +245,7 @@ def doit(points, degree, tangents, endtangents, t0, t1, strategy, tmult,
     """Show single curve with single point set"""
     global color
     if Clear or show_control:
-        pg.clear()
+        pf.clear()
         color = 1
     else:
         color += 1
@@ -306,12 +305,12 @@ def showAllPoints():
         for points in point_ids:
             res['points'] = points
             doit(**res)
-            pg.sleep(1)
+            pf.sleep(1)
 
 def showAllStrats():
     global color
     color = 0
-    pg.clear()
+    pf.clear()
     if dialog.validate():
         res = dialog.results
         res['show_control'] = False
@@ -323,14 +322,14 @@ def showAllStrats():
             res['strategy'] = strategy
             res['degree'] = degree
             doit(**res)
-            pg.sleep(1)
+            pf.sleep(1)
 
 
 def timeOut():
     print(f"TIMEOUT CALLED")
     try:
         showAllPoints()
-        pg.wait()
+        pf.wait()
     finally:
         close()
 
@@ -338,10 +337,10 @@ def timeOut():
 def run():
     global dialog
     np.set_printoptions(precision=3)
-    pg.clear()
-    pg.setDrawOptions({'bbox': None})
-    pg.linewidth(2)
-    pg.flat()
+    pf.clear()
+    pf.setDrawOptions({'bbox': None})
+    pf.linewidth(2)
+    pf.flat()
 
     ## Closing this dialog should release the script.ock
     items=[
@@ -356,14 +355,14 @@ def run():
         _I('Clear', True),
         _I('show_control', False, text='Show control points'),
     ]
-    dialog = pg.Dialog(
+    dialog = pf.Dialog(
         items=items, caption=_name, store=_name+'_ data',
         enablers=(('strategy', 'local', 'degree'),
                   ('strategy', 'global', 'degree'),
                   ('strategy', 'classic', 't0', 't1'),
                   ('endtangents', True, 't0', 't1'),
                   ),
-        actions=[('Close', close), ('Clear', pg.clear),
+        actions=[('Close', close), ('Clear', pf.clear),
                  ('Show All Point Sets', showAllPoints),
                  ('Show All Strategies', showAllStrats),
                  ('Show', show)],

@@ -36,7 +36,6 @@ and retrieve its name and value. Currently it only
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -73,10 +72,10 @@ def simulate_pick(rect=None):
 
 def run():
     global colornames, colormap
-    pg.clear()
-    pg.flatwire()
-    pg.view('front')
-    res = pg.askItems([_I('coll', choices=pf.color.colorsets(), itemtype='hradio')])
+    pf.clear()
+    pf.flatwire()
+    pf.view('front')
+    res = pf.askItems([_I('coll', choices=pf.color.colorsets(), itemtype='hradio')])
     if not res:
         return
     cset = res['coll']
@@ -95,11 +94,11 @@ def run():
     M = M.cselect(np.arange(ncolors, nx*ny))
     M.setProp('range')
     iblack = colornames.index('black')
-    pg.draw(M, colormap=colormap)
+    pf.draw(M, colormap=colormap)
     if pf.GUI.runallmode:
         # Start an autopick function
-        t = pg.Timer(2, simulate_pick)
-    pg.pick('element', func=report_color, prompt=
+        t = pf.Timer(2, simulate_pick)
+    pf.pick('element', func=report_color, prompt=
          'Pick any color to show its name and value (ESC or right mouse to stop)')
 
 

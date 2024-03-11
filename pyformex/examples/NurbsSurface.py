@@ -55,11 +55,9 @@ Several parts can be drawn on request of the user:
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-pg = pf.gui.guicore
 from pyformex.plugins import nurbs
 
 AN = pf.autoName('nurbssurface')
@@ -76,11 +74,11 @@ def run():
 
     global options
 
-    pg.clear()
-    pg.smoothwire()
+    pf.clear()
+    pf.smoothwire()
 
-    pg.createView('myview', angles=(0, -15, 0), addtogui=True)
-    pg.view('myview')
+    pf.createView('myview', angles=(0, -15, 0), addtogui=True)
+    pf.view('myview')
 
     #############################
     ####   DATA
@@ -106,7 +104,7 @@ def run():
     nP = 100
 
     # what to draw
-    options = pg.askItems(store=globals(), items=[
+    options = pf.askItems(store=globals(), items=[
         _I('draw_points',),
         _I('draw_surf',),
         _I('draw_curves',),
@@ -132,8 +130,8 @@ def run():
 
     if draw_points:
         # draw the numbered control points
-        pg.draw(X, nolight=True)
-        pg.drawNumbers(X.reshape(-1, 3), trl=[0.05, 0.05, 0.0])
+        pf.draw(X, nolight=True)
+        pf.drawNumbers(X.reshape(-1, 3), trl=[0.05, 0.05, 0.0])
 
     ###########################
     ####   NURBS SURFACE
@@ -146,7 +144,7 @@ def run():
     if draw_surf:
         # draw the Nurbs surface, with random colors
         #colors = 0.5*np.random.rand(*S.coords.shape)
-        pg.draw(S, color='red')  # colors[..., :3])
+        pf.draw(S, color='red')  # colors[..., :3])
     return
 
     ###########################
@@ -162,18 +160,18 @@ def run():
     Cv = [pf.NurbsCurve(X[:, i], degree=py, knots=S.vknots) for i in range(nx)]
     if draw_curves:
         # draw the Nurbs curves
-        pg.draw(Cu, color='red', nolight=True, ontop=True)
-        pg.draw(Cv, color='blue', nolight=True, ontop=True)
+        pf.draw(Cu, color='red', nolight=True, ontop=True)
+        pf.draw(Cv, color='blue', nolight=True, ontop=True)
 
     # get points on the Nurbs curves at isoparametric values
     CuP = Coords.concatenate([Ci.pointsAt(u) for Ci in Cu]).reshape(ny, kx+1, 3)
     CvP = Coords.concatenate([Ci.pointsAt(v) for Ci in Cv]).reshape(nx, ky+1, 3)
     if draw_curvepoints:
         # draw the isoparametric points
-        pg.draw(CuP, marksize=10, ontop=True, nolight=True, color='red')
-        pg.drawNumbers(CuP, color='red')
-        pg.draw(CvP, marksize=10, ontop=True, nolight=True, color='blue')
-        pg.drawNumbers(CvP, color='blue')
+        pf.draw(CuP, marksize=10, ontop=True, nolight=True, color='red')
+        pf.drawNumbers(CuP, color='red')
+        pf.draw(CvP, marksize=10, ontop=True, nolight=True, color='blue')
+        pf.drawNumbers(CvP, color='blue')
 
     # Create the isocurves: they are Nurbs curves using the isoparametric points
     # in the cross direction as control points
@@ -184,11 +182,11 @@ def run():
     Uc = [NurbsCurve(PvC[i], degree=px, knots=S.uknots) for i in range(ky+1)]
     if draw_isocurves:
         # draw the isocurves
-        pg.draw(Vc, color='red', linewidth=2, nolight=True)  # ,ontop=True)
+        pf.draw(Vc, color='red', linewidth=2, nolight=True)  # ,ontop=True)
         color = 0.5*np.random.rand(Uc[0].coords.shape[0], 3)
         print(color.shape)
         print(color)
-        pg.draw(Uc, color=[red, yellow, green, cyan, blue, magenta], linewidth=3, nolight=True)  # ,ontop=True)
+        pf.draw(Uc, color=[red, yellow, green, cyan, blue, magenta], linewidth=3, nolight=True)  # ,ontop=True)
 
     ###########################
     ####   POINTS and TANGENTS
@@ -203,8 +201,8 @@ def run():
         P = D[0, 0]
         U = D[1, 0]
         V = D[0, 1]
-        pg.drawVectors(P, U, size=1, color='red', ontop=True)
-        pg.drawVectors(P, V, size=1, color='blue', ontop=True)
+        pf.drawVectors(P, U, size=1, color='red', ontop=True)
+        pf.drawVectors(P, V, size=1, color='blue', ontop=True)
 
 
     ###########################
@@ -216,7 +214,7 @@ def run():
     P = S.pointsAt(u)
     if draw_randompoints:
         # draw the random points
-        pg.draw(P, color='black', nolight=True, ontop=True)
+        pf.draw(P, color='black', nolight=True, ontop=True)
 
 
 if __name__ == '__draw__':

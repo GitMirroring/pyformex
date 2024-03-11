@@ -36,7 +36,6 @@ the pyFormex zip format (PZF).
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -45,9 +44,9 @@ from pyformex.mesh import rectangleWithHole
 from pyformex.examples.Spirals import createSpiral
 
 def run():
-    pg.clear()
-    pg.smoothwire()
-    pg.view('xz')
+    pf.clear()
+    pf.smoothwire()
+    pf.view('xz')
 
     F = cylinder(3, 4, 12, 2)
     M = rectangleWithHole(10, 10, 3, 6, 3)
@@ -72,11 +71,11 @@ def run():
     X[-1].y -= 5
     C = pf.BezierSpline(X, degree=3, closed=True)
     C.attrib(linewidth=2, color='pyformex_pink')
-    pg.draw([F, M, T, PL, C, X])
+    pf.draw([F, M, T, PL, C, X])
     CS = pf.CoordSys()
-    pg.drawAxes(CS, size=0.5, psize=0.0)
+    pf.drawAxes(CS, size=0.5, psize=0.0)
 
-    pg.pause(msg="""..
+    pf.pause(msg="""..
 
 SaveLoad example
 ----------------
@@ -94,22 +93,22 @@ When you hit the PLAY button, we will ask you for a .pzf filename to save the
 model to.
 """)
 
-    if pg.checkWorkdir():
+    if pf.checkWorkdir():
         indir = pf.cfg['workdir']
     else:
         tmpdir = pf.TempDir()
         indir = tmpdir.path
-    fn = pg.askFilename(indir / 'saveload_1.pzf', 'pzf')
+    fn = pf.askFilename(indir / 'saveload_1.pzf', 'pzf')
     if not fn:
         return
 
     pzf = pf.PzfFile(fn)
     pzf.save(F=F, M=M, T=T, spiral=PL, CS=CS, curve=C, X=X, _canvas=True)
-    pg.clear()
+    pf.clear()
     F = M = T = PL = CS = C = X = None
     print("Archive contents:")
     print(pzf.files())
-    pg.pause(msg="""
+    pf.pause(msg="""
 Now we have saved the whole model in PZF format and
 erased it from the screen and from memory.
 When you hit the PLAY button, we will reload the model
@@ -124,11 +123,11 @@ from the saved file, and display it again.
     elif '_canvas' in d:
         pf.GUI.viewports.loadConfig(d['_canvas'])
     print("Loaded %s objects" % len(d))
-    drawn = pg.draw(d.values())
+    drawn = pf.draw(d.values())
     print("Drawn %s objects" % len(drawn))
     print(pzf.objects())
     # currently, CoordSys can not be drawn directly
-    pg.drawAxes(d['CS'], size=0.5, psize=0.0)
+    pf.drawAxes(d['CS'], size=0.5, psize=0.0)
 
 
 if __name__ == '__draw__':

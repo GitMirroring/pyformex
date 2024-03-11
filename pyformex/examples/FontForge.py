@@ -41,7 +41,6 @@ See also: examples.Contour
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -187,10 +186,10 @@ def drawCurve(curve, color, fill=None, with_border=True, with_points=True):
     if fill is not None:
         border = curve.approx()
         if with_border:
-            pg.draw(border, color='red')
-        pg.drawNumbers(border.coords, color='red')
-        pg.clear()
-        pg.draw(border)
+            pf.draw(border, color='red')
+        pf.drawNumbers(border.coords, color='red')
+        pf.clear()
+        pf.draw(border)
         #t,x,wl,wt = intersection(P,P)
         #print(x.shape)
         #draw(Formex(x),color=red)
@@ -208,13 +207,13 @@ def drawCurve(curve, color, fill=None, with_border=True, with_points=True):
                 #print(sys.path)
                 pf.warning("DELAUNAY fill is not available")
                 surface = []
-        pg.draw(surface, color=color)
+        pf.draw(surface, color=color)
         #drawNumbers(surface)
     else:
-        pg.draw(curve, color=color)
+        pf.draw(curve, color=color)
     if with_points:
-        pg.drawNumbers(curve.pointsOn())
-        pg.drawNumbers(curve.pointsOff(), color='red')
+        pf.drawNumbers(curve.pointsOn())
+        pf.drawNumbers(curve.pointsOff(), color='red')
 
 
 def drawCurve2(curve, color, fill=None, with_border=True, with_points=True):
@@ -231,7 +230,7 @@ def show(fontname, character, fill=None):
     print("Char '%s' from font '%s'" % (character, fontname))
     curve = charCurves(fontname, character)
     size = curve[0].pointsOn().bbox().dsize()
-    pg.clear()
+    pf.clear()
 
     if fill:
         if len(curve) == 1:
@@ -241,7 +240,7 @@ def show(fontname, character, fill=None):
     else:
         for c in curve:
             drawCurve(c, 'blue')
-    pg.zoomAll()
+    pf.zoomAll()
 
 
 # Initialization
@@ -267,7 +266,7 @@ def run():
     choices = ['None', 'polygonfill'] #, 'delaunay']
     import random
     random.shuffle(choices)
-    res = pg.askItems(caption=_name, store=_name+'_data', items=[
+    res = pf.askItems(caption=_name, store=_name+'_data', items=[
         _I('fontname', choices=fonts),
         _I('character', max=1),
         _I('fill', itemtype='combo', choices=choices),

@@ -47,7 +47,6 @@ doesn't.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -57,7 +56,7 @@ from pyformex.examples.Baumkuchen import Baumkuchen
 
 def do_step(func, nsteps, inc):
     for i in range(nsteps):
-        pg.sleep(2 / nsteps)
+        pf.sleep(2 / nsteps)
         func(inc)
         pf.canvas.update()
 
@@ -71,21 +70,21 @@ def do_4step(func, nsteps, args, kargs):
     do_step(func, nsteps, inc)
 
 def run():
-    pg.frontview('xz')
-    pg.view('xz')
-    pg.clear()
-    pg.smoothwire()
+    pf.frontview('xz')
+    pf.view('xz')
+    pf.clear()
+    pf.smoothwire()
     B = Baumkuchen(m=12, n=36, k=12, e1=30, e2=5)
     # display 1/4 of the structure
     bb = B.bbox()
     bb[1][0] = 0.75*bb[0][0] + 0.25*bb[1][0]
-    pg.draw(B, color='blue', bbox=bb)
+    pf.draw(B, color='blue', bbox=bb)
     cam = pf.canvas.camera
     options = ['Truck', 'Pan', 'Digital', 'Cancel']
     default = 0
     nsteps = 200
     while True:
-        method = pg.ask("Pan method?", options, default=options[default])
+        method = pf.ask("Pan method?", options, default=options[default])
         default += 1
         if method == 'Digital':
             printc("Digital: move the camera image over the viewport", color='darkgreen')

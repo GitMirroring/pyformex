@@ -36,7 +36,6 @@ It uses the cutWithPlane function with a series of cutting planes.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -44,15 +43,15 @@ _name = pf.Path(__file__).stem
 
 
 def run():
-    pg.clear()
-    pg.smooth()
+    pf.clear()
+    pf.smooth()
 
     from pyformex.simple import sphere
     S = sphere(8).scale(3.)
     T = S.cutWithPlane([[2., 0., 0.], [0., 1., 0.], [-2., 0., 0.], [0., -1., 0.]],
                        [[-1., 0., 0.], [0., -1., 0.], [1., 0., 0.], [0., +1., 0.]],
                        side = '-')
-    pg.draw(T)
+    pf.draw(T)
 
 if __name__ == '__draw__':
     run()

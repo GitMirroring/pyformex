@@ -35,7 +35,6 @@ Create some objects and align them.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -47,29 +46,29 @@ def run():
     Z = X.replic2(2, 2)
     Z.attrib(color='blue')
 
-    pg.clear()
+    pf.clear()
     L = [X, Y, Z]
-    pg.draw(L)
+    pf.draw(L)
 
-    pg.pause()
-    pg.clear()
+    pf.pause()
+    pf.clear()
     L1 = pf.align(L, '|0-')
-    pg.draw(L1)
+    pf.draw(L1)
 
-    pg.pause()
-    pg.clear()
+    pf.pause()
+    pf.clear()
     L1 = pf.align(L, '|--')
-    pg.draw(L1)
+    pf.draw(L1)
 
-    pg.pause()
-    pg.clear()
+    pf.pause()
+    pf.clear()
     L1 = pf.align(L, '|--', offset=(0.2, 0., 0.))
-    pg.draw(L1)
+    pf.draw(L1)
 
-    pg.pause()
-    pg.clear()
+    pf.pause()
+    pf.clear()
     L1 = pf.align(L, '|--', offset=(0.2, 1., -2.))
-    pg.draw(L1)
+    pf.draw(L1)
 
 if __name__ == '__draw__':
     run()

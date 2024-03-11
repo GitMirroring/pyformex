@@ -58,7 +58,6 @@ currently unused.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -174,7 +173,7 @@ class SplineSurface():
 
     def approx(self, nu, nv):
         CL = self.vCurves()
-        pg.draw(CL, color='red')
+        pf.draw(CL, color='red')
 
 
     def actor(self, **kargs):
@@ -288,11 +287,11 @@ def area(C, nroll=0):
 ###############################################################
 
 def run():
-    pg.clear()
-    pg.smoothwire()
-    _I = pg._I
+    pf.clear()
+    pf.smoothwire()
+    _I = pf._I
 
-    res = pg.askItems([
+    res = pf.askItems([
         _I('base', itemtype='vradio', choices=[
             'Circles and Ellipses',
             'Power Curves',
@@ -340,14 +339,14 @@ def run():
     if align:
         #view('left')
         for Ci in CL:
-            #pg.clear()
+            #pf.clear()
             alignCurvePoints(Ci, aligndir, alignmax)
-            pg.draw(Ci.pointsOn()[0], color='green')
+            pf.draw(Ci.pointsOn()[0], color='green')
             #zoomAll()
-            #pg.pause()
+            #pf.pause()
             #return
 
-    pg.draw(CL)
+    pf.draw(CL)
     pf.PF.update({'splines': CL})
     print("Number of points in the curves:", [Ci.coords.shape[0] for Ci in CL])
 
@@ -356,25 +355,25 @@ def run():
     createPL = False
     if createPL:
         pf.PF.update({'polylines': PL})
-        pg.draw(PL, color='red')
+        pf.draw(PL, color='red')
         print("Number of points in the PolyLines:", [Ci.coords.shape[0] for Ci in PL])
 
 
     S = SplineSurface(CL, nu)
     M = gridToMesh(S.grid, closed = S.uclosed)
     M.attrib(name='quadsurface', color='yellow', bkcolor='steelblue')
-    pg.draw(M)
+    pf.draw(M)
     pf.PF.update({'quadsurface': M})
 
     if refine:
-        pg.clear()
+        pf.clear()
         print("Refining to %s" % nv)
         S = SplineSurface(S.vCurves(), nv)
         N = gridToMesh(S.grid, closed = S.uclosed)
-        pg.draw(N, color='magenta', bkcolor='olive')
+        pf.draw(N, color='magenta', bkcolor='olive')
         pf.PF.update({'quadsurface-1': N})
 
-    pg.zoomAll()
+    pf.zoomAll()
 
 ##############################################################################
 

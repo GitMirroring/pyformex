@@ -35,7 +35,6 @@ Torsing a horse is like horsing a torse.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -46,13 +45,13 @@ def drawSurf(F, surface=False, **kargs):
     """Draw a Formex as surface or not."""
     if surface:
         F = pf.TriSurface(F)
-    return pg.draw(F, **kargs)
+    return pf.draw(F, **kargs)
 
 
 def run():
-    pg.reset()
-    pg.smooth()
-    pg.lights(True)
+    pf.reset()
+    pf.smooth()
+    pf.lights(True)
 
     surf=True
     F = pf.Formex.read(pf.cfg['datadir'] / 'horse.pgf')
@@ -72,7 +71,7 @@ def run():
         torse = lambda x, y, z: [x, np.cos(a*x)*y-np.sin(a*x)*z, np.cos(a*x)*z+np.sin(a*x)*y]
         G = F.map(torse)
         GA = drawSurf(G, surf)
-        pg.undraw(FA)
+        pf.undraw(FA)
         FA = GA
 
 
@@ -84,7 +83,7 @@ def run():
         s = 1.0+i*dx
         H = G.scale([s, 1., 1.])
         GA = drawSurf(H, surf, bbox=None)
-        pg.undraw(FA)
+        pf.undraw(FA)
         FA = GA
 
 if __name__ == '__draw__':

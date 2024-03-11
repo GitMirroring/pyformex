@@ -46,39 +46,38 @@ Example showing the use of the PolyLine concatenate method.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def run():
-    pg.resetAll()
-    pg.clear()
+    pf.resetAll()
+    pf.clear()
 
     # 1.
     # Create a PolyLine
     C = pf.Formex('l:15').toCurve()
     # Create a list of three polylines with x-offset
     CL = pf.List([C.trl(0, i*3.) for i in range(3)])
-    pg.draw(CL)
+    pf.draw(CL)
 
     # 2.
     # Use a short name for the PolyLine.concatenate method
     catcrv = C.concatenate
     # Concatenate the PolyLines to a single one
     CL1 = catcrv(CL).trl(1, -2)
-    pg.draw(CL1)
+    pf.draw(CL1)
 
     # 3.
     # Reverse the middle curve
     CL[1] = CL[1].reverse()
     # Concatenate again
     CL2 = catcrv(CL).trl(1, -4)
-    pg.draw(CL2)
+    pf.draw(CL2)
 
     # 4.
     # Concatenate with `smart=True`
     CL3 = catcrv(CL, smart=True).trl(1, -6)
-    pg.draw(CL3)
+    pf.draw(CL3)
 
 
 

@@ -44,7 +44,6 @@ The actual draw method is choosen randomly. Execute again to see another one.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -53,10 +52,10 @@ _name = pf.Path(__file__).stem
 from pyformex.plugins.lima import lima
 
 def run():
-    pg.clear()
-    pg.wireframe()
-    pg.view('front')
-    pg.linewidth(2)
+    pf.clear()
+    pf.wireframe()
+    pf.view('front')
+    pf.linewidth(2)
     n = 6  # number of generations
 
     # We use the lima module to create six generations of the Koch line
@@ -73,17 +72,17 @@ def run():
     mode = np.random.randint(3)
     if mode == 0:
         # all on top of each other
-        pg.draw([F[i].translate([0, sz*(i-1), 0]) for i in range(n)])
+        pf.draw([F[i].translate([0, sz*(i-1), 0]) for i in range(n)])
 
     elif mode == 1:
         # one above the other
-        pg.draw([F[i].translate([0, sz*n, 0]) for i in range(n)])
+        pf.draw([F[i].translate([0, sz*n, 0]) for i in range(n)])
 
     else:
         # as radii of an n-pointed star
-        pg.draw([F[i].rotate(360.*i/n) for i in range(n)])
+        pf.draw([F[i].rotate(360.*i/n) for i in range(n)])
 
-    pg.zoomAll()
+    pf.zoomAll()
 
 if __name__ == '__draw__':
     run()

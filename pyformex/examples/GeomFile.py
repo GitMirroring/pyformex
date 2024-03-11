@@ -35,7 +35,6 @@ Test the GeomFile export and import
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -47,17 +46,17 @@ def run():
     colormode = [None, 'Single', 'Face', 'Full']
     n = len(colormode)
     obj = {}
-    pg.layout(2*n, 4)
+    pf.layout(2*n, 4)
     for vp, color in enumerate(colormode):
-        pg.viewport(vp)
-        pg.clear()
-        pg.reset()
-        pg.smooth()
-        pg.view('iso')
+        pf.viewport(vp)
+        pf.clear()
+        pf.reset()
+        pf.smooth()
+        pf.view('iso')
         obj[str(color)] = o = cube_quad(color)
-        pg.draw(o)
+        pf.draw(o)
 
-    if pg.checkWorkdir():
+    if pf.checkWorkdir():
         indir = pf.cfg['workdir']
     else:
         tmpdir = pf.TempDir()
@@ -67,12 +66,12 @@ def run():
 
     oobj = pf.readGeometry(indir / 'test.pgf')
     for vp, color in enumerate(colormode[:4]):
-        pg.viewport(vp+n)
-        pg.clear()
-        pg.reset()
-        pg.smooth()
-        pg.view('iso')
-        pg.draw(oobj[str(color)])
+        pf.viewport(vp+n)
+        pf.clear()
+        pf.reset()
+        pf.smooth()
+        pf.view('iso')
+        pf.draw(oobj[str(color)])
 
 
 if __name__ == '__draw__':

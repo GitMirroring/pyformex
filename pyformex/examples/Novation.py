@@ -34,18 +34,17 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
 
 def run():
-    pg.reset()
+    pf.reset()
 
     basechoices = ['Triangles', 'Quadrilaterals']
     renderchoices = pf.canvas.renderModes()
-    res = pg.askItems([
+    res = pf.askItems([
         _I('baseGeom', itemtype='radio', choices=basechoices, text='Type of surface element'),
         _I('nbumps', 3, text='Number of bumps'),
         _I('rendermode', 'smoothwire', choices=renderchoices, text='Render mode'),
@@ -83,14 +82,14 @@ def run():
     for p in a:
         e = e.bump(2, p, lambda x: np.exp(-0.5*x), [0, 1])
 
-    pg.renderMode(rendermode)
-    pg.setDrawOptions({'shrink': shrink})
+    pf.renderMode(rendermode)
+    pf.setDrawOptions({'shrink': shrink})
     if transp:
-        pg.transparent(True)
+        pf.transparent(True)
     if bottom:
-        pg.draw(b, color='yellow', alpha=1.0)
+        pf.draw(b, color='yellow', alpha=1.0)
 
-    pg.draw(e, alpha=0.8)
+    pf.draw(e, alpha=0.8)
 
     if export and checkWorkdir():
         F = e  # + b
@@ -99,8 +98,8 @@ def run():
         # If polygones, add more triangles
         for i in range(3, F.nplex()):
             G += F.selectNodes([0, i-1, i])
-        pg.clear()
-        pg.draw(G)
+        pf.clear()
+        pf.draw(G)
         from pyformex.filewrite import writeSTL
         writeSTL('novation.stl', G.coords)
 

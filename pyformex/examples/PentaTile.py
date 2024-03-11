@@ -35,7 +35,6 @@ This example shows the tiling of a plane with different kind of pentagons.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -74,14 +73,14 @@ def pentagonMann():
 
 def tileMann(nrep):
     F = pentagonMann().setProp(1)
-    pg.draw(F)
-    pg.drawNumbers(F.coords)
+    pf.draw(F)
+    pf.drawNumbers(F.coords)
     G = reflect_line(F, F.coords[4], F.coords[0]).setProp(2)
-    pg.draw(G)
-    pg.drawNumbers(G.coords)
+    pf.draw(G)
+    pf.drawNumbers(G.coords)
     H = reflect_line(F, F.coords[1], F.coords[2]).setProp(3)
-    pg.drawNumbers(H.coords)
-    pg.draw(H)
+    pf.drawNumbers(H.coords)
+    pf.draw(H)
     return
     trl = F.coords[1] - G.coords[3]
     FGH = F+G+H # pf.List([F, G, H])
@@ -93,24 +92,24 @@ def tileMann(nrep):
     cell1 = cell1.position(cell1.coords[[0, 1, 2]], cell.coords[[3, 7, 1]])
     #drawNumbers(cell1.coords, color='red')
     trl1 = cell1.coords[15] - cell.coords[19]
-    pg.draw(cell1)
+    pf.draw(cell1)
     tiling = replicate(cell, trl, nrep) + replicate(cell1, trl, nrep)
     pf.PF['tiling'] = tiling
-    pg.draw(tiling)
+    pf.draw(tiling)
     tiling1 = tiling.trl(trl1)
-    pg.draw(tiling1)
+    pf.draw(tiling1)
 
 
 def reset_canvas():
-    pg.reset()
-    pg.flat()
-    pg.wireMode(0)
-    pg.clear()
+    pf.reset()
+    pf.flat()
+    pf.wireMode(0)
+    pf.clear()
     pf.canvas.settings.colormap = pf.colorArray(['black', 'blue', 'orange', 'yellow', 'cyan'])
 
 
 def run():
-    pg.resetAll()
+    pf.resetAll()
     reset_canvas()
     tileMann(10)
 

@@ -37,7 +37,6 @@ This application was used to create some of the toolbar icons for pyFormex
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -46,72 +45,72 @@ from pyformex.simple import rectangle
 from pyformex.examples.Cube import cube_quad
 
 def icon_smooth():
-    pg.view('iso')
+    pf.view('iso')
     F = cube_quad(color='Face')
-    pg.draw(F)
-    pg.smooth()
-    pg.zoom(0.8)
+    pf.draw(F)
+    pf.smooth()
+    pf.zoom(0.8)
 
 
 def icon_wirenone():
-    pg.view('front')
+    pf.view('front')
     F = rectangle(2, 2)
-    pg.draw(F, color='red')
-    pg.smooth()
-    pg.zoomAll()
-    pg.zoomIn()
-    pg.zoomIn()
+    pf.draw(F, color='red')
+    pf.smooth()
+    pf.zoomAll()
+    pf.zoomIn()
+    pf.zoomIn()
 
 
 def icon_wireborder():
-    pg.view('front')
+    pf.view('front')
     F = rectangle(2, 2)
-    pg.draw(F, color='red')
+    pf.draw(F, color='red')
     B = F.toMesh().getBorderMesh()
-    pg.draw(B, color='black', linewidth=2, ontop=True, opak=True, nolight=True)
-    pg.smooth()
-    pg.zoomAll()
-    pg.zoomIn()
-    pg.zoomIn()
+    pf.draw(B, color='black', linewidth=2, ontop=True, opak=True, nolight=True)
+    pf.smooth()
+    pf.zoomAll()
+    pf.zoomIn()
+    pf.zoomIn()
 
 
 def icon_wirefeature():
     global B
-    pg.view('front')
+    pf.view('front')
     F = rectangle(2, 2)
-    pg.draw(F, color='red')
+    pf.draw(F, color='red')
     B = F.toMesh().getBorderMesh(compact=False)
     B1 = pf.Mesh(B.coords, [[4, 5]], eltype=B.eltype)
     B = pf.Mesh.concatenate([B, B1])
-    pg.draw(B, color='black', linewidth=2, ontop=True, opak=True, nolight=True)
-    pg.smooth()
-    pg.zoomAll()
-    pg.zoomIn()
-    pg.zoomIn()
+    pf.draw(B, color='black', linewidth=2, ontop=True, opak=True, nolight=True)
+    pf.smooth()
+    pf.zoomAll()
+    pf.zoomIn()
+    pf.zoomIn()
 
 
 def icon_wireall():
-    pg.view('front')
+    pf.view('front')
     F = rectangle(2, 2)
-    pg.draw(F, color='red', linewidth=2)
-    pg.smoothwire()
-    pg.zoomAll()
-    pg.zoomIn()
-    pg.zoomIn()
+    pf.draw(F, color='red', linewidth=2)
+    pf.smoothwire()
+    pf.zoomAll()
+    pf.zoomIn()
+    pf.zoomIn()
 
 
 def icon_clock():
     from pyformex.examples.Clock import AnalogClock
-    pg.view('front')
+    pf.view('front')
     F = AnalogClock()
     F.draw()
     F.drawTime(11, 55)
 
 
 def icon_run():
-    pg.view('front')
+    pf.view('front')
     F = pf.Formex('3:016045').trl([-0.3, 0., 0.])
-    pg.draw(F)
+    pf.draw(F)
 
 
 def icon_rerun():
@@ -121,33 +120,33 @@ def icon_rerun():
     MA = A.approx().toMesh()
     MB = B.approx().toMesh()
     C = MA.connect(MB)
-    pg.draw(C)
+    pf.draw(C)
     D = F.scale(0.7).rotate(-45).setProp(1).trl(A.coords[0].scale(0.9))
-    pg.draw(D)
+    pf.draw(D)
     E = C.rotate(180)
     F = D.rotate(180)
-    pg.draw([E, F])
-    pg.zoomAll()
+    pf.draw([E, F])
+    pf.zoomAll()
 
 
 def icon_reset():
     T = pf.Formex([[(0, 0), (-3, 0), (-3, 3)]])
-    pg.draw(T, color='steelblue')
+    pf.draw(T, color='steelblue')
     x = pf.Coords([(-2, 2), (-1, 3), (3, 3), (3, 0)])
-    pg.draw(x)
+    pf.draw(x)
     P = pf.BezierSpline(control=x)
     x = pf.Coords([(3, 0), (3, -1), (3, -2), (1, -3)])
-    pg.draw(x)
+    pf.draw(x)
     P1 = pf.BezierSpline(control=x)
-    pg.draw([P, P1], color='indianred')
-    pg.zoomAll()
+    pf.draw([P, P1], color='indianred')
+    pf.zoomAll()
 
 
 def icon_script():
     icon_run()
     from pyformex.examples import FontForge
     okfonts = [f for f in FontForge.fonts if 'Sans' in f and 'Oblique' in f]
-    res = pg.askItems([
+    res = pf.askItems([
         _I('fontname', None, choices=okfonts),
         ])
     if res:
@@ -156,7 +155,7 @@ def icon_script():
         curve = curve.scale(2.5/curve.sizes()[1]).centered()
         FontForge.drawCurve(curve, color='red', fill=True, with_border=False, with_points=False)
         print(curve.bbox())
-    pg.zoomAll()
+    pf.zoomAll()
 
 
 def available_icons():
@@ -170,12 +169,12 @@ def available_icons():
 
 def run():
 
-    pg.resetAll()
-    pg.flat()
-    pg.bgcolor('white')  # Make sure we have a one color background
+    pf.resetAll()
+    pf.flat()
+    pf.bgcolor('white')  # Make sure we have a one color background
 
 
-    res = pg.askItems([
+    res = pf.askItems([
         _I('icon', 'wirefeature', text='Icon Name', choices=_avail_icons),
         _I('save', False, text='Save Icon'),
         ])

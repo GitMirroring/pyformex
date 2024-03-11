@@ -35,12 +35,10 @@ Perform boolean operations on surfaces
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-pg = pf.gui.guicore
-_I = pg._I
+_I = pf._I
 
 def drawResults(**res):
     op = res['op'].split()[0]
@@ -54,17 +52,17 @@ def drawResults(**res):
         R = F.intersection(G, verbose=verbose)
     else:
         R = F.gts_set(G, op, prop=[2,2,1,1], verbose=verbose)
-    pg.clear()
-    pg.draw(R)
+    pf.clear()
+    pf.draw(R)
     if op == 'I':
-        if pg.ack('Create a surface inside the curve ?'):
+        if pf.ack('Create a surface inside the curve ?'):
             R = R.toMesh()
             e = R.elems.chained()
             R = pf.Mesh(R.coords, R.elems.chained()[0])
-            pg.clear()
-            pg.draw(R, color='red', linewidth=3)
-            S = pg.fillBorder(R, method='planar')
-            pg.draw(S)
+            pf.clear()
+            pf.draw(R, color='red', linewidth=3)
+            S = pf.fillBorder(R, method='planar')
+            pf.draw(S)
 
 def close():
     global dialog
@@ -80,20 +78,20 @@ def show():
 
 def timeOut():
     show()
-    pg.wait()
+    pf.wait()
     close()
 
 def run():
     global dialog, F, G
-    pg.clear()
-    pg.smooth()
-    pg.view('iso')
+    pf.clear()
+    pf.smooth()
+    pf.view('iso')
     F = pf.simple.cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered()
     F = pf.TriSurface(F).close(method='planar').fuse().compact().fixNormals('internal')
     F = F.setProp(2)
     G = F.rotate(90., 0).trl(0, 1.).setProp(1)
     pf.PF.update({'F': F, 'G': G})
-    pg.draw([F, G])
+    pf.draw([F, G])
     _items =\
         [_I('op', text='Operation', choices=[
             '- (Difference 1-2)',
@@ -108,7 +106,7 @@ def run():
          _I('rot 2', 90.),
          _I('trl 2', 1.),
         ]
-    dialog = pg.Dialog(
+    dialog = pf.Dialog(
         items=_items,
         actions=[('Close', close), ('Show', show)],
         default='Show')

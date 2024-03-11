@@ -45,7 +45,6 @@ noise to be added, and the number of smoothing iterations
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -71,20 +70,20 @@ def noiseSmooth(M, noise, **kargs):
     M is any mesh. A version with added noise is created. Then that version
     is smoothed. The three versions are displayed.
     """
-    pg.draw(M)
+    pf.draw(M)
     M1 = M.addNoise(noise)
     # Remove the noise on the first half of the nodes
     nfix = M.ncoords()//2
     M1.coords[:nfix] = M.coords[:nfix]
     M1 = M1.trl(0, M.dsize()).setProp(1)
-    pg.draw(M1)
+    pf.draw(M1)
     M2 = M1.smooth(**kargs).trl(0, M.dsize()).setProp(3)
-    pg.draw([M, M1, M2])
+    pf.draw([M, M1, M2])
 
 
 def run():
-    pg.clear()
-    res = pg.askItems(caption=_name, store=_name+'data', items=[
+    pf.clear()
+    res = pf.askItems(caption=_name, store=_name+'data', items=[
         _I('eltype', text='Element type', itemtype='radio', choices=['quad4', 'tri3', 'hex8', 'tet4']),
         _I('n', 6, text='Grid size', itemtype='slider', min=2, max=24,
            tooltip='Number of elements in each direction'),
@@ -102,6 +101,6 @@ def run():
 
 
 if __name__ == '__draw__':
-    pg.view('front')
+    pf.view('front')
     run()
 # End

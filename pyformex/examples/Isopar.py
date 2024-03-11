@@ -50,7 +50,6 @@ After the pause, the original structure is removed, and transparency is set off.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -63,8 +62,8 @@ elems2 = [elements.Line3, elements.Quad9, elements.Hex27]
 
 
 def run():
-    pg.clear()
-    res = pg.askItems(caption=_name, store='_name+'_data', items=[
+    pf.clear()
+    res = pf.askItems(caption=_name, store='_name+'_data', items=[
         _I('geometry', '3D', itemtype='radio', choices=['1D', '2D', '3D']),
         _I('transformation', '3D', itemtype='radio', choices=['1D', '2D', '3D']),
         _I('Show trf points', True),
@@ -97,11 +96,11 @@ def run():
         w = np.where(d > 1.+tol)[0]
         x1[w] = x1.projectOnSphere(1.)[w]
 
-    pg.clear()
+    pf.clear()
     if sdim == 1:
-        pg.wireframe()
+        pf.wireframe()
     else:
-        pg.smoothwire()
+        pf.smoothwire()
 
     # Create the structure
     n = 8
@@ -112,9 +111,9 @@ def run():
     for i in range(sdim, tdim):
         F = F.trl(i, 0.5)
 
-    pg.transparent()
+    pf.transparent()
     print('This is the initial Formex')
-    FA = pg.draw(F)
+    FA = pf.draw(F)
     sz = F.sizes()
 
     sz[sz==0.] = 1.
@@ -123,23 +122,23 @@ def run():
 
     if res['Show trf points']:
         print('This is the set of nodes in natural coordinates')
-        pg.draw(x0, color='blue', nolights=True, marksize=5)
-        pg.drawNumbers(x0, color='blue')
-        pg.pause()
+        pf.draw(x0, color='blue', nolights=True, marksize=5)
+        pf.drawNumbers(x0, color='blue')
+        pf.pause()
         print('This is the set of nodes in cartesian coordinates')
-        pg.draw(x1, color='yellow', nolights=True, marksize=10)
-        pg.drawNumbers(x1, color='red')
-        pg.pause()
+        pf.draw(x1, color='yellow', nolights=True, marksize=10)
+        pf.drawNumbers(x1, color='red')
+        pf.pause()
 
     G = F.isopar(eltype.lname, x1.points(), x0.points())
     G.setProp(1)
 
     print('This is the transformed Formex')
-    pg.draw(G)
+    pf.draw(G)
 
-    pg.pause()
-    pg.undraw(FA)
-    pg.transparent(False)
+    pf.pause()
+    pf.undraw(FA)
+    pf.transparent(False)
 
 if __name__ == '__draw__':
     run()

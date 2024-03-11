@@ -34,20 +34,19 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 import pyformex.gui as pg
 
 
 def run():
-    pg.smoothwire()
+    pf.smoothwire()
 
     print("======================")
     print("A cube with side = 1.0")
     F = pf.simple.Cube(3).convert('tet4').toFormex()
-    pg.clear()
-    pg.draw(F.toMesh().getBorderMesh())
+    pf.clear()
+    pf.draw(F.toMesh().getBorderMesh())
     print("Number of tetrahedrons: %s" % F.shape[0])
     print("Bounding box: %s" % F.bbox())
     V, M, C, I = pf.inertia.tetrahedral_inertia(F.coords)
@@ -61,7 +60,7 @@ def run():
     print("Center of mass = %s (corr. %s)" % (C, Ca))
     print("Inertia tensor = %s (corr. %s)" % (I, Ia))
 
-    pg.pause()
+    pf.pause()
     print("======================")
     print("A sphere with radius = 1.0")
     # Increase the quality to better approximate the sphere
@@ -71,8 +70,8 @@ def run():
         return
 
     F = pf.simple.sphere(quality).tetgen().toFormex()
-    pg.clear()
-    pg.draw(F.toMesh().getBorderMesh())
+    pf.clear()
+    pf.draw(F.toMesh().getBorderMesh())
     print("Number of tetrahedrons: %s" % F.shape[0])
     print("Bounding box: %s" % F.bbox())
     V, M, C, I = pf.inertia.tetrahedral_inertia(F.coords)

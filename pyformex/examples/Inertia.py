@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -53,7 +52,7 @@ def unitAxes():
 
 def showPrincipal1(F):
     """Show the principal axes."""
-    pg.clear()
+    pf.clear()
     I = F.coords.inertia()
     C = I.ctr
     print("Total mass: %s" % I.mass)
@@ -67,14 +66,14 @@ def showPrincipal1(F):
     H = unitAxes().scale(siz).affine(Iaxes, C)
     Ax, Ay, Az = Iaxes
     G = pf.Formex([[C, C+Ax], [C, C+Ay], [C, C+Az]], 3)
-    pg.draw([F, G, H])
+    pf.draw([F, G, H])
 
 
 def run():
-    pg.reset()
-    pg.wireframe()
-    pg.view('front')
-    pg.setTriade()
+    pf.reset()
+    pf.wireframe()
+    pf.view('front')
+    pf.setTriade()
 
     nx, ny, nz = 2, 3, 4
     dx, dy, dz = 2, 3, 4
@@ -83,7 +82,7 @@ def run():
     Fr = F
     showPrincipal1(Fr)
 
-    pg.pause()
+    pf.pause()
     Fr = F.rotate(30, 0).rotate(45, 1).rotate(60, 2)
     showPrincipal1(Fr)
 

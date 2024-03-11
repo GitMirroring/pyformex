@@ -43,7 +43,6 @@ image and can possibly be transformed to a sphere or a half sphere.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -52,15 +51,15 @@ _name = pf.Path(__file__).stem
 from pyformex.plugins.imagearray import *
 
 def run():
-    pg.clear()
-    pg.smooth()
-    pg.lights(False)
-    pg.view('front')
+    pf.clear()
+    pf.smooth()
+    pf.lights(False)
+    pf.view('front')
 
     # default image
     fn = pf.cfg['datadir'] / 'world.jpg'
 
-    res = pg.askItems([
+    res = pf.askItems([
         _I('fn', fn, itemtype='file', filter='img', mode='exist', text=''),
         _I('part', itemtype='radio', choices=["Plane", "Half Sphere", "Full Sphere"], text='Show image on'),
         ])
@@ -97,8 +96,8 @@ def run():
         else:
             sx = 360.
         G = F.spherical(scale=[sx/nx, 180./ny, 2.*max(nx, ny)]).rollAxes(-1)
-    pg.draw(G, color=color, colormap=colormap)
-    pg.drawText('Created with pyFormex', (10, 10))
+    pf.draw(G, color=color, colormap=colormap)
+    pf.drawText('Created with pyFormex', (10, 10))
 
 if __name__ == '__draw__':
     run()

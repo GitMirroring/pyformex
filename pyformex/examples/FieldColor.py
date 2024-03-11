@@ -36,7 +36,6 @@ on an object.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -65,10 +64,10 @@ def setFrame(item):
 
 def run():
     global width, height, FA, dialog, dotsize, model
-    pg.clear()
-    pg.smooth()
-    pg.lights(False)
-    pg.view('front')
+    pf.clear()
+    pf.smooth()
+    pf.lights(False)
+    pf.view('front')
 
     # read an image from pyFormex data
     filename = pf.cfg['datadir'] / 'butterfly'
@@ -83,7 +82,7 @@ def run():
     print("Total cells = %s" % ntot)
 
     # Create a 2D grid of nx*ny elements
-    res = pg.askItems([_I('model', itemtype='hradio', choices=['Dots', 'Quads'])])
+    res = pf.askItems([_I('model', itemtype='hradio', choices=['Dots', 'Quads'])])
     if not res:
         return
 
@@ -108,7 +107,7 @@ def run():
 #        color = multiplex(color,4,axis=-2)
 
     print("Color shape = %s" % str(color.shape))
-    FA = pg.draw(F, color=color, colormap=None, marksize=dotsize, name='image')
+    FA = pf.draw(F, color=color, colormap=None, marksize=dotsize, name='image')
 
     # Create some color fields
     # The color fields consist of the original image with one of
@@ -122,7 +121,7 @@ def run():
         F.addField(fldtype, fld, 'color_%s' % i)
 
     frame = 0
-    dialog = pg.Dialog([
+    dialog = pf.Dialog([
         _I('frame', frame, itemtype='slider', min=0, max=nframes-1, ticks=1,
            func=setFrame, tooltip="Move the slider to see one of the color"
            "fields displayed on the original Actor"),

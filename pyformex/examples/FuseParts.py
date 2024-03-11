@@ -43,33 +43,32 @@ to fuse a Mesh by parts and adjust the nonfused nodes.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def run():
-    pg.clear()
+    pf.clear()
     # create 9 elements with a gap
     M = pf.Formex('4:1234').toMesh().scale(0.9)
     M = pf.Mesh.concatenate([M.trl([i*1., j*1., 0.]) for i in range(3) for j in range(3)], fuse=False)
     M.setProp([1, 2, 3])
     print(M.coords)
     print(M.elems)
-    pg.draw(M)
-    pg.drawNumbers(M)
-    pg.draw(M.coords)
-    pg.drawNumbers(M.coords)
-    pg.sleep(1)
+    pf.draw(M)
+    pf.drawNumbers(M)
+    pf.draw(M.coords)
+    pf.drawNumbers(M.coords)
+    pf.sleep(1)
 
     # fuse by parts
     M = M.trl([3.5, 0.0, 0.])
     M = M.fuse(parts=M.prop, atol=0.2)
     print(M.coords)
     print(M.elems)
-    pg.draw(M)
-    pg.draw(M.coords)
-    pg.drawNumbers(M.coords)
-    pg.sleep(1)
+    pf.draw(M)
+    pf.draw(M.coords)
+    pf.drawNumbers(M.coords)
+    pf.sleep(1)
 
     # fuse between parts, but only in the right halve
     M = M.trl([3.5, 0.0, 0.])
@@ -79,26 +78,26 @@ def run():
     M = M.fuse(nodes=w, atol=0.2)
     print(M.coords)
     print(M.elems)
-    pg.draw(M)
-    pg.draw(M.coords)
-    pg.drawNumbers(M.coords)
-    pg.sleep(1)
+    pf.draw(M)
+    pf.draw(M.coords)
+    pf.drawNumbers(M.coords)
+    pf.sleep(1)
 
     # adjust remaining nodes to close gaps, unfused
     M = M.trl([3.5, 0., 0.])
-    pg.drawNumbers(M.coords)
+    pf.drawNumbers(M.coords)
     M.coords = M.coords.adjust(atol=0.2)
     print(M.coords)
     print(M.elems)
-    pg.draw(M)
-    pg.draw(M.coords)
+    pf.draw(M)
+    pf.draw(M.coords)
 
 
 if __name__ == '__draw__':
-    pg.clear()
-    pg.resetAll()
-    pg.smoothwire()
-    pg.lights(True)
+    pf.clear()
+    pf.resetAll()
+    pf.smoothwire()
+    pf.lights(True)
     run()
 
 

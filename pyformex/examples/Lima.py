@@ -46,11 +46,9 @@ graphics.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-pg = pf.gui.guicore
 from pyformex.plugins import lima, turtle
 
 # return standard Turtle rules
@@ -106,13 +104,13 @@ def show(i, L, turtle_cmds, clear=True, text=True, color=0, lw=1.):
     turtle_script = L.translate(turtle_cmds)
     coords = turtle.play("reset();" + turtle_script)
     if len(coords) > 0:
-        FB = pg.draw(pf.Formex(coords), color=color, linewidth=lw)
+        FB = pf.draw(pf.Formex(coords), color=color, linewidth=lw)
         if clear:
-            pg.undraw(FA)
+            pf.undraw(FA)
         FA = FB
         if text:
-            TB = pg.drawText("Generation %d"%i, (40, 40))
-            pg.undecorate(TA)
+            TB = pf.drawText("Generation %d"%i, (40, 40))
+            pf.undecorate(TA)
             TA = TB
 
 
@@ -122,13 +120,13 @@ def grow(rule='', clearing=True, text=True, ngen=-1,
     global FA, TA
     FA = None
     TA = None
-    pg.viewport(0)
-    pg.clear()
+    pf.viewport(0)
+    pf.clear()
     if not rule in limas.keys():
         return
 
     if text:
-        pg.drawText(rule, (40, 60), size=24)
+        pf.drawText(rule, (40, 60), size=24)
 
     a, r, g, t = limas[rule]
     if ngen >= 0:
@@ -136,7 +134,7 @@ def grow(rule='', clearing=True, text=True, ngen=-1,
         g = ngen
 
     if viewports:
-        pg.layout(g+1, ncols=(g+2)//2)
+        pf.layout(g+1, ncols=(g+2)//2)
 
     L = lima.Lima(a, r)
     # show the axiom
@@ -144,10 +142,10 @@ def grow(rule='', clearing=True, text=True, ngen=-1,
     # show g generations
     for i in range(g):
         if viewports:
-            pg.viewport(i+1)
-            pg.clear()
+            pf.viewport(i+1)
+            pf.clear()
         L.grow()
-        pg.linewidth((g-i)*1.0)
+        pf.linewidth((g-i)*1.0)
         show(i+1, L, t, clearing, text, color=i if colors else 0, lw=(g-i)*1.0)
 
 
@@ -161,16 +159,16 @@ def setDefaultGenerations(fld):
 
 
 def run():
-    pg.delay(1)
-    pg.layout(1)
-    pg.viewport(0)
-    pg.clear()
-    pg.wireframe()
-    pg.linewidth(2)
+    pf.delay(1)
+    pf.layout(1)
+    pf.viewport(0)
+    pf.clear()
+    pf.wireframe()
+    pf.linewidth(2)
     keys = list(limas.keys())
     choices = ['__all__', '__custom__'] + keys
 
-    res = pg.askItems(caption=_name, store=_name+'_data', items=[
+    res = pf.askItems(caption=_name, store=_name+'_data', items=[
         _I('rule', text='Production rule',
            choices=choices, func=setDefaultGenerations),
         _I('ngen', -1, text='Number of generations (-1 = default)'),

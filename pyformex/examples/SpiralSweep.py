@@ -37,19 +37,17 @@ of a plane cross section along thay curve.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
 import re
 import random
-pg = pf.gui.guicore
-_I = pg._I
-_G = pg._G
+_I = pf._I
+_G = pf._G
 
-pg.linewidth(2)
-pg.clear()
+pf.linewidth(2)
+pf.clear()
 
 rfuncs = [
     'linear (Archimedes)',
@@ -108,8 +106,8 @@ def drawSpiralCurve(PL, nwires, color1, color2=None):
     PL = PL.toFormex()
     if nwires > 1:
         PL = PL.rosette(nwires, 360./nwires)
-    pg.draw(PL, color=color1)
-    pg.draw(PL.coords, color=color2, marksize=5, ontop=True)
+    pf.draw(PL, color=color1)
+    pf.draw(PL.coords, color=color2, marksize=5, ontop=True)
 
 
 def createCrossSection():
@@ -147,7 +145,7 @@ def show():
     """Accept the data and draw according to them"""
     if not dialog.validate():
         return
-    pg.clear()
+    pf.clear()
     globals().update(dialog.results)
 
     PL = createSpiralCurve(turns, nmod)
@@ -157,32 +155,32 @@ def show():
         at = PL.atLength(PL.nparts)
         X = PL.pointsAt(at)
         PL = pf.PolyLine(X)
-        pg.clear()
+        pf.clear()
         drawSpiralCurve(PL, nwires, 'green', 'blue')
 
 
     if sweep:
 
         CS = createCrossSection()
-        pg.clear()
+        pf.clear()
         #draw(CS)
         #return
 
-        pg.draw(CS)
-        pg.wait()
+        pf.draw(CS)
+        pf.wait()
         structure = CS.sweep(PL, normal=[1., 0., 0.], upvector=eval(cross_upvector), avgdir=True)
-        pg.clear()
-        pg.smoothwire()
-        pg.draw(structure, color='red', bkcolor='cyan')
+        pf.clear()
+        pf.smoothwire()
+        pf.draw(structure, color='red', bkcolor='cyan')
 
         if nwires > 1:
             structure = structure.toFormex().rosette(nwires, 360./nwires).toMesh()
-            pg.draw(structure, color='orange')
+            pf.draw(structure, color='orange')
 
     if flyalong:
-        pg.flyAlong(PL.scale(1.1).trl([0.0, 0.0, 0.2]), upvector=[0., 0., 1.], sleeptime=0.1)
+        pf.flyAlong(PL.scale(1.1).trl([0.0, 0.0, 0.2]), upvector=[0., 0., 1.], sleeptime=0.1)
 
-        pg.view('front')
+        pf.view('front')
 
 
 
@@ -210,7 +208,7 @@ def createDialog():
     global dialog
 
     # Create the dialog
-    dialog = pg.Dialog(caption=_name, store=_name+'_ data',
+    dialog = pf.Dialog(caption=_name, store=_name+'_ data',
         items = dialog_items,
         actions = [('Close', close), ('Show', show)],
         default = 'Show'
@@ -223,8 +221,8 @@ def createDialog():
 
 def run():
     # Show the dialog and let the user have fun
-    pg.linewidth(2)
-    pg.clear()
+    pf.linewidth(2)
+    pf.clear()
     createDialog()
     dialog.show(timeoutfunc=timeOut)
     pf.script.scriptLock(__file__)

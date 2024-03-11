@@ -37,7 +37,6 @@ implemented element types.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -64,7 +63,7 @@ def nextEltype(eltype):
 
 
 def showElement(eltype, options):
-    pg.clear()
+    pf.clear()
     M = pf.Mesh(eltype=eltype)
     msg = f"Element type: {eltype}"
 
@@ -74,10 +73,10 @@ def showElement(eltype, options):
     ndim = M.level()
 
     if ndim == 3:
-        pg.view('iso')
+        pf.view('iso')
         #smoothwire()
     else:
-        pg.view('front')
+        pf.view('front')
         #smoothwire()
 
     if options['Reverse']:
@@ -115,16 +114,16 @@ def showElement(eltype, options):
         M = M.convert(totype)
         msg += f"\nConverted to {totype}"
 
-    pg.drawText(msg, (10, pf.canvas.height()-20), size=18, color='black')
+    pf.drawText(msg, (10, pf.canvas.height()-20), size=18, color='black')
 
     M.setProp([5, 6])
 
     if options['Show nodes']:
-        pg.draw(M.coords, marksize=8)
-        pg.drawNumbers(M.coords, gravity='NE')
+        pf.draw(M.coords, marksize=8)
+        pf.drawNumbers(M.coords, gravity='NE')
         if M.level() == 1:
             brd = M.borderNodes()
-            pg.draw(M.coords[brd], marksize=10)
+            pf.draw(M.coords[brd], marksize=10)
 
     if options['Draw as'] == 'Formex':
         M = M.toFormex()
@@ -132,10 +131,10 @@ def showElement(eltype, options):
         M = M.getBorderMesh()
 
     if options['Color setting'] == 'prop':
-        pg.draw(M)
+        pf.draw(M)
     else:
-        pg.draw(M, color='red', bkcolor='blue')
-    pg.zoom(1.2)
+        pf.draw(M, color='red', bkcolor='blue')
+    pf.zoom(1.2)
 
 def showRes(res):
     eltype = res.pop('Element Type')
@@ -167,7 +166,7 @@ def showNext():
 
 def timeOut():
     show()
-    pg.wait()
+    pf.wait()
     close()
 
 def change_eltype(item):
@@ -181,7 +180,7 @@ def change_eltype(item):
 
 def run():
     global dialog
-    dialog = pg.Dialog(caption=_name, store=_name+'_data', items=[
+    dialog = pf.Dialog(caption=_name, store=_name+'_data', items=[
         _I('Element Type', choices=['All', ]+eltypes, func=change_eltype),
         _C('',[_I('Reverse', False, itemtype='bool'),]),
         _C('',[_I('Deform', False, itemtype='bool'),]),

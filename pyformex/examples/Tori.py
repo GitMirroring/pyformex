@@ -35,7 +35,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -58,13 +57,13 @@ def series():
     view='iso'
     for n in [3, 4, 6, 8, 12]:
         for m in [3, 4, 6, 12, 36]:
-            pg.clear()
-            pg.draw(torus(m, n), view)
+            pf.clear()
+            pf.draw(torus(m, n), view)
             view=None
 
 def drawTorus(m, n):
-    pg.clear()
-    pg.draw(torus(m, n), view=None)
+    pf.clear()
+    pf.draw(torus(m, n), view=None)
 
 
 def drawit():
@@ -80,7 +79,7 @@ def run():
     global dialog
     m = 20
     n = 10
-    dialog = pg.Dialog([
+    dialog = pf.Dialog([
         _I('m', m, itemtype='slider',
            text='Number of elements along large circle', min=3, max=72),
         _I('n', n, itemtype='slider',

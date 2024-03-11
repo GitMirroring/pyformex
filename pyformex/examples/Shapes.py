@@ -44,7 +44,6 @@ It would be nice a nice exercise to add a GUI to create and position the shapes.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -81,17 +80,17 @@ class Shape():
         self.F = globals()[self.shape]().scale(self.size).translate(self.position)
 
     def draw(self):
-        self.A = pg.draw(self.F, color=self.color)
+        self.A = pf.draw(self.F, color=self.color)
 
     def hide(self):
         if self.A:
-            pg.undraw(self.A)
+            pf.undraw(self.A)
             self.A = None
 
     def redraw(self):
         A = self.A
         self.draw()
-        pg.undraw(A)
+        pf.undraw(A)
 
     def setSize(size):
         self.size = size
@@ -111,26 +110,26 @@ class Shape():
 
 
 def run():
-    pg.clear()
-    pg.flat()
+    pf.clear()
+    pf.flat()
 
     wall = Shape('square', [80., 60.], [10., 0.], 'red')
     window = Shape('square', [10., 10.], [30., 30.], 'white')
     roof = Shape('triangle', [100., 40.], [0., 60.], 'green')
     sun = Shape('circle', 10, [110., 80.], 'orange')
 
-    pg.delay(0)
+    pf.delay(0)
     window.draw()
     wall.draw()
     roof.draw()
     sun.draw()
-    pg.zoomAll()
+    pf.zoomAll()
 
     # lower the sun
     n = 100
-    pg.delay(2./n)
-    pg.setDrawOptions({'bbox': None})
-    with pg.busyCursor():
+    pf.delay(2./n)
+    pf.setDrawOptions({'bbox': None})
+    with pf.busyCursor():
         sun.hide()
         for y in range(n):
             sun.move(0, np.sqrt(0.4*(n-y)/n))

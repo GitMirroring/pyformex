@@ -34,16 +34,15 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
 def run():
-    pg.reset()
-    pg.smoothwire()
+    pf.reset()
+    pf.smoothwire()
 
-    res = pg.askItems([
+    res = pf.askItems([
         _I('m', 12, min=1, text='number of modules in axial direction'),
         _I('n', 8, min=1, text='number of modules in tangential direction'),
         _I('r', 10., text='barrel radius'),
@@ -64,7 +63,7 @@ def run():
     # Create barrel
     barrel = g.rotate(90, 1).translate(0, r).scale([1., a/n, l/m]).cylindrical()
 
-    pg.draw(barrel, color='red', bkcolor='blue')
+    pf.draw(barrel, color='red', bkcolor='blue')
 
     pf.PF.update({'Barrel': barrel})
 

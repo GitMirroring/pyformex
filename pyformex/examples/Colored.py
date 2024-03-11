@@ -36,7 +36,6 @@ on a triangle and a quad.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -44,9 +43,9 @@ from pyformex.opengl.actors import Actor
 
 
 def run():
-    pg.reset()
-    pg.smooth()
-    pg.lights(False)
+    pf.reset()
+    pf.smooth()
+    pf.lights(False)
 
     Rendermode = ['wireframe', 'flat', 'smooth']
     Lights = [False, True]
@@ -56,25 +55,25 @@ def run():
     color1 = 'red'   # single color
     color2 = ['red', 'green', 'blue']  # 3 colors: will be repeated
 
-    pg.delay(0)
+    pf.delay(0)
     i=0
     for shape in Shapes:
         F = pf.Formex(shape).replicm((4, 2))
         color3 = np.resize(color2, F.shape[:2])  # full color
         for c in [color0, color1, color2, color3]:
             for mode in Rendermode:
-                pg.clear()
-                pg.renderMode(mode)
-                #### pg.draw(F,color=c) does not work for some modes!!
+                pf.clear()
+                pf.renderMode(mode)
+                #### pf.draw(F,color=c) does not work for some modes!!
                 FA = Actor(F, color=c)
-                pg.drawActor(FA)
+                pf.drawActor(FA)
                 #### TODO: test if this is still the case
-                pg.zoomAll()
+                pf.zoomAll()
                 for light in Lights:
-                    pg.lights(light)
+                    pf.lights(light)
                     print("%s: color %s, mode %s, lights %s" % (i, str(c), mode, light))
                     i += 1
-                    pg.pause()
+                    pf.pause()
 
 
 if __name__ == '__draw__':

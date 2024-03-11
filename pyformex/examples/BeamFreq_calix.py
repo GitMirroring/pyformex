@@ -41,7 +41,6 @@ See example BeamFreq for a version that does not require calix.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -82,7 +81,7 @@ verbose = False
 def geometry():
     global M
 
-    res = pg.askItems([
+    res = pf.askItems([
         _I('n', n, text='number of elements along beam'),
         _I('nshow', nshow, text='number of natural modes to show'),
         _I('bcon', bcon, text='beam boundary conditions', choices=bcons),
@@ -198,18 +197,18 @@ def drawDeformed(M, u, r):
     xd = M.coords.copy()
     xd[:, 0] += u
     c = curve.NaturalSpline(xd)
-    pg.draw(c, color='red')
-    pg.draw(c.pointsOn())
+    pf.draw(c, color='red')
+    pf.draw(c.pointsOn())
 
 
 def showResults(hscale):
     for i in range(nshow):
-        pg.viewport(i)
-        pg.clear()
-        pg.transparent(False)
-        pg.lights(False)
-        pg.linewidth(2)
-        pg.draw(M)
+        pf.viewport(i)
+        pf.clear()
+        pf.transparent(False)
+        pf.lights(False)
+        pf.linewidth(2)
+        pf.draw(M)
         ai = a[i]
         u = ai[:, 0]
         imax = np.argmax(abs(u))
@@ -221,20 +220,20 @@ def showResults(hscale):
         drawDeformed(M, u, r)
         fi = freq[i]
         mi = fi/freq[0]
-        pg.drawText('%s Hz = %.2f f0' % (fi, mi), (20, 20), size=20)
+        pf.drawText('%s Hz = %.2f f0' % (fi, mi), (20, 20), size=20)
 
 
 def run():
-    pg.resetAll()
-    pg.clear()
-    pg.flat()
+    pf.resetAll()
+    pf.clear()
+    pf.flat()
     if not check_calix():
         return
 
     M = geometry()
     if M:
         compute()
-        pg.layout(nshow, ncols=4)
+        pf.layout(nshow, ncols=4)
         showResults(hscale = 0.5)
 
 if __name__ == '__draw__':

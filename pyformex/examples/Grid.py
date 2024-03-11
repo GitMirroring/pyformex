@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -42,8 +41,8 @@ from pyformex.opengl.decors import Grid
 
 
 def run():
-    pg.clear()
-    res = pg.askItems([
+    pf.clear()
+    res = pf.askItems([
         _I('nx', 4),
         _I('ny', 3),
         _I('nz', 2),
@@ -61,8 +60,8 @@ def run():
     t = 'b' if gridtype == 'Box' else 'f'
     G = Grid(nx=nx, linewidth=0.2, alpha=alpha, lines=t, planes=t)
 
-    pg.smooth()
-    pg.draw(G)
+    pf.smooth()
+    pf.draw(G)
 
 if __name__ == '__draw__':
     run()

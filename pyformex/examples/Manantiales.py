@@ -37,7 +37,6 @@ Los Manantiales by Felix Candela.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -81,9 +80,9 @@ def projectOnXY(F):
 
 
 def Draw(F, G):
-    pg.clear()
-    pg.draw(F, wait=False, bkcolor='black')
-    pg.draw(G, marksize=10, nolight=True, bbox=None)
+    pf.clear()
+    pf.draw(F, wait=False, bkcolor='black')
+    pf.draw(G, marksize=10, nolight=True, bbox=None)
 
 
 
@@ -116,12 +115,12 @@ def do_manant(narcs, radius, ypowr, celev, relev, nmod, mmod):
     # Project on the xy plane to form the base
     dome = F
     base = projectOnXY(dome).reverse().setProp(8-dome.prop)
-    pg.draw(base, bkcolor='black')
+    pf.draw(base, bkcolor='black')
 
     # Close dome and base
     F = projectOnXY(G)
     wall = pf.connect([F, F, G], bias=[0, 1, 1]) + pf.connect([F, G, G], bias=[0, 1, 0])
-    pg.draw(wall, color='yellow', bkcolor='black')
+    pf.draw(wall, color='yellow', bkcolor='black')
 
     # Create a closed surface
     S = pf.TriSurface(dome+base+wall)
@@ -144,8 +143,8 @@ def do_manant(narcs, radius, ypowr, celev, relev, nmod, mmod):
 ##################
 
 def run():
-    pg.reset()
-    pg.clear()
+    pf.reset()
+    pf.clear()
 
     # parameters
     defaults = dict(
@@ -161,7 +160,7 @@ def run():
     nmod = 8      # number of modules in radial direction
     mmod = 8      # number of modules over 1 arcade in tangential direction
 
-    res = pg.askItems(caption=_name, store=_name+'_data', items=[
+    res = pf.askItems(caption=_name, store=_name+'_data', items=[
         _I('narcs', 8, text='Number of arcades (>=6)'),
         _I('radius', 16.0, text='Maximal radius of the dome'),
         _I('ypowr', 2.0, text='Power of the elevation curves (1=sharp, 2=smooth)'),

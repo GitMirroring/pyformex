@@ -36,12 +36,10 @@ plugin.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-pg = pf.gui.guicore
-_I = pg._I
+_I = pf._I
 from pyformex.plugins import nurbs
 AN = pf.autoName('Nurbscurve')
 
@@ -52,8 +50,8 @@ def drawThePoints(N, n, color=None):
     #print "Umin = %s, Umax = %s" % (umin,umax)
     u = umin + np.arange(n+1) * (umax-umin) / float(n)
     P = N.pointsAt(u)
-    pg.draw(P, color=color, marksize=5)
-    pg.drawNumbers(P, color=color)
+    pf.draw(P, color=color, marksize=5)
+    pf.drawNumbers(P, color=color)
 
     XD = N.derivs(u, 5)[:4]
     if XD.shape[-1] == 4:
@@ -75,12 +73,12 @@ def drawThePoints(N, n, color=None):
     x3 = x+s*e3
     x2k = x+k.reshape(-1, 1)*e2  # draw curvature along normal
     x3t = x+t.reshape(-1, 1)*e3
-    pg.draw(x, marksize=10, color='yellow')
-    pg.draw(connect([Formex(x), pf.Formex(x1)]), color='yellow', linewidth=3)
-    pg.draw(connect([Formex(x), pf.Formex(x2)]), color='cyan', linewidth=2)
-    pg.draw(connect([Formex(x), pf.Formex(x2k)]), color='blue', linewidth=5)
-    pg.draw(connect([Formex(x), pf.Formex(x3)]), color='magenta', linewidth=2)
-    pg.draw(connect([Formex(x), pf.Formex(x3t)]), color='red', linewidth=5)
+    pf.draw(x, marksize=10, color='yellow')
+    pf.draw(connect([Formex(x), pf.Formex(x1)]), color='yellow', linewidth=3)
+    pf.draw(connect([Formex(x), pf.Formex(x2)]), color='cyan', linewidth=2)
+    pf.draw(connect([Formex(x), pf.Formex(x2k)]), color='blue', linewidth=5)
+    pf.draw(connect([Formex(x), pf.Formex(x3)]), color='magenta', linewidth=2)
+    pf.draw(connect([Formex(x), pf.Formex(x3t)]), color='red', linewidth=5)
 
 
 def drawCurvature(N, ncur):
@@ -92,24 +90,24 @@ def drawCurvature(N, ncur):
     # Draw as field
     mline = pf.PolyLine(N.pointsAt(u)).toMesh()
     mline.addField('node', k, 'curv')
-    pg.drawField(mline.getField('curv'), linewidth=10)
+    pf.drawField(mline.getField('curv'), linewidth=10)
 
 
 def drawNurbs(points, pointtype, degree, strategy, closed, blended, weighted=False, Clear=False, showpoints=False, npoints=10, showcurv=False, ncurv=100):
     if Clear:
-        pg.clear()
+        pf.clear()
 
     X = pf.pattern(points)
     F = pf.Formex(X)
-    pg.draw(F, marksize=10, bbox='auto', view='front')
-    pg.drawNumbers(F, prefix='P', trl=[0.02, 0.02, 0.])
+    pf.draw(F, marksize=10, bbox='auto', view='front')
+    pf.drawNumbers(F, prefix='P', trl=[0.02, 0.02, 0.])
     if closed:
         # remove last point if it coincides with first
         x, e = Coords.concatenate([X[0], X[-1]]).fuse()
         if x.shape[0] == 1:
             X = X[:-1]
         blended=True
-    pg.draw(pf.PolyLine(X, closed=closed))
+    pf.draw(pf.PolyLine(X, closed=closed))
     if not blended:
         nX = ((len(X)-1) // degree) * degree + 1
         X = X[:nX]
@@ -127,7 +125,7 @@ def drawNurbs(points, pointtype, degree, strategy, closed, blended, weighted=Fal
             return
     else:
         N = pf.globalInterpolationCurve(X, degree=degree, strategy=strategy)
-    pg.draw(N, color='red')
+    pf.draw(N, color='red')
     pf.PF[next(AN)] = N
     if showpoints:
         drawThePoints(N, npoints, color='black')
@@ -218,17 +216,17 @@ input_enablers = [
 
 def run():
     global dialog
-    pg.clear()
-    pg.setDrawOptions({'bbox': None})
-    pg.linewidth(2)
-    pg.flat()
+    pf.clear()
+    pf.setDrawOptions({'bbox': None})
+    pf.linewidth(2)
+    pf.flat()
 
     ## Closing this dialog should release the script.ock
-    dialog = pg.Dialog(
+    dialog = pf.Dialog(
         data_items,
         enablers = input_enablers,
         caption = 'Nurbs parameters',
-        actions = [('Close', close), ('Clear', pg.clear), ('Show All', showAll), ('Show', show)],
+        actions = [('Close', close), ('Clear', pf.clear), ('Show All', showAll), ('Show', show)],
         default = 'Show',
         )
 

@@ -44,43 +44,41 @@ of Wedge6 (magenta) and Hex8 (cyan) type.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-pg = pf.gui.guicore
 
 
 def run():
-    pg.delay(1)
-    pg.clear()
-    pg.smoothwire()
-    pg.view('iso')
+    pf.delay(1)
+    pf.clear()
+    pf.smoothwire()
+    pf.view('iso')
 
     # create a 2D xy mesh
     nx, ny = 6, 2
     G = pf.simple.rectangle(1, 1, 1., 1.).replicm((nx, ny)).setProp(np.arange(nx))
     M = G.toMesh()
-    pg.draw(M)
+    pf.draw(M)
 
     # create a 3D axial-symmetric mesh by REVOLVING
     n, a = 8, 45.
     R = M.revolve(n, angle=a, axis=1, around=[1., 0., 0.])
-    pg.draw(R)
+    pf.draw(R)
 
     # reduce the degenerate elements to WEDGE6
-    pg.clear()
+    pf.clear()
     ML = R.fuse().splitDegenerate()
     # keep only the non-empty meshes
     ML = [m for m in ML if m.nelems() > 0]
     print("After splitting: %s meshes:" % len(ML))
     for m in ML:
         print("  %s elements of type %s" % (m.nelems(), m.elName()))
-    pg.draw(ML)
+    pf.draw(ML)
 
     # show wedge elements in other color
     ML = [Mi.setProp(i+4) for i, Mi in enumerate(ML)]
-    pg.clear()
-    pg.draw(ML)
+    pf.clear()
+    pf.draw(ML)
 
 if __name__ == '__draw__':
     run()

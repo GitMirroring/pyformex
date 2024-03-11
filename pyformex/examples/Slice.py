@@ -39,14 +39,13 @@ are rotated and translated.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
 
 def askSlices(bb):
-    res = pg.askItems([('Direction', 0),
+    res = pf.askItems([('Direction', 0),
                     ('# slices', 15),
                     ('total rot', 70.),
                    ], caption = 'Define the slicing planes')
@@ -65,17 +64,17 @@ def askSlices(bb):
 
 
 def run():
-    pg.reset()
-    pg.smooth()
-    pg.lights(True)
-    pg.transparent(False)
-    pg.setView('horse', [20, 20, 0])
+    pf.reset()
+    pf.smooth()
+    pf.lights(True)
+    pf.transparent(False)
+    pf.setView('horse', [20, 20, 0])
     S = pf.TriSurface.read(pf.cfg['datadir'] / 'horse.off')
     bb = S.bbox()
 
     t = -0.3
     bb[0] = (1.0-t)*bb[0] + t*bb[1]
-    pg.draw(S, bbox=bb, view='front')
+    pf.draw(S, bbox=bb, view='front')
     #return
 
     try:
@@ -87,9 +86,9 @@ def run():
 
     F = S.toFormex()
     G = []
-    pg.setDrawOptions({'bbox': None})
+    pf.setDrawOptions({'bbox': None})
 
-    pg.clear()
+    pf.clear()
     A = None
     for i, p in enumerate(P):
         F1, F = F.cutWithPlane(p, -n)
@@ -97,19 +96,19 @@ def run():
             F1.setProp(i)
         G = [g.rot(a, around=p) for g in G]
         G.append(F1)
-        B = pg.draw([F, G])
+        B = pf.draw([F, G])
         if A:
-            pg.undraw(A)
+            pf.undraw(A)
         A = B
 
     x = pf.canvas.width()//2
     y = pf.canvas.height() - 40
-    T = pg.drawText("No animals got hurt during the making of this movie!", (x, y), size=18, gravity='C')
+    T = pf.drawText("No animals got hurt during the making of this movie!", (x, y), size=18, gravity='C')
     for i in range(8):
-        pg.sleep(0.3)
-        pg.undecorate(T)
-        pg.sleep(0.3)
-        pg.decorate(T)
+        pf.sleep(0.3)
+        pf.undecorate(T)
+        pf.sleep(0.3)
+        pf.decorate(T)
 
 if __name__ == '__draw__':
     run()

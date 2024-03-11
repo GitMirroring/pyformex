@@ -35,7 +35,6 @@ This example shows the predefined geometries from pf.simple.shape.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -46,20 +45,20 @@ from pyformex.opengl.decors import Grid
 
 
 def run():
-    pg.reset()
-    pg.setDrawOptions(dict(view='front', linewidth=5, fgcolor='red'))
+    pf.reset()
+    pf.setDrawOptions(dict(view='front', linewidth=5, fgcolor='red'))
     grid = Grid(nx=(4, 4, 0), ox=(-2.0, -2.0, 0.0), dx=(1.0, 1.0, 1.0), planes='n', linewidth=1)
-    pg.draw(grid)
-    pg.linewidth(3)
+    pf.draw(grid)
+    pf.linewidth(3)
     FA = None
-    pg.setDrawOptions({'bbox': None})
+    pf.setDrawOptions({'bbox': None})
     for n in pf.simple.Pattern:
         print("%s = %s" % (n, pf.simple.Pattern[n]))
-        FB = pg.draw(simple.shape(n), bbox=None, color='red')
+        FB = pf.draw(simple.shape(n), bbox=None, color='red')
         if FA:
-            pg.undraw(FA)
+            pf.undraw(FA)
         FA = FB
-        pg.pause()
+        pf.pause()
 
 if __name__ == '__draw__':
     run()

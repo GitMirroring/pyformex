@@ -36,12 +36,11 @@ Examples showing the use of the 'curve' plugin
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-_I = pg._I
-_G = pg._G
+_I = pf._I
+_G = pf._G
 from pyformex import curve
 from pyformex.plugins import nurbs
 
@@ -74,10 +73,10 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
     P = pf.Coords(dset)
     text = "%s %s with %s points" % (open_or_closed[closed], ctype.lower(), len(P))
     if TA is not None:
-        pg.undecorate(TA)
-    TA = pg.drawText(text, (10, 20), size=20)
-    pg.draw(P, color='black', nolight=True)
-    pg.drawNumbers(P)
+        pf.undecorate(TA)
+    TA = pf.drawText(text, (10, 20), size=20)
+    pf.draw(P, color='black', nolight=True)
+    pf.drawNumbers(P)
     if ctype == 'PolyLine':
         S = pf.curve.PolyLine(P, closed=closed)
         color = 0
@@ -100,7 +99,7 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
 
     im = curvetypes.index(ctype)
     print("%s control points" % S.coords.shape[0])
-    pg.draw(S.approx(), color=color)
+    pf.draw(S.approx(), color=color)
 
     if approx:
         print(method)
@@ -111,11 +110,11 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
 
         if cutWP:
             PC = PL.cutWithPlane([0., 0.42, 0.], [0., 1., 0.])
-            pg.draw(PC[0], color='red')
-            pg.draw(PC[1], color='green')
+            pf.draw(PC[0], color='red')
+            pf.draw(PC[1], color='green')
         else:
-            pg.draw(PL, color=ctype_color[im])
-        pg.draw(PL.pointsOn(), color='black')
+            pf.draw(PL, color=ctype_color[im])
+        pf.draw(PL.pointsOn(), color='black')
 
     if approx:
         C = PL
@@ -124,22 +123,22 @@ def drawCurve(ctype, dset, closed, degree, endcond, curl, nseg, chordal, method,
 
     if frenet:
         X, T, N, B = C.frenet(upvector=upvector, avgdir=avgdir)[:4]
-        pg.drawVectors(X, T, size=1., nolight=True, color='red')
-        pg.drawVectors(X, N, size=1., nolight=True, color='green')
-        pg.drawVectors(X, B, size=1., nolight=True, color='blue')
+        pf.drawVectors(X, T, size=1., nolight=True, color='red')
+        pf.drawVectors(X, N, size=1., nolight=True, color='green')
+        pf.drawVectors(X, B, size=1., nolight=True, color='blue')
         if  C.closed:
             X, T, N, B = C.frenet(upvector=upvector, avgdir=avgdir,
                                   compensate=True)[:4]
-            pg.drawVectors(X, T, size=1., nolight=True, color='magenta')
-            pg.drawVectors(X, N, size=1., nolight=True, color='yellow')
-            pg.drawVectors(X, B, size=1., nolight=True, color='cyan')
+            pf.drawVectors(X, T, size=1., nolight=True, color='magenta')
+            pf.drawVectors(X, N, size=1., nolight=True, color='yellow')
+            pf.drawVectors(X, B, size=1., nolight=True, color='cyan')
 
     if sweep and isinstance(C, Curve):
         F = pf.Formex('l:b').mirror(2)
-        pg.draw(F)
+        pf.draw(F)
         F = C.sweep(F.scale(0.05*C.dsize()))
-        pg.smoothwire()
-        pg.draw(F, color='red', mode='smoothwire')
+        pf.smoothwire()
+        pf.draw(F, color='red', mode='smoothwire')
 
 coordset = {
     'gianluca': ((-1., 1., -4.), (1., 1., 2.), (2.6, 2., -4.), (2.9,  3.5, 4.),
@@ -210,10 +209,10 @@ _enablers = [
     ]
 
 
-pg.clear()
-pg.setDrawOptions({'bbox': 'auto', 'view': 'front'})
-pg.linewidth(2)
-pg.flat()
+pf.clear()
+pf.setDrawOptions({'bbox': 'auto', 'view': 'front'})
+pf.linewidth(2)
+pf.flat()
 
 dialog = None
 
@@ -237,14 +236,14 @@ def show(w=None, all=False):
     if res.pop('autoup'):
         res['upvector'] = None
     if res.pop('clear'):
-        pg.clear()
-    pg.setDrawOptions({'bbox': 'auto'})
+        pf.clear()
+    pf.setDrawOptions({'bbox': 'auto'})
     if all:
         res.pop('ctype')
         res.pop('degree')
         for ctype, degree in all_curves:
             drawCurve(ctype=ctype, degree=degree, **res)
-            pg.setDrawOptions({'bbox': None})
+            pf.setDrawOptions({'bbox': None})
     else:
         drawCurve(**res)
 
@@ -253,16 +252,16 @@ def showAll():
 
 def timeOut():
     showAll()
-    pg.wait()
+    pf.wait()
     close()
 
 
 def run():
     global dialog
-    dialog = pg.Dialog(caption=_name, store=_name+'_data',
+    dialog = pf.Dialog(caption=_name, store=_name+'_data',
         items=_items,
         enablers=_enablers,
-        actions = [('Close', close), ('Clear', pg.clear), ('Show All', showAll), ('Show', show)],
+        actions = [('Close', close), ('Clear', pf.clear), ('Show All', showAll), ('Show', show)],
         default='Show')
 
     dialog.show(timeoutfunc=timeOut)

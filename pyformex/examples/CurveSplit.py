@@ -36,26 +36,25 @@ Examples showing the use of the 'curve' plugin
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def run():
 
-    pg.clear()
+    pf.clear()
 
     X = pf.pattern('0214412214')
     print(X)
 
     def drawCurveWithPoints(C, color=0, linewidth=1):
-        pg.draw(C, color=color, linewidth=linewidth)
-        pg.draw(C.coords, color=color)
-        pg.drawNumbers(C.coords, color=color)
+        pf.draw(C, color=color, linewidth=linewidth)
+        pf.draw(C.coords, color=color)
+        pf.drawNumbers(C.coords, color=color)
 
     C = pf.BezierSpline(control=X)
     drawCurveWithPoints(C)
 
-    if pg.ack('Split?'):
+    if pf.ack('Split?'):
 
         CL = C.splitAt([0.3, 1.7, 2.5])
         for i, c in  enumerate(CL):

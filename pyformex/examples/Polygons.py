@@ -35,7 +35,6 @@ Example of using the Polygons class.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -43,12 +42,12 @@ from pyformex.gui.guicore import *
 from pyformex.polygons import Polygons
 
 def run():
-    pg.smoothwire()
-    pg.clear()
+    pf.smoothwire()
+    pf.clear()
     # Create a grid of 10x3 points
     X = pf.Formex([0,0,0]).replic2(10,3).coords.reshape(-1,3)
-    pg.draw(X)
-    pg.drawNumbers(X)
+    pf.draw(X)
+    pf.drawNumbers(X)
     # Create Polygons
     PS = Polygons(X, [
         [2, 3, 13, 12],
@@ -61,7 +60,7 @@ def run():
     # add it to the first
     PS += PS1
     # draw
-    pg.draw(PS)
+    pf.draw(PS)
     print(PS.elems)
 
 

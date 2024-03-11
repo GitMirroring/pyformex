@@ -62,7 +62,6 @@ This process is illustrated in this example.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -70,19 +69,19 @@ _name = pf.Path(__file__).stem
 
 
 def run():
-    pg.layout(4)
+    pf.layout(4)
     F0 = pf.Formex('3:012934', [1, 3])
     F1 = F0.replicm((3, 2))
     F2 = F1 + F1.reflect(1)
     F3 = F2 + F2.rotate(180., 1)
 
     for i, F in enumerate([F0, F1, F2, F3]):
-        pg.viewport(i)
-        pg.flat()
-        pg.clear()
+        pf.viewport(i)
+        pf.flat()
+        pf.clear()
         #vp(i)
-        pg.draw(F)
-        pg.drawText("F%s"%i, (10, 20), size=18)
+        pf.draw(F)
+        pf.drawText("F%s"%i, (10, 20), size=18)
         pf.canvas.update()
 
 

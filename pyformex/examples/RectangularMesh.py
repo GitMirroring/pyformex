@@ -38,7 +38,6 @@ and the use of seeds in generating Meshes.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -52,46 +51,46 @@ def run():
     This is executed on each run.
     """
     clearAll()
-    pg.smoothwire()
-    pg.fgcolor('red')
-    pg.layout(6, 3)
+    pf.smoothwire()
+    pf.fgcolor('red')
+    pf.layout(6, 3)
 
     # TODO: initialize viewport settings from previous
     # Viewports are not correctly initialized!
     # we need to reset canvas settings
-    pg.viewport(0)
-    pg.smoothwire()
-    pg.fgcolor('red')
+    pf.viewport(0)
+    pf.smoothwire()
+    pf.fgcolor('red')
     M = rectangle(1., 1., 6, 3)
-    pg.draw(M)
+    pf.draw(M)
 
-    pg.viewport(1)
+    pf.viewport(1)
     M = rectangle(1., 1., (6, 0.3), (6, 0.3))
-    pg.draw(M)
+    pf.draw(M)
 
-    pg.viewport(2)
-    pg.smoothwire()
-    pg.fgcolor('red')
+    pf.viewport(2)
+    pf.smoothwire()
+    pf.fgcolor('red')
     M = rectangle(1., 1., (6, 0.3), (6, -0.5))
-    pg.draw(M)
+    pf.draw(M)
 
-    pg.viewport(3)
-    pg.smoothwire()
-    pg.fgcolor('red')
+    pf.viewport(3)
+    pf.smoothwire()
+    pf.fgcolor('red')
     M = rectangle(1., 1., (6, 0.5, 0.5), (6, 1, 1))
-    pg.draw(M)
+    pf.draw(M)
 
-    pg.viewport(4)
-    pg.smoothwire()
-    pg.fgcolor('red')
+    pf.viewport(4)
+    pf.smoothwire()
+    pf.fgcolor('red')
     M = rectangle(1., 1., (6, -1, -1), (6, -1, -1))
-    pg.draw(M)
+    pf.draw(M)
 
-    pg.viewport(5)
-    pg.smoothwire()
-    pg.fgcolor('red')
+    pf.viewport(5)
+    pf.smoothwire()
+    pf.fgcolor('red')
     M = rectangle(2., 1., (6, -1, -1), (6, -1, -1))
-    pg.draw(M)
+    pf.draw(M)
 
 
 if __name__ == '__draw__':

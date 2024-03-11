@@ -36,7 +36,6 @@ Mesh.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -93,20 +92,20 @@ def sphere_mesh():
 def showNonMan(M):
     p = M.partitionByConnection(1)
     M.setProp(p)
-    pg.draw(M)
+    pf.draw(M)
     if M.nelems()<100 and M.nnodes() < 100:
-        pg.drawNumbers(M.coords)
-        pg.drawNumbers(M, color='red')
+        pf.drawNumbers(M.coords)
+        pf.drawNumbers(M, color='red')
 
     nm = M.nonManifoldNodes()
     print(nm)
     if len(nm) > 0:
-        pg.draw(M.coords[nm], marksize=10, color='red')
+        pf.draw(M.coords[nm], marksize=10, color='red')
 
     nm = M.nonManifoldEdgeNodes()
     print(nm)
     if len(nm) > 0:
-        pg.draw(M.coords[nm], marksize=10, color='blue')
+        pf.draw(M.coords[nm], marksize=10, color='blue')
 
     nm = M.nonManifoldEdges()
     print(nm)
@@ -114,7 +113,7 @@ def showNonMan(M):
         ed = M.edges[nm]
         print(ed)
         ME = pf.Mesh(M.coords, ed, eltype='line2')
-        pg.draw(ME, color='cyan', linewidth=5)
+        pf.draw(ME, color='cyan', linewidth=5)
 
 def run():
     examples = [
@@ -131,9 +130,9 @@ def run():
 
     examplenames = [f.__name__ for f in examples]
 
-    pg.clear()
+    pf.clear()
 
-    res = pg.askItems([
+    res = pf.askItems([
         _I('example', choices=examplenames),
         ])
 
@@ -141,12 +140,12 @@ def run():
         ex = res['example']
         f = globals()[ex]
         showNonMan(f())
-        pg.zoomAll()
+        pf.zoomAll()
 
 
 if __name__ == '__draw__':
-    pg.reset()
-    pg.clear()
+    pf.reset()
+    pf.clear()
 
     run()
 

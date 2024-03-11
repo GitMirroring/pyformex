@@ -36,7 +36,6 @@ This example connects each point in a set with the closest other point.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -47,18 +46,18 @@ from pyformex import geomtools
 from pyformex.simple import regularGrid
 
 def run():
-    pg.clear()
+    pf.clear()
     # Create a grid of points with
     X = pf.Coords(regularGrid([0., 0., 0.], [1., 1., 0.], [3, 3, 0]).reshape(-1, 3))
     X = X.addNoise(rsize=0.05, asize=0.0)
-    pg.draw(X)
-    pg.drawNumbers(X)
+    pf.draw(X)
+    pf.drawNumbers(X)
     ind = geomtools.closest(X)
     M = pf.formex.connect([X, X[ind]]).toMesh().removeDuplicate()
     # Hint: the pf.formex.connect() function transforms all items in the first
     # argument to Formices. Thus it also works directly with Coords objects.
-    pg.draw(M)
-    pg.drawNumbers(M, color='red')
+    pf.draw(M)
+    pf.drawNumbers(M, color='red')
 
 if __name__ == '__draw__':
     run()

@@ -44,7 +44,6 @@ to see the 2D hulls matching.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -52,23 +51,23 @@ at = pf.at
 
 
 def run():
-    pg.clear()
-    pg.reset()
-    pg.smoothwire()
-    pg.transparent()
+    pf.clear()
+    pf.reset()
+    pf.smoothwire()
+    pf.transparent()
 
     n = 100
     X = pf.Coords(at.randomNoise((n, 3)))
-    pg.draw(X)
+    pf.draw(X)
 
     try:
         ch = X.convexHull(return_mesh=True)
     except Exception:
         return
-    pg.draw(ch, color='yellow')
+    pf.draw(ch, color='yellow')
 
     ch2 = [X.convexHull(i, return_mesh=True).setProp(1+i) for i in range(3)]
-    pg.draw(ch2, linewidth=3)
+    pf.draw(ch2, linewidth=3)
 
 
 

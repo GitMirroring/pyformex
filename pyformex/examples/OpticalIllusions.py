@@ -36,12 +36,10 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
-pg = pf.gui.guicore
 
 ################# Illusion definitions #####################
 
@@ -54,12 +52,12 @@ def ParallelLines():
     """
     resetview([0.8, 0.8, 0.8])
     lines = pf.Formex([[[0, 0, 0], [14, 0, 0]]]).rep(13, step=1, dir=1)
-    pg.draw(lines, color=[0.8, 0.8, 0.8], linewidth=1.0)
+    pf.draw(lines, color=[0.8, 0.8, 0.8], linewidth=1.0)
     F = pf.Formex('4:0123').rep(13, step=1)
     F.setProp([0, 7])
     F += F.translate([0.2, 1, 0]) + F.translate([0.4, 2, 0]) + F.translate([0.2, 3, 0])
     F = F.rep(3, step=4, dir=1)
-    pg.draw(F)
+    pf.draw(F)
 
 
 def RotatingCircle():
@@ -73,7 +71,7 @@ def RotatingCircle():
     Blinking or changing your focus will immediately undo the effect.
     """
     resetview([0.8, 0.8, 0.8])
-    ask = pg.askItems([('Number of circles', 12), ('Radius of circles', 1.2), ('Radius of the figure', 12), ('Number of rotations', 16), ('color of circles', [1.0, 0.40, 1.0]), ('Sleep time', 0.03), ('Zoom', 14.)])
+    ask = pf.askItems([('Number of circles', 12), ('Radius of circles', 1.2), ('Radius of the figure', 12), ('Number of rotations', 16), ('color of circles', [1.0, 0.40, 1.0]), ('Sleep time', 0.03), ('Zoom', 14.)])
     if not ask: return
     N = ask['Number of circles']
     r = ask['Radius of circles']
@@ -83,14 +81,14 @@ def RotatingCircle():
     sl = ask['Sleep time']
     sc = ask['Zoom']
     box=[[-sc, -sc, -sc], [sc, sc, sc]]
-    pg.draw(pf.simple.shape('plus'), bbox=box)
+    pf.draw(pf.simple.shape('plus'), bbox=box)
     F = pf.simple.sector(r, 360., 1, 16).trl(0, R).rosette(N-1, 360./N)
-    pg.delay(sl)
-    with pg.busyCursor():
+    pf.delay(sl)
+    with pf.busyCursor():
         for i in range(n*N):
             F = F.rotate(-360./N)
-            dr = pg.draw(F, color=col, bbox=box)
-            if i>0: pg.undraw(DR)
+            dr = pf.draw(F, color=col, bbox=box)
+            if i>0: pf.undraw(DR)
             DR=dr
 
 
@@ -109,8 +107,8 @@ def SquaresAndCircles():
     R = 0.2/np.sqrt(2.)
     G = pf.simple.sector(R, 360., 1, 16).translate([1.1, 1.1, 0]).replicm((B-1, H-1), (1.2, 1.2))
     G.setProp(7)
-    pg.draw(F, color=np.random.rand(3)/2)
-    pg.draw(G)
+    pf.draw(F, color=np.random.rand(3)/2)
+    pf.draw(G)
 
 
 def ShadesOfGrey():
@@ -131,14 +129,14 @@ def ShadesOfGrey():
     for i in range(n):
         F = F.translate([-2./n, 0, 0])
         G = F.reflect(0)
-        dr1 = pg.draw(F+G, color='grey60')
-        dr2 = pg.draw(back)
+        dr1 = pf.draw(F+G, color='grey60')
+        dr2 = pf.draw(back)
         if i>0:
-            pg.undraw(DR2)
-            pg.undraw(DR1)
+            pf.undraw(DR2)
+            pf.undraw(DR1)
         DR1 = dr1
         DR2 = dr2
-        pg.sleep(5/n)
+        pf.sleep(5/n)
 
 
 def RunningInCircles():
@@ -159,22 +157,22 @@ def RunningInCircles():
     p = pf.simple.circle(a1=360./N).points()
     centre = pf.simple.polygonSector(N).rosette(N, 360./N).scale(R/3)
     centre.setProp(1)
-    pg.draw(centre)
-    pg.draw(F)
-    pg.zoom(2.)
+    pf.draw(centre)
+    pf.draw(F)
+    pf.zoom(2.)
     b1 = pf.Formex('4:0123').scale([1.5, 0.8, 0]).translate([0, 8.5, 0.1])
     b1.setProp(3)
     b2 = pf.Formex('4:0123').scale([1.5, 0.8, 0]).translate([0, 7, 0.1])
     b2.setProp(6)
     b = b1+b2
     col = [np.random.rand(3)/3, [1, 1, 1]-np.random.rand(3)/8]
-    with pg.busyCursor():
+    with pf.busyCursor():
         n = 8*N
         for i in range(n):
             b = b.rotate(4*360./n)
-            dr = pg.draw(b, color=col)
+            dr = pf.draw(b, color=col)
             if i>0:
-                pg.undraw(DR)
+                pf.undraw(DR)
             DR = dr
 
 
@@ -199,7 +197,7 @@ def HowManyColors():
             else:
                 if j%4==3: col[i, j]=cyan
                 else: col[i, j]=orange
-    pg.draw(F, color=col.reshape(-1, 3))
+    pf.draw(F, color=col.reshape(-1, 3))
 
 
 def AlignedLines():
@@ -216,15 +214,15 @@ def AlignedLines():
     mask = pf.Formex('4:0123').scale([1, 20.*np.sin(a*np.pi/180.), 1]).rep(11, step=2)
     mask.setProp(6)
     savedelay = pf.GUI.drawwait
-    pg.draw(mask, color=np.random.rand(3))
-    pg.delay(2)
-    pg.draw(lines, linewidth=2)
+    pf.draw(mask, color=np.random.rand(3))
+    pf.delay(2)
+    pf.draw(lines, linewidth=2)
     for i in range(3):
-        pg.wait()
-        pg.renderMode('wireframe')
-        pg.wait()
-        pg.renderMode('flat')
-    pg.delay(savedelay)
+        pf.wait()
+        pf.renderMode('wireframe')
+        pf.wait()
+        pf.renderMode('flat')
+    pf.delay(savedelay)
 
 
 def ParallelLinesOverWheel():
@@ -237,14 +235,14 @@ def ParallelLinesOverWheel():
     """
     resetview()
     C = pf.simple.sector(2, 360., 1, 16)
-    pg.draw(C)
+    pf.draw(C)
     line = pf.Formex([[[-20, 0, 0], [20, 0, 0]]])
     lines = line
     hor = line.translate([0, -4, 0]) + line.translate([0, 4, 0])
-    pg.draw(hor, color='red', linewidth=4)
+    pf.draw(hor, color='red', linewidth=4)
     for i in range(0, 180, 5):
         lines += line.rotate(i)
-    pg.draw(lines, linewidth=1)
+    pf.draw(lines, linewidth=1)
 
 
 def MotionInducedBlindness():
@@ -258,7 +256,7 @@ def MotionInducedBlindness():
     Cool huh?
     """
     resetview('black')
-    res = pg.askItems([
+    res = pf.askItems([
         _I('Number of static points', 10),
         _I('Background', None, itemtype='radio',
            choices=['Tiles', 'Structured points', 'Random points']),
@@ -268,9 +266,9 @@ def MotionInducedBlindness():
     if not res:
         return
     nr, res, rot, back, n = res['Number of random points'], res['Resolution'], res['Revolutions'], res['Background'], res['Number of static points']
-    pg.draw(pf.simple.shape('star').scale(0.4), color='red', linewidth=2)
+    pf.draw(pf.simple.shape('star').scale(0.4), color='red', linewidth=2)
     points = pf.Formex([[0, -10, 0]]).rosette(n, 360./n)
-    pg.draw(points, color=np.random.rand(3), marksize=10)
+    pf.draw(points, color=np.random.rand(3), marksize=10)
     col=np.random.rand(3)
     if back=='Tiles':
         F = pf.simple.shape('plus').replicm((11, 11), (3, 3)).translate([-15, -15, 0])
@@ -283,9 +281,9 @@ def MotionInducedBlindness():
     a = 360. / res
     for i in range(rot*res):
         F = F.rotate(a)
-        dr = pg.draw(F, color=col, linewidth=2, bbox=[[-10, -10, 0], [10, 10, 0]])
+        dr = pf.draw(F, color=col, linewidth=2, bbox=[[-10, -10, 0], [10, 10, 0]])
         if i>0:
-            pg.undraw(DR)
+            pf.undraw(DR)
         DR = dr
 
 
@@ -299,21 +297,21 @@ def FlickerInducedBlindness():
     sl = 1/2/freq
     centre = pf.simple.shape('plus').scale(0.4)
     centre.setProp(7)
-    pg.draw(centre)
+    pf.draw(centre)
     points = pf.Formex([[0, -5, 0]]).rosette(n, 360./n)
     points.setProp(6)
-    pg.draw(points, color=[0.2, 0.5, 0.3], marksize=4)
+    pf.draw(points, color=[0.2, 0.5, 0.3], marksize=4)
     F1 = pf.Formex('4:0123').scale([1, 2, 1]).translate([d, -6, 0])
     F2 = F1.translate([-1-2*d, 0, 0])
     F1 = F1.rosette(n, 360./n)
     F2 = F2.rosette(n, 360./n)
     for i in range(200):
-        dr1 = pg.draw(F1, color=[0.4, 0., 0.])
-        if i>0: pg.undraw(dr2)
-        pg.sleep(sl)
-        dr2 = pg.draw(F2, color=[0.4, 0., 0.])
-        pg.undraw(dr1)
-        pg.sleep(sl)
+        dr1 = pf.draw(F1, color=[0.4, 0., 0.])
+        if i>0: pf.undraw(dr2)
+        pf.sleep(sl)
+        dr2 = pf.draw(F2, color=[0.4, 0., 0.])
+        pf.undraw(dr1)
+        pf.sleep(sl)
 
 
 def SineWave():
@@ -327,7 +325,7 @@ def SineWave():
     that all lines are equally large.
     """
     resetview()
-    res = pg.askItems([('Amplitude', 3.5), ('Periods', 3), ('Spacing between lines', 0.1)])
+    res = pf.askItems([('Amplitude', 3.5), ('Periods', 3), ('Spacing between lines', 0.1)])
     if not res: return
     shift, per, amp = res['Spacing between lines'], res['Periods'], res['Amplitude']
     n = int(2*np.pi/shift*per)
@@ -335,7 +333,7 @@ def SineWave():
     for i in F:
         i[0, 1] = amp*np.sin(i[0, 0])
         i[1, 1] = i[0, 1] + 1
-    pg.draw(F)
+    pf.draw(F)
 
 
 def CirclesAndLines():
@@ -355,8 +353,8 @@ def CirclesAndLines():
     for i in range(2, nc+1): C += c.scale(i)
     C = C.replicm((n, m), (2*nc, 2*nc))
     lines = lines.replicm((n, m), (2*nc, 2*nc))
-    pg.draw(C, linewidth=2, color=np.random.rand(3))
-    pg.draw(lines, linewidth=3, color=np.random.rand(3))
+    pf.draw(C, linewidth=2, color=np.random.rand(3))
+    pf.draw(lines, linewidth=3, color=np.random.rand(3))
 
 
 def Crater():
@@ -381,9 +379,9 @@ def Crater():
     fig = C1+C2+C3+C4+C5+C6+C7+C8
     for i in range(rot*360//deg):
         fig = fig.rotate(deg)
-        dr = pg.draw(fig, color=col)
-        #dr = pg.draw(fig,color=[[0.8,0.8,0.8],[0.2,0.2,0.2]])
-        if i>0: pg.undraw(DR)
+        dr = pf.draw(fig, color=col)
+        #dr = pf.draw(fig,color=[[0.8,0.8,0.8],[0.2,0.2,0.2]])
+        if i>0: pf.undraw(DR)
         DR = dr
 
 
@@ -417,8 +415,8 @@ def Cussion():
             colors = np.append(colors, col[0])
     colors= colors.reshape(-1, 3)
     F = F.rosette(4, 90)
-    pg.draw(F, color=colors.reshape(-1, 3))
-    pg.draw(chess, color=col)
+    pf.draw(F, color=colors.reshape(-1, 3))
+    pf.draw(chess, color=col)
 
 
 def CrazyCircles():
@@ -441,19 +439,19 @@ def CrazyCircles():
         F += f.scale([1+i*0.5, 1+i*0.5, 1])
     F1 = F.replicm((5, 5), (n+1, n+1))
     F2 = F.replicm((4, 4), (n+1, n+1)).translate([(n+1)/2, (n+1)/2, 0])
-    pg.draw(F1+F2, color=col)
+    pf.draw(F1+F2, color=col)
 
 
 ############ Other actions #################
 
 def resetview(bgcol='white'):
-    pg.clear()
-    pg.reset()
-    pg.layout(nvps=1)
-    pg.bgcolor(bgcol)
-    pg.renderMode('flat')
-    pg.perspective(False)
-    pg.frontView()
+    pf.clear()
+    pf.reset()
+    pf.layout(nvps=1)
+    pf.bgcolor(bgcol)
+    pf.renderMode('flat')
+    pf.perspective(False)
+    pf.frontView()
 
 
 ############# Create dialog #################
@@ -518,7 +516,7 @@ def explain():
                 text, actions=['Close'], modal=False)
     else:
         # show a non-persistent text
-        pg.showInfo(text)
+        pf.showInfo(text)
 
 
 def show():
@@ -548,7 +546,7 @@ def timeOut():
     """What to do when the dialog receives a timeout signal"""
     #TODO: we should have a showall()
     show()
-    pg.wait()
+    pf.wait()
     close()
 
 
@@ -556,7 +554,7 @@ def openDialog():
     """Create and display the dialog"""
     global dialog, explanation, Explain
 
-    dialog = pg.Dialog(caption=_name, store=_name+'_data', items=[
+    dialog = pf.Dialog(caption=_name, store=_name+'_data', items=[
         _I('Illusion', choices=keys),
         # _I('Explain', Explain, text='Show explanation'),
     ], actions = [

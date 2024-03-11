@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -138,9 +137,9 @@ class X_truss():
 
 def run():
     """This is the application main function."""
-    pg.wireframe()
-    pg.reset()
-    pg.delay(1)
+    pf.wireframe()
+    pf.reset()
+    pf.delay(1)
     def example(diag=True, vert=True):
         truss = X_truss(12, 2.35, 2.65, diag, vert)
 
@@ -150,9 +149,9 @@ def run():
         truss.dia1.setProp(1)
         truss.dia2.setProp(1)
 
-        pg.clear()
-        pg.draw(truss.allNodes(), wait=False)
-        pg.draw(truss.allBars())
+        pf.clear()
+        pf.draw(truss.allNodes(), wait=False)
+        pf.draw(truss.allBars())
 
     for diag in [True, False]:
         for vert in [True, False]:

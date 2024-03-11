@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -71,50 +70,50 @@ def createRoof():
 
 
 def run():
-    pg.reset()
-    pg.clear()
-    pg.linewidth(1)
-    pg.delay(1)
+    pf.reset()
+    pf.clear()
+    pf.linewidth(1)
+    pf.delay(1)
 
     if roof is None:
         createRoof()
 
     F = roof.rotate(-90, 0)  # put the structure upright
-    pg.draw(F)
+    pf.draw(F)
 
-    pg.createView('myview1', (30., 0., 0.), True)
-    pg.view('myview1', True)
+    pf.createView('myview1', (30., 0., 0.), True)
+    pf.view('myview1', True)
 
 
-    pg.setDrawOptions({'bbox': 'last'})
+    pf.setDrawOptions({'bbox': 'last'})
     for i in range(19):
-        pg.createView('myview2', (i*10., 20., 0.), True)
-        pg.view('myview2', True)
-        pg.delay(0.1)
+        pf.createView('myview2', (i*10., 20., 0.), True)
+        pf.view('myview2', True)
+        pf.delay(0.1)
 
     # fly tru
-    if pg.ack("Do you want to fly through the structure?"):
+    if pf.ack("Do you want to fly through the structure?"):
         totaltime = 10
         nsteps = 50
         # make sure bottom iz at y=0 and structure is centered in (x,z)
         F = F.centered()
         F = F.translate(1, -F.bbox()[0, 1])
-        pg.clear()
-        pg.linewidth(1)
-        pg.draw(F)
+        pf.clear()
+        pf.linewidth(1)
+        pf.draw(F)
         bb = F.bbox()
         # create a bottom plate
         B = pf.simple.rectangle(1, 1).swapAxes(1, 2).centered().scale(F.sizes()[0]*1.5)
-        pg.smooth()
-        pg.draw(B, color='slategrey')
+        pf.smooth()
+        pf.draw(B, color='slategrey')
         # Fly at reasonable height
         bb[0, 1] = bb[1, 1] = 170.
         ends = pf.Formex([[bb[0]]]).interpolate(pf.Formex([[bb[1]]]), [-0.5, 0.6])
         path = pf.Formex(ends.coords.reshape(-1, 2, 3)).subdivide(nsteps)
-        pg.linewidth(2)
-        pg.draw(path)
+        pf.linewidth(2)
+        pf.draw(path)
         steptime = float(totaltime)/nsteps
-        pg.flyAlong(path, sleeptime=steptime)
+        pf.flyAlong(path, sleeptime=steptime)
 
 if __name__ == '__draw__':
     run()

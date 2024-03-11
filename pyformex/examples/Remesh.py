@@ -35,10 +35,8 @@ This example illustrates remeshing a TriSurface
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-pg = pf.gui.guicore
 
 
 
@@ -56,15 +54,15 @@ def run():
         V = S.remesh(method='instant', nplex=4, vertices=500)
         print(V)
         out.extend([U, V])
-    pg.layout(len(out), 2)
+    pf.layout(len(out), 2)
     i = 0
     for M in out:
-        pg.viewport(i)
+        pf.viewport(i)
         i += 1
-        pg.clear()
-        pg.smoothwire()
-        pg.view('xy')
-        pg.draw(M)
+        pf.clear()
+        pf.smoothwire()
+        pf.view('xy')
+        pf.draw(M)
 
 if __name__ == '__draw__':
     run()

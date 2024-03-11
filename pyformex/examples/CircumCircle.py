@@ -34,7 +34,6 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -47,46 +46,46 @@ from pyformex import geomtools as gt
 def draw_circles(circles, color='red'):
     for r, c, n in circles:
         C = pf.simple.circle(r=r, n=n, c=c)
-        pg.draw(C, color=color)
+        pf.draw(C, color=color)
 
 
 def drawCircles(F, func, color='red'):
     r, c, n = func(F.coords)
-    pg.draw(c, color=color)
+    pf.draw(c, color=color)
     draw_circles(zip(r, c, n), color=color)
 
 
 def run():
     # multiple viewports is currently broken
     #layout(2)
-    pg.wireframe()
+    pf.wireframe()
 
     # draw in viewport 0
     #viewport(0)
-    pg.view('front')
-    pg.clear()
+    pf.view('front')
+    pf.clear()
     rtri = pf.Formex('3:016932').scale([1.5, 1, 0])
     F = rtri + rtri.shear(0, 1, -0.5).trl(0, -4.0) + rtri.shear(0, 1, 0.75).trl(0, 3.0)
-    pg.draw(F)
+    pf.draw(F)
 
     drawCircles(F, gt.triangleCircumCircle, color='red')
-    pg.zoomAll()
+    pf.zoomAll()
     drawCircles(F, gt.triangleInCircle, color='blue')
     drawCircles(F, gt.triangleBoundingCircle, color='black')
-    pg.zoomAll()
+    pf.zoomAll()
 
 
     # draw in viewport 1
     #viewport(1)
-    pg.pause()
-    pg.view('iso')
-    pg.clear()
+    pf.pause()
+    pf.view('iso')
+    pf.clear()
     F = cube_tri().toFormex()
-    pg.draw(F)
+    pf.draw(F)
     drawCircles(F, gt.triangleInCircle)
-    pg.zoomAll()
+    pf.zoomAll()
 
-    # if not pg.ack("Keep both viewports ?"):
+    # if not pf.ack("Keep both viewports ?"):
     #     print("Removing a viewport")
     #     # remove last viewport
     #     removeViewport()

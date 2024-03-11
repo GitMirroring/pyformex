@@ -42,7 +42,6 @@ common nodes are drawn.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -50,9 +49,9 @@ _name = pf.Path(__file__).stem
 
 
 def run():
-    pg.transparent()
-    pg.smoothwire()
-    pg.clear()
+    pf.transparent()
+    pf.smoothwire()
+    pf.clear()
     from pyformex.mesh import Mesh
 
     n=5
@@ -61,14 +60,14 @@ def run():
 
     # construct a Quad4 Mesh
     M = pf.Formex('4:0123').replic2(nx, ny).cselect(np.arange(4*nx, int(7.5*nx))).toMesh().setProp(1)
-    pg.draw(M)
-    pg.drawNumbers(M.coords, color='red')
+    pf.draw(M)
+    pf.drawNumbers(M.coords, color='red')
 
     # construct a Tri3 Mesh
     M1 = pf.Formex('3:012').replic2(int(0.6*nx), int(0.45*ny), bias=1, taper=-2).toMesh().scale(2).trl(1, 1.).setProp(2)
-    pg.draw(M1)
-    pg.zoomAll()
-    pg.drawNumbers(M1.coords, color='yellow', trl=[0., -0.25, 0.])
+    pf.draw(M1)
+    pf.zoomAll()
+    pf.drawNumbers(M1.coords, color='yellow', trl=[0., -0.25, 0.])
 
     # find matching nodes
     match = M.matchCoords(M1)
@@ -80,15 +79,15 @@ def run():
     print("List of the %s matching nodes" % len(n1))
     print(np.column_stack([n0, n1]))
 
-    pg.draw(M.coords[n0], marksize=10, bbox='last', ontop=True)
+    pf.draw(M.coords[n0], marksize=10, bbox='last', ontop=True)
 
     # compute and draw parts connected to the common nodes
-    pg.sleep(4)
-    pg.clear()
-    pg.draw(M.coords[n0], marksize=10, bbox='last', ontop=True)
+    pf.sleep(4)
+    pf.clear()
+    pf.draw(M.coords[n0], marksize=10, bbox='last', ontop=True)
     M = M.select(M.connectedTo(n0))
     M1 = M.select(M1.connectedTo(n1))
-    pg.draw([M, M1])
+    pf.draw([M, M1])
 
 if __name__ == '__draw__':
     run()

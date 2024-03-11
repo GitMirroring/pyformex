@@ -39,7 +39,7 @@ Draw with texture
 .................
 Drawing a 2D texture on a Mesh of quad4 elements is as easy as::
 
-   pg.draw(M,texture=image)
+   pf.draw(M,texture=image)
 
 where image is a numpy array with rgba values. The image will be added
 on each element. By default the image will be modulated with the object
@@ -76,7 +76,6 @@ Currently there can only be one texture in a scene.
 """
 import numpy as np
 import pyformex as pf
-pg = pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
@@ -88,16 +87,16 @@ imagefile = pf.cfg['pyformexdir'] / 'data' / 'butterfly.png'
 
 def drawNames(F):
     for Fi in F:
-        pg.drawText(Fi.attrib.name, Fi.bbox()[0] + (-0.5, 0.5, 0.), color='black')
+        pf.drawText(Fi.attrib.name, Fi.bbox()[0] + (-0.5, 0.5, 0.), color='black')
 
 
 def run():
     global imagefile
-    pg.reset()
-    pg.clear()
-    pg.flat()
+    pf.reset()
+    pf.clear()
+    pf.flat()
 
-    imagefile = pg.askImageFile(imagefile)
+    imagefile = pf.askImageFile(imagefile)
     if not imagefile:
         return
 
@@ -115,7 +114,7 @@ def run():
     for i in range(ntexmodes):
         G[i].attrib(name='G%s'%i, texture=image, texmode=i, alpha=0.5)
     drawNames(G)
-    pg.draw([F, G])
+    pf.draw([F, G])
 
 if __name__ == '__draw__':
     run()
