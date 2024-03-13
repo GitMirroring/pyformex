@@ -35,9 +35,7 @@ initiation.
   :topics: geometry
   :techniques: color
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
@@ -45,19 +43,33 @@ def run():
     m = 36  # number of cells along helix
     n = 10  # number of cells along circular cross section
     pf.reset()
+    pf.view('xy')
+    pf.delay(2)
     pf.setDrawOptions({'clear': True})
     pf.bgcolor('white')
-    F = pf.Formex('l:164', [1, 2, 3]); pf.draw(F)
-    F = F.replic(m, 1., 0); pf.draw(F)
-    F = F.replic(n, 1., 1); pf.draw(F)
-    F = F.translate(2, 1.); pf.draw(F, view='iso')
-    F = F.cylindrical([2, 1, 0], [1., 360./n, 1.]); pf.draw(F)
-    F = F.replic(5, m*1., 2); pf.draw(F)
-    F = F.rotate(-10., 0); pf.draw(F)
-    F = F.translate(0, 5.); pf.draw(F)
-    F = F.cylindrical([0, 2, 1], [1., 360./m, 1.]); pf.draw(F)
-    pf.draw(F, view='right')
+    # A triangle in x-y plane
+    pf.draw(F:=pf.Formex('l:164', [1, 2, 3]))
+    # replicate in direction x
+    pf.draw(F:=F.replic(m, 1., 0))
+    # replicate in direction y
+    pf.draw(F:=F.replic(n, 1., 1))
+    # translate to prepare cylindrical transform
+    pf.draw(F:=F.translate(2, 1.), view='iso')
+    # apply cylindrical transform
+    pf.draw(F:=F.cylindrical([2, 1, 0], [1., 360./n, 1.]))
+    # replicate in direction of the cylinder axis
+    pf.draw(F:=F.replic(5, m*1., 2))
+    # rotate so that it is skew wrt. axes
+    pf.draw(F:=F.rotate(-10., 0))
+    # translate to prepare cylindrical transform
+    pf.draw(F:=F.translate(0, 5.))
+    # apply another cylindrical transform
+    pf.draw(F:=F.cylindrical([0, 2, 1], [1., 360./m, 1.]))
+    # show from another angle
+    pf.draw(F, view='-zy')
+
 
 if __name__ == '__draw__':
     run()
+
 # End

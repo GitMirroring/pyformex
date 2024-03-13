@@ -35,10 +35,7 @@ Torsing a horse is like horsing a torse.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
 
 
 def drawSurf(F, surface=False, **kargs):
@@ -68,8 +65,8 @@ def run():
     F.setProp(1)
     for i in range(n+1):
         a = i*da
-        torse = lambda x, y, z: [x, np.cos(a*x)*y-np.sin(a*x)*z, np.cos(a*x)*z+np.sin(a*x)*y]
-        G = F.map(torse)
+        G = F.map(lambda x, y, z: [x, np.cos(a*x)*y-np.sin(a*x)*z,
+                                   np.cos(a*x)*z+np.sin(a*x)*y])
         GA = drawSurf(G, surf)
         pf.undraw(FA)
         FA = GA
@@ -85,6 +82,7 @@ def run():
         GA = drawSurf(H, surf, bbox=None)
         pf.undraw(FA)
         FA = GA
+
 
 if __name__ == '__draw__':
     run()

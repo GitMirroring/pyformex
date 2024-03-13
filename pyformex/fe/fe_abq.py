@@ -54,11 +54,9 @@ from datetime import datetime
 import numpy as np
 
 import pyformex as pf
-import pyformex.arraytools as at
-
-from pyformex import Path
-from pyformex.plugins.properties import PropertyDB, ElemLoad, Nset, Eset
-from pyformex.plugins.fe import FEModel
+from pyformex import arraytools as at
+from .properties import PropertyDB, ElemLoad, Nset, Eset
+from .femodel import FEModel
 from pyformex.mydict import Dict
 from pyformex import utils
 
@@ -137,7 +135,7 @@ def fmtData2d(data, linesep='\n'):
     Parameters
     ----------
     data: list
-        Each item of data is formatted using :func:`at.fmtData1D` and the
+        Each item of data is formatted using :func:`fmtData1D` and the
         resulting strings are joined with linesep.
     linesep: str
         Separator between individual items of data.

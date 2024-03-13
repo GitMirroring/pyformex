@@ -32,19 +32,19 @@ import numpy as np
 class Beam2d:
 
     @staticmethod
-    def mass(rho,A,l):
+    def mass(rho, A, l):
         l = float(l)
         l2 = l*l
         M = np.array([
-            [ 156  , 22*l ,  54  , -13*l  ],
-            [  22*l,  4*l2,  13*l,  -3*l2 ],
-            [  54  , 13*l , 156  , -22*l  ],
-            [ -13*l, -3*l2, -22*l,   4*l2 ]])
+            [ 156  , 22*l ,  54  , -13*l  ],   # noqa: 201,203
+            [  22*l,  4*l2,  13*l,  -3*l2 ],   # noqa: 201,203
+            [  54  , 13*l , 156  , -22*l  ],   # noqa: 201,203
+            [ -13*l, -3*l2, -22*l,   4*l2 ]])  # noqa: 201,203
         M *= rho * A * l / 420
         return M
 
     @staticmethod
-    def stiff(E,I,l):
+    def stiff(E, I, l):
         l = float(l)
         EIl = E*I/l
         b4 = 2 * EIl
@@ -52,10 +52,10 @@ class Beam2d:
         b2 = 3 * b4 / l
         b1 = 2 * b2 / l
         K = np.array([
-            [  b1,  b2, -b1,  b2 ],
-            [  b2,  b3, -b2,  b4 ],
-            [ -b1, -b2,  b1, -b2 ],
-            [  b2,  b4, -b2,  b3 ]])
+            [  b1,  b2, -b1,  b2 ],    # noqa: 201,203
+            [  b2,  b3, -b2,  b4 ],    # noqa: 201,203
+            [ -b1, -b2,  b1, -b2 ],    # noqa: 201,203
+            [  b2,  b4, -b2,  b3 ]])   # noqa: 201,203
         return K
 
 # units are N, m, kg, s
@@ -64,12 +64,12 @@ class steel():
     E = 210.e9
 
 class IPE100():
-    rho = 8.26 # kg/m
+    rho = 8.26    # kg/m
     A = 1032.e-6
     I = 171.e-12
 
 
-def cantilever_frequencies(rho,A,l,E,I):
+def cantilever_frequencies(rho, A, l, E, I):
     """First 6 eigenfrequencies of cantilever beam
 
     These are high precision results from analytical formulas.
@@ -85,19 +85,19 @@ def cantilever_frequencies(rho,A,l,E,I):
     return c * coeffs**2 / 2 / np.pi
 
 
-def assemble(Ke,Me,ne):
-    """Assemble beam of ne identical elements Ke,Me"""
+def assemble(Ke, Me, ne):
+    """Assemble beam of ne identical elements Ke, Me"""
     n = 2*(ne+1)
-    K = np.zeros((n,n))
-    M = np.zeros((n,n))
+    K = np.zeros((n, n))
+    M = np.zeros((n, n))
     for ie in range(ne):
         i = 2*ie
-        K[i:i+4,i:i+4] += Ke
-        M[i:i+4,i:i+4] += Me
-    return K,M
+        K[i:i+4, i:i+4] += Ke
+        M[i:i+4, i:i+4] += Me
+    return K, M
 
 
-def createBeam(lt,nel,addbc=True):
+def createBeam(lt, nel, addbc=True):
     """Create stiffness and mass matrices of a simple beam.
 
     lt: length of the beam (m)
@@ -107,19 +107,19 @@ def createBeam(lt,nel,addbc=True):
     # element length
     l = lt / nel
     # create element stiffness and mass matrix
-    Ke = Beam2d.stiff(steel.E,IPE100.I,l)
-    Me = Beam2d.mass(IPE100.rho,IPE100.A,l)
+    Ke = Beam2d.stiff(steel.E, IPE100.I, l)
+    Me = Beam2d.mass(IPE100.rho, IPE100.A, l)
     # assemble the global stiffness and mass matrix
-    K,M = assemble(Ke,Me,nel)
+    K, M = assemble(Ke, Me, nel)
     if addbc:
         # Impose cantilever boundary conditions
         # This is done by adding a very stiff translational
         #   and rotational spring to the first node:
         VERY_STIFF = 1.e4
-        K[0,0] *= (1.+VERY_STIFF)
-        K[1,1] *= (1.+VERY_STIFF)
+        K[0, 0] *= (1.+VERY_STIFF)
+        K[1, 1] *= (1.+VERY_STIFF)
 
-    return K,M
+    return K, M
 
 
 # End

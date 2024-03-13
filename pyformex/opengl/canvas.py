@@ -478,7 +478,8 @@ class Canvas:
                 y0 = y + h - siz
             else:
                 y0 = y + h // 2
-            A = pg.draw(triade.scale(siz), rendertype=-2, single=True, size=siz, x=x0, y=y0)
+            A = pg.draw(triade.scale(siz), rendertype=-2, single=True,
+                        size=siz, x=x0, y=y0)
             self.triade = A
         elif self.triade:
             self.addAny(self.triade)

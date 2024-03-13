@@ -36,7 +36,6 @@ loads the surface plugin and cuts the horse in a number of surfaces.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def run():
@@ -97,6 +96,8 @@ def run():
         A = B
         pf.sleep(0.5)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

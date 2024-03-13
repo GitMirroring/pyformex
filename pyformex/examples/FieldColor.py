@@ -95,6 +95,7 @@ def run():
     color = color.reshape(F.nelems(), 3)  # makes sure we got it right
     print("Color shape = %s" % str(color.shape))
     FA = pf.draw(F, color=color, marksize=dotsize, name='image')
+    # zoomAll()
 
     # Create some color fields
     # The color fields consist of the original image with one of

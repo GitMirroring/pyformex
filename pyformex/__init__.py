@@ -122,7 +122,7 @@ def publicVars(module=None, skip='_'):
     else:
         _dict = vars(module)
     return [item for item in _dict.items() if (
-        not item[0].startswith(skip) or item[0] in _dict.get('_aliases_',[]))]
+        not item[0].startswith(skip) or item[0] in _dict.get('_aliases_', []))]
 
 # Import the public vars from a module into the pyFormex language
 def _import_language(module):

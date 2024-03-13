@@ -35,45 +35,23 @@ This example illustrates how to create isocontours through pixel data.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
+from ..color import lightness, luminance
+from ..plugins.isosurface import isoline
+from ..plugins.imagearray import qimage2glcolor, resizeImage
 _name = pf.Path(__file__).stem
 
 
-from pyformex.plugins.isosurface import isoline
-from pyformex.color import lightness, luminance
-from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
-
-def run():
-    global filename  # because we set it before updating globals
-    pf.resetAll()
-    pf.clear()
-    # Set default image filename
-    filename = pf.cfg['datadir'] / 'butterfly.png'
-    # Give user a change to change it
-    viewer = pf.widgets.ImageView(filename, maxheight=200)
-    res = pf.askItems([
-        _I('filename', filename, text='Image file', itemtype='filename', filter='img', mode='exist', preview=viewer),
-        viewer,
-        _I('value', None, choices=['lightness', 'luminance', 'red', 'green', 'blue']),
-        _I('n', 10, text='Number of isocontours'),
-        _I('levelmin', 0.0, text='Minimum level value'),
-        _I('levelmax', 1.0, text='Maximum level value'),
-        _I('npalette', 8, text='Number of different colors'),
-        _I('alpha', 0.5, text='Opacity of image (0.0 is invisible)'),
-        ])
-
-    if not res:
-        return
-    globals().update(res)
-    print(res)
-    print(filename)
+def show_contours(filename, value, n, levelmin, levelmax, npalette, alpha):
+    # print(res)
+    # print(filename)
     # This is picked from pyformex.opengl.draw.drawImage3D
     image = resizeImage(filename, 0, 0)
     nx, ny = image.width(), image.height()
     print("Image size: %s x %s" % (nx, ny))
     color, colortable = qimage2glcolor(image)
     color = color.reshape(ny, nx, 3)
-    #color = color[130:176,100:146] # uncomment to pick a part from the image
+    # color = color[130:176,100:146] # uncomment to pick a part from the image
     ny, nx = color.shape[:2]   # pixels move fastest in x-direction!
     color = color.reshape(-1, 3)
     F = pf.Formex('1:0').replicm((nx, ny))
@@ -92,8 +70,9 @@ def run():
         data = FA.color[..., 2]
     data = data.reshape(ny, nx)
 
-    levels = levelmin + np.arange(1, n) * (levelmax-levelmin) / n  # change levels to adjust number and position of contours
-    #print(levels)
+    # change levels to adjust number and position of contours
+    levels = levelmin + np.arange(1, n) * (levelmax-levelmin) / n
+    # print(levels)
     pf.canvas.settings.colormap = pf.refcfg['canvas/colormap'][:npalette]
     pf.transparent()
     for col, level in enumerate(levels):
@@ -105,6 +84,30 @@ def run():
         pf.undraw(FA)
     else:
         FA.alpha = alpha
+
+
+def run():
+    pf.resetAll()
+    pf.clear()
+    # Set default image filename
+    filename = pf.cfg['datadir'] / 'butterfly.png'
+    # Give user a change to change it
+    viewer = pf.widgets.ImageView(filename, maxheight=200)
+    res = pf.askItems(store=_name+'_data', items=[
+        _I('filename', filename, text='Image file', itemtype='filename',
+           filter='img', mode='exist', preview=viewer),
+        viewer,
+        _I('value', None,
+           choices=['lightness', 'luminance', 'red', 'green', 'blue']),
+        _I('n', 10, text='Number of isocontours'),
+        _I('levelmin', 0.0, text='Minimum level value'),
+        _I('levelmax', 1.0, text='Maximum level value'),
+        _I('npalette', 8, text='Number of different colors'),
+        _I('alpha', 0.5, text='Opacity of image (0.0 is invisible)'),
+    ])
+
+    if res:
+        show_contours(**res)
 
 
 if __name__ == '__draw__':

@@ -40,14 +40,11 @@ Calculix.
 import numpy as np
 import pyformex as pf
 from pyformex import _I
-_name = pf.Path(__file__).stem
-
-
-from pyformex.plugins.fe import FEModel
-from pyformex.plugins.properties import PropertyDB, ElemSection, ElemLoad
-from pyformex.plugins.fe_abq import Step, Result, AbqData
+from pyformex.fe import FEModel, PropertyDB, ElemSection, ElemLoad
+from pyformex.fe.fe_abq import Step, Result, AbqData
 from pyformex.plugins import ccxdat
 from pyformex.plugins import postproc_menu
+_name = pf.Path(__file__).stem
 
 
 def run():
@@ -89,8 +86,7 @@ def run():
     if res['geometry'] == 'Plain rectangle':
         plate = pf.mesh.rectangle(L2, B2, nl, nb)
     else:
-        plate = pf.mesh.rectangleWithHole(L2, B2, r, (nl,e0), nb)
-
+        plate = pf.mesh.rectangleWithHole(L2, B2, r, (nl, e0), nb)
 
     if res['eltype'].startswith('hex'):
         plate = plate.extrude(1, dir=2, length=1.0)
@@ -114,15 +110,15 @@ def run():
         'young_modulus': 207000e-6,
         'poisson_ratio': 0.3,
         'density': 7.85e-9,
-        }
+    }
 
     if res['material'] == 'Plastic':
         steel.update(
             {'plastic': [
-                (305.45,       0.),
+                (305.45, 0.),
                 (306.52, 0.003507),
                 (308.05, 0.008462),
-                (310.96,  0.01784),
+                (310.96, 0.01784),
                 (316.2, 0.018275),
                 (367.5, 0.047015),
                 (412.5, 0.093317),
@@ -133,10 +129,9 @@ def run():
                 (497., 0.334071),
                 (482.8, 0.348325),
                 (422.5, 0.366015),
-                (399.58,   0.3717),
-                (1.,  0.37363),
-                ]
-             })
+                (399.58, 0.3717),
+                (1., 0.37363),
+            ]})
 
     # Define the thin steel plate section
     steel_plate = {
@@ -144,7 +139,7 @@ def run():
         'sectiontype': 'solid',
         'thickness': th,
         'material': 'steel',   # Reference to the material name above
-        }
+    }
 
     # Give the elements their properties: this is pf.simple.here because
     # all elements have the same properties. The element type is
@@ -166,8 +161,8 @@ def run():
 
     # Define the boundary conditions
     # For Abaqus, we could define it like follows
-    #PDB.nodeProp(tag='init',set=nyz,name='YZ_plane',bound='XSYMM')
-    #PDB.nodeProp(tag='init',set=nxz,name='XZ_plane',bound='YSYMM')
+    # PDB.nodeProp(tag='init',set=nyz,name='YZ_plane',bound='XSYMM')
+    # PDB.nodeProp(tag='init',set=nxz,name='XZ_plane',bound='YSYMM')
     # But as Calculix does not have the XSYMM/YSYMM possibilities
     # we define the conditions explicitely
     PDB.nodeProp(tag='init', set=nyz, name='YZ_plane', bound=[1, 0, 0, 0, 0, 0])
@@ -184,9 +179,9 @@ def run():
     loaded = np.where(loaded)[0]
     pf.draw(BRD.select(loaded), color='blue', linewidth=4)
     # sort the load elements by the local loaded edge number
-    lind = ind[loaded]
+    # lind = ind[loaded]
     samefacerows = pf.at.collectRowsByColumnValue(ind[loaded], 1)
-    sortedelems = dict((k,ind[loaded][samefacerows[k],0]) for k in samefacerows)
+    sortedelems = dict((k, ind[loaded][samefacerows[k], 0]) for k in samefacerows)
     # Define the load
     # Apply 4 load steps:
     # 1: small load (10 MPa)
@@ -194,13 +189,13 @@ def run():
     # 3: slightly exceeding yield stress (320 MPa)
     # 4: high plastic deformation (400MPa)
     loads = [10., 100., 320., 400.]  # tensile load in MPa
-    steps = ['step%s'%(i+1) for i in range(len(loads))]   # step names
+    steps = [f'step{i+1}' for i in range(len(loads))]   # step names
     for face in sortedelems:
         abqface = face+1  # BEWARE: Abaqus numbers start with 1
         for step, load in zip(steps, loads):
             PDB.elemProp(
-                tag=step, set=sortedelems[face], name='Loaded-%s'%face,
-                dload=ElemLoad('P%s'%(abqface), -load))
+                tag=step, set=sortedelems[face], name=f'Loaded-{face}',
+                dload=ElemLoad(f'P{abqface}', -load))
 
     # Print the property database
     PDB.print()
@@ -217,16 +212,17 @@ def run():
             Result(kind='ELEMENT', keys=['S'], set='Plate'),
             Result(kind='ELEMENT', keys=['S'], pos='AVERAGED AT NODES', set='Plate'),
             Result(kind='ELEMENT', keys=['SP', 'SINV'], set='Plate'),
-            ]
+        ]
     else:
         result = [
             Result(kind='NODE', keys=['U'], output='PRINT'),
             Result(kind='ELEMENT', keys=['S'], output='PRINT'),
-            ]
+        ]
 
     # Define the simulation steps
     # The tags refer to the property database
-    simsteps = [Step('STATIC', time=[1., 1., 0.01, 1.], tags=[step]) for step in steps]
+    simsteps = [Step('STATIC', time=[1., 1., 0.01, 1.], tags=[step])
+                for step in steps]
 
     data = AbqData(FEM, prop=PDB, steps=simsteps, res=result, initial=['init'])
 
@@ -268,12 +264,13 @@ def run():
                 fn = fn.with_suffix('.dat')
                 ccxdat.readResults(fn, DB, DB.nnodes, DB.nelems, ngp)
                 DB.printSteps()
-                name = 'FeResult-%s'%job
+                name = f'FeResult-{job}'
                 pf.PF.update({name: DB})
                 postproc_menu.setDB(DB)
-                if showInfo(f"""\
-The results have been exported as {name}
-You can now use the postproc menu to display results""", actions=['Cancel', 'OK']) == 'OK':
+                if pf.showInfo(
+                        f"The results have been exported as {name}."
+                        "You can now use the postproc menu to display results",
+                        actions=['Cancel', 'OK']) == 'OK':
                     postproc_menu.selection.set(name)
                     postproc_menu.selectDB(DB)
                     postproc_menu.open_dialog()

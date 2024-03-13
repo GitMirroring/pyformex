@@ -26,7 +26,6 @@
 ##
 """FeAbq
 
-
 .. metadata
   :level: advanced
   :topics: FEA
@@ -34,14 +33,9 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex.fe import FEModel, PropertyDB, ElemSection, Eset
+from pyformex.fe.fe_abq import Step, Output, Result, AbqData
 _name = pf.Path(__file__).stem
-
-# THESE ARE NEEDED if we use pf/pg during the loading phase (init code)
-
-from pyformex.plugins.fe import FEModel
-from pyformex.plugins.properties import PropertyDB, ElemSection, Eset
-from pyformex.plugins.fe_abq import Step, Output, Result, AbqData
 
 
 def base(nplex):
@@ -49,7 +43,7 @@ def base(nplex):
     return {
         3: '3:012934',
         4: '4:0123',
-        }[nplex]
+    }[nplex]
 
 
 def abq_eltype(nplex):
@@ -58,7 +52,7 @@ def abq_eltype(nplex):
         3: 'CPS3',
         4: 'CPS4',
         8: 'CPS8',
-        }[nplex]
+    }[nplex]
 
 
 def printModel(M):
@@ -126,8 +120,8 @@ def run():
     # Create the finite element model
     # A model contains multiple Meshes with a single merged set of nodes
     M = FEModel(parts)
-    #drawFEModel(M)
-    #return
+    # drawFEModel(M)
+    # return
 
     # Transfer the properties from the parts in a global set
     elemprops = np.concatenate([part.prop for part in parts])
@@ -141,25 +135,25 @@ def run():
         'young_modulus': 207000,
         'poisson_ratio': 0.3,
         'density': 7.85e-9,  # Not Used, but Abaqus does not like a material without
-        }
+    }
     thin_plate = {
         'name': 'thin_plate',
         'sectiontype': 'solid',
         'thickness': 0.01,
         'material': 'steel',
-        }
+    }
     medium_plate = {
         'name': 'thin_plate',
         'sectiontype': 'solid',
         'thickness': 0.015,
         'material': 'steel',
-        }
+    }
     thick_plate = {
         'name': 'thick_plate',
         'sectiontype': 'solid',
         'thickness': 0.02,
         'material': 'steel',
-        }
+    }
     print(thin_plate)
     print(medium_plate)
     print(thick_plate)
@@ -169,10 +163,14 @@ def run():
 
     # Set the element properties
     ea, eb, ec = [abq_eltype(p.nplex()) for p in parts]
-    P.elemProp(set=esets[pa], eltype=ea, section=ElemSection(section=thin_plate, material=steel))
-    P.elemProp(set=esets[pb], eltype=eb, section=ElemSection(section=thick_plate, material=steel))
-    P.elemProp(set=esets[pb1], eltype=eb, section=ElemSection(section=thick_plate, material=steel))
-    P.elemProp(set=esets[pc], eltype=ec, section=ElemSection(section=medium_plate, material=steel))
+    P.elemProp(set=esets[pa], eltype=ea,
+               section=ElemSection(section=thin_plate, material=steel))
+    P.elemProp(set=esets[pb], eltype=eb,
+               section=ElemSection(section=thick_plate, material=steel))
+    P.elemProp(set=esets[pb1], eltype=eb,
+               section=ElemSection(section=thick_plate, material=steel))
+    P.elemProp(set=esets[pc], eltype=ec,
+               section=ElemSection(section=medium_plate, material=steel))
 
     print("Element properties")
     for p in P.getProp('e'):
@@ -202,11 +200,11 @@ def run():
 
     while pf.ack("Renumber nodes?"):
         # renumber the nodes randomly
-        print([e.eltype  for e in M.elems])
+        print([e.eltype for e in M.elems])
         old, new = M.renumber()
         print(old, new)
         print([e for e in M.elems])
-        print([e.eltype  for e in M.elems])
+        print([e.eltype for e in M.elems])
         drawFEModel(M)
         if pf.widgets.input_timeout > 0:
             break
@@ -217,9 +215,9 @@ def run():
     # Eset('grp',index), where index is the index of the group in the elems list.
     # Thus, all elements of part B will end up in Eset('grp',1)
     out = [Output(type='history'),
-            Output(type='field'),
-            Output(type='field', kind='element', set=Eset('grp', 1), vars=['S']),
-            ]
+           Output(type='field'),
+           Output(type='field', kind='element', set=Eset('grp', 1), vars=['S']),
+           ]
 
     # Create requests for output to the .fil file.
     # - the displacements in all nodes
@@ -228,10 +226,10 @@ def run():
     # - the principal stresses and stress invariants in the elements of part B.
     # (add output='PRINT' to get the results printed in the .dat file)
     res = [Result(kind='NODE', keys=['U']),
-            Result(kind='ELEMENT', keys=['S']),
-            Result(kind='ELEMENT', keys=['S'], pos='AVERAGED AT NODES'),
-            Result(kind='ELEMENT', keys=['SP', 'SINV'], set=Eset('grp', 1)),
-            ]
+           Result(kind='ELEMENT', keys=['S']),
+           Result(kind='ELEMENT', keys=['S'], pos='AVERAGED AT NODES'),
+           Result(kind='ELEMENT', keys=['SP', 'SINV'], set=Eset('grp', 1)),
+           ]
 
     # Define steps (default is static)
     step1 = Step(time=[1., 1., 0.01, 1.], tags=['step1'], out=out, res=res)

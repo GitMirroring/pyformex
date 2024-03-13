@@ -38,12 +38,8 @@ Finally, the lines are subdivided in smaller segments.
   :topics: geometry
   :techniques: color, interpolate, subdivide
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
 
 
 def run():
@@ -72,7 +68,7 @@ def run():
     print("Interpolate again with swapped order")
     pf.draw(d)
     pf.drawNumbers(d)
-    #return
+    # return
 
     pf.pause()
     f = c.subdivide(n)
@@ -85,4 +81,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End

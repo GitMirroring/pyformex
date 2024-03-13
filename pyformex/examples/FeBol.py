@@ -26,7 +26,6 @@
 ##
 """FeBol
 
-
 .. metadata
   :level: advanced
   :topics: FEA
@@ -34,16 +33,9 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import fe
+from pyformex.fe.fe_abq import Step, Result, AbqData, Interaction
 _name = pf.Path(__file__).stem
-
-
-from pyformex.plugins.fe import FEModel
-from pyformex.plugins.properties import *
-from pyformex.plugins.fe_abq import Step, Output, Result, AbqData
-
-
-from pyformex import simple
 
 
 def centralPoint(X):
@@ -101,12 +93,12 @@ def run():
     pf.setDrawOptions({'bbox': 'last', 'marksize': 8})
 
     # Assemble the model
-    FEM = FEModel(meshes=[Bol, topplate, botplate])
+    FEM = fe.FEModel(meshes=[Bol, topplate, botplate])
 
     # Create the property database
-    PDB = PropertyDB()
+    PDB = fe.PropertyDB()
 
-    # In this pf.simple.example, we do not use a material/section database,
+    # In this simple example, we do not use a material/section database,
     # but define the data directly
     steel = {
         'name': 'steel',
@@ -114,10 +106,10 @@ def run():
         'poisson_ratio': 0.3,
         'density': 7.85e-9,
         'plastic': [
-            (305.45,       0.),
+            (305.45, 0.),
             (306.52, 0.003507),
             (308.05, 0.008462),
-            (310.96,  0.01784),
+            (310.96, 0.01784),
             (316.2, 0.018275),
             (367.5, 0.047015),
             (412.5, 0.093317),
@@ -128,27 +120,28 @@ def run():
             (497., 0.334071),
             (482.8, 0.348325),
             (422.5, 0.366015),
-            (399.58,   0.3717),
-            (1.,  0.37363),
-            ],
-        }
+            (399.58, 0.3717),
+            (1., 0.37363),
+        ],
+    }
     solid_steel = {
         'name': 'solid_steel',
         'sectiontype': 'solid',
         'material': 'steel',   # Need material reference for Abaqus
-        }
+    }
     steel_plate = {
         'name': 'solid_steel',
         'sectiontype': 'solid',
         'thickness': 3,
         'material': 'steel',   # Need material reference for Abaqus
-        }
+    }
 
     # Set the element properties
     eset = dict([(p, np.where(FEM.prop==p)[0]) for p in [pbol, ptop, pbot]])
 
     # Bol is elasto/plastic
-    PDB.elemProp(set=eset[pbol], name='Bol', eltype='C3D4', section=ElemSection(section=solid_steel, material=steel))
+    PDB.elemProp(set=eset[pbol], name='Bol', eltype='C3D4',
+                 section=fe.ElemSection(section=solid_steel, material=steel))
 
     # Top plate is rigid or elasto-plastic
     topplate_rigid = True
@@ -159,25 +152,28 @@ def run():
         reftop = groupCentralPoint(FEM, 1)
         print("Top plate refnode: %s" % reftop)
         pf.draw(FEM.coords[reftop], color='green')
-        PDB.elemProp(set=eset[ptop], name='TopPlate', eltype='R3D4', section=ElemSection(sectiontype='rigid', refnode=reftop))
+        PDB.elemProp(set=eset[ptop], name='TopPlate', eltype='R3D4',
+                     section=fe.ElemSection(sectiontype='rigid', refnode=reftop))
     else:
-        PDB.elemProp(set=eset[ptop], name='TopPlate', eltype='CPS4', section=ElemSection(section=steel_plate, material=steel))
+        PDB.elemProp(set=eset[ptop], name='TopPlate', eltype='CPS4',
+                     section=fe.ElemSection(section=steel_plate, material=steel))
 
 
     # Bottom plate is rigid or elasto-plastic
     refbot = groupCentralPoint(FEM, 2)
     print("Bottom plate refnode: %s" % refbot)
     pf.draw(FEM.coords[refbot], color='blue')
-    PDB.elemProp(set=eset[pbot], name='BottomPlate', eltype='R3D4', section=ElemSection(sectiontype='rigid', refnode=refbot))
+    PDB.elemProp(set=eset[pbot], name='BottomPlate', eltype='R3D4',
+                 section=fe.ElemSection(sectiontype='rigid', refnode=refbot))
 
     # Set the boundary conditions
     # Bottom plate is fixed
-    fixed = np.unique(FEM.elems[2])
+    # fixed = np.unique(FEM.elems[2])
     PDB.nodeProp(tag='init', set=[refbot], name='Fixed', bound=[1, 1, 1, 1, 1, 1])
 
     # Set the loading conditions
     # Top plate gets z-displacement of -5 mm
-    displ = np.unique(FEM.elems[1])
+    # displ = np.unique(FEM.elems[1])
     PDB.nodeProp(tag='init', set=[reftop], name='Displ', bound=[1, 1, 0, 1, 1, 1])
     PDB.nodeProp(tag='step1', set=[reftop], name='Refnod', displ=[(2, -0.5)])
 
@@ -186,24 +182,21 @@ def run():
     ## loaded = FEM.elemNrs(1)
     ## PDB.elemProp(tag='step1',set=loaded,name='Loaded',dload=ElemLoad('P',10.0))
 
-    from pyformex.plugins.fe_abq import Interaction
-    PDB.Prop(tag='init', generalinteraction=Interaction(name='interaction1', friction=0.1))
+    PDB.Prop(tag='init', generalinteraction=Interaction(name='interaction1',
+                                                        friction=0.1))
     PDB.Prop(tag='init', generalcontact='interaction1')
 
     print("Element properties")
     for p in PDB.getProp('e'):
         print(p)
-    print("Node properties")
+        print("Node properties")
     for p in PDB.getProp('n'):
         print(p)
     print("Model properties")
     for p in PDB.getProp(''):
         print(p)
 
-    out = [Output(type='history'),
-            Output(type='field'),
-            ]
-
+    # out = [Output(type='history'), Output(type='field'), ]
     # Create requests for output to the .fil file.
     # - the displacements in all nodes
     # - the stress components in all elements
@@ -211,10 +204,10 @@ def run():
     # - the principal stresses and stress invariants in the elements of part B.
     # (add output='PRINT' to get the results printed in the .dat file)
     res = [Result(kind='NODE', keys=['U']),
-            Result(kind='ELEMENT', keys=['S'], set='Bol'),
-            Result(kind='ELEMENT', keys=['S'], pos='AVERAGED AT NODES', set='Bol'),
-            Result(kind='ELEMENT', keys=['SP', 'SINV'], set='Bol'),
-            ]
+           Result(kind='ELEMENT', keys=['S'], set='Bol'),
+           Result(kind='ELEMENT', keys=['S'], pos='AVERAGED AT NODES', set='Bol'),
+           Result(kind='ELEMENT', keys=['SP', 'SINV'], set='Bol'),
+           ]
 
     # Define steps (default is static)
     step1 = Step('DYNAMIC', time=[1., 1., 0.01, 1.], tags=['step1'])

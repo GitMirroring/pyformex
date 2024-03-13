@@ -38,7 +38,6 @@ import pyformex as pf
 from pyformex import Path
 from pyformex import process
 from pyformex import utils
-from pyformex import core
 
 from pyformex.gui import (QtCore, QtGui, QtWidgets, QPixmap)
 from pyformex.gui import signals

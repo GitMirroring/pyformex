@@ -34,10 +34,14 @@ import copy
 import numpy as np
 
 import pyformex as pf
-from pyformex import arraytools as at
-from .database import Database
-from pyformex.mydict import Dict, CDict
+from .. import arraytools as at
+from ..mydict import Dict, CDict
+from ..plugins.database import Database
 
+
+__all__ = ['MaterialDB', 'SectionDB', 'ElemSection', 'ElemLoad',
+           'EdgeLoad', 'CoordSystem', 'Amplitude', 'PropertyDB',
+           'Eset', 'Nset']
 
 # global materials and section Databases
 _matDB = None

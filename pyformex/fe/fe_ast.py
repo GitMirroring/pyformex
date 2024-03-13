@@ -34,7 +34,6 @@ import sys
 import numpy as np
 
 import pyformex as pf
-from pyformex import Path
 from pyformex.plugins.properties import PropertyDB
 from pyformex.plugins.fe import Model
 

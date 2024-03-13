@@ -36,13 +36,12 @@ isosurface through a set of data
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
-_name = pf.Path(__file__).stem
-
-from pyformex import elements
+from pyformex import _I
 from pyformex.plugins import isosurface as sf
 from pyformex.plugins import imagearray as ia
 from pyformex.plugins.dicomstack import dicom2numpy
+_name = pf.Path(__file__).stem
+
 
 
 def loadImage(file, grey=True):
@@ -64,11 +63,10 @@ def run():
     pf.smooth()
 
     options = ["Cancel", "Image files", "DICOM files", "Generated from function"]
-    ans = pf.ask("This IsoSurface example can either reconstruct a surface from a series of 2D images, or it can use data generated from a function. Use which data?", options)
+    ans = pf.ask("This IsoSurface example can either reconstruct a surface"
+                 " from a series of 2D images, or it can use data generated"
+                 " from a function. Use which data?", options)
     ans = options.index(ans)
-
-    tet = False
-
     if ans == 0:
         return
 
@@ -97,19 +95,19 @@ def run():
         with pf.busyCursor():
             if ans == 1:
                 data = loadImages(files)
-                scale = ones(3)
+                scale = np.ones(3)
             else:
                 data, scale = dicom2numpy(files)
                 print(f"Spacing: {scale}")
                 # normalize
                 dmin, dmax = data.min(), data.max()
-                data = (data-dmin).astype(float32)/(dmax-dmin)
+                data = (data-dmin).astype(np.float32)/(dmax-dmin)
 
         # level at which the isosurface is computed
         res = pf.askItems([
             _I('isolevel', 0.5),
             _I('algorithm', itemtype='hradio', choices=['cubes', 'tetrahedrons']),
-            ])
+        ])
         if not res:
             return
 
@@ -125,25 +123,26 @@ def run():
             nx, ny, nz = 100, 150, 200  # for time testing
         else:
             nx, ny, nz = 6, 8, 10
-        F = elements.Hex8.toFormex().repm([nz, ny, nx]).setProp(1)
-        #draw(F,mode='wireframe')
+        # F = elements.Hex8.toFormex().repm([nz, ny, nx]).setProp(1)
+        # draw(F,mode='wireframe')
 
         # function to generate data: the distance from the origin
-        dist = lambda x, y, z: np.sqrt(x*x+y*y+z*z)
+        # dist = lambda x, y, z: np.sqrt(x*x+y*y+z*z)
         # a bit more spectacular:
-        dist = lambda x, y, z: np.sin(np.sqrt(x*y*z)/20)
+        dist = lambda x, y, z: np.sin(np.sqrt(x*y*z)/20)  # noqa: 731
         data = np.fromfunction(dist, (nz+1, ny+1, nx+1))
         scale = np.ones(3)
 
         # level at which the isosurface is computed
         level = 0.5*data.max()
+        tet = False
 
     print(f"Image Data: {data.shape}, {data.dtype}")
     print(f"Pixel Spacing: {scale}")
     print(f"{data.min()=:.6f}, {data.max()=:.6f}")
     print(f"iso{level=:.6f}")
 
-    fast = True
+    # fast = True
 
     # Compute the isosurface
     with pf.busyCursor():

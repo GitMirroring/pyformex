@@ -958,10 +958,10 @@ def getDocString(pyfile):
     return ''
 
 
-
 def splitstring(s):
     """Split a string at commas and strip blanks"""
     return [i.strip() for i in s.strip(' ,').split(',')]
+
 
 re_meta = re.compile(' +:([a-z]+): ([a-zA-Z0-9_, ]*)')
 

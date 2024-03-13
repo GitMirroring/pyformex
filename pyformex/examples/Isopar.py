@@ -50,11 +50,10 @@ After the pause, the original structure is removed, and transparency is set off.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
+from pyformex import elements
 _name = pf.Path(__file__).stem
 
-from pyformex import elements
-from pyformex.plugins import isopar
 
 # First and second order elements to be used for geometry, resp. transform
 elems1 = [elements.Line2, elements.Quad4, elements.Hex8]
@@ -63,11 +62,11 @@ elems2 = [elements.Line3, elements.Quad9, elements.Hex27]
 
 def run():
     pf.clear()
-    res = pf.askItems(caption=_name, store='_name+'_data', items=[
+    res = pf.askItems(store=_name+'_data', items=[
         _I('geometry', '3D', itemtype='radio', choices=['1D', '2D', '3D']),
         _I('transformation', '3D', itemtype='radio', choices=['1D', '2D', '3D']),
         _I('Show trf points', True),
-        ])
+    ])
     if not res:
         return
 
@@ -140,6 +139,8 @@ def run():
     pf.undraw(FA)
     pf.transparent(False)
 
+
 if __name__ == '__draw__':
     run()
+
 # End
