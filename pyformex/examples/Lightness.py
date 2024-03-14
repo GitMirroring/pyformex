@@ -43,11 +43,11 @@ image and can possibly be transformed to a sphere or a half sphere.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
-_name = pf.Path(__file__).stem
-
+from pyformex import _I
 from pyformex.color import lightness, luminance
 from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
+_name = pf.Path(__file__).stem
+
 
 channels = ['red', 'green', 'blue',
             'lightness', 'gb', 'rb', 'rg']
@@ -67,9 +67,10 @@ def run():
         _I('filename', filename, text='Image file', itemtype='filename',
            filter='img', mode='exist', preview=viewer),
         viewer,
-        ], modal=True)
+    ], modal=True)
     if not res:
         return
+
     filename = res['filename']
     # This is picked from pyformex.opengl.draw.drawImage3D
     image = resizeImage(filename, 0, 0)
@@ -83,26 +84,26 @@ def run():
     FA = pf.draw(F, color=color, nolight=True)
 
     def channel(ch):
-        color = np.zeros((ny,nx,3), dtype=np.float32)
+        color = np.zeros((ny, nx, 3), dtype=np.float32)
         if ch == 'lightness':
-            data = lightness(luminance(FA.color)).reshape(ny,nx,1)
-            color[..., [0,1,2]] = data
+            data = lightness(luminance(FA.color)).reshape(ny, nx, 1)
+            color[..., [0, 1, 2]] = data
         elif ch == 'luminance':
-            data = luminance(FA.color).reshape(ny,nx,1)
-            color[..., [0,1,2]] = data
+            data = luminance(FA.color).reshape(ny, nx, 1)
+            color[..., [0, 1, 2]] = data
         if ch in ('red', 'rg', 'rb'):
-            color[..., 0] = FA.color[..., 0].reshape(ny,nx)
+            color[..., 0] = FA.color[..., 0].reshape(ny, nx)
         if ch in ('green', 'rg', 'gb'):
-            color[..., 1] = FA.color[..., 1].reshape(ny,nx)
+            color[..., 1] = FA.color[..., 1].reshape(ny, nx)
         if ch in ('blue', 'rb', 'gb'):
-            color[..., 2] = FA.color[..., 2].reshape(ny,nx)
+            color[..., 2] = FA.color[..., 2].reshape(ny, nx)
         if ch == 'cyan':
-            color[..., [1,2]] = FA.color[..., 0].reshape(ny,nx,1)
+            color[..., [1, 2]] = FA.color[..., 0].reshape(ny, nx, 1)
         if ch == 'magenta':
-            color[..., [0,2]] = FA.color[..., 1].reshape(ny,nx,1)
+            color[..., [0, 2]] = FA.color[..., 1].reshape(ny, nx, 1)
         if ch == 'yellow':
-            color[..., [0,1]] = FA.color[..., 2].reshape(ny,nx,1)
-        return color.reshape(-1,3)
+            color[..., [0, 1]] = FA.color[..., 2].reshape(ny, nx, 1)
+        return color.reshape(-1, 3)
 
     def trl(i):
         iy, ix = divmod(i, ncol)

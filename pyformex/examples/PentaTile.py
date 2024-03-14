@@ -28,6 +28,8 @@
 
 This example shows the tiling of a plane with different kind of pentagons.
 
+See also: https://en.wikipedia.org/wiki/Pentagonal_tiling
+
 .. metadata
   :level: advanced
   :topics: geometry
@@ -35,13 +37,8 @@ This example shows the tiling of a plane with different kind of pentagons.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-#from pyformex.gui import guicore as pg
-from pyformex.gui.guicore import *
-#from pyformex.plugins.polygon import Polygon
-from pyformex.olist import List
 
 def reflect_line(F, x1, x2):
     """Reflect a polygon along the line x1-x2"""
@@ -54,12 +51,12 @@ def replicate(F, trl, n):
 def pentagonMann():
     """Creates a single Mann pentagon
 
-    See http://www.huffingtonpost.com/2015/08/18/historic-tile-discovery-gives-math-world-a-big-jolt_n_8010250.html?utm_hp_ref=world&ir=World
+    See http://www.huffingtonpost.com/2015/08/18/historic-tile-discovery-gives-math-world-a-big-jolt_n_8010250.html?utm_hp_ref=world&ir=World   # noqa: 501
     """
     # lengths of the sides
     lengths = np.array([1., 0.5, 1./np.sqrt(2.)/(np.sqrt(3.)-1), 0.5, 0.5])
     # inner angles of the pentagons
-    angles = np.array([ 60., 135., 105., 90., 150.,])
+    angles = np.array([60., 135., 105., 90., 150.,])
     rotations = 180.-angles
     grotations = np.roll(rotations.cumsum(), 1)
     print("lengths: %s" % lengths)
@@ -71,51 +68,68 @@ def pentagonMann():
     Y = X.cumsum(axis=0)
     return pf.Polygons(Y, [range(5)])
 
-def tileMann(nrep):
+def tileMann(nrep, nrep1, altcolors=False, delay=1):
+    pf.delay(delay)
     F = pentagonMann().setProp(1)
+    pf.printc("1. Cyan: A single Mann pentagon")
     pf.draw(F)
-    pf.drawNumbers(F.coords)
+    # pf.drawNumbers(F.coords)
+    # pf.drawMarks([F.center()], ['F'])
     G = reflect_line(F, F.coords[4], F.coords[0]).setProp(2)
+    pf.printc("2. Orange: Reflected about the bottom side")
     pf.draw(G)
-    pf.drawNumbers(G.coords)
-    H = reflect_line(F, F.coords[1], F.coords[2]).setProp(3)
-    pf.drawNumbers(H.coords)
+    # pf.drawNumbers(G.coords)
+    # pf.drawMarks([G.center()], ['G'])
+    H = reflect_line(F, F.coords[1], F.coords[2]).setProp(3 if altcolors else 2)
+    pf.printc("3. Yellow: Reflected about the top side")
     pf.draw(H)
-    return
+    # pf.drawNumbers(H.coords)
+    # pf.drawMarks([H.center()], ['H'])
     trl = F.coords[1] - G.coords[3]
-    FGH = F+G+H # pf.List([F, G, H])
+    FGH = F+G+H
+    # pf.draw(FGH)
     FGHr = FGH.rotate(180, around=0.5*(G.coords[1]+G.coords[2]))
-    FGHr.prop[FGHr.prop==2] = 4
+    # FGHr.prop[FGHr.prop==2] = 4
+    pf.printc("4. Rotate 180 degree around center of bottom side and add")
+    pf.draw(FGHr)
     cell = FGH+FGHr
-    #drawNumbers(cell.coords)
-    cell1 = cell.reflect((1.,-1.,0.), (0.,0.,0.))
-    cell1 = cell1.position(cell1.coords[[0, 1, 2]], cell.coords[[3, 7, 1]])
-    #drawNumbers(cell1.coords, color='red')
-    trl1 = cell1.coords[15] - cell.coords[19]
+    pf.draw(cell)
+    # pf.drawNumbers(cell.coords)
+    cell1 = cell.reflect(0).trl([3.0, 0., 0.])
+    if not altcolors:
+        cell1.setProp(3 - cell.prop)
+    print(cell.prop)
+    print(cell1.prop)
+    cell1 = cell1.position(cell1.coords[[14, 13, 10]], cell.coords[[17, 18, 28]])
+    pf.printc("5. Add mirrored cells aligned at the bottom")
     pf.draw(cell1)
-    tiling = replicate(cell, trl, nrep) + replicate(cell1, trl, nrep)
+    # pf.drawNumbers(cell1.coords, color='red')
+    trl1 = cell1.coords[27] - cell.coords[14]
+    tiling = replicate(cell+cell1, trl, nrep)
     pf.PF['tiling'] = tiling
-    pf.draw(tiling)
-    tiling1 = tiling.trl(trl1)
-    pf.draw(tiling1)
+    pf.printc(f"6 Replicate {nrep} times in horizontal direction")
+    pf.draw(tiling, clear=True)
+    tiling1 = replicate(tiling, trl1, nrep1)
+    pf.printc(f"7. Replicate {nrep1} times in vertical direction")
+    pf.draw(tiling1, clear=True)
 
 
 def reset_canvas():
     pf.reset()
     pf.flat()
-    pf.wireMode(0)
+    pf.wireMode(1)
     pf.clear()
-    pf.canvas.settings.colormap = pf.colorArray(['black', 'blue', 'orange', 'yellow', 'cyan'])
+    pf.canvas.settings.colormap = pf.colorArray(
+        ['black', 'cyan', 'orange', 'yellow', 'darkcyan'])
 
 
 def run():
     pf.resetAll()
     reset_canvas()
-    tileMann(10)
+    tileMann(10, 3, altcolors=False)
 
 
 if __name__ == '__draw__':
     run()
-
 
 # End

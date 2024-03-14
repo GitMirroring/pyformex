@@ -51,9 +51,7 @@ always equal to the number of points.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
 
 
 def run():
@@ -67,12 +65,13 @@ def run():
     pf.draw(P)
     pf.smooth()
     for n in range(1, 5):
-        F = pf.formex.connect([P] * n,
-                    bias=[i*(n-1) for i in range(n)],
-                    loop=True)
+        F = pf.formex.connect(
+            [P] * n, bias=[i*(n-1) for i in range(n)], loop=True)
         F.setProp(p)
         pf.draw(F)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

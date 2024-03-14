@@ -26,7 +26,6 @@
 ##
 """Parabolic Tower
 
-
 .. metadata
   :level: beginner
   :topics: geometry
@@ -34,7 +33,6 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def parabolic_tower():
@@ -44,8 +42,11 @@ def parabolic_tower():
     r1 = 5.   # radius at neck of tower
     m = 10    # number of sides at the base
     n = 8     # number of levels
-    a = (r-r1)/h1**2; b = -2*a*h1; c = r; d = h/n
-    g = lambda i: a*(d*i)**2 + b*d*i + c
+    a = (r-r1)/h1**2
+    b = -2*a*h1
+    c = r
+    d = h/n
+    g = lambda i: a*(d*i)**2 + b*d*i + c  # noqa: 731
     f = np.concatenate([
         [[[g(i), i, i], [g(i+1), i-1, i+1]],
          [[g(i), i, i], [g(i+1), i+1, i+1]],
@@ -61,6 +62,8 @@ def run():
     T = parabolic_tower()
     pf.draw(T, view='bottom')
 
+
 if __name__ == '__draw__':
     run()
+
 # End

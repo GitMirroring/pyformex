@@ -55,13 +55,10 @@ Several parts can be drawn on request of the user:
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
-from pyformex.plugins import nurbs
-
 AN = pf.autoName('nurbssurface')
-
 draw_points = True
 draw_surf = True
 draw_curves = False
@@ -95,7 +92,7 @@ def run():
     peaks = [
         (1, 1, 3.),
         (2, 2, -2.)
-        ]
+    ]
 
     # number of isoparametric curves (-1) to draw on the surface
     kx, ky = 10, 4
@@ -112,7 +109,7 @@ def run():
         _I('draw_isocurves', ),
         _I('draw_tangents', ),
         _I('draw_randompoints', ),
-        ])
+    ])
 
     if not options:
         return
@@ -143,7 +140,7 @@ def run():
 
     if draw_surf:
         # draw the Nurbs surface, with random colors
-        #colors = 0.5*np.random.rand(*S.coords.shape)
+        # colors = 0.5*np.random.rand(*S.coords.shape)
         pf.draw(S, color='red')  # colors[..., :3])
     return
 
@@ -164,8 +161,8 @@ def run():
         pf.draw(Cv, color='blue', nolight=True, ontop=True)
 
     # get points on the Nurbs curves at isoparametric values
-    CuP = Coords.concatenate([Ci.pointsAt(u) for Ci in Cu]).reshape(ny, kx+1, 3)
-    CvP = Coords.concatenate([Ci.pointsAt(v) for Ci in Cv]).reshape(nx, ky+1, 3)
+    CuP = pf.Coords.concatenate([Ci.pointsAt(u) for Ci in Cu]).reshape(ny, kx+1, 3)
+    CvP = pf.Coords.concatenate([Ci.pointsAt(v) for Ci in Cv]).reshape(nx, ky+1, 3)
     if draw_curvepoints:
         # draw the isoparametric points
         pf.draw(CuP, marksize=10, ontop=True, nolight=True, color='red')
@@ -178,15 +175,16 @@ def run():
     # First swap the isoparametric point grids, then create curves
     PuC = CuP.swapaxes(0, 1)
     PvC = CvP.swapaxes(0, 1)
-    Vc = [NurbsCurve(PuC[i], degree=py, knots=S.vknots) for i in range(kx+1)]
-    Uc = [NurbsCurve(PvC[i], degree=px, knots=S.uknots) for i in range(ky+1)]
+    Vc = [pf.NurbsCurve(PuC[i], degree=py, knots=S.vknots) for i in range(kx+1)]
+    Uc = [pf.NurbsCurve(PvC[i], degree=px, knots=S.uknots) for i in range(ky+1)]
     if draw_isocurves:
         # draw the isocurves
         pf.draw(Vc, color='red', linewidth=2, nolight=True)  # ,ontop=True)
         color = 0.5*np.random.rand(Uc[0].coords.shape[0], 3)
         print(color.shape)
         print(color)
-        pf.draw(Uc, color=[red, yellow, green, cyan, blue, magenta], linewidth=3, nolight=True)  # ,ontop=True)
+        pf.draw(Uc, color=['red', 'yellow', 'green', 'cyan', 'blue', 'magenta'],
+                linewidth=3, nolight=True)  # ,ontop=True)
 
     ###########################
     ####   POINTS and TANGENTS

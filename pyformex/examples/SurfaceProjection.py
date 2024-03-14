@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """SurfaceProjection.py
 
 This example illustrates the use of Coords.projectOnSurface and
@@ -37,22 +36,19 @@ onto a 3D surface.
   :topics: surface
   :techniques: transform, projection, dialog, image, isopar
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
-
-from pyformex import elements
-from pyformex.gui.widgets import ImageView
-from pyformex.plugins.imagearray import *
-
+# from pyformex import elements
+# from pyformex.gui.widgets import ImageView
+#from pyformex.plugins.imagearray import *
 
 def loadImage(fn):
     global image, scaled_image
     image = QImage(fn)
     if image.isNull():
-        warning("Could not load image '%s'" % fn)
+        pf.warning("Could not load image '%s'" % fn)
         return None
     return image
 

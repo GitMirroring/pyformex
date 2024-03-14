@@ -37,14 +37,11 @@ Los Manantiales by Felix Candela.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
-from pyformex import simple
-from pyformex.trisurface import *
 
-
-def scallop(F, sx, sy, n, f, c, r):
+def scallop(F, n, f, c, r):
     """Create a scallop dome from a sectorial layout.
 
     - `F`: a Formex with the layout of a sector of the projection
@@ -52,15 +49,15 @@ def scallop(F, sx, sy, n, f, c, r):
       and normally covers a rectangular part over the range [0,R], [0,PHI],
       where R is the radius of the horizontal projection of the dome and
       PHI is the opening angle of the sector.
-    - `sx`,`sy`: the range of the x, resp. y coordinates in F
     - `n`: number of modules along circumference. The layout will repeated
-      this number of times in cirferential direction.
+      this number of times in circumferential direction.
     - `f`: either 1 or 2. If 1, the arcs will meet under sharp angles. If 2,
       the arcs will meet with a smooth connection.
     - `c`: elevation at the center of the dome.
     - `r`: maximum elevation at the circumference.
     """
     print("Scallop Dome with n=%d, f=%d, c=%f, r=%f" % (n, f, c, r))
+    sx, sy, sz = F.sizes()
     F = F.scale([1./sx, 1./sy, 1.])
     F = F.map(lambda x, y, z: [x, y, c*(1.-x*x)+r*x*x*np.power(4*(1.-y)*y, f)])
     a = 360./n
@@ -85,12 +82,13 @@ def Draw(F, G):
     pf.draw(G, marksize=10, nolight=True, bbox=None)
 
 
-
 def do_manant(narcs, radius, ypowr, celev, relev, nmod, mmod):
     """Create the manantiales dome"""
 
     # Create a triangular pattern in the first quadrant, and circulize it
-    F = pf.Formex('3:012', 1).replic2(nmod, mmod, 1, 1, 0, 1, 1, -1) + pf.Formex('3:021', 3).reverse().replic2(nmod-1, mmod-1, 1, 1, 0, 1, 1, -1).translate(0, 1)
+    F = (pf.Formex('3:012', 1).replic2(nmod, mmod, 1, 1, 0, 1, 1, -1) +
+         pf.Formex('3:021', 3).reverse().replic2(
+             nmod-1, mmod-1, 1, 1, 0, 1, 1, -1).translate(0, 1))
     # We also create points on the border of the circle sector, and give them
     # the same transformations
     G = pf.Formex([nmod*1., 0., 0.]).replic(mmod+1, 1., dir=1)
@@ -107,9 +105,8 @@ def do_manant(narcs, radius, ypowr, celev, relev, nmod, mmod):
     Draw(F, G)
 
     # Create the scallop dome
-    sx, sy, sz = F.sizes()
-    F = scallop(F, sx, sy, narcs, ypowr, celev, relev)
-    G = scallop(G, sx, sy, narcs, ypowr, celev, relev)
+    F = scallop(F, narcs, ypowr, celev, relev)
+    G = scallop(G, narcs, ypowr, celev, relev)
     Draw(F, G)
 
     # Project on the xy plane to form the base
@@ -123,7 +120,7 @@ def do_manant(narcs, radius, ypowr, celev, relev, nmod, mmod):
     pf.draw(wall, color='yellow', bkcolor='black')
 
     # Create a closed surface
-    S = pf.TriSurface(dome+base+wall)
+    # S = pf.TriSurface(dome+base+wall)
 
     # Create a reversed cone
 
@@ -146,20 +143,6 @@ def run():
     pf.reset()
     pf.clear()
 
-    # parameters
-    defaults = dict(
-        narcs = 8,
-        radius = 16.0,
-        ypowr = 2.0,
-        celev = 5.0,
-        relev = 8.0,
-        nmod = 8,
-        mmod = 8,
-        )
-
-    nmod = 8      # number of modules in radial direction
-    mmod = 8      # number of modules over 1 arcade in tangential direction
-
     res = pf.askItems(caption=_name, store=_name+'_data', items=[
         _I('narcs', 8, text='Number of arcades (>=6)'),
         _I('radius', 16.0, text='Maximal radius of the dome'),
@@ -168,12 +151,9 @@ def run():
         _I('relev', 8.0, text='Maximum elevation along circumference'),
         _I('nmod', 8, text='Number of modules in radial direction'),
         _I('mmod', 8, text='Number of modules over 1 arcade in tangential direction'),
-        ])
-    if not res:
-        return
-
-    # Save data for next execution
-    do_manant(**res)
+    ])
+    if res:
+        do_manant(**res)
 
 
 if __name__ == '__draw__':

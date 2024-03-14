@@ -37,7 +37,6 @@ reference system after a number of affine transformations.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
@@ -54,7 +53,8 @@ def createScene(text=None, caged=True, color=None, move=0):
     """
     global line, H, C, CS
     if move:
-        H, C, CS = [i.rotate(30, 1).rotate(-10., 2).translate([0., -move*0.1, 0.]) for i in [H, C, CS]]
+        H, C, CS = [i.rotate(30, 1).rotate(-10., 2).translate(
+            [0., -move*0.1, 0.]) for i in [H, C, CS]]
 
     if caged:
         cage = pf.draw(C, mode='wireframe', wait=False,)
@@ -122,7 +122,9 @@ def run():
     pf.sleep(2)
 
     # Scene n+1: the escape
-    T = 'Finally the horse managed to escape from the cage.\nIt wanted to go back home and turned black,\nso it would not be seen in the night.'
+    T = ('Finally the horse managed to escape from the cage.\n'
+         'It wanted to go back home and turned black,\n'
+         'so it would not be seen in the night.')
     escape = script[-1]
     script += [createScene(text=T, color=0, caged=False)]
     pf.undraw(escape)
@@ -138,7 +140,9 @@ def run():
     pf.sleep(3)
 
     # The solution
-    T = "But thanks to pyFormex's orientation,\nit could go back in a single step,\nstraight through the bushes."
+    T = ("But thanks to pyFormex's orientation,\n"
+         "it could go back in a single step,\n"
+         "straight through the bushes.")
     pf.drawText(T, (20, line), size=20)
     line += 3*line_inc
     H = H.transformCS(CS0, CS)
@@ -152,4 +156,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End

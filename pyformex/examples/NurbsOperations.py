@@ -41,13 +41,10 @@ Illustrates some special techniques on Nurbs Curves:
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
-_name = pf.Path(__file__).stem
-
-pf = pf.gui.guicore
-
+from pyformex import _I, _G
 from pyformex.plugins.nurbs_menu import _options
-from pyformex.examples.NurbsCurveExamples import drawNurbs, nurbs_book_examples, createNurbs
+from .NurbsCurveExamples import drawNurbs, nurbs_book_examples, createNurbs
+_name = pf.Path(__file__).stem
 
 
 def showCurve(reverse=False):
@@ -127,13 +124,13 @@ def elevateDegree():
         elif nd < 0:
             M = N
             N = N.reduceDegree(-nd)
-            P = distance(M,N,10)
+            P = distance(M, N, 10)
             pf.draw(P)
             Q = pf.Coords([M.projectPoint(Pi)[1] for Pi in P])
-            #Q = distance(M,M,10)
+            # Q = distance(M,M,10)
             pf.draw(Q, color='blue')
             d = pf.at.length(P-Q)
-            pf.draw(Formex(np.stack([P,Q]).transpose(1,0,2)))
+            pf.draw(pf.Formex(np.stack([P, Q]).transpose(1, 0, 2)))
             print(f"Distances: {d}")
             print(f"Max: {d.max()}")
         else:
@@ -152,7 +149,7 @@ def decompose():
     drawNurbs(N1, color='black', knotsize=10, knot_values=False)
     pf.zoomAll()
     C = pf.BezierSpline(control=N1.coords, degree=N1.degree)
-    #draw(C, color='blue')
+    # draw(C, color='blue')
 
     for i, Ci in enumerate(C.split()):
         print(Ci)
@@ -187,7 +184,7 @@ def projectPoints():
 
         for Xi in X:
             u, P, d = N.projectPoint(Xi)
-            pf.draw(Formex([[P, Xi]]), color='red')
+            pf.draw(pf.Formex([[P, Xi]]), color='red')
             if show_distance:
                 pf.drawText(f"{d}", 0.5*(P+Xi))
 
@@ -229,30 +226,35 @@ def run():
     if dialog:
         dialog.close()
     dialog = pf.Dialog(caption=_name, store=_name+'_data', items=[
-            _G('Curve Selection', [
-                _I('curv', 'default', choices=pf.utils.hsorted(nurbs_book_examples.keys()),
-                   buttons=[('Show Curve', showCurve), ('Show Reverse', showReverse)]),
-            ]),
-            _G('Knot Insertion', [
-                _I('u', 0.5, text='Knot value(s) to insert',                   buttons=[('Insert Knot', insertKnot)]),
-            ]),
-            _G('Knot Removal', [
-                _I('ur', 0.5, text='Knot value to remove'),
-                _I('m', 1, text='How many times to remove', buttons=[('Remove Knot', removeKnot)]),
-                _I('tol', 0.001, text='Tolerance', buttons=[('Remove All Knots', removeAllKnots)]),
-            ]),
-            _G('Degree Elevation/Reduction', [
-                _I('nd', 1, text='How much to elevate/reduce the degree', buttons=[('Change Degree', elevateDegree)]),
-            ]),
-            _G('Point Projection', [
-                _I('npts', 10, text='How many points to project', buttons=[('Project Points', projectPoints)]),
-                _I('show_distance', True, text='Show distance'),
-            ]),
-        ], actions=[
-            ('Close', close),
-            ('(Un)Clamp', unclamp),
-            ('Decompose', decompose),
-        ])
+        _G('Curve Selection', [
+            _I('curv', 'default', choices=pf.hsorted(nurbs_book_examples),
+               buttons=[('Show Curve', showCurve), ('Show Reverse', showReverse)]),
+        ]),
+        _G('Knot Insertion', [
+            _I('u', 0.5, text='Knot value(s) to insert',
+               buttons=[('Insert Knot', insertKnot)]),
+        ]),
+        _G('Knot Removal', [
+            _I('ur', 0.5, text='Knot value to remove'),
+            _I('m', 1, text='How many times to remove',
+               buttons=[('Remove Knot', removeKnot)]),
+            _I('tol', 0.001, text='Tolerance',
+               buttons=[('Remove All Knots', removeAllKnots)]),
+        ]),
+        _G('Degree Elevation/Reduction', [
+            _I('nd', 1, text='How much to elevate/reduce the degree',
+               buttons=[('Change Degree', elevateDegree)]),
+        ]),
+        _G('Point Projection', [
+            _I('npts', 10, text='How many points to project',
+               buttons=[('Project Points', projectPoints)]),
+            _I('show_distance', True, text='Show distance'),
+        ]),
+    ], actions=[
+        ('Close', close),
+        ('(Un)Clamp', unclamp),
+        ('Decompose', decompose),
+    ])
     dialog.show(timeoutfunc=timeOut)
 
     # Block other scripts

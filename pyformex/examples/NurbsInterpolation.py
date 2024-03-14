@@ -37,19 +37,18 @@ approximating a given point set.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
-from pyformex.plugins import nurbs
 
 point_set = {
-#    'pt_9.1': [
-#        ( 3.5,),
-#        ( 4.9,),
-#        ( 7.0,),
-#        ( 9.0,),
-#        (11.0,),
-#    ],
+    # 'pt_9.1': (
+    #     (3.5,),
+    #     (4.9,),
+    #     (7.0,),
+    #     (9.0,),
+    #     (11.0,),
+    # ),
     'pt_9.3': (
         (3.9, -6.4),
         (4.0, -5.2),
@@ -59,21 +58,21 @@ point_set = {
         (10.7, -5.3),
         (12.2, -5.5),
     ),
-    'ex_9.1': ((0,0), (3,4), (-1,4), (-4,0), (-4,-3)),
+    'ex_9.1': ((0, 0), (3, 4), (-1, 4), (-4, 0), (-4, -3)),
     'pt_9.7': (
         (-12.1, -8.6),
         (-12.1, -7.8),
         (-12.1, -4.9),
         (-12.1, -4.0),
         (-10.7, -2.6),
-        (- 9.3, -2.6),
-        (- 8.6, -3.3),
-        (- 8.6, -4.0),
-        (- 8.6, -4.8),
-        (- 7.9, -5.6),
-        (- 7.2, -5.6),
-        (- 4.4, -5.6),
-        (- 3.5, -5.6),
+        (-9.3, -2.6),
+        (-8.6, -3.3),
+        (-8.6, -4.0),
+        (-8.6, -4.8),
+        (-7.9, -5.6),
+        (-7.2, -5.6),
+        (-4.4, -5.6),
+        (-3.5, -5.6),
     ),
     'pt_9.8': (
         (0.0, 2.6),
@@ -96,75 +95,75 @@ point_set = {
     'pt_9.11': (
         (-11.4, 4.4),
         (-10.2, 7.5),
-        ( -7.8, 5.7),
-        ( -6.5, 3.8),
-        ( -4.1, 7.0),
+        (-7.8, 5.7),
+        (-6.5, 3.8),
+        (-4.1, 7.0),
     ),
     'pt_9.20': (
         (-12.2, 2.5),
         (-11.6, 5.5),
-        ( -9.5, 7.3),
-        ( -6.0, 7.3),
-        ( -4.2, 5.5),
-        ( -3.9, 3.3),
+        (-9.5, 7.3),
+        (-6.0, 7.3),
+        (-4.2, 5.5),
+        (-3.9, 3.3),
     ),
     'pt_9.21': (
-        ( 4.7, 3.6),
-        ( 4.1, 6.4),
-        ( 6.2, 9.0),
-        ( 9.1, 9.3),
+        (4.7, 3.6),
+        (4.1, 6.4),
+        (6.2, 9.0),
+        (9.1, 9.3),
         (11.7, 7.2),
         (11.0, 3.7),
     ),
     'pt_9.23': '0115811',
     'pt_9.24': (
-        ( 0.0, 0.0),
-        ( 0.0, 1.4),
-        ( 0.0, 2.8),
-        ( 2.8, 2.8),
-        ( 2.8, 1.4),
-        ( 2.8, 0.0),
-        ( 5.6, 0.0),
-        ( 8.4, 0.0),
-        ( 8.4, 1.4),
-        ( 8.4, 4.4),
+        (0.0, 0.0),
+        (0.0, 1.4),
+        (0.0, 2.8),
+        (2.8, 2.8),
+        (2.8, 1.4),
+        (2.8, 0.0),
+        (5.6, 0.0),
+        (8.4, 0.0),
+        (8.4, 1.4),
+        (8.4, 4.4),
     ),
     'pt_9.30': (
         (-12.5, 3.4),
         (-12.1, 4.9),
-        ( -8.8, 5.7),
-        ( -8.8, 3.3),
-        ( -7.3, 3.3),
-        ( -3.6, 5.3),
-        ( -5.1, 7.1),
+        (-8.8, 5.7),
+        (-8.8, 3.3),
+        (-7.3, 3.3),
+        (-3.6, 5.3),
+        (-5.1, 7.1),
     ),
-    'pt_9.37' : (
+    'pt_9.37': (
         (-11.5, 1.7),
         (-10.5, 1.9),
         (-10.0, 2.3),
-        ( -9.7, 3.4),
-        ( -9.4, 4.2),
-        ( -9.2, 4.8),
-        ( -9.0, 5.5),
-        ( -8.6, 5.5),
-        ( -7.9, 5.5),
-        ( -7.3, 5.5),
-        ( -7.3, 4.7),
-        ( -7.3, 3.7),
-        ( -7.3, 2.9),
-        ( -6.9, 2.3),
-        ( -6.1, 1.7),
-        ( -5.0, 1.7),
-        ( -4.2, 1.7),
+        (-9.7, 3.4),
+        (-9.4, 4.2),
+        (-9.2, 4.8),
+        (-9.0, 5.5),
+        (-8.6, 5.5),
+        (-7.9, 5.5),
+        (-7.3, 5.5),
+        (-7.3, 4.7),
+        (-7.3, 3.7),
+        (-7.3, 2.9),
+        (-6.9, 2.3),
+        (-6.1, 1.7),
+        (-5.0, 1.7),
+        (-4.2, 1.7),
     ),
-    'pt_9.38' : pf.PolyLine([
+    'pt_9.38': pf.PolyLine([
         (-12.3, 4.5),
         (-10.9, 8.2),
-        ( -8.7, 8.2),
-        ( -7.2, 3.7),
-        ( -5.0, 3.7),
-        ( -3.5, 7.5),
-    ]).subdivide((4,3,6,3,4)).coords,
+        (-8.7, 8.2),
+        (-7.2, 3.7),
+        (-5.0, 3.7),
+        (-3.5, 7.5),
+    ]).subdivide((4, 3, 6, 3, 4)).coords,
 }
 
 point_patterns = [
@@ -185,25 +184,25 @@ point_patterns = [
     '214412',
     '151783',
     'ABCDABCD',
-    ]
+]
 
-point_ids = pf.utils.hsorted(point_set.keys()) + point_patterns
+point_ids = pf.hsorted(point_set) + point_patterns
 
 def interpolationCurve(Q, p, D, D0, D1, strat):
     print(f"END TANGENTS: {D0} {D1}")
-    if p not in (2,3):
+    if p not in (2, 3):
         raise ValueError("Degree should be 2 or 3")
     if strat == 'c':
         if D0 is None or D1 is None:
-            D = nurbs.akimTangents(Q) * pf.PolyLine(Q).length()
+            D = pf.nurbs.akimTangents(Q) * pf.PolyLine(Q).length()
             if D0 is None:
                 D0 = D[0]
             if D1 is None:
                 D1 = D[-1]
-        N = nurbs.cubicSpline(Q, D0, D1)
+        N = pf.nurbs.cubicSpline(Q, D0, D1)
     elif strat == 'g':
         if D0 is None or D1 is None:
-            _D = nurbs.akimTangents(Q) * pf.PolyLine(Q).length()
+            _D = pf.nurbs.akimTangents(Q) * pf.PolyLine(Q).length()
             if D0 is None:
                 D0 = _D[0]
             if D1 is None:
@@ -212,15 +211,15 @@ def interpolationCurve(Q, p, D, D0, D1, strat):
     else:
         if D0 is not None or D1 is not None:
             if D is None:
-                D = nurbs.akimTangents(Q)
+                D = pf.nurbs.akimTangents(Q)
             if D0 is not None:
                 D[0] = D0
             if D1 is not None:
                 D[-1] = D1
         if p == 3:
-           N = nurbs.cubicInterpolate(Q, D)
+            N = pf.nurbs.cubicInterpolate(Q, D)
         elif p == 2:
-            N = nurbs.quadraticInterpolate(Q, D)
+            N = pf.nurbs.quadraticInterpolate(Q, D)
     return N
 
 
@@ -233,7 +232,7 @@ def drawNurbs(N, color, show_control):
     pf.draw(N, color=color)
     if show_control:
         P = N.coords
-        pf.draw(PolyLine(P))
+        pf.draw(pf.PolyLine(P))
         pf.drawNumbers(P, gravity='se')
     pf.zoomAll()
 
@@ -263,7 +262,7 @@ def doit(points, degree, tangents, endtangents, t0, t1, strategy, tmult,
     if tangents == 'none':
         D = None
     if tangents == 'akim':
-        D = nurbs.akimTangents(Q) * tmult
+        D = pf.nurbs.akimTangents(Q) * tmult
     elif tangents == 'avg':
         D = pf.PolyLine(Q).avgDirections() * tmult
     else:
@@ -318,7 +317,7 @@ def showAllStrats():
                 ('local', 3), ('local', 2),
                 ('classic', 3),
                 ('global', 3), ('global', 2),
-                ):
+        ):
             res['strategy'] = strategy
             res['degree'] = degree
             doit(**res)
@@ -326,7 +325,6 @@ def showAllStrats():
 
 
 def timeOut():
-    print(f"TIMEOUT CALLED")
     try:
         showAllPoints()
         pf.wait()
@@ -349,8 +347,8 @@ def run():
         _I('degree', itemtype='radio', choices=['3', '2']),
         _I('tangents', choices=['akim', 'avg', 'none'],),
         _I('endtangents', False, text='Set end tangents',),
-        _I('t0', (1.,0.,0.), itemtype='point', text='Start tangent'),
-        _I('t1', (1.,0.,0.), itemtype='point', text='End tangent'),
+        _I('t0', (1., 0., 0.), itemtype='point', text='Start tangent'),
+        _I('t1', (1., 0., 0.), itemtype='point', text='End tangent'),
         _I('tmult', 1., text='Tangent length multiplier'),
         _I('Clear', True),
         _I('show_control', False, text='Show control points'),
@@ -376,4 +374,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End

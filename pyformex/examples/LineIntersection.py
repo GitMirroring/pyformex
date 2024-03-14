@@ -35,10 +35,7 @@ Find the intersection points of polylines
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-from pyformex.simple import circle
 
 
 def intersection(F1, F2):
@@ -87,7 +84,7 @@ def run():
     pf.clear()
     pf.flat()
 
-    line1 = circle(30.)
+    line1 = pf.simple.circle(30.)
     line2 = line1.trl(0, 0.4)
 
     # Find the intersection of the segments
@@ -103,4 +100,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End

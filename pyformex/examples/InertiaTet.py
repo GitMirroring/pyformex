@@ -26,7 +26,6 @@
 ##
 """Inertia
 
-
 .. metadata
   :level: beginner
   :topics: geometry
@@ -34,9 +33,7 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-import pyformex.gui as pg
 
 
 def run():
@@ -66,7 +63,7 @@ def run():
     # Increase the quality to better approximate the sphere
     quality = 4
     if not pf.External.has('tetgen'):
-        warning("Skipping the remainder because 'tetgen' is missing")
+        pf.warning("Skipping the remainder because 'tetgen' is missing")
         return
 
     F = pf.simple.sphere(quality).tetgen().toFormex()
@@ -85,6 +82,7 @@ def run():
     print("Mass = %s (corr. %s)" % (M, Ma))
     print("Center of mass = %s (corr. %s)" % (C, Ca))
     print("Inertia tensor = %s (corr. %s)" % (I, Ia))
+
 
 if __name__ == '__draw__':
     run()

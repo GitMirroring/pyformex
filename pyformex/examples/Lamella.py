@@ -35,12 +35,8 @@ ring.
   :topics: geometry, domes
   :techniques: color
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
 
 
 def run():
@@ -51,14 +47,16 @@ def run():
     t=50    # slope of the dome at its base (= half angle of the sphere cap)
     a=2     # size of the top opening
     rings=False  # set to True to include horizontal rings
-    e1 = pf.Formex([[[0, 0], [1, 1]]], 1).rosette(4, 90).translate([1, 1, 0])  # diagonals
+    # diagonals
+    e1 = pf.Formex([[[0, 0], [1, 1]]], 1).rosette(4, 90).translate([1, 1, 0])
     e2 = pf.Formex([[[0, 0], [2, 0]]], 0)  # border
     f1 = e1.replicm((nx, ny), (2, 2))
     if rings:
         f2 = e2.replicm((nx, ny+1), (2, 2))
     else:
         f2 = e2.replicm((nx, 2), (2, 2*ny))
-    g = (f1+f2).translate([0, a, 1]).spherical(scale=[180./nx, t/(2*ny+a), rd], colat=True)
+    g = (f1+f2).translate([0, a, 1]).spherical(scale=[180./nx, t/(2*ny+a), rd],
+                                               colat=True)
     pf.draw(e1+e2)
 
     pf.draw(f1+f2)
@@ -66,6 +64,8 @@ def run():
     pf.clear()
     pf.draw(g)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

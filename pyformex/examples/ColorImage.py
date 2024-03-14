@@ -42,10 +42,10 @@ other shape or be projected on a another surface.
   :techniques: color, image
 """
 import numpy as np
+from PIL import Image
 import pyformex as pf
 from pyformex import _I
 from pyformex.gui.widgets import ImageView
-from pyformex.plugins.imagearray import QImage, qimage2glcolor
 _name = pf.Path(__file__).stem
 
 viewer = None
@@ -60,18 +60,12 @@ def selectImage(field):
 
 def loadImage(fn):
     global image, scaled_image
-    image = QImage(fn)
-    if image.isNull():
-        pf.warning("Could not load image '%s'" % fn)
-        return None
-
-    w, h = image.width(), image.height()
-    print("size = %sx%s" % (w, h))
-
+    image = Image.open(fn)
+    w, h = image.size
+    print(f"{image.size=}")
     dialog = pf.currentDialog()
     if dialog:
         dialog.updateData({'nx': w, 'ny': h})
-
     maxsiz = 40000.
     if w*h > maxsiz:
         scale = np.sqrt(maxsiz/w/h)
@@ -88,10 +82,9 @@ def drawTransformedImage(filename, nx, ny, transform):
         return
 
     # Create the colors
-    sz = image.size()
-    print("Image size is (%s,%s)" % (sz.width(), sz.height()))
-    color, colortable = qimage2glcolor(image.scaled(nx, ny))
-    print("Converting image to color array")
+    print(f"Resized to {(nx, ny)}")
+    color = np.flipud(image.resize((nx, ny))).reshape(-1,3) / 255
+    print(f"Converting image to color array of shape {color.shape}")
 
     # Create a 2D grid of nx*ny elements
     print("Creating grid")
@@ -109,7 +102,7 @@ def drawTransformedImage(filename, nx, ny, transform):
         F = F.projectOnCylinder(2*R, 1)
     pf.clear()
     print("Drawing Colored grid")
-    pf.draw(F, color=color, colormap=colortable)
+    pf.draw(F, color=color)
     # pf.drawText('Created with pyFormex', (20, 40), size=24)
     pf.view('iso0')
     # pf.zoomAll()

@@ -1040,6 +1040,9 @@ class Gui(QtWidgets.QMainWindow):
         #    w.move(100, 100)
         if modal:
             return w.getResults()
+        else:
+            w.show()
+            return w
 
 
 def exitDialog():

@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Projection
 
 Projects a rectangule grid on a sphere and on a cylinder.
@@ -39,14 +38,9 @@ The result shows:
   :topics: geometry, surface
   :techniques: projection
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-
-
-from pyformex import simple
 
 def run():
     pf.reset()
@@ -66,6 +60,8 @@ def run():
     H = F.rotate(30).projectOnCylinder(ny)
     pf.draw(H, color='blue')
 
+
 if __name__ == '__draw__':
     run()
+
 # End

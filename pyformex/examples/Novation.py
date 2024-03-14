@@ -26,7 +26,6 @@
 ##
 """Novation
 
-
 .. metadata
   :level: normal
   :topics: geometry, surface
@@ -34,49 +33,34 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
 
-
-def run():
-    pf.reset()
-
-    basechoices = ['Triangles', 'Quadrilaterals']
-    renderchoices = pf.canvas.renderModes()
-    res = pf.askItems([
-        _I('baseGeom', itemtype='radio', choices=basechoices, text='Type of surface element'),
-        _I('nbumps', 3, text='Number of bumps'),
-        _I('rendermode', 'smoothwire', choices=renderchoices, text='Render mode'),
-        _I('transp', False, text='Transparent'),
-        _I('bottom', False, text='Add a bottom plate'),
-        _I('shrink', False, text='Shrink elements'),
-        _I('export', False, text='Export to .stl'),
-        ])
-    if not res:
-        return
-
-    globals().update(res)
-
+def novation(baseGeom, nbumps, rendermode, transp, bottom, shrink, export):
+    """Create a novation geometry"""
     n = 10*nbumps
 
     if baseGeom == 'Triangles':
         # The base consists of two triangles
-        e = pf.Formex([[[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[1, 0, 0], [1, 1, 0], [0, 1, 0]]], 1).replicm((n, n))
+        e = pf.Formex([[[0, 0, 0], [1, 0, 0], [0, 1, 0]],
+                       [[1, 0, 0], [1, 1, 0], [0, 1, 0]]],
+                      1).replicm((n, n))
     else:
         # The base is one quadrilateral
-        e = pf.Formex([[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]], 1).replicm((n, n))
+        e = pf.Formex([[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]],
+                      1).replicm((n, n))
 
     # Novation (Spots)
     s = nbumps+1
     r = n//s
     h = 12
-    a = [[r*i, r*j, h]  for j in range(1, s) for i in range(1, s)]
+    a = [[r*i, r*j, h] for j in range(1, s) for i in range(1, s)]
 
     if bottom:
         # create a bottom
         b = e.reverse()
-        #b.setProp(2)
+        # b.setProp(2)
 
     # create the bumps
     for p in a:
@@ -91,7 +75,7 @@ def run():
 
     pf.draw(e, alpha=0.8)
 
-    if export and checkWorkdir():
+    if export and pf.checkWorkdir():
         F = e  # + b
         # Create triangles
         G = F.selectNodes([0, 1, 2])
@@ -103,6 +87,27 @@ def run():
         from pyformex.filewrite import writeSTL
         writeSTL('novation.stl', G.coords)
 
+
+def run():
+    pf.resetAll()
+    basechoices = ['Triangles', 'Quadrilaterals']
+    renderchoices = pf.canvas.renderModes()
+    res = pf.askItems([
+        _I('baseGeom', itemtype='radio', choices=basechoices,
+           text='Type of surface element'),
+        _I('nbumps', 3, text='Number of bumps'),
+        _I('rendermode', 'smoothwire', choices=renderchoices,
+           text='Render mode'),
+        _I('transp', False, text='Transparent'),
+        _I('bottom', False, text='Add a bottom plate'),
+        _I('shrink', False, text='Shrink elements'),
+        _I('export', False, text='Export to .stl'),
+    ])
+    if res:
+        novation(**res)
+
+
 if __name__ == '__draw__':
     run()
+
 # End

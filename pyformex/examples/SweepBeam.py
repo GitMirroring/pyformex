@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Sweep Beam
 
 This example demonstrates several ways to construct 3D geometry from a
@@ -36,23 +35,18 @@ sweeping, extruding, revolving or connecting.
   :topics: geometry, surface
   :techniques: color, sweep, extrude, connect, revolve, timer
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-
-from pyformex import curve
-from pyformex import simple
 
 def run():
     # GEOMETRICAL PARAMETERS FOR HE200B wide flange beam
     h = 200.  # beam height
     b = 200.  # flange width
     tf = 15.  # flange thickness
-    tw = 9.  #body thickness
+    tw = 9.  # body thickness
     l = 400.  # beam length
-    r = 18.  #filling radius
+    r = 18.  # filling radius
 
     # MESH PARAMETERS
     el = 20  # number of elements along the length
@@ -60,16 +54,21 @@ def run():
     ehb = 5  # number of elements over half of the height of the body
     etf = 5  # number of elements over the thickness of the flange
     ewf = 8  # number of elements over half of the width of the flange
-    er = 6  #number of elements in the circular segment
+    er = 6  # number of elements in the circular segment
 
     Body = pf.simple.rectangle(etb, ehb, tw/2., h/2.-tf-r)
-    Flange1 =  pf.simple.rectangle(er//2, etf-etb, tw/2.+r, tf-tw/2.).translate([0., h/2.-(tf-tw/2.), 0.])
-    Flange2 =  pf.simple.rectangle(ewf, etf-etb, b/2.-r-tw/2., tf-tw/2.).translate([tw/2.+r, h/2.-(tf-tw/2.), 0.])
-    Flange3 =  pf.simple.rectangle(ewf, etb, b/2.-r-tw/2., tw/2.).translate([tw/2.+r, h/2.-tf, 0.])
+    Flange1 = pf.simple.rectangle(
+        er//2, etf-etb, tw/2.+r, tf-tw/2.).translate([0., h/2.-(tf-tw/2.), 0.])
+    Flange2 = pf.simple.rectangle(
+        ewf, etf-etb, b/2.-r-tw/2., tf-tw/2.).translate(
+            [tw/2.+r, h/2.-(tf-tw/2.), 0.])
+    Flange3 = pf.simple.rectangle(
+        ewf, etb, b/2.-r-tw/2., tw/2.).translate([tw/2.+r, h/2.-tf, 0.])
     c1a = pf.simple.line([0, h/2-tf-r, 0], [0, h/2-tf+tw/2, 0], er//2)
     c1b = pf.simple.line([0, h/2-tf+tw/2, 0], [tw/2+r, h/2-tf+tw/2, 0], er//2)
     c1 = c1a + c1b
-    c2 = pf.simple.circle(90./er, 0., 90.).reflect(0).scale(r).translate([tw/2+r, h/2-tf-r, 0])
+    c2 = pf.simple.circle(90./er, 0., 90.).reflect(0).scale(r).translate(
+        [tw/2+r, h/2-tf-r, 0])
     Filled = c2.toMesh().connect(c1.toMesh(), etb).toFormex()
     Quarter = Body + Filled + Flange1 + Flange2 + Flange3
     Half = Quarter + Quarter.reflect(1).reverse()
@@ -79,7 +78,8 @@ def run():
     pf.clear()
     pf.smoothwire()
     pf.draw(Section, name='Section', color='red')
-    methods = ['Cancel', 'Sweep', 'Connect', 'Extrude', 'ExtrudeQuadratic', 'Revolve', 'RevolveLoop', 'All']
+    methods = ['Cancel', 'Sweep', 'Connect', 'Extrude', 'ExtrudeQuadratic',
+               'Revolve', 'RevolveLoop', 'All']
 
     method = pf.ask("Choose extrude method:", methods)
     if method == 'All':
@@ -89,14 +89,15 @@ def run():
     else:
         return
 
-    n = len(methods)
+    # n = len(methods)
     # pf.layout(n,3)
     t = pf.Timing(auto=True)
     for i, method in enumerate(methods):
         with t.newtag(f"Computing ({method})"):
             if method == 'Sweep':
                 path = pf.simple.line([0, 0, 0], [0, 0, l], el).toCurve()
-                Beam = Section.sweep(path, normal=[0., 0., 1.], upvector=[0., 1., 0.])
+                Beam = Section.sweep(path, normal=[0., 0., 1.],
+                                     upvector=[0., 1., 0.])
 
             elif method == 'Connect':
                 Section1 = Section.trl([0, 0, l])
@@ -113,7 +114,8 @@ def run():
                 Beam = Section.revolve(el, axis=1, angle=60., around=[-l, 0., 0.])
 
             elif method == 'RevolveLoop':
-                Beam = Section.revolve(el, axis=1, angle=240., around=[-l, 0., 0.], loop=True)
+                Beam = Section.revolve(el, axis=1, angle=240.,
+                                       around=[-l, 0., 0.], loop=True)
 
         # pf.viewport(i)
         # pf.smoothwire()
@@ -125,4 +127,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End

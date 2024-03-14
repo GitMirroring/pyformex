@@ -34,17 +34,13 @@ To every layer a different property is assigned.
   :topics: surface, cylinder
   :techniques: surface, subdivide, frontwalk, layers, partitioning
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
-from pyformex.simple import cylinder
-
 def run():
     pf.clear()
-    cyl = cylinder(L=8., D=2., nt=36, nl=20, diag='').centered().toMesh()
+    cyl = pf.simple.cylinder(L=8., D=2., nt=36, nl=20, diag='').centered().toMesh()
     cyl = cyl.connect(cyl.scale([1.2, 1.2, 1]))
     cyl = cyl.subdivide(1, 1, [0, 0.1, 0.3, 0.6, 1])
     # drawing the border mesh for hex Meshes gives nicer graphics
@@ -68,4 +64,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End

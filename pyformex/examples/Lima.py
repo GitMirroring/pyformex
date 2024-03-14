@@ -44,58 +44,93 @@ graphics.
   :topics: illustration
   :techniques: dialog, lima
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
+from pyformex.plugins import lima, turtle
 _name = pf.Path(__file__).stem
 
-from pyformex.plugins import lima, turtle
 
-# return standard Turtle rules
-def turtlecmds(rules={}):
-    """Return standard Turtle rules, extended and/or overriden by arg.
-
-    The specified arg should be a dictionary of rules, which will extend
-    and/or override the default rules.
-    """
-    d = {'F': 'fd();', 'G': 'fd();', '+': 'ro(90);', '-': 'ro(-90);', '*': 'ro(60);', '/': 'ro(-60);', 'J': 'mv();', 'K': 'mv();', 'X': '', 'Y': '', '[': 'push();', ']': 'pop();'}
-    d.update(rules)
-    return d
-
+# some standard Turtle rules
+_turtle = {'F': 'fd();', 'G': 'fd();', '+': 'ro(90);', '-': 'ro(-90);',
+           '*': 'ro(60);', '/': 'ro(-60);', 'J': 'mv();', 'K': 'mv();',
+           'X': '', 'Y': '', '[': 'push();', ']': 'pop();'}
 
 # here are some nice lima generations.
-# Each tuple holds an axiom, grow rules, generations and turtle rules
+# each tuple holds an axiom, grow rules, generations and turtle rules
 limas = {
-    'Dragon Curve': ["F", {"F": "F+G", "G": "F-G"}, 10, turtlecmds()],
-    'Koch Line': ["F", {"F": "F*F//F*F"}, 6, turtlecmds()],
-    'rule2': ["F+F+F+F", {"F": "FF+FF--FF+F"}, 4, turtlecmds()],
-    'rule3': ["F+F+F+F", {"F": "FF+F+F-F+FF"}, 4, turtlecmds()],
-    'Koch Snowflake': ["F//F//F", {"F": "F*F//F*F"}, 5, turtlecmds()],
-    'rule4': ["F+F+F+F", {"F": "FF+F++F+F"}, 4, turtlecmds()],
-    'rule5': ["F+F+F+F", {"F": "FF+F+F+F+F+F-F"}, 4, turtlecmds()],
-    'Hilbert Curve': ["X", {"X": "-YF+XFX+FY-", "Y": "+XF-YFY-FX+"}, 5, turtlecmds()],
-    'Greek Cross Curve': ["F+XF+F+XF", {"X": "XF-F+F-XF+F+XF-F+F-X"}, 4, turtlecmds()],
-    'Peano Curve': ["X", {"X": "XFYFX+F+YFXFY-F-XFYFX", "Y": "YFXFY-F-XFYFX+F+YFXFY"}, 4, turtlecmds()],
-    'Gosper Curve':      ["XF", {"X": "X*YF**YF/FX//FXFX/YF*", "Y": "/FX*YFYF**YF*FX//FX/Y"}, 4, turtlecmds()],
-    'Sierpinski Triangle': ["F**F**F", {"F": "F*J++F**F", "J": "JJ"}, 6, turtlecmds()],
-    'Sierpinski Triangle1': ["F", {"F": "*G/F/G*", "G": "/F*G*F/"}, 8, turtlecmds()],
-    'Sierpinski Carpet': ["F+F+F+F", {"F": "JF+F+F+F+JF+F+F+F+J", "J": "JJJ"}, 3, turtlecmds()],
-    'Gosper Island': ["F*F*F*F*F*F", {"F": "+F/F*F-"}, 5, turtlecmds({'+': 'ro(20);', '-': 'ro(-20);'})],
-    'Gosper Island Tiling': ["F*F*F*F*F*F/F/F/F/F/F*F*F*F*F*F", {"F": "+F/F*F-"}, 4, turtlecmds({'+': 'ro(20);', '-': 'ro(-20);'})],
-    'Plant0': ["+F", {"F": "F[*F]F[/F]F"}, 5, turtlecmds({'*': 'ro(25);', '/': 'ro(-25);'})],
-    'Plant1': ["+Y", {"Y": "YFX[*Y][/Y]", "X": "[/F][*F]FX"}, 7, turtlecmds({'*': 'ro(25);', '/': 'ro(-25);'})],
-    'Breezy Bush': ["+F", {"F": "FF[//F*F*F][*F/F/F]"}, 4, turtlecmds({'*': 'ro(22.55);', '/': 'ro(-22.5);'})],
-    'Islands and Lakes': ["F-F-F-F", {"F": "F-J+FF-F-FF-FJ-FF+J-FF+F+FF+FJ+FFF", "J": "JJJJJJ"}, 2, turtlecmds()],
-    'Hexagones': ["F*F*F*F*F*F", {"F": "[//J*G*F*G]J", "G": "[//K*G*F*G]J"}, 5, turtlecmds()],
-    'Lace': ["F+F", {"F": "F*FF**F**FF*F"}, 4, turtlecmds()],
-    'rule19': ["F++F", {"F": "*F//F*"}, 10, turtlecmds({'*': 'ro(30);', '/': 'ro(-30);'})],
-    'rule20': ["F+F+F+F", {"F": "*F//G*", "G": "/F**G/"}, 8, turtlecmds({'*': 'ro(30);', '/': 'ro(-30);'})],
-    'rule21': ["G+G+G+G", {"F": "*F//G*", "G": "/F**G/"}, 8, turtlecmds({'*': 'ro(30);', '/': 'ro(-30);'})],
-    'Grass': ["***X", {"F": "FF", "X": "F*[[X]/X]/F[/FX]*X"}, 6, turtlecmds({'*': 'ro(25);', '/': 'ro(-25);'})],
-    # 'rule22': [ "+F", {"F":"GH", "G":"GG", "H":"G[*F][/F]"}, 12, turtlecmds({'*':'ro(22.5);','/':'ro(-22.5);'}) ],
-    # 'rule23': [ "F", {"F":"*F-F*"}, 12, turtlecmds({'*':'ro(45);'}) ],
-    # 'rule24': [ "JF", {"F":"*F-FF+F*","J":"/J"}, 8, turtlecmds({'*':'ro(45);','/':'ro(-45);'}) ],
-    # 'rule25': [ "F", {"F":"F-F++F-F"}, 4, turtlecmds() ],
+    'Dragon Curve': (
+        "F", {"F": "F+G", "G": "F-G"}, 10, _turtle),
+    'Koch Line': (
+        "F", {"F": "F*F//F*F"}, 6, _turtle),
+    'rule2': (
+        "F+F+F+F", {"F": "FF+FF--FF+F"}, 4, _turtle),
+    'rule3': (
+        "F+F+F+F", {"F": "FF+F+F-F+FF"}, 4, _turtle),
+    'Koch Snowflake': (
+        "F//F//F", {"F": "F*F//F*F"}, 5, _turtle),
+    'rule4': (
+        "F+F+F+F", {"F": "FF+F++F+F"}, 4, _turtle),
+    'rule5': (
+        "F+F+F+F", {"F": "FF+F+F+F+F+F-F"}, 4, _turtle),
+    'Hilbert Curve': (
+        "X", {"X": "-YF+XFX+FY-", "Y": "+XF-YFY-FX+"}, 5, _turtle),
+    'Greek Cross Curve': (
+        "F+XF+F+XF", {"X": "XF-F+F-XF+F+XF-F+F-X"}, 4, _turtle),
+    'Peano Curve': (
+        "X", {"X": "XFYFX+F+YFXFY-F-XFYFX", "Y": "YFXFY-F-XFYFX+F+YFXFY"},
+        4, _turtle),
+    'Gosper Curve': (
+        "XF", {"X": "X*YF**YF/FX//FXFX/YF*", "Y": "/FX*YFYF**YF*FX//FX/Y"},
+        4, _turtle),
+    'Sierpinski Triangle': (
+        "F**F**F", {"F": "F*J++F**F", "J": "JJ"}, 6, _turtle),
+    'Sierpinski Triangle1': (
+        "F", {"F": "*G/F/G*", "G": "/F*G*F/"}, 8, _turtle),
+    'Sierpinski Carpet': (
+        "F+F+F+F", {"F": "JF+F+F+F+JF+F+F+F+J", "J": "JJJ"}, 3, _turtle),
+    'Gosper Island': (
+        "F*F*F*F*F*F", {"F": "+F/F*F-"}, 5,
+        _turtle | {'+': 'ro(20);', '-': 'ro(-20);'}),
+    'Gosper Island Tiling': (
+        "F*F*F*F*F*F/F/F/F/F/F*F*F*F*F*F", {"F": "+F/F*F-"}, 4,
+        _turtle | {'+': 'ro(20);', '-': 'ro(-20);'}),
+    'Plant0': (
+        "+F", {"F": "F[*F]F[/F]F"}, 5, _turtle | {'*': 'ro(25);', '/': 'ro(-25);'}),
+    'Plant1': (
+        "+Y", {"Y": "YFX[*Y][/Y]", "X": "[/F][*F]FX"}, 7,
+        _turtle | {'*': 'ro(25);', '/': 'ro(-25);'}),
+    'Breezy Bush': (
+        "+F", {"F": "FF[//F*F*F][*F/F/F]"}, 4,
+        _turtle | {'*': 'ro(22.55);', '/': 'ro(-22.5);'}),
+    'Islands and Lakes': (
+        "F-F-F-F", {"F": "F-J+FF-F-FF-FJ-FF+J-FF+F+FF+FJ+FFF", "J": "JJJJJJ"},
+        2, _turtle),
+    'Hexagones': (
+        "F*F*F*F*F*F", {"F": "[//J*G*F*G]J", "G": "[//K*G*F*G]J"}, 5, _turtle),
+    'Lace': (
+        "F+F", {"F": "F*FF**F**FF*F"}, 4, _turtle),
+    'rule19': (
+        "F++F", {"F": "*F//F*"}, 10,
+        _turtle | {'*': 'ro(30);', '/': 'ro(-30);'}),
+    'rule20': (
+        "F+F+F+F", {"F": "*F//G*", "G": "/F**G/"}, 8,
+        _turtle | {'*': 'ro(30);', '/': 'ro(-30);'}),
+    'rule21': (
+        "G+G+G+G", {"F": "*F//G*", "G": "/F**G/"}, 8,
+        _turtle | {'*': 'ro(30);', '/': 'ro(-30);'}),
+    'Grass': (
+        "***X", {"F": "FF", "X": "F*[[X]/X]/F[/FX]*X"}, 6,
+        _turtle | {'*': 'ro(25);', '/': 'ro(-25);'}),
+    # 'rule22': (
+    #     "+F", {"F":"GH", "G":"GG", "H":"G[*F][/F]"}, 12,
+    #     _turtle | {'*':'ro(22.5);','/':'ro(-22.5);'}) ),
+    # 'rule23': (
+    #     "F", {"F":"*F-F*"}, 12, _turtle | {'*':'ro(45);'}) ),
+    # 'rule24': (
+    #     "JF", {"F":"*F-FF+F*","J":"/J"}, 8,
+    #     _turtle | {'*':'ro(45);','/':'ro(-45);'}) ),
+    # 'rule25': (
+    #     "F", {"F":"F-F++F-F"}, 4, _turtle ),
 }
 
 def show(i, L, turtle_cmds, clear=True, text=True, color=0, lw=1.):
@@ -109,7 +144,7 @@ def show(i, L, turtle_cmds, clear=True, text=True, color=0, lw=1.):
             pf.undraw(FA)
         FA = FB
         if text:
-            TB = pf.drawText("Generation %d"%i, (40, 40))
+            TB = pf.drawText(f"Generation {i}", (40, 40))
             pf.undecorate(TA)
             TA = TB
 
@@ -122,7 +157,7 @@ def grow(rule='', clearing=True, text=True, ngen=-1,
     TA = None
     pf.viewport(0)
     pf.clear()
-    if not rule in limas.keys():
+    if rule not in limas:
         return
 
     if text:
@@ -175,7 +210,7 @@ def run():
         _I('colors', True, text='Use different colors per generation'),
         _I('clearing', True, text='Clear screen between generations'),
         _I('viewports', False, text='Use a separate viewport for each generation'),
-        ])
+    ])
 
     if res:
         rule = res['rule']
@@ -188,6 +223,7 @@ def run():
             res['rule'] = rule  # reset !
         else:
             grow(**res)
+
 
 if __name__ == '__draw__':
     run()

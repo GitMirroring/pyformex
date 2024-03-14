@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Nurbs
 
 This example shows the Nurbs curves of degree 1..MAX for a given set of
@@ -48,7 +47,7 @@ the curve are shown.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
 
@@ -63,7 +62,8 @@ predefined = [
     '51414336',
     '5858585858',
     '12345678',
-    'custom']
+    'custom',
+]
 
 # Default values
 pattern = None
@@ -72,15 +72,14 @@ custom = ''
 
 def run():
     pf.resetAll()
-    res = pf.askItems([
-        dict(name='pattern', value=pattern, choices=predefined),
-        dict(name='custom', value=custom),
-        ], enablers=[('pattern', 'custom', 'custom')])
+    res = pf.askItems(store=globals(), items=[
+        _I(name='pattern', value=pattern, choices=predefined),
+        _I(name='custom', value=custom),
+    ], enablers=[('pattern', 'custom', 'custom')])
 
     if not res:
         return
 
-    globals().update(res)
     if pattern == 'custom':
         pat = custom
     else:
@@ -117,6 +116,8 @@ def run():
     x = N.pointsAt(u)
     pf.draw(x)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

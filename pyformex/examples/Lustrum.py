@@ -45,21 +45,17 @@ but we are working on an equivalent using the 'fontforge' library.
   :topics: curve, drawing, illustration
   :techniques: color, persistence, lima, import
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex.examples import Lima
 _name = pf.Path(__file__).stem
 
-
-
-from pyformex.examples.Lima import *
 
 def run():
     pf.resetAll()
     pf.flat()
     pf.linewidth(2)
     pf.fgcolor('blue')
-    grow('Plant1', ngen=7, clearing=False, text=False)
+    Lima.grow('Plant1', ngen=7, clearing=False, text=False)
     data = pf.readGeometry(pf.cfg['datadir'] / 'blippo.pgf')
     curve = data['blippo-0']
     bb = curve.coords.bbox()
@@ -68,6 +64,8 @@ def run():
     curve.coords = curve.coords.trl(0, -ctr[0]).scale(50./siz[0])
     pf.draw(curve, color='pyformex_pink', linewidth=5)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

@@ -34,12 +34,8 @@ It uses the cutWithPlane function with a series of cutting planes.
   :topics: surface
   :techniques: cut
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
 
 
 def run():
@@ -48,11 +44,14 @@ def run():
 
     from pyformex.simple import sphere
     S = sphere(8).scale(3.)
-    T = S.cutWithPlane([[2., 0., 0.], [0., 1., 0.], [-2., 0., 0.], [0., -1., 0.]],
-                       [[-1., 0., 0.], [0., -1., 0.], [1., 0., 0.], [0., +1., 0.]],
-                       side = '-')
+    T = S.cutWithPlane(
+        [[2., 0., 0.], [0., 1., 0.], [-2., 0., 0.], [0., -1., 0.]],
+        [[-1., 0., 0.], [0., -1., 0.], [1., 0., 0.], [0., +1., 0.]],
+        side='-')
     pf.draw(T)
+
 
 if __name__ == '__draw__':
     run()
+
 # End

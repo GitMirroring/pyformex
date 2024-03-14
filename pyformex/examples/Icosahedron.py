@@ -44,7 +44,6 @@ is shown.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def run():
@@ -80,6 +79,8 @@ def run():
     pf.undraw(A)
     pf.delay(0)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

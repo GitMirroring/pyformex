@@ -45,6 +45,8 @@ from .image import saveImage
 from .toolbar import pick
 from .timer import Timer
 from .colorscale import ColorScale, Palette
+from .menus.Viewport import clearAll
 from ..opengl.decors import ColorLegend
+from ..plugins.imagearray import image2array
 
 # End

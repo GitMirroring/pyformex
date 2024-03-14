@@ -34,9 +34,7 @@ three points X of object B.
   :topics: geometry
   :techniques: position
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 def drawObjectWithName(obj, name):
@@ -62,8 +60,7 @@ def run():
     drawObjectWithName(A, 'Object A')
     drawObjectWithName(B, 'Object B')
 
-    #define matching points
-
+    # define matching points
     X = A[0, [0, 3, 1]]
     drawPointsNumbered(X, 'red', 'X')
 
@@ -79,6 +76,8 @@ def run():
     pf.draw(C, color='blue')
     pf.zoomAll()
 
+
 if __name__ == '__draw__':
     run()
+
 # End

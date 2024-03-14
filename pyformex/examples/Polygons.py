@@ -33,30 +33,26 @@ Example of using the Polygons class.
   :topics: geometry, polygons
   :techniques: polygons
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-from pyformex.gui.guicore import *
-from pyformex.polygons import Polygons
 
 def run():
     pf.smoothwire()
     pf.clear()
     # Create a grid of 10x3 points
-    X = pf.Formex([0,0,0]).replic2(10,3).coords.reshape(-1,3)
+    X = pf.Formex([0, 0, 0]).replic2(10, 3).coords.reshape(-1, 3)
     pf.draw(X)
     pf.drawNumbers(X)
     # Create Polygons
-    PS = Polygons(X, [
+    PS = pf.Polygons(X, [
         [2, 3, 13, 12],
         [0, 1, 10],
         [10, 12, 22, 21],
         [1, 2, 12, 10],
-        ]).setProp('range')
+    ]).setProp('range')
     # and another one
-    PS1 = Polygons(X, [[4, 5, 6, 17, 26, 25, 24, 13]]).setProp(14)
+    PS1 = pf.Polygons(X, [[4, 5, 6, 17, 26, 25, 24, 13]]).setProp(14)
     # add it to the first
     PS += PS1
     # draw

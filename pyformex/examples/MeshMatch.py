@@ -42,29 +42,28 @@ common nodes are drawn.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
 
 
 def run():
     pf.transparent()
     pf.smoothwire()
     pf.clear()
-    from pyformex.mesh import Mesh
 
-    n=5
-    nx=4*n
-    ny=2*n
+    n = 5
+    nx = 4*n
+    ny = 2*n
 
     # construct a Quad4 Mesh
-    M = pf.Formex('4:0123').replic2(nx, ny).cselect(np.arange(4*nx, int(7.5*nx))).toMesh().setProp(1)
+    M = pf.Formex('4:0123').replic2(nx, ny).cselect(
+        np.arange(4*nx, int(7.5*nx))).toMesh().setProp(1)
     pf.draw(M)
     pf.drawNumbers(M.coords, color='red')
 
     # construct a Tri3 Mesh
-    M1 = pf.Formex('3:012').replic2(int(0.6*nx), int(0.45*ny), bias=1, taper=-2).toMesh().scale(2).trl(1, 1.).setProp(2)
+    M1 = pf.Formex('3:012').replic2(
+        int(0.6*nx), int(0.45*ny), bias=1, taper=-2).toMesh().scale(
+            2.).trl(1, 1.).setProp(2)
     pf.draw(M1)
     pf.zoomAll()
     pf.drawNumbers(M1.coords, color='yellow', trl=[0., -0.25, 0.])
@@ -89,6 +88,8 @@ def run():
     M1 = M.select(M1.connectedTo(n1))
     pf.draw([M, M1])
 
+
 if __name__ == '__draw__':
     run()
+
 # End

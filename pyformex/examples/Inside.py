@@ -36,7 +36,7 @@ This example shows how to find out if points are inside a closed surface.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I, _G
 _name = pf.Path(__file__).stem
 
 
@@ -48,7 +48,8 @@ def getData():
     dia = pf.Dialog(caption=_name, store=_name+'_data', items=[
         _G('Surface', [
             _I('surface', 'file', choices=['file', 'sphere']),
-            _I('filename', filename, text='Image file', itemtype='filename', filter='surface', mode='exist'),
+            _I('filename', filename, text='Image file', itemtype='filename',
+               filter='surface', mode='exist'),
             _I('grade', 8),
             _I('refine', 0),
         ]),
@@ -61,19 +62,16 @@ def getData():
         _I('method', choices=['gts', 'vtk']),
         _I('multi', True, text='Allow parallel processing'),
         _I('atol', 0.001),
-    ], enablers = [
+    ], enablers=[
         ('surface', 'file', 'filename', ),
         ('surface', 'sphere', 'grade', ),
         ('method', 'gts', 'multi', ),
     ])
     res = dia.getResults()
-    if res:
-        globals().update(res)
-
     return res
 
 
-def create():
+def create(surface, filename, grade, refine, points, npts, scale, trl):
     """Create a closed surface and a set of points."""
     nx, ny, nz = npts
 
@@ -89,7 +87,7 @@ def create():
     pf.draw(S, color='red')
 
     if not S.isClosedManifold():
-        warning("This is not a closed manifold surface. Try another.")
+        pf.warning("This is not a closed manifold surface. Try another.")
         return None, None
 
     # Create points
@@ -119,7 +117,7 @@ def testInside(S, P, method, atol, multi):
     P = pf.Coords(P).points()
 
     if method == 'vtk' and not pf.utils.Module.has('vtk'):
-        warning("You need to install python-vtk!")
+        pf.warning("You need to install python-vtk!")
         return
 
     with pf.Timing() as t:
@@ -134,15 +132,20 @@ def testInside(S, P, method, atol, multi):
 
 def run():
     pf.resetAll()
-    pf.clear()
     pf.smooth()
-
-    if getData():
-        S, P = create()
+    res = getData()
+    if res:
+        res.pop('Surface')
+        res.pop('Points')
+        method = res.pop('method')
+        multi = res.pop('multi')
+        atol = res.pop('atol')
+        S, P = create(**res)
         if S:
             testInside(S, P, method, atol, multi)
 
 
 if __name__ == '__draw__':
     run()
+
 # End

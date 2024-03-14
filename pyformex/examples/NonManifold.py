@@ -32,17 +32,13 @@ Mesh.
 .. metadata
   :level: normal
   :topics: mesh
-  :techniques: 
+  :techniques:
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
-
-
-from pyformex import simple
-
+x, y = 1, 1
 
 def hex_mesh():
     nx, ny, nz = 3, 2, 2
@@ -80,11 +76,14 @@ def quad_mesh_plus():
 
 def tri_mesh_plus():
     # If the point is already a part of the border, with triangles
-    F = pf.Formex([[[0., 0.], [-1., -0.1], [-0.1, -1.]], [[0., 0.], [1., 0.1], [0.1, 1.]], [[0., 0.], [-1., 0.1], [-0.1, 1.]], [[0., 0.], [1., -0.1], [0.1, -1.]]])
+    F = pf.Formex([[[0., 0.], [-1., -0.1], [-0.1, -1.]],
+                   [[0., 0.], [1., 0.1], [0.1, 1.]],
+                   [[0., 0.], [-1., 0.1], [-0.1, 1.]],
+                   [[0., 0.], [1., -0.1], [0.1, -1.]]])
     return pf.Mesh(F)
 
 def sphere_mesh():
-    F =simple.sphere(6)
+    F = pf.simple.sphere(6)
     F += F.trl([2., 0., 0.])
     return pf.Mesh(F).scale(x/2.).trl(1, -y)
 
@@ -126,15 +125,12 @@ def run():
         tri_mesh_plus,
         sphere_mesh,
         hex_mesh_huge,
-        ]
-
-    examplenames = [f.__name__ for f in examples]
+    ]
 
     pf.clear()
-
     res = pf.askItems([
-        _I('example', choices=examplenames),
-        ])
+        _I('example', choices=[f.__name__ for f in examples]),
+    ])
 
     if res:
         ex = res['example']

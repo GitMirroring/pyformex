@@ -35,14 +35,12 @@ This application was used to create some of the toolbar icons for pyFormex
   :topics: geometry
   :techniques: image, icon
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
+from pyformex.gui.image import saveIcon
+from pyformex.examples.Cube import cube_quad
 _name = pf.Path(__file__).stem
 
-from pyformex.gui.image import saveIcon
-from pyformex.simple import rectangle
-from pyformex.examples.Cube import cube_quad
 
 def icon_smooth():
     pf.view('iso')
@@ -54,7 +52,7 @@ def icon_smooth():
 
 def icon_wirenone():
     pf.view('front')
-    F = rectangle(2, 2)
+    F = pf.simple.rectangle(2, 2)
     pf.draw(F, color='red')
     pf.smooth()
     pf.zoomAll()
@@ -64,7 +62,7 @@ def icon_wirenone():
 
 def icon_wireborder():
     pf.view('front')
-    F = rectangle(2, 2)
+    F = pf.simple.rectangle(2, 2)
     pf.draw(F, color='red')
     B = F.toMesh().getBorderMesh()
     pf.draw(B, color='black', linewidth=2, ontop=True, opak=True, nolight=True)
@@ -77,7 +75,7 @@ def icon_wireborder():
 def icon_wirefeature():
     global B
     pf.view('front')
-    F = rectangle(2, 2)
+    F = pf.simple.rectangle(2, 2)
     pf.draw(F, color='red')
     B = F.toMesh().getBorderMesh(compact=False)
     B1 = pf.Mesh(B.coords, [[4, 5]], eltype=B.eltype)
@@ -91,7 +89,7 @@ def icon_wirefeature():
 
 def icon_wireall():
     pf.view('front')
-    F = rectangle(2, 2)
+    F = pf.simple.rectangle(2, 2)
     pf.draw(F, color='red', linewidth=2)
     pf.smoothwire()
     pf.zoomAll()
@@ -111,10 +109,12 @@ def icon_run():
     pf.view('front')
     F = pf.Formex('3:016045').trl([-0.3, 0., 0.])
     pf.draw(F)
+    return F
 
 
 def icon_rerun():
-    icon_run()
+    from pyformex.curve import Arc
+    F = icon_run()
     A = Arc(radius=1.5, angles=(45., 135.)).setProp(1)
     B = A.scale(0.8)
     MA = A.approx().toMesh()
@@ -148,12 +148,13 @@ def icon_script():
     okfonts = [f for f in FontForge.fonts if 'Sans' in f and 'Oblique' in f]
     res = pf.askItems([
         _I('fontname', None, choices=okfonts),
-        ])
+    ])
     if res:
         fontname = res['fontname']
         curve = FontForge.charCurve(fontname, 'S')
         curve = curve.scale(2.5/curve.sizes()[1]).centered()
-        FontForge.drawCurve(curve, color='red', fill=True, with_border=False, with_points=False)
+        FontForge.drawCurve(curve, color='red', fill=True,
+                            with_border=False, with_points=False)
         print(curve.bbox())
     pf.zoomAll()
 
@@ -163,32 +164,28 @@ def available_icons():
 
     The icon name is the second part of the 'icon_' function names.
     """
-    icons = [i[5:] for i in globals().keys() if i.startswith('icon_') and callable(globals()[i])]
+    icons = [i[5:] for i in globals().keys()
+             if i.startswith('icon_') and callable(globals()[i])]
     return sorted(icons)
 
 
 def run():
-
     pf.resetAll()
     pf.flat()
     pf.bgcolor('white')  # Make sure we have a one color background
 
-
     res = pf.askItems([
         _I('icon', 'wirefeature', text='Icon Name', choices=_avail_icons),
         _I('save', False, text='Save Icon'),
-        ])
+    ])
 
     if not res:
         return
 
     icon = res['icon']
     save = res['save']
-
     create = globals()['icon_'+icon]
     create()
-
-
     if save:
         saveIcon(icon)
 
@@ -198,4 +195,5 @@ _avail_icons = available_icons()
 
 if __name__ == '__draw__':
     run()
+
 # End

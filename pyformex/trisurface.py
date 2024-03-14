@@ -1381,7 +1381,6 @@ class TriSurface(Mesh):
         return at.length(edg[:, 1]-edg[:, 0])
 
 
-    @utils.with_warning('trisurface_edgeangles')
     def edgeAngles(self, return_mask=False):
         """Return the signed angles over all edges.
 

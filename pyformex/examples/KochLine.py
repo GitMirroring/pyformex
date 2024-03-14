@@ -44,12 +44,9 @@ The actual draw method is choosen randomly. Execute again to see another one.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex.plugins.lima import lima
 _name = pf.Path(__file__).stem
 
-
-
-from pyformex.plugins.lima import lima
 
 def run():
     pf.clear()
@@ -60,8 +57,8 @@ def run():
 
     # We use the lima module to create six generations of the Koch line
     F = [pf.Formex(lima("F", {"F": "F*F//F*F"}, i,
-                      {'F': 'fd();', '*': 'ro(60);', '/': 'ro(-60);'}), i)
-          for i in range(n)]
+                        {'F': 'fd();', '*': 'ro(60);', '/': 'ro(-60);'}), i)
+         for i in range(n)]
 
     # scale each Formex individually to obtain same length
     sc = [3**(-i) for i in range(n)]
@@ -84,6 +81,8 @@ def run():
 
     pf.zoomAll()
 
+
 if __name__ == '__draw__':
     run()
+
 # End

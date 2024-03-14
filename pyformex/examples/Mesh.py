@@ -67,8 +67,8 @@ Exercises
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
+
 
 def run():
     pf.clear()
@@ -153,6 +153,8 @@ def run():
     pf.drawNumbers(e)
     print("border elements inherit the properties")
 
+
 if __name__ == '__draw__':
     run()
+
 # End

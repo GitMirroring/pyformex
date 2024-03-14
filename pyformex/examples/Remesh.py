@@ -33,9 +33,7 @@ This example illustrates remeshing a TriSurface
   :topics: surface
   :techniques: remesh
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
@@ -64,6 +62,8 @@ def run():
         pf.view('xy')
         pf.draw(M)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

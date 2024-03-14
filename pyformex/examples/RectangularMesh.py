@@ -30,19 +30,13 @@
 This example illustrates the use of the mesh.rectangle function
 and the use of seeds in generating Meshes.
 
-
 .. metadata
   :level: beginner
   :topics: geometry, mesh
   :techniques: rectangular, seed, layout
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-from pyformex.mesh import rectangle
-from pyformex.gui.menus.Viewport import clearAll
 
 
 def run():
@@ -50,7 +44,7 @@ def run():
 
     This is executed on each run.
     """
-    clearAll()
+    pf.clearAll()
     pf.smoothwire()
     pf.fgcolor('red')
     pf.layout(6, 3)
@@ -61,38 +55,39 @@ def run():
     pf.viewport(0)
     pf.smoothwire()
     pf.fgcolor('red')
-    M = rectangle(1., 1., 6, 3)
+    M = pf.mesh.rectangle(1., 1., 6, 3)
     pf.draw(M)
 
     pf.viewport(1)
-    M = rectangle(1., 1., (6, 0.3), (6, 0.3))
+    M = pf.mesh.rectangle(1., 1., (6, 0.3), (6, 0.3))
     pf.draw(M)
 
     pf.viewport(2)
     pf.smoothwire()
     pf.fgcolor('red')
-    M = rectangle(1., 1., (6, 0.3), (6, -0.5))
+    M = pf.mesh.rectangle(1., 1., (6, 0.3), (6, -0.5))
     pf.draw(M)
 
     pf.viewport(3)
     pf.smoothwire()
     pf.fgcolor('red')
-    M = rectangle(1., 1., (6, 0.5, 0.5), (6, 1, 1))
+    M = pf.mesh.rectangle(1., 1., (6, 0.5, 0.5), (6, 1, 1))
     pf.draw(M)
 
     pf.viewport(4)
     pf.smoothwire()
     pf.fgcolor('red')
-    M = rectangle(1., 1., (6, -1, -1), (6, -1, -1))
+    M = pf.mesh.rectangle(1., 1., (6, -1, -1), (6, -1, -1))
     pf.draw(M)
 
     pf.viewport(5)
     pf.smoothwire()
     pf.fgcolor('red')
-    M = rectangle(2., 1., (6, -1, -1), (6, -1, -1))
+    M = pf.mesh.rectangle(2., 1., (6, -1, -1), (6, -1, -1))
     pf.draw(M)
 
 
 if __name__ == '__draw__':
     run()
+
 # End

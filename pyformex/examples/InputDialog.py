@@ -30,57 +30,83 @@ Example demonstrating the components of input dialogs.
 
 .. metadata
   :level: normal
-  :topics: 
+  :topics: dialog
   :techniques: dialog
 """
-import numpy as np
 import pyformex as pf
 from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-import pyformex.gui as pg
-_I = pf.gui._I
-_G = pf.gui._G
-_C = pf.gui._C
-_T = pf.gui._T
 
 # BV
 # not working correctly:
 # - tooltip on group/tab
 
 input_text = [
-    _I('label', text="Just a label without value", itemtype='label', tooltip="itemtype='label' without value."),
-     _I('labeltxt', text="", itemtype='label', tooltip="itemtype='label' and value in reStructuredText.", value="""..
+    _I('label', text="Just a label without value", itemtype='label',
+       tooltip="itemtype='label' without value."),
+    _I('labeltxt', text="", itemtype='label',
+       tooltip="itemtype='label' and value in reStructuredText.",
+       value="""..
 
 Header
 ------
 A label with a value. In this case some text written in reStructuredText.
 The label text is empty.
 """),
-    _I('info', 'A constant info field', text="itemtype 'info'", itemtype='info', tooltip="This is an informational field that can not be changed"),
-    _I('string', 'A string input field', text="itemtype str", itemtype='string', tooltip="This is a single line string input field"),
-    _I('text', 'A multiline text input field', text="itemtype 'text'", itemtype='text', tooltip="This is a multiline text input field"),
+    _I('info', 'A constant info field', text="itemtype 'info'", itemtype='info',
+       tooltip="This is an informational field that can not be changed"),
+    _I('string', 'A string input field', text="itemtype str", itemtype='string',
+       tooltip="This is a single line string input field"),
+    _I('text', 'A multiline text input field', text="itemtype 'text'",
+       itemtype='text',
+       tooltip="This is a multiline text input field"),
 ]
 
 input_select_1 = [
-    _I('bool', False, text="itemtype bool", stretch='ba', tooltip="This is a boolean field that can only get the values True or False, by checking or unchecking the box"),
-    _I('select', ['First', 'Third'], text="itemtype 'select'", itemtype='select', choices=['First', 'Second', 'Third', 'Fourth'], tooltip="This is a an input field allowing you to select one or more of a set of predefined values"),
-    _I('select_single', ['First', 'Third'], text="itemtype 'select' (single)", itemtype='select', choices=['First', 'Second', 'Third', 'Fourth'], single=True, tooltip="This is like 'list', but allowing only a single value to be selected"),
-    _I('select_check', ['First', 'Third'], text="itemtype 'select' (check)", itemtype='select', choices=['First', 'Second', 'Third', 'Fourth'], check=True, tooltip="This is a an input field allowing you to select one of a set of predefined values"),
+    _I('bool', False, text="itemtype bool", stretch='ba',
+       tooltip="This is a boolean field that can only get the values True "
+       "or False, by checking or unchecking the box"),
+    _I('select', ['First', 'Third'],
+       text="itemtype 'select'", itemtype='select',
+       choices=['First', 'Second', 'Third', 'Fourth'],
+       tooltip="This is a an input field allowing you to select one or more"
+       "of a set of predefined values"),
+    _I('select_single', ['First', 'Third'],
+       text="itemtype 'select' (single)", itemtype='select',
+       choices=['First', 'Second', 'Third', 'Fourth'], single=True,
+       tooltip=("This is like 'list', but allowing only a single value to "
+                "be selected")),
+    _I('select_check', ['First', 'Third'],
+       text="itemtype 'select' (check)", itemtype='select',
+       choices=['First', 'Second', 'Third', 'Fourth'], check=True,
+       tooltip="This is a an input field allowing you to select one of a "
+       "set of predefined values"),
 ]
 
 input_select_2 = [
-    _I('combo', 'Third', text="itemtype 'combo'", choices=['First', 'Second', 'Third', 'Fourth'], tooltip="This is a an input field allowing you to select one of a set of predefined values"),
-    _I('radio', 'Third', text="itemtype (h)radio", itemtype='radio', choices=['First', 'Second', 'Third', 'Fourth'], tooltip="Like 'select', this allows selecting one of a set of predefined values"),
-    _I('vradio', 'Third', text="itemtype (v)radio", itemtype='vradio', choices=['First', 'Second', 'Third', 'Fourth'], tooltip="Like 'radio', but items are placed vertically"),
-        _I('push','Third',text="itemtype (h)push",itemtype='push', choices=['First','Second','Third','Fourth'],tooltip="Yet another method to select one of a set of predefined values"),
-        _I('vpush','Third',text="itemtype (v)push",itemtype='vpush', choices=['First','Second','Third','Fourth'],tooltip="Like 'push', but items are placed vertically"),
+    _I('combo', 'Third', text="itemtype 'combo'",
+       choices=['First', 'Second', 'Third', 'Fourth'],
+       tooltip="This is a an input field allowing you to select one of "
+       "a set of predefined values"),
+    _I('radio', 'Third', text="itemtype (h)radio", itemtype='radio',
+       choices=['First', 'Second', 'Third', 'Fourth'],
+       tooltip="Like 'select', this allows selecting one of a set of "
+       "predefined values"),
+    _I('vradio', 'Third', text="itemtype (v)radio", itemtype='vradio',
+       choices=['First', 'Second', 'Third', 'Fourth'],
+       tooltip="Like 'radio', but items are placed vertically"),
+    _I('push', 'Third', text="itemtype (h)push", itemtype='push',
+       choices=['First', 'Second', 'Third', 'Fourth'],
+       tooltip="Yet another method to select one of a set of predefined values"),
+    _I('vpush', 'Third', text="itemtype (v)push", itemtype='vpush',
+       choices=['First', 'Second', 'Third', 'Fourth'],
+       tooltip="Like 'push', but items are placed vertically"),
 ]
 
 input_select = [
     _C('sel', input_select_1, maxwidth=600),
     _C('sel', input_select_2, maxwidth=600),
-    ]
+]
 
 input_numerical = [
     _I('integer', 37, text="any int", tooltip="An integer input field"),
@@ -96,37 +122,39 @@ input_numerical = [
        tooltip="A float input field with a slider to set the value."),
     _I('ivector', [640, 400], itemtype='ivector', text="an integer vector",
        tooltip="An integer vector input field"),
-    ]
+]
 
 input_special = [
     _I('file', __file__, itemtype='filename'),
-    _I('color', pf.color.pyformex_pink, itemtype='color', text="Color", tooltip="An inputfield allowing to select a color. The current color is pyFormex pink."),
+    _I('color', pf.color.pyformex_pink, itemtype='color', text="Color",
+       tooltip="An inputfield allowing to select a color. The current "
+       "color is pyFormex pink."),
     _I('font', '', itemtype='font'),
     _I('point', [0., 0., 0.], itemtype='point'),
     _C('column1', [
         _I('point1', [0., 0., 0.], itemtype='point'),
         _I('point2', [0., 0., 0.], itemtype='point'),
         _I('point3', [0., 0., 0.], itemtype='point'),
-       ], maxwidth=500),
+    ], maxwidth=500),
     _C('column2', [
         _I('point4', [0., 0., 0.], itemtype='point'),
         _I('point5', [0., 0., 0.], itemtype='point'),
-       ], maxwidth=500),
+    ], maxwidth=500),
     _I('final text', ''),
-    ]
+]
 
 input_tabgroup = [
     _I('enable1', False, text="Enable group 1",
-       tooltip = "Check the box to enable group 1"),
+       tooltip="Check the box to enable group 1"),
     _G('group1', input_text[1:4], text="Text input group",
        tooltip='This is the header of group 1'),
     _I('enable2', False, text="Enable group 2",
-       tooltip = "Check the box to enable group 2"),
+       tooltip="Check the box to enable group 2"),
     _G('group2', input_select_1[:3], text="Select input group",
        tooltip="This is the header of group 2"),
     _G('group3', input_special[:3], text="Special input group", check=True,
        tooltip="Group 3 has a checkbox to enable/disable the group"),
-    ]
+]
 
 input_data = [
     _T('Text', input_text, width=600),
@@ -134,12 +162,13 @@ input_data = [
     _T('Numerical', input_numerical, width=600),
     _T('Special', input_special, width=600),
     _T('tabgroup', input_tabgroup, text="Groups", width=600),
-    ]
+]
 
 input_enablers = [
-    ('tabgroup/enable1', True, 'tabgroup/group1'), # 'tabgroup/group2/sel/radio'),
+    ('tabgroup/enable1', True, 'tabgroup/group1'),
+    # 'tabgroup/group2/sel/radio'),
     ('tabgroup/enable2', True, 'tabgroup/group2', 'tabgroup/group1/string'),
-    ]
+]
 
 
 def show():
@@ -153,7 +182,7 @@ def close():
     if dialog:
         dialog.close()
         dialog = None
-    #print("# Release script.ock")
+    # print("# Release script.ock")
     pf.script.scriptRelease(__file__)
 
 
@@ -172,18 +201,18 @@ def run():
     global dialog
 
     # Create the modeless dialog widget
-    dialog = pf.Dialog(input_data, enablers=input_enablers, autoprefix=True,
-                    caption='Dialog',
-                    actions = [('Close', close), ('Show', show)],
-                    default='Show',
-                    scroll=True, size=(0.75, 0.85)
-    )
-
+    dialog = pf.Dialog(caption=_name, items=input_data,
+                       enablers=input_enablers, autoprefix=True,
+                       actions=[('Close', close), ('Show', show)],
+                       default='Show',
+                       scroll=True, size=(0.75, 0.85)
+                       )
     # Show the dialog and let the user have fun
     dialog.show(timeoutfunc=timeOut)
 
     # Block other scripts
     pf.script.scriptLock(__file__)
+
 
 if __name__ == '__draw__':
     run()

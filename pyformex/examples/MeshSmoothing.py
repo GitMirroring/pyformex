@@ -43,9 +43,8 @@ noise to be added, and the number of smoothing iterations
   :topics: geometry, mesh
   :techniques: dialog, smooth, noise, convert, extrude
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
 
@@ -84,7 +83,8 @@ def noiseSmooth(M, noise, **kargs):
 def run():
     pf.clear()
     res = pf.askItems(caption=_name, store=_name+'data', items=[
-        _I('eltype', text='Element type', itemtype='radio', choices=['quad4', 'tri3', 'hex8', 'tet4']),
+        _I('eltype', text='Element type', itemtype='radio',
+           choices=['quad4', 'tri3', 'hex8', 'tet4']),
         _I('n', 6, text='Grid size', itemtype='slider', min=2, max=24,
            tooltip='Number of elements in each direction'),
         _I('noise', 0.05, text='Noise', itemtype='fslider', min=0., max=1.,
@@ -103,4 +103,5 @@ def run():
 if __name__ == '__draw__':
     pf.view('front')
     run()
+
 # End

@@ -630,9 +630,6 @@ def printc(*args, color=None, sep=' ', end='\n'):
     pf.app.processEvents()
 
 
-# TODO: deprecate or remove? For compatibility
-printMessage = printc
-
 def delay(s=None):
     """Get/Set the draw delay time.
 
@@ -1445,7 +1442,7 @@ def drawable(objects):
 # mode=None,linewidth=None,linestipple=None,
 # marksize=None,nolight=False,ontop=False,
 
-def draw(F, clear=None, **kargs):    # noqa: C901
+def draw(F, **kargs):    # noqa: C901
     """Draw geometrical object(s) with specified drawing options and settings.
 
     This is the generic drawing function in pyFormex.
@@ -1465,6 +1462,8 @@ def draw(F, clear=None, **kargs):    # noqa: C901
     :attr:`canvas.Canvas.settings`, and can be overridden per object by
     the object's attrib() settings. These options are listed below under
     Notes.
+
+    The undraw option is special and has no default setting other than None.
 
     Parameters
     ----------
@@ -1541,6 +1540,11 @@ def draw(F, clear=None, **kargs):    # noqa: C901
         children of the main return value.
         The default is to return a single Actor if F is a single drawable
         object, or a list of Actors if F is a list.
+    undraw: Actor(s), optional
+        An Actor or a list of Actors that need to be undrawn after this draw
+        operation has finished. This is most commonly used to allow smoooth
+        changes in the rendering, by first drawing the new situation and then
+        remove the old one.
     kargs: keyword parameters
         The remaining keyword parameters are the default rendering
         attributes to be used for all the objects in ``F``.
@@ -1646,7 +1650,9 @@ def draw(F, clear=None, **kargs):    # noqa: C901
     """
     _camera = None
 
-    if clear is not None:
+    undraw_ = kargs.pop('undraw', None)
+    clear_ = kargs.pop('clear', None)
+    if clear_ is not None:
         kargs['clear_'] = clear
 
     draw_options = ['view', 'bbox', 'clear_', 'shrink', 'shrink_factor',
@@ -1770,6 +1776,10 @@ def draw(F, clear=None, **kargs):    # noqa: C901
         # Make sure next drawing operation is retarded
         if opts.wait:
             pf.GUI.drawlock.lock()
+
+    # Undraw some Actors if provided
+    if undraw_:
+        undraw(undraw_)
 
     # Return the created Actor(s)
     return actors

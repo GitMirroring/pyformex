@@ -80,7 +80,7 @@ from .elements import Elems
 from .field import Field
 from .fileread import readGeometry
 from .filetools import (File, TempFile, TempDir, NameSequence, autoName,
-                        getDocString, metadoc)
+                        getDocString, metadoc, hsorted)
 from .filewrite import  writeGeometry
 from .formex import Formex, connect
 from .geomfile import GeometryFile
@@ -97,9 +97,10 @@ from .software import Module, External, formatDict
 from .script import chdir, mkdir, breakpt, exit
 from .timing import Timing
 from .trisurface import TriSurface, mergedSurface, fillBorder
-from .utils import command
+from .utils import command, Namespace
 from .varray import Varray
 
 from .plugins.nurbs import NurbsCurve, globalInterpolationCurve, NurbsSurface
+
 
 # End

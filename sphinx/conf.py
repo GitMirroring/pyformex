@@ -45,6 +45,8 @@
 
 import os
 import sys
+import re
+
 sys.path.insert(0, os.path.abspath('../pyformex'))
 sys.path.insert(0, os.path.abspath('..'))
 sys.path.append(os.path.abspath('exts'))
@@ -255,44 +257,6 @@ latex_logo = 'images/pyformex_logo_with_dome.png'
 #latex_domain_indices = True
 
 
-def list_toctree(app, doctree, docname):
-    """Change the numbering of the  multiple toctrees in a document"""
-    if docname == "refman":
-        #print(app.env.toc_num_entries)
-        #print(app.env.toc_secnumbers)
-        numberedfrom = 0
-        for node in doctree.traverse():
-            #print node.tagname
-            if node.tagname == 'title':
-                pass
-                #print(node)
-            if node.tagname == 'toctree':
-                att = node.attributes
-                #print(att.keys())
-                if att.get('numberedfrom',0) < 0:
-                    att['numberedfrom'] = numberedfrom
-                nentries = len(att['entries'])
-                #print(numberedfrom,nentries)
-                numberedfrom += nentries
-                #print(att)
-
-
-def setup(app):
-    from sphinx.ext.autodoc import cut_lines
-    app.connect("doctree-resolved", list_toctree)
-    app.connect('autodoc-process-docstring', cut_lines(2, what=['module']))
-##     app.connect('autodoc-skip-member', autodoc_skip_member1)
-
-
-## def autodoc_skip_member1(app,what,name,obj,skip,options):
-##     #from sphinx.ext.autodoc import autodoc_skip_member
-##     print obj
-##     print skip
-##     if obj.__doc__ is not None:
-##         skip |= obj.__doc__[0] == '_'
-##     return skip
-
-
 # -- Options for manual page output --------------------------------------------
 
 # One entry per manual page. List of tuples
@@ -301,5 +265,52 @@ man_pages = [
     ('index', 'sometext', u'sometext Documentation',
      [u'we'], 1)
 ]
+
+
+def list_toctree(app, doctree, docname):
+    """Change the numbering of the multiple toctrees in a document"""
+    if docname == "refman":
+        # print(app.env.toc_num_entries)
+        # print(app.env.toc_secnumbers)
+        numberedfrom = 0
+        for node in doctree.traverse():
+            # print node.tagname
+            if node.tagname == 'title':
+                pass
+                # print(node)
+            if node.tagname == 'toctree':
+                att = node.attributes
+                # print(att.keys())
+                if att.get('numberedfrom',0) < 0:
+                    att['numberedfrom'] = numberedfrom
+                nentries = len(att['entries'])
+                # print(numberedfrom,nentries)
+                numberedfrom += nentries
+                # print(att)
+
+noqa_regex = re.compile('^(.*)\s\s#\snoqa.*$')
+
+def trim_noqa(app, what_, name, obj, options):
+    """Disregard # noqa markers in docstrings"""
+    for i, line in enumerate(lines):
+        if noqa_regex.match(line):
+            new_line = noqa_regex.sub(r'\1', line)
+            lines[i] = new_line
+
+# def autodoc_skip_member1(app,what,name,obj,skip,options):
+#     #from sphinx.ext.autodoc import autodoc_skip_member
+#     print obj
+#     print skip
+#     if obj.__doc__ is not None:
+#         skip |= obj.__doc__[0] == '_'
+#     return skip
+
+def setup(app):
+    from sphinx.ext.autodoc import cut_lines
+    app.connect("doctree-resolved", list_toctree)
+    app.connect('autodoc-process-docstring', cut_lines(2, what=['module']))
+    app.connect('autodoc-process-docstring', trim_noqa)
+    # app.connect('autodoc-skip-member', autodoc_skip_member1)
+    return app
 
 # End

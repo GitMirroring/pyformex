@@ -35,11 +35,7 @@ Count the pixels from a snapshot of the pyFormex canvas
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-from pyformex.simple import cylinder
-from pyformex.plugins.imagearray import image2array
 
 def run():
 
@@ -50,10 +46,10 @@ def run():
     pf.view('-zy')
 
     pf.delay(2)
-    F = cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered().toSurface()
-    F = F.close(method='planar').fuse().compact().fixNormals('internal')
+    F = pf.simple.cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered(
+    ).toSurface().close(method='planar').fuse().compact().fixNormals('internal')
     pf.draw(F, color='red')
-    #create the geometry
+    # create the geometry
     G = F.rotate(57., 0).rotate(12., 1).trl([1., 0., 2.])
     pf.draw(G, color='green')
     I = F.boolean(G, '-')
@@ -62,12 +58,13 @@ def run():
     pf.clear()
     pf.draw(I)
 
-    #set the camera focus to the center of the cut and the eye set in the z direction with distance D
+    # set the camera focus to the center of the cut and the eye set
+    # in the z direction with distance D
     focus = I.selectProp(2).compact().center()
     D = 4
     dir = np.array([1, 0, 0, ])
     pf.canvas.camera.lookAt(focus=focus, eye=focus+dir*D)
-    #ensure that the object is between the camera clipping planes
+    # ensure that the object is between the camera clipping planes
     pf.canvas.camera.setClip(D*1e-5, D*10000)
     pf.wait()
     pf.canvas.update()
@@ -80,10 +77,13 @@ def run():
     pal = img.reshape(-1, 3)[uniq]
     cnt = np.bincount(ind)
     for col, npx in zip(pal, cnt):
-        print ('The image has color RGB %s in %d pixels (%2.0f%%)' % (col, npx, 100*npx/npixels))
+        print(f"The image has color RGB {col} in {npx} pixels "
+              f"({100*npx/npixels:2.0f}%)")
     pf.delay(0)
+    pf.perspective(True)
 
 
 if __name__ == '__draw__':
     run()
-    pf.perspective(True)
+
+# End

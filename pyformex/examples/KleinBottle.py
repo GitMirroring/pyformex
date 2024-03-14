@@ -33,7 +33,6 @@ The surface is self intersecting.
 The geometry is created by computing the position of the nodes from
 mathematical formulas.
 
-
 .. metadata
   :name: KleinBottle
   :level: beginner
@@ -42,13 +41,13 @@ mathematical formulas.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
+from pyformex.elements import Quad4
 _name = pf.Path(__file__).stem
 
-from pyformex.elements import Quad4
 
 # TODO: we should add a fuse parameter and make fuse=True the default
-def KleinBottle(nu=128, nv=64, ru=(0.,1.), rv=(0.,1.)):
+def KleinBottle(nu=128, nv=64, ru=(0., 1.), rv=(0., 1.)):
     """A Quad4 Mesh representing a Klein bottle.
 
     A Klein bottle is a borderless non-orientable surface. In 3D the
@@ -95,33 +94,36 @@ def KleinBottle(nu=128, nv=64, ru=(0.,1.), rv=(0.,1.)):
     u = np.linspace(ru[0]*np.pi, ru[1]*np.pi, nu+1)
     v = np.linspace(rv[0]*2*np.pi, rv[1]*2*np.pi, nv+1)
 
-    x = np.sum(
-        [np.outer(a * np.cos(u) ** i * np.sin(u) ** j, np.cos(v) ** k
-        ) for a, i, j, k in zip(
-            [2 / 5, 2 / 3, -4, 12, -8],
+    x = np.sum([
+        np.outer(a * np.cos(u) ** i * np.sin(u) ** j, np.cos(v) ** k)
+        for a, i, j, k in
+        zip([2 / 5, 2 / 3, -4, 12, -8],
             [1, 2, 1, 5, 7],
             [0, 1, 1, 1, 1],
-            [1, 1, 0, 0, 0])], axis=0)
+            [1, 1, 0, 0, 0])
+    ], axis=0)
 
-    y = np.sum(
-        [np.outer(a * np.cos(u) ** i * np.sin(u) ** j, np.cos(v) ** k
-        ) for a, i, j, k in zip(
-            [-4, 1 / 5, -1 / 5, 1 / 3, -1 / 3, -16 / 5, 16 / 5, -16 / 3, 16 / 3],
+    y = np.sum([
+        np.outer(a * np.cos(u) ** i * np.sin(u) ** j, np.cos(v) ** k)
+        for a, i, j, k in
+        zip([-4, 1/5, -1/5, 1/3, -1/3, -16/5, 16/5, -16/3, 16/3],
             [0, 0, 2, 1, 3, 4, 6, 5, 7],
             [2, 1, 1, 2, 2, 1, 1, 2, 2],
-            [0, 1, 1, 1, 1, 1, 1, 1, 1])], axis=0)
+            [0, 1, 1, 1, 1, 1, 1, 1, 1])
+    ], axis=0)
 
-    z = np.sum(
-        [np.outer(a * np.cos(u) ** i * np.sin(u) ** j, np.sin(v) ** k
-        ) for a, i, j, k in zip(
-            [2 / 5, 2 / 3],
+    z = np.sum([
+        np.outer(a * np.cos(u) ** i * np.sin(u) ** j, np.sin(v) ** k)
+        for a, i, j, k in
+        zip([2 / 5, 2 / 3],
             [0, 1],
             [0, 1],
-            [1, 1])], axis=0)
+            [1, 1])
+    ], axis=0)
 
-    xyz = np.stack([x, y, z], axis=-1).reshape(-1,3)
-    elems = Quad4.els(nv,nu)
-    return pf.Mesh(xyz,elems)
+    xyz = np.stack([x, y, z], axis=-1).reshape(-1, 3)
+    elems = Quad4.els(nv, nu)
+    return pf.Mesh(xyz, elems)
 
 
 def run():
@@ -142,11 +144,11 @@ def run():
 
     if res:
         M = KleinBottle(
-            nu = res['nu'], nv=res['nv'],
-            rv = (0.0, 1.0) if res['bottle'].startswith('full') else (0.5, 1.0),
+            nu=res['nu'], nv=res['nv'],
+            rv=(0.0, 1.0) if res['bottle'].startswith('full') else (0.5, 1.0),
         )
         pf.draw(M, color=res['color'], bkcolor=res['bkcolor'])
-        pf.PF.update({_name:M})
+        pf.PF[_name] = M
 
 
 if __name__ == '__draw__':

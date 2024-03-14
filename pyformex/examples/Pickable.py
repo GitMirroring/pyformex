@@ -34,12 +34,9 @@ and the pickable attribute of Actors.
   :topics: pick
   :techniques: pickable
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from .WebGL import createGeometry
 _name = pf.Path(__file__).stem
-
-from pyformex.examples.WebGL import createGeometry
 
 
 def simulate_pick(rect=None):
@@ -68,14 +65,17 @@ def run():
     # pick elements
     if pf.GUI.runallmode:
         # Start an autopick function
-        t = pf.Timer(2, simulate_pick)
-    pf.pick('element', prompt="Pick elements and notice that the cone is not pickable")
+        _ = pf.Timer(2, simulate_pick)
+    pf.pick('element',
+            prompt="Pick elements and notice that the cone is not pickable")
 
     # force pick from sphere and cone!
     if pf.GUI.runallmode:
         # Start an autopick function
-        t = pf.Timer(2, simulate_pick)
-    pf.pick('element', pickable=actors[:2], prompt="Pick elements and notice that this time the sphere and the cone are the only pickables")
+        _ = pf.Timer(2, simulate_pick)
+    pf.pick('element', pickable=actors[:2],
+            prompt="Pick elements and notice that this time the sphere "
+            "and the cone are the only pickables")
 
 
 if __name__ == '__draw__':

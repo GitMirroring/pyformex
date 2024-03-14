@@ -60,12 +60,8 @@ This process is illustrated in this example.
   :topics: geometry
   :techniques: viewport, color, symmetry
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
 
 
 def run():
@@ -79,12 +75,12 @@ def run():
         pf.viewport(i)
         pf.flat()
         pf.clear()
-        #vp(i)
         pf.draw(F)
-        pf.drawText("F%s"%i, (10, 20), size=18)
+        pf.drawText(f"F{i}", (10, 20), size=18)
         pf.canvas.update()
 
 
 if __name__ == '__draw__':
     run()
+
 # End

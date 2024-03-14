@@ -506,7 +506,6 @@ def zipExtract(filename, members=None):
     zfil.extractall(members=members)
 
 
-
 def hsorted(l):
     """Sort a list of strings in human order.
 

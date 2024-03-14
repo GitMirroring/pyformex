@@ -36,18 +36,15 @@ plugin.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
-
-_I = pf._I
-from pyformex.plugins import nurbs
 AN = pf.autoName('Nurbscurve')
 
 
 def drawThePoints(N, n, color=None):
     umin = N.knots[N.degree]
     umax = N.knots[-N.degree-1]
-    #print "Umin = %s, Umax = %s" % (umin,umax)
+    # print "Umin = %s, Umax = %s" % (umin,umax)
     u = umin + np.arange(n+1) * (umax-umin) / float(n)
     P = N.pointsAt(u)
     pf.draw(P, color=color, marksize=5)
@@ -57,16 +54,16 @@ def drawThePoints(N, n, color=None):
     if XD.shape[-1] == 4:
         XD = XD.toCoords()
     x, d1, d2, d3 = XD[:4]
-    e1, e2, e3, k, t = frenet(d1, d2, d3)
-    #print t
+    e1, e2, e3, k, t = pf.nurbs.frenet(d1, d2, d3)
+    # print t
 
-    #k = 1./k
-    #k[np.isnan(k)] = 0.
+    # k = 1./k
+    # k[np.isnan(k)] = 0.
     k /= k[np.isnan(k) == 0].max()
     tmax = t[np.isnan(t) == 0].max()
     if tmax > 0:
         t /= tmax
-    #print t
+    # print t
     s = 0.3
     x1 = x+s*e1
     x2 = x+s*e2
@@ -74,26 +71,30 @@ def drawThePoints(N, n, color=None):
     x2k = x+k.reshape(-1, 1)*e2  # draw curvature along normal
     x3t = x+t.reshape(-1, 1)*e3
     pf.draw(x, marksize=10, color='yellow')
-    pf.draw(connect([Formex(x), pf.Formex(x1)]), color='yellow', linewidth=3)
-    pf.draw(connect([Formex(x), pf.Formex(x2)]), color='cyan', linewidth=2)
-    pf.draw(connect([Formex(x), pf.Formex(x2k)]), color='blue', linewidth=5)
-    pf.draw(connect([Formex(x), pf.Formex(x3)]), color='magenta', linewidth=2)
-    pf.draw(connect([Formex(x), pf.Formex(x3t)]), color='red', linewidth=5)
+    Fx = pf.Formex(x)
+    pf.draw(pf.connect([Fx, pf.Formex(x1)]), color='yellow', linewidth=3)
+    pf.draw(pf.connect([Fx, pf.Formex(x2)]), color='cyan', linewidth=2)
+    pf.draw(pf.connect([Fx, pf.Formex(x2k)]), color='blue', linewidth=5)
+    pf.draw(pf.connect([Fx, pf.Formex(x3)]), color='magenta', linewidth=2)
+    pf.draw(pf.connect([Fx, pf.Formex(x3t)]), color='red', linewidth=5)
 
 
 def drawCurvature(N, ncur):
     """Compute and draw the curvature of Nurbs N at ncur points"""
     umin, umax = N.urange()    # Nurbs parameter range
-    u = nurbs.uniformParamValues(ncur, umin, umax)   # parameter space for curvature
+    # parameter space for curvature
+    u = pf.nurbs.uniformParamValues(ncur, umin, umax)
     k = N.curvature(u)        # curvature
-    #print(k)
+    # print(k)
     # Draw as field
     mline = pf.PolyLine(N.pointsAt(u)).toMesh()
     mline.addField('node', k, 'curv')
     pf.drawField(mline.getField('curv'), linewidth=10)
 
 
-def drawNurbs(points, pointtype, degree, strategy, closed, blended, weighted=False, Clear=False, showpoints=False, npoints=10, showcurv=False, ncurv=100):
+def drawNurbs(points, pointtype, degree, strategy, closed, blended,
+              weighted=False, Clear=False, showpoints=False, npoints=10,
+              showcurv=False, ncurv=100):
     if Clear:
         pf.clear()
 
@@ -103,7 +104,7 @@ def drawNurbs(points, pointtype, degree, strategy, closed, blended, weighted=Fal
     pf.drawNumbers(F, prefix='P', trl=[0.02, 0.02, 0.])
     if closed:
         # remove last point if it coincides with first
-        x, e = Coords.concatenate([X[0], X[-1]]).fuse()
+        x, _e = pf.Coords.concatenate([X[0], X[-1]]).fuse()
         if x.shape[0] == 1:
             X = X[:-1]
         blended=True
@@ -114,12 +115,13 @@ def drawNurbs(points, pointtype, degree, strategy, closed, blended, weighted=Fal
     if weighted:
         wts = np.array([1.]*len(X))
         wts[1::2] = 0.5
-        #print wts,wts.shape
+        # print wts,wts.shape
     else:
-        wts=None
+        wts = None
     if pointtype == 'Control':
         try:
-            N = pf.NurbsCurve(X, wts=wts, degree=degree, closed=closed, blended=blended)
+            N = pf.NurbsCurve(X, wts=wts, degree=degree, closed=closed,
+                              blended=blended)
         except Exception as e:
             pf.error(str(e))
             return
@@ -186,7 +188,7 @@ predefined = [
     '214412',
     '151783',
     'ABCDABCD',
-    ]
+]
 
 data_items = [
     _I('points', text='Point set', choices=predefined),
@@ -201,17 +203,17 @@ data_items = [
     _I('showcurv', False, text='Show curvature'),
     _I('ncurv', 100, text='Number of curvature points'),
     _I('Clear', True),
-    ]
+]
 input_enablers = [
     ('pointtype', 'OnCurve', 'strategy'),
     ('pointtype', 'Control', 'closed'),
     ('pointtype', 'Control', 'blended'),
     ('pointtype', 'Control', 'weighted'),
     ('closed', False, 'blended'),
-#    ('blended',True,'closed'),
+    # ('blended',True,'closed'),
     ('showpoints', True, 'npoints'),
     ('showcurv', True, 'ncurv'),
-    ]
+]
 
 
 def run():
@@ -223,12 +225,9 @@ def run():
 
     ## Closing this dialog should release the script.ock
     dialog = pf.Dialog(
-        data_items,
-        enablers = input_enablers,
-        caption = 'Nurbs parameters',
-        actions = [('Close', close), ('Clear', pf.clear), ('Show All', showAll), ('Show', show)],
-        default = 'Show',
-        )
+        caption='Nurbs parameters', items=data_items, enablers=input_enablers,
+        actions=[('Close', close), ('Clear', pf.clear), ('Show All', showAll),
+                 ('Show', show)], default='Show')
 
     if '_Nurbs_data_' in pf.PF:
         dialog.updateData(pf.PF['_Nurbs_data_'])
@@ -241,4 +240,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End

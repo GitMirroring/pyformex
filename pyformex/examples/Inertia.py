@@ -26,18 +26,13 @@
 ##
 """Inertia
 
-
 .. metadata
   :level: beginner
   :topics: geometry
   :techniques: color, axes
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
 
 
 def unitAxes():
@@ -89,4 +84,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End
