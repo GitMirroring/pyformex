@@ -38,15 +38,13 @@ import numpy as np
 import pyformex as pf
 from pyformex import _I
 from pyformex.plugins import isosurface as sf
-from pyformex.plugins import imagearray as ia
 from pyformex.plugins.dicomstack import dicom2numpy
 _name = pf.Path(__file__).stem
 
 
-
 def loadImage(file, grey=True):
     """Load a grey image into a numpy array"""
-    im = ia.image2array(file)
+    im = pf.image2array(file)
     return im
 
 

@@ -41,8 +41,7 @@ from pyformex import _I
 _name = pf.Path(__file__).stem
 
 # from pyformex import elements
-# from pyformex.gui.widgets import ImageView
-#from pyformex.plugins.imagearray import *
+from pyformex.gui.widgets import ImageView
 
 def loadImage(fn):
     global image, scaled_image
@@ -58,8 +57,7 @@ def makeGrid(nx, ny, eltype):
 
     The grid is scaled to unit size and centered.
     """
-    elem = getattr(elements, eltype)
-    return elem.toFormex().replicm((nx, ny)).resized(1.).centered()
+    return eltype.toFormex().replicm((nx, ny)).resized(1.).centered()
 
 
 def drawImage(grid, base, patch):
@@ -116,20 +114,20 @@ def run():
     F = pf.Formex('4:0123').replicm((nx, ny)).centered()
     if image is None:
         print("Loading image")
-        image = loadImage(filename)
-        wpic, hpic = image.width(), image.height()
-        print("Image size is %sx%s" % (wpic, hpic))
+        image = pf.Image.open(filename)
+        wpic, hpic = image.size
+        print(f"Image size is {wpic}x{hpic}")
 
     if image is None:
         return
 
     # Create the colors
-    color, colortable = qimage2glcolor(image.scaled(nx, ny))
+    color = pf.image2array(image, size=(nx, ny), gl=True)
     # Reorder by patch
     pcolor = color.reshape((py, ky, px, kx, 3)).swapaxes(1, 2).reshape(-1, kx*ky, 3)
     print("Shape of the colors array: %s" % str(pcolor.shape))
 
-    mH = makeGrid(px, py, 'Quad8')
+    mH = makeGrid(px, py, pf.elements.Quad8)
 
     try:
         ratioYX = float(hpic)/wpic
@@ -145,8 +143,8 @@ def run():
     print("Create %s x %s patches" % (px, py))
 
     # Create the transforms
-    base = makeGrid(1, 1, 'Quad8').coords[0]
-    patch = makeGrid(kx, ky, 'Quad4').toMesh()
+    base = makeGrid(1, 1, pf.elements.Quad8).coords[0]
+    patch = makeGrid(kx, ky, pf.elements.Quad4).toMesh()
     d0 = drawImage(mH0, base, patch)
 
     # Direction of projection

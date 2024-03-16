@@ -45,15 +45,12 @@ import numpy as np
 import pyformex as pf
 from pyformex import _I
 from pyformex.color import lightness, luminance
-from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
 _name = pf.Path(__file__).stem
 
 
 channels = ['red', 'green', 'blue',
             'lightness', 'gb', 'rb', 'rg']
 ncol = 4
-
-
 
 def run():
     pf.resetAll()
@@ -63,7 +60,7 @@ def run():
     filename = pf.cfg['datadir'] / 'butterfly.png'
     # Give user a change to change it
     viewer = pf.widgets.ImageView(filename, maxheight=200)
-    res = pf.askItems([
+    res = pf.askItems(store=_name+'_data', items=[
         _I('filename', filename, text='Image file', itemtype='filename',
            filter='img', mode='exist', preview=viewer),
         viewer,
@@ -72,14 +69,10 @@ def run():
         return
 
     filename = res['filename']
-    # This is picked from pyformex.opengl.draw.drawImage3D
-    image = resizeImage(filename, 0, 0)
-    nx, ny = image.width(), image.height()
-    color, colortable = qimage2glcolor(image)
-    print(f"Image size: {nx}x{ny} {'Indexed' if colortable else ''}")
-    # color = color.reshape(ny, nx, 3) # pixels move fastest in x-direction!
+    color = pf.image2array(filename, gl=True)
+    print(f"{color.shape=}")
+    ny, nx = color.shape[:2]   # pixels move fastest in x-direction!
     color = color.reshape(-1, 3)
-    print(color.dtype, color.shape)
     F = pf.Formex('1:0').replicm((nx, ny))
     FA = pf.draw(F, color=color, nolight=True)
 

@@ -2187,6 +2187,64 @@ def drawPrincipal(F, weight=None, **kargs):
     return drawAxes(F.principalCS(weight), **kargs)
 
 
+def drawImage(image, size=(0, 0), pos=(-1, -1), color='white', ontop=False):
+    """Draws an image as a viewport decoration.
+
+    Parameters
+    ----------
+    image:  :term:`path_like` | PIL.Image.Image
+        The name of a file containing an image, or an image already loaded
+        with PIL.Image.open. See also :func:`loadImage`.
+    size: tuple of int
+        A tuple (width, height) (in pixels) of the displayed image.
+        If the supplied image has a different size, it will be rescaled.
+        One of both may be <= 0 and will then  be computed from the other
+        keeping the image's aspect ratio. If both are, the original size
+        is retained.
+    pos: tuple of int
+        The position in pixels of the lower left corner of the image.
+        If negative, the image will be centered on the current viewport.
+    color: color_like
+        The color to mix in (AND) with the image. The default (white)
+        will make all pixels appear as in the image.
+    ontop: bool
+        Determines whether the image will appear as a background
+        (default) or at the front of the 3D scene (as on the camera glass).
+
+    Returns
+    -------
+    Decoration
+        The drawn Actor.
+
+    Notes
+    -----
+    Note that the Decoration has a fixed size (and position) on the canvas
+    and will not scale when the viewport size is changed.
+    The :func:`bgcolor` function can be used to draw an image that completely
+    fills the background.
+    """
+    from pyformex.plugins.imagearray import image2array
+    from pyformex.opengl.decors import Rectangle
+    # Create the colors
+    if isinstance(image, np.ndarray):
+        # undocumented feature: allow direct draw of an array
+        if image.dtype != np.uint8 or image.ndim != 3 or image.shape[-1] != 4:
+            raise ValueError(
+                "Expected an uint8 array with shape (height, width, 4")
+    else:
+        image = image2array(image, size=size, mode='RGBA')
+    h, w = image.shape[:2]
+    # color = color.reshape(-1,3)
+    x, y = pos
+    if x < 0:
+        x = (pf.canvas.width() - w) // 2
+    if y < 0:
+        y = (pf.canvas.height() - h) // 2
+    R = Rectangle(x, y, x+w, y+h, color=color, texture=image, ontop=ontop)
+    decorate(R)
+    return R
+
+
 # TODO: this should draw on a rectangular Mesh
 def drawImage3D(image, nx=0, ny=0, pixel='dot'):
     """Draw an image as a colored Formex
@@ -2198,14 +2256,14 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
 
     Parameters
     ----------
-    image:
-        QImage or any data that can be converted to a QImage,
-        e.g. the name of a raster image file.
+    image:  :term:`path_like` | PIL.Image.Image
+        The name of a file containing an image, or an image already loaded
+        with PIL.Image.open
     nx, ny: int, int
-        Width and height the displayed image.
+        Width and height of the displayed image.
         If the provided image has a different size, it will be rescaled.
-        Values <= 0 will be replaced with the corresponding actual size of
-        the image.
+        One of both values may be <= 0 and it will be set automatically
+        from the othe keeping the aspect ratio of the image
     pixel: the Formex representing a single pixel. It should be either
         a single element Formex, or one of the strings 'dot' or 'quad'. If 'dot'
         a single point will be used, if 'quad' a unit square. The difference
@@ -2217,23 +2275,19 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
 
     See also :func:`drawImage`.
     """
-    from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
+    from pyformex.plugins.imagearray import image2array
 
     with busyCursor():
         # Create the colors
-        # print("TYPE", type(image))
         if isinstance(image, np.ndarray):
             # undocumented feature: allow direct draw of 2d array
             color = image
             if color.dtype.kind == 'i':
                 color = color / 255
-            nx, ny = color.shape[:2]
-            colortable = None
-            # print(color)
         else:
-            image = resizeImage(image, nx, ny)
-            nx, ny = image.width(), image.height()
-            color, colortable = qimage2glcolor(image, order='RGBA')
+            color = image2array(image, size=(nx, ny), gl=True)
+        colortable = None
+        ny, nx = color.shape[:2]
 
         # Create a 2D grid of nx*ny elements
         # !! THIS CAN PROBABLY BE DONE FASTER
@@ -2244,7 +2298,7 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
         else:
             F = pf.Formex('1:0')
         F = F.replicm((nx, ny)).centered()
-        F.attrib(color=color, colormap=colortable, nolight=True,
+        F.attrib(color=color.reshape(-1,3), colormap=colortable, nolight=True,
                  imageshape=(nx, ny))
         # Draw the grid using the image colors
         FA = draw(F)
@@ -2255,46 +2309,6 @@ def drawFreeEdges(M, color='black'):
     """Draw the feature edges of a Mesh"""
     B = M.getFreeEdgesMesh()
     return draw(B, color=color, nolight=True)
-
-
-def drawImage(image, w=0, h=0, x=-1, y=-1, color='white', ontop=False):
-    """Draws an image as a viewport decoration.
-
-    Parameters:
-
-    - `image`: a QImage or any data that can be converted to a QImage,
-      e.g. the name of a raster image file. See also the :func:`loadImage`
-      function.
-    - `w`,`h`: width and height (in pixels) of the displayed image.
-      If the supplied image has a different size, it will be rescaled.
-      A value <= 0 will be replaced with the corresponding actual size of
-      the image.
-    - `x`,`y`: position of the lower left corner of the image. If negative,
-      the image will be centered on the current viewport.
-    - `color`: the color to mix in (AND) with the image. The default (white)
-      will make all pixels appear as in the image.
-    - `ontop`: determines whether the image will appear as a background
-      (default) or at the front of the 3D scene (as on the camera glass).
-
-    Returns the Decoration drawn.
-
-    Note that the Decoration has a fixed size (and position) on the canvas
-    and will not scale when the viewport size is changed.
-    The :func:`bgcolor` function can be used to draw an image that completely
-    fills the background.
-    """
-    from pyformex.plugins.imagearray import qimage2numpy
-    from pyformex.opengl.decors import Rectangle
-
-    image = qimage2numpy(image, resize=(w, h), indexed=False)
-    w, h = image.shape[:2]
-    if x < 0:
-        x = (pf.canvas.width() - w) // 2
-    if y < 0:
-        y = (pf.canvas.height() - h) // 2
-    R = Rectangle(x, y, x+w, y+h, color=color, texture=image, ontop=ontop)
-    decorate(R)
-    return R
 
 
 def drawField(fld, comp=0, scale='RAINBOW', symmetric_scale=False,

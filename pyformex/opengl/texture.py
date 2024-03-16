@@ -61,6 +61,7 @@ class Texture():
             image = image2array(image, 'RGBA')
         else:
             image = np.asarray(image)
+            assert(image.ndim == 3 and image.shape[-1] == 4)
         s = f"Texture: {image.dtype=}, {image.shape=}"
         image = np.require(image, dtype='ubyte', requirements='C')
         if pf.debugon(pf.DEBUG.IMAGE):

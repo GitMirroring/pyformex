@@ -436,13 +436,14 @@ def sendMail():
 
 ###################### images #############################
 
+# TODO: this should return a PIL image (by preference)
 def selectImage(extra_items=[]):
     """Open a dialog to read an image file.
 
     """
     global image
     from pyformex.gui.widgets import ImageView
-    from pyformex.plugins.imagearray import resizeImage
+    from pyformex.plugins.imagearray import Image, imageresize
 
     # some default values
     filename = pf.cfg['datadir'] / 'butterfly.png'
@@ -464,18 +465,12 @@ def selectImage(extra_items=[]):
     def load_image(fn):
         """Helper function to load the image and set its size in the dialog"""
         global image
-        image = resizeImage(fn)
-        if image.isNull():
-            pf.warning("Could not load image '%s'" % fn)
-            return None
-
-        w, h = image.width(), image.height()
-        print("size = %sx%s" % (w, h))
-
+        image = Image.open(fn)
+        print(f"{image.size=}")
+        w, h = image.size
         diag = pg.currentDialog()
         if diag:
             diag.updateData({'nx': w, 'ny': h})
-
         maxsiz = 40000.
         if w*h > maxsiz:
             scale = np.sqrt(maxsiz/w/h)
@@ -484,7 +479,8 @@ def selectImage(extra_items=[]):
         return w, h
 
     res = pg.askItems([
-        _I('filename', filename, text='Image file', itemtype='button', func=select_image),
+        _I('filename', filename, text='Image file', itemtype='button',
+           func=select_image),
         _I('viewer', viewer, itemtype='widget'),  # the image previewing widget
         _I('nx', w, text='width'),
         _I('ny', h, text='height'),
@@ -497,21 +493,25 @@ def selectImage(extra_items=[]):
         print("Loading image")
         load_image(res['filename'])
 
-    image = resizeImage(image, res['nx'], res['ny'])
+    image = imageresize(image, res['nx'], res['ny'])
     return image, res
 
 
 def showImage():
     pg.clear()
-    im, res = selectImage()
+    im, res = selectImage([
+        _I('pos', [-1,-1], itemtype='ivector',
+           text='Insertion position (negative value centers on canvas'),
+    ])
     if im:
-        pg.drawImage(im)
+        pg.drawImage(im, pos=tuple(res['pos']))
+
 
 def showImage3D():
-    pg.clear()
+    pf.clear()
     im, res = selectImage([_I('pixel cell', choices=['dot', 'quad'])])
     if im:
-        pg.drawImage3D(im, pixel=res['pixel cell'])
+        pf.drawImage3D(im, pixel=res['pixel cell'])
 
 
 ################### menu #################

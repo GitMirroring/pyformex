@@ -35,7 +35,7 @@ Some of this code was based on ideas found on the PyQwt mailing list.
 """
 
 import numpy as np
-import PIL.Image
+from PIL import Image
 
 import pyformex as pf
 from pyformex import utils
@@ -48,14 +48,15 @@ QColor = QtGui.QColor
 # Import/export images using PIL
 
 
-def image2array(filename, mode=None, flip=True):
+def image2array(image, mode=None, size=None, flip=True, gl=False):
     """
-    Read an image file into a numpy array.
+    Convert an image to a numpy array.
 
     Parameters
     ----------
-    filename: :term:`path_like`
-        The name of the file containing the image.
+    image: :term:`path_like` | PIL.Image.Image
+        The name of a file containing the image, or an image already loaded
+        with PIL.Image.open
     mode: str, optional
         If provided, the image will be converted to the specified mode.
         The mode is a string defining the color channels to be returned.
@@ -63,6 +64,9 @@ def image2array(filename, mode=None, flip=True):
         'LA' (gray with alpha), 'RGB' (three colors),
         'RGBA' (three colors plus alpha).
         Default is to return the image as it is stored.
+    size: tuple, optional
+        A tuple (width, height) specifying the target size of the image.
+        If provided, the image is resized to this size.
     flip: bool
         If True, the vertical axis will be inverted. This is the default,
         because image scanlines are stored from top to bottom, while opengl
@@ -77,13 +81,59 @@ def image2array(filename, mode=None, flip=True):
     >>> im.shape
     (419, 420, 3)
     """
-    im = PIL.Image.open(filename)
-    if mode and im.mode != mode:
-        im = im.convert(mode)
-    im = np.array(im)
+    if not isinstance(image, Image.Image):
+        image = Image.open(image)
+    if mode and image.mode != mode:
+        image = image.convert(mode)
+    if size:
+        image = imageresize(image, *size)
+    image = np.array(image)
     if flip:
-        im = np.flipud(im)
-    return im
+        image = np.flipud(image)
+    if gl:
+        image = (image / 255).astype(np.float32)
+    return image
+
+
+def imageresize(image, w=0, h=0):
+    """
+    Resize a PIL Image.
+
+    Parameters
+    ----------
+    image: PIL.Image.Image
+        The image to be resized
+    w: int, optional
+        If provided and >0, the image will be resized to this width.
+    h: int, optional
+        If provided and >0, the image will be resized to this height.
+
+    Returns
+    -------
+    PIL.Image.Image
+        The resized image.
+
+    Examples
+    --------
+    >>> im = Image.open(pf.cfg['datadir'] / 'butterfly.png')
+    >>> im.size
+    (420, 419)
+    >>> im = imageresize(im, w=200)
+    >>> im.size
+    (200, 200)
+    """
+    if not isinstance(image, Image.Image):
+        raise ValueError("image should be a PIL.Image.Image")
+
+    W, H = image.size
+    if w > 0 or h > 0:
+        if w <= 0:
+            w = round(W*h/H)
+        elif h <= 0:
+            h = round(H*w/W)
+        if (w, h) != (W, H):
+            image = image.resize((w, h))
+    return image
 
 
 def array2image(ar, filename):
@@ -192,7 +242,7 @@ def qimage2numpy(image, resize=(0, 0), order='RGBA', flip=True, indexed=None):
     Returns
     -------
     colors: array
-        An int8 array with shape (height,width,ncomp), holding
+        An uint8 array with shape (height, width, ncomp), holding
         the components of the color of each pixel. Order and number
         of components is as specified by the ``order`` argument. The default
         is 4 components in order 'RGBA'.

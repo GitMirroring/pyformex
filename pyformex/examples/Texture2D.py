@@ -80,8 +80,6 @@ from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
-from pyformex.plugins.imagearray import image2array
-
 imagefile = pf.cfg['pyformexdir'] / 'data' / 'butterfly.png'
 
 
@@ -100,7 +98,7 @@ def run():
     if not imagefile:
         return
 
-    image = image2array(imagefile, 'RGBA', flip=False)
+    image = pf.image2array(imagefile, 'RGBA', flip=False)
     if image is None:
         return
 

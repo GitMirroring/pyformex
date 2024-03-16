@@ -37,7 +37,6 @@ on an object.
 import numpy as np
 import pyformex as pf
 from pyformex import _I
-from pyformex.plugins.imagearray import image2array
 _name = pf.Path(__file__).stem
 
 
@@ -70,7 +69,7 @@ def run():
     # read an image from pyFormex data
     filename = pf.cfg['datadir'] / 'butterfly.png'
     print(filename)
-    color = (image2array(filename)/ 255).astype(np.float32)
+    color = pf.image2array(filename, gl=True)
     print(color.shape, color.dtype, color.min(), color.max())
     ny, nx = color.shape[:2]
     print("Image size: %s x %s" % (nx, ny))

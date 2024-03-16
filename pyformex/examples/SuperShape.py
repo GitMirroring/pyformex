@@ -112,14 +112,11 @@ def drawSuperShape():
     pf.smoothwire()
     if isinstance(color, str) and color.startswith('file:'):
         print("trying to convert color")
-        im = QImage('Elevation-800.jpg')
-        print(im)
-        print(im.isNull())
-        nx, ny = grid_size
-        color, colormap = qimage2glcolor(im.scaled(nx, ny))[0]
-        print(color.shape)
-
-    pf.draw(F, color=color, colormap=colormap, bkcolor=bkcolor)
+        filename = 'Elevation-800.jpg'
+         nx, ny = grid_size
+        color, colormap = pf.image2array(filename, size=(nx, ny), gl=True), None
+        print(f"{color.shape=}")
+    pf.draw(F, color=color, colormap, bkcolor=bkcolor)
 
 
 def acceptData():

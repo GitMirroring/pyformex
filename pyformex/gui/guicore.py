@@ -47,6 +47,6 @@ from .timer import Timer
 from .colorscale import ColorScale, Palette
 from .menus.Viewport import clearAll
 from ..opengl.decors import ColorLegend
-from ..plugins.imagearray import image2array
+from ..plugins.imagearray import Image, image2array
 
 # End

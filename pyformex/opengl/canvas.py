@@ -410,9 +410,9 @@ class Canvas:
         F = F.toMesh()
         image = None
         if self.settings.bgimage:
-            from pyformex.plugins.imagearray import qimage2numpy
+            from pyformex.plugins.imagearray import image2array
             try:
-                image = qimage2numpy(self.settings.bgimage, indexed=False)
+                image = image2array(self.settings.bgimage, mode='RGBA')
             except Exception:
                 pass
         actor = Actor(F, name='background', rendermode='smooth',

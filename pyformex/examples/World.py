@@ -69,24 +69,16 @@ def run():
     fn = res['fn']
     part = res['part']
 
-    im = QImage(fn)
-    if im.isNull():
-        warning("Could not load image '%s'" % fn)
-        return
-
-    nx, ny = im.width(), im.height()
-
     # Create the colors
-    color, colormap = qimage2glcolor(im.scaled(nx, ny))
-    print("Size of colors: %s" % str(color.shape))
+    color, colormap = pf.image2array(fn, gl=True), None
+    print(f"{color.shape=}")
+    ny, nx = color.shape[:2]
     if colormap is not None:
         print("Size of colormap: %s" % str(colormap.shape))
-
+    color = color.reshape(-1,3)
 
     # Create a 2D grid of nx*ny elements
     F = pf.Formex('4:0123').replicm((nx, ny)).centered().translate(2, 1.)
-
-    #color = [ 'yellow' ]*(nx-2) + ['orange','red','orange']
 
     if part == "Plane":
         G = F

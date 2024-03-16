@@ -1679,13 +1679,17 @@ class InputFilename(InputButton):
                          parent=self)
         if fn:
             self.setValue(fn)
-            if self._preview:
-                self._preview.showImage(fn)
 
 
     def value(self):
         """Return the widget's value."""
         return Path(super().value())
+
+
+    def setValue(self, fn):
+        super().setValue(fn)
+        if self._preview:
+            self._preview.showImage(fn)
 
 
 class InputFile(InputItem):
@@ -2252,7 +2256,7 @@ class Dialog(QtWidgets.QDialog):
         else:
             caption = str(caption)
         # Disallow multiple windows with same name
-        if parent == pf.GUI:
+        if parent == pf.GUI and caption != Dialog.default_caption:
             d = pf.GUI.dialog(caption)
             if d is None:
                 pf.GUI.dialogs.append(self)

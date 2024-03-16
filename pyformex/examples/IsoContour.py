@@ -36,26 +36,18 @@ This example illustrates how to create isocontours through pixel data.
 import numpy as np
 import pyformex as pf
 from pyformex import _I
-from ..color import lightness, luminance
-from ..plugins.isosurface import isoline
-from ..plugins.imagearray import qimage2glcolor, resizeImage
+from pyformex.color import lightness, luminance
+from pyformex.plugins.isosurface import isoline
 _name = pf.Path(__file__).stem
 
 
 def show_contours(filename, value, n, levelmin, levelmax, npalette, alpha):
-    # print(res)
-    # print(filename)
-    # This is picked from pyformex.opengl.draw.drawImage3D
-    image = resizeImage(filename, 0, 0)
-    nx, ny = image.width(), image.height()
-    print("Image size: %s x %s" % (nx, ny))
-    color, colortable = qimage2glcolor(image)
-    color = color.reshape(ny, nx, 3)
-    # color = color[130:176,100:146] # uncomment to pick a part from the image
+    color = pf.image2array(filename, gl=True)
+    #print(f"{color.shape=}")
     ny, nx = color.shape[:2]   # pixels move fastest in x-direction!
     color = color.reshape(-1, 3)
     F = pf.Formex('1:0').replicm((nx, ny))
-    FA = pf.draw(F, color=color, colormap=colortable, nolight=True)
+    FA = pf.draw(F, color=color, nolight=True)
     FA.alpha = 0.5
 
     if value == 'lightness':

@@ -40,7 +40,6 @@ from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 from pyformex.opengl.textext import *
-from pyformex.plugins.imagearray import image2array
 
 def run():
     #
@@ -93,7 +92,7 @@ def run():
 
     # draw a cross at the upper corners using an image file
     imagefile = pf.cfg['datadir'] / 'mark_cross.png'
-    image = image2array(imagefile, 'RGBA')
+    image = pf.image2array(imagefile, 'RGBA')
     X = pf.Formex('4:0123').scale(40).toMesh().align('000')
     # at the upper left corner using direct texture drawing techniques
     pf.draw(X, texture=image, texcoords=np.array([[0, 1], [1, 1], [1, 0], [0, 0]]), texmode=0, rendertype=-1, opak=False, ontop=True, offset3d=[corners[3], corners[3], corners[3], corners[3]])

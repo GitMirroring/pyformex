@@ -83,7 +83,7 @@ def drawTransformedImage(filename, nx, ny, transform):
 
     # Create the colors
     print(f"Resized to {(nx, ny)}")
-    color = np.flipud(image.resize((nx, ny))).reshape(-1,3) / 255
+    color = pf.image2array(image, size=(nx, ny), gl=True).reshape(-1,3)
     print(f"Converting image to color array of shape {color.shape}")
 
     # Create a 2D grid of nx*ny elements

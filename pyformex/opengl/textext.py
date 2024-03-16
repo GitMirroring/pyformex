@@ -35,14 +35,13 @@ from itertools import cycle
 import numpy as np
 
 import pyformex as pf
-from pyformex import Path
 from pyformex import arraytools as at
-from pyformex.coords import Coords
-from pyformex.formex import Formex
 from .drawable import Actor
 from .texture import Texture
 from .gl import GL
-from pyformex.plugins.imagearray import array2image, image2array
+from ..coords import Coords
+from ..formex import Formex
+from ..plugins.imagearray import array2image, image2array
 
 __all__ = ['FontTexture', 'Text', 'TextArray', 'Mark']
 
@@ -73,7 +72,7 @@ class FontTexture(Texture):
         """Initialize a FontTexture"""
         nrows, ncols = FontTexture.layout
         layouttag = f"{nrows}x{ncols}"  # to mark the shape in the filename
-        filename = Path(filename)
+        filename = pf.Path(filename)
         if not filename.is_absolute():
             filename = pf.cfg['fontsdir'] / filename
         if not filename.exists():
