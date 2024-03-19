@@ -33,9 +33,8 @@ Graphical feedback to the creeation of non-uniform seeds.
   :topics: meshing
   :techniques: seed, dialog, fslider, undraw
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
 
@@ -123,13 +122,12 @@ def create_dialog():
     if dialog is not None:
         return
 
-    dialog = pf.Dialog(caption = 'Seed parameters', items = [
+    dialog = pf.Dialog(caption='Seed parameters', items=[
         _I('e0', 0.0, itemtype='fslider', min=-1.0, max=1.0, dec=1, scale=0.02,
             func=do_slider, tooltip='Attractor force to 0.0'),
         _I('e1', 0.0, itemtype='fslider', min=-1.0, max=1.0, dec=1, scale=0.02,
            func=do_slider, tooltip='Attractor force to 1.0'),
-        ], actions = [('Close', close), ('Show', show)], default = 'Show',
-    )
+    ], actions=[('Close', close), ('Show', show)], default='Show',)
     # Always install a timeout in official examples!
     dialog.show(timeoutfunc=timeOut)
 
@@ -145,4 +143,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End

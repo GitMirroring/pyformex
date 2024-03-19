@@ -26,7 +26,6 @@
 ##
 """Sphere_stl
 
-
 .. metadata
   :level: normal
   :topics: geometry, surface
@@ -34,10 +33,7 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
 
 
 def run():
@@ -81,19 +77,19 @@ def run():
     if pf.ack("Create Surface model?"):
         G = [[], []]
         for i, f in enumerate(F[1:]):
-           G[0].append(pf.connect([F[i], f, f], bias=[0, 1, 0]))
-           if i > 0:
-               G[1].append(pf.connect([F[i], F[i], f], bias=[0, 1, 1]))
+            G[0].append(pf.connect([F[i], f, f], bias=[0, 1, 0]))
+            if i > 0:
+                G[1].append(pf.connect([F[i], F[i], f], bias=[0, 1, 1]))
         G = [pf.Formex.concatenate(Gi) for Gi in G]
         for i, f in enumerate(G):
-           f.setProp(i+1)
+            f.setProp(i+1)
         G = pf.Formex.concatenate(G)
 
         pf.clear()
         pf.draw(G)
 
         pf.smoothwire()
-        #pf.canvas.update()
+        # pf.canvas.update()
         T = G.translate([0, bot, r]).spherical()
         pf.clear()
         pf.draw(T)

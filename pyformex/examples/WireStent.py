@@ -33,7 +33,7 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
 def drawFull(M):
@@ -122,9 +122,9 @@ class DoubleHelixStent():
         M = self.F.toMesh()
         ML = [M.selectProp(i) for i in [1, 3]]
         wires = [Mi.elems.chained() for Mi in ML]
-        wireaxes = [[Formex(Mi.coords[wi]) for wi in wiresi]
+        wireaxes = [[pf.Formex(Mi.coords[wi]) for wi in wiresi]
                     for Mi, wiresi in zip(ML, wires)]
-        wireaxes = [List([w.toCurve() for w in wi]) for wi in wireaxes]
+        wireaxes = [pf.List([w.toCurve() for w in wi]) for wi in wireaxes]
         return wireaxes
 
 
@@ -141,7 +141,7 @@ def run():
         _I('be', 30., text='Pitch angle of the wires'),
         _I('show', itemtype='radio', choices=['Mesh', 'Formex', 'Curves'],
            text='Export as'),
-        ])
+    ])
     res = dia.getResults()
     if not res:
         return
@@ -164,6 +164,7 @@ def run():
             F = F.toMesh()
         pf.draw(F)
         pf.PF[_name] = F
+
 
 if __name__ == '__draw__':
     run()

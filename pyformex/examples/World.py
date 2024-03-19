@@ -41,14 +41,10 @@ image and can possibly be transformed to a sphere or a half sphere.
   :topics: image
   :techniques: color, filename
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
 
-
-
-from pyformex.plugins.imagearray import *
 
 def run():
     pf.clear()
@@ -61,8 +57,9 @@ def run():
 
     res = pf.askItems([
         _I('fn', fn, itemtype='file', filter='img', mode='exist', text=''),
-        _I('part', itemtype='radio', choices=["Plane", "Half Sphere", "Full Sphere"], text='Show image on'),
-        ])
+        _I('part', itemtype='radio', choices=[
+            "Plane", "Half Sphere", "Full Sphere"], text='Show image on'),
+    ])
     if not res:
         return
 
@@ -75,7 +72,7 @@ def run():
     ny, nx = color.shape[:2]
     if colormap is not None:
         print("Size of colormap: %s" % str(colormap.shape))
-    color = color.reshape(-1,3)
+    color = color.reshape(-1, 3)
 
     # Create a 2D grid of nx*ny elements
     F = pf.Formex('4:0123').replicm((nx, ny)).centered().translate(2, 1.)
@@ -91,6 +88,8 @@ def run():
     pf.draw(G, color=color, colormap=colormap)
     pf.drawText('Created with pyFormex', (10, 10))
 
+
 if __name__ == '__draw__':
     run()
+
 # End

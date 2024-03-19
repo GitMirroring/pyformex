@@ -44,19 +44,16 @@ It would be nice a nice exercise to add a GUI to create and position the shapes.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
 
 
 class Polygon(pf.Mesh):
     def __init__(self, coords, *args, **kargs):
-        super().__init__(coords, np.arange(len(coords)).reshape(1,-1),
+        super().__init__(coords, np.arange(len(coords)).reshape(1, -1),
                          eltype='polygon')
 
 def circle(n=60):
-    X = pf.Coords('1').rosette(n).reshape(-1,3)
+    X = pf.Coords('1').rosette(n).reshape(-1, 3)
     return Polygon(X)
 
 def triangle():
@@ -92,15 +89,15 @@ class Shape():
         self.draw()
         pf.undraw(A)
 
-    def setSize(size):
+    def setSize(self, size):
         self.size = size
         self.make()
 
-    def setPosition(pos):
+    def setPosition(self, pos):
         self.position = pos
         self.make()
 
-    def setColor(color):
+    def setColor(self, color):
         self.hide()
         self.color = color
         self.draw()
@@ -139,6 +136,8 @@ def run():
 
     sun.hide()
 
+
 if __name__ == '__draw__':
     run()
+
 # End

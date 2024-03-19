@@ -33,13 +33,8 @@ This example shows how to use a customized Triade
   :topics: decors
   :techniques: setTriade
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
-from pyformex.opengl.drawable import Actor
 
 
 def run():
@@ -67,7 +62,8 @@ def run():
     pf.pause()
 
     print('Set a cube as triade, left top')
-    cube = pf.simple.shape('cube').setProp([1, 2, 1, 2, 3, 3, 3, 3, 1, 2, 1, 2]).centered()
+    cube = pf.simple.shape('cube').setProp(
+        [1, 2, 1, 2, 3, 3, 3, 3, 1, 2, 1, 2]).centered()
     pf.setTriade(on=True, pos='lt', triade=cube)
     pf.pause()
 

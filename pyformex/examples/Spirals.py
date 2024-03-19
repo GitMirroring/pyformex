@@ -38,7 +38,6 @@ See also the Sweep example for a more sophisticated application of spirals.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
@@ -52,7 +51,7 @@ def createSpiral(nseg=100, turns=1., phi=30., alpha=70., c=0.):
     b = pf.tand(phi) / pf.tand(alpha)
     zf = lambda x: c * np.exp(b*x)
     rf = lambda x: a * np.exp(b*x)
-    Y = X.spiral((1,0,2), rfunc=rf, zfunc=zf, angle_spec=pf.RAD)
+    Y = X.spiral((1, 0, 2), rfunc=rf, zfunc=zf, angle_spec=pf.RAD)
     return pf.PolyLine(Y)
 
 def run():
@@ -71,6 +70,8 @@ def run():
     pf.drawNumbers(S.coords, color='red', gravity='ne')
     pf.zoomAll()
 
+
 if __name__ == '__draw__':
     run()
+
 # End

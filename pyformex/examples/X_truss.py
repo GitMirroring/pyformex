@@ -26,15 +26,12 @@
 ##
 """X-shaped truss
 
-
 .. metadata
   :level: normal
   :topics: geometry
   :techniques: color
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
@@ -45,7 +42,7 @@ class X_truss():
     length. By default all modules are delimited by vertical bars and all
     crossing diagonals are connected to each other. There are options to
     not connect the diagonals and to not have interior verticals.
-    This yields four possible layouts (bars are connected at o symbols):
+    This yields four possible layouts (bars are connected at o symbols)::
 
                    with interior verticals      without interior verticals
                      o-----o-----o--               o-----o-----o--
@@ -65,7 +62,8 @@ class X_truss():
                      o-----o-----o--               o-----o-----o--
     """
 
-    def __init__(self, n_mod, mod_length, height, diagonals_connected=True, interior_verticals=True):
+    def __init__(self, n_mod, mod_length, height, diagonals_connected=True,
+                 interior_verticals=True):
         """Creates an X-shaped truss.
 
         The truss has n_mod modules, each of length mod_length and height.
@@ -88,7 +86,8 @@ class X_truss():
         bot_nodes = pf.Formex([[[0.0, 0.0]]]).replic(n_mod+1, mod_length)
         top_nodes = bot_nodes.translate([0.0, height, 0.0])
         if diagonals_connected:
-            mid_nodes = pf.Formex(bot_nodes[:n_mod]).translate([0.5*mod_length, 0.5*height, 0.0])
+            mid_nodes = pf.Formex(bot_nodes[:n_mod]).translate(
+                [0.5*mod_length, 0.5*height, 0.0])
         else:
             mid_nodes = None
         # Truss Members
@@ -101,8 +100,10 @@ class X_truss():
             vert2 = vert1.translate([total_length, 0., 0.])
             vert = vert1+vert2
         if diagonals_connected:
-            dia1 = pf.connect([bot_nodes, mid_nodes]) + pf.connect([mid_nodes, top_nodes], bias=[0, 1])
-            dia2 = pf.connect([top_nodes, mid_nodes]) + pf.connect([mid_nodes, bot_nodes], bias=[0, 1])
+            dia1 = (pf.connect([bot_nodes, mid_nodes]) +
+                    pf.connect([mid_nodes, top_nodes], bias=[0, 1]))
+            dia2 = (pf.connect([top_nodes, mid_nodes]) +
+                    pf.connect([mid_nodes, bot_nodes], bias=[0, 1]))
         else:
             dia1 = pf.connect([bot_nodes, top_nodes], bias=[0, 1])
             dia2 = pf.connect([top_nodes, bot_nodes], bias=[0, 1])
@@ -140,6 +141,7 @@ def run():
     pf.wireframe()
     pf.reset()
     pf.delay(1)
+
     def example(diag=True, vert=True):
         truss = X_truss(12, 2.35, 2.65, diag, vert)
 
@@ -157,6 +159,8 @@ def run():
         for vert in [True, False]:
             example(diag, vert)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

@@ -39,22 +39,21 @@ are rotated and translated.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
-
 def askSlices(bb):
-    res = pf.askItems([('Direction', 0),
-                    ('# slices', 15),
-                    ('total rot', 70.),
-                   ], caption = 'Define the slicing planes')
+    res = pf.askItems([
+        ('Direction', 0),
+        ('# slices', 15),
+        ('total rot', 70.),
+    ], message='Define the slicing planes')
     if res:
         axis = res['Direction']
         nslices = res['# slices']
         totalrot = res['total rot']
         xmin, xmax = bb[:, axis]
-        dx =  (xmax-xmin) / nslices
+        dx = (xmax-xmin) / nslices
         x = np.arange(nslices+1) * dx
         N = pf.at.unitVector(axis)
         P = [bb[0]+N*s for s in x]
@@ -71,11 +70,9 @@ def run():
     pf.setView('horse', [20, 20, 0])
     S = pf.TriSurface.read(pf.cfg['datadir'] / 'horse.off')
     bb = S.bbox()
-
     t = -0.3
     bb[0] = (1.0-t)*bb[0] + t*bb[1]
     pf.draw(S, bbox=bb, view='front')
-    #return
 
     try:
         P, n, t = askSlices(S.bbox())
@@ -83,7 +80,6 @@ def run():
         return
 
     a = t / len(P)
-
     F = S.toFormex()
     G = []
     pf.setDrawOptions({'bbox': None})
@@ -103,13 +99,16 @@ def run():
 
     x = pf.canvas.width()//2
     y = pf.canvas.height() - 40
-    T = pf.drawText("No animals got hurt during the making of this movie!", (x, y), size=18, gravity='C')
+    T = pf.drawText("No animals got hurt during the making of this movie!",
+                    (x, y), size=18, gravity='C')
     for i in range(8):
         pf.sleep(0.3)
         pf.undecorate(T)
         pf.sleep(0.3)
         pf.decorate(T)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

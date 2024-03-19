@@ -3120,6 +3120,11 @@ class AbqData():
           files.
         - `create_part` : if True, the model will be created as an Abaqus Part,
           followed by an assembly of that part.
+
+        Returns
+        -------
+        Path
+            The path of the written INP file.
         """
         global materialswritten
         materialswritten = []
@@ -3382,6 +3387,7 @@ Script: {pf.script.scriptname}
             fil.close()
         if pf.verbosity(2):
             print("Wrote Abaqus input file", filename)
+        return filename
 
 
 ##################################################

@@ -34,22 +34,18 @@ the pyFormex zip format (PZF).
   :topics: save
   :techniques: PzfFile, field
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex.examples.Spirals import createSpiral
 _name = pf.Path(__file__).stem
 
-from pyformex.simple import cylinder
-from pyformex.mesh import rectangleWithHole
-from pyformex.examples.Spirals import createSpiral
 
 def run():
     pf.clear()
     pf.smoothwire()
     pf.view('xz')
 
-    F = cylinder(3, 4, 12, 2)
-    M = rectangleWithHole(10, 10, 3, 6, 3)
+    F = pf.simple.cylinder(3, 4, 12, 2)
+    M = pf.mesh.rectangleWithHole(10, 10, 3, 6, 3)
     M += M.reflect(0)
     M += M.reflect(1)
     T = pf.TriSurface.read(pf.cfg['datadir'] / 'man.off')

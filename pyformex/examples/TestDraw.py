@@ -35,14 +35,8 @@ Example for testing the low level drawing functions
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
-
-
-from pyformex.gui import guicore as pg
-_I = pf._I
-from numpy.random import rand
-
 
 pf.setDrawOptions({'clear': True, 'bbox': 'auto'})
 pf.linewidth(2)  # The linewidth option is not working nyet
@@ -59,11 +53,14 @@ Points = {
     3: [[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]],
     4: [[0., 0., 0.], [1., 0., 0.], [1., 1., 0.], [0., 1., 0.]],
     5: [[0., 0., 0.], [1., 0., 0.], [1.5, 0.5, 0.], [1., 1., 0.], [0., 1., 0.]],
-    6: [[0., 0., 0.], [1., 0., 0.], [1.5, 0.5, 0.], [1., 1., 0.], [0., 1., 0.], [-0.2, 0.5, 0.]],
+    6: [[0., 0., 0.], [1., 0., 0.], [1.5, 0.5, 0.], [1., 1., 0.], [0., 1., 0.],
+        [-0.2, 0.5, 0.]],
     'tet4': [[0., 0., 0.], [1., 0., 0.], [0., 1., 0.], [0., 0., 1.]],
-    'wedge6': [[0., 0., 0.], [1., 0., 0.], [0., 1., 0.], [0., 0., 1.], [1., 0., 1.], [0., 1., 1.]],
-    'hex8': [[0., 0., 0.], [1., 0., 0.], [1., 1., 0.], [0., 1., 0.], [0., 0., 1.], [1., 0., 1.], [1., 1., 1.], [0., 1., 1.]],
-    }
+    'wedge6': [[0., 0., 0.], [1., 0., 0.], [0., 1., 0.], [0., 0., 1.],
+               [1., 0., 1.], [0., 1., 1.]],
+    'hex8': [[0., 0., 0.], [1., 0., 0.], [1., 1., 0.], [0., 1., 0.],
+             [0., 0., 1.], [1., 0., 1.], [1., 1., 1.], [0., 1., 1.]],
+}
 
 
 def select_geom(geom, nplex, eltype):
@@ -71,7 +68,7 @@ def select_geom(geom, nplex, eltype):
     try:
         nplex = int(eltype[-1])
     except Exception:
-        if not nplex in Points.keys():
+        if nplex not in Points.keys():
             nplex = max([i for i in plexitude if i in Points.keys()])
         eltype = None
     if eltype is None:
@@ -95,7 +92,8 @@ def select_color(F, color):
         shape = (F.nelems(), F.nplex(), 3)
     else:
         return None
-    return rand(*shape)
+    return np.random.rand(*shape)
+
 
 geom = 'Formex'
 nplex = 3
@@ -107,10 +105,9 @@ items = [
     _I('nplex', nplex, 'combo', choices=plexitude, text='Plexitude'),
     _I('eltype', eltype, 'combo', choices=element_type, text='Element Type'),
     _I('color', color, 'combo', choices=color_mode, text='Color Mode'),
-    ]
+]
 
 dialog = None
-
 
 def show():
     """Accept the data and draw according to them"""
@@ -147,15 +144,19 @@ def timeOut():
     show()
     close()
 
+
 def run():
     global dialog
     pf.clear()
     pf.lights(False)
     # Create the non-modal dialog widget and show it
-    dialog = pf.Dialog(items, caption='Drawing parameters', actions = [('Close', close), ('Show', show)], default='Show')
+    dialog = pf.Dialog(caption='Drawing parameters', items=items, actions=[
+        ('Close', close), ('Show', show)], default='Show')
     dialog.show(timeoutfunc=timeOut)
     pf.script.scriptLock(__file__)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

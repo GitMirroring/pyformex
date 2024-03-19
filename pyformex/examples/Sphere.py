@@ -26,15 +26,12 @@
 ##
 """Sphere
 
-
 .. metadata
   :level: normal
   :topics: geometry, surface, sphere
   :techniques: dialog, color
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
@@ -69,8 +66,8 @@ def run():
     pf.clear()
     pf.flat()
     base = pf.Formex([[[0, 0, 0], [1, 0, 0], [1, 1, 0]],
-                    [[1, 1, 0], [0, 1, 0], [0, 0, 0]]],
-                   [1, 3])
+                      [[1, 1, 0], [0, 1, 0], [0, 0, 0]]],
+                     [1, 3])
     pf.draw(base)
 
     f = base.replicm((nx, ny))
@@ -90,10 +87,7 @@ def run():
     pf.draw(h, bbox=bb)
 
 
-    ##if pf.ack('Do you want to see the spheres with smooth rendering?'):
-    ##    pf.smooth()
-    ##    pf.canvas.update()
-
 if __name__ == '__draw__':
     run()
+
 # End

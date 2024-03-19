@@ -24,7 +24,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""Super Shape
+"""Supershape
 
 This example illustrates the power of the superspherical transformation.
 It is also a nice example of dedicated GUI construction and of the use
@@ -42,14 +42,10 @@ structures.
   :topic: geometry
   :techniques: dialog, persistence
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I, _G
 _name = pf.Path(__file__).stem
-
-from pyformex.plugins.imagearray import *
-_I = pf._I
-_G = pf._G
+_data = _name+'_data'
 
 dialog = None
 savefile = None
@@ -58,12 +54,22 @@ tol = 1.e-4
 gname = pf.NameSequence('Grid-0')
 sname = pf.NameSequence('Shape-0')
 
-color = None
-bkcolor = None
-colormap = None
+grid_data = [
+    _I('grid_size', [24, 12],),
+    _I('x_range', (-180., 180.),),
+    _I('y_range', (-90., 90.),),
+    _I('grid_base', 'quad', itemtype='radio',
+       choices=['quad', 'tri-u', 'tri-d', 'tri-x']),
+    _I('grid_bias', 0.0,),
+    _I('grid_skewness', 0.0,),
+    _I('x_clip', (-360., 360.),),
+    _I('y_clip', (-90., 90.),),
+    _I('grid_name', gname.peek(),),
+    _I('grid_color', 'blue',),
+]
 
-
-def createGrid():
+def createGrid(grid_size, x_range, y_range, grid_base, grid_bias,
+               grid_skewness, x_clip, y_clip, grid_name, grid_color, **kargs):
     """Create the grid from global parameters"""
     global B
     nx, ny = grid_size
@@ -72,20 +78,35 @@ def createGrid():
         diag = grid_base[-1]
     else:
         diag = ''
-    B = pf.simple.rectangle(nx, ny, b, h, diag=diag, bias=grid_bias).translate([x_range[0], y_range[0], 1.])
+    B = pf.simple.rectangle(nx, ny, b, h, diag=diag, bias=grid_bias).translate(
+        [x_range[0], y_range[0], 1.])
     if grid_skewness != 0.0:
         B = B.shear(0, 1, grid_skewness*b*ny/(h*nx))
     if x_clip:
         B = B.clip(B.test('any', dir=0, min=x_clip[0]+tol*b, max=x_clip[1]-tol*b))
     if y_clip:
         B = B.clip(B.test('any', dir=1, min=y_clip[0]+tol*h, max=y_clip[1]-tol*h))
-    pf.PF.update({grid_name: B})
+    B.attrib(color=grid_color)
+    pf.PF[grid_name] = B
 
 
-def createSuperShape():
+shape_data = [
+    _I('north_south', 1.0,),
+    _I('east_west', 1.0,),
+    _I('eggness', 0.0,),
+    _I('scale', [1., 1., 1.],),
+    _I('post', '',),
+    _I('name', sname.peek(),),
+    _I('color', 'red',),
+    _I('bkcolor', 'yellow',),
+    # _I('texture','None',),
+]
+
+
+def createSuperShape(north_south, east_west, eggness, scale, post, name,
+                     color, bkcolor, grid_name, **kargs):
     """Create a super shape from global parameters"""
     global F
-    B = pf.PF[grid_name]
     F = B.superSpherical(n=north_south, e=east_west, k=eggness)
     if scale == [1.0, 1.0, 1.0]:
         pass
@@ -94,35 +115,34 @@ def createSuperShape():
     if post:
         print("Post transformation")
         F = eval(post)
-    pf.PF.update({name: F})
+    pf.PF[name] = F
 
 
 def drawGrid():
     """Show the last created grid"""
+    print("DRAWING GRID")
     pf.clear()
     pf.wireframe()
     pf.view('front')
-    pf.draw(B, color=grid_color)
+    pf.draw(B)
 
 
-def drawSuperShape():
+def drawSuperShape(color, bkcolor, grid_size, **kargs):
     """Show the last created super shape"""
-    global color, colormap
     pf.clear()
     pf.smoothwire()
     if isinstance(color, str) and color.startswith('file:'):
         print("trying to convert color")
         filename = 'Elevation-800.jpg'
-         nx, ny = grid_size
-        color, colormap = pf.image2array(filename, size=(nx, ny), gl=True), None
+        nx, ny = grid_size
+        color = pf.image2array(filename, size=(nx, ny), gl=True)
         print(f"{color.shape=}")
-    pf.draw(F, color=color, colormap, bkcolor=bkcolor)
+    pf.draw(F, color=color, bkcolor=bkcolor)
 
 
 def acceptData():
     if dialog.validate():
-        pf.PF['_SuperShape_data_'] = dialog.results
-        globals().update(dialog.results)
+        pf.PF[_data] = dialog.results
         return True
     return False
 
@@ -132,14 +152,18 @@ def acceptData():
 def showGrid():
     """Accept data, create and show grid."""
     if acceptData():
-        createGrid()
+        data = pf.PF[_data]
+        print(f"{data=}")
+        createGrid(**data)
+        print("CREATED GRID, will now draw it")
         drawGrid()
 
 def replayShape():
     """Create and show grid from current data."""
-    createGrid()
-    createSuperShape()
-    drawSuperShape()
+    data = pf.PF[_data]
+    createGrid(**data)
+    createSuperShape(**data)
+    drawSuperShape(**data)
 
 def show():
     """Accept data, create and show shape."""
@@ -158,7 +182,6 @@ def close():
     pf.script.scriptRelease(__file__)
 
 
-
 def save():
     global savefile
     show()
@@ -168,12 +191,14 @@ def save():
             savefile = open(filename, 'a')
     if savefile:
         print("Saving to file")
-        savefile.write('%s\n' % str(dialog.results))
+        savefile.write(f"{dialog.results}\n")
         savefile.flush()
-        globals().update({'grid_name': next(gname), 'name': next(sname), })
+        grid_name = next(gname)
+        name = next(sname)
+        pf.PF[_data].update({'grid_name': grid_name, 'name': sname, })
         if dialog:
-           dialog['grid_name'].setValue(grid_name)
-           dialog['name'].setValue(name)
+            dialog['grid_name'].setValue(grid_name)
+            dialog['name'].setValue(name)
 
 
 def replay():
@@ -195,32 +220,6 @@ def replay():
 
 ################# Dialog
 
-dialog_items = [
-    _G('Grid data', [
-        _I('grid_size', [24, 12],),
-        _I('x_range', (-180., 180.),),
-        _I('y_range', (-90., 90.),),
-        _I('grid_base', 'quad', itemtype='radio', choices=['quad', 'tri-u', 'tri-d', 'tri-x']),
-        _I('grid_bias', 0.0,),
-        _I('grid_skewness', 0.0,),
-        _I('x_clip', (-360., 360.),),
-        _I('y_clip', (-90., 90.),),
-        _I('grid_name', gname.peek(),),
-        _I('grid_color', 'blue',),
-        ]),
-    _G('Shape data', [
-        _I('north_south', 1.0,),
-        _I('east_west', 1.0,),
-        _I('eggness', 0.0,),
-        _I('scale', [1., 1., 1.],),
-        _I('post', '',),
-        _I('name', sname.peek(),),
-        _I('color', 'red',),
-        _I('bkcolor', 'yellow',),
-#        _I('texture','None',),
-        ]),
-    ]
-
 dialog_actions = [
     ('Close', close),
     ('Reset', pf.reset),
@@ -228,7 +227,7 @@ dialog_actions = [
     ('Save', save),
     ('Grid', showGrid),
     ('Show', show)
-    ]
+]
 
 dialog_default = 'Show'
 
@@ -244,16 +243,10 @@ def createDialog():
     global dialog
 
     # Create the dialog
-    dialog = pf.Dialog(
-        caption = 'SuperShape parameters',
-        items = dialog_items,
-        actions = dialog_actions,
-        default = dialog_default
-        )
-
-    # Update its data from stored values
-    if '_SuperShape_data_' in pf.PF:
-        dialog.updateData(pf.PF['_SuperShape_data_'])
+    dialog = pf.Dialog(caption=_name, store=_name+'_data', items=[
+        _G('Grid data', grid_data),
+        _G('Shape data', shape_data),
+    ], actions=dialog_actions, default=dialog_default)
 
 
 def run():
@@ -269,6 +262,8 @@ def run():
     dialog.show(timeoutfunc=timeOut)
     pf.script.scriptLock(__file__)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

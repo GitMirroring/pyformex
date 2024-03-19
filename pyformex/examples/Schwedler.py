@@ -42,13 +42,8 @@ Both are drawn at the same time, juxtaposed by the align function.
   :topics: geometry, domes
   :techniques: color, align, withprop
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
-
 
 
 def schwedler():
@@ -62,7 +57,8 @@ def schwedler():
     e2 = pf.Formex('l:1', 0)      # horizontals
     f1 = e1.replicm((nx, ny))
     f2 = e2.replicm((nx, ny+1))
-    g = (f1+f2).translate([0, a, 1]).spherical(scale=[360./nx, base/(ny+a), rd], colat=True)
+    g = (f1+f2).translate([0, a, 1]).spherical(
+        scale=[360./nx, base/(ny+a), rd], colat=True)
     return g
 
 
@@ -73,6 +69,8 @@ def run():
     h = g.selectProp([0, 3])  # only horizontals and meridionals
     pf.draw(pf.align([g, h], '|0-'))
 
+
 if __name__ == '__draw__':
     run()
+
 # End

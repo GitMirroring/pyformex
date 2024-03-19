@@ -26,18 +26,13 @@
 ##
 """TrussFrame
 
-
 .. metadata
   :level: normal
   :topics: geometry
   :techniques: color
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
 
 
 def run():
@@ -49,7 +44,8 @@ def run():
     c = b.reflect(0)
     d = pf.formex.connect([b, c], bias=[1, 1])
     d.setProp(2)
-    e = pf.formex.connect([b, c], bias=[1, 2]).select([0, 2]) + pf.formex.connect([b, c], bias=[2, 1]).select([1, 3])
+    e = (pf.formex.connect([b, c], bias=[1, 2]).select([0, 2]) +
+         pf.formex.connect([b, c], bias=[2, 1]).select([1, 3]))
     e.setProp(1)
     col = b+c+d+e
     frame = col.translate([-4.0, 0.0, 0.0]) + col.translate([+4.0, 0.0, 0.0])
@@ -77,6 +73,8 @@ def run():
     pf.view('right')
     pf.view('iso')
 
+
 if __name__ == '__draw__':
     run()
+
 # End

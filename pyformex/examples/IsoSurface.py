@@ -74,10 +74,11 @@ def run():
             return
 
         if len(fn) == 1:
-            files = pf.Path(pf.NameSequence(fn[0])).glob()
+            files = pf.Path(pf.NameSequence(fn[0]).glob()).glob()
         else:
             files = fn
 
+        files = pf.hsorted(files)
         print(files)
 
         # skip some files?
@@ -127,7 +128,7 @@ def run():
         # function to generate data: the distance from the origin
         # dist = lambda x, y, z: np.sqrt(x*x+y*y+z*z)
         # a bit more spectacular:
-        dist = lambda x, y, z: np.sin(np.sqrt(x*y*z)/20)  # noqa: 731
+        dist = lambda x, y, z: np.sin(np.sqrt(x*y*z)/20)
         data = np.fromfunction(dist, (nz+1, ny+1, nx+1))
         scale = np.ones(3)
 
@@ -139,8 +140,6 @@ def run():
     print(f"Pixel Spacing: {scale}")
     print(f"{data.min()=:.6f}, {data.max()=:.6f}")
     print(f"iso{level=:.6f}")
-
-    # fast = True
 
     # Compute the isosurface
     with pf.busyCursor():
@@ -157,6 +156,5 @@ def run():
 # The following is to make it work as a script
 if __name__ == '__draw__':
     run()
-
 
 # End

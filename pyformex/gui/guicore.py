@@ -39,7 +39,7 @@ _aliases_ = ['_I', '_G', '_C', '_T']
 from . import menu
 
 from .guiscript import *
-from .widgets import _I, _G, _C, _T, Dialog
+from .widgets import _I, _G, _C, _T, Dialog, ImageView
 from .dialogs import FileDialog
 from .image import saveImage
 from .toolbar import pick

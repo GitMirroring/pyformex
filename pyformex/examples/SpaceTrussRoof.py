@@ -26,64 +26,78 @@
 ##
 """Double Layer Flat Space Truss Roof
 
-
 .. metadata
   :level: normal
   :topics: geometry
   :techniques: dialog, animation, color, import, connect, interpolate
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-from pyformex import simple
 
 roof = None
 
-def createRoof():
-    global roof
 
-    dx = 180  # Modular size (cm)
-    ht = 150  # Deck height
-    nx = 14  # number of bottom deck modules in x direction (should be even)
-    ny = 14  # number of bottom deck modules in y direction (should be even)
-    colht = 560  # Column height
-    m = 2        # Column multiplicity: should be an integer divisor of nx and ny
-    coldx = m * dx  # column distance (should be a multiple of dx)
-    ncx = nx//m + 1  # number of columns in x-direction
-    ncy = ny//m + 1  # and in y-direction
+def createRoof(dx, ht, nx, ny, m=0, colht=0.):
+    """Create a space truss roof.
 
+    Parameters
+    ----------
+    dx: float
+        The modular size of the square modules of the roof deck
+    ht: float
+        The height of the deck
+    nx: int
+        The number of bottom deck modules in x direction (should be even)
+    ny: int
+        The number of bottom deck modules in y direction (should be even)
+    m: int
+        The multiplicity of the columns: every m modules a column will be placed.
+        If <=0, no columns are added.
+    colht: float
+        The height of the columns.
 
-    bot = (pf.Formex('l:1').replicm((nx, ny+1)) + pf.Formex('l:2').replicm((nx+1, ny))).scale(dx)
-    bot.setProp(3)
-    top = (pf.Formex('l:1').replicm((nx+1, ny+2)) + pf.Formex('l:2').replicm((nx+2, ny+1))).scale(dx).translate([-dx/2, -dx/2, ht])
-    top.setProp(0)
+    Returns
+    -------
+    Formex:
+        A Formex with the roof structure. If m > 0, the roof is supported by
+        columns under every m-th node of the roof's circumference
+    """
+    # The bottom layer of the roof truss
+    bot = (pf.Formex('l:1').replicm((nx, ny+1)) + pf.Formex('l:2').replicm(
+        (nx+1, ny))).scale(dx).setProp(3)
+    # The top layer of the roof truss
+    top = (pf.Formex('l:1').replicm((nx+1, ny+2)) + pf.Formex('l:2').replicm(
+        (nx+2, ny+1))).scale(dx).translate([-dx/2, -dx/2, ht]).setProp(0)
+    # The diagonals
     T0 = pf.Formex(4*[[[0, 0, 0]]])  # 4 times the corner of the bottom deck
     T4 = top.select([0, 1, nx+1, nx+2])  # 4 nodes of corner module of top deck
-    dia = pf.formex.connect([T0, T4]).replicm((nx+1, ny+1), (dx, dx))
-    dia.setProp(1)
-    col = (pf.Formex([[[0, 0, -colht], [0, 0, 0]]]).replicm((ncx, 2), (m, ny)) + pf.Formex([[[0, m, -colht], [0, m, 0]]]).replicm((2, ncy-2), (nx, m))).scale([dx, dx, 1])
-    col.setProp(2)
-
-    roof = top+bot+dia+col
+    dia = pf.formex.connect([T0, T4]).replicm((nx+1, ny+1), (dx, dx)).setProp(1)
+    # The full roof truss
+    if m <= 0:
+        return top + bot + dia
+    # Add columns
+    ncx = nx//m + 1  # number of columns in x-direction
+    ncy = ny//m + 1  # and in y-direction
+    col = (pf.Formex([[[0, 0, -colht], [0, 0, 0]]]).replicm((ncx, 2), (m, ny)) +
+           pf.Formex([[[0, m, -colht], [0, m, 0]]]).replicm(
+               (2, ncy-2), (nx, m))).scale([dx, dx, 1]).setProp(2)
+    return top + bot + dia + col
 
 
 def run():
+    global roof
     pf.reset()
     pf.clear()
     pf.linewidth(1)
     pf.delay(1)
 
     if roof is None:
-        createRoof()
+        roof = createRoof(1800., 1500., 14, 14, 2, 5600.)
 
     F = roof.rotate(-90, 0)  # put the structure upright
     pf.draw(F)
-
     pf.createView('myview1', (30., 0., 0.), True)
     pf.view('myview1', True)
-
 
     pf.setDrawOptions({'bbox': 'last'})
     for i in range(19):
@@ -103,7 +117,8 @@ def run():
         pf.draw(F)
         bb = F.bbox()
         # create a bottom plate
-        B = pf.simple.rectangle(1, 1).swapAxes(1, 2).centered().scale(F.sizes()[0]*1.5)
+        B = pf.simple.rectangle(1, 1).swapAxes(1, 2).centered().scale(
+            F.sizes()[0]*1.5)
         pf.smooth()
         pf.draw(B, color='slategrey')
         # Fly at reasonable height
@@ -115,6 +130,8 @@ def run():
         steptime = float(totaltime)/nsteps
         pf.flyAlong(path, sleeptime=steptime)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

@@ -46,7 +46,7 @@ def parabolic_tower():
     b = -2*a*h1
     c = r
     d = h/n
-    g = lambda i: a*(d*i)**2 + b*d*i + c  # noqa: 731
+    g = lambda i: a*(d*i)**2 + b*d*i + c
     f = np.concatenate([
         [[[g(i), i, i], [g(i+1), i-1, i+1]],
          [[g(i), i, i], [g(i+1), i+1, i+1]],

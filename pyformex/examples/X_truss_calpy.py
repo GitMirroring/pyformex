@@ -26,7 +26,6 @@
 ##
 """X-shaped truss analysis
 
-
 .. metadata
   :level: advanced
   :topics: FEA
@@ -34,30 +33,16 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex.examples.X_truss import X_truss
+############################
+# Load the needed calpy modules
+from pyformex.plugins import calpy_itf  # noqa:401
+from calpy import fe_util, truss3d
+############################
 _name = pf.Path(__file__).stem
 
 
-import time
-
-from pyformex.examples.X_truss import X_truss
-
-############################
-# Load the needed calpy modules
-
-from pyformex.plugins import calpy_itf
-from calpy.fe_util import *
-from calpy.truss3d import *
-############################
-
-
 def run():
-    # if not pf.checkWorkdir():
-    #     error("No writable path: I can not execute the simulation.\nCopy the script to a writable path and try running from there.")
-    #     return
-
-    # ###########################
-
     pf.reset()
     pf.clear()
     pf.bgcolor('lightgrey')
@@ -86,9 +71,10 @@ def run():
     materials={'steel': {'E': 207000, 'nu': 0.3}}
     sections={'hor': 50, 'end': 40, 'dia': 40, 'vert': 30}
     properties = {'0': ['steel', 'hor'],
-                   '3': ['steel', 'end'],
-                   '2': ['steel', 'vert'],
-                   '1': ['steel', 'dia']}
+                  '3': ['steel', 'end'],
+                  '2': ['steel', 'vert'],
+                  '1': ['steel', 'dia'],
+                  }
 
     def getmat(key):
         """Return the 'truss material' with key (str or int)."""
@@ -107,7 +93,8 @@ def run():
     propset = model.propSet()
 
     pf.clear()
-    pf.draw(pf.Formex(reshape(coords, (coords.shape[0], 1, coords.shape[1]))), wait=False)
+    pf.draw(pf.Formex(coords.reshape(coords.shape[0], 1, coords.shape[1])),
+            wait=False)
     pf.draw(model)
 
 
@@ -122,20 +109,23 @@ def run():
     nr_fixed_support = elems[0][0]
     nr_moving_support = elems[n-1][1]
     nr_loaded = elems[2][1]  # right node of the 3-d element
-    bcon = ReadBoundary(nnod, 3, """
+    bcon = fe_util.ReadBoundary(nnod, 3, """
       all  0  0  1
       %d   1  1  1
       %d   0  1  1
     """ % (nr_fixed_support + 1, nr_moving_support + 1))
-    NumberEquations(bcon)
-    mats=array([getmat(i) for i in range(max(propset)+1)])
-    matnod = np.concatenate([reshape(props+1, (nelems, 1)), elems+1], 1)
-    ndof=bcon.max()
-    nlc=1
-    loads=np.zeros((ndof, nlc), pf.Float)
-    loads[:, 0]=AssembleVector(loads[:, 0], [0.0, -50.0, 0.0], bcon[nr_loaded, :])
+    fe_util.NumberEquations(bcon)
+    mats = np.array([getmat(i) for i in range(max(propset)+1)])
+    matnod = np.concatenate([np.reshape(props+1, (nelems, 1)), elems+1], 1)
+    ndof = bcon.max()
+    nlc = 1
+    loads = np.zeros((ndof, nlc), pf.Float)
+    loads[:, 0] = fe_util.AssembleVector(loads[:, 0], [0.0, -50.0, 0.0],
+                                         bcon[nr_loaded, :])
 
     # Running calpy analysis
+    import time
+    from contextlib import redirect_stdout
     print("Performing analysis: this may take some time")
     if pf.checkWorkdir():
         wrkdir = pf.cfg['workdir']
@@ -148,24 +138,17 @@ def run():
     outfile = (wrkdir / pf.Path(__file__).name).with_suffix('.out')
     print(f"outfile is {outfile}")
     print("Output is written to file '%s'" % outfile.resolve())
-    stdout_saved = sys.stdout
-    try:
-        with outfile.open('w') as fil:
-            sys.stdout = fil
+    with outfile.open('w') as fil:
+        with redirect_stdout(fil):
             print("# File created by pyFormex on %s" % time.ctime())
             print("# Script name: %s" % pf.script.scriptname)
-            displ, frc = static(coords, bcon, mats, matnod, loads, Echo=True)
+            displ, frc = truss3d.static(coords, bcon, mats, matnod, loads,
+                                        Echo=True)
             print("# Analysis finished on %s" % time.ctime())
-    finally:
-        sys.stdout = stdout_saved
-
 
     ################################
-    #Using pyFormex as postprocessor
+    # Using pyFormex as postprocessor
     ################################
-
-    from pyformex.gui.colorscale import ColorScale
-    from pyformex.opengl.decors import ColorLegend
 
     # Creating a formex for displaying results is fairly easy
     results = pf.Formex(coords[elems], np.arange(nelems))
@@ -178,16 +161,17 @@ def run():
     # vector val.
     val = frc[:, 0, 0]
     # create a colorscale
-    CS = ColorScale(['blue', 'yellow', 'red'], val.min(), val.max(), 0., 2., 2.)
+    CS = pf.ColorScale(['blue', 'yellow', 'red'], val.min(), val.max(),
+                       0., 2., 2.)
     cval = np.array([CS.color(v) for v in val])
-    #aprint(cval,header=['Red','Green','Blue'])
+    # aprint(cval,header=['Red','Green','Blue'])
     pf.clear()
     pf.draw(results, color=cval)
 
     pf.bgcolor('lightgreen')
     pf.linewidth(3)
     pf.drawText('Normal force in the truss members', (400, 100), size=12)
-    CLA = ColorLegend(CS, 256, 10, 20, 30, 200)
+    CLA = pf.ColorLegend(CS, 256, 10, 20, 30, 200)
     pf.decorate(CLA)
 
     # and a deformed plot

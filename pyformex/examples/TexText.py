@@ -36,21 +36,20 @@ using textures.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex.opengl.textext import FontTexture, Text, TextArray, Mark
 _name = pf.Path(__file__).stem
 
-from pyformex.opengl.textext import *
 
 def run():
     #
     # TODO: RESETALL does not properly layout the canvas in the viewport
     # caused by reset Viewport
     # add a viewport + reset layout does fix it
-    #resetAll()
+    # resetAll()
     pf.clear()
     pf.view('front')
     pf.smooth()
-    #ft = FontTexture.default()
+    # ft = FontTexture.default()
     ft = FontTexture('NotoSansMono-Condensed.3x32.png', 24)
     ftrows, ftcols = FontTexture.layout
 
@@ -58,9 +57,9 @@ def run():
     # - use the full character set in the default font as a texture
     # - the font textures are currently upside down, therefore we need
     #   to specify texcoords to flip the image
-    F = pf.Formex('4:0123').centered().scale(10).scale([ftcols, ftrows, 1]).toMesh()
-    A = pf.draw(F, color='yellow', texture=ft,
-             texcoords=np.array([[0, 1], [1, 1], [1, 0], [0, 0]]), texmode=2)
+    M = pf.Mesh(eltype='quad4').centered().scale(10).scale([ftcols, ftrows, 1])
+    pf.draw(M, color='yellow', texture=ft,
+            texcoords=np.array([[0, 1], [1, 1], [1, 0], [0, 0]]), texmode=2)
 
     # - draw 10x2 squares
     # - fill with specific text
@@ -68,10 +67,10 @@ def run():
     G = pf.Formex('4:0123').replicm((10, 2)).scale(10).rot(30).trl([10, 10, 0])
     text = [' pyFormex ', '  rules!  ']
     text = text[1] + text[0]
-    #tc = FontTexture.default().texCoords(text)
+    # tc = FontTexture.default().texCoords(text)
     tc = ft.texCoords(text)
-    pf.draw(G, color='pyformex_pink', texture=ft, texcoords=tc, texmode=2, ontop=True)
-
+    pf.draw(G, color='pyformex_pink', texture=ft, texcoords=tc, texmode=2,
+            ontop=True)
 
     # draw a cross at the center of the square
     # pos is 3D, therefore values are world coordinates
@@ -84,20 +83,26 @@ def run():
     pf.decorate(Text("Hegemony!", (10, 30), size=20, color='red'))
 
     # use a TextArray to draw text at the corners of the square
-    corners = F.coords[F.elems[0]]
-    U = TextArray(["Lower left corner", "Lower right corner"], pos=corners[:2], size=18, gravity='S')
+    corners = M.coords[M.elems[0]]
+    U = TextArray(["Lower left corner", "Lower right corner"],
+                  pos=corners[:2], size=18, gravity='S')
     pf.decorate(U)
-    V = TextArray(["Upper right corner", "Upper left corner"], pos=corners[2:], size=18, gravity='N')
+    V = TextArray(["Upper right corner", "Upper left corner"],
+                  pos=corners[2:], size=18, gravity='N')
     pf.decorate(V)
 
     # draw a cross at the upper corners using an image file
     imagefile = pf.cfg['datadir'] / 'mark_cross.png'
     image = pf.image2array(imagefile, 'RGBA')
-    X = pf.Formex('4:0123').scale(40).toMesh().align('000')
+    X = pf.Mesh(eltype='quad4').scale(40).align('000')
     # at the upper left corner using direct texture drawing techniques
-    pf.draw(X, texture=image, texcoords=np.array([[0, 1], [1, 1], [1, 0], [0, 0]]), texmode=0, rendertype=-1, opak=False, ontop=True, offset3d=[corners[3], corners[3], corners[3], corners[3]])
+    pf.draw(X, texture=image,
+            texcoords=np.array([[0, 1], [1, 1], [1, 0], [0, 0]]),
+            texmode=0, rendertype=-1, opak=False, ontop=True,
+            offset3d=[corners[3], corners[3], corners[3], corners[3]])
     # at the upper right corner, using a Mark
     pf.drawActor(Mark(corners[2], image, size=40, color='red'))
+
 
 if __name__ == '__draw__':
     run()

@@ -76,9 +76,7 @@ Currently there can only be one texture in a scene.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
 
 imagefile = pf.cfg['pyformexdir'] / 'data' / 'butterfly.png'
 
@@ -110,10 +108,12 @@ def run():
     ntexmodes = 4
     G = [F.trl(1, (1+i)*F.sizes()[1]) for i in range(ntexmodes)]
     for i in range(ntexmodes):
-        G[i].attrib(name='G%s'%i, texture=image, texmode=i, alpha=0.5)
+        G[i].attrib(name=f'G{i}', texture=image, texmode=i, alpha=0.5)
     drawNames(G)
     pf.draw([F, G])
 
+
 if __name__ == '__draw__':
     run()
+
 # End

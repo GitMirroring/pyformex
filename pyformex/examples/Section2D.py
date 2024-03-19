@@ -29,22 +29,17 @@
 
 Computing geometrical properties of plane sections.
 
-
 .. metadata
   :level: normal
   :topics: geometry, section2d
-  :techniques: 
+  :techniques:
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
-_name = pf.Path(__file__).stem
-
-
-
-from pyformex.plugins.section2d import *
-from pyformex import simple
+from pyformex import _I
+from pyformex.plugins import sectionize
+from pyformex.plugins.section2d import sectionChar, extendedSectionChar
 from pyformex.mydict import CDict
+_name = pf.Path(__file__).stem
 
 
 def showaxes(C, angle, size, color):
@@ -79,7 +74,7 @@ def close_loop_example():
     sorted = conn[0]
     print("Sorted elements:", sorted)
 
-    showInfo('Click to continue')
+    pf.showInfo('Click to continue')
     pf.clear()
     M = pf.Mesh(M.coords, sorted)
     pf.drawNumbers(M)
@@ -90,14 +85,14 @@ def run():
     pf.flat()
     pf.reset()
     examples = {'Square': square_example,
-                 'Rectangle': rectangle_example,
-                 'Circle': circle_example,
-                 'CloseLoop': close_loop_example,
-                 }
+                'Rectangle': rectangle_example,
+                'Circle': circle_example,
+                'CloseLoop': close_loop_example,
+                }
 
     res = pf.askItems([
         _I('example', text='Select an example', choices=list(examples.keys())),
-        ])
+    ])
     if res:
         F = examples[res['example']]()
         if F is None:
@@ -110,6 +105,8 @@ def run():
         pf.draw(G, bbox='last')
         showaxes([S['xG'], S['yG'], 0.], S['alpha'], F.dsize(), 'red')
 
+
 if __name__ == '__draw__':
     run()
+
 # End

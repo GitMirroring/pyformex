@@ -35,9 +35,7 @@ Shows how to draw with textures and how to set a background image.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
 
 
 def run():
@@ -61,6 +59,8 @@ def run():
 
     pf.bgcolor(color=['white', 'yellow', 'yellow', 'white'], image=image)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

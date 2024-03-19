@@ -34,7 +34,10 @@ Finite element models are geometrical models that consist of a unique
 set of nodal coordinates and one of more sets of elements.
 """
 from .femodel import FEModel, Model
-from .properties import *
+from .properties import (MaterialDB, SectionDB, ElemSection, ElemLoad,
+           EdgeLoad, CoordSystem, Amplitude, PropertyDB, Eset, Nset)
+from pyformex.fe.fe_abq import Step, Output, Result, AbqData
+
 
 
 

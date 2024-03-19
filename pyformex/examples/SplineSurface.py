@@ -58,28 +58,7 @@ currently unused.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
-
-
-
-
-##
-## What follows here may become a 'NurbsSurface' plugin
-##
-
-"""Definition of surfaces in pyFormex.
-
-This module defines classes and functions specialized for handling
-two-dimensional geometry in pyFormex.
-"""
-
-import numpy as np
-from pyformex import curve
-from pyformex.geometry import Geometry
-
-
-##############################################################################
 
 
 def rollCurvePoints(curve, n=1):
@@ -91,12 +70,9 @@ def rollCurvePoints(curve, n=1):
 
     This only works for PolyLine and BezierSpline (and derived) classes.
     """
-    if (isinstance(curve, PolyLine) or isinstance(curve, BezierSpline)) and curve.closed:
-        if isinstance(curve, PolyLine):
-            mult = 1
-        else:
-            mult = curve.degree
-        curve.coords[:-1] = roll(curve.coords[:-1], -mult*n, axis=0)
+    if isinstance(curve, pf.BezierSpline) and curve.closed:
+        mult = curve.degree
+        curve.coords[:-1] = np.roll(curve.coords[:-1], -mult*n, axis=0)
         curve.coords[-1] = curve.coords[0]
     else:
         raise ValueError("Expected a closed PolyLine or BezierSpline.")
@@ -145,7 +121,7 @@ class SplineSurface():
 
 
     def bbox(self):
-        return bbox(self.curves)
+        return pf.bbox(self.curves)
 
 
     def createGrid(self, nu, nv=None):
@@ -164,11 +140,13 @@ class SplineSurface():
 
 
     def vCurves(self):
-        return [BezierSpline(self.grid[:, i, :], curl=0.375) for i in range(self.grid.shape[1])]
+        return [pf.BezierSpline(self.grid[:, i, :], curl=0.375)
+                for i in range(self.grid.shape[1])]
 
 
     def uCurves(self):
-        return [BezierSpline(self.grid[i, :, :], curl=0.375) for i in range(self.grid.shape[0])]
+        return [pf.BezierSpline(self.grid[i, :, :], curl=0.375)
+                for i in range(self.grid.shape[0])]
 
 
     def approx(self, nu, nv):
@@ -177,7 +155,7 @@ class SplineSurface():
 
 
     def actor(self, **kargs):
-        return [draw(c, **kargs) for c in self.curves]
+        return [pf.draw(c, **kargs) for c in self.curves]
 
 
 def gridToMesh(grid, closed=False):
@@ -189,22 +167,9 @@ def gridToMesh(grid, closed=False):
         elems = np.concatenate([(elems+i) for i in range(nu-1)], axis=0)
         elems = np.concatenate([elems, [[nu-1, 0, nu, 2*nu-1]]], axis=0)
     else:
-        #drawNumbers(self.grid.reshape(-1,3))
-        #print elems
         elems = np.concatenate([(elems+i) for i in range(nu-1)], axis=0)
-    #print elems
-    #print nu
     elems = np.concatenate([(elems+i*nu) for i in range(nv)], axis=0)
-
-    x = grid.reshape(-1, 3)
-    #print nu,nv
-    #print x.shape
-    #print elems.shape
-    #print elems.min(),elems.max()
-    M = pf.Mesh(grid.reshape(-1, 3), elems)
-    #print M.elems
-    #drawNumbers(M.coords)
-    return M
+    return pf.Mesh(grid.reshape(-1, 3), elems)
 
 
 def createCircles(n):
@@ -214,11 +179,11 @@ def createCircles(n):
     They are non-uniformously scaled to yield ellipses, and then rotated
     and translated.
     """
-    C = curve.circle()
+    C = pf.curve.circle()
     t = np.arange(n+1) /float(n)
-    CL = [C.scale([1., a, 0.]) for a in 0.5 + np.arange(n+1) /float(n)]
-    CL = [Ci.rot(a, 2) for Ci, a in zip(CL, np.arange(n+1)/float(n)*45.)]
-    CL = [Ci.trl(2, a) for Ci, a in zip(CL, np.arange(n+1)/float(n)*4.)]
+    CL = [C.scale([1., a, 0.]) for a in 0.5 + t]
+    CL = [Ci.rot(a, 2) for Ci, a in zip(CL, t*45.)]
+    CL = [Ci.trl(2, a) for Ci, a in zip(CL, t*4.)]
     return CL
 
 
@@ -229,16 +194,17 @@ def createPowerCurves(nu, nv):
     transformed by two subsequent power law transformations:
     y = a*x**b and z = c*y**d.
     """
-    X = pf.Formex(origin()).replic(nu+1, 1.).coords.reshape(-1, 3)
+    X = pf.Formex(pf.origin()).replic(nu+1, 1.).coords.reshape(-1, 3)
     C = pf.BezierSpline(X)
     sx = C.dsize()
     sy = 0.5*sx
     sz = 0.25*sx
     powers = 1. * (np.arange(nv+1) * 2 - nv) / float(nv)
     print(powers)
-    powers = exp(powers)
+    powers = np.exp(powers)
     print(powers)
-    CL = [C.map1(1, lambda x:sy*(x/sx)**e, 0).map1(2, lambda x:sz*(x/sx)**e, 1) for e in powers]
+    CL = [C.map1(1, lambda x:sy*(x/sx)**e, 0).map1(2, lambda x:sz*(x/sx)**e, 1)
+          for e in powers]
     return CL
 
 
@@ -248,7 +214,7 @@ def readSplines():
     The geometry file splines.pgf is provided with the pyFormex distribution.
     """
     fn = pf.cfg['datadir'] / 'splines.pgf'
-    obj = readGeometry(fn)
+    obj = pf.readGeometry(fn)
     T = obj.values()
     print("Number of curves: %s" % len(T))
     print("Curve lengths: %s" % [len(Si.coords) for Si in T])
@@ -277,7 +243,6 @@ def area(C, nroll=0):
     The nroll parameter may be specified to roll the coordinates
     appropriately.
     """
-    #print(nroll)
     from pyformex.plugins.section2d import PlaneSection
     F = C.toFormex().rollAxes(nroll)
     S = PlaneSection(F)
@@ -296,7 +261,7 @@ def run():
             'Circles and Ellipses',
             'Power Curves',
             'Kinked Artery',
-            ]),
+        ]),
         _I('ncurve', value=12, text='Number of spline curves'),
         _I('nu', value=36, text='Number of cells along splines'),
         _I('refine', False),
@@ -305,12 +270,12 @@ def run():
         _I('aligndir', 1),
         _I('alignmax', True),
     ])
+    if res:
+        create_surface(**res)
 
-    if not res:
-        return
 
-    globals().update(res)
-
+def create_surface(base, ncurve, nu, refine, nv, align, aligndir, alignmax):
+    """Create and draw the surface"""
     if base == 'Circles and Ellipses':
         CL = createCircles(n=ncurve)
         nroll = 0
@@ -337,46 +302,37 @@ def run():
                 CL[i] = CL[i].reverse()
 
     if align:
-        #view('left')
         for Ci in CL:
-            #pf.clear()
             alignCurvePoints(Ci, aligndir, alignmax)
             pf.draw(Ci.pointsOn()[0], color='green')
-            #zoomAll()
-            #pf.pause()
-            #return
 
     pf.draw(CL)
-    pf.PF.update({'splines': CL})
+    pf.PF['splines'] = CL
     print("Number of points in the curves:", [Ci.coords.shape[0] for Ci in CL])
-
     PL = [Ci.approx(ndiv=1) for Ci in CL]
-
     createPL = False
     if createPL:
         pf.PF.update({'polylines': PL})
         pf.draw(PL, color='red')
         print("Number of points in the PolyLines:", [Ci.coords.shape[0] for Ci in PL])
 
-
     S = SplineSurface(CL, nu)
-    M = gridToMesh(S.grid, closed = S.uclosed)
+    M = gridToMesh(S.grid, closed=S.uclosed)
     M.attrib(name='quadsurface', color='yellow', bkcolor='steelblue')
     pf.draw(M)
-    pf.PF.update({'quadsurface': M})
+    pf.PF['quadsurface'] = M
 
     if refine:
         pf.clear()
         print("Refining to %s" % nv)
         S = SplineSurface(S.vCurves(), nv)
-        N = gridToMesh(S.grid, closed = S.uclosed)
+        N = gridToMesh(S.grid, closed=S.uclosed)
         pf.draw(N, color='magenta', bkcolor='olive')
-        pf.PF.update({'quadsurface-1': N})
-
+        pf.PF['quadsurface-1'] = N
     pf.zoomAll()
 
-##############################################################################
 
 if __name__ == '__draw__':
     run()
+
 # End

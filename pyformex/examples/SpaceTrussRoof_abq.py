@@ -26,7 +26,6 @@
 ##
 """Double Layer Flat Space Truss Roof
 
-
 .. metadata
   :level: advanced
   :topics: FEA
@@ -34,65 +33,29 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import fe
+from pyformex.examples.SpaceTrussRoof import createRoof
 _name = pf.Path(__file__).stem
 
-from pyformex.plugins.properties import *
-from pyformex.plugins.fe_abq import *
-import os
 
-def run():
-    ####
-    #Data
-    ###################
+def createModel(dx, ht, nx, ny):
+    """Create a finite elemnt model of a space truss roof."""
 
-    dx = 1800  # Modular size [mm]
-    ht = 900  # Deck height [mm]
-    nx = 4     # number of bottom deck modules in x direction
-    ny = 5   # number of bottom deck modules in y direction
+    # Create the geometry: See example SpaceTrussRoof
+    M = createRoof(dx, ht, nx, ny).toMesh()
 
-    q = -0.005  # distributed load [N/mm^2]
-
-
-    #############
-    #Creating the model
-    ###################
-
-    top = (pf.Formex('l:1').replicm((nx-1, ny)) + pf.Formex('l:2').replicm((nx, ny-1))).scale(dx)
-    top.setProp(3)
-    bottom = (pf.Formex('l:1').replicm((nx, ny+1)) + pf.Formex('l:2').replicm((nx+1, ny))).scale(dx).translate([-dx/2, -dx/2, -ht])
-    bottom.setProp(0)
-    T0 = pf.Formex(4*[[[0, 0, 0]]]) 	   # 4 times the corner of the top deck
-    T4 = bottom.select([0, 1, nx, nx+1])  # 4 nodes of corner module of bottom deck
-    dia = pf.connect([T0, T4]).replicm((nx, ny), (dx, dx))
-    dia.setProp(1)
-
-    F = (top+bottom+dia)
-
-    # Show upright
-    pf.createView('myview1', (0., -90., 0.))
+    # Show model
+    pf.createView('myview1', (10., 15., 0.))
     pf.clear()
     pf.linewidth(1)
-    pf.draw(F, view='myview1')
+    pf.draw(M, view='myview1')
 
-    ############
-    #Creating FE-model
-    ###################
-
-    M = F.toMesh()
-
-    ###############
-    #Creating elemsets
-    ###################
-    # Remember: elements in mesh are in the same order as elements in F
+    # Create element sets
     topbar = np.where(M.prop==3)[0]
     bottombar = np.where(M.prop==0)[0]
     diabar = np.where(M.prop==1)[0]
 
-    ###############
-    #Creating nodesets
-    ###################
-
+    # Create node sets
     nnod = M.ncoords()
     nlist = np.arange(nnod)
     count = np.zeros(nnod)
@@ -103,60 +66,76 @@ def run():
     topcorner = nlist[count==6]
     bottomedge = nlist[count==5]
     bottomcorner = nlist[count==3]
-    edge =  np.concatenate([topedge, topcorner])
+    print(topedge)
+    if ht > 0:
+        topedge, bottomedge = bottomedge, topedge
+        topcorner, bottomcorner = bottomcorner, topcorner
+    edge = np.concatenate([topedge, topcorner])
     support = np.concatenate([bottomedge, bottomcorner])
+    pf.draw(M.coords[field], color='black', marksize=8)
+    pf.draw(M.coords[edge], color='red', marksize=8)
+    pf.draw(M.coords[support], color='green', marksize=8)
 
-    ########################
-    #Defining and assigning the properties
-    #############################
+    # Define and assign properties
+    q = -0.005  # distributed load [N/mm^2]
+    Q = 0.5*q*dx*dx  # equivalent concentrated load in the nodes
+    P = fe.PropertyDB()
+    P.nodeProp(set=field, cload=[0, 0, Q, 0, 0, 0])
+    P.nodeProp(set=edge, cload=[0, 0, Q/2, 0, 0, 0])
+    P.nodeProp(set=support, bound=[1, 1, 1, 0, 0, 0])
 
-    Q = 0.5*q*dx*dx
-
-    P = PropertyDB()
-    P.nodeProp(set=field, cload = [0, 0, Q, 0, 0, 0])
-    P.nodeProp(set=edge, cload = [0, 0, Q/2, 0, 0, 0])
-    P.nodeProp(set=support, bound = [1, 1, 1, 0, 0, 0])
-
-    circ20 = ElemSection(section={'name': 'circ20', 'sectiontype': 'Circ', 'radius': 10, 'cross_section': 314.159}, material={'name': 'S500', 'young_modulus': 210000, 'shear_modulus': 81000, 'poisson_ratio': 0.3, 'yield_stress': 500, 'density': 0.000007850})
+    circ20 = fe.ElemSection(
+        section={
+            'name': 'circ20',
+            'sectiontype': 'Circ',
+            'radius': 10,
+            'cross_section': 314.159
+        },
+        material={
+            'name': 'S500',
+            'young_modulus': 210000,
+            'shear_modulus': 81000,
+            'poisson_ratio': 0.3,
+            'yield_stress': 500,
+            'density': 0.000007850
+        }
+    )
 
     # example of how to set the element type by set
     P.elemProp(set=topbar, section=circ20, eltype='T3D2')
     P.elemProp(set=bottombar, section=circ20, eltype='T3D2')
-
-    # alternatively, we can specify the elements by an index value
-    # in an array that we will pass in the Abqdata 'eprop' argument
-    P.elemProp(prop=1, section=circ20, eltype='T3D2')
-
+    P.elemProp(set=diabar, section=circ20, eltype='T3D2'),
     # Since all elements have same characteristics, we could just have used:
     #   P.elemProp(section=circ20,elemtype='T3D2')
     # But putting the elems in three sets allows for separate postprocessing
+    return M, P
 
+
+def run():
+    """Create FEA model and input file for an Abaqus simulation"""
+    pf.frontview('xz')
+    # !! The negative height is to have the largest dech at the bottom
+    M, P = createModel(1800., -900., 4, 5)
 
     # Print node and element property databases
-    for p in P.nprop:
-        print(p)
-    for p in P.eprop:
-        print(p)
+    P.print()
 
-
-
-    #############
-    #Writing the inputfile
-    ###################
-
-    step = Step(
-        out = [Output(type='field')],
-        res = [Result(kind='element', keys=['S']),
-                Result(kind='node', keys=['U'])
-                ]
-        )
-    model = FEModel(M)
-
+    # Write the Abaqus inputfile
+    step = fe.Step(
+        out=[fe.Output(type='field')],
+        res=[fe.Result(kind='element', keys=['S']),
+             fe.Result(kind='node', keys=['U'])
+             ]
+    )
+    model = fe.FEModel(M)
     if not pf.checkWorkdir():
         return
+    inpfile = fe.AbqData(model, P, [step], eprop=M.prop).write('SpaceTruss')
+    if pf.ack("Show the .INP file?"):
+        pf.showFile(inpfile)
 
-    AbqData(model, P, [step], eprop=F.prop).write('SpaceTruss')
 
 if __name__ == '__draw__':
     run()
+
 # End

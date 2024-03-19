@@ -26,15 +26,12 @@
 ##
 """TrussBridge
 
-
 .. metadata
   :level: normal
   :topics: geometry
   :techniques: color
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
@@ -81,11 +78,12 @@ def run():
 
     # Wind bracing
     nodes1 = nodes.select([2*i for i in range(n//2+1)]).translate([0, 0, -Bi])
-    nodes2 = nodes.select([2*i+1 for i in range(n//2)]).translate([0, 0, -Bi]).reflect(2)
+    nodes2 = nodes.select([2*i+1 for i in range(n//2)]).translate(
+        [0, 0, -Bi]).reflect(2)
     pf.draw(nodes1+nodes2)
-    wind_bracing = pf.formex.connect([nodes1, nodes2]) + pf.formex.connect([nodes2, nodes1], bias=[0, 1])
+    wind_bracing = pf.formex.connect([nodes1, nodes2]) + \
+        pf.formex.connect([nodes2, nodes1], bias=[0, 1])
     wind_bracing.setProp(5)
-
 
     # Assemble half bridge
     central = central_vertical + central_vertical.reflect(2)
@@ -94,13 +92,14 @@ def run():
     half_bridge = quarter + quarter.reflect(2) + deck_girders + wind_bracing
     pf.draw(half_bridge+central)
 
-
     # And a full bridge
     bridge = half_bridge + half_bridge.reflect(0) + central
 
     pf.clear()
     pf.draw(bridge)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

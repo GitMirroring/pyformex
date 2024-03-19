@@ -490,6 +490,7 @@ def askNewFilename(*args, **kargs):
     return askFilename(*args, **kargs)
 
 
+# TODO: this should have an option 'writable' to force return of a writable dir
 def askDirname(path=None, change=True, byfile=False, **kargs):
     """Interactively select a directory and change the current workdir.
 
@@ -499,12 +500,12 @@ def askDirname(path=None, change=True, byfile=False, **kargs):
 
     The selected directory becomes the new working directory, unless the
     user canceled the operation, or the change parameter was set to False.
+
+    Returns
+    -------
+    Path
+        The selected directory Path, or None if the dialog was canaceled.
     """
-    # if path is None:
-    #     path = pf.cfg['workdir']
-    # path = Path(path)
-    # if not path.is_dir():
-    #     path = path.parent
     mode = 'any' if byfile else 'dir'
     w = dialogs.FileDialog(
         path, filter='*', mode=mode, chdir=None, **kargs)
@@ -586,18 +587,17 @@ def checkWorkdir():
 
     Returns True if the current workdir is writable.
     """
-    try:
-        _ = pf.TempFile(dir='.')
-    except (FileNotFoundError, PermissionError):
+    if not pf.Path.cwd().is_writable_dir():
         pf.warning(
-            f"Your current working directory {pf.cfg['workdir']} does not exist "
-            f"or is not writable. Change your working directory to an "
-            f"existing path where you have write permission.")
-        askDirname()   # this also changes the current workdir
-        try:
-            _ = pf.TempFile(dir='.')
-        except (FileNotFoundError, PermissionError):
-            return False
+            f"Your current working directory {pf.cfg['workdir']} is not "
+            "writable. Change your working directory to an existing path "
+            "where you have write permission.")
+        while True:
+            path = askDirname()   # this also changes the current workdir
+            if path is None:
+                return False
+            if path.is_writable_dir():
+                break
     return True
 
 
@@ -2463,6 +2463,7 @@ def view(v, wait=True):
         pf.GUI.drawlock.lock()
 
 
+# TODO: angles as subsequent rotations x, y, z? If so, use other name: newView
 def createView(name, angles, addtogui=False):
     """Create a new named view (or redefine an old).
 

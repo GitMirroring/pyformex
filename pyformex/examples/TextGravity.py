@@ -30,30 +30,27 @@ Show the use of the text gravity parameter.
 
 .. metadata
   :level: beginner
-  :topics: 
+  :topics:
   :techniques: text
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex.opengl.decors import Grid2D
+from pyformex.opengl.textext import FontTexture
 _name = pf.Path(__file__).stem
 
-
-
-from pyformex.opengl.actors import *
-from pyformex.opengl.textext import *
 
 def run():
     pf.clear()
     pf.lights(False)
     x, y = pf.canvas.width()//2, pf.canvas.height()//2
-    H = Grid2D(x-200, y-200, x+200, y+200, 2, 2, rendertype=2, color='red', linewidth=2)
+    H = Grid2D(x-200, y-200, x+200, y+200, 2, 2, rendertype=2, color='red',
+               linewidth=2)
     pf.drawActor(H)
 
 
     pf.delay(2)
     for g in ['NW', 'N', 'NE', 'W', 'C', 'E', 'SW', 'S', 'SE']:
-        T = pf.drawText("XXX  %s  XXX"%g, (x, y), gravity=g, size=24)
+        T = pf.drawText(f"XXX  {g}  XXX", (x, y), gravity=g, size=24)
         pf.wait()
         pf.undecorate(T)
 
@@ -67,6 +64,8 @@ def run():
         pf.undecorate(S)
         pf.undecorate(T)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

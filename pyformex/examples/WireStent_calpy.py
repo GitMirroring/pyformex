@@ -26,7 +26,6 @@
 ##
 """Wire stent analysis
 
-
 .. metadata
   :level: advanced
   :topics: FEA
@@ -34,26 +33,16 @@
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
-_name = pf.Path(__file__).stem
-
-import math
-import time
-
 ############################
 # Load the needed calpy modules
-
-from pyformex.plugins import calpy_itf
-from calpy.fe_util import *
-from calpy.beam3d import *
-
+from pyformex.plugins import calpy_itf  # noqa:401
+from calpy import fe_util, beam3d
 ############################
-
+_name = pf.Path(__file__).stem
 
 #########################################
 ## Using pyFormex as geometric modeler ##
 #########################################
-import datetime
 
 
 def geometry():
@@ -81,18 +70,7 @@ def geometry():
 
 def analysis(stent):
     """Perform a stent analysis."""
-    global outfilename
-
-    if pf.checkWorkdir():
-        workdir = pf.cfg['workdir']
-    else:
-        tmpdir = pf.TempDir()
-        workdir = tmpdir.path
-    outfilename = workdir / 'WireStent_calpy.out'
-    outfile = open(outfilename, 'w')
-    print("Output is written to file '%s' in %s" % (outfilename, pf.Path.cwd()))
-    stdout_saved = sys.stdout
-    sys.stdout = outfile
+    import time
     print("# File created by pyFormex on %s" % time.ctime())
     print("# Script name: %s" % pf.script.scriptname)
 
@@ -116,8 +94,8 @@ def analysis(stent):
     # while incrementing node numbers with 1 (for calpy)
     # (remember props are 1,2,3, so are OK)
 
-    thirdnode = nnod*ones(shape=(nel, 1), dtype=int)
-    matnr = reshape(stent.prop, (nel, 1))
+    thirdnode = nnod * np.ones(shape=(nel, 1), dtype=int)
+    matnr = stent.prop.reshape(nel, 1)
     elements = np.concatenate([elems+1, thirdnode, matnr], 1)
 
     # Create endnode sets (with calpy numbering)
@@ -130,7 +108,7 @@ def analysis(stent):
         count[n] += 1
     unconnected = np.arange(nnod)[count==1]
     zvals = nodes[unconnected][:, 2]
-    #print zlo,zhi,zmi,zvals
+    # print zlo,zhi,zmi,zvals
     end0 = unconnected[zvals<zmi]
     end1 = unconnected[zvals>zmi]
     print("Nodes at end 0:", end0)
@@ -138,7 +116,7 @@ def analysis(stent):
 
     # Create End Connectors to enforce radial boundary conditions
     coords_end0 = coords[end0]
-    extra_nodes = coords_end0 * array([0.80, 0.80, 1.0])
+    extra_nodes = coords_end0 * np.array([0.80, 0.80, 1.0])
     nnod0 = nnod
     coords = np.concatenate([coords, extra_nodes])
     nnod = coords.shape[0]
@@ -161,15 +139,15 @@ def analysis(stent):
     s += "  %d  1  1  1  1  1  1\n" % nnod0
     print("Specified boundary conditions")
     print(s)
-    bcon = ReadBoundary(nnod, 6, s)
-    NumberEquations(bcon)
+    bcon = fe_util.ReadBoundary(nnod, 6, s)
+    fe_util.NumberEquations(bcon)
     print(bcon)
 
     # Materials (E, G, rho, A, Izz, Iyy, J)
     mats = np.zeros((4, 7), float)
-    A = math.pi * wire_diameter ** 2
-    Izz = Iyy = math.pi * wire_diameter ** 4 / 4
-    J = math.pi * wire_diameter ** 4 / 2
+    A = np.pi * wire_diameter ** 2
+    Izz = Iyy = np.pi * wire_diameter ** 4 / 4
+    J = np.pi * wire_diameter ** 4 / 2
     E = 207000.
     nu = 0.3
     G = E/2/(1+nu)
@@ -185,18 +163,14 @@ def analysis(stent):
     loads = np.zeros((ndof, nlc), float)
     zforce = [0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
     for n in end1:  # NO +1 HERE!
-        loads[:, 0] = AssembleVector(loads[:, 0], zforce, bcon[n, :])
+        loads[:, 0] = fe_util.AssembleVector(loads[:, 0], zforce, bcon[n, :])
 
     # Perform analysis
     import calpy
     calpy.options.optimize=True
     print(elements)
-    displ, frc = static(coords, bcon, mats, elements, loads, Echo=True)
-
+    displ, frc = beam3d.static(coords, bcon, mats, elements, loads, Echo=True)
     print("# Analysis finished on %s" % time.ctime())
-    sys.stdout = stdout_saved
-    outfile.close()
-
     return coords, elements, displ, frc
 
 
@@ -228,7 +202,7 @@ def postproc(coords, elements, displ, frc):
     # create a colorscale
     CS = ColorScale(['blue', 'yellow', 'red'], val.min(), val.max(), 0., 2., 2.)
     cval = np.array([CS.color(v) for v in val])
-    #aprint(cval,header=['Red','Green','Blue'])
+    # aprint(cval,header=['Red','Green','Blue'])
     pf.clear()
     pf.draw(results, color=cval)
 
@@ -261,6 +235,7 @@ def run():
 
     This function can also be run without GUI.
     """
+    global outfilename
 
     stent = geometry()
 
@@ -269,15 +244,27 @@ def run():
         pf.clear()
         pf.draw(stent, view='iso')
 
-    results = analysis(stent)
+    from contextlib import redirect_stdout
+    print("Performing analysis: this may take some time")
+    if pf.checkWorkdir():
+        workdir = pf.cfg['workdir']
+    else:
+        tmpdir = pf.TempDir()
+        workdir = tmpdir.path
+    outfilename = workdir / 'WireStent_calpy.out'
+    outfile = open(outfilename, 'w')
+    print("Output is written to file '%s' in %s" % (outfilename, pf.Path.cwd()))
+    with outfile.open('w') as fil:
+        with redirect_stdout(fil):
+            results = analysis(stent)
 
     if pf.options.gui:
-         postproc(*results)
-
-         if pf.ack("Show the analysis output file?"):
-             pf.showFile(outfilename)
+        postproc(*results)
+        if pf.ack("Show the analysis output file?"):
+            pf.showFile(outfilename)
 
 
 if __name__ == '__draw__':
     run()
+
 # End

@@ -39,9 +39,7 @@ working directory. Point your WebGL capable browser to the created
   :topics: export
   :techniques: webgl
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
@@ -58,10 +56,12 @@ def createGeometry():
     S = pf.simple.sphere().scale(1.2)
 
     # A Cone
-    T = pf.simple.sector(1.0, 360., 6, 36, h=1.0, diag='u').toSurface().scale(1.5).reverse()
+    T = pf.simple.sector(1.0, 360., 6, 36, h=1.0, diag='u').toSurface().scale(
+        1.5).reverse()
 
     # A Cylinder
-    C = pf.simple.cylinder(1.2, 1.5, 24, 4, diag='u').toSurface().trl([0.5, 0.5, 0.5]).reverse()
+    C = pf.simple.cylinder(1.2, 1.5, 24, 4, diag='u').toSurface().trl(
+        [0.5, 0.5, 0.5]).reverse()
 
     # A Cube
     D = pf.simple.cuboid().scale(3)
@@ -74,34 +74,11 @@ def createGeometry():
     # Attributes can be created using different styles.
 
     # Style 1: specify them as parameters in the attrib() method call
-    S.attrib(
-        name = 'Sphere',
-        caption = 'A sphere',
-        color = 'red',
-        alpha = 0.7,
-        )
-
-    T.attrib(
-        name = 'Cone',
-        caption = 'A cone',
-        color = 'blue',
-        alpha = 1.0,
-       )
-
-    C.attrib(
-        name = 'Cylinder',
-        caption = 'A cylinder',
-        color = 'cyan',
-        bkcolor = 'green',
-        alpha = 1.0,
-        )
-
-    D.attrib(
-        name = 'Cube',
-        caption = 'A cube',
-        color = 'yellow',
-        visible = False,
-        )
+    S.attrib(name='Sphere', caption='A sphere', color='red', alpha=0.7)
+    T.attrib(name='Cone', caption='A cone', color='blue', alpha=1.0)
+    C.attrib(name='Cylinder', caption='A cylinder', color='cyan',
+             bkcolor='green', alpha=1.0)
+    D.attrib(name='Cube', caption='A cube', color='yellow', visible=False)
 
     # Style 2: alternately, you can directly set the values as attributes
     # on the created attrib. This style is mostly used to modify or add

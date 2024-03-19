@@ -30,7 +30,6 @@ This example illustrates the use of Coords.projectOnSurface and
 trisurface.intersectSurfaceWithLines as a method to render a 2D image
 onto a 3D surface.
 
-
 .. metadata
   :level: normal
   :topics: surface
@@ -40,16 +39,14 @@ import pyformex as pf
 from pyformex import _I
 _name = pf.Path(__file__).stem
 
-# from pyformex import elements
-from pyformex.gui.widgets import ImageView
 
-def loadImage(fn):
-    global image, scaled_image
-    image = QImage(fn)
-    if image.isNull():
-        pf.warning("Could not load image '%s'" % fn)
-        return None
-    return image
+# def loadImage(fn):
+#     global image, scaled_image
+#     image = QImage(fn)
+#     if image.isNull():
+#         pf.warning("Could not load image '%s'" % fn)
+#         return None
+#     return image
 
 
 def makeGrid(nx, ny, eltype):
@@ -60,7 +57,7 @@ def makeGrid(nx, ny, eltype):
     return eltype.toFormex().replicm((nx, ny)).resized(1.).centered()
 
 
-def drawImage(grid, base, patch):
+def drawImage(grid, base, patch, pcolor):
     """Draw the image on the specified patch grid.
 
     The image colors are specified in the global variable pcolor.
@@ -68,32 +65,30 @@ def drawImage(grid, base, patch):
     Each element of grid will be filled by a kx*ky patch of colors.
     """
     mT = [patch.isopar('quad8', x, base) for x in grid.coords]
-    return [pf.draw(i, color=c, alpha=0.99, bbox='last', nolight=True, wait=False) for i, c in zip(mT, pcolor)]
+    return [pf.draw(i, color=c, alpha=0.99, bbox='last', nolight=True,
+                    wait=False) for i, c in zip(mT, pcolor)]
 
 
 def run():
-    global viewer, pcolor, px, py
+    global viewer
     pf.clear()
     pf.smooth()
     pf.lights(True)
     pf.transparent(False)
     pf.view('iso')
 
-    image = None
-    scaled_image = None
-
     # read the teapot surface
     T = pf.TriSurface.read(pf.cfg['datadir'] / 'teapot1.off')
     xmin, xmax = T.bbox()
-    T= T.trl(-T.center()).scale(4./(xmax[0]-xmin[0])).setProp(2)
+    T = T.trl(-T.center()).scale(4./(xmax[0]-xmin[0])).setProp(2)
     pf.draw(T)
 
     # default image file
-    dfilename = pf.cfg['datadir'] / 'benedict_6.jpg'
-    viewer = ImageView(dfilename, maxheight=200)
-
+    filename = pf.cfg['datadir'] / 'benedict_6.jpg'
+    viewer = pf.ImageView(filename, maxheight=200)
     res = pf.askItems([
-        _I('filename', dfilename, text='Image file', itemtype='filename', filter='img', mode='exist', preview=viewer),
+        _I('filename', filename, text='Image file', itemtype='filename',
+           filter='img', mode='exist', preview=viewer),
         viewer,
         _I('px', 4, text='Number of patches in x-direction'),
         _I('py', 6, text='Number of patches in y-direction'),
@@ -101,40 +96,30 @@ def run():
         _I('ky', 30, text='Height of a patch in pixels'),
         _I('scale', 0.8, text='Scale factor'),
         _I('trl', [-0.4, -0.1, 2.], itemtype='point', text='Translation'),
-        ])
+    ])
+    if res:
+        project_image(T, **res)
 
-    if not res:
-        return
 
-    globals().update(res)
-
+def project_image(T, filename, px, py, kx, ky, scale, trl):
     nx, ny = px*kx, py*ky  # pixels
-    print('The image is reconstructed with %d x %d pixels'%(nx, ny))
-
-    F = pf.Formex('4:0123').replicm((nx, ny)).centered()
-    if image is None:
-        print("Loading image")
-        image = pf.Image.open(filename)
-        wpic, hpic = image.size
-        print(f"Image size is {wpic}x{hpic}")
-
-    if image is None:
-        return
+    print(f'The image is reconstructed with {nx} x {ny} pixels')
+    print("Loading image")
+    image = pf.Image.open(filename)
+    wpic, hpic = image.size
+    print(f"Image size is {wpic}x{hpic}")
 
     # Create the colors
     color = pf.image2array(image, size=(nx, ny), gl=True)
     # Reorder by patch
     pcolor = color.reshape((py, ky, px, kx, 3)).swapaxes(1, 2).reshape(-1, kx*ky, 3)
     print("Shape of the colors array: %s" % str(pcolor.shape))
-
     mH = makeGrid(px, py, pf.elements.Quad8)
-
     try:
         ratioYX = float(hpic)/wpic
         mH = mH.scale(ratioYX, 1)  # Keep original aspect ratio
     except Exception:
         pass
-
     mH0 = mH.scale(scale).translate(trl)
 
     dg0 = pf.draw(mH0, mode='wireframe')
@@ -145,7 +130,7 @@ def run():
     # Create the transforms
     base = makeGrid(1, 1, pf.elements.Quad8).coords[0]
     patch = makeGrid(kx, ky, pf.elements.Quad4).toMesh()
-    d0 = drawImage(mH0, base, patch)
+    d0 = drawImage(mH0, base, patch, pcolor)
 
     # Direction of projection
     v = [0., 0., 1.]
@@ -162,22 +147,24 @@ def run():
 
     dp = pf.draw(pts, marksize=6, color='white')
     mH2 = pf.Formex(pts.reshape(-1, 8, 3))
-
     x = pf.formex.connect([mH0.points(), mH2.points()])
     dx = pf.draw(x)
 
     print("Create projection mapping using the grid points")
-    d2 = drawImage(mH2.trl([0., 0., 0.01]), base, patch)
-    # small translation to make sure the image is above the surface, not cutting it
+    drawImage(mH2.trl([0., 0., 0.01]), base, patch, pcolor)
+    # the small translation is to make sure the image is
+    # above the surface, not cutting it
 
     print("Finally show the finished image")
-    pf.undraw(dp);
-    pf.undraw(dx);
-    pf.undraw(d0);
-    pf.undraw(dg0);
+    pf.undraw(dp)
+    pf.undraw(dx)
+    pf.undraw(d0)
+    pf.undraw(dg0)
     pf.view('front')
     pf.zoomAll()
 
+
 if __name__ == '__draw__':
     run()
+
 # End

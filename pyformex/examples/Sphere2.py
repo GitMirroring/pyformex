@@ -38,12 +38,9 @@ south pole.
   :topics: geometry, surface, sphere
   :techniques: color
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
-from pyformex.simple import sphere2, sphere3
 
 def run():
     pf.reset()
@@ -56,8 +53,8 @@ def run():
     pf.setView('front')
     for i in range(ns):
         print("nx=%s, ny=%s" % (nx, ny))
-        b = sphere2(nx, ny, bot=-90, top=90).translate(0, -1.0)
-        s = sphere3(nx, ny, bot=-90, top=90)
+        b = pf.simple.sphere2(nx, ny, bot=-90, top=90).translate(0, -1.0)
+        s = pf.simple.sphere3(nx, ny, bot=-90, top=90)
         s = s.translate(0, 1.0)
         s.setProp(3)
         pf.clear()
@@ -68,6 +65,8 @@ def run():
         ny = int(m*ny)
         pf.sleep(2)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

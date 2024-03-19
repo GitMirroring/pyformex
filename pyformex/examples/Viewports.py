@@ -33,10 +33,9 @@ Demonstrate multiple viewports.
   :topics: surface
   :techniques: viewport, color
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
+
 
 def atExit():
     print("EXITING")
@@ -47,21 +46,20 @@ def run():
     pf.reset()
     pf.smoothwire()
 
-    nsl = 0
     F = pf.Formex.read(pf.cfg['datadir'] / 'horse.pgf')
 
     pf.layout(1)
-    FA = pf.draw(F, view='front')
+    pf.draw(F, view='front')
     pf.drawText('Viewport 0', (20, 20), size=20)
 
     pf.pause(msg='NEXT: Create Empty Viewport 1')
     pf.layout(2)
     pf.smooth()
-    FA = pf.draw(F, view='front')
+    pf.draw(F, view='front')
     pf.drawText('Viewport 1', (20, 20), size=20)
     pf.GUI.viewports.updateAll()
     pf.pause()
-    return
+    # return
 
     pf.pause(msg='NEXT: Create Viewport 2 and draw in green')
     pf.layout(3)
@@ -69,7 +67,7 @@ def run():
 
     pf.pause(msg='NEXT: Link Viewport 2 to Viewport 0')
 
-    linkViewport(2, 0)
+    pf.linkViewport(2, 0)
     pf.GUI.viewports.updateAll()
 
     pf.pause(msg='NEXT: Create 4 Viewports all linked to Viewport 0')
@@ -77,7 +75,7 @@ def run():
     pf.layout(4, 2)
     pf.viewport(0)
     for i in range(1, 4):
-        linkViewport(i, 0)
+        pf.linkViewport(i, 0)
 
     pf.pause(msg='NEXT: Change background colors in the viewports')
 
@@ -101,4 +99,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End

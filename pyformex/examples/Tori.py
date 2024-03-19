@@ -27,18 +27,14 @@
 #
 """Torus variants
 
-
 .. metadata
   :level: normal
   :topics: geometry
   :techniques: programming, widgets, globals
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I
 _name = pf.Path(__file__).stem
-
-
 
 
 def torus(m, n, surface=True):
@@ -90,4 +86,5 @@ def run():
 
 if __name__ == '__draw__':
     run()
+
 # End

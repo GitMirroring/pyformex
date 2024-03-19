@@ -37,13 +37,11 @@ voxelization of a closed surface.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I, _G
+from pyformex.plugins.imagearray import saveGreyImage
 _name = pf.Path(__file__).stem
 
-from pyformex.plugins.imagearray import saveGreyImage, array2image
-
 filename = pf.cfg['datadir'] / 'horse.off'
-
 
 def createSurface(surface, filename, grade, **kargs):
     """Create and draw a closed surface from input data
@@ -68,26 +66,6 @@ def showGreyImage(a):
     F = pf.Formex('4:0123').repm([a.shape[1], a.shape[0]], [0, 1], [1., 1.]).setProp(a)
     return pf.draw(F)
 
-def saveGreyImage(a, f, flip=True):
-    """Save a 2D int array as a grey image.
-
-    Parameters:
-
-    - `a`: int array (nx,ny) with values in the range 0..255. These are
-      the grey values of the pixels.
-    - `f`: filename
-    - `flip`: by default, the vertical axis is flipped, so that images are
-      stored starting at the top. If your data already have the vertical axis
-      downward, use flip=False.
-
-    """
-    a = pf.at.checkArray(a, ndim=2, kind='u', allow='i').astype(np.uint8)
-    array2image(a, f)
-    # c = np.flipud(a)
-    # c = np.dstack([c, c, c])
-    # im = numpy2qimage(c)
-    # im.save(f)
-
 
 def saveScan(scandata, surface, filename, showimages=False, **kargs):
     """Save the scandata for the surface"""
@@ -103,7 +81,7 @@ def saveScan(scandata, surface, filename, showimages=False, **kargs):
         name = 'sphere'
     else:
         name = pf.utils.projectName(filename)
-    fs = pf.NameSequence(name, '.png')
+        fs = pf.NameSequence(name, '.png')
 
     if showimages:
         pf.clear()
@@ -134,7 +112,7 @@ def run():
         _G('Scan', [
             _I('resolution', 100),
         ]),
-    ], enablers = [
+    ], enablers=[
         ('surface', 'file', 'filename', ),
         ('surface', 'sphere', 'grade', ),
     ])
@@ -148,18 +126,16 @@ def run():
             vox, P = S.voxelize(nmax, return_formex=True)
         scale = P.sizes() / np.array(vox.shape)
         origin = P.bbox()[0]
-        print("Box size: %s" % P.sizes())
-        print("Data size: %s " % np.array(vox.shape))
-        print("Scale: %s" % scale)
-        print("Origin: %s" % P.bbox()[0])
+        print(f"Box size: {P.sizes()}")
+        print(f"Data size: {np.array(vox.shape)}")
+        print(f"Scale: {scale}")
+        print(f"Origin: {origin}")
         pf.draw(P, marksize=5)
         pf.transparent()
         saveScan(vox, showimages=True, **res)
 
 
-# The following is to make it work as a script
 if __name__ == '__draw__':
     run()
-
 
 # End

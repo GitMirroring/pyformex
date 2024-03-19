@@ -35,31 +35,26 @@ of a plane cross section along thay curve.
   :techniques: sweep, spiral
   :name: SpiralSweep
 """
-import numpy as np
-import pyformex as pf
-from pyformex import _I, _G, _C, _T
-_name = pf.Path(__file__).stem
-
-
 import re
 import random
-_I = pf._I
-_G = pf._G
+import numpy as np
+import pyformex as pf
+from pyformex import _I, _G
+_name = pf.Path(__file__).stem
 
-pf.linewidth(2)
-pf.clear()
+# Speed functions of the spiral
+rfuncs = {
+    'constant': lambda x, a: a[0],
+    'linear (Archimedes)': lambda x, a: a[0] + a[1]*x,
+    'quadratic': lambda x, a: a[0] + a[1]*x + a[2]*x*x,
+    'exponential (equi-angular)': lambda x, a: a[0] + a[1] * np.exp(a[2]*x),
+}
+rfunc_choices = list(rfuncs)
+rfunc_default = rfunc_choices[1]
 
-rfuncs = [
-    'linear (Archimedes)',
-    'quadratic',
-    'exponential (equi-angular)',
-    'constant',
-#    'custom',
-]
-
-# Define a dictionary of planar cross sections
+# Planar cross sections
 cross_sections = {}
-# select the planar patterns from the pf.simple.module
+# planar patterns from pf.simple
 for cs in pf.simple.Pattern:
     if re.search('[a-zA-Z]', pf.simple.Pattern[cs][2:]) is None:
         cross_sections[cs] = pf.simple.Pattern[cs]
@@ -74,19 +69,19 @@ cross_sections.update({
     'triangle_cross': '3:012023034041',
     'solid_square': '4:0123',
     'solid_triangle': '3:012',
-    })
+})
 cross_choices = list(cross_sections.keys())
 random.shuffle(cross_choices)
 
 dialog_items = [
-    _I('nmod', 100, text='Number of cells along spiral'),
+    _I('nseg', 100, text='Number of cells along spiral'),
     _I('turns', 2.5, text='Number of 360 degree turns'),
-    _I('rfunc', None, text='Spiral function', choices=rfuncs),
+    _I('rfunc', rfunc_default, text='Spiral function', choices=rfunc_choices),
     _I('coeffs', (1., 0.5, 0.2), text='Coefficients in the spiral function'),
     _I('spiral3d', 0.0, text='Out of plane factor'),
     _I('spread', False, text='Spread points evenly along spiral'),
     _I('nwires', 1, text='Number of spirals'),
-    _G('sweep', text='Sweep Data', check=False, items= [
+    _G('sweep', text='Sweep Data', check=False, items=[
         _I('cross_section', choices=cross_choices,
             text='Shape of cross section'),
         _I('cross_rotate', 0.,
@@ -94,10 +89,9 @@ dialog_items = [
         _I('cross_upvector', '2',
             text='Cross section vector that keeps its orientation'),
         _I('cross_scale', 0., text='Cross section scaling factor'),
-        ]),
+    ]),
     _I('flyalong', False, text='Fly along the spiral'),
-   ]
-
+]
 
 def drawSpiralCurve(PL, nwires, color1, color2=None):
     if color2 is None:
@@ -110,34 +104,26 @@ def drawSpiralCurve(PL, nwires, color1, color2=None):
     pf.draw(PL.coords, color=color2, marksize=5, ontop=True)
 
 
-def createCrossSection():
-    CS = pf.Formex(cross_sections[cross_section])
-    if cross_rotate:
-        CS = CS.rotate(cross_rotate)
-    if cross_scale:
-        CS = CS.scale(cross_scale)
+def createCrossSection(section, rotate, scale):
+    CS = pf.Formex(cross_sections[section])
+    if rotate:
+        CS = CS.rotate(rotate)
+    if scale:
+        CS = CS.scale(scale)
     CS = CS.swapAxes(0, 2)
     # Convert to Mesh, because that has a sweep() method
     return CS.toMesh()
 
 
-def createSpiralCurve(turns, nseg):
-    a, b, c = coeffs
-    rfunc_defs = {
-        'constant':                   lambda x: a,
-        'linear (Archimedes)':        lambda x: a + b*x,
-        'quadratic':                  lambda x: a + b*x + c*x*x,
-        'exponential (equi-angular)': lambda x: a + b * np.exp(c*x),
-#        'custom' :                    lambda x: a + b * np.sqrt(c*x),
-    }
-    rf = rfunc_defs[rfunc]
+def createSpiralCurve(turns, nseg, rfunc, coeffs, spiral3d, **kargs):
+    from functools import partial
+    rf = partial(rfuncs[rfunc], coeffs=coeffs),
     if spiral3d:
-        zf = lambda x: spiral3d * rf(x)
+        zf = lambda x, coeffs: spiral3d * rf(x, coeffs)
     else:
-        zf = lambda x: 0.0
-
+        zf = lambda x, coeffs: 0.0
     X = pf.simple.grid1(nseg+1).scale(turns*2*np.pi/nseg)
-    Y = X.spiral((1,0,2), rfunc=rf, zfunc=zf, angle_spec=pf.RAD)
+    Y = X.spiral((1, 0, 2), rfunc=rf, zfunc=zf, angle_spec=pf.RAD)
     return pf.PolyLine(Y)
 
 
@@ -146,9 +132,15 @@ def show():
     if not dialog.validate():
         return
     pf.clear()
-    globals().update(dialog.results)
+    res = dialog.results
+    spread = res.pop('spread')
+    sweep = res.pop('sweep')
+    nwires = res.pop('nwires')
+    flyalong = res.pop('flyalong')
+    upvector = res.pop('cross_upvector')
+    cross = pf.utils.subDict(res, prefix='cross_', strip=True, remove=True)
 
-    PL = createSpiralCurve(turns, nmod)
+    PL = createSpiralCurve(**res)
     drawSpiralCurve(PL, nwires, 'red', 'blue')
 
     if spread:
@@ -158,17 +150,13 @@ def show():
         pf.clear()
         drawSpiralCurve(PL, nwires, 'green', 'blue')
 
-
     if sweep:
-
-        CS = createCrossSection()
+        CS = createCrossSection(**cross)
         pf.clear()
-        #draw(CS)
-        #return
-
         pf.draw(CS)
         pf.wait()
-        structure = CS.sweep(PL, normal=[1., 0., 0.], upvector=eval(cross_upvector), avgdir=True)
+        structure = CS.sweep(PL, normal=[1., 0., 0.],
+                             upvector=eval(upvector), avgdir=True)
         pf.clear()
         pf.smoothwire()
         pf.draw(structure, color='red', bkcolor='cyan')
@@ -178,10 +166,10 @@ def show():
             pf.draw(structure, color='orange')
 
     if flyalong:
-        pf.flyAlong(PL.scale(1.1).trl([0.0, 0.0, 0.2]), upvector=[0., 0., 1.], sleeptime=0.1)
+        pf.flyAlong(PL.scale(1.1).trl([0.0, 0.0, 0.2]), upvector=[0., 0., 1.],
+                    sleeptime=0.1)
 
         pf.view('front')
-
 
 
 def close():
@@ -206,17 +194,10 @@ def timeOut():
 
 def createDialog():
     global dialog
-
     # Create the dialog
-    dialog = pf.Dialog(caption=_name, store=_name+'_ data',
-        items = dialog_items,
-        actions = [('Close', close), ('Show', show)],
-        default = 'Show'
-        )
-
-    # Update its data from stored values
-    if '_Sweep_data_' in pf.PF:
-        dialog.updateData(pf.PF['_Sweep_data_'])
+    dialog = pf.Dialog(
+        caption=_name, store=_name+'_ data', items=dialog_items,
+        actions=[('Close', close), ('Show', show)], default='Show')
 
 
 def run():
@@ -227,6 +208,8 @@ def run():
     dialog.show(timeoutfunc=timeOut)
     pf.script.scriptLock(__file__)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

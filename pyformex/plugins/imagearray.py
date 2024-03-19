@@ -149,7 +149,8 @@ def array2image(ar, filename):
     filename: :term:`path_like`
         The name of the file where the image is to be saved.
     """
-    im = PIL.Image.fromarray(ar)
+    im = Image.fromarray(ar)
+    print(f"SAVING IMAGE {ar.shape=}, {im.mode=}")
     im.save(filename)
 
 
@@ -510,17 +511,11 @@ def saveGreyImage(a, f, flip=True):
         If True (default), the vertical axis is flipped, so that images are
         stored starting at the top. If your data already have the vertical axis
         downward, use flip=False.
-
-    Note
-    ----
-    This stores the image as an RGB image with equal values for all
-    three color components.
     """
-    a = at.checkArray(a, ndim=2, kind='u', allow='i').astype(np.uint8)
-    c = np.flipud(a)
-    c = np.dstack([c, c, c])
-    im = numpy2qimage(c)
-    im.save(f)
+    a = pf.at.checkArray(a, ndim=2, kind='u', allow='i').astype(np.uint8)
+    if flip:
+        a = np.flipud(a)
+    array2image(a, f)
 
 
 # End

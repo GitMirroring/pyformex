@@ -684,7 +684,10 @@ class Gui(QtWidgets.QMainWindow):
             label = 'App:'
             name = appname
             from pyformex import apps
-            app = apps.load(appname)
+            try:
+                app = apps.load(appname)
+            except (ImportError, ModuleNotFoundError):
+                app = None
             if app is None:
                 self.canPlay = False
                 try:

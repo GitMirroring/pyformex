@@ -44,7 +44,6 @@ of Wedge6 (magenta) and Hex8 (cyan) type.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
@@ -80,6 +79,8 @@ def run():
     pf.clear()
     pf.draw(ML)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

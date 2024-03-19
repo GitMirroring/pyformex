@@ -34,7 +34,6 @@ on an object.
   :topics: image
   :techniques: color, field, field color, slider
 """
-import numpy as np
 import pyformex as pf
 from pyformex import _I
 _name = pf.Path(__file__).stem

@@ -30,19 +30,20 @@
 .. metadata
   :level: beginner
   :topics: dialog
-  :techniques: 
+  :techniques:
 """
-import numpy as np
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
 _name = pf.Path(__file__).stem
 
 
 def run():
-    pf.error("This is a simulated error, to demonstrate how an error message would be shown to the user.\nJust click OK and the error will go away.")
+    pf.error("This is a simulated error, to demonstrate how an error message "
+             "would be shown to the user.\nJust click OK and the error will "
+             "go away.")
 
 
-    pf.warning("This is a warning. A warning draws attention of the user on special conditions.")
+    pf.warning("This is a warning. A warning draws attention of the user on "
+               "special conditions.")
 
     pf.showInfo("""..
 
@@ -66,6 +67,8 @@ This should therefore start on a new line.
 
     pf.selectItems(["a", "ccc", "bb", "dddd"], sort=True)
 
+
 if __name__ == '__draw__':
     run()
+
 # End

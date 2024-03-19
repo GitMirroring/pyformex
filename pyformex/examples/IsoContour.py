@@ -43,7 +43,7 @@ _name = pf.Path(__file__).stem
 
 def show_contours(filename, value, n, levelmin, levelmax, npalette, alpha):
     color = pf.image2array(filename, gl=True)
-    #print(f"{color.shape=}")
+    # print(f"{color.shape=}")
     ny, nx = color.shape[:2]   # pixels move fastest in x-direction!
     color = color.reshape(-1, 3)
     F = pf.Formex('1:0').replicm((nx, ny))

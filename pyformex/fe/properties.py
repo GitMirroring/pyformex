@@ -661,8 +661,12 @@ class PropertyDB():
                 tag = [tag]
             tag = [str(t) for t in tag]  # tags are always converted to strings
             prop = [p for p in prop if 'tag' in p and p['tag'] in tag]
+        if not isinstance(attr, (list, tuple)):
+            raise ValueError("'attr' should be a list or a tuple")
         for a in attr:
             prop = [p for p in prop if a in p and p[a] is not None]
+        if not isinstance(noattr, (list, tuple)):
+            raise ValueError("'noattr' should be a list or a tuple")
         for a in noattr:
             prop = [p for p in prop if a not in p or p[a] is None]
         if delete:
