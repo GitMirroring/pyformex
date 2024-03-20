@@ -33,7 +33,6 @@ Source available from https://github.com/nschloe/meshio
 
 """
 import pyformex as pf
-from pyformex.path import Path
 from pyformex import software
 software.Module.require('meshio')
 import meshio    # noqa: E402

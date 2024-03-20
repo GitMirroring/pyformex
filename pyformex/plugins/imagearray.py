@@ -38,8 +38,6 @@ import numpy as np
 from PIL import Image
 
 import pyformex as pf
-from pyformex import utils
-from pyformex import arraytools as at
 from pyformex.gui import QtGui, QImage
 
 QColor = QtGui.QColor
@@ -156,7 +154,7 @@ def array2image(ar, filename):
 
 def image2string(filename):
     # defer import for startup efficiency
-    im = PIL.Image.open(filename)
+    im = Image.open(filename)
     nx, ny = im.size[0], im.size[1]
     try:
         data = im.tostring("raw", "RGBA", 0, -1)

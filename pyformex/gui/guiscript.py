@@ -2298,7 +2298,7 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
         else:
             F = pf.Formex('1:0')
         F = F.replicm((nx, ny)).centered()
-        F.attrib(color=color.reshape(-1,3), colormap=colortable, nolight=True,
+        F.attrib(color=color.reshape(-1, 3), colormap=colortable, nolight=True,
                  imageshape=(nx, ny))
         # Draw the grid using the image colors
         FA = draw(F)

@@ -31,12 +31,7 @@ Determine the (inner) voronoi diagram of a triangulated surface.
 Determine approximation for the centerline.
 """
 import numpy as np
-
-from pyformex import arraytools as at
-from pyformex import Path
-from pyformex import utils
-from pyformex.trisurface import TriSurface
-from pyformex.coords import Coords
+import pyformex as pf
 from pyformex.connectivity import Connectivity
 from pyformex.plugins import tetgen
 
@@ -57,10 +52,10 @@ def circumcenter(nodes, elems):
     Wy = nodesKwadOne[:, [0, 1, 3, 4]]
     Wz = nodesKwadOne[:, [0, 1, 2, 4]]
     # calculate derminants of the 4 by 4 arrays
-    Dx = at.det4(Wx[elems])
-    Dy = -at.det4(Wy[elems])
-    Dz = at.det4(Wz[elems])
-    alfa = at.det4(nodesOne[elems[:]])
+    Dx = pf.at.det4(Wx[elems])
+    Dy = -pf.at.det4(Wy[elems])
+    Dz = pf.at.det4(Wz[elems])
+    alfa = pf.at.det4(nodesOne[elems[:]])
     # circumcenters
     centers = np.column_stack([Dx[:]/(2*alfa[:]), Dy[:]/(2*alfa[:]), Dz[:]/(2*alfa[:])])
     # calculate radii of the circumscribed spheres
@@ -84,12 +79,12 @@ def voronoi(fn):
     of the voronoi spheres.
     """
     fn = pf.Path(fn)
-    S = TriSurface.read(fn)
+    S = pf.TriSurface.read(fn)
     ftype = fn.lsuffix
     if ftype != '.smesh':
         fn = fn.with_suffix('.smesh')
         S.write(fn)
-    _ = utils.command('tetgen -zpv %s' % fn)
+    _ = pf.command('tetgen -zpv %s' % fn)
     # information tetrahedra
     elems = tetgen.readEleFile(fn.with_suffix('.1.ele'))[0]
     nodes = tetgen.readNodeFile(fn.with_suffix('.1.node'))[0]
@@ -110,12 +105,12 @@ def voronoiInner(fn):
     of the voronoi spheres.
     """
     fn = pf.Path(fn)
-    S = TriSurface.read(fn)
+    S = pf.TriSurface.read(fn)
     ftype = fn.lsuffix
     if ftype != '.smesh':
         fn = fn.with_suffix('.smesh')
         S.write(fn)
-    _ = utils.command('tetgen -zp %s' % fn)
+    _ = pf.command('tetgen -zp %s' % fn)
     # information tetrahedra
     elems = tetgen.readEleFile(fn.with_suffix('.1.ele'))[0]
     nodes = tetgen.readNodeFile(fn.with_suffix('.1.node'))[0]
@@ -204,8 +199,8 @@ def connectVorNodes(nodes, radii):
         t = t1*t2
         t[i] = False
         w1 = np.where(t == 1)[0]
-        c = Coords(nodes[w1])
-        d =c.distanceFromPoint(nodes[i]).reshape(-1)
+        c = pf.Coords(nodes[w1])
+        d = c.distanceFromPoint(nodes[i]).reshape(-1)
         w2 = d < radii[w1] + radii[i]
         w = w1[w2]
         for j in w:

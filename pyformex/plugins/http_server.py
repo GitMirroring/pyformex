@@ -34,8 +34,6 @@ import os
 import subprocess
 
 import pyformex as pf
-from pyformex import utils
-from pyformex.path import Path
 
 
 class HttpServer:
@@ -92,7 +90,7 @@ class HttpServer:
         os.chdir(path)
         if port is None:
             port = get_free_socket()
-        P = utils.system(f'python3 -m http.server {port}', wait=False)
+        P = pf.system(f'python3 -m http.server {port}', wait=False)
         if P.poll() is None:
             # The server is running
             print(f"Created new HttpServer serving {path}")
@@ -147,8 +145,8 @@ class HttpServer:
             Settings menu.
         """
         if self.P.poll() is None:
-            utils.system(f"{pf.cfg['browser']} localhost:{self.port}/{url}",
-                         wait=False)
+            pf.system(f"{pf.cfg['browser']} localhost:{self.port}/{url}",
+                      wait=False)
             print(f"HttpServer on port {self.port} showing url {url}")
         else:
             pf.warning("The HttpServer has stopped")

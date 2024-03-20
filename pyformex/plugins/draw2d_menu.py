@@ -33,7 +33,6 @@ has 3D coordinates in the global cartesian coordinate system.
 """
 import pyformex as pf
 from . import draw2d
-pg = pf.gui.guicore
 
 ################################## Menu #############################
 
@@ -52,11 +51,11 @@ def create_menu(before='help'):
         ("&Split Curve", draw2d.split_curve),
         ("---", None),
     ]
-    w = pg.menu.Menu('Draw2d', items=MenuData, parent=pf.GUI.menu, before=before)
+    w = pf.gui.menu.Menu('Draw2d', items=MenuData, parent=pf.GUI.menu, before=before)
     return w
 
 def on_reload():
-    draw.setDrawOptions({'bbox': 'last'})
+    pf.setDrawOptions({'bbox': 'last'})
 
 
 # End

@@ -35,8 +35,7 @@ skip_unknown_eltype: bool
 """
 import re
 import numpy as np
-from pyformex import Path
-from pyformex import arraytools as at
+import pyformex as pf
 
 _re_eltypeB = re.compile(
     r"^(?P<type>B)(?P<ndim>[23])(?P<degree>\d)?(?P<mod>(OS)?H*)$")
@@ -308,7 +307,7 @@ def _do_SYSTEM(opts, data):
     if B is None:
         r = None
     else:
-        r = at.rotmat(np.array([A, B, C]))
+        r = pf.at.rotmat(np.array([A, B, C]))
     system = (t, r)
 
 
@@ -318,7 +317,7 @@ def _do_NODE(opts, data):
     nnodes = len(data)
     print(f"Read {nnodes} nodes")
     ndata = len(data[0].split())
-    if isinstance(datadir, Path):
+    if isinstance(datadir, pf.Path):
         filename = datadir / f"{part['name']}-NODE.data"
         print(f"Write nodes to {filename}")
         with open(filename, 'w') as f:
@@ -397,7 +396,7 @@ def _do_ELEMENT(opts, data):
                 data = [d if c <= 0 else d + ', -1'*c
                         for c, d in zip(missing, data)]
                 print("Added missing extra nodes")
-        if isinstance(datadir, Path):
+        if isinstance(datadir, pf.Path):
             elemfile = datadir / f"{part['name']}-ELEMENT.data"
             with open(elemfile, 'w') as f:
                 f.write(',\n'.join(data))

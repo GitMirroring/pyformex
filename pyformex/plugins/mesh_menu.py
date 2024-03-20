@@ -29,8 +29,7 @@
 Plugin menu with mesh operations.
 """
 import pyformex as pf
-pg = pf.gui.guicore
-
+_I = pf.gui.widgets._I
 _name_ = 'mesh_menu_'
 
 ##################### selection and annotations ##########################
@@ -41,76 +40,71 @@ selection = pf.GS
 
 def doOnSelectedMeshes(method):
     """Apply some method to all selected meshes"""
-    meshes = selection.checkOrAsk(allowed=Mesh)
+    meshes = selection.checkOrAsk(allowed=pf.Mesh)
     if not meshes:
         return
 
     meshes = [method(m) for m in meshes]
     pf.PF.update2(selection.names, meshes)
-    gs.clear()
+    pf.clear()
     selection.draw()
 
 
 def reverseMesh():
     """Fuse the nodes of a Mesh"""
-    doOnSelectedMeshes(Mesh.reverse)
+    doOnSelectedMeshes(pf.Mesh.reverse)
 
 def removeDegenerate():
-    doOnSelectedMeshes(Mesh.removeDegenerate)
+    doOnSelectedMeshes(pf.Mesh.removeDegenerate)
 
 def removeDuplicate():
-    doOnSelectedMeshes(Mesh.removeDuplicate)
+    doOnSelectedMeshes(pf.Mesh.removeDuplicate)
 
 def compactMesh():
     """Compact the Mesh"""
-    doOnSelectedMeshes(Mesh.compact)
+    doOnSelectedMeshes(pf.Mesh.compact)
 
 def peelOffMesh():
     """Peel the Mesh"""
-    doOnSelectedMeshes(Mesh.peel)
+    doOnSelectedMeshes(pf.Mesh.peel)
 
 
 def fuseMesh():
     """Fuse the nodes of a Mesh"""
-    meshes = selection.checkOrAsk(allowed=Mesh)
+    meshes = selection.checkOrAsk(allowed=pf.Mesh)
     if not meshes:
         return
 
-    res = askItems(caption='Fuse parameters', items=[
-        _I('Relative Tolerance', 1.e-5),
-        _I('Absolute Tolerance', 1.e-5),
-        _I('Shift', 0.5),
-        _I('Points per box', 1)])
+    res = pf.askItems(caption='Fuse parameters', items=[
+        _I('rtol', 1.e-5, text='Relative Tolerance'),
+        _I('atol', 1.e-5, text='Absolute Tolerance'),
+        _I('shift', 0.5, text='Shift'),
+        _I('ppb', 1, text='Points per box')])
     if not res:
         return
 
     before = [m.ncoords() for m in meshes]
-    meshes = [m.fuse(
-        rtol = res['Relative Tolerance'],
-        atol = res['Absolute Tolerance'],
-        shift = res['Shift'],
-        ppb = res['Points per box'],
-        ) for m in meshes]
+    meshes = [m.fuse(**res) for m in meshes]
     after = [m.ncoords() for m in meshes]
     print("Number of points before fusing: %s" % before)
     print("Number of points after fusing: %s" % after)
     names = ["%s_fused" % n for n in selection.names]
     pf.PF.update2(names, meshes)
     selection.set(names)
-    gs.clear()
+    pf.clear()
     selection.draw()
 
 
 def smoothMesh():
     """Smooth the Mesh."""
-    meshes = selection.checkOrAsk(allowed=Mesh)
+    meshes = selection.checkOrAsk(allowed=pf.Mesh)
     if not meshes:
         return
 
     _name = 'Smoothing parameters'
     _data = _name + '_data'
-    res = askItems(caption=_name, store=_data, items=[
-        _I('niter',1, min=1),
+    res = pf.askItems(caption=_name, store=_data, items=[
+        _I('niter', 1, min=1),
         _I('lamb', 0.5, min=0.0, max=1.0),
         _I('mu', -0.5, min=-1.0, max=0.0),
         _I('border', choices=['sep', 'fix', 'incl'],),
@@ -124,7 +118,7 @@ def smoothMesh():
 
     meshes = [m.smooth(**res) for m in meshes]
     pf.PF.update2(selection.names, meshes)
-    pg.clear()
+    pf.clear()
     selection.draw()
 
 
@@ -132,14 +126,15 @@ def subdivideMesh():
     """Create a mesh by subdividing existing elements.
 
     """
-    meshes = selection.checkOrAsk(allowed=Mesh)
+    meshes = selection.checkOrAsk(allowed=pf.Mesh)
     if not meshes:
         return
 
     eltypes = {m.elName() for m in meshes}
     print("eltypes in selected meshes: %s" % eltypes)
     if len(eltypes) > 1:
-        pf.warning("I can only subdivide meshes with the same element type\nPlease narrow your selection before trying conversion.")
+        pf.warning("I can only subdivide meshes with the same element type\n"
+                   "Please narrow your selection before trying conversion.")
         return
 
     oktypes = ['tri3', 'quad4']
@@ -152,7 +147,7 @@ def subdivideMesh():
         items = [_I('ndiv', 4)]
     elif eltype == 'quad4':
         items = [_I('nx', 4), _I('ny', 4)]
-    res = askItems(items)
+    res = pf.askItems(items)
 
     if not res:
         return
@@ -162,7 +157,7 @@ def subdivideMesh():
         ndiv = [res['nx'], res['ny']]
     meshes = [m.subdivide(*ndiv) for m in meshes]
     pf.PF.update2(selection.names, meshes)
-    gs.clear()
+    pf.clear()
     selection.draw()
 
 
@@ -170,50 +165,56 @@ def convertMesh():
     """Transform the element type of the selected meshes.
 
     """
-    meshes = selection.checkOrAsk(allowed=Mesh)
+    meshes = selection.checkOrAsk(allowed=pf.Mesh)
     if not meshes:
         return
 
     eltypes = {m.eltype for m in meshes}
     print("eltypes in selected meshes: %s" % [str(e) for e in eltypes])
     if len(eltypes) > 1:
-        pf.warning("I can only convert meshes with the same element type\nPlease narrow your selection before trying conversion.")
+        pf.warning("I can only convert meshes with the same element type\n"
+                   "Please narrow your selection before trying conversion.")
         return
     if len(eltypes) == 1:
         fromtype = eltypes.pop()
-        choices = ["%s -> %s" % (fromtype, to) for to in fromtype.conversions]
+        choices = [f"{fromtype} -> {to}" for to in fromtype.conversions]
         if len(choices) == 0:
-            pf.warning("Sorry, can not convert a %s mesh"%fromtype)
+            pf.warning(f"Sorry, can not convert a {fromtype} mesh")
             return
-        res = askItems([
-            _I('_conversion', itemtype='vradio', text='Conversion Type', choices=choices),
+        res = pf.askItems([
+            _I('_conversion', itemtype='vradio', text='Conversion Type',
+               choices=choices),
             _I('_compact', True),
-            _I('_merge', itemtype='hradio', text="Merge Meshes", choices=['None', 'Each', 'All']),
-            ])
+            _I('_merge', itemtype='hradio', text="Merge Meshes",
+               choices=['None', 'Each', 'All']),
+        ])
         if res:
-            globals().update(res)
+            _conversion = res['_conversion']
+            _compact = res['_compact']
+            _merge = res['_merge']
             print("Selected conversion %s" % _conversion)
             totype = _conversion.split()[-1]
             names = ["%s_converted" % n for n in selection.names]
             meshes = [m.convert(totype) for m in meshes]
             if _merge == 'Each':
                 meshes = [m.fuse() for m in meshes]
-            elif  _merge == 'All':
+            elif _merge == 'All':
                 from pyformex.mesh import mergeMeshes
                 # print(_merge)
                 coords, elems = mergeMeshes(meshes)
                 # print(elems)
                 ## names = [ "_merged_mesh_%s" % e.nplex() for e in elems ]
-                ## meshes = [ Mesh(coords,e,eltype=meshes[0].eltype) for e in elems ]
+                ## meshes = [ pf.Mesh(coords,e,eltype=meshes[0].eltype) for e in elems ]
                 ## print meshes[0].elems
-                meshes = [Mesh(coords, e, m.prop, m.eltype) for e, m in zip(elems, meshes)]
+                meshes = [pf.Mesh(coords, e, m.prop, m.eltype)
+                          for e, m in zip(elems, meshes)]
             if _compact:
                 print("compacting meshes")
                 meshes = [m.compact() for m in meshes]
 
             pf.PF.update2(names, meshes)
             selection.set(names)
-            gs.clear()
+            pf.clear()
             selection.draw()
 
 
@@ -221,13 +222,13 @@ def renumberMesh(order='elems'):
     """Renumber the nodes of the selected Meshes.
 
     """
-    meshes = selection.checkOrAsk(allowed=Mesh)
+    meshes = selection.checkOrAsk(allowed=pf.Mesh)
     if not meshes:
         return
 
     meshes = [M.renumber(order) for M in meshes]
     pf.PF.update2(selection.names, meshes)
-    gs.clear()
+    pf.clear()
     selection.draw()
 
 
@@ -249,7 +250,7 @@ def getBorderMesh():
     """Create the border Meshes for the selected Meshes.
 
     """
-    meshes = selection.checkOrAsk(allowed=Mesh)
+    meshes = selection.checkOrAsk(allowed=pf.Mesh)
     if not meshes:
         return
 
@@ -257,23 +258,23 @@ def getBorderMesh():
     names = ["%s_border" % n for n in selection.names]
     pf.PF.update2(names, meshes)
     selection.set(names)
-    gs.clear()
+    pf.clear()
     selection.draw()
 
 
 def colorByFront():
     S = selection.check(single=True)
     if S:
-        res  = askItems([_I('front type', choices=['node', 'edge']),
-                         _I('number of colors', -1),
-                         _I('front width', 1),
-                         _I('start at', 0),
-                         _I('first prop', 0),
-                         ])
+        res = pf.askItems([_I('front type', choices=['node', 'edge']),
+                           _I('number of colors', -1),
+                           _I('front width', 1),
+                           _I('start at', 0),
+                           _I('first prop', 0),
+                           ])
         pf.app.processEvents()
         if res:
             selection.remember()
-            with Timing() as t:
+            with pf.Timing() as t:
                 ftype = res['front type']
                 nwidth = res['front width']
                 maxval = nwidth * res['number of colors']
@@ -293,7 +294,7 @@ def partitionByConnection():
     S = selection.check(single=True)
     if S:
         selection.remember()
-        with Timing() as t:
+        with pf.Timing() as t:
             S.prop = S.partitionByConnection()
         nprops = S.prop.max()+1
         print(f"Partitioned in {nprops} parts ({t.mem:.6f} sec.)")
@@ -314,7 +315,7 @@ def create_menu(before='help'):
             ("In element order", renumberMesh),
             ("In random order", renumberMeshRandom),
             ("In frontal order", renumberMeshFront),
-            ]),
+        ]),
         ("&Subdivide", subdivideMesh),
         ("&Smooth", smoothMesh),
         ("&Get border mesh", getBorderMesh),
@@ -323,8 +324,8 @@ def create_menu(before='help'):
         ("&Partition By Connection", partitionByConnection),
         ("---", None),
     ]
-    m = pg.menu.Menu('Mesh', items=MenuData, parent=pf.GUI.menu, before=before)
+    m = pf.gui.menu.Menu('Mesh', items=MenuData, parent=pf.GUI.menu,
+                         before=before)
     return m
-
 
 # End

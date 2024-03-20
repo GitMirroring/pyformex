@@ -28,10 +28,10 @@
 
 """
 import pyformex as pf
-pg = pf.gui.guicore
+_I = pf.gui.widgets._I
 
 def about():
-    pg.showInfo("""Jobs.py
+    pf.showInfo("""Jobs.py
 
 This is pyFormex plugin allowing the user to
 - submit computational jobs to a cluster,
@@ -79,13 +79,17 @@ def configure():
         return [_I(k, pf.cfg[k]) for k in keylist]
 
     jobs_settings = [
-        _I('jobs/host', pf.cfg['jobs/host'], text="Host", tooltip="The host machine where your job input/output files are located.", choices=pf.cfg['jobs/hosts']),  # ,buttons=[('Add Host',addHost)]),
+        _I('jobs/host', pf.cfg['jobs/host'], text="Host", tooltip="The host "
+           "machine where your job input/output files are located.",
+           choices=pf.cfg['jobs/hosts']),
+        # ,buttons=[('Add Host',addHost)]),
         _I('jobs/inputdir', pf.cfg['jobs/inputdir'], text="Input directory"),
         _I('jobs/outputdir', pf.cfg['jobs/outputdir'], text="Output directory"),
-        _I('_addhost_', '', text="New host", tooltip="To set a host name that is not yet in the list of hosts, you can simply fill it in here."),
-        ]
+        _I('_addhost_', '', text="New host", tooltip="To set a host name that "
+           "is not yet in the list of hosts, you can simply fill it in here."),
+    ]
 
-    dia = widgets.Dialog(
+    dia = pf.Dialog(
         caption='pyFormex Settings',
         store=pf.cfg, save=False,
         items=jobs_settings,
@@ -138,7 +142,8 @@ def transferFiles(host, userdir, files, targetdir):
     return P.returncode
 
 
-def rsyncFiles(srcdir, tgtdir, include=['*'], exclude=[], exclude_first=False, rsh='ssh -q', chmod='ug+rwX,o-rwx', opts='-rv'):
+def rsyncFiles(srcdir, tgtdir, include=['*'], exclude=[], exclude_first=False,
+               rsh='ssh -q', chmod='ug+rwX,o-rwx', opts='-rv'):
     """Transfer files remotely using rsync
 
     Parameters:
@@ -182,7 +187,8 @@ def rsyncFiles(srcdir, tgtdir, include=['*'], exclude=[], exclude_first=False, r
     exclude = ' '.join(["--exclude '%s'" % i for i in exclude])
     if exclude_first:
         include, exclude = exclude, include
-    cmd = "rsync -e '%s' --chmod=%s %s %s %s/ %s %s" % (rsh, chmod, include, exclude, srcdir, tgtdir, opts)
+    cmd = "rsync -e '%s' --chmod=%s %s %s %s/ %s %s" % (
+        rsh, chmod, include, exclude, srcdir, tgtdir, opts)
     P = pf.command(cmd, shell=True)
     return P
 
@@ -206,14 +212,16 @@ def submitJob(srcdir, tgtdir, include=[], delete_old=True):
 
     """
     if delete_old:
-        P = rsyncFiles(srcdir, tgtdir, include=[], exclude=['*'], exclude_first=True, opts=' -rv --delete --delete-excluded')
+        P = rsyncFiles(srcdir, tgtdir, include=[], exclude=['*'],
+                       exclude_first=True, opts=' -rv --delete --delete-excluded')
         if P.returncode:
             pf.warning("Could not delete old files from request folder!")
 
     if include:
         P = rsyncFiles(srcdir, tgtdir, include=include, exclude=['*'])
     else:
-        P = rsyncFiles(srcdir, tgtdir, exclude=['*.request'], include=include, exclude_first=True)
+        P = rsyncFiles(srcdir, tgtdir, exclude=['*.request'], include=include,
+                       exclude_first=True)
     if P.returncode:
         print(P.stdout)
     else:
@@ -229,13 +237,13 @@ def remoteCommand(host=None, command=None):
     command: the command line
     """
     if host is None or command is None:
-        res = askItems(
+        res = pf.askItems(
             [_I('host', choices=['bumpfs', 'bumpfs2', '--other--']),
-              _I('other', '', text='Other host name'),
-              _I('command', 'hostname'),
-              ],
-            enablers = [('host', '--other--', 'other')],
-            )
+             _I('other', '', text='Other host name'),
+             _I('command', 'hostname'),
+             ],
+            enablers=[('host', '--other--', 'other')],
+        )
 
     if res:
         host = res['host']
@@ -259,7 +267,8 @@ def runLocalProcessor(filename='', processor='abaqus'):
     if filename:
         filename = pf.Path(filename)
     else:
-        filename = pf.askFilename(pf.cfg['workdir'], filter="Abaqus input files (*.inp)", mode='exist')
+        filename = pf.askFilename(
+            pf.cfg['workdir'], filter="Abaqus input files (*.inp)", mode='exist')
     cpus = '6'
     if filename:
         jobname = filename.stem
@@ -284,18 +293,23 @@ def submitToCluster(filename=None):
     if filename:
         filename = pf.Path(filename)
     else:
-        filename = pf.askFilename(pf.cfg['workdir'], filter="Abaqus input files (*.inp)", mode='exist')
+        filename = pf.askFilename(
+            pf.cfg['workdir'], filter="Abaqus input files (*.inp)", mode='exist')
     if filename:
         jobname = filename.stem
         dirname = filename.parent
         add_all = jobname == dirname
-        res = askItems([
+        res = pf.askItems([
             _I('jobname', jobname, text='Cluster job name/directory'),
-            _I('add_all', add_all, text='Include all the files in the input directory', tooltip='If unchecked, only the jobname.inp and jobname.request files comprise the job'),
+            _I('add_all', add_all,
+               text='Include all the files in the input directory',
+               tooltip="If unchecked, only the jobname.inp and jobname.request "
+               "files comprise the job"),
             _I('ncpus', 4, text='Number of cpus', min=1, max=1024),
-            _I('abqver', 'default', text='Abaqus Version', choices=pf.cfg['jobs/abqver']),
+            _I('abqver', 'default', text='Abaqus Version',
+               choices=pf.cfg['jobs/abqver']),
             _I('postabq', False, text='Run postabq on the results?'),
-            ])
+        ])
         if res:
             reqtxt = 'cpus=%s\n' % res['ncpus']
             reqtxt += 'abqver=%s\n' % res['abqver']
@@ -319,7 +333,7 @@ def submitToCluster(filename=None):
 
 def killClusterJob(jobname=None):
     """Kill a job to the cluster."""
-    res = askItems([('jobname', '')])
+    res = pf.askItems([('jobname', '')])
     if res:
         jobname = res['jobname']
         host = pf.cfg['jobs/host']
@@ -344,7 +358,7 @@ def checkResultsOnServer(host=None, userdir=None):
     """
     global the_host, the_userdir, the_jobnames
     if host is None or userdir is None:
-        res = askItems([
+        res = pf.askItems([
             _I('host', choices=['bumpfs', 'bumpfs2', 'other']),
             _I('other', '', text='Other host name'),
             _I('status', choices=['results', 'running', 'custom']),
@@ -376,7 +390,7 @@ def checkResultsOnServer(host=None, userdir=None):
 
 
 def changeTargetDir(field):
-    return pg.draw.askDirname(field.value())
+    return pf.draw.askDirname(field.value())
 
 
 def getResultsFromServer(jobname=None, targetdir=None, ext=['.fil']):
@@ -391,21 +405,22 @@ def getResultsFromServer(jobname=None, targetdir=None, ext=['.fil']):
                 ('host', pf.cfg['jobs/host']),
                 ('userdir', 'bumper/results'),
                 ('jobname', ''),
-                ]
+            ]
         else:
             jobname_input = [
                 _I('jobname', the_jobname, choices=the_jobnames)
-                ]
+            ]
 
         print(jobname_input)
-        res = askItems(jobname_input + [
+        res = pf.askItems(jobname_input + [
             _I('target dir', targetdir, itemtype='button', func=changeTargetDir),
-            _I('create subdir', False, tooltip="Create subdir (with same name as remote) in target dir"),
+            _I('create subdir', False, tooltip="Create subdir (with same name "
+               "as remote) in target dir"),
             ('.post.py', True),
             ('.fil', False),
             ('.odb', False),
             _I('other', [], tooltip="A list of '.ext' strings"),
-            ])
+        ])
         if res:
             host = res.get('host', the_host)
             userdir = res.get('userdir', the_userdir)
@@ -413,17 +428,16 @@ def getResultsFromServer(jobname=None, targetdir=None, ext=['.fil']):
             targetdir = res['target dir']
             if res['create subdir']:
                 targetdir = targetdir / jobname
-                mkdir(targetdir)
+                pf.mkdir(targetdir)
             ext = [e for e in ['.fil', '.post.py', '.odb'] if res[e]]
             res += [e for e in res['other'] if e.startswith('.')]
     if jobname and ext:
         files = ['%s%s' % (jobname, e) for e in ext]
         userdir = "%s/%s" % (userdir, jobname)
-        with busyCursor():
+        with pf.busyCursor():
             if transferFiles(host, userdir, files, targetdir) == 0:
                 the_jobname = jobname
                 print("Files successfully transfered")
-
 
 
 ####################################################################
@@ -442,7 +456,8 @@ def create_menu(before='help'):
         ("&Get results from server", getResultsFromServer),
         ("&Execute remote command", remoteCommand),
         ("---", None),
-        ]
-    return menu.Menu('Jobs', items=MenuData, parent=pf.GUI.menu, before=before)
+    ]
+    return pf.gui.menu.Menu('Jobs', items=MenuData, parent=pf.GUI.menu,
+                            before=before)
 
 # End

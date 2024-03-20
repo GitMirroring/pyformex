@@ -33,22 +33,12 @@ on a plane with any orientation in space. The constructed geometry always
 has 3D coordinates in the global cartesian coordinate system.
 """
 import numpy as np
-
 import pyformex as pf
-from ..gui import guiscript as pg
-_I = pg._I
-from pyformex import coords
-from pyformex import utils
 from pyformex.plugins import objects
-
-# from pyformex.coords import bbox
-from pyformex.geomtools import triangleCircumCircle
-from pyformex.core import PolyLine, BezierSpline
-from pyformex.script import export, named
-from pyformex.plugins.nurbs import NurbsCurve
-from pyformex.simple import circle
 from pyformex.plugins.geometry_menu import geomList
 from pyformex.opengl.decors import Grid
+_I = pf.gui.widgets._I
+
 
 draw_modes = ('point', 'polyline', 'curve', 'nurbs', 'circle')
 autoname = {
@@ -102,20 +92,20 @@ def drawnObject(points, mode='point'):
         if points.ncoords() < 2:
             return None
         closed = obj_params.get('closed', None)
-        return PolyLine(points, closed=closed)
+        return pf.PolyLine(points, closed=closed)
     elif mode == 'curve' and points.ncoords() > 1:
         curl = obj_params.get('curl', None)
         closed = obj_params.get('closed', None)
-        return BezierSpline(points, curl=curl, closed=closed)
+        return pf.BezierSpline(points, curl=curl, closed=closed)
     elif mode == 'nurbs':
         degree = obj_params.get('degree', None)
         if points.ncoords() <= degree:
             return None
         closed = obj_params.get('closed', None)
-        return NurbsCurve(points, degree=degree, closed=closed)
+        return pf.NurbsCurve(points, degree=degree, closed=closed)
     elif mode == 'circle' and points.ncoords() % 3 == 0:
-        R, C, N = triangleCircumCircle(points.reshape(-1, 3, 3))
-        circles = [circle(r=r, c=c, n=n) for r, c, n in zip(R, C, N)]
+        R, C, N = pf.gt.triangleCircumCircle(points.reshape(-1, 3, 3))
+        circles = [pf.simple.circle(r=r, c=c, n=n) for r, c, n in zip(R, C, N)]
         if len(circles) == 1:
             return circles[0]
         else:
@@ -133,11 +123,11 @@ def highlight_drawing(canvas, coords, drawmode, numbered=False):
     """
     global temp_draw
     canvas.removeHighlight()
-    PA = draw.draw(coords, bbox='last', marksize=8, highlight=True)
-    NA = draw.drawNumbers(coords, gravity='ne') if numbered else None
+    PA = pf.draw(coords, bbox='last', marksize=8, highlight=True)
+    NA = pf.drawNumbers(coords, gravity='ne') if numbered else None
     obj = drawnObject(coords, mode=drawmode)
-    OA = draw.draw(obj, bbox='last', highlight=True) if obj is not None else None
-    draw.undraw(temp_draw)
+    OA = pf.draw(obj, bbox='last', highlight=True) if obj is not None else None
+    pf.undraw(temp_draw)
     temp_draw = [a for a in (PA, NA, OA) if a]
     canvas.update()
 
@@ -170,8 +160,8 @@ def drawObject2D(mode, npoints=-1, zvalue=0., preview=False, coords=None):
 
 def selectObject(mode=None):
     selection = objects.drawAble(like=mode+'-')
-    res = draw.selectItems(selection.listAll(), caption=f'Known {mode}s',
-                           sort=True)
+    res = pf.selectItems(selection.listAll(), caption=f'Known {mode}s',
+                         sort=True)
     # TODO: UNFINISHED
     return res
 
@@ -187,7 +177,7 @@ def draw_object(points, mode):
         pf.canvas.removeHighlight()
         return
     # print("OBJECT IS %s:\n%s" % (mode, obj))
-    res = draw.askItems([
+    res = pf.askItems([
         _I('name', autoname[mode].peek(), text='Name for storing the object'),
         _I('color', 'blue', 'color', text='Color for the object'),
     ])
@@ -200,12 +190,12 @@ def draw_object(points, mode):
         next(autoname[mode])
     pf.PF.update({name: obj})
     pf.canvas.removeHighlight()
-    draw.draw(points, color='black', nolight=True)
+    pf.draw(points, color='black', nolight=True)
     if mode != 'point':
-        draw.draw(obj, color=color, nolight=True)
+        pf.draw(obj, color=color, nolight=True)
     if mode == 'nurbs':
         # print("DRAWING KNOTS")
-        draw.draw(obj.knotPoints(), color=color, marksize=5)
+        pf.draw(obj.knotPoints(), color=color, marksize=5)
     return name
 
 def draw2d_dialog(mode, npoints=None, closed=None, curl=None, degree=None,
@@ -222,7 +212,7 @@ def draw2d_dialog(mode, npoints=None, closed=None, curl=None, degree=None,
         items.append(_I('closed', store.get('closed', False)))
     if mode in ('polyline', 'curve', 'nurbs', 'circle'):
         items.append(_I('preview', store.get('preview', False)))
-    res = draw.askItems(caption='draw2d dialog', items=items)
+    res = pf.askItems(caption='draw2d dialog', items=items)
     if res:
         store.update(res)
         return res
@@ -269,10 +259,10 @@ def objectName(actor):
 def splitPolyLine(c):
     """Interactively split the specified polyline"""
     pf.options.debug = 1
-    XA = draw.draw(c.coords, clear=False, bbox='last', nolight=True)
-    k = draw.pick('point', filter='single', oneshot=True, pickable=[XA])
+    XA = pf.draw(c.coords, clear=False, bbox='last', nolight=True)
+    k = pf.pick('point', filter='single', oneshot=True, pickable=[XA])
     pf.canvas.pickable = None
-    draw.undraw(XA)
+    pf.undraw(XA)
     if 0 in k:
         at = k[0]
         print(at)
@@ -282,7 +272,7 @@ def splitPolyLine(c):
 
 
 def split_curve():
-    k = draw.pick('actor', filter='single', oneshot=True)
+    k = pf.pick('actor', filter='single', oneshot=True)
     if -1 not in k:
         return
     nr = k[-1][0]
@@ -295,8 +285,8 @@ def split_curve():
     print("Object", c)
     cs = splitPolyLine(c)
     if len(cs) == 2:
-        draw.draw(cs[0], color='red')
-        draw.draw(cs[1], color='green')
+        pf.draw(cs[0], color='red')
+        pf.draw(cs[1], color='green')
 
 
 _grid_data = [
@@ -323,31 +313,31 @@ def set_grid(*, autosize, dx, dy, width, height, point, normal,
     if autosize:
         obj = geomList()
         if obj:
-            bb = coords.bbox(obj)
+            bb = pf.bbox(obj)
             nx = ny = 20
             dx = dy = bb.sizes().max() / nx * 2.
     ox = (-nx*dx/2., -ny*dy/2., 0.)
     if obj:
-        c = coords.bbox(obj).center()
+        c = pf.bbox(obj).center()
         ox = c + ox
     planes = 'f' if showplane else 'n'
     grid = Grid(nx=(nx, ny, 0), ox=ox, dx=(dx, dy, 0.), linewidth=lwidth,
                 linecolor=lcolor, planes=planes, planecolor=pcolor, alpha=0.3)
     remove_grid()
-    pf.canvas._grid = draw.draw(grid)
+    pf.canvas._grid = pf.draw(grid)
 
 
 def create_grid():
     """Interactively create the grid"""
     _name = 'Draw2d Background Grid'
-    res = draw.askItems(caption=_name, store=_name + '_data', items=_grid_data)
+    res = pf.askItems(caption=_name, store=_name + '_data', items=_grid_data)
     if res:
         set_grid(**res)
 
 
 def remove_grid():
     if hasattr(pf.canvas, '_grid'):
-        draw.undraw(pf.canvas._grid)
+        pf.undraw(pf.canvas._grid)
         pf.canvas._grid = None
 
 

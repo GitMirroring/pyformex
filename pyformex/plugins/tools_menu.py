@@ -500,7 +500,7 @@ def selectImage(extra_items=[]):
 def showImage():
     pg.clear()
     im, res = selectImage([
-        _I('pos', [-1,-1], itemtype='ivector',
+        _I('pos', [-1, -1], itemtype='ivector',
            text='Insertion position (negative value centers on canvas'),
     ])
     if im:
