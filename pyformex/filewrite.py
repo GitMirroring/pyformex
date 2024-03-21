@@ -70,7 +70,7 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
     Parameters
     ----------
     filename:
-    obj:
+    obj: dict | list
     ftype: str, optional
     compr: str, optional
     writer: str, optional
@@ -86,6 +86,8 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
 
     Returns the number of objects written.
     """
+    if isinstance(obj, list):
+        obj = dict((f'object-{i}', o) for i, o in enumerate(obj))
     print(f"Exporting {list(obj.keys())}")
     nobj = 0
     filename = Path(filename)
@@ -152,7 +154,7 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
             nobj += 1
 
     elif ftype == 'inp':
-        from .plugins import fe_abq
+        from pyformex.fe import fe_abq
         for name in obj:  # There is only one and it's a Mesh
             M = obj[name]
             fe_abq.exportMesh(filename, M, eltype=kargs['eltype'])

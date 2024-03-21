@@ -235,7 +235,7 @@ def set_selection(data='geometry'):
 ##################### read and write ##########################
 
 
-def importGeometry(ftype=None, compr=False, multi=False, target=None,
+def importGeometry(path=None, ftype=None, compr=False, multi=False, target=None,
                    select=True, draw=True):
     """Import geometry from file(s).
 
@@ -244,6 +244,9 @@ def importGeometry(ftype=None, compr=False, multi=False, target=None,
 
     Parameters
     ----------
+    path: :term:`path_like`
+        The initially selected file name in the dialog. If not provided,
+        the dialog starts in the current directory with no selected path.
     ftype: :term:`file_types`
         One or more file type strings. The popup dialog will contain a
         filter for each of these file types. Only the files matching the
@@ -265,7 +268,6 @@ def importGeometry(ftype=None, compr=False, multi=False, target=None,
     draw: bool
         If True (default) and ``select`` is also True, the selection
         is drawn after importing.
-
     """
     from pyformex.gui.dialogs import FileDialog
     if ftype is None:
@@ -279,7 +281,8 @@ def importGeometry(ftype=None, compr=False, multi=False, target=None,
     # else:
     mode = 'exist' if not multi else 'multi'
     extra = []
-    dia = FileDialog(filter=ftype, mode=mode, extra=extra, compr=compr)
+    dia = FileDialog(path=path, filter=ftype, mode=mode, extra=extra,
+                     compr=compr)
     res = dia.getResults()
     all_obj = {}
     if res:
@@ -328,8 +331,8 @@ def importPzf(_canvas=True, _camera=True):
 def importPoly():
     importGeometry(ftype=['poly'])
 
-def importSurface(multi=False):
-    importGeometry(ftype=['surface', 'pgf', 'vtk', 'all'], compr=True,
+def importSurface(path=None, multi=False):
+    importGeometry(path=path, ftype=['surface', 'pgf', 'vtk', 'all'], compr=True,
                    multi=multi, target='surface')
 
 def importObj():

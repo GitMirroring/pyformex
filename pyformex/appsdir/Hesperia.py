@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Hesperia
 
 """
@@ -39,8 +38,8 @@ from pyformex.gui.draw import *
 
 from pyformex import simple, utils
 from pyformex.connectivity import Connectivity
-from pyformex.plugins.properties import *
-from pyformex.plugins.fe_abq import *
+from pyformex.fe.properties import *
+from pyformex.fe.fe_abq import *
 from pyformex.gui import menu
 
 

@@ -28,9 +28,7 @@
 
 """
 import numpy as np
-
 import pyformex as pf
-pg = pf.gui.guicore
 
 # from pyformex.trisurface import *
 # from pyformex.core import *
@@ -40,7 +38,7 @@ pg = pf.gui.guicore
 # from pyformex.plugins.isopar import *
 # from pyformex.elements import *
 
-# from pyformex.plugins.fe import *
+# from pyformex.fe import *
 # from pyformex.mesh import *
 # from pyformex.project import *
 # from pyformex.geomtools import triangleCircumCircle
@@ -48,7 +46,12 @@ pg = pf.gui.guicore
 
 
 def structuredQuadMeshGrid(sgx=3, sgy=3, isopquad=None):
-    """it returns nodes (2D) and elems of a structured quadrilateral grid. nodes and elements are both ordered first vertically (y) and then orizontally (x). This function is the equivalent of simple.rectangularGrid but on the mesh level."""
+    """Returns nodes (2D) and elems of a structured quadrilateral grid.
+
+    nodes and elements are both ordered first vertically (y) and then
+    horizontally (x). This function is the equivalent of
+    simple.rectangularGrid but on the mesh level.
+    """
     sg=regularGrid([0., 0.], [1., 1.], [sgx, sgy], swapaxes=True)
     sgc=sgy+1
     esg=array([array([[i, i+sgc, i+1+sgc,  i+1] for i in range(sgc-1)])+sgc*j for j in range(sgx)])
@@ -81,11 +84,11 @@ def findBisectrixUsingPlanes(cpx, centx):
     """it returns a bisectrix-points at each point of a Polygon (unit vector of the bisectrix). All the bisectrix-points are on the side of centx (inside the Polygon), regardless to the concavity or convexity of the angle, thus avoiding the problem of collinear or concave segments. The points will point toward the centx if the centx is offplane. It uses the lines from intersection of 2 planes."""
     cx = np.concatenate([cpx, [cpx[0]]], axis=0)
     cx = np.concatenate([cx[:-1], cx[1:]], axis=-1).reshape(-1, 2, 3)
-#    pg.draw(Formex(cx))
+#    pf.draw(Formex(cx))
 #    drawNumbers(Formex(cx))
 #    drawNumbers(Formex(cx[0]))
     if centx is None: centx=cx.reshape(-1, 3).mean(axis=0)
-    #pg.draw(Formex(centx))
+    #pf.draw(Formex(centx))
     nx0=[]
     for i in range(cx.shape[0]):
         v0=cx[i, 1]-cx[i, 0]
@@ -100,7 +103,7 @@ def findBisectrixUsingPlanes(cpx, centx):
     nx1 = np.roll(nx1, 1, 0)
     nx = 0.5*(nx0+nx1)
     nx = at.normalize(nx)  # new added
-    #[pg.draw(Formex([[cpx[i], cpx[i]+nx[i]]])) for i in range(cpx[:].shape[0])]
+    #[pf.draw(Formex([[cpx[i], cpx[i]+nx[i]]])) for i in range(cpx[:].shape[0])]
     return nx
 
 
@@ -112,7 +115,7 @@ def cpBoundaryLayer(BS,  centr, issection0=False,  bl_rel=0.2):
     if BS.shape[0]%2!=0: raise ValueError("BE CAREFUL: the number of points along each circular section need to be even to split a vessel in 2 halves with the same connectivity!")
     bllength=length(BS-centr).reshape(-1, 1)*bl_rel
     blvecn=findBisectrixUsingPlanes(BS, centr)  # unit vectors similar to bisectrix but obtained as intersection of planes
-    #pg.draw(Formex(centr))
+    #pf.draw(Formex(centr))
     # print bisbs
     if issection0:  # inside the bifurcation center the 3 half sections need to touch each others on 1 single line. Thus, because the control points on this line (the bifurcation axis) needs to be the same, these 2 special points are defined differently, but only at the first section of each branches.
         blvecn[0]=normalize(centr-BS[0])
@@ -121,7 +124,7 @@ def cpBoundaryLayer(BS,  centr, issection0=False,  bl_rel=0.2):
     blvec=blvecn*bllength
     cpblayer=array([BS+blvec*i for i in [1., 2/3., 1/3., 0.]])
     cpblayer=swapaxes(cpblayer, 0, 1)
-    #pg.draw(Formex(cpblayer[:].reshape(-1, 3)))
+    #pf.draw(Formex(cpblayer[:].reshape(-1, 3)))
     #drawNumbers(Formex(cpblayer[0]))
     r4= np.concatenate([i*3+np.arange(4) for i in np.arange(cpblayer.shape[0]//3)])
     r4[-1]=0
@@ -152,11 +155,11 @@ def cpQuarterLumen(lumb, centp, edgesq=0.75, diag=0.6*2**0.5, verbos=False):
     if verbos: print('---one Quarter of section is submapped in %d internal and %d transitional quad regions---'%(gridint.shape[0], gridext.shape[0]))
 #    gridG=concatenate([gridint, gridext], axis=0)
 #    print '---one Quarter of section is submapped in %d quad regions---'%gridG.shape[0]
-#    [pg.draw(Formex(fo).setProp(i)) for  i, fo in enumerate(gridG) ]
+#    [pf.draw(Formex(fo).setProp(i)) for  i, fo in enumerate(gridG) ]
 #    for i in gridG:
 #        di= [drawNumbers(Formex(i))]
-#        pg.zoomAll()
-#        pg.undraw(di)
+#        pf.zoomAll()
+#        pf.undraw(di)
 #    exit()
     return gridint, gridext
 
@@ -168,14 +171,14 @@ def visualizeSubmappingQuadRegion(sqr, timewait=None):
     for  i, f in enumerate(sqr):
         sqr0=Formex(sqrn3).isopar('quad16', f, sqr3)[:].reshape(-1, 3)
         sqr0=Formex(sqr0[sqre3])
-        pg.draw(Formex(f).setProp(i+1))
-        pg.draw(sqr0.setProp(i+1))
+        pf.draw(Formex(f).setProp(i+1))
+        pf.draw(sqr0.setProp(i+1))
         di= [drawNumbers(Formex(f))]
-        pg.zoomAll()
+        pf.zoomAll()
         ###here check quality of G0: if it is not good enough, change the parameters of the cpQuarterLumen(quartsec[0], oc, edgesq= ..., diag= ...)
         if timewait!=None:
-            pg.sleep(timewait)
-        pg.undraw(di)
+            pf.sleep(timewait)
+        pf.undraw(di)
 
 
 def cpOneSection(hc, oc=None, isBranchingSection=False, verbos=False):

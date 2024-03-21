@@ -35,7 +35,7 @@ import numpy as np
 
 import pyformex.arraytools as at
 
-from pyformex.plugins.fe_post import FeResult
+from pyformex.fe.fe_post import FeResult
 from pyformex.mesh import Mesh
 
 

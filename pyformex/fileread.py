@@ -1002,7 +1002,7 @@ def readINP(filename, tempdir=None):
     unless :attr:`plugins.ccxinp.skip_unknown_eltype` is set to True.
     """
     from pyformex.plugins import ccxinp
-    from pyformex.plugins import fe
+    from pyformex import fe
 
     model = ccxinp.readInpFile(filename, tempdir=tempdir)
     print(f"Number of parts: {len(model.parts)}")

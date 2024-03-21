@@ -34,11 +34,9 @@ For every INPUT.stl or INPUT.off file, generates INPUT-surface.inp
 and INPUT-volume.inp with the surface and volume modules in Abaqus(R)
 input format.
 """
-
 import pyformex as pf
-from pyformex import Path
-from pyformex.mesh import Mesh
-from pyformex.plugins import fe_abq, tetgen
+from pyformex.fe import fe_abq
+from pyformex.plugins import tetgen
 
 
 def surface_to_abaqus(fn):

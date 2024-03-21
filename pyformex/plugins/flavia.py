@@ -32,8 +32,8 @@ Interface with flavia FE result files.
 import shlex
 import numpy as np
 import pyformex as pf
-from pyformex.plugins.fe import Model
-from pyformex.plugins.fe_post import FeResult
+from pyformex.fe import Model
+from pyformex.fe.fe_post import FeResult
 
 
 element_type_translation = {
