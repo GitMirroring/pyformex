@@ -84,7 +84,7 @@ def drawnObject(points, mode='point'):
     minor = None
     if '_' in mode:
         mode, minor = mode.split('_')
-    closed = minor=='closed'
+    closed = minor == 'closed'
 
     if mode == 'point':
         return points

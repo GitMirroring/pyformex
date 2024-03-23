@@ -291,7 +291,7 @@ def checkBroadcast(shape1, shape2):
         len1, len2 = len2, len1
     shape = list(shape1[:len1-len2])
     for n1, n2 in zip(shape1[len1-len2:], shape2):
-        if n1 == 1 or n2 == 1 or n1==n2:
+        if n1 == 1 or n2 == 1 or n1 == n2:
             shape.append(max(n1, n2))
         else:
             raise ValueError("Shapes are not broadcast compatible")
@@ -1909,8 +1909,8 @@ def normalize(A, axis=-1, on_zeros='n', return_length=False, ignore_zeros=False)
     Al = length(A, axis)
     if on_zeros != 'n':
         if (Al == 0.).any():
-            if on_zeros=='i':
-                Al[Al==0.] = 1.
+            if on_zeros == 'i':
+                Al[Al == 0.] = 1.
             else:
                 raise ValueError("Can not normalize zero-length vector.")
     with np.errstate(divide='ignore', invalid='ignore'):
@@ -3382,11 +3382,11 @@ def minroll(a):
     """
     a = checkArray(a, ndim=1)
     m = np.argmin(a)
-    w = where_1d(a==a[m])
+    w = where_1d(a == a[m])
     m = w[0]
     for k in w[1:]:
         d = np.roll(a, -m) - np.roll(a, -k)
-        u = where_1d(d!=0)
+        u = where_1d(d != 0)
         if len(u) > 0 and d[u[0]] > 0:
             m = k
     return m
@@ -3427,7 +3427,7 @@ def isroll(a, b):
         return -2
 
     for i in range(len(b)):
-        if (a==np.roll(b, i)).all():
+        if (a == np.roll(b, i)).all():
             return i
 
     return -1
@@ -3627,7 +3627,7 @@ def subsets(a):
     from .varray import Varray
     a = checkArray(a, ndim=1, kind='i')
     val = np.unique(a)
-    ind = Varray([where_1d(a==v) for v in val])
+    ind = Varray([where_1d(a == v) for v in val])
     return val, ind
 
 
@@ -3673,7 +3673,7 @@ def sortSubsets(a, w=None):
     else:
         w = checkArray(w, shape=a.shape, kind='f', allow='i')
         u = np.unique(a)
-        h = [w[a==j].sum() for j in u]
+        h = [w[a == j].sum() for j in u]
     srt = np.argsort(h)[::-1]
     inv = inverseUniqueIndex(srt)
     return inv[a]
@@ -4025,7 +4025,7 @@ def findAll(target, values):
     >>> print(findAll(gid,values))
     [array([1, 2, 5]), array([0]), array([3, 4])]
     """
-    return [where_1d(target==i) for i in values]
+    return [where_1d(target == i) for i in values]
 
 
 def groupArgmin(val, gid):
@@ -4102,7 +4102,7 @@ def collectRowsByColumnValue(a, col):
     edgset = np.unique(a[:, col])
     d = {}
     for e in edgset:
-        d[e] = where_1d(a[:, col]==e)
+        d[e] = where_1d(a[:, col] == e)
     return d
 
 
@@ -4497,9 +4497,9 @@ def percentile(values, perc=[25., 50., 75.], wts=None):
     else:
         wts = wts[ind]
     wts = wts.cumsum()
-    w = perc /100. * (wts[-1])
+    w = perc / 100. * (wts[-1])
     ind = wts.searchsorted(w)
-    val = np.where(ind>0,
+    val = np.where(ind > 0,
                    values[ind-1] + (w-wts[ind-1]) / (wts[ind]-wts[ind-1])
                    * (values[ind]-values[ind-1]),
                    values[0])
@@ -4579,7 +4579,7 @@ def histogram2(a, bins, range=None):
     bins = np.histogram_bin_edges(a, bins, range)
     bins[-1] = np.nextafter(bins[-1], bins[-1]+0.5)
     d = np.digitize(a, bins)
-    ind = Varray([where_1d(d==i) for i in np.arange(1, len(bins))])
+    ind = Varray([where_1d(d == i) for i in np.arange(1, len(bins))])
     hist = ind.lengths
     return hist, ind, bins
 
@@ -5040,7 +5040,7 @@ def seed_geometric(a, b, c):
     array([0.3165, 0.5802, 0.8   ])
     """
     empty = np.array([], dtype=np.float32)
-    if c <= min(a,b):
+    if c <= min(a, b):
         return empty
     r = (c+b) / (c+a)
     n = int(np.round(np.log(b/a) / np.log(r) - 1))

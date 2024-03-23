@@ -908,9 +908,9 @@ class ElementType():
         """
         if nplex < 3:
             raise ValueError(f"nplex={nplex} is invalid for Polygon elements")
-        elif nplex==3:
+        elif nplex == 3:
             return Tri3
-        elif nplex==4:
+        elif nplex == 4:
             return Quad4
         else:
             name = f"Poly{nplex}"
@@ -1476,8 +1476,8 @@ class Elems(Connectivity):
                 return Connectivity()
 
         hiinv = hi.inverse(expand=True)
-        ncon = (hiinv>=0).sum(axis=1)
-        isbrd = (ncon<=1)   # < 1 should not occur
+        ncon = (hiinv >= 0).sum(axis=1)
+        isbrd = (ncon <= 1)   # < 1 should not occur
         brd = lo[isbrd]
         if not return_indices:
             return brd
@@ -1487,7 +1487,7 @@ class Elems(Connectivity):
         enr = binv[binv >= 0]  # element number
         a = hi[enr]
         b = np.arange(lo.shape[0])[isbrd].reshape(-1, 1)
-        fnr = np.where(a==b)[1]   # local border part number
+        fnr = np.where(a == b)[1]   # local border part number
         return brd, np.column_stack([enr, fnr])
 
 
@@ -1738,7 +1738,7 @@ class Lagrange2D(ElementType):
         s = np.linspace(0, 1, ds+1)
         r, s = np.meshgrid(r, s)
         rst = np.row_stack([r.ravel(), s.ravel()])
-        h =[lagrange2(dr, ds, i, j) for j in range(ds+1) for i in range(dr+1)]
+        h = [lagrange2(dr, ds, i, j) for j in range(ds+1) for i in range(dr+1)]
         super().__init__(name=name, doc=doc, ndim=ndim, degree=degree,
                          nplex=nplex, rst=rst, h=h, **kargs)
 
@@ -1889,7 +1889,7 @@ def Quad12_fixh(self):
     for i in range(4):
         v = self.h[i](self.r, self.s)
         w = np.where(~np.isclose(v, 0.))[0]
-        w = w[w!=i]
+        w = w[w != i]
         v = v[w]
         h = [self.h[j] for j in w]
         self.h[i] = lambda r, s, j=i, vv=v, hh=h: Quad4.h[j](r, s) \

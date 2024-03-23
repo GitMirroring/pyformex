@@ -236,7 +236,7 @@ def showStatistics(key=None, domain=True, dist=False, cumdist=False, clip=None,
             ind = key.split()[-1]
             if ind in ['d1', 'd2']:
                 val = val['d1'], val['d2']
-                as_vectors=True
+                as_vectors = True
             else:
                 val = val[ind]
                 val = val[S.elems]
@@ -276,7 +276,7 @@ Most likely because 'python-scipy' is not installed on your system.""")
             pg.clear()
             if as_vectors:
                 # TODO: this can become a drawTensor function
-                siz =0.5*S.edgeLengths().mean()
+                siz = 0.5*S.edgeLengths().mean()
                 pg.drawVectors(S.coords, val[0], size=siz, color='red')
                 pg.drawVectors(S.coords, val[1], size=siz, color='darkgreen')
                 pg.lights(True)
@@ -389,7 +389,7 @@ def partitionByAngle():
             nprops = len(S.propSet())
             print(f"Partitioned in {nprops} parts ({t.mem:.6f} sec.)")
             for p in S.propSet():
-                print(" p: %s; n: %s" % (p, (S.prop==p).sum()))
+                print(" p: %s; n: %s" % (p, (S.prop == p).sum()))
             selection.draw()
 
 
@@ -563,7 +563,7 @@ def cutSelectionByPlanes():
             elif side == 'negative':
                 Sneg = fcuts
                 Spos = pf.Formex()
-            if Spos.nelems() !=0:
+            if Spos.nelems() != 0:
                 Spos = TriSurface(Spos)
                 if color == 'side':
                     Spos.setProp(2)
@@ -666,7 +666,7 @@ def refine():
                 res['max_edges'] = None
             if res['min_cost'] <= 0:
                 res['min_cost'] = None
-            S=S.refine(**res)
+            S = S.refine(**res)
             selection.changeValues([S])
             selection.drawChanges()
 
@@ -804,7 +804,7 @@ def coarsen():
                 res['min_edges'] = None
             if res['max_cost'] <= 0:
                 res['max_cost'] = None
-            S=S.coarsen(**res)
+            S = S.coarsen(**res)
             selection.changeValues([S])
             selection.drawChanges()
 

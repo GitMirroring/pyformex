@@ -255,7 +255,7 @@ class Adjacency(np.ndarray):
                 adj[np.where(adj[:, :-1] == adj[:, 1:])] = -1
                 adj.sort(axis=1)
             maxc = adj.max(axis=0)  # find maximum per column
-            adj = adj[:, maxc>=0]   # remove columns with only negative values
+            adj = adj[:, maxc >= 0]   # remove columns with only negative values
         return adj
 
 
@@ -418,8 +418,8 @@ class Adjacency(np.ndarray):
         adj = np.concatenate([self, adj], axis=-1)
         for i in range(len(adj)):
             row = adj[i]
-            mult, uniq = at.multiplicity(row[row>=0])
-            r = uniq[mult==1]
+            mult, uniq = at.multiplicity(row[row >= 0])
+            r = uniq[mult == 1]
             nr = len(r)
             adj[i] = -1
             if nr > 0:
@@ -485,7 +485,7 @@ class Adjacency(np.ndarray):
                 continue
 
             # No more elements in this part: start a new one
-            elems = np.where(p<0)[0]
+            elems = at.where_1d(p < 0)
             if elems.size > 0:
                 # Start a new part
                 elems = elems[[0]]

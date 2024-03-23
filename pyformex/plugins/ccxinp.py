@@ -180,7 +180,7 @@ def abq_eltype(eltype):
         if 'ndim' not in d or d['ndim'] is None:
             if d['type'][:2] in ['CP', 'CA', 'S']:
                 d['ndim'] = '2'
-        if d['type'] in ['R'] and d['nplex']==4:
+        if d['type'] in ['R'] and d['nplex'] == 4:
             d['ndim'] = '2'
         try:
             ndim = int(d['ndim'][0])

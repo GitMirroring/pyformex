@@ -264,7 +264,7 @@ class Project(TrackedDict):
             self.hits = 0
         if data:
             self.update(data)
-        if self.filename and self.access=='w':
+        if self.filename and self.access == 'w':
             # destroy existing contents
             self.filename.truncate()
         if pf.debugon(pf.DEBUG.PROJECT):
@@ -510,7 +510,7 @@ class Project(TrackedDict):
                 s = s.strip()
                 if not quiet:
                     print(f"Header = '{s}'")
-                if s=='gzip' or s=='' or 'pyFormex' in s:
+                if s == 'gzip' or s == '' or 'pyFormex' in s:
                     # transitional format
                     self.gzip = 5
                     self.format = 1

@@ -126,7 +126,7 @@ def voronoiInner(fn):
     ie = np.column_stack([
         ((nodes[elems[:, j]] - centers[:])*NP[elems[:, j]]).sum(axis=-1)
         for j in [0, 1, 2, 3]])
-    ie = ie[:, :]>=0
+    ie = ie[:, :] >= 0
     w = np.where(ie.all(1))[0]
     elemsInner = elems[w]
     nodesVorInner = centers[w]
@@ -170,7 +170,7 @@ def selectMaxVor(nodesVor, radii, r1=1., r2=2., q=0.7, maxruns=-1):
         # remove some of the nodes within the second cube
         t3 = (nodesVor[:] > (maxP-r2*maxR)).all(axis=1)
         t4 = (nodesVor[:] < (maxP+r2*maxR)).all(axis=1)
-        t5 = (radii<maxR*q)
+        t5 = (radii < maxR*q)
         ttot2 = t3*t4*t5
         if ttot2.shape[0]:
             radii = radii[~ttot2]
@@ -242,7 +242,7 @@ def centerline(fn):
     The output are the centerline nodes, an array containing the connectivity
     information and radii of the voronoi spheres.
     """
-    nodesVor, radii = voronoiInner('%s' %fn)
+    nodesVor, radii = voronoiInner(fn)
     nodesC, radii = selectMaxVor(nodesVor, radii)
     elemsC = connectVorNodes(nodesC, radii)
     elemsC = removeTriangles(elemsC)

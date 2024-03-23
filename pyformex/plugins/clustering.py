@@ -233,7 +233,7 @@ def neighbors_from_mesh(S):
     """
     adj = S.adjacency(kind='n')
     adj = np.require(adj[:, ::-1], dtype=np.int32, requirements='C')
-    nadj = (adj>=0).sum(-1)
+    nadj = (adj >= 0).sum(-1)
     nadj = np.require(nadj, dtype=np.int32, requirements='C')
     return adj, nadj
 

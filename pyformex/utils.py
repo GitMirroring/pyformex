@@ -244,7 +244,7 @@ def rev_lookup(dictionary, value, default=None):
         or *default* if no match was found.
     """
     for key, val in dictionary.items():
-        if val==value:
+        if val == value:
             return key
     return default
 

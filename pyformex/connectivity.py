@@ -739,7 +739,7 @@ class Connectivity(np.ndarray):
         nodes = np.intersect1d(nodes, self)  # remove unconnected nodes
         inv = self.inverse(expand=True)
         ad = inv[nodes]
-        ad = ad[ad>=0]
+        ad = ad[ad >= 0]
         # We now have a list of all individual attachements to any of the nodes,
         # identified by the element number. We count them per element.
         m, u = at.multiplicity(ad)
@@ -893,7 +893,7 @@ class Connectivity(np.ndarray):
                 adj = np.concatenate(adj, axis=0)
 
         elif kind == 'n':
-            adj = np.concatenate([np.where(inv>=0, self[:, i][inv], inv)
+            adj = np.concatenate([np.where(inv >= 0, self[:, i][inv], inv)
                                   for i in range(self.nplex())], axis=1)
         else:
             raise ValueError(f"kind should be 'e' or 'n', got {kind}")
@@ -976,7 +976,7 @@ class Connectivity(np.ndarray):
         adj[np.where(adj[:, :-1] == adj[:, 1:])] = -1  # remove duplicate items
         adj.sort(axis=1)
         maxc = adj.max(axis=0)  # find maximum per column
-        adj = adj[:, maxc>=0]   # retain columns with non-negative maximum
+        adj = adj[:, maxc >= 0]   # retain columns with non-negative maximum
         return adj
 
 
@@ -1050,12 +1050,12 @@ class Connectivity(np.ndarray):
             while elems[0] < 0:  # There should only be one -1
                 elems = elems[1:]
             # Remove already done
-            elems = np.setdiff1d(elems, np.where(p>=0)[0])
+            elems = np.setdiff1d(elems, at.where_1d(p >= 0))
             if elems.size > 0:
                 continue
 
             # No more elements in this part: start a new one
-            elems = np.where(p<0)[0]
+            elems = at.where_1d(p < 0)
             if elems.size > 0:
                 # Start a new part
                 elems = elems[[0]]
@@ -1444,7 +1444,7 @@ class Connectivity(np.ndarray):
         else:
             elems = self[elist]
         m, u = at.multiplicity(elems.ravel())
-        return np.asarray(u[m==len(elems)])
+        return np.asarray(u[m == len(elems)])
 
 
     def replic(self, n, inc):
@@ -1608,7 +1608,7 @@ class Connectivity(np.ndarray):
             indi = ind[:ie]  # get the relevant part
             indi[:, 0] = elnrs[indi[:, 0]]  # translate element numbers
             chains.append(indi.copy())
-            todo = (elems!=-1).any(axis=1)
+            todo = (elems != -1).any(axis=1)
             elems = elems[todo]
             elnrs = elnrs[todo]
 

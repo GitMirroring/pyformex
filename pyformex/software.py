@@ -849,7 +849,7 @@ def reportSoftware(soft='probe', header=None, sort=False):
         return '\n'.join(items)
 
     if isinstance(soft, str):
-        detect = soft=='probe'
+        detect = soft == 'probe'
         soft = detectedSoftware(detect=detect)
     s = ""
     if header:

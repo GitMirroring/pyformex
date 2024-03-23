@@ -63,7 +63,7 @@ class Lima():
         default = ""
         for c in self.product:
             if keep:
-                default=c
+                default = c
             product += rule.get(c, default)
         return product
 

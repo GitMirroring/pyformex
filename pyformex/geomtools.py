@@ -634,11 +634,11 @@ def intersectSegmentWithPlane(s, p, n, mode='all', atol=0., returns='x'):
     if 'i' in returns:
         # remember the indices
         if mode == 'all':
-            i = np.column_stack(np.where(ok))
+            i = np.column_stack(at.where_nd(ok))
         elif mode == 'pair':
             s = s[ok]
             t = t[ok]
-            i = np.where(ok)[0]
+            i = at.where_1d(ok)
     if len(t) > 0:
         if mode == 'all':
             s = s[:, np.newaxis]
@@ -749,8 +749,8 @@ def intersectLineWithTriangle(T, p, p1, method='line', atol=1.e-5):
     P = intersectLineWithPlane(p[il], m[il], C[it], areaNormals(T)[1][it],
                                mode='pair')
     # remove nan/inf (lines parallel to triangles)
-    i1 = np.where(~(np.isnan(P).any(axis=-1) + np.isinf(P).any(axis=-1)))[0]
-    if len(i1)==0:
+    i1 = at.where_1d(~(np.isnan(P).any(axis=-1) + np.isinf(P).any(axis=-1)))
+    if len(i1) == 0:
         return Coords(), []
     xt, xp, jl = T[it][i1], P[i1], il[i1]
     # remove intersections outside triangles
@@ -825,10 +825,10 @@ def intersectionPointsLWT(q, m, F, mode='all', return_all=False):
             # d = distanceFromLine(c,(q,m),mode).transpose()
             d = np.row_stack([distanceFromLine(c, ([q[i]], [m[i]]), mode)
                               for i in range(q.shape[0])])
-            wl, wt = np.where(d<=r)
+            wl, wt = at.where_nd(d <= r)
         elif mode == 'pair':
             d = distanceFromLine(c, (q, m), mode)
-            wl = wt = np.where(d<=r)[0]
+            wl = wt = at.where_1d(d <= r)
         if wl.size == 0:
             return np.empty((0, 3,), dtype=float), wl, wt
         q, m, F = q[wl], m[wl], F[wt]
@@ -905,10 +905,10 @@ def intersectionPointsSWT(S, F, mode='all', return_all=False):
             mode = 'pair'
             d = np.row_stack([distanceFromLine(c, S[i], mode)
                               for i in range(S.shape[0])])
-            wl, wt = np.where(d<=r)
+            wl, wt = at.where_nd(d <= r)
         elif mode == 'pair':
             d = distanceFromLine(c, S, mode)
-            wl = wt = np.where(d<=r)[0]
+            wl = wt = at.where_1d(d <= r)
         if wl.size == 0:
             return np.empty((0, 3,), dtype=float), wl, wt
         S, F = S[wl], F[wt]
@@ -1250,7 +1250,7 @@ def pointNearLine(X, p, n, atol, nproc=1):
         atol = [atol]*len(X)
     atol = at.checkArray1D(atol, kind=None, allow=None, size=len(X))
     if nproc == 1:
-        ip = [np.where(X.distanceFromLine(pi, ni) < atol)[0] for pi, ni in zip(p, n)]
+        ip = [at.where_1d(X.distanceFromLine(pi, ni) < atol) for pi, ni in zip(p, n)]
         return ip
     args = multi.splitArgs((X, p, n, atol), mask=(0, 1, 1, 0), nproc=nproc)
     tasks = [(pointNearLine, a) for a in args]
@@ -1284,7 +1284,7 @@ def faceDistance(X, Fp, return_points=False):
     Y = projectPointOnPlane(X, Fp[:, 0, :], Fn)
     # Find intersection points Y inside the facets
     inside = insideTriangle(Fp, Y.swapaxes(0, 1)).swapaxes(0, 1)
-    pid = np.where(inside)[0]
+    pid = at.where_1d(inside)
     if pid.size == 0:
         if return_points:
             return [], [], []
@@ -1329,7 +1329,7 @@ def edgeDistance(X, Ep, return_points=False):
     Y = pointsAtLines(Ep[:, 0], En, t)
     # Find intersection points Y inside the edges
     inside = (t >= 0.) * (t <= 1.)
-    pid = np.where(inside)[0]
+    pid = at.where_1d(inside)
     if pid.size == 0:
         if return_points:
             return [], [], []
@@ -1405,8 +1405,8 @@ def degenerate(area, normals):
     Returns a list of the degenerate element numbers as a sorted array.
 
     """
-    return np.unique(np.concatenate([np.where(area<=0)[0],
-                                     np.where(np.isnan(normals))[0]]))
+    return np.unique(np.concatenate([at.where_1d(area <= 0),
+                                     at.where_1d(np.isnan(normals))]))
 
 
 def hexVolume(x):
@@ -1503,7 +1503,7 @@ def smallestDirection(x, method='inertia', return_size=False):
     if method == 'inertia':
         # The idea is to take the smallest dimension in a coordinate
         # system aligned with the global axes.
-        N, sizes=inertialDirections(x)
+        N, sizes = inertialDirections(x)
         if return_size:
             return N[0], sizes[0]
         else:
@@ -1518,7 +1518,7 @@ def smallestDirection(x, method='inertia', return_size=False):
             e = np.concatenate([e, [0, 1, n-1]])
         e = e.reshape(-1, 3)
         N = areaNormals(x[e])[1]
-        ok = np.where(np.isnan(N).sum(axis=1) == 0)[0]
+        ok = at.where_1d(np.isnan(N).sum(axis=1) == 0)
         N = N[ok]
         N = N*N
         N = N.mean(axis=0)
@@ -1817,7 +1817,7 @@ def polygonAvgNormals(coords, elems, weights='angle',
      [ 0.5774  0.5774  0.5774]
      [-0.8165  0.4082  0.4082]]
     """
-    if weights=='angle':
+    if weights == 'angle':
         normals, weights = polygonNormals(coords[elems], return_angles=True)
     else:
         normals = polygonNormals(coords[elems])
@@ -1835,7 +1835,7 @@ def polygonAvgNormals(coords, elems, weights='angle',
             fnormals = at.normalize(fnormals.reshape(-1, 3))
             normals = normals.reshape(-1, 3)
             cosa = at.vectorPairCosAngle(normals, fnormals)
-            w = np.where(cosa<treshold)[0]
+            w = at.where_1d(cosa < treshold)
             normals[w, :] = fnormals[w, :]
             normals = normals.reshape(elems.shape[0], -1, 3)
     return normals
@@ -2195,7 +2195,7 @@ def anyPerpendicularVector(A):
     x, y, z = np.hsplit(A, [1, 2])
     n = np.zeros(x.shape, dtype=at.Float)
     i = np.ones(x.shape, dtype=at.Float)
-    t = (x==0.)*(y==0.)
+    t = (x == 0.) * (y == 0.)
     B = np.where(t, np.column_stack([i, n, n]), np.column_stack([-y, x, n]))
     return B
 
@@ -2457,7 +2457,7 @@ def insideRay(Q, v, P, atol=0.):
         S = np.stack([Q, Q+v], axis=1)
         P = P[:,np.newaxis]
         B = geomtools.baryCoords(S,P).reshape(-1,2)
-        t = np.where(B[:,1] >= atol)
+        t = at.where_nd(B[:,1] >= atol)
 
     See Also
     --------

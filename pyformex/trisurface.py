@@ -865,9 +865,9 @@ class TriSurface(Mesh):
         """
         # calculate neigh-ring neighborhood of the nodes
         adj = _adjacency_arrays(self.edges, nsteps=neigh)[-1]
-        adjNotOk = adj<0
+        adjNotOk = adj < 0
         # remove the nodes that have less than three adjacent nodes,
-        adjNotOk[(adj>=0).sum(-1) <= 2] = True
+        adjNotOk[(adj >= 0).sum(-1) <= 2] = True
         # calculate unit length average normals at the nodes p
         # a weight 1/|gi-p| could be used (gi=center of the face fi)
         p = self.coords
@@ -944,8 +944,8 @@ class TriSurface(Mesh):
         theta0w = np.pi-theta0[w]
         ct[w] = np.cos(theta0w)
         st[w] = np.sin(theta0w)
-        e1 = ct[:, np.newaxis]*tmax1 +st[:, np.newaxis]*tmax2
-        e2 = ct[:, np.newaxis]*tmax2 -st[:, np.newaxis]*tmax1
+        e1 = ct[:, np.newaxis]*tmax1 + st[:, np.newaxis]*tmax2
+        e2 = ct[:, np.newaxis]*tmax2 - st[:, np.newaxis]*tmax1
         # calculate the shape index and curvedness
         S = 2./np.pi * np.arctan((k1+k2)/(k1-k2))
         C = np.sqrt((k1**2 + k2**2) / 2)
@@ -1052,7 +1052,7 @@ class TriSurface(Mesh):
         >>> simple.sphere(4).isConvexManifold()
         True
         """
-        return self.isManifold() and self.edgeAngles().min()>=0.
+        return self.isManifold() and self.edgeAngles().min() >= 0.
 
 
     def isOrientable(self):
@@ -1094,7 +1094,7 @@ class TriSurface(Mesh):
             These indices refer to the list of edges as stored in
             :attr:`~Mesh.edges`.
         """
-        return np.where(self.nEdgeConnected()>2)[0]
+        return np.where(self.nEdgeConnected() > 2)[0]
 
 
     def nonManifoldEdgesFaces(self):
@@ -1111,9 +1111,9 @@ class TriSurface(Mesh):
             The indices of the faces connected to any of the non-manifold edges.
         """
         conn = self.edgeConnections()
-        ed = (conn!=-1).sum(axis=1)>2
+        ed = (conn != -1).sum(axis=1) > 2
         fa = np.unique(conn[ed])
-        return np.arange(len(ed))[ed], fa[fa!=-1]
+        return np.arange(len(ed))[ed], fa[fa != -1]
 
 
     def removeNonManifold(self):
@@ -1133,7 +1133,7 @@ class TriSurface(Mesh):
         while non_manifold_edges.any():
             print(f"# nonmanifold edges: {len(non_manifold_edges)}")
             maxcon = S.nEdgeConnected().max()
-            wmax = np.where(S.nEdgeConnected()==maxcon)[0]
+            wmax = np.where(S.nEdgeConnected() == maxcon)[0]
             S = S.collapseEdge(wmax[0])
             S = S.removeDuplicate()
             non_manifold_edges = S.nonManifoldEdges()
@@ -1341,7 +1341,7 @@ class TriSurface(Mesh):
         fillBorder: compute the hole filling surfaces
         """
         # TODO: check that the normals are correctly oriented
-        border = self.fillBorder(method, dir, compact=method=='radial')
+        border = self.fillBorder(method, dir, compact=method == 'radial')
         if method == 'radial':
             # The borders are compacted: merge them
             return self.concatenate([self]+border)
@@ -1757,7 +1757,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         # remove the elements connected to the collapsing edge
         invee = self.elem_edges.inverse(expand=True)
         els = invee[edg]
-        els = els[els>=0]
+        els = els[els >= 0]
         keep = at.complement(els, n=self.nelems())
         elems = self.elems[keep]
         prop = self.prop
@@ -1767,7 +1767,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         # TODO: If one vertex is on the border and the other is not,
         # use the border vertex coordinates instead of the mean
         node0, node1 = self.edges[edg]
-        elems[elems==node1] = node0
+        elems[elems == node1] = node0
         coords = self.coords.copy()
         coords[node0] = 0.5 * (coords[node0] + coords[node1])
         return TriSurface(coords, elems, prop=prop).compact()
@@ -2053,7 +2053,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
 
         # Process the elements cutting one edge
         #######################################
-        ncut1 = ncut==1
+        ncut1 = ncut == 1
         if ncut1.any():
             prop1 = np.where(ncut1)[0]
             fac1 = fac[ncut1]
@@ -2081,18 +2081,18 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         # Process the elements cutting two edges
         ########################################
         print("Cutting 2 edges")
-        ncut2 = ncut==2     # selector over whole range
+        ncut2 = ncut == 2     # selector over whole range
         print(ncut)
         print(ncut2)
-        print(p_pos.sum(axis=-1)==2)
+        print(p_pos.sum(axis=-1) == 2)
         if ncut2.any():
             prop2 = np.where(ncut2)[0]
             fac2 = fac[ncut2]
             ele2 = ele[ncut2]
             pp2 = p_pos[ele2]
             print("ele", ele2, pp2)
-            ncut2p = pp2.sum(axis=-1)==1   # selector over ncut2 elems
-            ncut2n = pp2.sum(axis=-1)==2
+            ncut2p = pp2.sum(axis=-1) == 1   # selector over ncut2 elems
+            ncut2n = pp2.sum(axis=-1) == 2
             print(ncut2p, ncut2n)
 
             if ncut2p.any():
@@ -2308,7 +2308,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         d_ele = d[ele]
         ins = d_ele == 0.
         nins = ins.sum(axis=1)
-        ins0, ins1, ins2, ins3 = [np.where(nins==i)[0] for i in range(4)]
+        ins0, ins1, ins2, ins3 = [np.where(nins == i)[0] for i in range(4)]
 
         # No inside vertices -> 2 cutting edges
         if ins0.size > 0:
@@ -2319,7 +2319,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         # One inside vertex
         if ins1.size > 0:
             ncut1 = ncut[ins1]
-            cut10, cut11 = [np.where(ncut1==i)[0] for i in range(2)]
+            cut10, cut11 = [np.where(ncut1 == i)[0] for i in range(2)]
             # 0 cutting edges: does not generate a line segment
             # 1 cutting edge
             if cut11.size != 0:
@@ -2536,7 +2536,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         if outward and stype[0] and stype[2]:
             parts = at.sortSubsets(parts)
             for p in np.unique(parts):
-                w = parts==p
+                w = parts == p
                 Si = S.select(w)
                 if Si.volume() < 0.:
                     S = S.reverse(w, inplace=inplace)
@@ -2584,7 +2584,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         do_reverse = True
         while len(ambo) > 0:
             # find the edges to be fixed in the largest
-            amboedges = np.intersect1d(ambo, hi[p==largest])
+            amboedges = np.intersect1d(ambo, hi[p == largest])
             if len(amboedges) == 0:
                 # nothing anymore to fix in this part
                 # register it, and start a new part
@@ -2598,7 +2598,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
             # Revert neighbor parts and make same part as largest
             rev = np.full(p.shape, False, dtype=bool)
             for pi in nbrps:
-                ok = p==pi
+                ok = p == pi
                 p[ok] = largest
                 rev ^= ok
             if do_reverse:
@@ -2689,11 +2689,11 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
                 print("The surface is an orientable "
                       "non self-intersecting manifold")
                 res = None
-            elif P.returncode==2:
+            elif P.returncode == 2:
                 print("The surface is not an orientable manifold "
                       "(this may be due to badly oriented normals)")
                 res = None
-            elif P.returncode==3:
+            elif P.returncode == 3:
                 print("The surface is an orientable manifold "
                       "but is self-intersecting")
                 tmp = tmpdir / 'intersect.gts'
@@ -3403,7 +3403,7 @@ def fillBorder(border, method='radial', dir=None):
     :meth:`check` method.
     """
     from pyformex.curve import PolyLine
-    if isinstance(border, Mesh) and border.nplex()==2:
+    if isinstance(border, Mesh) and border.nplex() == 2:
         if method == 'radial':
             border = border.compact()
         coords = border.coords
@@ -3576,7 +3576,7 @@ def instant_meshes(infile, outfile=None, **kargs):
             cmd.append(str(kargs[key]))
     cmd.append(str(infile))
     P = utils.command(cmd)
-    return outfile if P.returncode==0 else None
+    return outfile if P.returncode == 0 else None
 
 
 def remesh_instant(S, *, infile=None, outfile=None, nplex=None, **kargs):

@@ -718,7 +718,7 @@ class Varray():
         data = self.data[at.complement(srt, len(self.data))]
         ind = self.ind.copy()
         for i in srt[::-1]:
-            ind[ind>i] -= 1
+            ind[ind > i] -= 1
         return Varray(data, ind)
 
 

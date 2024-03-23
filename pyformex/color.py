@@ -584,7 +584,7 @@ def gamma(c):
     --------
     https://en.wikipedia.org/wiki/SRGB
     """
-    return c*12.92 if c <= 0.04045/12.92 else 1.055 * c **(1.0/2.4) - 0.055
+    return c*12.92 if c <= 0.04045/12.92 else 1.055 * c ** (1.0/2.4) - 0.055
 
 def inv_gamma(c):
     """Apply inverse gamma correction to an rgb channel

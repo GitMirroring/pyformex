@@ -211,7 +211,7 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
     if pf.GUI:
         pf.GUI.startRun()
 
-    if encoding=='egg':
+    if encoding == 'egg':
         import base64
         scr = base64.b64decode(scr)
 

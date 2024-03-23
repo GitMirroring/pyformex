@@ -82,6 +82,7 @@ def convexHull(points):
     except Exception:
         hull = []
 
-    return Connectivity(hull, nplex=ndim, eltype='tri3' if ndim==3 else 'line2')
+    eltype = 'tri3' if ndim == 3 else 'line2'
+    return Connectivity(hull, nplex=ndim, eltype=eltype)
 
 # End

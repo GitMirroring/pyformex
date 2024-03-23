@@ -2732,9 +2732,9 @@ class Coords(np.ndarray):
         t = X.y / angle  # ranges from 0 to 1 for sector 0..angle degrees
         # Reduce values to a single sector
         while t.min() < 0.0:
-            t[t<0.0] += 1.0
+            t[t < 0.0] += 1.0
         while t.max() > 1.0:
-            t[t>1.0] -= 1.0
+            t[t > 1.0] -= 1.0
         u = abs(0.5-t) * angle
         c = at.cosd(u) / at.cosd(angle/2)
         X.x *= c
@@ -2845,7 +2845,7 @@ class Coords(np.ndarray):
 
         """
         def default_func(x):
-            return np.where(abs(x)<xb, 1.-(x/3)**2, 0)
+            return np.where(abs(x) < xb, 1.-(x/3)**2, 0)
 
         if func is None:
             func = default_func
@@ -3090,7 +3090,7 @@ class Coords(np.ndarray):
             ld = 1
             dist = [dist]
         d = f[..., dist[0]] - point[dist[0]]
-        if ld==1:
+        if ld == 1:
             d = abs(d)
         else:
             d = d*d
@@ -3883,7 +3883,7 @@ class Coords(np.ndarray):
                 # set ideal box size, but not smaller than minsize
                 boxsz = max(minsize, (vol/nboxes) ** (1./esz.shape[0]))
                 nx = (sz/boxsz).astype(np.int32)
-                dx = np.where(nx>0, sz/nx, boxsz)
+                dx = np.where(nx > 0, sz/nx, boxsz)
 
         # perform the origin shift and adjust nx to make sure we enclose all
         ox = lo - dx*shift
@@ -3998,7 +3998,7 @@ class Coords(np.ndarray):
         # This is the single pass
         x = self.points()
 
-        if (self.sizes()==0.).all():
+        if (self.sizes() == 0.).all():
             # All points are coincident
             e = np.zeros(x.shape[0], dtype=np.int32)
             x = x[:1]
@@ -4028,7 +4028,7 @@ class Coords(np.ndarray):
         # new fusing algorithm
         sel = np.arange(nnod).astype(np.int32)      # replacement unique node nr
         misc.coordsfuse(x, val, flag, sel, tol)     # fuse the close points
-        x = x[flag>0]          # extract unique nodes
+        x = x[flag > 0]          # extract unique nodes
         s = sel[np.argsort(srt)]  # and indices for old nodes
         return (x, s.reshape(self.shape[:-1]))
 
@@ -4161,7 +4161,7 @@ class Coords(np.ndarray):
 
         """
         matches = self.match(coords, **kargs)
-        return np.unique(matches[matches>-1])
+        return np.unique(matches[matches > -1])
 
 
     def append(self, coords):
@@ -4645,8 +4645,8 @@ def bboxIntersection(A, B):
     """
     Amin, Amax = A.bbox()
     Bmin, Bmax = B.bbox()
-    min = np.where(Amin>Bmin, Amin, Bmin)
-    max = np.where(Amax<Bmax, Amax, Bmax)
+    min = np.where(Amin > Bmin, Amin, Bmin)
+    max = np.where(Amax < Bmax, Amax, Bmax)
     if (min > max).any():
         bb = Coords()
     else:
@@ -4994,7 +4994,7 @@ def align(L, align='|--', offset=(0., 0., 0.)):
 
     """
     r = L[:1]
-    al = am =''
+    al = am = ''
     for i in range(3):
         if align[i] == '|':
             al += '-'

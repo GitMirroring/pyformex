@@ -568,7 +568,7 @@ class Geometry(ABC):
         """
         s = self.sizes()
         size = Coords(np.resize(size, (3,)))
-        ignore = s<tol*s.max()
+        ignore = s < tol*s.max()
         s[ignore] = size[ignore]
         return self.scale(size/s)
 
@@ -896,7 +896,7 @@ class Geometry(ABC):
         if self.prop is not None:
             prop = np.unique(prop)
             if prop.size > 0:
-                return np.concatenate([np.where(self.prop==v)[0] for v in prop])
+                return np.concatenate([at.where_1d(self.prop == v) for v in prop])
         return np.array([], dtype=at.Int)
 
 
@@ -1126,7 +1126,7 @@ class Geometry(ABC):
         if prop is None:
             split = []
         else:
-            split = [self.select(prop==p, compact=compact) for p in np.unique(prop)]
+            split = [self.select(prop == p, compact=compact) for p in np.unique(prop)]
         return List(split)
 
 

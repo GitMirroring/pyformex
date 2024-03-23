@@ -349,11 +349,11 @@ def circle(a1=2., a2=0., a3=360., r=None, n=None, c=None, eltype='line2',
     a2 = a1 if a2 == 0.0 else a2 * angle_spec
     a3 = a3 * angle_spec
     ns = int(round(a3/a2))
-    if eltype=='line2':
+    if eltype == 'line2':
         F = Formex([[[1., 0., 0.],
                      [np.cos(a1), np.sin(a1), 0.]]])
 
-    elif eltype=='line3':
+    elif eltype == 'line3':
         F = Formex([[[1., 0., 0.],
                      [np.cos(a1/2.), np.sin(a1/2.), 0.],
                      [np.cos(a1), np.sin(a1), 0.]]], eltype=eltype)

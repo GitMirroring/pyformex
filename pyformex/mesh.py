@@ -789,11 +789,11 @@ class Mesh(Geometry):
         if self.elName() in ['line2', 'line3', 'line4']:
             if connect:
                 elems = self.elems.chained()
-                if len(elems)!=1:
+                if len(elems) != 1:
                     # BV: We should return all connected parts
                     raise ValueError("Can not convert a Mesh to a single continuos curve")
                 else:
-                    elems=elems[0]
+                    elems = elems[0]
                     closed = elems[-1, -1] == elems[0, 0]
                     # BV: This should be done without conversion to Formex
                     M = Mesh(self.coords, elems, eltype=self.eltype)
@@ -1518,7 +1518,7 @@ class Mesh(Geometry):
         if level == 0:
             elems = self.elems
         else:
-            elems = self.elems.insertLevel(level)[0 if kind=='e' else 1]
+            elems = self.elems.insertLevel(level)[0 if kind == 'e' else 1]
         return elems.adjacency(kind=kind)
 
 
@@ -1638,13 +1638,13 @@ class Mesh(Geometry):
         """
         p = self.frontWalk(level=level, startat=startat, frontinc=0, partinc=1,
                            maxval=nparts)
-        if sort=='number':
+        if sort == 'number':
             p = at.sortSubsets(p)
-        if sort=='length':
+        if sort == 'length':
             p = at.sortSubsets(p, self.lengths())
-        if sort=='area':
+        if sort == 'area':
             p = at.sortSubsets(p, self.areas())
-        if sort=='volume':
+        if sort == 'volume':
             p = at.sortSubsets(p, self.volumes())
         return p
 
@@ -1685,7 +1685,7 @@ class Mesh(Geometry):
           self.splitByConnection(level)[0]
         """
         p = self.partitionByConnection(level=level)
-        return self.clip(p==0)
+        return self.clip(p == 0)
 
 
     def growSelection(self, sel, mode='node', nsteps=1):
@@ -1711,7 +1711,7 @@ class Mesh(Geometry):
         """
         level = {'node': 0, 'edge': 1}[mode]
         p = self.frontWalk(level=level, startat=sel, maxval=nsteps)
-        return np.where(p>=0)[0]
+        return np.where(p >= 0)[0]
 
 
     def partitionByCurve(self, edges, sort='number'):
@@ -1854,7 +1854,7 @@ class Mesh(Geometry):
         >>> Mesh(eltype='quad4').subdivide(2,1).nEdgeConnected()
         array([1, 1, 1, 2, 1, 1, 1])
         """
-        return (self.edgeConnections() >=0).sum(axis=-1)
+        return (self.edgeConnections() >= 0).sum(axis=-1)
 
 
     # TODO:
@@ -1868,7 +1868,7 @@ class Mesh(Geometry):
 
     def nNodeAdjacent(self):
         """Find the number of elems which are adjacent by node to each elem."""
-        return (self.nodeAdjacency() >=0).sum(axis=-1)
+        return (self.nodeAdjacency() >= 0).sum(axis=-1)
 
 
     def edgeAdjacency(self):
@@ -1885,7 +1885,7 @@ class Mesh(Geometry):
 
     def nEdgeAdjacent(self):
         """Find the number of adjacent elems."""
-        return (self.edgeAdjacency() >=0).sum(axis=-1)
+        return (self.edgeAdjacency() >= 0).sum(axis=-1)
 
 
     def nonManifoldNodes(self):
@@ -1929,7 +1929,7 @@ class Mesh(Geometry):
 
         elems = self.elem_edges
         p = self.partitionByConnection(2, sort='')
-        eL = [elems[p==i] for i in np.unique(p)]
+        eL = [elems[p == i] for i in np.unique(p)]
         nm = [np.intersect1d(ei, ej) for ei, ej in itertools.combinations(eL, 2)]
         return np.unique(at.concat(nm))
 
@@ -2060,7 +2060,7 @@ class Mesh(Geometry):
         hiinv = hiinv[c]
         hpos = at.findFirst(c, hi).reshape(hi.shape)
         enr = np.unique(hiinv[hiinv >= 0])  # element number
-        fnr=np.column_stack(np.where(hpos!=-1))  # face number
+        fnr = np.column_stack(np.where(hpos != -1))  # face number
         return enr, fnr
 
 
@@ -2240,7 +2240,8 @@ class Mesh(Geometry):
         off for efficiency reasons.
         """
         sel = np.random.randint(0, n, (self.nelems()))
-        return [self.select(sel==i, compact=compact) for i in range(n) if i in sel]
+        return [self.select(sel == i, compact=compact)
+                for i in range(n) if i in sel]
 
 
     #######################################################################
@@ -2946,7 +2947,7 @@ class Mesh(Geometry):
                              f"outside range 0 - {self.nelems()}")
         mask = np.asarray(mask)
         if mask.dtype == bool:
-            if len(mask)!=self.nelems():
+            if len(mask) != self.nelems():
                 raise ValueError(
                     "If mask is an array of boolean, it should have all "
                     f"{self.nelems()} elements , got {len(mask)}")
@@ -3146,7 +3147,7 @@ class Mesh(Geometry):
         if degree > 1:
             div = 1
         if not isinstance(div, list) or at.isFloat(div[0]):
-            div=[div]
+            div = [div]
 
         # now we should have list of: ints, tuples or floatlists
         div = [at.smartSeed(divi)[1:] for divi in div]
@@ -3154,7 +3155,7 @@ class Mesh(Geometry):
         nsteps = (len(clist)-1) // degree
         if len(div) == 1:
             div = div * nsteps
-        elif len(div)!=nsteps:
+        elif len(div) != nsteps:
             raise ValueError("A list of div seeds must have a length equal "
                              f"to (len(clist)-1)//degree) = {nsteps}")
 
@@ -3897,24 +3898,24 @@ class Mesh(Geometry):
                 "scaledJacobian is currently only available for 3D elements")
 
         ne = self.nelems()
-        if blksize>0 and ne>blksize:
+        if blksize > 0 and ne > blksize:
             slices = at.splitrange(n=self.nelems(), nblk=self.nelems()//blksize)
             return np.concatenate([
                 self.select(np.arange(slices[i], slices[i+1])).scaledJacobian(
                     scaled=scaled, blksize=-1) for i in range(len(slices)-1)])
-        if self.elName()=='hex20':
+        if self.elName() == 'hex20':
             self = self.convert('hex8')
-        elif self.elName()=='tet10':
+        elif self.elName() == 'tet10':
             self = self.convert('tet4')
-        if self.elName()=='tet4':
-            iacre=np.array([
+        if self.elName() == 'tet4':
+            iacre = np.array([
                 [[0, 1], [1, 2], [2, 0], [3, 2]],
                 [[0, 2], [1, 0], [2, 1], [3, 1]],
                 [[0, 3], [1, 3], [2, 3], [3, 0]],
             ], dtype=int)
             nc = 4
-        elif self.elName()=='hex8':
-            iacre=np.array([
+        elif self.elName() == 'hex8':
+            iacre = np.array([
                 [[0, 4], [1, 5], [2, 6], [3, 7], [4, 7], [5, 4], [6, 5], [7, 6]],
                 [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4]],
                 [[0, 3], [1, 0], [2, 1], [3, 2], [4, 0], [5, 1], [6, 2], [7, 3]],
@@ -4046,7 +4047,7 @@ class Mesh(Geometry):
         incl = np.full((self.ncoords(),), True)
         if exclude:
             incl[exclude] = False
-        if border== 'fix':
+        if border == 'fix':
             incl[self.getBorderNodes()] = False
         elif border == 'sep':
             bordernodes = self.getBorderNodes()
@@ -4058,12 +4059,12 @@ class Mesh(Geometry):
         w = np.ones(adj.shape, dtype=at.Float)
         if weight[-7:] == 'inverse':
             dist = at.length(self.coords[adj]-self.coords.reshape(-1, 1, 3))
-            w[dist!=0] /= dist[dist!=0]
+            w[dist != 0] /= dist[dist != 0]
         elif weight == 'distance':
             w = at.length(self.coords[adj]-self.coords.reshape(-1, 1, 3))
         if weight[:2] == 'sq':
             w = w*w
-        w[adj<0] = 0.
+        w[adj < 0] = 0.
         w /= w.sum(axis=-1).reshape(-1, 1)
         w = w[..., np.newaxis]
         # make a copy of original data, because we change in-place
@@ -4075,9 +4076,9 @@ class Mesh(Geometry):
             x = data.copy()
         # perform smoothing iterations
         for i in range(niter):
-            x[incl] = (1.-lamb)*x[incl] + lamb*(w[incl] *x[adj][incl]).sum(1)
+            x[incl] = (1.-lamb)*x[incl] + lamb*(w[incl] * x[adj][incl]).sum(1)
             if mu != 0.0:
-                x[incl] = (1.-mu)*x[incl] + mu*(w[incl] *x[adj][incl]).sum(1)
+                x[incl] = (1.-mu)*x[incl] + mu*(w[incl] * x[adj][incl]).sum(1)
         if data is None:
             return self.__class__(x, self.elems, prop=self.prop,
                                   eltype=self.eltype)
@@ -4493,7 +4494,7 @@ def wedge6_roll(elems):
     r = elems[:, 0, :].argmin(axis=-1)
     elemsout = []
     for i in range(3):
-        w = np.where(r==i)[0]
+        w = np.where(r == i)[0]
         if len(w) > 0:
             els = np.roll(elems[w], -i, axis=-1)
             elemsout.append(els)

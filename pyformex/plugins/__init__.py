@@ -128,10 +128,8 @@ class PluginMenu():
         before = pf.GUI.menu.nextItem(action)
         self.close()
         self.refresh()
-        try:
+        if hasattr(self.module, 'on_reload'):
             self.module.on_reload()
-        except Exception:
-            pass
         self.show(before=before)
 
     @classmethod

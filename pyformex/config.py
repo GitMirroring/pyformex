@@ -330,7 +330,7 @@ class Config(Section):
             else:
                 comments = ls[:3] == '"""'
 
-            if comments or len(ls)==0 or ls[0] == '#':
+            if comments or len(ls) == 0 or ls[0] == '#':
                 continue
 
             if continuation:
@@ -350,7 +350,7 @@ class Config(Section):
                     self.update(name=section, data=contents)
                     contents = {}
                 i = s.find(']')
-                if i<0:
+                if i < 0:
                     self.read_error(lineno, line)
                 section = s[1:i]
                 if debug:

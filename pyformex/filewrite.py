@@ -113,7 +113,7 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
 
     elif ftype == 'pgf':
         mode = kargs.pop('mode', 'ascii')
-        sep = '' if mode=='binary' else ' '
+        sep = '' if mode == 'binary' else ' '
         shortlines = mode.startswith('short')
         nobj = writePGF(filename, obj, sep=sep, shortlines=shortlines)
 
@@ -246,7 +246,7 @@ def _check_coords_faces(coords, faces):
     ncoords = coords.shape[0]
     if isinstance(faces, Varray):
         nfaces = faces.nrows
-    elif isinstance(faces, np.ndarray) and faces.ndim==2:
+    elif isinstance(faces, np.ndarray) and faces.ndim == 2:
         nfaces = faces.shape[0]
         faces = [faces]
     elif isinstance(faces, list):

@@ -519,7 +519,7 @@ def main(args=[]):  # noqa: C901
     args = pf.options.args
     # check if we have batch tasks (inline script or script file)
     batch = (pf.options.script is not None or
-             (len(args)>0 and utils.is_script(args[0])))
+             (len(args) > 0 and utils.is_script(args[0])))
     if pf.options.gui is None:
         # set nogui if batch, else gui
         pf.options.gui = not batch

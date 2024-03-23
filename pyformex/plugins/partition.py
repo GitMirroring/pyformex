@@ -35,7 +35,7 @@ import pyformex.gui.guicore as pg
 
 inverse = np.linalg.linalg.inv
 
-VA=None
+VA = None
 
 def prepare(V):
     """Prepare the surface for slicing operation."""
@@ -78,7 +78,7 @@ def colorCut(F, P, N, prop):
     print(prop)
     dist = F.distanceFromPlane(P, N)
     print(dist)
-    right = np.any(dist>0.0, axis=1)
+    right = np.any(dist > 0.0, axis=1)
     print(right)
     F.prop[right] = prop
     nright = right.sum()

@@ -446,7 +446,7 @@ class PzfFile:
             the indiviudal filenames as keys and values that are either str,
             dict or array_like.
         """
-        if mode=='a':
+        if mode == 'a':
             with zipfile.ZipFile(self.filename, mode='r') as zipf:
                 info = self.read_format(zipf)
                 if info['version'] != _pzf_version:
@@ -520,7 +520,7 @@ class PzfFile:
                 # Do not store camera if we have canvas
                 del kargs['_camera']
         for name in kargs:
-            if name.endswith('_') or '__' in name or name=='':
+            if name.endswith('_') or '__' in name or name == '':
                 raise InvalidKey(f"Invalid object name '{name}' for savePZF")
             obj = kargs[name]
             clas = obj.__class__.__name__
@@ -899,7 +899,7 @@ class PzfFile:
         with pf.TempDir() as tmpdir:
             self.extract(tmpdir)
             if compress is None:
-                compress=self.meta['compress']
+                compress = self.meta['compress']
             if self.legacy:
                 convert_files_1_0(tmpdir)
             if filename:

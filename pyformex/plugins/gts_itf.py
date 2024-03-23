@@ -168,7 +168,7 @@ def gtsset(surf1, surf2, op, filt='', ext='', curve=False, check=False,
             return None
         if curve:
             res = read_intersectioncurve(tmp2)
-        elif op=='all':
+        elif op == 'all':
             res = {}
             for k in ['s1in2', 's1out2', 's2in1', 's2out1']:
                 res[k] = TriSurface.read(tmpdir / (k+'.gts'))

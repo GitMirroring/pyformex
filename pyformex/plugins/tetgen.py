@@ -100,7 +100,7 @@ def readSmeshFile(fn):
         facetInfo = readSmeshFacetsBlock(fil, nelems, nbmark)
 
         nodenrs = nodeInfo[1]
-        if nodenrs.min() == 1 and nodenrs.max()==nodenrs.size:
+        if nodenrs.min() == 1 and nodenrs.max() == nodenrs.size:
             elems = facetInfo[0]
             for e in elems:
                 elems[e] -= 1
@@ -263,7 +263,7 @@ def readElemsBlock(fil, nelems, nplex, nattr):
     if nplex == 4:
         eltype = 'tet4'
     elif nplex == 10:
-        eltype= 'tet10'
+        eltype = 'tet10'
     else:
         raise ValueError("Unknown tetgen .ele plexitude %s" % nplex)
     elems = Connectivity(elems, eltype=eltype)
@@ -319,7 +319,7 @@ def readSmeshFacetsBlock(fil, nfacets, nbmark):
 
     for nplex in elems:
         if nplex == 3:
-            eltype= 'tri3'
+            eltype = 'tri3'
         elif nplex == 4:
             eltype = 'quad4'
         else:
@@ -477,7 +477,7 @@ def readTetgen(fn):
             elems = readEleFile(fn)[0]
         elif ext == '.face':
             elems = readFaceFile(fn)[0]
-        if nodenrs.min() == 1 and nodenrs.max()==nodenrs.size:
+        if nodenrs.min() == 1 and nodenrs.max() == nodenrs.size:
             elems = elems-1
         M = Mesh(nodes, elems, eltype=elems.eltype)
         res['tetgen'+ext] = M

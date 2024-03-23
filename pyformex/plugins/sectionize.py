@@ -131,7 +131,7 @@ def sectionize(F, segments, th=0.1, visual=True):
         n = d/l
         test = abs(F.distanceFromPlane(c, n)) < th*l
         test = test.sum(axis=-1)
-        G = F.select(test==3)
+        G = F.select(test == 3)
         if visual:
             pg.draw(G, color='blue', view=None)
             pf.canvas.update()

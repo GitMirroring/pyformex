@@ -366,7 +366,7 @@ def createPlaneCoords3Points():
         p2 = res['Point 2']
         p3 = res['Point 3']
         s = res['Size']
-        pts=[p1, p2, p3]
+        pts = [p1, p2, p3]
         P = Plane(pts, size=s)
         exportDrawPlane(P, name)
 

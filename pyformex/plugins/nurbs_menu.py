@@ -132,7 +132,7 @@ def createNurbsCurve(N, name=None):
 
 
 def createInteractive():
-    mode='nurbs'
+    mode = 'nurbs'
     res = pg.askItems([('degree', 3), ('closed', False)])
     draw2d.obj_params.update(res)
     print("z value = %s" % draw2d.the_zvalue)

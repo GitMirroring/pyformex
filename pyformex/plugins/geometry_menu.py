@@ -61,7 +61,7 @@ def printInfo(info, allowed=None):
         if allowed is None or isinstance(obj, allowed):
             s += objectInfo(obj, info)
         print(s)
-    if info=='bbox' and len(selection.names) > 0:
+    if info == 'bbox' and len(selection.names) > 0:
         bb = pf.bbox(selection.check())
         print(f"** Overal bbox: {bb}")
 
@@ -407,7 +407,7 @@ def exportGeometry(ftype, single=False, compr=True, allowed=None, **kargs):
     allowed: class | tuple of class
         Allowed Geometry types for this format.
     """
-    if ftype=='pzf':
+    if ftype == 'pzf':
         from pyformex.gui.menus.Globals import database as db
     else:
         db = selection
@@ -421,7 +421,7 @@ def exportGeometry(ftype, single=False, compr=True, allowed=None, **kargs):
         db.ask(single=single, allowed=allowed)
         item.setValue(len(db.names))
 
-    if ftype=='pzf':
+    if ftype == 'pzf':
         kargs['extra'].append(
             _I('_select', len(db.names), itemtype='info',
                text="Number of selected objects",
@@ -618,7 +618,7 @@ def toSurface(suffix=''):
     names = selection.names
     objects = [pf.PF[n] for n in names]
 
-    ok = [o.nplex()==3 for o in objects]
+    ok = [o.nplex() == 3 for o in objects]
     print(ok)
     if not all(ok):
         pf.warning("Only objects with plexitude 3 can be converted to"
@@ -722,7 +722,7 @@ def rotateSelection():
             angle = res['angle']
             around = res['point']
             print(type(around))
-            if all([x==0.0 for x in around]):
+            if all([x == 0.0 for x in around]):
                 around = None
             selection.changeValues([
                 F.rotate(angle=angle, axis=axis, around=around) for F in FL])

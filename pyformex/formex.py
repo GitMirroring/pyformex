@@ -1317,7 +1317,7 @@ class Formex(Geometry):
         for row in VA:
             if row.min() < self.nelems() and row.max() >= self.nelems():
                 # equal rows in self and F: remove from self
-                remove.append(row[row<self.nelems()])
+                remove.append(row[row < self.nelems()])
         return self.cselect(remove)
 
     def removeDuplicate(self, permutations='all', rtol=1.e-5, atol=1.e-8):
@@ -1532,8 +1532,8 @@ class Formex(Geometry):
         """
         with np.errstate(divide='ignore', invalid='ignore'):
             res = self.map(lambda x, y, z:
-                           [np.where(x>0, x-y*y/(x+x), 0),
-                            np.where(x>0, y*np.sqrt(4*x*x-y*y)/(x+x), y), 0])
+                           [np.where(x > 0, x-y*y/(x+x), 0),
+                            np.where(x > 0, y*np.sqrt(4*x*x-y*y)/(x+x), y), 0])
         return res
 
     #######################################################################
@@ -2835,7 +2835,7 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):  # noqa: C90
     F1_pos = F2_pos = F3_pos = F4_pos = F5_pos = F6_pos = F7_pos = F1_neg = \
         F2_neg = F3_neg = F4_neg = F5_neg = F6_neg = F7_neg = Formex()
     # No vertices with |distance| < atol => triangles with 2 intersections
-    w1 = np.where(V==0)[0]
+    w1 = np.where(V == 0)[0]
     if w1.size > 0:
         T1 = T[w1]
         P1 = P[w1][T1].reshape(-1, 2, 3)
@@ -2901,7 +2901,7 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):  # noqa: C90
                 E1_neg = np.column_stack([P12, K1])
                 F1_neg = Formex(E1_neg, get_new_prop(p1, w12, newprops[0]))
     # One vertex with |distance| < atol
-    w2 = np.where(V==1)[0]
+    w2 = at.where_1d(V == 1)
     if w2.size > 0:
         F2 = F[w2]
         d2 = d[w2]
@@ -2912,9 +2912,9 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):  # noqa: C90
             p2 = F.prop[w2]
         # split problem in three cases
         W = (d2 > atol).sum(axis=-1)
-        w21 = np.where(W == 2)[0]  # case 1: two vertices at positive side
-        w22 = np.where(W == 1)[0]  # case 2: one vertex at positive side
-        w23 = np.where(W == 0)[0]  # case 3: no vertices at positive side
+        w21 = at.where_1d(W == 2)  # case 1: two vertices at positive side
+        w22 = at.where_1d(W == 1)  # case 2: one vertex at positive side
+        w23 = at.where_1d(W == 0)  # case 3: no vertices at positive side
         # case 1: two vertices at positive side
         if w21.size > 0 and side in '+':
             F21 = F2[w21]
@@ -2923,7 +2923,7 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):  # noqa: C90
             n = at.normalize(n)
             # project vertices on plane (p,n)
             K1 = (K1 - n*d2[w21][U21].reshape(-1, 1)).reshape(-1, 1, 3)
-            K2 = F21[d2[w21]>atol].reshape(-1, 2, 3)  # verts with dist > atol
+            K2 = F21[d2[w21] > atol].reshape(-1, 2, 3)  # verts with dist > atol
             E4_pos = np.column_stack([K1, K2])
             F4_pos = Formex(E4_pos, get_new_prop(p2, w21, newprops[3]))
         # case 2: one vertex at positive side
@@ -2936,11 +2936,11 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):  # noqa: C90
             # intersection points
             P22 = P[w2][w22][np.roll(U22, 1, axis=-1)].reshape(-1, 1, 3)
             if side in '+':
-                K2 = F22[d2[w22]>atol].reshape(-1, 1, 3)  # verts with dist > atol
+                K2 = F22[d2[w22] > atol].reshape(-1, 1, 3)  # verts with dist > atol
                 E5_pos = np.column_stack([P22, K1, K2])
                 F5_pos = Formex(E5_pos, get_new_prop(p2, w22, newprops[4]))
             if side in '-':
-                K3 = F22[d2[w22]<-atol].reshape(-1, 1, 3)  # verts with dist < -atol
+                K3 = F22[d2[w22] < -atol].reshape(-1, 1, 3)  # verts with dist < -atol
                 E5_neg = np.column_stack([P22, K1, K3])
                 F5_neg = Formex(E5_neg, get_new_prop(p2, w22, newprops[4]))
         # case 3: no vertices at positive side
@@ -2951,11 +2951,11 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):  # noqa: C90
             # project vertices on plane (p,n)
             K1 = (K1 - n*d2[w23][U23].reshape(-1, 1)).reshape(-1, 1, 3)
             # vertices with distance < - atol
-            K2 = F23[d2[w23]<-atol].reshape(-1, 2, 3)
+            K2 = F23[d2[w23] < -atol].reshape(-1, 2, 3)
             E4_neg = np.column_stack([K1, K2])
             F4_neg = Formex(E4_neg, get_new_prop(p2, w23, newprops[3]))
     # Two vertices with |distance| < atol
-    w3 = np.where(V==2)[0]
+    w3 = at.where_1d(V == 2)
     if w3.size > 0:
         F3 = F[w3]
         d3 = d[w3]
@@ -2963,7 +2963,7 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):  # noqa: C90
         # split problem in two cases
         W = (d3 > atol).sum(axis=-1)
         w31 = np.where(W == 1)[0]  # case 1: one vertex at positive side
-        w32 = np.where(W == 0)[0]  # case 2: no vertices at positive side
+        w32 = at.where_1d(W == 0)  # case 2: no vertices at positive side
         # case 1: one vertex at positive side
         if w31.size > 0 and side in '+':
             F31 = F3[w31]
@@ -2971,7 +2971,7 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):  # noqa: C90
             K1 = F31[U31]  # vertices with |distance| < atol
             # project vertices on plane (p,n)
             K1 = (K1 - n*d3[w31][U31].reshape(-1, 1)).reshape(-1, 2, 3)
-            K2 = F31[d3[w31]>atol].reshape(-1, 1, 3)  # verts with dist > atol
+            K2 = F31[d3[w31] > atol].reshape(-1, 1, 3)  # verts with dist > atol
             E6_pos = np.column_stack([K1, K2])
             F6_pos = Formex(E6_pos, get_new_prop(F.prop, w31, newprops[5]))
         # case 2: no vertices at positive side
@@ -2981,11 +2981,11 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):  # noqa: C90
             K1 = F32[U32]  # vertices with |distance| < atol
             # project vertices on plane (p,n)
             K1 = (K1 - n*d3[w32][U32].reshape(-1, 1)).reshape(-1, 2, 3)
-            K2 = F32[d3[w32]<-atol].reshape(-1, 1, 3)  # verts with dist < -atol
+            K2 = F32[d3[w32] < -atol].reshape(-1, 1, 3)  # verts with dist < -atol
             E6_neg = np.column_stack([K1, K2])
             F6_neg = Formex(E6_neg, get_new_prop(F.prop, w32, newprops[5]))
     # Three vertices with |distance| < atol
-    w4 = np.where(V==3)[0]
+    w4 = at.where_1d(V == 3)
     if w4.size > 0:
         F4 = F[w4]
         d4 = d[w4]

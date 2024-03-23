@@ -1772,7 +1772,7 @@ class BezierSpline(Curve):
               for d in range(0, self.degree+1)]
         U1 = np.column_stack(U1)
         T1 = np.dot(U1, C)
-        U2 = [d*(d-1)*(t**(d-2)) if d >=2 else np.zeros_like(t)
+        U2 = [d*(d-1)*(t**(d-2)) if d >= 2 else np.zeros_like(t)
               for d in range(0, self.degree+1)]
         U2 = np.column_stack(U2)
         T2 = np.dot(U2, C)
@@ -1824,10 +1824,10 @@ class BezierSpline(Curve):
         try:
             from scipy import integrate
         except ImportError:
-            pf.warning("""..
-
-**The **lengths** function is not available.
-Most likely because 'python-scipy' is not installed on your system.""")
+            pf.warning("..\n\n"
+                       "**The **lengths** function is not available.\n"
+                       "Most likely because 'python-scipy' is not installed"
+                       "on your system.")
             return
         if j is None:
             j = np.arange(self.nparts)
@@ -1948,7 +1948,7 @@ Most likely because 'python-scipy' is not installed on your system.""")
         k = self.nparts  # last part
         for j, u in zip(all_j, all_u):
             P = self.points(j)
-            if j==k:
+            if j == k:
                 raise ValueError(
                     "Currently there is max. one split point per curve part")
             # Push the tail beyond current part
@@ -2679,7 +2679,7 @@ class PolyLine(BezierSpline):
             div = np.asarray(div)
         z = rlen.searchsorted(div)
         # we need interpolation
-        wi = np.where(z>0)[0]
+        wi = at.where_1d(z > 0)
         zw = z[wi]
         L0 = rlen[zw-1]
         L1 = rlen[zw]
@@ -2773,7 +2773,7 @@ class PolyLine(BezierSpline):
         """
         t = np.sort(t)
         if self.closed:
-            if (t<0.).any() or (t>self.nparts).any():
+            if (t < 0.).any() or (t > self.nparts).any():
                 raise ValueError("For a closed curve all parameter values"
                                  "should be in the range 0..nparts")
         X, i, t = self.pointsAt(t, return_position=True)
@@ -3256,7 +3256,7 @@ class PolyLine(BezierSpline):
             if j > i+1 and at.length(x[i]-x[j]) > maxlen:
                 # too long: revive a point
                 d = at.length(x[i+1:j]-x[i])
-                w = np.where(d>maxlen)[0]
+                w = at.where_1d(d > maxlen)
                 if len(w) > 0:
                     k = w[0] + i+1
                     _keep[k] = 1

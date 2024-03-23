@@ -69,8 +69,8 @@ def reset():
     pos = [0., 0.]
     step = 1.
     angle = 0.
-    list=[]
-    save=[]
+    list = []
+    save = []
 
 
 def push():

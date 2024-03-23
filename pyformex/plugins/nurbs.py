@@ -1597,7 +1597,7 @@ class NurbsSurface(Geometry4):
                     if not bl:
                         deg = min(deg, 3)
                 else:
-                    deg = len(kn) - nctrl -1
+                    deg = len(kn) - nctrl - 1
                     if deg <= 0:
                         raise ValueError(
                             f"Length of knot vector ({len(knots)}) must be at"
@@ -1847,7 +1847,7 @@ def akimTangents(Q, corner=0.5, normalize=True):
     cq = np.cross(qq[:-1], qq[1:])
     lcq = at.length(cq)
     denom = lcq[:-2] + lcq[2:]
-    w = at.where_1d(denom!=0)
+    w = at.where_1d(denom != 0)
     alfa = np.full(lcq[:-2].shape, corner)
     alfa[w] = lcq[:-2][w] / denom[w]
     alfa = alfa[:, np.newaxis]
@@ -1861,7 +1861,7 @@ def _compute_alpha(P30, T03):
     b = 12 * P30 @ T03
     c = -36 * P30 @ P30
     r1, r2, k = at.quadraticEquation(a, b, c)
-    assert (k!=2)
+    assert (k != 2)
     return r2
 
 
@@ -1899,7 +1899,7 @@ def cubicInterpolate(Q, T=None, return_param=False):
     """
     Q = at.checkArray(Q, (-1, 3), 'f')
     d = curve.PolyLine(Q).lengths()
-    if (d==0.0).any():
+    if (d == 0.0).any():
         raise ValueError("Double points in the data set are not allowed")
     if T is None:
         T = akimTangents(Q)
@@ -1973,7 +1973,7 @@ def quadraticInterpolate(Q, T=None, corners=False, reduce=True,
     """
     Q = at.checkArray(Q, (-1, 3), 'f', 'i')
     d = curve.PolyLine(Q).lengths()
-    if (d==0.0).any():
+    if (d == 0.0).any():
         raise ValueError("Double points in the data set are not allowed")
     if T is None:
         akim = 1.0 if corners else 0.5
@@ -2093,12 +2093,12 @@ def globalInterpolationParameters(Q, exp=1.0):
     """
     # chord length
     d = curve.PolyLine(Q).lengths()
-    if (d==0.0).any():
+    if (d == 0.0).any():
         utils.warn("warn_nurbs_gic")
-        w = np.where(d!=0)[0]
+        w = np.where(d != 0)[0]
         Q = np.concatenate([Q[w], Q[-1:]], axis=0)
         d = curve.PolyLine(Q).lengths()
-        if (d==0.0).any():
+        if (d == 0.0).any():
             raise ValueError("Double points in the data set are not allowed")
     # apply exponent
     if exp != 1.:
@@ -2608,7 +2608,7 @@ def NurbsCircle(C=[0., 0., 0.], r=1.0, X=[1., 0., 0.], Y=[0., 1., 0.],
         if i < narcs:
             P0, T0 = P2, T2
     # Load the knot vector
-    j= 2*narcs+1
+    j = 2*narcs+1
     U = np.zeros((j+3,), dtype=at.Float)
     for i in range(3):
         U[i] = 0.
@@ -2709,7 +2709,7 @@ def frenet(d1, d2, d3=None):
     e2 = d2 - at.dotpr(d2, e1).reshape(-1, 1)*e1
     k = at.length(e2)
     if k.min() == 0.0:
-        w = np.where(k==0.0)[0]
+        w = np.where(k == 0.0)[0]
         print(f"k is zero at {w}")
     # where k = 0: set e2 to mean of previous and following
     e2 /= k.reshape(-1, 1)

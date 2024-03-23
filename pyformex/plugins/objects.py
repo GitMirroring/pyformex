@@ -543,7 +543,7 @@ class DrawableObjects(Objects):
         if objects:
             for o in objects:
                 if hasattr(o, 'prop'):
-                    o.prop=None
+                    o.prop = None
             self.draw()
 
 
