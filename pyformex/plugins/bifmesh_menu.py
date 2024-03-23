@@ -30,8 +30,6 @@ This menu provides functions for meshing a vascular bifurcation with
 a structured hexahedral mesh. These tools were developed as part of the
 PhD research by Gianluca De Santis at bioMMeda (Ghent University).
 """
-
-#TODO: subPoints id deprecatedd!!
 import numpy as np
 import pyformex as pf
 from pyformex import olist
@@ -367,107 +365,53 @@ def splineIt():
     drawLongSplines()
 
 
-# TODO: replace with PolyLine.approx
-def divPolyLine(pts, div, closed=None):
-    """Takes the points, build a PolyLine and divide it in pieces.
-
-    If div is an integer, it returns the point used to divide the polyline
-    in div-equal pieces, otherwise it returns the points needed to divide
-    the PolyLine at the values of curvilinear abscissa of the array div.
-    So div=array([0., 0.5, 0.7, 0.85, 0.95, 0.97, 1.  ])
-    or div=4. If closed =='closed' the last point has to be coincident to
-    the 1st one !!! Even if it is closed the last point (==to the first one)
-    div=...1. needs to be present because it will be removed.
-    """
-    Pts = pf.PolyLine(pts)
-    if isinstance(div, int):
-        at = Pts.atLength(div)
-        if closed == 'closed':
-            return Pts.pointsAt(at)[:-1]
-        return Pts.pointsAt(at)
-    if isinstance(div, np.ndarray):
-        At = Pts.atLength(div)
-        if closed == 'closed':
-            return Pts.pointsAt(At)[:-1]
-        return Pts.pointsAt(At)
-    else:
-        raise ValueError("wrong type for div")
-
-
-def seeding3zones(nseeds=[10, 10], zonesizes=[0.3, 0.3]):
-    """Creates a 1D array of floats between 0.0 and 1.0
-
-    splitting this range in 3 zones: the first and the last have
-    sizes determined in zonesizes and are populated with the numbers in nseeds.
-    A trnasitional zone is calculated approximating a geometrical series
-    (the next segment is as long as the previous*power).
-    """
-    # nseeds = number of seeds in zone0 and zone1
-    # sizesizes are the zone sizes in percentages
-    # transition zone is seeded using an approximated geometrical series
-    if sum(zonesizes) > 1.:
-        raise ValueError("The sum of zone lengths has to be < 1.")
-    seed0, seed1 = [np.arange(nseeds[i]+1.)/float(nseeds[i])*zonesizes[i]
-                    for i in range(2)]
-    seed1 = 1.+seed1-seed1[-1]
-
-    transzone = seed1[0]-seed0[-1]  # transition zone
-    near0 = seed0[-1]-seed0[-2]
-    near1 = seed1[-1]-seed1[-2]
-    # geometrical series: nextsegment = previoussegment**power
-    ntransseeds = ((np.log(near1 / near0)) / np.log((transzone+near1) /
-                                                    (transzone+near0))) - 1.
-    powertrans = (near1/near0)**(1./(ntransseeds+1.))
-    napproxseeds = int(round(ntransseeds))
-    xtrans = near0*np.array([(powertrans**i) for i in range(1, napproxseeds+1)])
-    xtrans = np.cumsum(xtrans)
-    xtrans = xtrans[:-1]*transzone/xtrans[-1]
-    # if len(xtrans)==0:
-    #     pf.warning('There is not enough space to fit a transition zone!')
-    seedingarray = [seed0, xtrans+seed0[-1], seed1]
-    return seedingarray  # concatenate(seedingarray)
-
-
-def drawLongitudinalSeeding(H, at):
-    for i, j in zip([0, 2, 4], range(3)):  # semibranch,at
-        l0 = H[i][0].subPoints(10)  # 0,2,4,napproxlong
-        SA = [pf.draw(divPolyLine(l0, at[j][i]), color=c, marksize=7,
-                      flat=True, alpha=1)
-              for i, c in ((0, 'green'), (1, 'yellow'), (2, 'red'))]
-    pf.zoomAll()
-    return SA
-
-
 dialog = None
-SA = None
 def inputLongitudinalSeeds():
     """Interactive input of the longitudinal meshing seeds.
 
+    nseeds = number of seeds in zone0 and zone1
+    zonesizes are the zone sizes in percentages
+    transition zone is seeded using an approximated geometrical series
     """
+    # TODO: change the seeding to a branch by branch handling??
     global dialog
+    SA = [None]*3
+
+    def drawLongitudinalSeeding(H, sat):
+        for i, at, col in zip(range(3), sat, ('blue', 'green', 'red')):
+            spl = H[2*i][0]
+            pts = spl.pointsAt(spl.atLength(at))
+            SA[i] = pf.draw(pts, color=col, marksize=7, flat=True, alpha=1,
+                            undraw=SA[i])
+        pf.zoomAll()
 
     def show():
         """Show the current seeds"""
-        global dialog, SA
+        global dialog
         pf.undraw(SA)
         if not dialog.validate():
             return
         res = dialog.results
         if not res:
             return
-        sat = [seeding3zones(nseeds=eval(res[f'nseeds{i}']),
-                             zonesizes=eval(res[f'ratios{i}']))
-               for i in range(3)]
-        print('# of seeds in branches:',
-              [sum([len(i) for i in j])-1 for j in sat])
-        SA = drawLongitudinalSeeding(long_splines, sat)
+        sat = []
+        for i in range(3):  # branches
+            nseeds = eval(res[f'nseeds{i}'])   # TODO: sec. risk: change!!
+            zonesizes = eval(res[f'ratios{i}'])
+            if sum(zonesizes) > 1.:
+                raise ValueError("The sum of zone lengths has to be < 1.")
+            na, nb = nseeds
+            za, zb = zonesizes
+            seeds = pf.at.seed3(za/na, zb/nb, na, nb)
+            sat.append(seeds)
+        drawLongitudinalSeeding(long_splines, sat)
         return sat
 
     def accept():
         """Accept the current seeds"""
         sat = show()
         if sat:
-            pf.PF['sat'] = [np.concatenate(ati) for ati in sat]
+            pf.PF['branch_seeds'] = sat
         dialog.accept()
 
     def help():
@@ -480,10 +424,10 @@ def inputLongitudinalSeeds():
 
     pf.clear()
     long_splines = pf.PF['long_splines']
-    pf.draw(long_splines, linewidth=1, color='gray', flat=True, alpha=1)
-    pf.drawNumbers(pf.Formex([long_splines[i][0].subPoints(1)[-1]
+    pf.draw(long_splines, linewidth=1, color='darkgray', flat=True, alpha=1)
+    pf.drawNumbers(pf.Coords([long_splines[i][0].coords[-1]
                               for i in [0, 2, 4]]))
-    nseeds = '[5,3 ]'
+    nseeds = '[5, 3 ]'
     ratios = '[0.3, 0.4]'
     dialog = pf.Dialog(caption=_name+' seeds', items=[
         _I('nseeds0', nseeds),
@@ -506,12 +450,15 @@ def seedLongSplines(H, at, curvedSection=True, nPushedSections=6,
     and on the centerlines (n_long).
     """
     # nplong = [at[0].shape[0]-1, at[1].shape[0]-1, at[2].shape[0] -1]
-    # add 1 splines at each semibranch
-    H = [H[i]+[H[i+(-1)**i][0]] for i in range(6)]
-    H = [[h.subPoints(napproxlong) for h in hi] for hi in H]
-    # seeds control points longitudinally
-    B = [np.array([divPolyLine(longi, at[bra]) for longi in h])
-         for h, bra in zip(H, [0, 0, 1, 1, 2, 2])]
+    # add 1 splines at each semibranch:
+    #   for each half, the first curve of its other half
+    #   other half: if i even -> i+1; if i uneven -> i-1
+    B = []
+    for i in range(6):
+        j = i-1 if i % 2 else i+1
+        B.append([spl.pointsAt(spl.atLength(at[i//2]))
+                  for spl in H[i] + [H[j][0]]])
+    pf.PF['B'] = B
 
     def BezierCurve(X):
         """Create a Bezier curve between 4 points"""
@@ -594,12 +541,12 @@ def seedLongitudinalSplines():
     # curvedsecs=res['curvedSection']
     # numpushed=res['nPushedSections']
     # splineapprox=res['napprox']
-    curvedsecs = True
+    curvedsecs = False  # True
     numpushed = 3
     splineapprox = 60
 
     try:
-        seeds = pf.PF['sat']
+        seeds = pf.PF['branch_seeds']
     except Exception:
         pf.warning("You need to set the longitudinal seeds first")
         return
@@ -609,6 +556,7 @@ def seedLongitudinalSplines():
         nPushedSections=numpushed, napproxlong=splineapprox,
         napproxcut=splineapprox)
     pf.PF['seededBif'] = seededBif
+    return
     for i in range(3):
         drawSeededBranch(seededBif[i][0], seededBif[i][1], propbranch=i+1)
 
@@ -910,8 +858,8 @@ def inputControlLines():
         obj = d2.drawObject2D(mode='polyline', npoints=-1, coords=coords,
                               zvalue=0.)
 
-        #obj.specular = 0.
-        pf.canvas.removeHighlight()
+        # obj.specular = 0.
+        pf.removeHighlight()
         # WHY is bbox='last' or zoomAll needed here
         if obj is not None:
             BA.append(pf.draw(obj, color='blue', flat=True))
@@ -921,6 +869,7 @@ def inputControlLines():
             break
 
     if len(branch) == 6:
+        pf.removeHighlight()
         pf.undraw(BA)
         createBranches(branch)
         pf.zoomAll()
@@ -961,6 +910,7 @@ def drawCentralPoint():
             flat=True, alpha=1, ontop=True)
 
 def drawCenterLines():
+    pf.transparent(True)
     cl = pf.PF['center_lines']
     pf.draw(cl, color='blue', flat=True, alpha=1, linewidth=3)
     if drawOption('numbers'):
@@ -968,6 +918,7 @@ def drawCenterLines():
             pf.drawNumbers(li.coords)
 
 def drawCrossSections():
+    pf.transparent(True)
     cs = pf.PF['cross_sections']
     # draw(cs[0:6:2],color='red')
     # draw(cs[1:6:2],color='blue')

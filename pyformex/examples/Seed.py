@@ -38,7 +38,6 @@ from pyformex import _I
 _name = pf.Path(__file__).stem
 
 
-
 # globals
 base = None
 seed_ticks = None
@@ -48,15 +47,16 @@ dialog = None
 saved_e = None
 
 
-def create_globals():
+
+def create_globals(n):
     """Create globals"""
     global base, seed_ticks, x
-    n = 40
     baseline = pf.Formex('l:1')
     ticks = pf.Formex('l:4').scale(0.1).replicate(n+1, step=1./n)
     base = pf.List([baseline, ticks])
     seed_ticks = pf.Formex('l:2').scale(0.1).replicate(n+1, step=1./n)
     x = pf.at.unitDivisor(n)
+    show_base()
 
 
 def show_base():
@@ -95,8 +95,12 @@ def do_slider(fld):
 def show():
     """Accept data, redraw seeds"""
     if dialog.validate():
-        e0 = dialog.results['e0']
-        e1 = dialog.results['e1']
+        res = dialog.results
+        ndiv = res['ndiv']
+        if ndiv != len(x) + 1:
+            create_globals(ndiv)
+        e0 = res['e0']
+        e1 = res['e1']
         redraw(e0, e1)
 
 
@@ -123,10 +127,11 @@ def create_dialog():
         return
 
     dialog = pf.Dialog(caption='Seed parameters', items=[
-        _I('e0', 0.0, itemtype='fslider', min=-1.0, max=1.0, dec=1, scale=0.02,
-            func=do_slider, tooltip='Attractor force to 0.0'),
-        _I('e1', 0.0, itemtype='fslider', min=-1.0, max=1.0, dec=1, scale=0.02,
-           func=do_slider, tooltip='Attractor force to 1.0'),
+        _I('ndiv', len(x)-1, tooltip='Number of intervals'),
+        _I('e0', saved_e[0], itemtype='fslider', min=-1.0, max=1.0, dec=1,
+           scale=0.02, func=do_slider, tooltip='Attractor force to 0.0'),
+        _I('e1', saved_e[1], itemtype='fslider', min=-1.0, max=1.0, dec=1,
+           scale=0.02, func=do_slider, tooltip='Attractor force to 1.0'),
     ], actions=[('Close', close), ('Show', show)], default='Show',)
     # Always install a timeout in official examples!
     dialog.show(timeoutfunc=timeOut)
@@ -134,8 +139,7 @@ def create_dialog():
 
 def run():
     """Show the uniform seeds and the seed dialog"""
-    create_globals()
-    show_base()
+    create_globals(10)
     redraw(0., 0.)
     create_dialog()
     pf.script.scriptLock(__file__)

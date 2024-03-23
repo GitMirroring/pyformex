@@ -243,7 +243,7 @@ class ProjectDialog(FileDialog):
         import pickle
 
         kargs.setdefault('caption', "pyFormex Project File Dialog")
-        exist = kargs.get('exist', False)
+        exist = kargs.pop('exist', False)
         if access is None:
             access = ['rw', 'r'] if exist else ['wr', 'rw', 'w', 'r']
         extra = [

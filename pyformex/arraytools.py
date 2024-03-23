@@ -4920,8 +4920,9 @@ def seed(n, e0=0., e1=0.):
 
     Returns
     -------
-    float arraya list of `n+1` float values in the range 0.0 to 1.0.
-    The values are in ascending order, starting with 0.0 and ending with 1.0.
+    float array
+        A list of `n+1` float values in the range 0.0 to 1.0. The values
+        are in ascending order, starting with 0.0 and ending with 1.0.
 
     See Also
     --------
@@ -4967,7 +4968,7 @@ def seed1(n, nuni=0, e0=0.):
     nuni: 0..n-1
         The number of intervals at the end of the range that
         will have equal length. If n < 2, this function is equivalent
-        with `seed(n,e0,0.0)`.
+        with `seed(n, e0, 0.0)`.
     e0: float
         Attractor for the start of the range.
         A value larger than zero will attract the points closer to the
@@ -5005,6 +5006,89 @@ def seed1(n, nuni=0, e0=0.):
         seeds2 = seeds[-1] + np.arange(1, nuni) * length
         seeds = np.concatenate([seeds, seeds2])
     seeds /= float(seeds[-1])
+    return seeds
+
+
+def seed_geometric(a, b, c):
+    """Divides a length in intervals approximating a geometric series
+
+    Parameters
+    ----------
+    a: float
+        Starting interval length
+    b: float
+        Final interval length
+    c: float:
+        Length to be divided. This is the length between the starting and
+        final intervals, not including those.
+
+    Returns
+    -------
+    array
+        The cumulative lengths of the intervals dividing then length c thus
+        that they form an approximate geometric series between a and b
+
+    See Also
+    --------
+    seed3: The more user-friendly interface for using this function
+
+    Examples
+    --------
+    >>> seed_geometric(0.4, 0.2, 0.4)
+    array([0.4])
+    >>> seed_geometric(0.4, 0.2, 0.8)
+    array([0.3165, 0.5802, 0.8   ])
+    """
+    empty = np.array([], dtype=np.float32)
+    if c <= min(a,b):
+        return empty
+    r = (c+b) / (c+a)
+    n = int(np.round(np.log(b/a) / np.log(r) - 1))
+    if n <= 0:
+        return empty
+    seeds = np.array([a*r**i for i in range(1, n+1)]).cumsum()
+    return seeds * (c/seeds[-1])
+
+
+def seed3(a, b, na=1, nb=1, c=1.0):
+    """Divide a length in gradually changing interval lengths
+
+    This divides the total length c in three zones: two end zones
+    with constant interval lengths and an intermediate transition
+    zone where the interval length varies approximaly according to
+    a geometric series.
+
+    Parameters
+    ----------
+    a: float
+        Starting interval length
+    b: float
+        Ending interval length
+    na: int
+        Number of starting intervals with length a, may be 0.
+    nb: int
+        Number of ending intervals with length b, may be 0.
+    c: float
+        Total length of the interval
+
+    Returns
+    -------
+    array
+        The positions of the divisor points of the total interval. It is
+        an increasing series from 0.0 to c.
+
+    >>> seed3(0.3, 0.1, 1, 1)
+    array([0.    , 0.3   , 0.5518, 0.7477, 0.9   , 1.    ])
+    >>> seed3(0.2, 0.1, 2, 3)
+    array([0.    , 0.2   , 0.4   , 0.5667, 0.7   , 0.8   , 0.9   , 1.    ])
+    >>> seed3(0.3, 0.1, 0, 0)
+    array([0.    , 0.2431, 0.4487, 0.6227, 0.77  , 0.8946, 1.    ])
+    """
+    seeds = seed_geometric(a, b, c - na*a - nb*b)
+    seeds = np.concatenate([
+        [i*a for i in range(na+1)],
+        na*a + seeds,
+        [c + i*b for i in range(1-nb, 1)]])
     return seeds
 
 
