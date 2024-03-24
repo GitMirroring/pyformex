@@ -653,7 +653,7 @@ class InputText(InputItem):
             # print(f"docsize = {docsize}")
             font = self.input.font()
             if width < 0:
-                width = max(80 * font.pixelSize(), 50* font.pointSize())
+                width = max(80 * font.pixelSize(), 50 * font.pointSize())
             if height < 0:
                 height = docsize.height() + (
                     self.input.height() - self.input.viewport().height())
@@ -841,7 +841,7 @@ class InputSelect(InputItem):
 
     def getChecked(self):
         return [str(i.text()) for i in self.input.allItems()
-                if i.checkState()==QtCore.Qt.Checked]
+                if i.checkState() == QtCore.Qt.Checked]
 
     def value(self):
         """Return the widget's value."""
@@ -2403,7 +2403,7 @@ class Dialog(QtWidgets.QDialog):
         self.setLayout(self._layout)
 
         # smart placement keeps pos/size for dialogs with same caption
-        if pf.cfg['gui/smart_placement'] and size=='smart':
+        if pf.cfg['gui/smart_placement'] and size == 'smart':
             saved_geom = pf.cfg['gui/saved_geom'].get(caption, None)
             if saved_geom:
                 # do not set size for windows with default caption:
@@ -2863,7 +2863,7 @@ class Dialog(QtWidgets.QDialog):
         if self.validate():
             self.signals.VALIDATED.emit()
         else:
-            self.results ={}
+            self.results = {}
         self.returncode = Dialog.TIMEOUT
         self.close()
 
@@ -3084,7 +3084,7 @@ class ButtonBox(QtWidgets.QWidget):
         self.bg = QtWidgets.QButtonGroup()
         for i, v in enumerate(choices):
             b = QtWidgets.QPushButton()
-            b.setAutoDefault(v==value)
+            b.setAutoDefault(v == value)
             if not iconsonly:
                 b.setText(v)
             if icons and icons[i]:

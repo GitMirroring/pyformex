@@ -145,7 +145,7 @@ class FileDialog(Dialog):
         """Create the dialog."""
         if pf.verbosity(3):
             print(f"FILEDIALOG mode {mode} kargs {kargs}")
-        items=[
+        items = [
             _I('filename', path, itemtype='file', filter=filter, mode=mode,
                compr=compr, auto_suffix=auto_suffix, sidebar=sidebar, text=''),
         ] + extra
@@ -316,7 +316,7 @@ class SaveImageDialog(FileDialog):
         kargs = {}
         kargs['caption'] = "pyFormex Save Image Dialog"
         kargs['exist'] = False
-        extra=[
+        extra = [
             _C('', [
                 _I('extent', choices=image.image_extents(),
                    text="Extent:",
@@ -364,7 +364,7 @@ class SaveImageDialog(FileDialog):
                    " at each draw operation"),
             ], spacer='l'),
         ]
-        enablers=[
+        enablers = [
             ('multi', True, 'hotkey', 'autosave'),
             ('set_size', 'Width', 'size'),
             ('set_size', 'Height', 'size'),

@@ -861,7 +861,7 @@ class Actor(BaseActor):
 
         If both esel and esel are None, returns None
         """
-        if (nsel is None or len(nsel)==0) and (esel is None or len(esel)==0):
+        if (nsel is None or len(nsel) == 0) and (esel is None or len(esel) == 0):
             return None
         else:
             # The elems index defining the original elements

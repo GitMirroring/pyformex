@@ -120,20 +120,42 @@ def splitAlpha(strings, n, ignorecase=True):
     character are always in the same bin. If any starting character
     occurs more than n times, the maximum will be exceeded.
 
-    - `files`: a list of strings start with an upper case letter ('A'-'Z')
-    - `n`: the desired maximum number of items in a bin.
+    Parameters
+    ----------
+    strings: list
+        A list of strings to sort into bins of approximate size **n**.
+    n: int
+        The desired maximum number of items in a bin.
+    ignorecase: bool
+        If True (default), sorting is case insensitive.
 
-    Returns: a tuple of
+    Returns
+    -------
+    labels: list
+        A list of strings specifying the range of start characters
+        (or the single start character) for the bins
+    groups: list
+        A list with the contents of the bins. Each item is a list
+        of sorted strings starting with one of the characters in the
+        corresponding label
 
-    - `labels`: a list of strings specifying the range of start characters
-      (or the single start character) for the bins
-    - `groups`: a list with the contents of the bins. Each item is a list
-      of sorted strings starting with one of the characters in the
-      corresponding label
+    Example
+    -------
+    >>> animals = ('frog', 'spider', 'dove', 'pigeon', 'duck', 'eagle',
+    ...            'donkey', 'parrot', 'pinuin', 'piranha', 'Pelican',
+    ...            'swan', 'ant')
+    >>> splitAlpha(animals, 3)
+    (['A-C', 'D', 'E-O', 'P', 'Q-Z'], [['ant'], ['donkey', 'dove', 'duck'],
+    ['eagle', 'frog'], ['parrot', 'Pelican', 'pigeon', 'pinuin', 'piranha'],
+    ['spider', 'swan']])
+    >>> splitAlpha(animals, 4, False)
+    (['A-Z', 'a-d', 'e-o', 'p-r', 's-z'], [['Pelican'], ['ant', 'donkey',
+    'dove', 'duck'], ['eagle', 'frog'], ['parrot', 'pigeon', 'pinuin',
+    'piranha'], ['spider', 'swan']])
     """
     from pyformex.arraytools import multiplicity
     if ignorecase:
-        key = key=str.upper
+        key = str.upper
     else:
         key = str
     strings = sorted(strings, key=key)

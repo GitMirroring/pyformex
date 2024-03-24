@@ -197,7 +197,7 @@ class FontTexture(Texture):
 
         """
         if clas.default_font is None:
-            default_font_file ='NotoSansMono-Condensed.3x32.png'
+            default_font_file = 'NotoSansMono-Condensed.3x32.png'
             default_font_size = 24
             clas.default_font = FontTexture(default_font_file, default_font_size)
         return clas.default_font

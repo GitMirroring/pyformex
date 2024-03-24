@@ -243,7 +243,7 @@ def query_distance(colorid=0, colorstep=1, show=True, prec=None):
                 drawn.extend([lines, marks])
             colorid += colorstep
 
-    points=[]
+    points = []
     drawn = []
     print("Pick single points, every 2nd shows distance")
     print(f"{pf.cfg['draw/querypalette']=}")
@@ -355,7 +355,7 @@ def removeButton(toolbar, button):
 
 ################### Main toolbar ###########
 
-pickmenudata ={
+pickmenudata = {
     'title': 'Pick tools',
     'items': [
         ('Pick point', picksel, {'data': 'point', 'icon': 'pick-point'}),

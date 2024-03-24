@@ -85,7 +85,7 @@ def drawGrid(x1, y1, x2, y2, nx, ny):
     """
     GL.glBegin(GL.GL_LINES)
     ix = range(nx+1)
-    if nx==0:
+    if nx == 0:
         jx = [1]
         nx = 1
     else:
@@ -96,7 +96,7 @@ def drawGrid(x1, y1, x2, y2, nx, ny):
         GL.glVertex2f(x, y2)
 
     iy = range(ny+1)
-    if ny==0:
+    if ny == 0:
         jy = [1]
         ny = 1
     else:
@@ -293,7 +293,7 @@ class Canvas:
             return
         if mode is None:
             # just toggle
-            mode = 1 if oldmode==0 else -oldmode
+            mode = 1 if oldmode == 0 else -oldmode
         else:
             if mode < -3 or mode > 3:
                 mode = 0
@@ -356,7 +356,7 @@ class Canvas:
 
 
     def do_avgnormals(self, state, oldstate):
-        if state!=oldstate and self.lighting:
+        if state != oldstate and self.lighting:
             self.changedMode()
 
 
@@ -468,7 +468,7 @@ class Canvas:
             x, y, w, h = GL.glGetIntegerv(GL.GL_VIEWPORT)
             if pos[0] == 'l':
                 x0 = x + siz
-            elif pos[0] =='r':
+            elif pos[0] == 'r':
                 x0 = x + w - siz
             else:
                 x0 = x + w // 2

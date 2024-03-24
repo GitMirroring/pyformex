@@ -801,7 +801,7 @@ class Camera():
         The zoom factor is relative to the current setting.
         Values smaller than 1.0 zoom in, larger values zoom out.
         """
-        if val>0:
+        if val > 0:
             # val = (1.-val) * 0.5
             # self.setArea(val,val,1.-val,1.-val,focus=focus)
             if area is None:

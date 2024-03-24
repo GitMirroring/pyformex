@@ -546,7 +546,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         if bgcolor:
             bgcolor = Color(bgcolor).RGB
             print("bgcolor = %s" % (bgcolor,))
-            bg = (rgb==bgcolor).all(axis=-1)
+            bg = (rgb == bgcolor).all(axis=-1)
             print(bg)
             data += 0.5
             data[bg] = -0.5

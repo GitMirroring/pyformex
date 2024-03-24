@@ -61,7 +61,7 @@ from pyformex import plugins
 ################# GUI ###############
 #####################################
 
-easter_egg=''
+easter_egg = ''
 
 def splitXgeometry(geometry):
     """Split an X11 window geometry string in its components.

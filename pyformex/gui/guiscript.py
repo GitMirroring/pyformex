@@ -319,7 +319,7 @@ def showDoc(obj=None, rst=True, modal=False):
     text = utils.forceRest(text, underline=True)
     if pf.GUI.doc_dialog is None:
         if modal:
-            actions=[('OK', None)]
+            actions = [('OK', None)]
         else:
             actions = [('Close', pf.GUI.close_doc_dialog)]
         pf.GUI.doc_dialog = showText(text, actions=actions, modal=modal)
@@ -2291,7 +2291,7 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
 
         # Create a 2D grid of nx*ny elements
         # !! THIS CAN PROBABLY BE DONE FASTER
-        if isinstance(pixel, pf.Formex) and pixel.nelems()==1:
+        if isinstance(pixel, pf.Formex) and pixel.nelems() == 1:
             F = pixel
         elif pixel == 'quad':
             F = pf.Formex('4:0123')
@@ -2694,7 +2694,7 @@ def colorindex(color):
     """Return the index of a color in the current colormap"""
     cmap = pf.canvas.settings.colormap
     color = np.array(color)
-    i = np.where((cmap==color).all(axis=1))[0]
+    i = np.where((cmap == color).all(axis=1))[0]
     if len(i) > 0:
         return i[0]
     else:

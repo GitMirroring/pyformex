@@ -278,7 +278,7 @@ class ColorLegend():
             i += 1
             if i >= len(self.limits):
                 return self.overflow(self.overflowcolor)
-        if i==0:
+        if i == 0:
             return self.overflow(self.underflowcolor)
         return self.colors[i-1]
 

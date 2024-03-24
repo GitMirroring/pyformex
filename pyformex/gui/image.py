@@ -475,7 +475,7 @@ if gl2ps or pf._sphinx:
         # color = GL[[0.,0.,0.,0.]]
         # print(f"VIEWPORT {viewport}")
         # print(fp)
-        viewport=None
+        viewport = None
         while state == gl2ps.GL2PS_OVERFLOW:
             bufsize += 1024*1024
             gl2ps.gl2psBeginPage(title, _producer, viewport, filetype,
@@ -550,7 +550,7 @@ def save_window(filename, format, quality=-1, windowname=None, crop=None):
         crop = 'all'
     if crop in ['all', 'vp']:
         windowname = pf.GUI.windowTitle()
-        widget = pf.GUI.central if crop=='all' else pf.canvas
+        widget = pf.GUI.central if crop == 'all' else pf.canvas
         x, y = qtutils.relPos(widget)
         w, h = qtutils.Size(widget)
         crop = (x, y, w, h)
@@ -925,7 +925,7 @@ def createMovie(files, encoder='convert', outfn='output', **kargs):
 
     if encoder == 'convert':
         outfile = outfn.with_suffix('.gif')
-        cmd= "convert " + " ".join(
+        cmd = "convert " + " ".join(
             [f"-{k} {kargs[k]}" for k in kargs]) + f" {files} {outfile}"
     elif encoder == 'mencoder':
         outfile = outfn.with_suffix('.avi')

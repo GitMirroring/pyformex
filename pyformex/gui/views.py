@@ -37,8 +37,8 @@ def iconName(viewname):
     if m:
         x, y = m.group(1), m.group(2)
         iconname = 'view-' + \
-            x[-1] + ('l' if x[0]=='-' else 'r') + '-' + \
-            y[-1] + ('d' if y[0]=='-' else 'u')
+            x[-1] + ('l' if x[0] == '-' else 'r') + '-' + \
+            y[-1] + ('d' if y[0] == '-' else 'u')
     elif viewname.startswith('iso'):
         iconname = 'view-iso1'
     else:

@@ -331,8 +331,8 @@ def sane_bbox(bb):
     ds = 0.01 * at.length(sz)
     if ds == 0.0:
         ds = 0.5    # when bbox is zero in all directions
-    bb[0, sz==0.0] -= ds
-    bb[1, sz==0.0] += ds
+    bb[0, sz == 0.0] -= ds
+    bb[1, sz == 0.0] += ds
     return coords.Coords(bb)
 
 ### End
