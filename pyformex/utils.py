@@ -292,6 +292,17 @@ def warningAction(action):
     return alias, _warn_action[alias]
 
 
+silent_chars = '()^$*+?{}[]|'
+re_trans_table = str.maketrans(silent_chars, '.'*len(silent_chars))
+
+def retrans(s):
+    """Transform a string to an re to match itself
+
+    Replaces all special characters.
+    """
+    return s.translate(re_trans_table)
+
+
 def filter_warning(action, message, category, module, save=''):
     """Add a warnings filter.
 
@@ -312,6 +323,7 @@ def filter_warning(action, message, category, module, save=''):
     if isinstance(message, Warning):  # Important
         category = message.__class__
         message = str(message)
+    message = retrans(message)
     c, category = warningCategory(category)
     module = module if module else ''  # Allows for module being None
     if save:
@@ -406,15 +418,16 @@ def format_warning(message, category, filename, lineno, line=None):
         message = '**' + messages.getMessage(message) + '**'
     name = getattr(category, 'name', category.__name__)
     message += f"\n\n{category.__name__} called from: {filename}, line: {lineno}"
-    if line is None:
-        try:
-            import linecache
-            line = linecache.getline(filename, lineno)
-        except Exception:
-            line = None
-            linecache = None
-    if line:
-        message += f"::\n\n {line}"
+    if pf.cfg['warnings/showline']:
+        if line is None:
+            try:
+                import linecache
+                line = linecache.getline(filename, lineno)
+            except Exception:
+                line = None
+                linecache = None
+        if line:
+            message += f"::\n\n {line}"
     message += '\n'
     if not message.startswith('..'):
         message = forceRest(name) + '\n' + message

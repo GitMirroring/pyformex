@@ -110,6 +110,7 @@ plot2d = 'matplotlib'
 [warnings]
 nice = True    # Show nicely formatted warnings when possible
 popup = True   # Show warnings in a popup window (in gui version)
+showline = False  # also show source line
 # Warnings to be filtered out: a set of tuples
 #  (action, message, category, module)
 # message is an re
