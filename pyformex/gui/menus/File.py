@@ -84,22 +84,9 @@ def openProject(fn=None, exist=False, access=['wr', 'rw', 'w', 'r'],
         return
 
     # OK, we have all data, now create/open the project
-    print(f"Opening project {fn}")
-    print(f"with params {res}")
-    signature = pf.fullVersion()
+    print(f"Opening project with params {res}")
     with pg.busyCursor():  # loading  may take a while
-        proj = pf.project.Project(signature=signature, **res)
-    if proj.signature != signature:
-        pf.warning(
-            f"The project was written with {proj.signature}, while you are"
-            f" now running {signature}. If the latter is the newer one, this"
-            " should probably not cause any problems. Saving is always done"
-            " in the current format of the running version. Save your project"
-            " and this message will be avoided on the next reopening.")
-    proj.hits = 0
-    if pf.debugon(pf.DEBUG.PROJECT):
-        print("START COUNTING HITS")
-    return proj
+        return pf.project.Project(res['filename'])
 
 
 def readProjectFile(fn):
@@ -120,15 +107,7 @@ def readProjectFile(fn):
         Reading a Project file does not make that Project the current Project.
         See :func:`SetProject`.
     """
-    if fn.exists():
-        try:
-            proj = pf.project.Project(fn, access='wr')
-            return proj
-        except Exception:
-            pass
-
-    pf.warning(f"The project file '{fn}' could not be loaded")
-    return None
+    return pf.project.Project(fn)
 
 
 def setProject(proj):

@@ -396,10 +396,10 @@ class PzfFile:
     See also the example SaveLoad.
 
     """
-    def __init__(self, filename):
+    def __init__(self, filename, legacy=False):
         self.filename = Path(filename)
         self.meta = {}
-        self.legacy = False
+        self.legacy = legacy
 
     @property
     @utils.memoize

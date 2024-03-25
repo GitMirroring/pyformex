@@ -38,7 +38,7 @@ from pyformex import Path
 
 from pyformex.track import TrackedDict
 
-__all__ = ['Project']
+__all__ = ['PyfFile']
 
 _signature_ = pf.fullVersion()
 default_protocol = pickle.DEFAULT_PROTOCOL
@@ -109,20 +109,37 @@ class Unpickler(pickle.Unpickler):
         return clas
 
 
-class Project(TrackedDict):
-    """Project: a persistent storage of pyFormex data.
+_old_format = """..
 
-    A pyFormex Project is a regular Python dict that can contain named data
+Old project format
+------------------
+This is an old format project file. Unless you need to read this project file
+from an older pyFormex version, we strongly advise you to convert the project
+file to the latest format. Otherwise future versions of pyFormex might not be
+able to read it back.
+"""
+
+
+class PyfFile:
+    """Persistent storage of pyFormex data.
+
+    The PYF format file is the persistent storage format that has been
+    present in pyFormex since the early days. Nowadays the newer PZF
+    format (see :class:`PzfFile`) is prefered over PYF, but we keep this
+    format available and supported for compatibility with old projects.
+
+    A pyFormex :class:`PyfFile` is a Python dict containing named data
     of any kind, and can be saved to a file to create persistence over
-    different pyFormex sessions.
+    different pyFormex sessions. Two formats are available: PYF and PZF.
 
-    The :class:`Project` class is used by pyFormex for the ``pyformex.PF``
+
+    The :class:`PyfFile` class is used by pyFormex for the ``pyformex.PF``
     global variable that collects variables exported from pyFormex scripts.
     While projects are mostly handled through the pyFormex GUI, notably the
-    *File* menu, the user may also create and handle his own Project objects
+    *File* menu, the user may also create and handle his own PyfFile objects
     from a script.
 
-    Because of the way pyFormex Projects are written to file,
+    Because of the way pyFormex PyfFiles are written to file,
     there may be problems when trying to read a project file that was
     created with another pyFormex version. Problems may occur if the
     project contains data of a class whose implementation has changed,
@@ -157,23 +174,23 @@ class Project(TrackedDict):
     Parameters
     ----------
     filename: :term:`path_like`
-        The name of the file where the Project data will be saved.
+        The name of the file where the PyfFile data will be saved.
         If the file exists (and `access` is not `w`), it should be a previously
-        saved Project and an attempt will be made to load the data from this
-        file into the Project. If this fails, an error is raised.
+        saved PyfFile and an attempt will be made to load the data from this
+        file into the PyfFile. If this fails, an error is raised.
 
         If the file exists and `access` is `w`, it will be overwritten,
         destroying any previous contents.
 
         If no filename is specified, a temporary file will be created when
-        the Project is saved for the first time. The file with not be
+        the PyfFile is saved for the first time. The file with not be
         automatically deleted. The generated name can be retrieved from the
         filename attribute.
 
     access: str, optional
         The access mode of the project file: 'wr' (default), 'rw', 'w' or 'r'.
         If the string contains an 'r' the data from an existing file will be
-        read into the Project. If the string starts with an 'r', the file should
+        read into the PyfFile. If the string starts with an 'r', the file should
         exist. If the string contains a 'w', the data can be written back to
         the file. The 'r' access mode is a read-only mode.
 
@@ -208,7 +225,7 @@ class Project(TrackedDict):
         uses a binary format. Using binary=False is deprecated.
 
     data: dict, optional
-        A dict-like object to initialize the Project contents. These data
+        A dict-like object to initialize the PyfFile contents. These data
         may override values read from the file.
 
     protocol: int,optional
@@ -239,15 +256,15 @@ class Project(TrackedDict):
     """
 
     # Historically there have been a few different formats of the
-    # written Project files (.pyf). This variable holds the latest
+    # written PyfFile files (.pyf). This variable holds the latest
     # version.
     latest_format = 3
 
-    def __init__(self, filename=None, access='wr', *, convert=True,
+    def __init__(self, filename, access='wr', *, convert=True,
                  signature=_signature_, compression=5, binary=True,
-                 data={}, protocol=default_protocol):
-        """Create a new project."""
-        self.filename = Path(filename) if filename else None
+                 protocol=default_protocol):
+        """Create a new PyfFile."""
+        self.filename = Path(filename)
         self.access = access
         self.signature = str(signature)
         self.gzip = compression if compression in range(1, 10) else 0
@@ -256,186 +273,18 @@ class Project(TrackedDict):
             protocol = default_protocol
         self.protocol = min(protocol, pickle.HIGHEST_PROTOCOL) \
             if self.mode == 'b' else 0
-
-        super().__init__()
-        if self.filename and self.filename.exists() and 'r' in self.access:
-            # read existing contents
-            self.load(try_resolve=convert)
-            self.hits = 0
-        if data:
-            self.update(data)
-        if self.filename and self.access == 'w':
+        if self.filename.exists() and self.access == 'w':
             # destroy existing contents
             self.filename.truncate()
-        if pf.debugon(pf.DEBUG.PROJECT):
-            print("Initial hits =", self.hits)
-
-
-    # def __repr__(self):
-    #     return "Project(data=" + dict.__repr__(self) + ")"
 
 
     def __str__(self):
         return (
-            f"Project name: {self.filename}\n"
+            f"PyfFile: {self.filename}\n"
             f"  access: {self.access}, mode: {self.mode}, gzip: {self.gzip}\n"
             f"  signature: {self.signature}\n"
             f"  contents: {self.contents()}\n"
         )
-
-
-    def contents(self, *, clas=None, like=None, filtr=None, sort=False):
-        """Return a name list of objects that match the given criteria.
-
-        Parameters
-        ----------
-        clas: class | list of classes
-            If provided, only instances of these class(es) will be returned.
-        like: str
-            If provided, only object names starting with this string
-            will be returned.
-        filtr: func
-            A function taking an object name as parameter and returning True
-            or False. If specified, only object names returning True will be
-            returned.
-        sort: bool
-            If True, the returned list will be sorted.
-
-        Returns
-        -------
-        list
-            The list of keys matching the criteria.
-
-        Examples
-        --------
-        >>> from pyformex.core import Mesh, TriSurface
-        >>> M = Mesh()
-        >>> M1 = Mesh(eltype='tri3')
-        >>> S = M1.toSurface()
-        >>> F = S.toFormex()
-        >>> P = Project(data={'Mint':2, 'M':M, 'S':S, 'F':F, 'M1':M1})
-        >>> P.contents()
-        ['Mint', 'M', 'S', 'F', 'M1']
-        >>> P.contents(clas=Mesh)
-        ['M', 'S', 'M1']
-        >>> P.contents(clas=Mesh, filtr=lambda o: isinstance(P[o], TriSurface))
-        ['S']
-        >>> P.contents(like='M')
-        ['Mint', 'M', 'M1']
-        """
-        # TODO: these could be iterators instead of lists
-        #       can/should we return an iterator instead? and call it keys
-        #       and then let contents return list(keys())
-        names = list(self.keys())
-        if clas is not None:
-            names = [n for n in names if isinstance(self[n], clas)]
-        if like is not None:
-            names = [n for n in names if n.startswith(like)]
-        if filtr is not None:
-            names = [n for n in names if filtr(n)]
-        if sort:
-            names = sorted(names)
-        return names
-
-
-    def rename(self, oldname, newname):
-        """Rename an object.
-
-        Parameters
-        ----------
-        oldname: str
-            The old name of the object. A KeyError is raised if it is not in
-            the Project.
-        newname: str
-            The new name for the object self[newname]. A ValueError is raised
-            if the name already exists.
-
-        Examples
-        --------
-        >>> P = Project(data={'a':0, 'b':1})
-        >>> P.rename('b', 'c')
-        >>> P
-        {'a': 0, 'c': 1}
-        >>> P.rename('b', 'd')
-        Traceback (most recent call last):
-        ...
-        KeyError: "The project does not have an item named 'b'"
-        >>> P.rename('c', 'a')
-        Traceback (most recent call last):
-        ...
-        ValueError: The name 'a' already exists in the Project
-        """
-        if newname in self:
-            raise ValueError(
-                f"The name '{newname}' already exists in the Project")
-        self[newname] = self[oldname]
-        del self[oldname]
-
-
-    def forget(self, *names):
-        """Silently remove named objects from the Project.
-
-        Parameters
-        ----------
-        *names: str
-            One or more object names to be removed from the project.
-            Removal is silent: non-existing names are silently skipped.
-
-        Examples
-        --------
-        >>> P = Project(data={'a':0, 'b':1})
-        >>> P.forget('b', 'c')
-        >>> P
-        {'a': 0}
-        """
-        for name in set(self) & set(names):
-            del self[name]
-
-
-    def keep(self, *names):
-        """Forge everything except the specified names.
-
-        Parameters
-        ----------
-        *names: str
-            One or more object names of object to be kept in the project.
-            Removal is silent: non-existing names are silently skipped.
-
-        Examples
-        --------
-        >>> P = Project(data={'a':0, 'b':1})
-        >>> P.keep('a', 'd')
-        >>> P
-        {'a': 0}
-        """
-        for name in set(self) - set(names):
-            del self[name]
-
-
-    def update2(self, names, values):
-        """Update the Project from a list of names and a list of values
-
-        Parameters
-        ----------
-        names: list of str
-            A list of names to use as keys.
-        values: list of objects
-            A list of objects to store in the project under the provided
-            **names**.
-
-        Notes
-        -----
-        This is syntactical sugar for ``self.update(zip(names, values))``.
-        If the lists have different lengths, the shorter one is used.
-
-        Examples
-        --------
-        >>> P = Project(data={'a':0})
-        >>> P.update2(('b', 'c'), (1, 2))
-        >>> P
-        {'a': 0, 'b': 1, 'c': 2}
-        """
-        self.update(zip(names, values))
 
 
     def _header_data(self):
@@ -446,20 +295,20 @@ class Project(TrackedDict):
                      if v is not None])
 
 
-    def save(self, filename=None, quiet=False):
-        """Save the project to file."""
-        if filename is not None:
-            self.filename = Path(filename)
-        if self.filename is None:
-            raise ValueError(
-                "No filename specified for the Project: can not save it")
+    def save(self, project, quiet=False):
+        """Save the project to file.
+
+        Parameters
+        ----------
+        project: dict
+            The project dict to store
+        """
         if 'w' not in self.access:
             if pf.debugon(pf.DEBUG.PROJECT):
-                print("Not saving because Project file opened readonly")
+                print("Not saving because PyfFile file opened readonly")
             return
 
         if not quiet:
-            print(f"Project variables changed: {self.hits}")
             print(
                 f"Saving project {self.filename} with protocol {self.protocol}, "
                 f"mode {self.mode} and compression {self.gzip}")
@@ -472,10 +321,10 @@ class Project(TrackedDict):
             if self.gzip:
                 pyf = gzip.GzipFile(mode='w'+self.mode,
                                     compresslevel=self.gzip, fileobj=f)
-                pickle.dump(self, pyf, self.protocol)
+                pickle.dump(project, pyf, self.protocol)
                 pyf.close()
             else:
-                pickle.dump(self, f, self.protocol)
+                pickle.dump(project, f, self.protocol)
         self.hits = 0
 
 
@@ -492,7 +341,7 @@ class Project(TrackedDict):
         fpos = f.tell()
         s = f.readline()
         if pf.debugon(pf.DEBUG.PROJECT):
-            print("Project Header:", s)
+            print("PyfFile Header:", s)
         # Try subsequent formats
         try:
             # newest format has header in text format
@@ -525,45 +374,46 @@ class Project(TrackedDict):
         return f
 
 
-    def load(self, filename=None, try_resolve=True, quiet=False):
+    def load(self, try_resolve=True, quiet=False):
         """Load a project from file.
 
         The loaded definitions will update the current project.
+
+        Returns
+        -------
+        dict:
+            The project dict that was saved on the file.
         """
-        if filename is not None:
-            self.filename = Path(filename)
-        if self.filename is None:
-            raise ValueError(
-                "No filename specified for the Project: can not load")
         if not quiet:
             print(f"Reading project file: {self.filename}")
         with self.filename.open('rb') as f:
             f = self.readHeader(f, quiet)
-            if self.format < Project.latest_format:
+            if self.format < self.__class__.latest_format:
                 if not quiet:
                     print(f"Format looks like {self.format}")
-                pf.warning("""..
+                pf.warning(_old_format)
+            elif self.signature != _signature_:
+                pf.warning(
+                    f"The project was written with {self.signature}, while you "
+                    f"are running {_signature_}. If the latter is the newer "
+                    "one, this should probably not cause any problems. Saving "
+                    "is always done in the current format of the running "
+                    "version. Save your project and this message will be "
+                    "avoided on the next reopening.")
 
-Old project format
-------------------
-This is an old format project file. Unless you need to read this project file
-from an older pyFormex version, we strongly advise you to convert the project
-file to the latest format. Otherwise future versions of pyFormex might not be
-able to read it back.
-""")
             pos = f.tell()
             if self.gzip > 0:
                 if not quiet:
                     print("Unpickling gzip")
                 pyf = gzip.GzipFile(fileobj=f, mode='rb')
-                p = Unpickler(pyf, try_resolve).load()
+                project = Unpickler(pyf, try_resolve).load()
                 pyf.close()
             else:
                 if not quiet:
                     print("Unpickling clear")
                 f.seek(pos)
                 p = Unpickler(f, try_resolve).load()
-            self.update(p)
+            return project
 
 
     def convert(self, filename=None):
@@ -576,13 +426,13 @@ able to read it back.
         In both cases, access is set to 'wr', so the tha saved data can
         be read back immediately.
         """
-        self.load(try_resolve=True)
-        print(f"GOT KEYS {list(self.keys())}")
+        project = self.load(try_resolve=True)
+        print(f"GOT KEYS {list(project.keys())}")
         if filename is not None:
             self.filename = Path(filename)
         self.access = 'w'
         print(f"Will now save to {self.filename}")
-        self.save()
+        self.save(project)
 
 
     def uncompress(self, verbose=True):  # noqa: C901
@@ -633,15 +483,5 @@ able to read it back.
             Path(self.filename).remove()
 
 
-    def __getitem__(self, key):
-        """Return the named item."""
-        try:
-            return super().__getitem__(key)
-        except KeyError:
-            raise KeyError(f"The project does not have an item named '{key}'")
-
-
-    # ease conversion of named() function
-    named = __getitem__
 
 # End
