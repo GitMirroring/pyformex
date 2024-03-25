@@ -33,8 +33,6 @@ from copy import deepcopy
 import pyformex as pf
 from ..gui import guiscript as pg
 _I = pg._I
-fileread = pf.fileread
-filewrite = pf.filewrite
 
 class Objects():
     """A selection of objects from the pyFormex Project.
@@ -67,10 +65,8 @@ class Objects():
     ...     filter=lambda o: isinstance(pf.PF[o], TriSurface)).listAll()
     ['S']
     """
-
     def __init__(self, clas=None, like=None, filter=None, namelist=[]):
-        """Create a new selection of objects .
-        """
+        """Create a new selection of objects"""
         self.clas = clas
         self.like = like
         self.filter = filter
@@ -332,12 +328,12 @@ class Objects():
         """Write objects to a geometry file."""
         objects = self.odict()
         if objects:
-            filewrite.writePGF(filename, objects)
+            pf.filewrite.writePGF(filename, objects)
 
 
     def readFromFile(self, filename):
         """Read objects from a geometry file."""
-        res = fileread.readPGF(filename)
+        res = pf.fileread.readPGF(filename)
         pf.PF.update(res)
         self.set(res.keys())
 

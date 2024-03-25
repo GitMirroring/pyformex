@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """A multifunctional file format for saving pyFormex geometry or projects.
 
 This module defines the PzfFile class which is the new implementation of
@@ -139,7 +138,20 @@ def register(clas, name=None):
 
 
 def dict2str(d, fmt):
-    """Nicely format a dict so it can be imported again
+    """Serialize a dict so it can be imported again
+
+    Parameters
+    ----------
+    d: dict
+        The dict to be serialized
+    fmt: str
+        A single character specifying the serialization protocol. One of:
+
+          'c': use the :class:`Config` class
+          'j': use JSON encoding
+          'p': use Python's pprint
+          'r': use Python's repr
+          'P': use pickle dump
 
     Examples
     --------
@@ -149,6 +161,8 @@ def dict2str(d, fmt):
     b = (0, 1)
     c = 'string'
     >>> print(dict2str(d, 'j'))
+    {"a": 0, "b": [0, 1], "c": "string"}
+    >>> print(dict2str(d, 'p'))
     {"a": 0, "b": [0, 1], "c": "string"}
     >>> print(dict2str(d, 'r'))
     {'a': 0, 'b': (0, 1), 'c': 'string'}
@@ -481,7 +495,7 @@ class PzfFile:
 
 
     def save(self, _camera=False, _canvas=False, _compress=True, _append=False,
-             **kargs):
+             _unknown='P', **kargs):
         """Save pyFormex objects to the PZF file.
 
         Parameters
@@ -492,13 +506,19 @@ class PzfFile:
             an underscore '_', nor contain a double underscore '__'. Keywords
             starting with a single underscore are reserved for special use
             and should not be used for any other object.
-
-        Notes
-        -----
-        Reserved keywords:
-        - '_camera': stores the current camerasettings
-        - '_canvas': stores the full canvas layout and camera settings
-        - '_compress'
+        _camera: bool
+            If True, also store the current camerasettings in the PZF file.
+        _canvas: bool
+            If True, also store the full canvas layout and camera settings.
+        _append: bool
+            If True, append to the PZF file rather than overwriting it. Note
+            that is a key is specified that already exists, the old item
+            might still get overwritten.
+        _unknown: str
+            A single character specifying how the items that do not have
+            a pzf_dict attribute will be written. All these items are collected
+            in a separate dict that is the written with the specified
+            serialization method (see also :func:`dict2str` and :func:`str2dict`.
 
         Examples
         --------
@@ -512,6 +532,7 @@ class PzfFile:
             print(f"Write {'compressed ' if _compress else ''}"
                   f"PZF file {self.filename.absolute()}")
         savedict = {}
+        pyfdict = {}
         if _camera:
             kargs['_camera'] = pf.canvas.camera
         if _canvas:
@@ -534,16 +555,20 @@ class PzfFile:
             else:
                 try:
                     d = obj.pzf_dict()
-                except Exception as e:
-                    print(e)
-                    if pf.verbosity(1):
-                        print(f"!! Skipping object {name} of type {type(obj)} "
-                              "can not (yet) be written to PZF file.")
+                except AttributeError as e:
+                    if _unknown in ('c', 'j', 'p', 'r', 'P'):
+                        pyfdict[name] = obj
+                    else:
+                        if pf.verbosity(1):
+                            print(f"Skipping object {name} of type {type(obj)}:"
+                                  "can not (yet) be written to PZF file.")
                     continue
             obj = f"{name}{self._sep1}{clas}"
             savedict[obj] = d
             if pf.verbosity(2):
                 print(f"Saving {len(d)} file(s) for object {obj}")
+        if pyfdict:
+            savedict[f"_unknown{self._sep1}dict"] = {'kargs:P':pyfdict}
         self.write_files(savedict,
                          compress=_compress, mode='a' if _append else 'w')
 
@@ -769,6 +794,8 @@ class PzfFile:
                 del d[k]
             else:
                 d[k] = obj
+        if '_unknown' in d:
+            d.update(d.pop('_unknown'))
         return d
 
 

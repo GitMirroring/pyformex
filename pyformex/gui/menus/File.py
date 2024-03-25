@@ -301,6 +301,13 @@ def removeAutoFile():
     delattr(pf.PF, 'autofile')
 
 
+def saveProjectAsPZF():
+    """Save the project in PZF format"""
+    fn = pf.askFilename(filter='pzf')
+    if fn:
+        pf.PzfFile(fn).save(pf.PF)
+
+
 def saveProject():
     """Save the current project.
 
