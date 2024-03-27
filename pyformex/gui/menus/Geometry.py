@@ -34,9 +34,9 @@ Many features from other tool menus may ```later be inegrated into this one.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import Formex, TriSurface, Mesh, Polygons
-from . import partition
-from . import sectionize
+from pyformex import Formex, Mesh, TriSurface, Polygons
+from pyformex.plugins import partition
+from pyformex.plugins import sectionize
 pg = pf.gui.guicore
 _I = pg._I
 _C = pg._C
@@ -45,7 +45,7 @@ _name = 'geometry_menu_'
 
 ##################### selection of objects ##########################
 
-selection = pf.GS
+selection = pf.PF._selected['geometry']
 
 #############  Print info about selction ###############
 
@@ -103,7 +103,7 @@ def annotation(name):
     def decorator(func):
         _my_annotations[name] = func
         # kargs = {name: func}
-        # pf.GS.registerAnnotation(**kargs)
+        # selection.registerAnnotation(**kargs)
         return func
     return decorator
 
@@ -132,7 +132,7 @@ def draw_edge_numbers(n):
     """Draw the edge numbers of an object."""
     O = pf.PF[n]
     if isinstance(O, Mesh):
-        E = pf.Formex(O.coords[O.edges])
+        E = Formex(O.coords[O.edges])
         return pg.drawNumbers(E, color='blue')
 
 @annotation('Free edges')
@@ -887,7 +887,7 @@ def createGrid():
         if name == '__auto__':
             name = next(pf.autoName(objtype))
         base = res.pop('base')
-        F = pf.Formex(base).replic2(**res)
+        F = Formex(base).replic2(**res)
         F = convertFormex(F, objtype)
         exportSelectDraw(name, F)
 
@@ -1209,8 +1209,7 @@ def addOutline():
         pf.PF.update({'_outline_': OA})
 
 
-################### menu #################
-
+#### menu settings ####
 def mySettings():
     from pyformex.gui.menus.Settings import updateSettings
     res = pg.askItems(
@@ -1233,140 +1232,133 @@ def toggleNumbersOntop():
     selection.editAnnotations(ontop='')
 
 
-def create_menu(before='help'):
-    """Create the plugin menu."""
-    # Register the annotations
-    pf.GS.registerAnnotation(**_my_annotations)
+########## The menu ##########
 
-    annotations_menu = [
-        (f, selection.toggleAnnotation,
-         dict(checkable=True, checked=selection.hasAnnotation(f), data=f))
-        for f in pf.GS.registeredAnnotations()]
+selection.registerAnnotation(**_my_annotations)
 
-    MenuData = [
-        ("Import", [
-            (pf.utils.fileDescription('pzf'), importPzf),
-            (pf.utils.fileDescription('pgf'), importPgf),
-            (pf.utils.fileDescription('poly'), importPoly),
-            (pf.utils.fileDescription('surface'), importSurface),
-            ("Multiple surfaces", importSurfaceMulti),
-            (pf.utils.fileDescription('tetgen'), importTetgen),
-            (pf.utils.fileDescription('inp'), importInp),
-            (pf.utils.fileDescription('neu'), importNeu),
-            ("All known geometry formats", importAny),
-            ("Multiple imports of any kind", importAnyMulti),
-            ("Abaqus .inp", [
-                ("Convert Abaqus .inp file", readInp),
-                ("Import Converted Abaqus Model", importModel),
-            ]),
-            # ("AutoCAD .dxf",[
-            #     ("Import .dxf or .dxftext",importDxf),
-            #     ("Load DXF plugin menu",loadDxfMenu),
-            # ]),
-            ('Upgrade pyFormex Geometry File', convertGeometryFile, {
-                'tooltip': "Convert a pyFormex Geometry File (.pgf) to the"
-                "latest format, overwriting the file."}),
+annotations_menu = [
+    (f, selection.toggleAnnotation,
+     dict(checkable=True, checked=selection.hasAnnotation(f), data=f))
+    for f in selection.registeredAnnotations()]
+
+menu_items = [
+    ("Import", [
+        (pf.utils.fileDescription('pzf'), importPzf),
+        (pf.utils.fileDescription('pgf'), importPgf),
+        (pf.utils.fileDescription('poly'), importPoly),
+        (pf.utils.fileDescription('surface'), importSurface),
+        ("Multiple surfaces", importSurfaceMulti),
+        (pf.utils.fileDescription('tetgen'), importTetgen),
+        (pf.utils.fileDescription('inp'), importInp),
+        (pf.utils.fileDescription('neu'), importNeu),
+        ("All known geometry formats", importAny),
+        ("Multiple imports of any kind", importAnyMulti),
+        ("Abaqus .inp", [
+            ("Convert Abaqus .inp file", readInp),
+            ("Import Converted Abaqus Model", importModel),
         ]),
-        ("Export", [
-            (pf.utils.fileDescription('pzf'), exportPzf),
-            (pf.utils.fileDescription('pgf'), exportPgf),
-            (pf.utils.fileDescription('off'), exportOff),
-            (pf.utils.fileDescription('obj'), exportObj),
-            (pf.utils.fileDescription('ply'), exportPly),
-            (pf.utils.fileDescription('neu'), exportNeu),
-            (pf.utils.fileDescription('stl'), exportStl),
-            (pf.utils.fileDescription('gts'), exportGts),
-            ("Abaqus .inp", exportInp),
-            ("meshio", exportMesh),
-            ("Alternate Surface Formats", exportSurf),
-            ("Export WebGL", exportWebgl),
-        ]),
-        ("---", None),
-        ("Select", [
-            ('Any', set_selection),
-            ('Formex', set_selection, {'data': 'formex'}),
-            ('Mesh', set_selection, {'data': 'mesh'}),
-            ('TriSurface', set_selection, {'data': 'surface'}),
-            ('PolyLine', set_selection, {'data': 'polyline'}),
-            ('Curve', set_selection, {'data': 'curve'}),
-            ('NurbsCurve', set_selection, {'data': 'nurbs'}),
-        ]),
-        ("Selection", [
-            ("List", print, {'data': selection.names}),
-            ('Print Type', printInfo, {'data': 'type'}),
-            ('Print Data Size', printInfo, {'data': 'size'}),
-            ('Print BBox', printInfo, {'data': 'bbox'}),
-            ('Print Object', printInfo, {'data': 'value'}),
-            ('Print Area', printInfo, {'data': 'area'}),
-            ('Print Volume', printInfo, {'data': 'volume'}),
-            ('Print Stats', printInfo, {'data': 'stats'}),
-            ("Clear", selection.clear),
-            ("Forget", selection.forget),
-        ]),
-        ("(Re)Draw", selection.draw),
-        ("---", None),
-        ("Create Object", [
-            ('Grid', createGrid),
-            ('Rectangle', createRectangle),
-            ('Cube', createCube),
-            ('Cylinder, Cone, Truncated Cone', createCylinder),
-            ('Circle, Sector, Cone', createCone),
-            ('Sphere', createSphere),
-        ]),
-        ("Convert Objects", [
-            ("To Formex", toFormex),
-            ("To Mesh", toMesh),
-            ("To TriSurface", toSurface),
-            ## ("To PolyLine",toPolyLine),
-            ## ("To BezierSpline",toBezierSpline),
-            ## ("To NurbsCurve",toNurbsCurve),
-        ]),
-        ("Transform Objects", [
-            ("Scale", scaleSelection),
-            ("Translate", translateSelection),
-            ("Center", centerSelection),
-            ("Rotate", rotateSelection),
-            ("Permute Axes", permuteAxes),
-            ("Clip", clipSelection),
-            ("Cut With Plane", cutSelection),
-            ("Undo Last Changes", selection.undoChanges),
-        ]),
-        ("Property Numbers", [
-            ("Set", selection.setProp),
-            ("Delete", selection.delProp),
-            ("Split", splitProp),
-        ]),
-        ("Set Attributes", setAttributes),
-        ("---", None),
-        ("Principal", [
-            ("Show Principal Axes", showPrincipal),
-            ("Rotate to Principal Axes", rotatePrincipal),
-            ("Transform to Principal Axes", transformPrincipal),
-        ]),
-        # TODO: Needs to be reactivated or moved to scripts/attic
-        # ("Formex", [
-        #     ("Concatenate Selection", concatenateSelection),
-        #     ("Partition Selection", partitionSelection),
-        #     ("Sectionize Selection", sectionizeSelection),
+        # ("AutoCAD .dxf",[
+        #     ("Import .dxf or .dxftext",importDxf),
+        #     ("Load DXF plugin menu",loadDxfMenu),
         # ]),
-        ("Outline", addOutline),
-        ("Fly", fly),
-        ("---", None),
-        ("Annotations", annotations_menu),
-        ("Toggle Shrink", shrinkRedraw),
-        ("Geometry Settings", mySettings),
-        ("---", None),
-    ]
-    m = pg.menu.Menu('Geometry', items=MenuData, parent=pf.GUI.menu, before=before)
+        ('Upgrade pyFormex Geometry File', convertGeometryFile, {
+            'tooltip': "Convert a pyFormex Geometry File (.pgf) to the"
+            "latest format, overwriting the file."}),
+    ]),
+    ("Export", [
+        (pf.utils.fileDescription('pzf'), exportPzf),
+        (pf.utils.fileDescription('pgf'), exportPgf),
+        (pf.utils.fileDescription('off'), exportOff),
+        (pf.utils.fileDescription('obj'), exportObj),
+        (pf.utils.fileDescription('ply'), exportPly),
+        (pf.utils.fileDescription('neu'), exportNeu),
+        (pf.utils.fileDescription('stl'), exportStl),
+        (pf.utils.fileDescription('gts'), exportGts),
+        ("Abaqus .inp", exportInp),
+        ("meshio", exportMesh),
+        ("Alternate Surface Formats", exportSurf),
+        ("Export WebGL", exportWebgl),
+    ]),
+    ("---", None),
+    ("Select", [
+        ('Any', set_selection),
+        ('Formex', set_selection, {'data': 'formex'}),
+        ('Mesh', set_selection, {'data': 'mesh'}),
+        ('TriSurface', set_selection, {'data': 'surface'}),
+        ('PolyLine', set_selection, {'data': 'polyline'}),
+        ('Curve', set_selection, {'data': 'curve'}),
+        ('NurbsCurve', set_selection, {'data': 'nurbs'}),
+    ]),
+    ("Selection", [
+        ("List", print, {'data': selection.names}),
+        ('Print Type', printInfo, {'data': 'type'}),
+        ('Print Data Size', printInfo, {'data': 'size'}),
+        ('Print BBox', printInfo, {'data': 'bbox'}),
+        ('Print Object', printInfo, {'data': 'value'}),
+        ('Print Area', printInfo, {'data': 'area'}),
+        ('Print Volume', printInfo, {'data': 'volume'}),
+        ('Print Stats', printInfo, {'data': 'stats'}),
+        ("Clear", selection.clear),
+        ("Forget", selection.forget),
+    ]),
+    ("(Re)Draw", selection.draw),
+    ("---", None),
+    ("Create Object", [
+        ('Grid', createGrid),
+        ('Rectangle', createRectangle),
+        ('Cube', createCube),
+        ('Cylinder, Cone, Truncated Cone', createCylinder),
+        ('Circle, Sector, Cone', createCone),
+        ('Sphere', createSphere),
+    ]),
+    ("Convert Objects", [
+        ("To Formex", toFormex),
+        ("To Mesh", toMesh),
+        ("To TriSurface", toSurface),
+        ## ("To PolyLine",toPolyLine),
+        ## ("To BezierSpline",toBezierSpline),
+        ## ("To NurbsCurve",toNurbsCurve),
+    ]),
+    ("Transform Objects", [
+        ("Scale", scaleSelection),
+        ("Translate", translateSelection),
+        ("Center", centerSelection),
+        ("Rotate", rotateSelection),
+        ("Permute Axes", permuteAxes),
+        ("Clip", clipSelection),
+        ("Cut With Plane", cutSelection),
+        ("Undo Last Changes", selection.undoChanges),
+    ]),
+    ("Property Numbers", [
+        ("Set", selection.setProp),
+        ("Delete", selection.delProp),
+        ("Split", splitProp),
+    ]),
+    ("Set Attributes", setAttributes),
+    ("---", None),
+    ("Principal", [
+        ("Show Principal Axes", showPrincipal),
+        ("Rotate to Principal Axes", rotatePrincipal),
+        ("Transform to Principal Axes", transformPrincipal),
+    ]),
+    # TODO: Needs to be reactivated or moved to scripts/attic
+    # ("Formex", [
+    #     ("Concatenate Selection", concatenateSelection),
+    #     ("Partition Selection", partitionSelection),
+    #     ("Sectionize Selection", sectionizeSelection),
+    # ]),
+    ("Outline", addOutline),
+    ("Fly", fly),
+    ("---", None),
+    ("Annotations", annotations_menu),
+    ("Toggle Shrink", shrinkRedraw),
+    ("Geometry Settings", mySettings),
+    ("---", None),
+]
 
-    # if not pf.External.has('dxfparser'):
-    #     I = m['Import'].item['AutoCAD .dxf'].setEnabled(False)
-    # if pf.GUI.modebar and pf.cfg['gui/shrinkbutton']:
-    #     from pyformex.gui.toolbar import addButton
-    #     addButton(pf.GUI.modebar, 'Toggle Shrink', 'shrink', shrinkRedraw,
-    #               toggle=True)
-    m['Export']['meshio'].setEnabled(pf.Module.has('meshio') != '')
-    return m
+def menu_enable(menu):
+    menu['Export']['meshio'].setEnabled(pf.Module.has('meshio') != '')
+
 
 
 # End

@@ -344,7 +344,7 @@ class DrawableObjects(Objects):
     """A selection of drawable objects from the globals().
 
     This is a subclass of Objects. The constructor has the same arguments
-    as the Objects class. THe difference is that when a selection is made
+    as the Objects class. The difference is that when a selection is made
     in the DrawableObjects class, the selection is drawn automatically.
     This is therefore well suited to do interactive modeling.
     Furthermore it has provisions to add annotations to the rendering, like

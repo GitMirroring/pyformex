@@ -31,31 +31,30 @@ and starting the pyFormex GUI.
 """
 import sys
 import os
-import importlib
 import datetime
 
 import pyformex as pf
-from pyformex import Path
-from pyformex import process
-from pyformex import utils
+from .. import Path
+from .. import process
+from .. import utils
 
-from pyformex.gui import (QtCore, QtGui, QtWidgets, QPixmap)
-from pyformex.gui import signals
-from pyformex.gui import qtgl
-from pyformex.gui import qtutils
-from pyformex.gui import menu
-from pyformex.gui import appmenu
-from pyformex.gui import toolbar
-from pyformex.gui import viewport
-from pyformex.gui import pyconsole
-from pyformex.gui import guifunc
-from pyformex.gui import guiscript
-from pyformex.gui import widgets
-from pyformex.gui import drawlock
-from pyformex.gui import views
-from pyformex.gui.menus import (File, Settings, Viewport, Globals)
-from pyformex.opengl import canvas_settings
-from pyformex import plugins
+from . import (QtCore, QtGui, QtWidgets, QPixmap)
+from . import signals
+from . import qtgl
+from . import qtutils
+from . import menu
+from . import menus
+from . import appmenu
+from . import toolbar
+from . import viewport
+from . import pyconsole
+from . import guifunc
+from . import guiscript
+from . import widgets
+from . import drawlock
+from . import views
+from .menus import (File, Settings, Project, Viewport)
+from ..opengl import canvas_settings
 
 #####################################
 ################# GUI ###############
@@ -205,15 +204,15 @@ class Gui(QtWidgets.QMainWindow):
         self.maxsize = pf.app.maxSize()
         size = qtutils.MinSize(size, self.maxsize)
 
-        # The status bar
+        ############## STATUS BAR ################
         if pf.debugon(pf.DEBUG.GUI):
             print('Creating Status Bar')
         self.statusbar = self.statusBar()
         self.curproj = self.addStatusbarButtons(
-            'Project:', actions=[('None', File.openExistingProject)])
+            'Project:', actions=[('None', Project.openExistingProject)])
         self.curfile = self.addStatusbarButtons(
             '', actions=[('Script:', self.toggleAppScript),
-                         ('None', File.openScript)])
+                         ('None', menus.File.openScript)])
         self.curdir = self.addStatusbarButtons(
             'Cwd:', actions=[('None', guiscript.askDirname)])
 
@@ -224,8 +223,6 @@ class Gui(QtWidgets.QMainWindow):
         if pf.debugon(pf.DEBUG.GUI):
             print('Creating Menu Bar')
         self.menu = menu.MenuBar('TopMenu')
-        for key in pf.cfg['gui/menu']:
-            self.insertModuleMenu(key)
         self.setMenuBar(self.menu)
 
         ################# CENTRAL ###########################
@@ -273,7 +270,6 @@ class Gui(QtWidgets.QMainWindow):
         if pf.debugon(pf.DEBUG.GUI):
             print('Creating ToolBar')
         self.toolbar = self.addToolBar('Top ToolBar')
-
         # Define Toolbar contents
         self.actions = toolbar.addActionButtons(self.toolbar)
         # timeout button
@@ -286,6 +282,10 @@ class Gui(QtWidgets.QMainWindow):
         self.toolbars = [self.toolbar, self.camerabar, self.modebar,
                          self.viewbar]
         self.enableToolbars(False)
+
+        ###############  TOP menus  ################
+        pf.PF.createDatabases()  # databases needed in some menus
+        menus.loadConfiguredPlugins(pf.cfg['gui/menus'], self.menu)
 
         ###############  CAMERA menu and toolbar #############
         if self.camerabar:
@@ -324,10 +324,10 @@ class Gui(QtWidgets.QMainWindow):
             toolbar.addButton(
                 self.modebar,
                 "Popup dialog to interactively change object rendering",
-                'objects', Viewport.showObjectDialog)
+                'objects', menus.Viewport.showObjectDialog)
 
         ###############  VIEWS menu ################
-        if pf.cfg['gui/viewmenu']:
+        if pf.cfg['gui/viewmenu'] and False:
             if pf.cfg['gui/viewmenu'] == 'main':
                 parent = self.menu
                 before = 'help'
@@ -352,6 +352,7 @@ class Gui(QtWidgets.QMainWindow):
             next(self.saved_views_name)
             self.menu['Camera'].addAction('Save View', self.saveView)
 
+        ###############  MISC settings  ################
         # Set specified geometry
         if pf.debugon(pf.DEBUG.GUI):
             print(f'Restore size {size}, pos {pos}')
@@ -421,24 +422,6 @@ class Gui(QtWidgets.QMainWindow):
         for d in delete:
             self.dialogs.remove(d)
         return found
-
-
-    def insertModuleMenu(self, name):
-        """Insert the menu from module name in the top menu
-
-        If the module defines an attribute MenuData, it is
-        inserted in the MenuBar. If it defines a function
-        menu_enabler, it is called afterward.
-
-        """
-        if pf.debugon(pf.DEBUG.GUI):
-            print(f"Creating Top Menu item {name}")
-        modname = 'pyformex.gui.menus.'+name
-        module = importlib.import_module(modname)
-        self.menu.insertItems([module.MenuData])
-        enabler = getattr(module, 'menu_enabler', None)
-        if callable(enabler):
-            enabler(self.menu)
 
 
     def addStatusbarButtons(self, name, actions, **kargs):
@@ -626,7 +609,7 @@ class Gui(QtWidgets.QMainWindow):
                         " an application.",
                         actions=['Not this time', 'Add this directory now']
                 ).startswith('Add'):
-                    Settings.addAppdir(path, dircfg='appdirs')
+                    menus.Settings.addAppdir(path, dircfg='appdirs')
                     guiscript.showInfo(f"Added the path {path}")
 
         else:
@@ -963,7 +946,7 @@ class Gui(QtWidgets.QMainWindow):
                 print(f"Setting workdir to {workdir}")
         except Exception:
             # Save the current dir as workdir
-            Settings.updateSettings({'workdir': Path.cwd(), '_save_': True})
+            menus.Settings.updateSettings({'workdir': Path.cwd(), '_save_': True})
         # correctly display the current workdir
         self.setcurdir()
         pf.interactive = True
@@ -1082,12 +1065,12 @@ def exitDialog():
 
     save = save_opts.index(res['save'])
     if save == 0:
-        File.saveProject()
+        menus.File.saveProject()
     elif save == 1:
-        File.saveAsProject()
+        menus.File.saveAsProject()
 
     if not res['reopen']:
-        File.closeProject(save=False, clear=False)
+        menus.File.closeProject(save=False, clear=False)
 
     return True
 
@@ -1521,7 +1504,6 @@ You should seriously consider to bail out now!!!
     # fix button states
     toolbar.perspective_button.update_status()
 
-
     # setup the status bar
     if pf.debugon(pf.DEBUG.GUI):
         print("Setup status bar")
@@ -1531,6 +1513,13 @@ You should seriously consider to bail out now!!!
     if pf.debugon(pf.DEBUG.GUI):
         print(f"Using window name {pf.GUI.windowTitle()}")
 
+    # MENUS HERE
+    # TODO: can this be moved up?
+    # Load more configured plugin menus
+    if splash is not None:
+        splash.showMessage("Loading plugins")
+    # menus.loadConfiguredPlugins(pf.cfg['gui/pluginmenus'])
+
     # Script/App menu
     if splash is not None:
         splash.showMessage("Loading script/app menu")
@@ -1538,16 +1527,6 @@ You should seriously consider to bail out now!!!
         parent=pf.GUI.menu, before='help', mode='script')
     pf.GUI.appmenu = appmenu.createAppMenu(
         parent=pf.GUI.menu, before='help')
-
-    # Create databases
-    createDatabases()
-    # Link them in Globals menu
-    Globals._init_(pf.GUI.database, pf.GUI.selection['geometry'])
-
-    # Load configured plugin menus
-    if splash is not None:
-        splash.showMessage("Loading plugins")
-    plugins.loadConfiguredPlugins()
 
     # Last minute menu modifications can go here
 
@@ -1618,40 +1597,17 @@ You should seriously consider to bail out now!!!
         pf.app.quit()
 
     # load last project
-    #  TODO
+    # TODO
     if pf.cfg['openlastproj'] and pf.cfg['curproj']:
         fn = Path(pf.cfg['curproj'])
         if fn.exists():
-            proj = File.readProjectFile(fn)
+            proj = menus.File.readProjectFile(fn)
             if proj:
-                File.setProject(proj)
+                menus.File.setProject(proj)
     #
     if pf.debugon(pf.DEBUG.GUI):
         print("GUI Started")
     return 0
-
-
-def createDatabases():
-    """Create unified database objects for all menus."""
-    from pyformex.plugins import objects
-    from pyformex.geometry import Geometry
-    # from pyformex.formex import Formex
-    # from pyformex.mesh import Mesh
-    # from pyformex.trisurface import TriSurface
-    from pyformex.curve import PolyLine, BezierSpline
-    from pyformex.plugins.nurbs import NurbsCurve
-    pf.GUI.database = objects.Objects()
-    pf.GUI.drawable = objects.DrawableObjects()
-    pf.GUI.selection = {
-        'geometry': objects.DrawableObjects(clas=Geometry),
-        # 'formex': objects.DrawableObjects(clas=Geometry, allowed=Formex),
-        # 'mesh': objects.DrawableObjects(clas=Geometry, allowed=Mesh),
-        # 'surface': objects.DrawableObjects(clas=Geometry, allowed=TriSurface)),
-        'polyline': objects.DrawableObjects(clas=PolyLine),
-        'nurbs': objects.DrawableObjects(clas=NurbsCurve),
-        'curve': objects.DrawableObjects(clas=BezierSpline),
-    }
-    pf.GS = pf.GUI.selection['geometry']
 
 
 

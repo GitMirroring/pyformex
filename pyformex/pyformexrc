@@ -45,7 +45,6 @@ The config files are read by the :class:`config.Config`.
 This means that the syntax is a subset of Python.
 Note: The 'pyformexdir' variable is already set on entry.
 """
-
 import os
 
 ################# global settings ##############
@@ -67,8 +66,8 @@ sphinxdir = pyformexdir.parent / 'sphinx'
 tmpdir = workdir
 userconfdir = homedir / '.config' / 'pyformex'
 downloaddir = homedir / 'Downloads'
-siteprefs = Path('/etc/pyformex.conf')
-userprefs = userconfdir / 'pyformex.conf'
+siteprefs = Path('/etc/pyformex-4.conf')
+userprefs = userconfdir / 'pyformex-4.conf'
 localprefs = Path('pyformex.conf')
 autorun = userconfdir / 'startup.py'
 scripttemplate = datadir / 'template.py'
@@ -92,7 +91,7 @@ fortune = 'fortune -s'  # command to generate a fortune cookie
 scriptdirs = [('Examples', ''), ('Scripts', '')]
 appdirs = [('Examples', ''), ('Apps', '')]
 # subdirectories to search for source files (for --search option)
-sourcedirs = ['gui', 'menus', 'plugins', 'apps', 'scripts', 'examples', 'lib', 'opengl']
+sourcedirs = ['gui', 'menus', 'plugins', 'apps', 'scripts', 'examples', 'lib', 'opengl', 'fe']
 # searchdirs are the paths outside pyformex also searched with --search option
 searchdirs = []
 
@@ -158,23 +157,19 @@ icontypes = ['.png', '.xpm', '.gif']
 # splash image
 splash = icondir / 'pyformex-splash.png'
 
-pluginmenus = ['Geometry']
 style = "Plastique"
 fontfamily = "Sans"
 fontsize = 9
+font = None  # configured from settings 'DejaVu Sans,9,-1,5,50,0,0,0,0,0'
 spacing = 2         # defines spacing between items in input dialogs
 exitconfirm = 'smart'  # other options: 'never', 'always'
 dooze = 0.0
-
 rst2html = True      # rst text is converted to html for nice display
+# Menus to load
+menus = ['File', 'Settings', 'Viewport', 'Camera', 'Actions', 'Project',\
+         'Geometry', 'Mesh', 'Surface', 'Help']
 
-menu = ['File', 'Settings', 'Viewport', 'Camera', 'Actions', 'Globals', 'Help']
-
-prefsmenu = True     # add settings menu menu
-viewportmenu = True  # add viewport menu
-cameramenu = True    # add camera menu
 viewmenu = True      # add views menu
-examplesmenu = True  # add examples menu
 
 camerabar = 'top'     # add camera toolbar to top toolbar space
 modebar = 'top'       # add rendemode toolbar to top toolbar space
@@ -303,6 +298,7 @@ wait = 0.0  # time(sec.) to wait between draw operations
 flywait = 0.3  # time(sec.) to wait between subsequent views in auto flying
 quadline = ['line3']
 quadsurf = []  # [ 'quad8', 'quad9', 'hex20' ]
+normalsize = 'area'
 avgnormalsize = '_auto_'
 picksize = (8, 8)  # minimum size of the point pick window
 picktool='pix'     # options are 'pix', 'any', 'all'
@@ -352,6 +348,7 @@ experimental = False
 alphablend = 'trad'  # One of 'trad', 'mult', 'add', 'sort', 'door'
 textblend = 'oneminus'
 transp_nocull = False
+lighting = None  # need to keep this variable around
 
 ################# help settings ##############
 [help]

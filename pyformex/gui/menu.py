@@ -158,20 +158,16 @@ class BaseMenu():
                 options = item[2]
             else:
                 options = {}
-            if val is None:
-                # separator
+            if val is None:  # separator
                 a = self.insert_sep(before)
                 a.setData(txt)  # Separators should have no text
-            elif isinstance(val, list):
-                # submenu
+            elif isinstance(val, list):  # submenu
                 func = options.get('func', None)
                 a = Menu(txt, parent=self, before=before, func=func)
                 a.insertItems(val)
-            elif isinstance(val, BaseMenu):
-                # also submenu
+            elif isinstance(val, BaseMenu):  # includes subclasses
                 self.insert_menu(val, before=before)
-            else:
-                # action
+            else:   # action
                 if callable(val):
                     a = Action(txt, parent=self, func=val,
                                data=options.pop('data', None))

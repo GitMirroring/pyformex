@@ -364,11 +364,15 @@ class Config(Section):
                 key = s[:i].strip()
                 if len(key) == 0:
                     self.read_error(lineno, line)
+                # TODO: filter illegal keys (not Python identifier)
+                if '/' in key:
+                    continue
                 contents[key] = eval(s[i+1:].strip(), globals() | self, contents)
             else:
                 if debug:
                     print("EXEC: "+s)
                 # this is to allow imports in the config file
+                # but is insecure
                 exec(s, globals(), contents)
         if contents:
             self.update(name=section, data=contents)
@@ -450,7 +454,8 @@ class Config(Section):
         s = ''
         for k, v in self.items():
             if not isinstance(v, Section):
-                s += f"{k} = {v!r}\n"
+                if '/' not in k:
+                    s += f"{k} = {v!r}\n"
         for k, v in self.items():
             if isinstance(v, Section):
                 s += f"\n[{k}]\n"

@@ -65,19 +65,19 @@ def load_user_config():  # noqa: C901
         userprefs = []
     else:
         sysprefs = [pf.cfg['siteprefs']]
-        userprefs = [pf.cfg['userprefs']]
+        newprefs = pf.cfg['userprefs']
+        if not newprefs.exists():
+            # try copying from old prefs
+            oldprefs = pf.cfg['userconfdir'] / 'pyformex.conf'
+            oldprefs.copy(newprefs)
+        userprefs = [newprefs]
         if pf.cfg['localprefs'].exists():
             userprefs.append(pf.cfg['localprefs'])
-
-    sysprefs = [f for f in sysprefs if f.exists()]
-    userprefs = [f for f in userprefs if f.exists()]
-
     if pf.options.config:
         userprefs.append(Path(pf.options.config).expanduser())
-
     if len(userprefs) == 0:
         # We should always have a place to store the user preferences
-        userprefs = [pf.cfg['userprefs']]
+        userprefs = [ pf.cfg['userprefs']]
 
     # Use last one to save preferences
     if pf.debugon(pf.DEBUG.CONFIG):
@@ -88,9 +88,10 @@ def load_user_config():  # noqa: C901
 
     # Read sysprefs as reference
     for f in sysprefs:
-        if pf.debugon(pf.DEBUG.CONFIG):
-            print(f"Reading config file {f}")
-        pf.cfg.load(f)
+        if f.exists():
+            if pf.debugon(pf.DEBUG.CONFIG):
+                print(f"Reading config file {f}")
+            pf.cfg.load(f)
 
     # Set this as reference config
     pf.refcfg = pf.cfg
@@ -244,29 +245,11 @@ def _sanitize_config(cfg):    # noqa: C901
                 cfg[new] = cfg[old]
             del cfg[old]
 
-    # Delete settings
-    for key in (
-            'scriptmode',
-            'fonts/ignore',
-            'gui/console',
-            'gui/interpreter',
-            'gui/bdsize',
-            'gui/plugins',
-            'input/timeout',
-            'filterwarnings',
-            'render/ambient',
-            'render/diffuse',
-            'render/specular',
-            'render/emission',
-            'render/material',
-            'canvas/propcolors',
-            'Save changes',
-            'canvas/bgmode',
-            'canvas/bgcolor2',
-            '_save_',
-    ):
-        if key in cfg:
-            print(f"DELETING CONFIG VARIABLE {key}")
+    # Delete keys that are not in refcfg
+    delkeys = set(cfg.keys()) - set(pf.refcfg.keys())  # use keys()!!
+    if delkeys:
+        print("DELETING CONFIG VARIABLES:", delkeys)
+        for key in delkeys:
             del cfg[key]
 
 

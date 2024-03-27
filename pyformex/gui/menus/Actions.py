@@ -42,7 +42,7 @@ def printwindow():
     print(f"Qt geom(w,h,x,y): {r}")
 
 
-_geometry=None
+_geometry = None
 
 def saveGeometry():
     global _geometry
@@ -107,7 +107,9 @@ def toggleConsoleInput(onoff=None):
         pf.GUI.console.inpedit.setVisible(onoff)
 
 
-MenuData = ('Actions', [
+########## The menu ##########
+
+menu_items = [
     ('Play', pg.play),
     ('Rerun', pg.replay),
     ## ('Step',pg.step),
@@ -136,7 +138,6 @@ MenuData = ('Actions', [
     ('Restore Geometry', restoreGeometry),
     ('Toggle Input Timeout', toolbar.timeout),
     ('Reset GUI', pg.resetGUI),
-])
-
+]
 
 # End

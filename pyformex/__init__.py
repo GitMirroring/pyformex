@@ -87,8 +87,6 @@ console = None  # alternate Python console
 # initialize some global variables used for communication between modules
 # PF can be set later because of the GLobals __setattr__ at the bottom
 # PF = {}  # explicitely exported globals
-# GS can not yet be set correctly, so do it here so that doctests don't fail
-GS = None  # only set in gui mode
 
 from .debug import *  # noqa: F403
 

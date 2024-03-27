@@ -227,7 +227,7 @@ class List(list):
         return self
 
     def __getattr__(self, attr):
-        """Any non-existing attirbute will come here"""
+        """Any non-existing attribute will come here"""
         def on_all(*args, **kwargs):
             return self.__class__([getattr(obj, attr)(*args, **kwargs)
                                    for obj in self])

@@ -469,8 +469,9 @@ def showObjectDialog(show=True):
     return dia
 
 
+########## The menu ##########
 
-MenuData = ('Viewport', [
+menu_items = [
     ('Clear', pg.clear),
     ('Clear All Viewports', clearAll),
     ('Remove Highlight', pg.removeHighlight),
@@ -493,7 +494,7 @@ MenuData = ('Viewport', [
     ('Remove last viewport', pg.removeViewport),
     ('Save', pg.saveCanvas),
     ('Load', pg.loadCanvas),
-])
+]
 
 
 # TODO: Fix problems

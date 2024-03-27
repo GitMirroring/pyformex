@@ -30,11 +30,10 @@ Plugin menu with mesh operations.
 """
 import pyformex as pf
 _I = pf.gui.widgets._I
-_name_ = 'mesh_menu_'
 
 ##################### selection and annotations ##########################
 
-selection = pf.GS
+selection = pf.PF._selected['geometry']
 
 ##################### Mesh functions ######################################
 
@@ -300,32 +299,28 @@ def partitionByConnection():
         print(f"Partitioned in {nprops} parts ({t.mem:.6f} sec.)")
         selection.draw()
 
-################### menu #################
 
-def create_menu(before='help'):
-    """Create the Mesh menu."""
-    MenuData = [
-        ("&Reverse mesh elements", reverseMesh),
-        ("&Convert element type", convertMesh),
-        ("&Compact", compactMesh),
-        ("&Fuse nodes", fuseMesh),
-        ("&Remove degenerate", removeDegenerate),
-        ("&Remove duplicate", removeDuplicate),
-        ("&Renumber nodes", [
-            ("In element order", renumberMesh),
-            ("In random order", renumberMeshRandom),
-            ("In frontal order", renumberMeshFront),
-        ]),
-        ("&Subdivide", subdivideMesh),
-        ("&Smooth", smoothMesh),
-        ("&Get border mesh", getBorderMesh),
-        ("&Peel off border", peelOffMesh),
-        ("&Color By Front", colorByFront),
-        ("&Partition By Connection", partitionByConnection),
-        ("---", None),
-    ]
-    m = pf.gui.menu.Menu('Mesh', items=MenuData, parent=pf.GUI.menu,
-                         before=before)
-    return m
+########## The menu ##########
+
+menu_items = [
+    ("&Reverse mesh elements", reverseMesh),
+    ("&Convert element type", convertMesh),
+    ("&Compact", compactMesh),
+    ("&Fuse nodes", fuseMesh),
+    ("&Remove degenerate", removeDegenerate),
+    ("&Remove duplicate", removeDuplicate),
+    ("&Renumber nodes", [
+        ("In element order", renumberMesh),
+        ("In random order", renumberMeshRandom),
+        ("In frontal order", renumberMeshFront),
+    ]),
+    ("&Subdivide", subdivideMesh),
+    ("&Smooth", smoothMesh),
+    ("&Get border mesh", getBorderMesh),
+    ("&Peel off border", peelOffMesh),
+    ("&Color By Front", colorByFront),
+    ("&Partition By Connection", partitionByConnection),
+    ("---", None),
+]
 
 # End

@@ -24,7 +24,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""Functions for the Pref menu.
+"""Settings menu.
 
 """
 import pyformex as pf
@@ -132,7 +132,7 @@ def settings():
         dia.close()
         res['_save_'] = save
         ok_plugins = utils.subDict(res, '_plugins/')
-        res['gui/pluginmenus'] = [p for p in ok_plugins if ok_plugins[p]]
+        res['gui/menus'] = [p for p in ok_plugins if ok_plugins[p]]
         res['gui/actionbuttons'] = [
             t for t in _actionbuttons if res[f'_gui/{t}button']]
         if res['webgl/script'] == 'custom':
@@ -161,9 +161,9 @@ def settings():
     enablers = []
 
     # Use _ to avoid adding these items in the config
-    plugin_items = [
-        _I('_plugins/'+name, name in pf.cfg['gui/pluginmenus'], text=text)
-        for name, text in pf.plugins.PluginMenu.list()
+    menu_items = [
+        _I('_menus/'+name, name in pf.cfg['gui/menus'], text=text)
+        for name, text in pf.gui.menus.PluginMenu.list()
     ]
 
     ##### GENERAL settings #####
@@ -213,7 +213,7 @@ def settings():
     bindings_choices = ('any',) + pf.gui.known_bindings
     bindings_current = pf.cfg['gui/bindings'].lower()
     console_options = [
-        _I(f:=f'console/{t}', pf.cfg[f])
+        _I(f := f'console/{t}', pf.cfg[f])
         for t in ('histfile', 'histmax', 'linenumbers')
     ]
     startup_settings = [
@@ -381,7 +381,7 @@ def settings():
             _T('Canvas', canvas_settings),
             _T('Drawing', drawing_settings),
             _T('Mouse', mouse_settings),
-            _T('Plugins', plugin_items),
+            _T('Menus', menu_items),
             _T('WebGL', webgl_settings),
             _T('Environment', environment_settings),
         ],
@@ -420,7 +420,7 @@ def askConfigPreferences(items, prefix=None, store=None):
     res = pg.Dialog(itemlist, caption='pyFormex User Preferences').getResults()
     # if pf.debugon(pf.DEBUG.):
     #     print(res)
-    if res and store==pf.cfg:
+    if res and store == pf.cfg:
         updateSettings(res)
     return res
 
@@ -603,7 +603,7 @@ def setDirs(dircfg):
     if mode == 'app':
         title = 'Application paths'
     else:
-        title='Script paths'
+        title = 'Script paths'
 
     def insertRow():
         fn = pg.askDirname(pf.cfg['workdir'], change=False)
@@ -648,7 +648,7 @@ def setDirs(dircfg):
         ('Apply', reloadMenu),
         ('Close', close),
     ])
-    _table=_dia[dircfg].input
+    _table = _dia[dircfg].input
     _dia.show()
 
     return _dia
@@ -718,8 +718,8 @@ def updateStyle():
 def updateToolbars():
     pf.GUI.updateToolBars()
 
-def updatePlugins():
-    pf.plugins.loadConfiguredPlugins()
+def updateMenus():
+    pf.gui.menus.loadConfiguredPlugins()
 
 def updateBackground():
     pf.canvas.update()
@@ -749,7 +749,7 @@ _activate_settings = {
     'gui/camerabar': updateToolbars,
     'gui/viewbar': updateToolbars,
     'gui/modebar': updateToolbars,
-    'gui/pluginmenus': updatePlugins,
+    'gui/menus': updateMenus,
     'canvas/bgmode': updateBackground,
     'canvas/bgcolor': updateBackground,
     'canvas/bgimage': updateBackground,
@@ -833,7 +833,9 @@ def reloadAndUnwatchPreferences():
         reloadPreferences()
 
 
-MenuData = ('Settings', [
+########## The menu ##########
+
+menu_items = [
     ('Settings Dialog', settings),
     ('Debug', setDebug),
     # ('Options', setOptions),
@@ -847,6 +849,6 @@ MenuData = ('Settings', [
     ('Edit Preferences File', editPreferences),
     ('Save Preferences', saveAndUnwatchPreferences),
     ('Reload Preferences', reloadAndUnwatchPreferences),
-])
+]
 
 # End

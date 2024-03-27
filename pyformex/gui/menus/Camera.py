@@ -48,7 +48,9 @@ def cameraAction(action):
             raise ValueError(f"Unknown function {func}")
 
 
-MenuData = ('Camera', [
+########## The menu ##########
+
+menu_items = [
     ('Projection', 'setProjection'),
     ('Perspective', 'setPerspective'),
     ('Zoom Rectangle', 'zoomRectangle'),
@@ -84,7 +86,8 @@ MenuData = ('Camera', [
     ('Settings', 'showCameraTool'),
     ('Save', 'saveCamera'),
     ('Load', 'loadCamera'),
-], {'func': cameraAction})
+]
+menu_func = cameraAction
 
 
 # End

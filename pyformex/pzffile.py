@@ -163,9 +163,11 @@ def dict2str(d, fmt):
     >>> print(dict2str(d, 'j'))
     {"a": 0, "b": [0, 1], "c": "string"}
     >>> print(dict2str(d, 'p'))
-    {"a": 0, "b": [0, 1], "c": "string"}
+    {'a': 0, 'b': (0, 1), 'c': 'string'}
     >>> print(dict2str(d, 'r'))
     {'a': 0, 'b': (0, 1), 'c': 'string'}
+    >>> print(dict2str(d, 'P'))
+    b'\\x80\\x04\\x95...'
     """
     if fmt == 'c':
         return Config.dumps(d)

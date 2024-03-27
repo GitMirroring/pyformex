@@ -147,22 +147,22 @@ class PluginMenu():
         return [(m.name, m.nicename) for m in clas._register_.values()]
 
     # TODO: TEMPORARY
-    @classmethod
-    def get(clas, name):
-        return clas._register_.get(name, None)
+    # @classmethod
+    # def get(clas, name):
+    #     return clas._register_.get(name, None)
 
 
 # Register the pyFormex plugin menus
-PluginMenu('Geometry')
-PluginMenu('Mesh')
-PluginMenu('Surface')
-PluginMenu('Tools')
-PluginMenu('Draw2d')
-PluginMenu('Nurbs')
-PluginMenu('Dxf')
-PluginMenu('Bifmesh')
-PluginMenu('Jobs')
-PluginMenu('Postproc')
+#PluginMenu('Geometry')
+#PluginMenu('Mesh')
+#PluginMenu('Surface')
+#PluginMenu('Tools')
+#PluginMenu('Draw2d')
+#PluginMenu('Nurbs')
+#PluginMenu('Dxf')
+#PluginMenu('Bifmesh')
+#PluginMenu('Jobs')
+#PluginMenu('Postproc')
 
 
 def loadConfiguredPlugins(ok_plugins=None):

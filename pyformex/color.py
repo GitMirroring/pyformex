@@ -47,7 +47,7 @@ RGB values in 0..1 range and luminance.
        darkgrey = (0.4, 0.4, 0.4) -> 0.133 (0.432)
             red = (1.0, 0.0, 0.0) -> 0.213 (0.532)
           green = (0.0, 1.0, 0.0) -> 0.715 (0.877)
-           blue = (0.1, 0.1, 0.8) -> 0.232 (0.553)
+           blue = (0.1, 0.1, 0.8) -> 0.053 (0.275)
            cyan = (0.0, 1.0, 1.0) -> 0.787 (0.911)
         magenta = (1.0, 0.0, 1.0) -> 0.285 (0.603)
          yellow = (1.0, 1.0, 0.0) -> 0.928 (0.971)
@@ -383,7 +383,7 @@ class Color(tuple):
         --------
         >>> print([f"{Color(c).luminance():0.2f}"
         ...     for c in ['black','red','green','blue']])
-        ['0.00', '0.21', '0.72', '0.23']
+        ['0.00', '0.21', '0.72', '0.05']
         """
         if gamma:
             r, g, b = (inv_gamma(c) for c in self)
@@ -502,11 +502,11 @@ def colorArray(colors):
     >>> colorArray(['red', 'green', 'blue'])
     array([[1. , 0. , 0. ],
            [0. , 1. , 0. ],
-           [0.2, 0.5, 1. ]])
+           [0.1, 0.1, 0.8]])
     >>> colorArray([['red', 'green', 'blue'], ['cyan', 'magenta', 'yellow']])
     array([[[1. , 0. , 0. ],
             [0. , 1. , 0. ],
-            [0.2, 0.5, 1. ]],
+            [0.1, 0.1, 0.8]],
            [[0. , 1. , 1. ],
             [1. , 0. , 1. ],
             [1. , 1. , 0. ]]])
@@ -674,7 +674,7 @@ def luminance(color, gamma=True):
     >>> luminance(red)
     0.2126
     >>> luminance(['black','red','green','blue'])
-    array([0.    , 0.2126, 0.7152, 0.2323])
+    array([0.    , 0.2126, 0.7152, 0.0529])
     >>> luminance([black, mediumgrey, lightgrey, white])
     array([0.    , 0.3185, 0.6038, 1.    ])
     """
@@ -700,9 +700,9 @@ def lightness(Y):
     >>> lightness(luminance(red))
     array(0.5323)
     >>> lightness(luminance(['black','red','green','blue']))
-    array([0.    , 0.5323, 0.8774, 0.5531])
+    array([0.    , 0.5323, 0.8774, 0.2754])
     >>> lightness(luminance([black,red,green,blue]))
-    array([0.    , 0.5323, 0.8774, 0.5531])
+    array([0.    , 0.5323, 0.8774, 0.2754])
     """
     return np.where(Y <= 216/24389, Y * (243.89/27), Y ** (1/3) * 1.16 - 0.16)
 

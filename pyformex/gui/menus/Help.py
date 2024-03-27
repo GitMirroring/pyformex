@@ -130,7 +130,7 @@ and notify you when it's ready.
         P = pg.runLongTask(cmd)
         print(f"Return with value {P.returncode}")
         updateSettings({'htmldir': builddir}, save=True)
-        menu_enabler(pf.GUI.menu)
+        menu_enable(pf.GUI.menu)
 
 
 def searchIndex():
@@ -293,7 +293,7 @@ def install_external(pkgdir, prgname):
         if pf.External.has(prgname, check=True):
             info = f"Succesfully installed {prgname}"
         else:
-            info ="You should now restart pyFormex!"
+            info = "You should now restart pyFormex!"
         pg.showInfo(info)
     return P.returncode
 
@@ -352,9 +352,9 @@ else:
     dev_installs = dev_docs = []
 
 
-########## The help menu ##########
+########## The menu ##########
 
-MenuData = ('Help', [
+menu_items = [
     ('Online documentation', (_U, pf.cfg['help/webdoc'])),
     ('---', None),
     ('Local documentation', (_L, 'index.html')),
@@ -401,15 +401,16 @@ MenuData = ('Help', [
     ('Install Externals', [
         ('Instant Meshes', (_E, 'instant', 'instant-meshes')),
     ] + dev_installs),
-] + dev_docs, {'func': showHelp})
+] + dev_docs
 
-def menu_enabler(menu):
+menu_func = showHelp
+
+def menu_enable(menu):
     """Disable items that are not available"""
     if not checkHtmlDir():
-        m = menu['Help']
-        first = m.index('Local documentation')
-        last = m.index('Search in index')
-        for a in m.actions()[first:last+1]:
+        first = menu.index('Local documentation')
+        last = menu.index('Search in index')
+        for a in menu.actions()[first:last+1]:
             a.setEnabled(False)
 
 # End

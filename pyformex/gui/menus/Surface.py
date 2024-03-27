@@ -32,10 +32,8 @@ import numpy as np
 import pyformex as pf
 from pyformex.trisurface import TriSurface
 import pyformex.gui.guicore as pg
-from pyformex.gui import menu
 from pyformex.plugins import plot2d
 from pyformex.plugins.tools import Plane
-from pyformex.plugins import geometry_menu as gm
 _I = pg._I
 _G = pg._G
 _C = pg._C
@@ -44,7 +42,7 @@ _name_ = 'surface_menu_'
 
 ##################### selection and annotations ##########################
 
-selection = pf.GS
+selection = pf.PF._selected['geometry']
 
 ##################### surface operations ##########################
 
@@ -678,7 +676,6 @@ def create_volume():
         M = S.tetgen(quality=True)
         pf.PF.update({'tetmesh': M})
         selection.set([])
-        gm.selection.set(['tetmesh'])
         print("Created and selected tetraeder mesh 'tetmesh'")
 
 ###################################################################
@@ -1018,58 +1015,55 @@ def tri2quad_auto(suffix='_quad4'):
     pf.GUI.selection['geometry'].draw()
 
 
+########## The menu ##########
 
-################### menu #################
-
-def create_menu(before='help'):
-    """Create the Surface menu."""
-    MenuData = [
-        ("&Fix Normals", fixNormals, {'data': 'internal'}),
-        ("&Fix Normals (admesh)", fixNormals, {'data': 'admesh'}),
-        ("&Reverse Normals", reverseNormals),
-        ("&Remove NonManifold Edges", removeNonManifold),
-        ("&Statistics", showStatisticsDialog),
+menu_items = [
+    ("&Fix Normals", fixNormals, {'data': 'internal'}),
+    ("&Fix Normals (admesh)", fixNormals, {'data': 'admesh'}),
+    ("&Reverse Normals", reverseNormals),
+    ("&Remove NonManifold Edges", removeNonManifold),
+    ("&Statistics", showStatisticsDialog),
+    ("&Refine", refine),
+    ('&Remesh', remesh),
+    ("&Create Points on Surface", createPointsOnSurface),
+    ("&Partition By Angle", partitionByAngle),
+    ("&Show Feature Edges", showFeatureEdges),
+    ("&Show Border", showBorder),
+    ("&Fill Border", fillBorders),
+    ("&Delete Triangles", deleteTriangles),
+    ("---", None),
+    ("&Clip/Cut", [
+        ("&Clip", clipSelection),
+        ("&Clip At Plane", clipAtPlane),
+        ("&Cut With Plane", cutWithPlane),
+        ("&Multiple Cut", cutSelectionByPlanes),
+        ("&Intersection With Plane", intersectWithPlane),
+        ("&Slicer", slicer),
+        ("&Spliner", spliner),
+    ]),
+    ("---", None),
+    ('&GTS functions', [
+        ('&Check surface', check),
+        ('&Split surface', split),
+        ("&Coarsen surface", coarsen),
         ("&Refine", refine),
-        ('&Remesh', remesh),
-        ("&Create Points on Surface", createPointsOnSurface),
-        ("&Partition By Angle", partitionByAngle),
-        ("&Show Feature Edges", showFeatureEdges),
-        ("&Show Border", showBorder),
-        ("&Fill Border", fillBorders),
-        ("&Delete Triangles", deleteTriangles),
-        ("---", None),
-        ("&Clip/Cut", [
-            ("&Clip", clipSelection),
-            ("&Clip At Plane", clipAtPlane),
-            ("&Cut With Plane", cutWithPlane),
-            ("&Multiple Cut", cutSelectionByPlanes),
-            ("&Intersection With Plane", intersectWithPlane),
-            ("&Slicer", slicer),
-            ("&Spliner", spliner),
-        ]),
-        ("---", None),
-        ('&GTS functions', [
-            ('&Check surface', check),
-            ('&Split surface', split),
-            ("&Coarsen surface", coarsen),
-            ("&Refine", refine),
-            ("&Boolean operation on two surfaces", boolean),
-            ("&Intersection curve of two surfaces", intersection),
-            # ("&Voxelize the volume inside a surface", voxelize),
-        ]),
-        ('&Instant Meshes', [
-            ('&Quality remesh surface to tri3 or quad4 mesh', remesh),
-            ('&Auto-convert multiple surfaces to quad4', tri2quad_auto),
-        ]),
-        # ("&Trim border",trim_surface),
-        ("&Create volume mesh", create_volume),
-        ("---", None),
-    ]
-    m = menu.Menu('Surface', items=MenuData, parent=pf.GUI.menu, before=before)
+        ("&Boolean operation on two surfaces", boolean),
+        ("&Intersection curve of two surfaces", intersection),
+        # ("&Voxelize the volume inside a surface", voxelize),
+    ]),
+    ('&Instant Meshes', [
+        ('&Quality remesh surface to tri3 or quad4 mesh', remesh),
+        ('&Auto-convert multiple surfaces to quad4', tri2quad_auto),
+    ]),
+    # ("&Trim border",trim_surface),
+    ("&Create volume mesh", create_volume),
+    ("---", None),
+]
+
+def menu_enable(menu):
     # Enable menus needing optional external software
-    m['&GTS functions'].setEnabled(pf.External.has('gts-extra') != '')
-    m['&Instant Meshes'].setEnabled(pf.External.has('instant-meshes') != '')
-    return m
+    menu['&GTS functions'].setEnabled(pf.External.has('gts-extra') != '')
+    menu['&Instant Meshes'].setEnabled(pf.External.has('instant-meshes') != '')
 
 
 # End
