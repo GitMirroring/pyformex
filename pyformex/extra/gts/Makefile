@@ -26,7 +26,7 @@
 ##
 
 #
-# Makefile for 'gts*' commands used by pyFormex
+# Makefile for pyFormex gts commands
 #
 # You need: libgts-dev, libglib2.0-dev, pkg-config
 #
@@ -69,7 +69,7 @@ ifndef RST2MAN
 endif
 
 SRC= $(wildcard *.c)
-PRG= $(addprefix gts, $(SRC:.c=))
+PRG= $(addprefix pyformex-, $(SRC:.c=))
 MAN= $(addsuffix .1, $(PRG))
 
 # This will detect the flags needed for compilation
@@ -88,14 +88,14 @@ endif
 
 .PHONY: all build install clean
 
-all: install clean
+all: build install clean
 
-build: $(PRG)
+build: $(PRG) $(MAN)
 
-gts%: %.c
+pyformex-%: %.c
 	$(CC) $< $(FLAGS) -o $@
 
-install: $(PRG) $(MAN)
+install: build
 	$(INSTALLDIR) $(BINDIR) $(MANDIR)
 	$(INSTALLBIN) $(PRG) $(BINDIR)
 	$(INSTALLDATA) $(MAN) $(MANDIR)

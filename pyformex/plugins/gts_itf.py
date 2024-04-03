@@ -38,11 +38,6 @@ from pyformex.coords import bboxIntersection
 from pyformex.formex import Formex
 from pyformex.multi import multitask
 
-#
-# gts commands used:
-#   in Debian package: stl2gts gts2stl gtscheck
-#   not in Debian package: gtssplit gtscoarsen gtsrefine gtssmooth gtsinside
-#
 
 def read_intersectioncurve(fn):
     """Read the intersection curve of a boolean operation
@@ -82,7 +77,7 @@ def gtsset(surf1, surf2, op, filt='', ext='', curve=False, check=False,
     The boolean operations are set operations on the enclosed volumes:
     union('+'), difference('-') or intersection('*').
 
-    This uses the external program ``gtsset`` to do the actual computation.
+    This uses the external program ``pyformex-set`` to do the actual computation.
 
     Parameters
     ----------
@@ -157,7 +152,7 @@ def gtsset(surf1, surf2, op, filt='', ext='', curve=False, check=False,
         # print("Writing temp file %s" % tmp1)
         surf2.write(tmp1, 'gts')
         print(f"Performing boolean operation {op}")
-        cmd = f"cd {tmpdir} && gtsset {options} {op} {tmp} {tmp1} {filt}"
+        cmd = f"cd {tmpdir} && pyformex-set {options} {op} {tmp} {tmp1} {filt}"
         P = utils.system(
             cmd, stdout=open(tmp2, 'w'), shell=True, verbose=verbose)
         if P.returncode or verbose:
@@ -224,7 +219,7 @@ def gtsinside(surf, pts, dir, keep=False):
             P.tofile(f, sep=' ', format='%f')
             f.write('\n')
         # print("Performing inside testing")
-        cmd = "gtsinside %s %s" % (tmp0, tmp1)
+        cmd = "pyformex-inside %s %s" % (tmp0, tmp1)
         from pyformex import process
         P = process.run(cmd, stdout=open(tmp2, 'w'), stderr=open(tmp3, 'w'))
         if P.returncode:

@@ -103,7 +103,7 @@ int main (int argc, char * argv[])
       break;
     case 'h': /* help */
       fprintf (stderr,
-	       "Usage: gtsset [OPTION] OPERATION surface1.gts surface2.gts\n"
+	       "Usage: pyformex-set [OPTION] OPERATION surface1.gts surface2.gts\n"
 	       "Compute  boolean  operations  between  surfaces.\n"
 	       "OPERATION  is one of: union, inter, diff, all.\n"
 	       "First three write result to stdout. 'all' writes four surface files: \n"
@@ -123,45 +123,45 @@ int main (int argc, char * argv[])
       return 0; /* success */
       break;
     case '?': /* wrong options */
-      fprintf (stderr, "Try `gtsset -h' for more information.\n");
+      fprintf (stderr, "Try `pyformex-set -h' for more information.\n");
       return 1; /* failure */
     }
   }
 
   if (optind >= argc) { /* missing OPERATION */
     fprintf (stderr,
-	     "gtsset: missing OPERATION\n"
-	     "Try `gtsset --help' for more information.\n");
+	     "pyformex-set: missing OPERATION\n"
+	     "Try `pyformex-set --help' for more information.\n");
     return 1; /* failure */
   }
   operation = argv[optind++];
 
   if (optind >= argc) { /* missing FILE1 */
     fprintf (stderr,
-	     "gtsset: missing FILE1\n"
-	     "Try `gtsset --help' for more information.\n");
+	     "pyformex-set: missing FILE1\n"
+	     "Try `pyformex-set --help' for more information.\n");
     return 1; /* failure */
   }
   file1 = argv[optind++];
 
   if (optind >= argc) { /* missing FILE2 */
     fprintf (stderr,
-	     "gtsset: missing FILE2\n"
-	     "Try `gtsset --help' for more information.\n");
+	     "pyformex-set: missing FILE2\n"
+	     "Try `pyformex-set --help' for more information.\n");
     return 1; /* failure */
   }
   file2 = argv[optind++];
 
   /* open first file */
   if ((fptr = fopen (file1, "rt")) == NULL) {
-    fprintf (stderr, "gtsset: can not open file `%s'\n", file1);
+    fprintf (stderr, "pyformex-set: can not open file `%s'\n", file1);
     return 1;
   }
   /* reads in first surface file */
   s1 = GTS_SURFACE (gts_object_new (GTS_OBJECT_CLASS (gts_surface_class ())));
   fp = gts_file_new (fptr);
   if (gts_surface_read (s1, fp)) {
-    fprintf (stderr, "gtsset: `%s' is not a valid GTS surface file\n",
+    fprintf (stderr, "pyformex-set: `%s' is not a valid GTS surface file\n",
 	     file1);
     fprintf (stderr, "%s:%d:%d: %s\n", file1, fp->line, fp->pos, fp->error);
     return 1;
@@ -171,14 +171,14 @@ int main (int argc, char * argv[])
 
   /* open second file */
   if ((fptr = fopen (file2, "rt")) == NULL) {
-    fprintf (stderr, "gtsset: can not open file `%s'\n", file2);
+    fprintf (stderr, "pyformex-set: can not open file `%s'\n", file2);
     return 1;
   }
   /* reads in second surface file */
   s2 = GTS_SURFACE (gts_object_new (GTS_OBJECT_CLASS (gts_surface_class ())));
   fp = gts_file_new (fptr);
   if (gts_surface_read (s2, fp)) {
-    fprintf (stderr, "gtsset: `%s' is not a valid GTS surface file\n",
+    fprintf (stderr, "pyformex-set: `%s' is not a valid GTS surface file\n",
 	     file2);
     fprintf (stderr, "%s:%d:%d: %s\n", file2, fp->line, fp->pos, fp->error);
     return 1;
@@ -194,12 +194,12 @@ int main (int argc, char * argv[])
 
   /* check that the surfaces are orientable manifolds */
   if (!gts_surface_is_orientable (s1)) {
-    fprintf (stderr, "gtsset: surface `%s' is not an orientable manifold\n",
+    fprintf (stderr, "pyformex-set: surface `%s' is not an orientable manifold\n",
 	     file1);
     return 1;
   }
   if (!gts_surface_is_orientable (s2)) {
-    fprintf (stderr, "gtsset: surface `%s' is not an orientable manifold\n",
+    fprintf (stderr, "pyformex-set: surface `%s' is not an orientable manifold\n",
 	     file2);
     return 1;
   }
@@ -210,7 +210,7 @@ int main (int argc, char * argv[])
 
     self_intersects = gts_surface_is_self_intersecting (s1);
     if (self_intersects != NULL) {
-      fprintf (stderr, "gtsset: surface `%s' is self-intersecting\n", file1);
+      fprintf (stderr, "pyformex-set: surface `%s' is self-intersecting\n", file1);
       if (verbose)
 	gts_surface_print_stats (self_intersects, stderr);
       gts_surface_write (self_intersects, stdout);
@@ -219,7 +219,7 @@ int main (int argc, char * argv[])
     }
     self_intersects = gts_surface_is_self_intersecting (s2);
     if (self_intersects != NULL) {
-      fprintf (stderr, "gtsset: surface `%s' is self-intersecting\n", file2);
+      fprintf (stderr, "pyformex-set: surface `%s' is self-intersecting\n", file2);
       if (verbose)
 	gts_surface_print_stats (self_intersects, stderr);
       gts_surface_write (self_intersects, stdout);
@@ -241,7 +241,7 @@ int main (int argc, char * argv[])
   g_assert (gts_surface_inter_check (si, &closed));
   if (!closed) {
     fprintf (stderr,
-	     "gtsset: the intersection of `%s' and `%s' is not a closed curve\n",
+	     "pyformex-set: the intersection of `%s' and `%s' is not a closed curve\n",
 	     file1, file2);
     return 1;
   }
@@ -307,8 +307,8 @@ int main (int argc, char * argv[])
   }
   else {
     fprintf (stderr,
-	     "gtsset: operation `%s' unknown\n"
-	     "Try `gtsset --help' for more information.\n",
+	     "pyformex-set: operation `%s' unknown\n"
+	     "Try `pyformex-set --help' for more information.\n",
 	     operation);
     return 1;
   }
@@ -319,7 +319,7 @@ int main (int argc, char * argv[])
 
     self_intersects = gts_surface_is_self_intersecting (s3);
     if (self_intersects != NULL) {
-      fprintf (stderr, "gtsset: the resulting surface is self-intersecting\n");
+      fprintf (stderr, "pyformex-set: the resulting surface is self-intersecting\n");
       if (verbose)
 	gts_surface_print_stats (self_intersects, stderr);
       gts_surface_write (self_intersects, stdout);

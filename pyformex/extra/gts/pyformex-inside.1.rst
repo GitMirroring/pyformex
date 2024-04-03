@@ -1,9 +1,9 @@
 ..
-  
+
 ..
   SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
   SPDX-License-Identifier: GPL-3.0-or-later
-  
+
   This file is part of pyFormex 3.5  (Thu Feb  8 19:11:13 CET 2024)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
@@ -11,40 +11,40 @@
   Project page: https://savannah.nongnu.org/projects/pyformex/
   Development: https://gitlab.com/bverheg/pyformex
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
-=========
-gtsinside
-=========
+
+
+===============
+pyformex-inside
+===============
 
 -----------------------------------------------
 Test whether points are inside a closed surface
 -----------------------------------------------
 
-:Author: Benedict Verhegghe <benedict.verhegghe@ugent.be>. This manual page was written for the Debian project (and may be used by others).
+:Author: Benedict Verhegghe <bverheg@gmail.com>. This manual page was written for the pyFormex project (and may be used by others).
 :Date:   2012-08-08
 :Copyright: GPL v3 or higher
-:Version: 0.1
+:Version: 0.2
 :Manual section: 1
 :Manual group: text and X11 processing
 
 SYNOPSIS
 ========
 
-gtsinside [OPTION ...] SURFACE POINTS
+pyformex-inside [OPTION ...] SURFACE POINTS
 
 DESCRIPTION
 ===========
@@ -73,5 +73,5 @@ gtscheck
 AUTHOR
 ======
 
-gtsinside was written by Benedict Verhegghe <benedict.verhegghe@ugent.be>.
+pyformex-inside was written by Benedict Verhegghe <bverheg@gmail.com>.
 The GTS library was written by Stéphane Popinet <popinet@users.sourceforge.net>.

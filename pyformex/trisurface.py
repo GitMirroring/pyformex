@@ -47,12 +47,6 @@ from pyformex.geometry import Geometry
 
 __all__ = ('TriSurface', 'mergedSurface', 'fillBorder')
 
-#
-# gts commands used:
-#   in Debian package: stl2gts gts2stl gtscheck
-#   not in Debian package: gtssplit gtscoarsen gtsrefine gtssmooth gtsinside
-#
-
 
 ############################################################################
 # The TriSurface class
@@ -2640,7 +2634,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
 
 
     def check(self, matched=True, verbose=False):
-        """Check the surface using gtscheck.
+        """Check the surface using gts.
 
         Uses the external program `gtscheck` to check whether the surface
         is an orientable, non self-intersecting manifold.
@@ -2709,41 +2703,54 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
             return P.returncode, res
 
 
-    def split(self, base, verbose=False):
-        """Split the surface using gtssplit.
+    def split(self, output=None, verbose=False):
+        """Split the surface using gts.
 
-        Splits the surface into connected and manifold components.
-        This uses the external program `gtssplit`. The surface
-        should be a closed orientable non-intersecting manifold.
-        Use the :meth:`check` method to find out.
+        Split the surface into connected manifold components.
+        This uses the external program **pyformex-split**.
 
-        This method creates a series of files with given base name,
-        each file contains a single connected manifold.
+        Parameters
+        ----------
+        output: :term:`path_like`, optional
+            The base name for the output files. The helper program **gtssplit**
+            uses a series of output files each containing a single manifold
+            part. The output files will be named **output-#.gts**, where **#**
+            is the part number (starting from 0). If not provided, temporary
+            files are used.
+
+        Returns
+        -------
+        list
+            A list of TriSurfaces, each of them being a connected manifold.
+            The surfaces are sorted in order of decreagin number of triangles.
         """
+        if output is None:
+            output = 'output'
         with pf.TempDir() as tmpdir:
             tmp = tmpdir / 'surface.gts'
             print(f"Writing surface to file {tmp}")
             self.write(tmp, 'gts')
-            cmd = f"gtssplit -v {base}"
+            cmd = f"pyformex-split -v {output}"
             if verbose:
                 cmd += ' -v'
             print(f"Splitting with command\n {cmd}")
             P = utils.command(cmd, stdin=tmp, shell=True)
             if P.returncode or verbose:
                 print(P.stdout)
-            #
-            # TODO: WE SHOULD READ THESE FILES BACK !!!
-            #
+            T = [TriSurface.read(filename)
+                 for filename in Path(output + '.*.gts').glob()]
+            T.sort(key=lambda S: S.nelems(), reverse=True)
+            return T
 
 
     def coarsen(self, min_edges=None, max_cost=None,
                 mid_vertex=False, length_cost=False, max_fold=1.0,
                 volume_weight=0.5, boundary_weight=0.5, shape_weight=0.0,
                 progressive=False, log=False, verbose=False):
-        """Coarsen a surface using gtscoarsen.
+        """Coarsen a surface using gts.
 
         Construct a coarsened version of the surface.
-        This uses the external program `gtscoarsen`. The surface
+        This uses the external program `pyformex-coarsen`. The surface
         should be a closed orientable non-intersecting manifold.
         Use the :meth:`check` method to find out.
 
@@ -2778,7 +2785,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         """
         if min_edges is None and max_cost is None:
             min_edges = self.nedges() // 2
-        cmd = 'gtscoarsen'
+        cmd = 'pyformex-coarsen'
         if min_edges:
             cmd += f" -n {min_edges}"
         if max_cost:
@@ -2818,7 +2825,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         Refining a TriSurface means increasing the number of triangles and
         reducing their size, while keeping the changes to the modeled surface
         minimal.
-        This uses the external program `gtsrefine`. The surface
+        This uses the external program `pyformex-refine`. The surface
         should be a closed orientable non-intersecting manifold.
         Use the :meth:`check` method to find out.
 
@@ -2841,7 +2848,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         """
         if max_edges is None and min_cost is None:
             max_edges = self.nedges() * 2
-        cmd = "gtsrefine"
+        cmd = "pyformex-refine"
         if max_edges:
             cmd += f" -n {max_edges}"
         if min_cost:
@@ -2866,10 +2873,10 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
 
 
     def gts_smooth(self, niter=1, lamb=0.5, verbose=False):
-        """Smooth the surface using gtssmooth.
+        """Smooth the surface using gts.
 
         Smooth a surface by applying iterations of a Laplacian filter.
-        This uses the external program `gtssmooth`. The surface
+        This uses the external program `pyformex-smooth`. The surface
         should be a closed orientable non-intersecting manifold.
         Use the :meth:`check` method to find out.
 
@@ -2883,7 +2890,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
             If True, print statistics about the surface.
 
         """
-        cmd = "gtssmooth"
+        cmd = "pyformex-smooth"
         # if fold_smoothing:
         #     cmd += f" -f {fold_smoothing}"
         cmd += f" {lamb} {niter}"
@@ -2964,7 +2971,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
 
         Note
         ----
-        This method uses the external command 'gtsset' and will not run if
+        This method uses the external command 'pyformex-set' and will not run if
         it is not installed (available from pyformex/extras).
         """
         from pyformex.plugins.gts_itf import gtsset

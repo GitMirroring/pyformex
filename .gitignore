@@ -16,7 +16,7 @@
 MANIFEST*
 pyformex-[A-Z]*
 HOWTO-dev.pdf
-pyformex/extra/gts/gts[^.]*
+pyformex/extra/gts/gts[^.]*[.]1
 
 # compiled docs
 ###############

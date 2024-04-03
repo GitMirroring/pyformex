@@ -186,7 +186,7 @@ int main (int argc, char * argv[])
       break;
     case 'h': /* help */
       fprintf (stderr,
-             "Usage: gtsrefine [OPTION] < file.gts\n"
+             "Usage: pyformex-refine [OPTION] < file.gts\n"
 	     "Construct a refined version of the input.\n"
 	     "\n"
 	     "  -n N, --number=N    stop the refining process if the number of\n"
@@ -202,7 +202,7 @@ int main (int argc, char * argv[])
       return 0; /* success */
       break;
     case '?': /* wrong options */
-      fprintf (stderr, "Try `gtsrefine -h' for more information.\n");
+      fprintf (stderr, "Try `pyformex-refine -h' for more information.\n");
       return 1; /* failure */
     }
   }
@@ -214,7 +214,7 @@ int main (int argc, char * argv[])
 		       gts_vertex_class ());
   fp = gts_file_new (stdin);
   if (gts_surface_read (s, fp)) {
-    fputs ("gtsrefine: the file on standard input is not a valid GTS file\n",
+    fputs ("pyformex-refine: the file on standard input is not a valid GTS file\n",
 	   stderr);
     fprintf (stderr, "stdin:%d:%d: %s\n", fp->line, fp->pos, fp->error);
     return 1; /* failure */

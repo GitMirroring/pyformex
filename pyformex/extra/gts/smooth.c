@@ -139,7 +139,7 @@ int main (int argc, char * argv[])
       break;
     case 'h': /* help */
       fprintf (stderr,
-             "Usage: gtssmooth [OPTION] LAMBDA NITER < file.gts > smooth.gts\n"
+             "Usage: pyformex-smooth [OPTION] LAMBDA NITER < file.gts > smooth.gts\n"
 	     "Smooth a GTS file by applying NITER iterations of a Laplacian filter\n"
 	     "of parameter LAMBDA.\n"
 	     "\n"
@@ -152,23 +152,23 @@ int main (int argc, char * argv[])
       return 0; /* success */
       break;
     case '?': /* wrong options */
-      fprintf (stderr, "Try `gtssmooth -h' for more information.\n");
+      fprintf (stderr, "Try `pyformex-smooth -h' for more information.\n");
       return 1; /* failure */
     }
   }
 
   if (optind >= argc) { /* missing lambda */
     fprintf (stderr,
-	     "gtssmooth: missing LAMBDA\n"
-	     "Try `gtssmooth --help' for more information.\n");
+	     "pyformex-smooth: missing LAMBDA\n"
+	     "Try `pyformex-smooth --help' for more information.\n");
     return 1; /* failure */
   }
   lambda = atof (argv[optind++]);
 
   if (optind >= argc) { /* missing niter */
     fprintf (stderr,
-	     "gtssmooth: missing NITER\n"
-	     "Try `gtssmooth --help' for more information.\n");
+	     "pyformex-smooth: missing NITER\n"
+	     "Try `pyformex-smooth --help' for more information.\n");
     return 1; /* failure */
   }
   niter = atoi (argv[optind++]);
@@ -179,7 +179,7 @@ int main (int argc, char * argv[])
 		       gts_vertex_class ());
   fp = gts_file_new (stdin);
   if (gts_surface_read (s, fp)) {
-    fputs ("gtssmooth: file on standard input is not a valid GTS file\n",
+    fputs ("pyformex-smooth: file on standard input is not a valid GTS file\n",
 	   stderr);
     fprintf (stderr, "stdin:%d:%d: %s\n", fp->line, fp->pos, fp->error);
     return 1; /* failure */

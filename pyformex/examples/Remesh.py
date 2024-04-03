@@ -42,6 +42,7 @@ def run():
     global S, T
     infile = pf.cfg['datadir'] / 'horse.off'
     S = pf.TriSurface.read(infile)
+    print("TYPE", S.surfaceType())
     T = S.remesh(npoints=2000, ndiv=3).removeNonManifold().fixNormals('internal')
     print(T)
     out = [S, T]
