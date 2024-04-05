@@ -30,6 +30,7 @@ Surface operations plugin menu for pyFormex.
 """
 import numpy as np
 import pyformex as pf
+from . import Geometry
 from pyformex.trisurface import TriSurface
 import pyformex.gui.guicore as pg
 from pyformex.plugins import plot2d
@@ -42,7 +43,7 @@ _name_ = 'surface_menu_'
 
 ##################### selection and annotations ##########################
 
-selection = pf.PF._selected['geometry']
+selection = Geometry.selection
 
 ##################### surface operations ##########################
 

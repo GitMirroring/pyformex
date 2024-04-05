@@ -34,7 +34,7 @@ import pyformex as pf
 from ..gui import guiscript as pg
 _I = pg._I
 
-class Objects():
+class Objects:
     """A selection of objects from the pyFormex Project.
 
     The class provides facilities to filter the global Project objects
@@ -322,20 +322,6 @@ class Objects():
     def keep(self):
         """Remove everything except the selection from the globals."""
         pf.PF.forget([n for n in self.listAll() if n not in self.names])
-
-
-    def writeToFile(self, filename):
-        """Write objects to a geometry file."""
-        objects = self.odict()
-        if objects:
-            pf.filewrite.writePGF(filename, objects)
-
-
-    def readFromFile(self, filename):
-        """Read objects from a geometry file."""
-        res = pf.fileread.readPGF(filename)
-        pf.PF.update(res)
-        self.set(res.keys())
 
 
 ###################### Drawable Objects #############################

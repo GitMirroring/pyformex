@@ -31,7 +31,6 @@ import pyformex as pf
 from .. import guiscript as pg
 from .. import dialogs
 from ..widgets import _I
-from .Settings import updateSettings
 
 
 ##################### handle project contents ##########################
@@ -62,9 +61,32 @@ pf.Formex.edit = editFormex
 ##################### database tools ##########################
 
 
+class ProjectManager:
+    """Functions to intereactively manage a project"""
+    def __init__(self, project, clas=None, like=None, filter=None):
+        self.proj = project
+        self.clas = clas
+        self.like = like
+        self.filter = filter
+
+
+    def contents(self, clas=None, like=None, filter=None):
+        names = self.keys()
+        if clas is not None:
+            names = (n for n in names if isinstance(self[n], clas))
+        if like is not None:
+            names = (n for n in names if n.startswith(like))
+        if filtr is not None:
+            names = (n for n in names if filtr(n))
+        return names
+
+
+database = pf.PF
+
+
 def printall():
     """Print all global variable names."""
-    print(pf.PF.contents(sort=True))
+    print(database.contents(sort=True))
 
 
 def printval():
@@ -152,205 +174,78 @@ def delete_all():
 
 ##################### handle project files ##########################
 
-def openProject(fn=None, exist=False, access=['wr', 'rw', 'w', 'r'],
-                default=None):
+
+def askProjectFilename(fn=None, exist=False):
+    """Ask the user for a Project file.
+
+    """
+    if fn is None:
+        fn = pf.PF.filename
+    if fn is None:
+        fn = '.'
+    return pf.askFilename(fn, ['pzf', 'pyf'], auto_suffix=True)
+
+
+def openProject(fn=None, exist=False, read_only=False):
     """Open a (new or old) Project file.
 
-    A :class:`~gui.dialogs.ProjectDialog` is shown to ask the user for
-    a Project file name and the access modalities. The parameters are used
-    to set some sensible defaults and delimit the options.
-    Depending on he results of the dialog, either a new project is created
-    or an old one is opened, or nothing is done.
+    Ask the user for a Project file name and open the Project. This loads
+    the project data and sets the selected file as the target for Project
+    save operations. If a Project was already open, it is saved and closed
+    first.
 
     Parameters
     ----------
-    fn: :term:`path_like`
-        If specified, the Project file dialog is shown with this file
-        initially selected. If not specified, the dialog starts with an
-        empty file name in the current directory.
-    exist: bool
-        If True, only existing Projects can be selected and the function
-        will work like :func:`openExistingProject`. If False (default),
-        the user can create new project files as well as open existing ones.
-    access: list of str
-        A list of :class:`Project` access modes to be presented to
-        the user. The possible access modes are:
-
-        - 'wr': open in write mode but read the project first if it exist,
-        - 'rw': like 'wr', but the project must exist (and be read first),
-        - 'w': overwrite the project if it exists,
-        - 'r': open for read only."
-    default: str
-        The access mode that is initially selected in the dialog.
-        If not provided, the first option of ``access`` will be used.
+    fn: :term:`path-like`
 
     Returns
     -------
     Project | None
         The opened Project, or None if the user canceled the dialog.
     """
-    if isinstance(access, str):
-        access = [access]
-    cur = fn if fn else '.'
-    res = dialogs.ProjectDialog(
-        cur, ['pyf', 'all'], exist=exist, access=access,
-        default=default, convert=True).getResults()
-    if not res:
+    fn = askProjectFilename(fn=fn, exist=exist)
+    if not fn:
         return
 
-    # OK, we have all data, now create/open the project
-    print(f"Opening project with params {res}")
-    with pg.busyCursor():  # loading  may take a while
-        return pf.project.Project(res['filename'])
+    print(f"Opening project{fn}")
+    with pg.busyCursor():  # loading may take a while
+        closeProject()
+        proj = pf.project.Project(fn)
+    if proj is not None:
+        set_project(proj)
+    assert(database is pf.PF)
 
 
-def readProjectFile(fn):
-    """Read a project from file fn.
-
-    Parameters
-    ----------
-    fn: :term:`path_like`
-        The name of the project file to read.
-
-    Returns
-    -------
-    Project | None
-        The loaded Project if the file was successfully read, else None.
-
-    Notes
-    -----
-        Reading a Project file does not make that Project the current Project.
-        See :func:`SetProject`.
-    """
-    return pf.project.Project(fn)
-
-
-def setProject(proj):
+def set_project(proj):
     """Make the specified project the current project.
+
+    The current project is thrown away (make sure you have saved it if needed)
+    and the provided project becomes the current project.
 
     Parameters
     ----------
     proj: Project
-        An open Project, such as returned by :func:`readProjectFile`.
-
-    .. note:: The remainder is obsolete
-
-    The user is asked for a Project file name and the access modalities.
-    Depending on the results of the dialog:
-
-    - either an new project is create or an old is opened,
-    - the old data may be discarded, added to the current pyFormex globals,
-      or replace them
-    - the opened Project may become the current Project, or its data are
-      just imported in the current Project.
-
-
-    The default will let the user create new project files as well as open
-    existing ones.
-    Use create=False or the convenience function openProject to only accept
-    existing project files.
-
-    If a compression level (1..9) is given, the contents will be compressed,
-    resulting in much smaller project files at the cost of
-
-    Only one pyFormex project can be open at any time. The open project
-    owns all the global data created and exported by any script.
-
-    If makeDefault is True, an already open project will be closed and
-    the opened project becomes the current project.
-    If makeDefault is False, the project data are imported into pf.PF
-    and the current project does not change. This means that if a project was
-    open, the imported data will be added to it.
-
-    If addGlobals is None, the user is asked whether the current globals
-    should be added to the project. Set True or False to force or reject
-    the adding without asking.
+        A Project
     """
-    from .File import openScript, editApp
-    print("Setting current project to", proj.filename)
-    print("Project contents:", proj.contents())
-    keep = {}
-    if pf.PF:
-        print("Current pyFormex globals:", pf.PF.contents())
-        _delete = "Delete"
-        _add = "Keep non existing"
-        _overwrite = "Keep all (overwrite project)"
-        res = pg.ask("What shall I do with the current pyFormex globals?",
-                     [_delete, _add, _overwrite])
-        if res == _add:
-            keep = pf.utils.removeDict(pf.PF, proj)
-        elif res == _overwrite:
-            keep = pf.PF
-    pf.PF = proj
-    if keep:
-        pf.PF.update(keep)
-    if pf.PF.filename:
-        updateSettings({
-            'curproj': pf.PF.filename,
-            'workdir': pf.Path(pf.PF.filename).parent,
-        }, save=True)
+    if not isinstance(proj, pf.project.Project):
+        raise ValueError("Expected a Project")
+    global database
+    pf.PF = database = proj
     pf.GUI.setcurproj(pf.PF.filename)
-
-    if hasattr(proj, '_autoscript_'):
-        _ignore = "Ignore it!"
-        _show = "Show it"
-        _edit = "Load it in the editor"
-        _exec = "Execute it"
-        res = pg.ask(
-            "There is an autoscript stored inside the project.\nIf you"
-            " received this project file from an untrusted source, you"
-            " should probably not execute it.", [_ignore, _show, _edit, _exec])
-        if res == _show:
-            res = pg.showText(proj._autoscript_)
-            return
-        if res == _exec:
-            pg.playScript(proj._autoscript_)
-        elif res == _edit:
-            fn = "_autoscript_.py"
-            pg.checkWorkdir()
-            f = open(fn, 'w')
-            f.write(proj._autoscript_)
-            f.close()
-            openScript(fn)
-            editApp(fn)
-
-    if hasattr(proj, 'autofile') and pg.ack(
-            f"The project has an autofile attribute: {proj.autofile}\n"
-            "Shall I execute this script?"):
-        pg.processArgs([proj.autofile])
-
     listProject()
+    assert(database is pf.PF)
 
 
-def createProject():
-    """Open an new project.
-
-    Ask the user to select an existing project file, and then open it.
-    """
-    closeProject()
-    proj = openProject(pf.PF.filename, exist=False)
-    if proj is not None:  # a project was selected
-        setProject(proj)
-
-
-def openExistingProject():
-    """Open an existing project.
-
-    Ask the user to select an existing project file, and then open it.
-    """
-    closeProject()
-    proj = openProject(pf.PF.filename, exist=True)
-    if proj is not None:  # a project was selected
-        setProject(proj)
-
-
-def importProject():
+def importProject(fn=None):
     """Import an existing project.
 
     Ask the user to select an existing project file, and then import
     all or selected data from it into the current project.
     """
-    proj = openProject(exist=True, access='r')
+    fn = askProjectFilename(fn=fn, exist=True)
+    if not fn:
+        return
+    proj = pf.project.Project(fn)
     if proj:  # only if non-empty
         keys = proj.contents()
         res = pg.askItems([
@@ -371,126 +266,105 @@ def importProject():
                 proj = pf.utils.selectDict(proj, res['selected'])
             elif mode == 'N':
                 return
-            print("Importing symbols:", proj.contents())
+            print("Importing symbols:", sorted(proj.keys()))
             pf.PF.update(proj)
             listProject()
+    assert(database is pf.PF)
 
 
-def setAutoScript():
-    """Set the current script as autoScript in the project"""
-    if pf.cfg['curfile'] and pf.GUI.canPlay:
-        pf.PF._autoscript_ = open(pf.cfg['curfile']).read()
-
-
-def setAutoFile():
-    """Set the current script/app as autofile in the project"""
-    if pf.cfg['curfile'] and pf.GUI.canPlay:
-        pf.PF.autofile = pf.cfg['curfile']
-
-
-def removeAutoScript():
-    delattr(pf.PF, '_autoscript_')
-
-
-def removeAutoFile():
-    delattr(pf.PF, 'autofile')
-
-
-def saveProjectAsPZF():
-    """Save the project in PZF format"""
-    fn = pf.askFilename(filter='pzf')
-    if fn:
-        pf.PzfFile(fn).save(pf.PF)
-
-
-def saveProject():
-    """Save the current project.
-
-    If the current project is a named one, its contents are written to file.
-    This function does nothing if the current project is a temporary one.
-    """
-    if pf.PF.filename is not None:
-        print("Saving Project contents", pf.PF.contents())
-        # Always put the current version is projects saved from file menu!
-        pf.PF.signature = pf.fullVersion()
-        with pg.busyCursor():
-            pf.PF.save()
-
-
-def saveAsProject():
+def saveAsProject(fn=None):
     """Save the current project under a new name.
 
     A new project file is created, with the contents of the current project.
     The new project file becomes the current one.
     """
-    proj = openProject(pf.PF.filename, exist=False, access=['w'], default='w')
-    #
-    #
-    # TODO: can we do proj.update(pf.PF) and pf.PF = proj instead ?
-    #
-    if proj is not None:  # even if empty
-        pf.PF.filename = proj.filename
-        pf.PF.gzip = proj.gzip
-        pf.PF.access = proj.access
-        pf.PF.signature = proj.signature
-        pf.PF.mode = proj.mode
-        pf.PF.protocol = proj.protocol
-        saveProject()
+    fn = askProjectFilename(fn=fn)
+    if not fn:
+        return
+    if fn.exists() and not pg.ack(
+            "Project file {fn} already exists, ok to overwrite?"):
+        return
+    print(f"Saving Project to file {fn}")
+    pf.PF.filename = fn
+    pf.GUI.setcurproj(pf.PF.filename)
+    with pg.busyCursor():  # saving may take a while
+        pf.PF.save()
+    assert(database is pf.PF)
+
+
+def saveProject():
+    """Save the current project.
+
+    If the current project has no filename, this is equivalent to
+    :func:`saveAsProject`.
+    It the projects has a filename and the contents has changed since the
+    last save, it is saved to that file.
+    """
     if pf.PF.filename is not None:
-        updateSettings({
-            'curproj': pf.PF.filename,
-            'workdir': pf.Path(pf.PF.filename).parent,
-        }, save=True)
-        pf.GUI.setcurproj(pf.PF.filename)
+        saveAsProject()
+    else:
+        if pf.PF.hits:
+            print("Saving Project contents", pf.PF.contents())
+            # Always put the current version in projects saved from file menu!
+            pf.PF.signature = pf.fullVersion()
+            with pg.busyCursor():
+                pf.PF.save()
+    assert(database is pf.PF)
 
 
 def listProject():
     """Print all global variable names"""
     print("pyFormex globals:", pf.PF.contents())
 
+
 def clearProject():
     """Clear the contents of the current project"""
     pf.PF.clear()
 
+
 def closeProject(save=None, clear=None):
-    """Close the current project, saving it or not.
+    """Close the current project, possibly saving it.
 
-    Parameters:
+    After closing, the current project is empty and has no connected
+    project file.
 
-    - `save`: None, True or False. Determines whether the project should be
-      saved prior to closing it. If None, it will be asked from the user.
-      Note that this parameter is only used for named Projects. Temporary
-      Projects are never saved implicitely.
+    Parameters
+    ----------
+    save: bool, optional
+        If True or False, determines whether the project should be
+        saved prior to closing it. The default is to ask it from the
+        user if there are unsaved changes in the project and the project
+        is connected to a project file.
     - `clear`: None, True or False.
     """
-    if pf.PF.filename is not None:
-        if save is None:
-            save = pg.ack("Save the current project before closing it?")
-        print(f"Closing project {pf.PF.filename} ({save=})")
-        if save:
-            saveProject()
-            if pf.PF:
-                listProject()
-                if clear is None:
-                    clear = pg.ask(
-                        "What shall I do with the existing globals?",
-                        ["Delete", "Keep"]) == "Delete"
-    if clear:
-        pf.PF.clear()
+    if pf.PF.hits:
+        if pf.PF.filename is not None:
+            if save is None:
+                save = pg.ack("Save the current project before closing it?")
+            print(f"Closing project {pf.PF.filename} ({save=})")
+            if save:
+                saveProject()
+                if pf.PF:
+                    listProject()
+                    if clear is None:
+                        clear = pg.ask(
+                            "What shall I do with the existing globals?",
+                            ["Delete", "Keep"]) == "Delete"
+    # OK we can clear the current project
+    pf.PF.clear()
     pf.PF.filename = None
-    pf.GUI.setcurproj('None')
-    updateSettings({
-        'curproj': pf.PF.filename,
-    }, save=True)
+    pf.GUI.setcurproj(pf.PF.filename)
+    assert(database is pf.PF)
 
 
 def closeProjectWithoutSaving():
     """Close the current project without saving it"""
     closeProject(False)
+    assert(database is pf.PF)
 
 
 def convertProjectFile():
-    proj = openProject(pf.PF.filename, access=['c'], default='c', exist=True)
+    proj = pf.project.Project(pf.PF.filename)
     if proj is not None:
         if pf.debugon(pf.DEBUG.PROJECT | pf.DEBUG.INFO):
             print("Converting project file", proj.filename)
@@ -506,7 +380,14 @@ def uncompressProjectFile():
 ########## The menu ##########
 
 menu_items = [
-    ('List contents', printall),
+    ('Open', openProject),
+    ('Import', importProject),
+    ('Save', saveProject),
+    ('Save As', saveAsProject),
+    ('Close', closeProject),
+    ('---', None),
+    ('Clear', clearProject),
+    ('List', printall),
     ('Select', select),
     ('Print Value', printval),
     ('Print BBox', printbbox),
@@ -516,22 +397,9 @@ menu_items = [
     ('Rename', rename_),
     ('Keep', keep_),
     ('Delete', forget_),
-    ('Delete All', delete_all),
     ('---', None),
-    ('Start new project', createProject),
-    ('Open new/existing project', openExistingProject),
-    ('Import a project', importProject),
-    ('Set current script as AutoScript', setAutoScript),
-    ('Remove the AutoScript', removeAutoScript),
-    ('Set current script as AutoFile', setAutoFile),
-    ('Remove the AutoFile', removeAutoFile),
-    ('Save project', saveProject),
-    ('Save project As', saveAsProject),
-    ('Clear project', clearProject),
-    ('Close project', closeProject),
-    ('---', None),
-    ('Convert Project File', convertProjectFile),
-    ('Uncompress Project File', uncompressProjectFile),
+    ('Convert Old Project File', convertProjectFile),
+    ('Uncompress Old Project File', uncompressProjectFile),
 ]
 
 # End

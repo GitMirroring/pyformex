@@ -29,11 +29,12 @@
 Plugin menu with mesh operations.
 """
 import pyformex as pf
+from . import Geometry
 _I = pf.gui.widgets._I
 
 ##################### selection and annotations ##########################
 
-selection = pf.PF._selected['geometry']
+selection = Geometry.selection
 
 ##################### Mesh functions ######################################
 

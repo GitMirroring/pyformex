@@ -34,7 +34,9 @@ Many features from other tool menus may ```later be inegrated into this one.
 """
 import numpy as np
 import pyformex as pf
+from pyformex.geometry import Geometry
 from pyformex import Formex, Mesh, TriSurface, Polygons
+from pyformex.plugins import objects
 from pyformex.plugins import partition
 from pyformex.plugins import sectionize
 pg = pf.gui.guicore
@@ -45,7 +47,7 @@ _name = 'geometry_menu_'
 
 ##################### selection of objects ##########################
 
-selection = pf.PF._selected['geometry']
+selection = objects.DrawableObjects(clas=Geometry)
 
 #############  Print info about selction ###############
 

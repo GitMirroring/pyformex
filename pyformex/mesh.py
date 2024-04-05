@@ -1715,7 +1715,9 @@ class Mesh(Geometry):
 
 
     def partitionByCurve(self, edges, sort='number'):
-        """Partition a level-2 Mesh by closed curve(s) along the edges.
+        """Partition a level-2 Mesh by one or more curves along the edges.
+
+
 
         Parameters
         ----------
@@ -1744,7 +1746,7 @@ class Mesh(Geometry):
         -------
         int array
             An int array specifying for each triangle to which part it belongs.
-            Values are in the range 0..nparts.
+            Values are in the range 0..nparts. Each part is connected.
 
         Notes
         -----
@@ -1756,7 +1758,7 @@ class Mesh(Geometry):
             raise ValueError(
                 "partitionByCurve can only be applied to level-2 Meshes")
         if isinstance(edges, Mesh):
-            print(edges)
+            # print(edges)
             if not edges.level() == 1:
                 raise ValueError(
                     "edges should be a level-1 Mesh")

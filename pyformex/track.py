@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Add tracking facilities to any class.
 
 This module provides some functions to help in creating classes with
@@ -50,7 +49,6 @@ Examples
 >>> del D['a']
 >>> print(D.hits)
 2
-
 """
 
 _attributes_ = ['track_methods']
@@ -61,8 +59,8 @@ track_methods = [
     'setdefault', 'update',
 ]
 """
-This list of methods that can possibly change an object
-of type dict or list is the default list of tracked methods.
+The default list of tracked methods. This includes all the methods that can
+ change an object of type dict or list.
 """
 
 

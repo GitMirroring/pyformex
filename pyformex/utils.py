@@ -108,7 +108,6 @@ def pzf_register(clas):
     return clas
 
 
-
 ### Decorators ###
 
 def memoize(func):

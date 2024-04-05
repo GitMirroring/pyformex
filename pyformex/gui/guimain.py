@@ -209,7 +209,7 @@ class Gui(QtWidgets.QMainWindow):
             print('Creating Status Bar')
         self.statusbar = self.statusBar()
         self.curproj = self.addStatusbarButtons(
-            'Project:', actions=[('None', Project.openExistingProject)])
+            'Project:', actions=[('None', Project.openProject)])
         self.curfile = self.addStatusbarButtons(
             '', actions=[('Script:', self.toggleAppScript),
                          ('None', menus.File.openScript)])
@@ -285,7 +285,9 @@ class Gui(QtWidgets.QMainWindow):
 
         ###############  TOP menus  ################
         pf.PF.createDatabases()  # databases needed in some menus
+        print(pf.cfg['gui/menus'])
         menus.loadConfiguredPlugins(pf.cfg['gui/menus'], self.menu)
+        #print(self.menu.items())
 
         ###############  CAMERA menu and toolbar #############
         if self.camerabar:
@@ -296,18 +298,19 @@ class Gui(QtWidgets.QMainWindow):
 
         ###############  RENDERMODE menu and toolbar #############
         pmenu = self.menu['viewport']
+        print("VIEWPORT MENU", pmenu)
 
-        mmenu = QtWidgets.QMenu('Render Mode')
-        modes = ['wireframe', 'smooth', 'smoothwire', 'flat', 'flatwire']
-        self.modebtns = menu.ActionList(
-            modes, guifunc.renderMode, menu=mmenu, toolbar=self.modebar)
-        pmenu.insertMenu(pmenu['background color'], mmenu)
+        # mmenu = QtWidgets.QMenu('Render Mode')
+        # modes = ['wireframe', 'smooth', 'smoothwire', 'flat', 'flatwire']
+        # self.modebtns = menu.ActionList(
+        #     modes, guifunc.renderMode, menu=mmenu, toolbar=self.modebar)
+        # pmenu.insertMenu(pmenu['background color'], mmenu)
 
-        mmenu = QtWidgets.QMenu('Wire Mode')
-        modes = ['none', 'all', 'border', 'feature']
-        self.wmodebtns = menu.ActionList(
-            modes, guifunc.wireMode, menu=mmenu, toolbar=None)
-        pmenu.insertMenu(pmenu['background color'], mmenu)
+        # mmenu = QtWidgets.QMenu('Wire Mode')
+        # modes = ['none', 'all', 'border', 'feature']
+        # self.wmodebtns = menu.ActionList(
+        #     modes, guifunc.wireMode, menu=mmenu, toolbar=None)
+        # pmenu.insertMenu(pmenu['background color'], mmenu)
 
         # Add the toggle type buttons
         if self.modebar and pf.cfg['gui/wirebutton']:
@@ -651,9 +654,16 @@ class Gui(QtWidgets.QMainWindow):
         return qtutils.Size(pf.GUI.central)
 
 
-    def setcurproj(self, project=''):
-        """Show the current project name."""
-        self.curproj.setText(Path(project).name)
+    def setcurproj(self, project=None, savecfg=True):
+        """Show and remember the current project name."""
+        if project:
+            project = Path(project)
+        self.curproj.setText(project.name if project else 'None')
+        if savecfg and project:
+            Settings.updateSettings({
+                'curproj': project,
+                'workdir': project.parent,
+        }, save=True)
 
 
     def setcurfile(self, appname):
@@ -1055,8 +1065,6 @@ def exitDialog():
            value="You have unsaved global variables. What shall I do?"),
         _I('save', itemtype='vradio', choices=save_opts,
            text='Save the current globals'),
-        _I('reopen', pf.cfg['openlastproj'],
-           text="Reopen the project on next startup"),
     ])
 
     if not res:
@@ -1065,12 +1073,9 @@ def exitDialog():
 
     save = save_opts.index(res['save'])
     if save == 0:
-        menus.File.saveProject()
+        menus.Project.saveProject()
     elif save == 1:
-        menus.File.saveAsProject()
-
-    if not res['reopen']:
-        menus.File.closeProject(save=False, clear=False)
+        menus.Project.saveAsProject()
 
     return True
 
@@ -1597,13 +1602,11 @@ You should seriously consider to bail out now!!!
         pf.app.quit()
 
     # load last project
-    # TODO
     if pf.cfg['openlastproj'] and pf.cfg['curproj']:
         fn = Path(pf.cfg['curproj'])
         if fn.exists():
-            proj = menus.File.readProjectFile(fn)
-            if proj:
-                menus.File.setProject(proj)
+            Project.set_project(pf.Project(fn))
+            assert(Project.database is pf.PF)
     #
     if pf.debugon(pf.DEBUG.GUI):
         print("GUI Started")

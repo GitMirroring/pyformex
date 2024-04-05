@@ -135,9 +135,9 @@ bindings = 'any'   # allows any binding
 # available (in order of preference): 'pyside2', 'pyqt5'
 
 #geometry = '800x600+0+0'  # main window geometry in X11 style
-size=(800, 600)
+size=(1280, 800)
 pos=(0, 0)
-splitsize = (450, 150)  # relative heights for central and console
+splitsize = (600, 200)  # relative heights for central and console
 maximized = False
 fullscreen = False
 boxmargins = (0, 0, 0, 0)    # margins around the central box
