@@ -32,22 +32,18 @@ import pyformex as pf
 from . import Geometry
 _I = pf.gui.widgets._I
 
-##################### selection and annotations ##########################
-
-selection = Geometry.selection
-
 ##################### Mesh functions ######################################
 
 def doOnSelectedMeshes(method):
     """Apply some method to all selected meshes"""
-    meshes = selection.checkOrAsk(allowed=pf.Mesh)
+    meshes = pf.PF._geometry.checkOrAsk(allowed=pf.Mesh)
     if not meshes:
         return
 
     meshes = [method(m) for m in meshes]
-    pf.PF.update2(selection.names, meshes)
+    pf.PF.update2(pf.PF._geometry.names, meshes)
     pf.clear()
-    selection.draw()
+    pf.PF._geometry.draw()
 
 
 def reverseMesh():
@@ -71,7 +67,7 @@ def peelOffMesh():
 
 def fuseMesh():
     """Fuse the nodes of a Mesh"""
-    meshes = selection.checkOrAsk(allowed=pf.Mesh)
+    meshes = pf.PF._geometry.checkOrAsk(allowed=pf.Mesh)
     if not meshes:
         return
 
@@ -88,16 +84,16 @@ def fuseMesh():
     after = [m.ncoords() for m in meshes]
     print("Number of points before fusing: %s" % before)
     print("Number of points after fusing: %s" % after)
-    names = ["%s_fused" % n for n in selection.names]
+    names = ["%s_fused" % n for n in pf.PF._geometry.names]
     pf.PF.update2(names, meshes)
-    selection.set(names)
+    pf.PF._geometry.set(names)
     pf.clear()
-    selection.draw()
+    pf.PF._geometry.draw()
 
 
 def smoothMesh():
     """Smooth the Mesh."""
-    meshes = selection.checkOrAsk(allowed=pf.Mesh)
+    meshes = pf.PF._geometry.checkOrAsk(allowed=pf.Mesh)
     if not meshes:
         return
 
@@ -117,16 +113,16 @@ def smoothMesh():
         return
 
     meshes = [m.smooth(**res) for m in meshes]
-    pf.PF.update2(selection.names, meshes)
+    pf.PF.update2(pf.PF._geometry.names, meshes)
     pf.clear()
-    selection.draw()
+    pf.PF._geometry.draw()
 
 
 def subdivideMesh():
     """Create a mesh by subdividing existing elements.
 
     """
-    meshes = selection.checkOrAsk(allowed=pf.Mesh)
+    meshes = pf.PF._geometry.checkOrAsk(allowed=pf.Mesh)
     if not meshes:
         return
 
@@ -156,16 +152,16 @@ def subdivideMesh():
     elif eltype == 'quad4':
         ndiv = [res['nx'], res['ny']]
     meshes = [m.subdivide(*ndiv) for m in meshes]
-    pf.PF.update2(selection.names, meshes)
+    pf.PF.update2(pf.PF._geometry.names, meshes)
     pf.clear()
-    selection.draw()
+    pf.PF._geometry.draw()
 
 
 def convertMesh():
     """Transform the element type of the selected meshes.
 
     """
-    meshes = selection.checkOrAsk(allowed=pf.Mesh)
+    meshes = pf.PF._geometry.checkOrAsk(allowed=pf.Mesh)
     if not meshes:
         return
 
@@ -194,7 +190,7 @@ def convertMesh():
             _merge = res['_merge']
             print("Selected conversion %s" % _conversion)
             totype = _conversion.split()[-1]
-            names = ["%s_converted" % n for n in selection.names]
+            names = ["%s_converted" % n for n in pf.PF._geometry.names]
             meshes = [m.convert(totype) for m in meshes]
             if _merge == 'Each':
                 meshes = [m.fuse() for m in meshes]
@@ -213,23 +209,23 @@ def convertMesh():
                 meshes = [m.compact() for m in meshes]
 
             pf.PF.update2(names, meshes)
-            selection.set(names)
+            pf.PF._geometry.set(names)
             pf.clear()
-            selection.draw()
+            pf.PF._geometry.draw()
 
 
 def renumberMesh(order='elems'):
     """Renumber the nodes of the selected Meshes.
 
     """
-    meshes = selection.checkOrAsk(allowed=pf.Mesh)
+    meshes = pf.PF._geometry.checkOrAsk(allowed=pf.Mesh)
     if not meshes:
         return
 
     meshes = [M.renumber(order) for M in meshes]
-    pf.PF.update2(selection.names, meshes)
+    pf.PF.update2(pf.PF._geometry.names, meshes)
     pf.clear()
-    selection.draw()
+    pf.PF._geometry.draw()
 
 
 def renumberMeshRandom():
@@ -250,20 +246,20 @@ def getBorderMesh():
     """Create the border Meshes for the selected Meshes.
 
     """
-    meshes = selection.checkOrAsk(allowed=pf.Mesh)
+    meshes = pf.PF._geometry.checkOrAsk(allowed=pf.Mesh)
     if not meshes:
         return
 
     meshes = [M.getBorderMesh() for M in meshes]
-    names = ["%s_border" % n for n in selection.names]
+    names = ["%s_border" % n for n in pf.PF._geometry.names]
     pf.PF.update2(names, meshes)
-    selection.set(names)
+    pf.PF._geometry.set(names)
     pf.clear()
-    selection.draw()
+    pf.PF._geometry.draw()
 
 
 def colorByFront():
-    S = selection.check(single=True)
+    S = pf.PF._geometry.check(single=True)
     if S:
         res = pf.askItems([_I('front type', choices=['node', 'edge']),
                            _I('number of colors', -1),
@@ -273,7 +269,7 @@ def colorByFront():
                            ])
         pf.app.processEvents()
         if res:
-            selection.remember()
+            pf.PF._geometry.remember()
             with pf.Timing() as t:
                 ftype = res['front type']
                 nwidth = res['front width']
@@ -287,18 +283,18 @@ def colorByFront():
                 S.setProp(p//nwidth + firstprop)
             nprops = len(S.propSet())
             print(f"Colored in {nprops} parts ({t.mem:.6f} sec.)")
-            selection.draw()
+            pf.PF._geometry.draw()
 
 
 def partitionByConnection():
-    S = selection.check(single=True)
+    S = pf.PF._geometry.check(single=True)
     if S:
-        selection.remember()
+        pf.PF._geometry.remember()
         with pf.Timing() as t:
             S.prop = S.partitionByConnection()
         nprops = S.prop.max()+1
         print(f"Partitioned in {nprops} parts ({t.mem:.6f} sec.)")
-        selection.draw()
+        pf.PF._geometry.draw()
 
 
 ########## The menu ##########

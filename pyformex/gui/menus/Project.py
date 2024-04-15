@@ -29,153 +29,13 @@
 """
 import pyformex as pf
 from .. import guiscript as pg
-from .. import dialogs
 from ..widgets import _I
-
-
-##################### handle project contents ##########################
-
-
-def editFormex(F, name):
-    """Edit a Formex"""
-    items = [_I('coords', repr(F.coords), 'text')]
-    if F.prop is not None:
-        items.append(_I('prop', repr(F.prop), 'text'))
-    items.append(_I('eltype', F.eltype))
-    res = pg.askItems(items)
-    if res:
-        x = eval(res['coords'])
-        p = res.get('eltype', None)
-        if isinstance(p, str):
-            p = eval(p)
-        e = res['eltype']
-        print(x)
-        print(p)
-        print(e)
-        F.__init__(x, F.prop, e)
-
-
-pf.Formex.edit = editFormex
-
-
-##################### database tools ##########################
-
-
-class ProjectManager:
-    """Functions to intereactively manage a project"""
-    def __init__(self, project, clas=None, like=None, filter=None):
-        self.proj = project
-        self.clas = clas
-        self.like = like
-        self.filter = filter
-
-
-    def contents(self, clas=None, like=None, filter=None):
-        names = self.keys()
-        if clas is not None:
-            names = (n for n in names if isinstance(self[n], clas))
-        if like is not None:
-            names = (n for n in names if n.startswith(like))
-        if filtr is not None:
-            names = (n for n in names if filtr(n))
-        return names
-
-
-database = pf.PF
-
-
-def printall():
-    """Print all global variable names."""
-    print(database.contents(sort=True))
-
-
-def printval():
-    """Print selected global variables."""
-    database.ask()
-    database.printval()
-
-
-def printbbox():
-    """Print selected global variables."""
-    database.ask()
-    database.printbbox()
-
-
-def select():
-    """Select and draw global variables."""
-    database.ask()
-    print(database.names)
-
-
-def draw():
-    """Draw selected variables."""
-    drawable.ask()
-
-
-def keep_():
-    """Keep global variables."""
-    database.ask()
-    database.keep()
-
-
-def forget_():
-    """Forget global variables."""
-    database.ask()
-    database.forget()
-
-
-def create():
-    """Create a new global variable with default initial contents."""
-    res = pg.askItems([('name', '')])
-    if res:
-        name = res['name']
-        if name in database:
-            pf.warning(f"{name=} already exists!")
-        else:
-            pf.PF.update({name: '__initial__'})
-
-
-def edit():
-    """Edit a global variable."""
-    database.ask(single=True)
-    F = database.check(single=True)
-    if F is not None:
-        name = database.names[0]
-        if hasattr(F, 'edit'):
-            # Call specialized editor
-            F.edit(name)
-        else:
-            # Use general editor
-            res = pg.askItems([(name, repr(F), 'text')])
-            if res:
-                print(res)
-                pf.PF.update(res)
-
-
-def rename_():
-    """Rename a global variable."""
-    database.ask(single=True)
-    F = database.check(single=True)
-    if F is not None:
-        oldname = database.names[0]
-        res = pg.askItems([('Name', oldname)], caption='Rename variable')
-        if res:
-            name = res['Name']
-            pf.PF.update({name: F})
-            database.forget()
-            database.set(name)
-
-
-def delete_all():
-    printall()
-    if pg.ack("Are you sure you want to unrecoverably delete all global variables?"):
-        pf.PF.clear()
 
 
 ##################### handle project files ##########################
 
 
-def askProjectFilename(fn=None, exist=False):
+def askProjectFilename(fn=None, exist=False, caption='Select Project File'):
     """Ask the user for a Project file.
 
     """
@@ -183,7 +43,7 @@ def askProjectFilename(fn=None, exist=False):
         fn = pf.PF.filename
     if fn is None:
         fn = '.'
-    return pf.askFilename(fn, ['pzf', 'pyf'], auto_suffix=True)
+    return pf.askFilename(fn, ['pzf', 'pyf'], auto_suffix=True, caption=caption)
 
 
 def openProject(fn=None, exist=False, read_only=False):
@@ -203,7 +63,7 @@ def openProject(fn=None, exist=False, read_only=False):
     Project | None
         The opened Project, or None if the user canceled the dialog.
     """
-    fn = askProjectFilename(fn=fn, exist=exist)
+    fn = askProjectFilename(fn=fn, exist=exist, caption='Open Project')
     if not fn:
         return
 
@@ -213,7 +73,6 @@ def openProject(fn=None, exist=False, read_only=False):
         proj = pf.project.Project(fn)
     if proj is not None:
         set_project(proj)
-    assert(database is pf.PF)
 
 
 def set_project(proj):
@@ -229,11 +88,11 @@ def set_project(proj):
     """
     if not isinstance(proj, pf.project.Project):
         raise ValueError("Expected a Project")
-    global database
-    pf.PF = database = proj
+    pf.PF = proj
+    if pf.PM:
+        pf.PM.close()
     pf.GUI.setcurproj(pf.PF.filename)
     listProject()
-    assert(database is pf.PF)
 
 
 def importProject(fn=None):
@@ -242,7 +101,7 @@ def importProject(fn=None):
     Ask the user to select an existing project file, and then import
     all or selected data from it into the current project.
     """
-    fn = askProjectFilename(fn=fn, exist=True)
+    fn = askProjectFilename(fn=fn, exist=True, caption='Import Project')
     if not fn:
         return
     proj = pf.project.Project(fn)
@@ -269,7 +128,6 @@ def importProject(fn=None):
             print("Importing symbols:", sorted(proj.keys()))
             pf.PF.update(proj)
             listProject()
-    assert(database is pf.PF)
 
 
 def saveAsProject(fn=None):
@@ -277,19 +135,26 @@ def saveAsProject(fn=None):
 
     A new project file is created, with the contents of the current project.
     The new project file becomes the current one.
+
+    Returns
+    -------
+    bool
+        True if the project was saved, False if not (because the user
+        canceled the dialog or didn't allow overwriting an existing file).
     """
-    fn = askProjectFilename(fn=fn)
+    fn = askProjectFilename(fn=fn, caption='Save Project As')
     if not fn:
-        return
+        return False
     if fn.exists() and not pg.ack(
-            "Project file {fn} already exists, ok to overwrite?"):
-        return
+            f"Project file {fn} already exists, overwrite?"):
+        return False
     print(f"Saving Project to file {fn}")
     pf.PF.filename = fn
     pf.GUI.setcurproj(pf.PF.filename)
     with pg.busyCursor():  # saving may take a while
         pf.PF.save()
-    assert(database is pf.PF)
+        return True
+    return False
 
 
 def saveProject():
@@ -300,8 +165,8 @@ def saveProject():
     It the projects has a filename and the contents has changed since the
     last save, it is saved to that file.
     """
-    if pf.PF.filename is not None:
-        saveAsProject()
+    if pf.PF.filename is None:
+        return saveAsProject()
     else:
         if pf.PF.hits:
             print("Saving Project contents", pf.PF.contents())
@@ -309,7 +174,10 @@ def saveProject():
             pf.PF.signature = pf.fullVersion()
             with pg.busyCursor():
                 pf.PF.save()
-    assert(database is pf.PF)
+                return True
+            return False
+        else:
+            return True
 
 
 def listProject():
@@ -325,7 +193,7 @@ def clearProject():
 def closeProject(save=None, clear=None):
     """Close the current project, possibly saving it.
 
-    After closing, the current project is empty and has no connected
+    After closing, the current project is empty and not connected to a
     project file.
 
     Parameters
@@ -338,29 +206,14 @@ def closeProject(save=None, clear=None):
     - `clear`: None, True or False.
     """
     if pf.PF.hits:
-        if pf.PF.filename is not None:
-            if save is None:
-                save = pg.ack("Save the current project before closing it?")
-            print(f"Closing project {pf.PF.filename} ({save=})")
-            if save:
-                saveProject()
-                if pf.PF:
-                    listProject()
-                    if clear is None:
-                        clear = pg.ask(
-                            "What shall I do with the existing globals?",
-                            ["Delete", "Keep"]) == "Delete"
-    # OK we can clear the current project
-    pf.PF.clear()
+        if save is None:
+            save = pg.ack("Save the current project before closing it?")
+        print(f"Closing project {pf.PF.filename} ({save=})")
+        if save:
+            saveProject()
     pf.PF.filename = None
     pf.GUI.setcurproj(pf.PF.filename)
-    assert(database is pf.PF)
-
-
-def closeProjectWithoutSaving():
-    """Close the current project without saving it"""
-    closeProject(False)
-    assert(database is pf.PF)
+    pf.PF.clear()
 
 
 def convertProjectFile():
@@ -377,6 +230,234 @@ def uncompressProjectFile():
         proj.uncompress(proj.filename.replace('.pyf', '_uncompressed.pyf'))
 
 
+##################### handle project contents ##########################
+
+
+class ProjectDialog(pg.Dialog):
+    """Project Dialog"""
+    def __init__(self, project, selector='public'):
+        self.proj = project
+        #self.proj.setfilter(selector)
+        # NOTE: filter has to come after objects because it sets it
+        items = [
+            _I('objects', itemtype='select', empty_ok=True, maxh=0,
+               choices=self.proj.nametypes(selector), fast_sel=True),
+            _I('filter', selector,
+               choices=self.proj.available_filters(),
+               func=self.refresh_choices),
+            _I('like', '',
+               # func=self.change_like,
+               tooltip="A regular expression to match the full object key"),
+            _I('clas', '',
+               tooltip="A class or tuple of classes"),
+        ]
+        actions = [
+            ('Refresh', self.refresh),
+            ('Delete', self.delete_sel),
+            ('Draw', self.draw_sel),
+            ('Print', self.print_sel),
+            ('Print All', self.print_all),
+            ('Close', self.hide),
+            ]
+        super().__init__(caption='Project Dialog', items=items,
+                          actions=actions)
+
+    def change_filter(self, item):
+        #print("CHANGING FILTER")
+        item1 = self['objects']
+        print(f"{item=}, {item1=}")
+        selector = item.value()
+        #self.proj.setfilter(selector)
+        self['objects'].setChoices(self.proj.nametypes(selector))
+
+    def refresh_choices(self, item=None):
+        if item is None:
+            item = self['filter']
+        selector = item.value()
+        self['objects'].setChoices(self.proj.nametypes(selector))
+
+    def refresh_selection(self):
+        selection = [n for n in self.selection() if n in self.proj]
+        self['objects'].setChoices(self.proj.nametypes(selector))
+
+    def refresh(self):
+        self.refresh_choices()
+        self.refresh_selection()
+
+    def closeEvent(self, event):
+        #print("Closing Project Manager")
+        global pm
+        pf.PM = pm = None
+        event.accept()
+
+    @property
+    def selection(self):
+        return [pf.PF.strip_type(n) for n in self['objects'].value()]
+
+    @selection.setter
+    def selection(self, names):
+        print(f"SET SELECTION TO {names}")
+        self['objects'].setChoices([pf.PF.add_type(n) for n in names])
+
+    def print_all(self):
+        print([pf.PF.strip_type(n) for n in self['objects']._choices_])
+
+    def print_sel(self):
+        print(self.selection)
+
+    def draw_sel(self):
+        print(f"DRAW {self.selection}")
+        pf.clear()
+        pf.draw(self.selection)
+
+    def delete_sel(self):
+        print(f"DELETE {self.selection}")
+        pf.PF.forget(*self.selection)
+        self.selection = []
+        self.refresh_choices()
+
+
+pf.PM = pm = None
+
+def projectmanager():
+    """Select and draw global variables."""
+    global pm
+    if pm is None:
+        pf.PM = pm = ProjectDialog(pf.PF)
+    pm.show()
+
+
+def printall():
+    """Print all project names."""
+    print(pf.PF.contents(sort=True))
+
+
+def setfilter():
+    """Set a filter."""
+    res = pf.askItems(caption="Set Project Filter", items=[
+        _I('filter', pf.PF.selector, choices=pf.PF.available_filters()),
+    ])
+    if res:
+        pf.PF.setfilter(res['filter'])
+
+
+def select():
+    """Select and draw global variables."""
+    res = pf.askItems(caption="Select objects", items=[
+        _I('objects', itemtype='select', choices=pf.PF.names()),
+    ])
+    if res:
+        objects = res['objects']
+        print(objects)
+        pf.draw(objects)
+
+
+
+def printsel():
+    """Print selected project names."""
+    print(pf.PF._objects.names)
+
+
+def printval():
+    """Print selected global variables."""
+    pf.PF._objects.ask()
+    pf.PF._objects.printval()
+
+
+def printbbox():
+    """Print selected global variables."""
+    pf.PF._geometry.ask()
+    pf.PF._geometry.printbbox()
+
+
+def draw():
+    """Draw selected variables."""
+    pf.PF._geometry.ask()
+
+
+def keep_():
+    """Keep global variables."""
+    pf.PF._objects.ask()
+    pf.PF._objects.keep()
+
+
+def forget_():
+    """Forget global variables."""
+    pf.PF._objects.ask()
+    pf.PF._objects.forget()
+
+
+def create():
+    """Create a new global variable with default initial contents."""
+    res = pg.askItems([('name', '')])
+    if res:
+        name = res['name']
+        if name in database:
+            pf.warning(f"{name=} already exists!")
+        else:
+            pf.PF.update({name: '__initial__'})
+
+
+def edit():
+    """Edit a global variable."""
+    pf.PF._objects.ask(single=True)
+    F = pf.PF._objects.check(single=True)
+    if F is not None:
+        name = pf.PF._objects.names[0]
+        if hasattr(F, 'edit'):
+            # Call specialized editor
+            F.edit(name)
+        else:
+            # Use general editor
+            res = pg.askItems([(name, repr(F), 'text')])
+            if res:
+                print(res)
+                pf.PF.update(res)
+
+
+def rename_():
+    """Rename a global variable."""
+    pf.PF._objects.ask(single=True)
+    F = pf.PF._objects.check(single=True)
+    if F is not None:
+        oldname = pf.PF._objects.names[0]
+        res = pg.askItems([('Name', oldname)], caption='Rename variable')
+        if res:
+            name = res['Name']
+            pf.PF.update({name: F})
+            pf.PF._objects.forget()
+            pf.PF._objects.set(name)
+
+
+def delete_all():
+    printall()
+    if pg.ack("Are you sure you want to unrecoverably delete all global variables?"):
+        pf.PF.clear()
+
+
+def editFormex(F, name):
+    """Edit a Formex"""
+    items = [_I('coords', repr(F.coords), 'text')]
+    if F.prop is not None:
+        items.append(_I('prop', repr(F.prop), 'text'))
+    items.append(_I('eltype', F.eltype))
+    res = pg.askItems(items)
+    if res:
+        x = eval(res['coords'])
+        p = res.get('eltype', None)
+        if isinstance(p, str):
+            p = eval(p)
+        e = res['eltype']
+        print(x)
+        print(p)
+        print(e)
+        F.__init__(x, F.prop, e)
+
+
+pf.Formex.edit = editFormex
+
+
+
 ########## The menu ##########
 
 menu_items = [
@@ -386,9 +467,12 @@ menu_items = [
     ('Save As', saveAsProject),
     ('Close', closeProject),
     ('---', None),
+    ('Manager', projectmanager),
     ('Clear', clearProject),
-    ('List', printall),
+    ('List Contents', printall),
+    ('Set filter', setfilter),
     ('Select', select),
+    ('List Selection', printsel),
     ('Print Value', printval),
     ('Print BBox', printbbox),
     ('Draw', draw),

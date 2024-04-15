@@ -488,6 +488,7 @@ def main(args=[]):  # noqa: C901
     # Make sure pf.PF is a Project
     from pyformex.project import Project
     pf.PF = Project()
+    pf.PM = None
 
     # Add a configured syspath
     if pf.cfg['syspath']:

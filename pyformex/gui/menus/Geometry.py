@@ -36,7 +36,7 @@ import numpy as np
 import pyformex as pf
 from pyformex.geometry import Geometry
 from pyformex import Formex, Mesh, TriSurface, Polygons
-from pyformex.plugins import objects
+# from pyformex.plugins import objects
 from pyformex.plugins import partition
 from pyformex.plugins import sectionize
 pg = pf.gui.guicore
@@ -45,26 +45,25 @@ _C = pg._C
 
 _name = 'geometry_menu_'
 
-##################### selection of objects ##########################
 
-selection = objects.DrawableObjects(clas=Geometry)
+#############  Print info about selection ###############
 
-#############  Print info about selction ###############
 
 def printNames():
-    print(selection.names)
+    """Print the selected names"""
+    print(pf.PF._geometry.names)
 
 
 def printInfo(info, allowed=None):
     """Print some info about an object"""
-    for name in selection.names:
+    for name in pf.PF._geometry.names:
         obj = pf.PF[name]
         s = f"* {name} ({obj.__class__.__name__})"
         if allowed is None or isinstance(obj, allowed):
             s += objectInfo(obj, info)
         print(s)
-    if info == 'bbox' and len(selection.names) > 0:
-        bb = pf.bbox(selection.check())
+    if info == 'bbox' and len(pf.PF._geometry.names) > 0:
+        bb = pf.bbox(pf.PF._geometry.check())
         print(f"** Overal bbox: {bb}")
 
 
@@ -105,7 +104,7 @@ def annotation(name):
     def decorator(func):
         _my_annotations[name] = func
         # kargs = {name: func}
-        # selection.registerAnnotation(**kargs)
+        # pf.PF._geometry.registerAnnotation(**kargs)
         return func
     return decorator
 
@@ -186,7 +185,7 @@ def draw_normals(n, avg=False):
     else:
         try:
             siz = float(siz)
-        except Exception:
+        except ValueError:
             siz = 0.05 * C.dsize()
     if avg:
         color = 'orange'
@@ -202,27 +201,27 @@ def draw_avg_normals(n):
 def shrinkRedraw():
     """Toggle the shrink mode"""
     pg.setShrink()
-    selection.draw()
+    pf.PF._geometry.draw()
 
 
 def geomList():
     """Return a list with all the currently displayed geometry actors"""
-    return selection.check()
+    return pf.PF._geometry.check()
 
-def set_selection(data='geometry'):
+def set_selection(clas=Geometry):
     geometry_subclasses = {
         'formex': Formex,
         'mesh': Mesh,
         'surface': TriSurface,
     }
-    if data in geometry_subclasses:
-        allowed = geometry_subclasses[data]
-        data = 'geometry'
+    if clas in geometry_subclasses:
+        allowed = geometry_subclasses[clas]
+        clas = Geometry
     else:
         allowed = None
-        data = 'geometry'
-    sel = pf.GUI.selection.get(data)
-    print(f"SELECTION {data} = {sel}")
+        clas = Geometry
+    sel = pf.PF._geometry
+    #print(f"SET SELECTION {clas} = {sel}")
     if sel:
         res = sel.ask(allowed=allowed)
         if res is None:
@@ -231,8 +230,8 @@ def set_selection(data='geometry'):
         if not sel.names:
             print("Nothing selected")
 
-        selection.set(sel.names)
-        selection.draw()
+        pf.PF._geometry.set(sel.names)
+        pf.PF._geometry.draw()
 
 ##################### read and write ##########################
 
@@ -301,9 +300,9 @@ def importGeometry(path=None, ftype=None, compr=False, multi=False, target=None,
             all_obj.update(obj)
             print(list(all_obj.keys()))
         if select:
-            selection.set([k for k in all_obj.keys() if not k.startswith('_')])
+            pf.PF._geometry.set([k for k in all_obj.keys() if not k.startswith('_')])
             if draw:
-                selection.draw()
+                pf.PF._geometry.draw()
                 pg.zoomAll()
         return all_obj
     return {}
@@ -328,7 +327,7 @@ def importPzf(_canvas=True, _camera=True):
             pf.canvas.initCamera(res['_camera'])
             pf.canvas.update()
             draw_args = {'view': None}  # Keep the camera view
-    selection.draw(**draw_args)
+    pf.PF._geometry.draw(**draw_args)
 
 def importPoly():
     importGeometry(ftype=['poly'])
@@ -410,9 +409,9 @@ def exportGeometry(ftype, single=False, compr=True, allowed=None, **kargs):
         Allowed Geometry types for this format.
     """
     if ftype == 'pzf':
-        from pyformex.gui.menus.Globals import database as db
+        db = pf.PF.objects
     else:
-        db = selection
+        db = pf.PF._geometry
     if not db.checkOrAsk(single=single, allowed=allowed):
         return
     print(f"Exporting {list(db.keys())}")
@@ -499,7 +498,7 @@ def exportMesh():
 # TODO: this should be merged with export_surface
 def exportWebgl():
     from . import webgl
-    F = selection.check(single=True)
+    F = pf.PF._geometry.check(single=True)
     if F:
         fn = pg.askFilename(pf.cfg['workdir'], 'stl')
         if fn:
@@ -522,21 +521,21 @@ def convertGeometryFile():
 
 def setAttributes():
     """Set the attributes of a collection."""
-    FL = selection.check()
+    FL = pf.PF._geometry.check()
     if FL:
-        name = selection.names[0]
+        name = pf.PF._geometry.names[0]
         F = FL[0]
         try:
             color = F.color
-        except Exception:
+        except AttributeError:
             color = 'black'
         try:
             alpha = F.alpha
-        except Exception:
+        except AttributeError:
             alpha = 0.7
         try:
             visible = F.visible
-        except Exception:
+        except AttributeError:
             visible = True
         res = pg.askItems([
             _I('caption', name),
@@ -549,7 +548,7 @@ def setAttributes():
             print(color)
             for F in FL:
                 F.color = color
-            selection.draw()
+            pf.PF._geometry.draw()
 
 
 ##################### conversion ##########################
@@ -561,20 +560,20 @@ def toFormex(suffix=''):
     object names plus the suffix, else, the original object names will be
     reused.
     """
-    if not selection.check():
-        selection.ask()
+    if not pf.PF._geometry.check():
+        pf.PF._geometry.ask()
 
-    if not selection.names:
+    if not pf.PF._geometry.names:
         return
 
-    names = selection.names
+    names = pf.PF._geometry.names
     if suffix:
         names = [n + suffix for n in names]
 
     values = [pf.PF[n].toFormex() for n in names]
     pf.PF.update2(names, values)
     pg.clear()
-    selection.draw()
+    pf.PF._geometry.draw()
 
 
 def toMesh(suffix=''):
@@ -584,13 +583,13 @@ def toMesh(suffix=''):
     Formex names plus the suffix, else, the Formex names will be used
     (and the Formices will thus be cleared from memory).
     """
-    if not selection.check():
-        selection.ask()
+    if not pf.PF._geometry.check():
+        pf.PF._geometry.ask()
 
-    if not selection.names:
+    if not pf.PF._geometry.names:
         return
 
-    names = selection.names
+    names = pf.PF._geometry.names
     objects = [pf.PF[n] for n in names]
     if suffix:
         names = [n + suffix for n in names]
@@ -601,7 +600,7 @@ def toMesh(suffix=''):
     print("Converted %s" % list(meshes.keys()))
     pf.PF.update(meshes)
 
-    selection.set(list(meshes.keys()))
+    pf.PF._geometry.set(list(meshes.keys()))
 
 
 def toSurface(suffix=''):
@@ -611,13 +610,13 @@ def toSurface(suffix=''):
     Formex names plus the suffix, else, the Formex names will be used
     (and the Formices will thus be cleared from memory).
     """
-    if not selection.check():
-        selection.ask()
+    if not pf.PF._geometry.check():
+        pf.PF._geometry.ask()
 
-    if not selection.names:
+    if not pf.PF._geometry.names:
         return
 
-    names = selection.names
+    names = pf.PF._geometry.names
     objects = [pf.PF[n] for n in names]
 
     ok = [o.nplex() == 3 for o in objects]
@@ -636,7 +635,7 @@ def toSurface(suffix=''):
     print("Converted %s" % list(surfaces.keys()))
     pf.PF.update(surfaces)
 
-    selection.set(list(surfaces.keys()))
+    pf.PF._geometry.set(list(surfaces.keys()))
 
 
 #############################################
@@ -646,7 +645,7 @@ def toSurface(suffix=''):
 
 def scaleSelection():
     """Scale the selection."""
-    FL = pf.List(selection.checkOrAsk())
+    FL = pf.List(pf.PF._geometry.checkOrAsk())
     if FL:
         res = pg.askItems(caption='Scale Parameters', items=[
             _I('uniform', True),
@@ -659,13 +658,13 @@ def scaleSelection():
         ])
         if res:
             scale = res['scale1'] if res['uniform'] else res['scale3']
-            selection.changeValues(FL.scale(scale=scale))
-            selection.drawChanges()
+            pf.PF._geometry.changeValues(FL.scale(scale=scale))
+            pf.PF._geometry.drawChanges()
 
 
 def translateSelection():
     """Translate the selection."""
-    FL = pf.List(selection.checkOrAsk())
+    FL = pf.List(pf.PF._geometry.checkOrAsk())
     if FL:
         res = pg.askItems(caption='Translation Parameters', items=[
             _C('', [
@@ -684,23 +683,23 @@ def translateSelection():
         if res:
             dir = res['axis'] if res['global'] else res['direction']
             dist = res['distance']
-            selection.changeValues([
+            pf.PF._geometry.changeValues([
                 F.translate(dir=dir, step=dist)
                 for F in FL])
-            selection.drawChanges()
+            pf.PF._geometry.drawChanges()
 
 
 def centerSelection():
     """Center the selection."""
-    FL = pf.List(selection.checkOrAsk())
+    FL = pf.List(pf.PF._geometry.checkOrAsk())
     if FL:
-        selection.changeValues([F.translate(-F.center()) for F in FL])
-        selection.drawChanges()
+        pf.PF._geometry.changeValues([F.translate(-F.center()) for F in FL])
+        pf.PF._geometry.drawChanges()
 
 
 def rotateSelection():
     """Rotate the selection."""
-    FL = pf.List(selection.checkOrAsk())
+    FL = pf.List(pf.PF._geometry.checkOrAsk())
     if FL:
         res = pg.askItems(caption='Rotation Parameters', items=[
             _C('', [
@@ -726,14 +725,14 @@ def rotateSelection():
             print(type(around))
             if all([x == 0.0 for x in around]):
                 around = None
-            selection.changeValues([
+            pf.PF._geometry.changeValues([
                 F.rotate(angle=angle, axis=axis, around=around) for F in FL])
-            selection.drawChanges()
+            pf.PF._geometry.drawChanges()
 
 
 def permuteAxes():
     """Permute the global axes."""
-    FL = pf.List(selection.checkOrAsk())
+    FL = pf.List(pf.PF._geometry.checkOrAsk())
     if FL:
         res = pg.askItems(caption='Axes Permutation Parameters', items=[
             _I('order', (0, 1, 2), itemtype='ivector',
@@ -741,13 +740,13 @@ def permuteAxes():
         ])
         if res:
             order = res['order']
-            selection.changeValues([F.permuteAxes(order) for F in FL])
-            selection.drawChanges()
+            pf.PF._geometry.changeValues([F.permuteAxes(order) for F in FL])
+            pf.PF._geometry.drawChanges()
 
 
 def clipSelection():
     """Clip the selection."""
-    FL = pf.List(selection.checkOrAsk())
+    FL = pf.List(pf.PF._geometry.checkOrAsk())
     if FL:
         res = pg.askItems(caption='Clip Parameters', items=[
             _I('relative', True, readonly=True),
@@ -764,14 +763,14 @@ def clipSelection():
             dx = xma-xmi
             xc1 = xmi + res['min'] * dx
             xc2 = xmi + res['max'] * dx
-            selection.changeValues([F.clip(F.test(
+            pf.PF._geometry.changeValues([F.clip(F.test(
                 nodes=res['nodes'], dir=axis, min=xc1, max=xc2)) for F in FL])
-            selection.drawChanges()
+            pf.PF._geometry.drawChanges()
 
 
 def cutSelection():
     """Cut the selection with a plane."""
-    FL = pf.List(selection.checkOrAsk())
+    FL = pf.List(pf.PF._geometry.checkOrAsk())
     if FL:
         FLok = [F for F in FL if F.nplex() in [2, 3]]
         if len(FLok) < len(FL):
@@ -805,16 +804,18 @@ def cutSelection():
             pg.draw(G[0])
             G_pos = [g[0] for g in G]
             G_neg = [g[1] for g in G]
-            pf.PF.update(dict([('%s/pos' % n, g) for n, g in zip(selection, G_pos)]))
-            pf.PF.update(dict([('%s/neg' % n, g) for n, g in zip(selection, G_neg)]))
-            selection.set(['%s/pos' % n for n in selection] +
-                          ['%s/neg' % n for n in selection])
-            selection.draw()
+            pf.PF.update(dict([('%s/pos' % n, g) for n, g in
+                               zip(pf.PF._geometry, G_pos)]))
+            pf.PF.update(dict([('%s/neg' % n, g) for n, g in
+                               zip(pf.PF._geometry, G_neg)]))
+            pf.PF._geometry.set(['%s/pos' % n for n in pf.PF._geometry] +
+                                 ['%s/neg' % n for n in pf.PF._geometry])
+            pf.PF._geometry.draw()
         else:
-            selection.changeValues([
+            pf.PF._geometry.changeValues([
                 F.cutWithPlane(P, N, side=side, atol=atol, newprops=p)
                 for F in FL])
-            selection.drawChanges()
+            pf.PF._geometry.drawChanges()
 
 
 #############################################
@@ -824,11 +825,11 @@ def cutSelection():
 
 def splitProp():
     """Split the selected object based on property values"""
-    F = selection.check(single=True)
+    F = pf.PF._geometry.check(single=True)
     if not F:
         return
 
-    name = selection[0]
+    name = pf.PF._geometry[0]
     partition.splitProp(F, name)
 
 
@@ -840,8 +841,8 @@ def exportSelectDraw(name, obj):
     if name == '__auto__':
         name = next(pf.autoName(obj.__class__.__name__))
     pf.PF.update({name: obj})
-    selection.set([name])
-    selection.draw()
+    pf.PF._geometry.set([name])
+    pf.PF._geometry.draw()
 
 
 def convertFormex(F, totype):
@@ -1026,7 +1027,7 @@ def createSphere():
 def showPrincipal():
     """Show the principal axes."""
     from pyformex import coordsys
-    F = selection.check(single=True)
+    F = pf.PF._geometry.check(single=True)
     if not F:
         return
     # compute the axes
@@ -1055,13 +1056,14 @@ def rotatePrincipal():
     """Rotate the selection according to the last shown principal axes."""
     try:
         data = pf.PF['_principal_data']
-    except Exception:
+    except KeyError:
         data = showPrincipal()
-    FL = selection.check()
+    FL = pf.PF._geometry.check()
     if FL:
         ctr, rot = data[0].ctr, data[2]
-        selection.changeValues([F.trl(-ctr).rot(rot.transpose()).trl(ctr) for F in FL])
-        selection.drawChanges()
+        pf.PF._geometry.changeValues(
+            [F.trl(-ctr).rot(rot.transpose()).trl(ctr) for F in FL])
+        pf.PF._geometry.drawChanges()
 
 
 def transformPrincipal():
@@ -1071,13 +1073,13 @@ def transformPrincipal():
     """
     try:
         data = pf.PF['_principal_data']
-    except Exception:
+    except KeyError:
         data = showPrincipal()
-    FL = selection.check()
+    FL = pf.PF._geometry.check()
     if FL:
         ctr, rot = data[0].ctr, data[2]
-        selection.changeValues([F.trl(-ctr).rot(rot.transpose()) for F in FL])
-        selection.drawChanges()
+        pf.PF._geometry.changeValues([F.trl(-ctr).rot(rot.transpose()) for F in FL])
+        pf.PF._geometry.drawChanges()
 
 # TODO: generalize for Formex + Mesh (Curve?)
 ################### Perform operations on Formex #######################
@@ -1085,7 +1087,7 @@ def transformPrincipal():
 
 def concatenateSelection():
     """Concatenate the selection."""
-    FL = selection.checkOrAsk(allowed=Formex)
+    FL = pf.PF._geometry.checkOrAsk(allowed=Formex)
     if not FL:
         return
 
@@ -1097,15 +1099,15 @@ def concatenateSelection():
         if res:
             name = res['name']
             pf.PF.update({name: Formex.concatenate(FL)})
-            selection.set(name)
-            selection.draw()
+            pf.PF._geometry.set(name)
+            pf.PF._geometry.draw()
     else:
         pf.warning('You can only concatenate Formices with the same plexitude!')
 
 # TODO: merge with above and call concatenate
 def merge():
     """Merge the selected surfaces."""
-    SL = selection.check(warn=False)
+    SL = pf.PF._geometry.check(warn=False)
     if len(SL) < 2:
         pf.warning("You should at least select two surfaces!")
         return
@@ -1113,17 +1115,17 @@ def merge():
     S = TriSurface.concatenate(SL)
     name = '--merged-surface--'
     pf.PF.update({name: S})
-    selection.set(name)
-    selection.draw()
+    pf.PF._geometry.set(name)
+    pf.PF._geometry.draw()
 
 
 def partitionSelection():
     """Partition the selection."""
-    F = selection.checkOrAsk(allowed=Formex, single=True)
+    F = pf.PF._geometry.checkOrAsk(allowed=Formex, single=True)
     if not F:
         return
 
-    name = selection[0]
+    name = pf.PF._geometry[0]
     print("Partitioning Formex '%s'" % name)
     cuts = partition.partition(F)
     print("Subsequent cutting planes: %s" % cuts)
@@ -1139,11 +1141,11 @@ def partitionSelection():
 
 def sectionizeSelection():
     """Sectionize the selection."""
-    F = selection.checkOrAsk(allowed=Formex, single=True)
+    F = pf.PF._geometry.checkOrAsk(allowed=Formex, single=True)
     if not F:
         return
 
-    name = selection[0]
+    name = pf.PF._geometry[0]
     print("Sectionizing Formex '%s'" % name)
     ns, th, segments = sectionize.createSegments(F)
     if not ns:
@@ -1176,7 +1178,7 @@ def sectionizeSelection():
         # if pg.ack('Fly through in smooth mode ?'):
         #     smooth()
         #     flytruCircles(ctr)
-    selection.draw()
+    pf.PF._geometry.draw()
 
 
 def fly():
@@ -1231,17 +1233,17 @@ def loadDxfMenu():
 
 
 def toggleNumbersOntop():
-    selection.editAnnotations(ontop='')
+    pf.PF._geometry.editAnnotations(ontop='')
 
 
 ########## The menu ##########
 
-selection.registerAnnotation(**_my_annotations)
+pf.PF._geometry.registerAnnotation(**_my_annotations)
 
 annotations_menu = [
-    (f, selection.toggleAnnotation,
-     dict(checkable=True, checked=selection.hasAnnotation(f), data=f))
-    for f in selection.registeredAnnotations()]
+    (f, pf.PF._geometry.toggleAnnotation,
+     dict(checkable=True, checked=pf.PF._geometry.hasAnnotation(f), data=f))
+    for f in pf.PF._geometry.registeredAnnotations()]
 
 menu_items = [
     ("Import", [
@@ -1292,7 +1294,7 @@ menu_items = [
         ('NurbsCurve', set_selection, {'data': 'nurbs'}),
     ]),
     ("Selection", [
-        ("List", print, {'data': selection.names}),
+        ("List", printNames),
         ('Print Type', printInfo, {'data': 'type'}),
         ('Print Data Size', printInfo, {'data': 'size'}),
         ('Print BBox', printInfo, {'data': 'bbox'}),
@@ -1300,10 +1302,10 @@ menu_items = [
         ('Print Area', printInfo, {'data': 'area'}),
         ('Print Volume', printInfo, {'data': 'volume'}),
         ('Print Stats', printInfo, {'data': 'stats'}),
-        ("Clear", selection.clear),
-        ("Forget", selection.forget),
+        ("Clear", pf.PF._geometry.clear),
+        ("Forget", pf.PF._geometry.forget),
     ]),
-    ("(Re)Draw", selection.draw),
+    ("(Re)Draw", pf.PF._geometry.draw),
     ("---", None),
     ("Create Object", [
         ('Grid', createGrid),
@@ -1329,11 +1331,11 @@ menu_items = [
         ("Permute Axes", permuteAxes),
         ("Clip", clipSelection),
         ("Cut With Plane", cutSelection),
-        ("Undo Last Changes", selection.undoChanges),
+        ("Undo Last Changes", pf.PF._geometry.undoChanges),
     ]),
     ("Property Numbers", [
-        ("Set", selection.setProp),
-        ("Delete", selection.delProp),
+        ("Set", pf.PF._geometry.setProp),
+        ("Delete", pf.PF._geometry.delProp),
         ("Split", splitProp),
     ]),
     ("Set Attributes", setAttributes),

@@ -1436,6 +1436,31 @@ def drawable(objects):
     return [i for i in r if i is not None]
 
 
+def is_drawable(obj):
+    return drawn_as(obj) is not None
+
+
+def drawables(obj):
+    """Return a list of the drawables in object"""
+    # First try as a single drawable object
+    drawobj = drawn_as(obj)
+    if drawobj is None:
+        # Reduce to a list
+        if isinstance(obj, dict):
+            obj = list(obj.values())
+        elif isinstance(obj, tuple):
+            obj = list(obj)
+        if isinstance(obj, list):
+            drawobj = []
+            for o in obj:
+                d = drawables(o)
+                if isinstance(d, list):
+                    drawobj.extend(d)
+                elif d is not None:
+                    drawobj.append(d)
+    return drawobj
+
+
 # Accepted keyword parameters for draw
 # color='prop',colormap=None,alpha=None,
 # bkcolor=None,bkcolormap=None,bkalpha=None,
@@ -2896,7 +2921,8 @@ def loadCanvas(fn=None):
 
 def select(*args):
     """Select exported symbols in geometry_menu"""
-    pf.GUI.selection['geometry'].set(args)
+    from .menus import Geometry
+    Geometry.selection.set(args)
 
 
 # Cleanup

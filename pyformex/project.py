@@ -1,0 +1,546 @@
+#
+##
+##  SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
+##  SPDX-License-Identifier: GPL-3.0-or-later
+##
+##  This file is part of pyFormex 3.5  (Thu Feb  8 19:11:13 CET 2024)
+##  pyFormex is a tool for generating, manipulating and transforming 3D
+##  geometrical models by sequences of mathematical operations.
+##  Home page: https://pyformex.org
+##  Project page: https://savannah.nongnu.org/projects/pyformex/
+##  Development: https://gitlab.com/bverheg/pyformex
+##  Distributed under the GNU General Public License version 3 or later.
+##
+##  This program is free software: you can redistribute it and/or modify
+##  it under the terms of the GNU General Public License as published by
+##  the Free Software Foundation, either version 3 of the License, or
+##  (at your option) any later version.
+##
+##  This program is distributed in the hope that it will be useful,
+##  but WITHOUT ANY WARRANTY; without even the implied warranty of
+##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+##  GNU General Public License for more details.
+##
+##  You should have received a copy of the GNU General Public License
+##  along with this program.  If not, see http://www.gnu.org/licenses/.
+##
+"""project.py
+
+Functions for managing a project in pyFormex.
+"""
+import re
+import pyformex as pf
+from . import utils
+from .path import Path
+from .track import TrackedDict
+from .pzffile import PzfFile
+from .pyffile import PyfFile
+from .geometry import Geometry
+
+__all__ = ['Project']
+
+
+def create_filter(clas=None, like=None, filtr=None):
+    if clas:
+        if like:
+            if filtr:
+                return lambda k, v: (isinstance(v, clas)
+                                     and re.fullmatch(like, k)
+                                     and filtr(k, v))
+            else:
+                return lambda k, v: isinstance(v, clas) and re.fullmatch(like, k)
+        else:
+            if filtr:
+                return lambda k, v: isinstance(v, clas) and filtr(k, v)
+            else:
+                return lambda k, v: isinstance(v, clas)
+    else:
+        if like:
+            if filtr:
+                return lambda k, v: re.fullmatch(like, k) and filtr(k, v)
+            else:
+                return lambda k, v: re.fullmatch(like, k)
+        else:
+            if filtr:
+                return filtr
+            else:
+                return lambda k, v: True
+
+
+class Project(TrackedDict):
+    """Project: a collection of pyFormex data with persistent storage.
+
+    A pyFormex Project is a Python dict that can contain named data
+    of any kind, and can be saved to a file to create persistence over
+    different pyFormex sessions. The dict is a :class:`TrackedDict` so it
+    does know if anything has changed to its contents since the last save.
+
+    The :class:`Project` class is used by pyFormex for the ``pyformex.PF``
+    where global variables from pyFormex scripts can be saved and made
+    accessible to the GUI.
+    While projects are mostly handled through the pyFormex GUI, notably the
+    *File/Project* menu, the user may also create and handle his own Project
+    objects from a script.
+
+    Initially Projects were stored in a dedicated format (PYF), but
+    nowadays they can be saved in the newer PZF format as well.
+
+    Because of the way pyFormex Projects are written to file,
+    there may be problems when trying to read a project file that was
+    created with another pyFormex version. Problems may occur if the
+    project contains data of a class whose implementation has changed,
+    or whose definition has been relocated. Our policy is to provide
+    backward compatibility: newer versions of pyFormex will normally
+    read the older project formats. Saving is always done in the
+    newest format, and these can generally not be read back by older
+    program versions (unless you are prepared to do some hacking).
+
+    .. warning:: Compatibility issues.
+
+       Occasionally you may run into problems when reading back an
+       old project file, especially when it was created by an unreleased
+       (development) version of pyFormex. Because pyFormex is evolving fast,
+       we can not test the full compatibility with every revision
+       You can file a support request on the pyFormex `support tracker`_.
+       and we will try to add the required conversion code to
+       pyFormex.
+
+       The project files are mainly intended as a means to easily save lots
+       of data of any kind and to restore them in the same session or a later
+       session, to pass them to another user (with the same or later pyFormex
+       version), to store them over a medium time period. Occasionally opening
+       and saving back your project files with newer pyFormex versions may help
+       to avoid read-back problems over longer time.
+
+       For a problemless long time storage of Geometry type objects you may
+       consider to write them to a pyFormex Geometry file (.pgf) instead, since
+       this uses a stable ascii based format. It can however (currently) only
+       store obects of class Geometry or one of its subclasses.
+
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The name of the file where the Project data will be saved.
+        If the file exists (and `access` is not `w`), it should be a previously
+        saved Project and an attempt will be made to load the data from this
+        file into the Project. If this fails, an error is raised.
+
+        If the file exists and `access` is `w`, it will be overwritten,
+        destroying any previous contents.
+
+        If no filename is specified, a temporary file will be created when
+        the Project is saved for the first time. The file with not be
+        automatically deleted. The generated name can be retrieved from the
+        filename attribute.
+
+    access: str, optional
+        The access mode of the project file: 'wr' (default), 'rw', 'w' or 'r'.
+        If the string contains an 'r' the data from an existing file will be
+        read into the Project. If the string starts with an 'r', the file should
+        exist. If the string contains a 'w', the data can be written back to
+        the file. The 'r' access mode is a read-only mode.
+
+        ======  ===============  ============  ===================
+        access  File must exist  File is read  File can be written
+        ======  ===============  ============  ===================
+          r           yes             yes             no
+          rw          yes             yes             yes
+          wr          no         if it exists         yes
+          w           no              no              yes
+        ======  ===============  ============  ===================
+
+    convert: bool, optional
+        If True (default), and the file is opened for reading, an
+        attempt is made to open old projects in a compatibility mode, doing the
+        necessary conversions to new data formats. If convert is set to False,
+        only the latest format can be read and older formats will generate
+        an error.
+
+    signature: str, optional
+        A text that will be written in the header record of the
+        file. This can e.g. be used to record format version info.
+
+    compression: int (0-9)
+        The compression level. For large data sets, compression leads
+        to much smaller files. 0 is no compression, 9 is maximal compression.
+        The default is 4.
+
+    binary: bool
+        If False and no compression is used, storage is done
+        in an ASCII format, allowing to edit the file. Otherwise, storage
+        uses a binary format. Using binary=False is deprecated.
+
+    data: dict, optional
+        A dict-like object to initialize the Project contents. These data
+        may override values read from the file.
+
+    protocol: int,optional
+        The protocol to be used in pickling the data to file. If not specified,
+        the highest protocol supported by the pickle module is used.
+
+    Examples
+    --------
+    >>> d = dict(a=1,b=2,c=3,d=[1,2,3],e={'f':4,'g':5})
+    >>> P = Project()
+    >>> P.update(d)
+    >>> print(P)
+    {'a': 1, 'b': 2, 'c': 3, 'd': [1, 2, 3], 'e': {'f': 4, 'g': 5}}
+    >>> from .filetools import TempFile
+    >>> with TempFile(suffix='.pzf') as tmp:
+    ...     P.save(filename=tmp.path)
+    ...     Q = P
+    ...     P.clear()
+    ...     print(P)
+    ...     P.load(tmp.path)
+    ...     P == Q
+    {}
+    Path('...pzf')
+    True
+    """
+    _filetypes = ('pzf', 'pyf', 'pyf.gz')
+
+    _filters = {
+        'all': lambda k, v: True,
+        'hidden': lambda k, v: k.startswith('_'),
+        'public': lambda k, v: not k.startswith('_'),
+        'drawable': lambda k, v: pf.is_drawable(v),
+        'geometry': lambda k, v: isinstance(v, Geometry),
+        }
+
+    def __init__(self, filename=None, data={}):
+        """Create a new project."""
+        if filename:
+            filename = Path(filename)
+            if filename.filetype() not in Project._filetypes:
+                raise ValueError(
+                    "Project filetype should be one of "
+                    f"{Project._filetypes}")
+        self.filename = filename
+        super().__init__()
+        if filename:
+            self.filename = self.load(filename)
+        if data:
+            self.update(data)
+        self.hits = 0
+        self._filtered = {}
+        self._filters = Project._filters.copy()  # Need a copy!
+        self.selector = 'public'
+        self.createDatabases()
+
+
+    def load(self, filename=None, **kargs):
+        """Load a project from file.
+
+        The objects loaded from the file update the current project.
+
+        Parameters
+        ----------
+        filename: :term:`path_like`
+            The name of a file to load (.pzf, .pyf, .pyf.gz). If not provided,
+            use the filename set in the Project. An exception is raised if
+            neither is specified.
+        kargs:
+            Keyword parameters to be passed to the :func:`PzfFile.load` or
+            :func:`PyfFile.load` function.
+
+        Returns
+        -------
+        Path
+            On success, the Path of the loaded file.
+        """
+        if filename:
+            filename = Path(filename)
+        else:
+            filename = self.filename
+        if not filename:
+            raise ValueError("Need a filename to load")
+        if filename.ftype in ('pyf', 'pyf.gz'):
+            self.update(PyfFile(filename).load(**kargs))
+        elif filename.ftype in ('pzf', ):
+            self.update(PzfFile(filename).load(**kargs))
+        else:
+            raise ValueError(
+                f"Project filename should be one of {Project._filetypes}")
+        return filename
+
+
+    def save(self, filename=None, **kargs):
+        """Save the project to file.
+
+        Parameters
+        ----------
+        filename: :term:`path_like`
+            The name of the file to save to (.pzf, .pyf, .pyf.gz).
+            If not provided, the filename set in the Project is used.
+            An exception is raised if neither is specified.
+        kargs:
+            Keyword parameters to be passed to the :func:`PzfFile.save` or
+            :func:`PyfFile.save` function.
+        """
+        if filename:
+            filename = Path(filename)
+        else:
+            filename = self.filename
+        if not filename:
+            raise ValueError("Need a filename to save")
+        if filename.ftype in ('pzf', ):
+            PzfFile(filename).save(**self, **kargs)
+        elif filename.ftype in ('pyf', 'pyf.gz'):
+            PyfFile(filename).save(self, **kargs)
+        else:
+            raise ValueError(
+                f"Project filename should be one of {Project._filetypes}")
+        self.hits = 0
+
+
+    def close(self, clear=True):
+        """Detach the project from the project file
+
+        Parameters
+        ----------
+        clear: bool
+            If True (default) clears the filename attribute and the
+            contents of the project dict. If False, the life contents
+            is kept in memory.
+        """
+        self.filename = None
+        if clear:
+            self.clear()
+
+
+    def addfilter(self, name, clas=None, like=None, filtr=None):
+        """Add a persistent filter"""
+        self._filters[name] = create_filter(clas=None, like=None, filtr=None)
+
+
+    def available_filters(self):
+        """List the available filters"""
+        return list(self._filters.keys())
+
+
+    def filtered_items(self, filtr):
+        """Filter items"""
+        return (item for item in self.items() if filtr(*item))
+
+
+    def filtered(self, name):
+        """Persistent project contents filter"""
+        if self.hits or name not in self._filtered:
+            self._filtered[name] = dict(self.filtered_items(self._filters[name]))
+        return self._filtered[name]
+
+
+    def setfilter(self, name):
+        if name is None:
+            name = 'all'
+        if name not in self._filters:
+            raise ValueError(f"No such Project filter: {name}")
+        self.selector = name
+
+
+    def selected(self, name=None):
+        """Returned filtered dict"""
+        if name:
+            self.setfilter(name)
+        return self.filtered(self.selector)
+
+
+    def names(self, name=None):
+        return list(self.selected(name).keys())
+
+
+    def types(self, name=None):
+        return [type(o) for o in self.selected(name).values()]
+
+
+    def nametypes(self, name=None):
+        return [f"{k}  ({v.__class__.__name__})"
+                for k, v in self.selected(name).items()]
+
+
+    @staticmethod
+    def add_type(name, obj):
+        return f"{name}  ({obj.__class__.__name__})"
+
+    @staticmethod
+    def strip_type(name_type):
+        return name_type.split()[0]
+
+
+    @property
+    def _drawable(self):
+        return self.filtered('drawable')
+
+
+    def contents(self, *, clas=None, like=None, filtr=None, sort=False):
+        """Return a name list of objects that match the given criteria.
+
+        Parameters
+        ----------
+        clas: class | list of classes
+            If provided, only instances of these class(es) will be returned.
+        like: str
+            A Python regular expression, see :mod:`re`. If provided, only
+            object names fully matching this RE will be returned.
+        filtr: func
+            A function taking an object name as parameter and returning True
+            or False. If specified, only object names returning True will be
+            returned.
+        sort: bool
+            If True, the returned list will be sorted.
+
+        Returns
+        -------
+        dict_keys | generator
+            The keys matching the criteria.
+
+        Warning
+        -------
+        Changed in version 4.0:
+
+        Examples
+        --------
+        >>> from pyformex.core import Mesh, TriSurface
+        >>> M = Mesh()
+        >>> M1 = Mesh(eltype='tri3')
+        >>> S = M1.toSurface()
+        >>> F = S.toFormex()
+        >>> P = Project(data={'Mint':2, 'M':M, 'S':S, 'F':F, 'M1':M1})
+        >>> P.contents()
+        ['Mint', 'M', 'S', 'F', 'M1']
+        >>> P.contents(clas=Mesh)
+        ['M', 'S', 'M1']
+        >>> P.contents(clas=Mesh, filtr=lambda k, v: hasattr(v, 'inside'))
+        ['S']
+        >>> P.contents(like='M.*', sort=True)   # match anything starting with M
+        ['M', 'M1', 'Mint']
+        """
+        if filtr is not None:
+            # Test if we have a new type of filter (2 params):
+            from inspect import signature
+            if len(signature(filtr).parameters) == 1:
+                oldfiltr = filtr
+                filtr = lambda k, v: oldfiltr(k)
+        customfilter = create_filter(clas=clas, like=like, filtr=filtr)
+        names = [k for k, v in self.filtered_items(customfilter)]
+        if sort:
+            names.sort()
+        return names
+
+
+    def rename(self, oldname, newname):
+        """Rename an object.
+
+        Parameters
+        ----------
+        oldname: str
+            The old name of the object. A KeyError is raised if it is not in
+            the Project.
+        newname: str
+            The new name for the object self[newname]. A ValueError is raised
+            if the name already exists.
+
+        Examples
+        --------
+        >>> P = Project(data={'a':0, 'b':1})
+        >>> P.rename('b', 'c')
+        >>> P
+        {'a': 0, 'c': 1}
+        >>> P.rename('b', 'd')
+        Traceback (most recent call last):
+        ...
+        KeyError: 'b'
+        >>> P.rename('c', 'a')
+        Traceback (most recent call last):
+        ...
+        ValueError: The name 'a' already exists in the Project
+        """
+        if newname in self:
+            raise ValueError(
+                f"The name '{newname}' already exists in the Project")
+        self[newname] = self[oldname]
+        del self[oldname]
+
+
+    def forget(self, *names):
+        """Silently remove named objects from the Project.
+
+        Parameters
+        ----------
+        *names: str
+            One or more object names to be removed from the project.
+            Removal is silent: non-existing names are silently skipped.
+
+        Examples
+        --------
+        >>> P = Project(data={'a':0, 'b':1})
+        >>> P.forget('b', 'c')
+        >>> P
+        {'a': 0}
+        """
+        for name in set(self) & set(names):
+            print(f"PROJECT DELETE {name}")
+            del self[name]
+        print(f"REMAINING {list(self)}")
+
+
+    def keep(self, *names):
+        """Forget everything except the specified names.
+
+        Parameters
+        ----------
+        *names: str
+            One or more object names of object to be kept in the project.
+            Removal is silent: non-existing names are silently skipped.
+
+        Examples
+        --------
+        >>> P = Project(data={'a':0, 'b':1})
+        >>> P.keep('a', 'd')
+        >>> P
+        {'a': 0}
+        """
+        for name in set(self) - set(names):
+            del self[name]
+
+
+    def update2(self, names, values):
+        """Update the Project from a list of names and a list of values
+
+        Parameters
+        ----------
+        names: list of str
+            A list of names to use as keys.
+        values: list of objects
+            A list of objects to store in the project under the provided
+            **names**.
+
+        Notes
+        -----
+        This is syntactical sugar for ``self.update(zip(names, values))``.
+        If the lists have different lengths, the shorter one is used.
+
+        Examples
+        --------
+        >>> P = Project(data={'a':0})
+        >>> P.update2(('b', 'c'), (1, 2))
+        >>> P
+        {'a': 0, 'b': 1, 'c': 2}
+        """
+        self.update(zip(names, values))
+
+    # @property
+    # @memoize
+    # def selectgeom(self):
+    #     """A selector of Geometry objects from the project"""
+    #     return objects.DrawableObjects(clas=Geometry)
+
+
+    def createDatabases(self):
+        """Create collections with selected objects from the project."""
+        from pyformex.plugins import objects
+        from pyformex.geometry import Geometry
+        self._objects = objects.Objects()
+        self._geometry = objects.DrawableObjects(clas=Geometry)
+
+# End

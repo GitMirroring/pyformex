@@ -64,8 +64,7 @@ _messages = {
     'warn_radio_enabler': "A 'radio' type input item can currently not be used as an enabler for other input fields.",
     'warn_regular_grid': "The function simple.regularGrid has changed!. The points are now ordered first along the 0-axis, then along the 1-axis, etc... This is to be consistent with other grid numbering schemes in pyFormex. The old numbering scheme (first along the highest axis) can be obtained by passing the 'swapaxes=True' argument to the function.",
     'warn_viewport_linking': "Linking viewports is an experimental feature and is not fully functional yet.",
-    'warn_widget_itemtype': "itemtype='list' is deprecated and has been replaced with itemtype='select'. The old itemtype='select' widget is now obtained with itemtype='combo'",
-    }
+}
 
 
 def getMessage(msg):

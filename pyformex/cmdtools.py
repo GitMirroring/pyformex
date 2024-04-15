@@ -273,14 +273,12 @@ def doctest_module(module):
                 mod, optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
 
 
-
-
 def remove_pyFormex(pyformexdir, executable):
     """Remove the pyFormex installation.
 
     This will remove a pyFormex installation that was done using
     the 'python setup.py install' command from a source distribution
-    in 'tar'gz' format.
+    in 'tar.gz' format.
     The procedure is interactive and will ask for confirmation.
 
     Parameters

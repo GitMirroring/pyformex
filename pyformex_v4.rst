@@ -7,13 +7,12 @@ pyFormex version 4 will have some important design changes:
 - All the basic and important non-GUI definitions will be imported in the
   pyformex namespace. That namespace will be cleaned from any locally
   needed definitions.
-- All the basic and important non-GUI objects will be imported in the
-  pyformex.gui namespace, which will also be cleaned from unneeded stuff.
-- All the pyformex subpackages/modules will be imported in pyformex or
-  pyformex.gui.
+- All the basic and important GUI definitions will also be imported in the
+  pyformex namespace (if the GUI is loaded).
+- All the important pyformex subpackages/modules will be imported in pyformex.
 
 The aim is to have a cleaner user environment in the style of NumPy. Then
-the user can do just::
+the user can do::
 
   import pyformex as pf
 
@@ -46,7 +45,7 @@ around:
   like rectangleWithHole, require the full form ``pf.mesh.rectangleWithHole``,
   but are still accessible without importing anything.
 - The core module defines what is imported in ``pf``, and the gui.guicore module
-  defines what is imported in ``pf.gui``.
+  defines what is additionally imported in ``pf`` when the GUI is loaded.
 - Define a stable public API. This is to ensure stability of the pyFormex
   platform for the long term. Changes to the public API will then be limited,
   announced and gradual, with clear upgrade paths. To make clear what is public
@@ -55,6 +54,21 @@ around:
 
   - names that do not contain an underscore,
   - names that are in the __all__ attribute of a module
+
+Other changes
+-------------
+Project
+.......
+- decoupled the concept Project from a saved project file. Allows for an
+  increased use and importance of the Project class
+- preferential Project save format is now .pzf, though .pyf will continue
+  to be supported. (Actually, objects that have no own .pzf format are saved
+  in .pyf format inside the .pzf container.
+- a Project manager has been added to interactively manage and view the
+  contents of a project. There is a lot of room for additional functionality.
+- since saving Geometry is also preferentially done in .pzf format, the
+  Project manager can directly be used to manage Geometry as well
+
 
 Progress
 --------
@@ -68,17 +82,19 @@ Upgrade path
 ------------
 Migation from pyFormex 3.5 to pyFormex 4 will be made as easy as possible.
 Changes to the functionality are limited. And a high level of backward
-compatibility can be obtained by importing everything from ``pf`` and
-``pf.gui``. We may consider a mock pyformex.gui.draw module to achieve just
-that. So the user would have the choice (if and) when he removed the legacy
+compatibility can be obtained by importing everything from ``pf``.
+We may consider a mock pyformex.gui.draw module to achieve just that.
+So the user would have the choice if and when he removes the legacy
 ``pyformex.gui.draw`` module from his code.
 
 How can users help
 ------------------
 The changes have such a profound influence on all of the code, that it is
 better to leave the task to a single person. But where all users can help
-is in defining or suggesting which definitions should become core or guicore,
-and which definitions should become public API
+is in
 
+- make suggestions for defining or suggesting which definitions should become core or guicore,
+and which definitions should become public API.
+-
 
 .. End

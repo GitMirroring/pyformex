@@ -41,7 +41,7 @@ mathematical formulas.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import _I
+from pyformex.gui.guicore import _I
 from pyformex.elements import Quad4
 _name = pf.Path(__file__).stem
 

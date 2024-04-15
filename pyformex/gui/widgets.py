@@ -773,21 +773,16 @@ class InputSelect(InputItem):
         """Initialize the input item."""
         if not isinstance(choices, (list, tuple)):
             raise ValueError("Choices should be a list or tuple")
-        # if len(choices) == 0:
-        #     raise ValueError("List of choices should not empty.")
-        self._choices_ = [str(s) for s in choices]
-        self.input = ListWidget(maxh=maxh)
-
         if fast_sel:
             but = [('Select All', self.setAll), ('Deselect All', self.setNone)]
             if 'buttons' in kargs and kargs['buttons']:
                 kargs['buttons'].extend(but)
             else:
                 kargs['buttons'] = but
+        self.input = ListWidget(maxh=maxh)
         super().__init__(name, **kargs)
-        self.input.addItems(self._choices_)
-        if sort:
-            self.input.sortItems()
+        self._sort_ = bool(sort)
+        self.setChoices(choices)
 
         mode = 'extended'
         self._check_ = check
@@ -807,7 +802,7 @@ class InputSelect(InputItem):
             self.layout().removeWidget(self.input)
             self.scroll = QtWidgets.QScrollArea()
             if maxh > 0:
-                self.scroll.setSizePolicy(QtWidgets.QSizePolicy.Maximum,
+                self.scroll.setSizePolicy(QtWidgets.QSizePolicy.Expanding,
                                           QtWidgets.QSizePolicy.Expanding)
             else:
                 self.scroll.setSizePolicy(QtWidgets.QSizePolicy.Maximum,
@@ -845,6 +840,10 @@ class InputSelect(InputItem):
 
     def value(self):
         """Return the widget's value."""
+        if pf.debugon(pf.DEBUG.WIDGET):
+            print(f"{self._choices_=}")
+        if not self._choices_:
+            return ''
         if self._check_:
             f = self.getChecked
         else:
@@ -853,6 +852,10 @@ class InputSelect(InputItem):
 
     def setValue(self, val):
         """Change the widget's value."""
+        if pf.debugon(pf.DEBUG.WIDGET):
+            print(f"{self._choices_=}")
+        if not self._choices_:
+            return
         if self._check_:
             f = self.setChecked
         else:
@@ -867,6 +870,15 @@ class InputSelect(InputItem):
     def setNone(self):
         """Mark all items as not selected/checked."""
         self.setValue([])
+
+    #TODO: keep the selection (where possible) when choices change
+    def setChoices(self, choices):
+        """Set the list of choices"""
+        self._choices_ = [str(s) for s in choices]
+        if self._sort_:
+              self._choices_.sort()
+        self.input.clear()
+        self.input.addItems(self._choices_)
 
 
 class InputCombo(InputItem):
@@ -1090,7 +1102,8 @@ class InputPush(InputItem):
                  iconsonly=False, direction='h', count=0,
                  small=False, **kargs):
         """Initialize the input item."""
-        value, choices = Dialog.sanitize_value_choices(value, choices)
+        # Already Done?
+        # value, choices = Dialog.sanitize_value_choices(value, choices)
         self.input = QtWidgets.QWidget()
         # The vertical layouts do not seem to work in a simple QWidget
         # self.input = QtWidgets.QGroupBox()
@@ -2580,6 +2593,8 @@ class Dialog(QtWidgets.QDialog):
         **item:
             Keyword arguments for the initialization of the InputItem.
         """
+        # TODO: this should probably become _I function ?
+        #       until 'Create the InputItem'
         item['name'] = prefix + item.get('name', next(self.autoname))
         if 'value' not in item:
             item['value'] = None
@@ -2593,14 +2608,20 @@ class Dialog(QtWidgets.QDialog):
                 except KeyError:
                     pass
 
+        itemtype = item.get('itemtype', None)
+
         if 'choices' in item:
-            item['value'], item['choices'] = Dialog.sanitize_value_choices(
-                item['value'], item['choices'])
+            if itemtype == 'select' and not item['choices'] and item.get('empty_ok', False):
+                # Allow empty select widgets if empty_ok was specified
+                item['value'] = '' if item.get('single', False) else []
+                print(item)
+                pass
+            else:
+                item['value'], item['choices'] = Dialog.sanitize_value_choices(
+                    item['value'], item['choices'])
 
-        if 'itemtype' not in item or item['itemtype'] is None:
-            item['itemtype'] = defaultItemType(item)
-
-        itemtype = item['itemtype']
+        if itemtype is None:
+            itemtype = item['itemtype'] = defaultItemType(item)
 
         if isinstance(itemtype, str):
             if itemtype.endswith('radio') or itemtype.endswith('push'):
@@ -2622,11 +2643,10 @@ class Dialog(QtWidgets.QDialog):
 
         item['parent'] = self
 
+        # TODO: contents until here should become the _I function?
+
         # Create the InputItem
         itemtype = item['itemtype']  # Make sure we have the final value
-        if itemtype == 'list':
-            utils.warn('warn_widget_itemtype')
-            itemtype = 'select'
         i = InputItems[itemtype] if itemtype in InputItems else InputString
         field = i(**item)
         self.fields.append(field)
@@ -3174,9 +3194,9 @@ class ListWidget(QtWidgets.QListWidget):
                                QtWidgets.QSizePolicy.Expanding)
             if self.maxh > 0:
                 h = min(h, self.maxh)
-            w, hs = objSize(QtWidgets.QListWidget.sizeHint(self))
+            ws, hs = objSize(QtWidgets.QListWidget.sizeHint(self))
             if pf.debugon(pf.DEBUG.WIDGET):
-                print(f"QListWidget hints size {w=}, {hs=}")
+                print(f"QListWidget hints size {ws=}, {hs=}")
 
         if self.maxh < 0:
             self.setFixedSize(w, h)

@@ -34,7 +34,6 @@ import importlib
 
 import pyformex as pf
 from pyformex import Path
-# from pyformex import utils
 
 from pyformex.track import TrackedDict
 
@@ -235,23 +234,16 @@ class PyfFile:
     Examples
     --------
     >>> d = dict(a=1,b=2,c=3,d=[1,2,3],e={'f':4,'g':5})
-    >>> P = Project()
-    >>> P.update(d)
-    >>> print(P)
-    Project name: None
-      access: wr, mode: b, gzip: 5
-      signature: pyFormex ...
-      contents: ['a', 'b', 'c', 'd', 'e']
-    >>> print(repr(P))
+    >>> print(d)
     {'a': 1, 'b': 2, 'c': 3, 'd': [1, 2, 3], 'e': ...}
     >>> from .filetools import TempFile
     >>> with TempFile() as tmp:
-    ...     P.save(filename=tmp.path, quiet=True)
-    ...     P.clear()
-    ...     print(repr(P))
-    ...     P.load(quiet=True)
+    ...     PyfFile(tmp.path).save(d, quiet=True)
+    ...     d.clear()
+    ...     print(d)
+    ...     d.update(PyfFile(tmp.path).load(quiet=True))
     {}
-    >>> print(repr(P))
+    >>> print(d)
     {'a': 1, 'b': 2, 'c': 3, 'd': [1, 2, 3], 'e': ...}
     """
 

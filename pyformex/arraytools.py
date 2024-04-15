@@ -85,9 +85,11 @@ class InvalidKind(ValueError):
 # Functions for checking types, values and array dimensions
 ###########################################################
 
-
-where_1d = np.flatnonzero
 where_nd = np.nonzero
+
+
+def where_1d(condition):
+    return np.nonzero(condition)[0]
 
 
 def isInt(obj):

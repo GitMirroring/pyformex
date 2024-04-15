@@ -728,7 +728,7 @@ class PzfFile:
                 else:
                     od[attr] = val
         if pf.verbosity(2):
-            print(f"Object attributes read from {self.filename}")
+            print(f"Objects and attributes read from {self.filename.name}:")
             for name in d:
                 print(f"{name}: {sorted(d[name].keys())}")
         return d

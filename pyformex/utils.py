@@ -119,7 +119,7 @@ def memoize(func):
     memory instead of recomputing it.
 
     Notes
-    ----_
+    -----
     If the decorated function has no arguments other than self, this
     decorator can be stacked with @property to create a cached property.
 

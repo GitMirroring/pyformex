@@ -284,10 +284,8 @@ class Gui(QtWidgets.QMainWindow):
         self.enableToolbars(False)
 
         ###############  TOP menus  ################
-        pf.PF.createDatabases()  # databases needed in some menus
-        print(pf.cfg['gui/menus'])
+        # pf.PF.createDatabases()  # databases needed in some menus
         menus.loadConfiguredPlugins(pf.cfg['gui/menus'], self.menu)
-        #print(self.menu.items())
 
         ###############  CAMERA menu and toolbar #############
         if self.camerabar:
@@ -298,19 +296,17 @@ class Gui(QtWidgets.QMainWindow):
 
         ###############  RENDERMODE menu and toolbar #############
         pmenu = self.menu['viewport']
-        print("VIEWPORT MENU", pmenu)
+        mmenu = QtWidgets.QMenu('Render Mode')
+        modes = ['wireframe', 'smooth', 'smoothwire', 'flat', 'flatwire']
+        self.modebtns = menu.ActionList(
+            modes, guifunc.renderMode, menu=mmenu, toolbar=self.modebar)
+        pmenu.insertMenu(pmenu['background color'], mmenu)
 
-        # mmenu = QtWidgets.QMenu('Render Mode')
-        # modes = ['wireframe', 'smooth', 'smoothwire', 'flat', 'flatwire']
-        # self.modebtns = menu.ActionList(
-        #     modes, guifunc.renderMode, menu=mmenu, toolbar=self.modebar)
-        # pmenu.insertMenu(pmenu['background color'], mmenu)
-
-        # mmenu = QtWidgets.QMenu('Wire Mode')
-        # modes = ['none', 'all', 'border', 'feature']
-        # self.wmodebtns = menu.ActionList(
-        #     modes, guifunc.wireMode, menu=mmenu, toolbar=None)
-        # pmenu.insertMenu(pmenu['background color'], mmenu)
+        mmenu = QtWidgets.QMenu('Wire Mode')
+        modes = ['none', 'all', 'border', 'feature']
+        self.wmodebtns = menu.ActionList(
+            modes, guifunc.wireMode, menu=mmenu, toolbar=None)
+        pmenu.insertMenu(pmenu['background color'], mmenu)
 
         # Add the toggle type buttons
         if self.modebar and pf.cfg['gui/wirebutton']:
@@ -659,12 +655,11 @@ class Gui(QtWidgets.QMainWindow):
         if project:
             project = Path(project)
         self.curproj.setText(project.name if project else 'None')
-        if savecfg and project:
+        if savecfg:
             Settings.updateSettings({
-                'curproj': project,
-                'workdir': project.parent,
-        }, save=True)
-
+                'curproj': project if project else '',
+                'workdir': project.parent if project else Path('.')
+            }, save=True)
 
     def setcurfile(self, appname):
         """Set the current application or script.
@@ -1046,7 +1041,7 @@ def exitDialog():
 
     Returns True if the shutdown can proceed
     """
-    from .guicore import askItems, _I
+    from .guicore import ask
     confirm = pf.cfg['gui/exitconfirm']
     if confirm == 'never':
         # Always shutdown without
@@ -1057,27 +1052,20 @@ def exitDialog():
         return True
 
     print(f"Project variable changes: {pf.PF.hits}")
-    print(f"pyFormex globals: {list(pf.PF.keys())}")
+    print(f"Project contents: {pf.PF.contents()}")
 
-    save_opts = ['To current project file', 'Under another name', 'Do not save']
-    res = askItems(caption='pyFormex exit dialog', items=[
-        _I('info', itemtype='label',
-           value="You have unsaved global variables. What shall I do?"),
-        _I('save', itemtype='vradio', choices=save_opts,
-           text='Save the current globals'),
-    ])
-
-    if not res:
-        # Cancel the exit
+    options = ["Save", "SaveAs", "Ignore", "Cancel"]
+    ans = ask("There are unsaved objects in your Project. What shall I do?",
+              options, caption="pyFormex Exit Dialog")
+    save = options.index(ans)
+    if ans == "Save":
+        return menus.Project.saveProject()
+    elif ans == "SaveAs":
+        return menus.Project.saveAsProject()
+    elif ans == "Ignore":
+        return True
+    elif ans == "Cancel":
         return False
-
-    save = save_opts.index(res['save'])
-    if save == 0:
-        menus.Project.saveProject()
-    elif save == 1:
-        menus.Project.saveAsProject()
-
-    return True
 
 
 def xwininfo(*, windowid=None, name=None):
@@ -1594,6 +1582,10 @@ You should seriously consider to bail out now!!!
     pf.app.processEvents()
 
     ##### GUI ready ########
+
+    # TODO: output should already be redirected!
+    # or else, buffered (right from the startup)
+
     if pf.options.runall:
         from pyformex.appsdir.RunAll import runAll
         runAll(count=pf.options.runall, shuffle=True)
@@ -1606,7 +1598,6 @@ You should seriously consider to bail out now!!!
         fn = Path(pf.cfg['curproj'])
         if fn.exists():
             Project.set_project(pf.Project(fn))
-            assert(Project.database is pf.PF)
     #
     if pf.debugon(pf.DEBUG.GUI):
         print("GUI Started")

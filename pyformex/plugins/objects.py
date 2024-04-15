@@ -80,6 +80,7 @@ class Objects:
     @property
     def object_type(self):
         """Return the type of objects in this selection."""
+        print(self.clas)
         return self.clas.__name__ if self.clas else 'Any'
 
 
