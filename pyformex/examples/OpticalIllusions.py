@@ -31,7 +31,6 @@
   :topics: illustration, geometry
   :techniques: dialog, draw, persistence, random
   :acknowledgements: Tomas Praet
-  :name: Optical_Illusions
 """
 import random
 import numpy as np

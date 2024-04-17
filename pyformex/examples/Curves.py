@@ -29,7 +29,6 @@
 Examples showing the use of the 'curve' plugin
 
 .. metadata
-  :name: Curves
   :level: normal
   :topics: geometry, curve
   :techniques: widgets, persistence, import, spline, frenet

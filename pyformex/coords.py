@@ -1467,6 +1467,33 @@ class Coords(np.ndarray):
         return np.asarray(T)
 
 
+    def testBbox(self, bb, dirs=(0, 1, 2),atol=0.):
+        """Test which points are inside a given bbox.
+
+        The test can be applied in 1, 2 or 3 viewing directions.
+        With 1, it is obviously identical to :meth:`test` with a global
+        axis direction.
+
+        Parameters
+        ----------
+        bb: Coords (2,3) or alike
+            The bounding box to test for.
+        dirs: tuple of ints (0,1,2)
+            The globl axis directions in which to check the bbox bounds.
+        nodes:
+            Same as in :meth:`formex.Formex.test` or :meth:`mesh.Mesh.test`.
+
+        Returns
+        -------
+        bool array
+            The array flags the elements that are inside the given
+            bounding box.
+        """
+        test = [self.test(dir=i, min=bb[0][i], max=bb[1][i], atol=atol)
+                for i in dirs]
+        return np.stack(test).all(axis=0)
+
+
 
     ########################################################################
 

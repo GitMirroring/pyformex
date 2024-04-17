@@ -172,7 +172,7 @@ def gtsset(surf1, surf2, op, filt='', ext='', curve=False, check=False,
         return res
 
 
-def gtsinside(surf, pts, dir, keep=False):
+def gtsinside(surf, pts, dir):
     """Test whether points are inside a closed surface.
 
     This tests whether a point is inside a closed surface
@@ -205,9 +205,7 @@ def gtsinside(surf, pts, dir, keep=False):
     # roll, because the external always shoots in x-direction
     S = surf.rollAxes(dir)
     P = pts.rollAxes(dir)
-    with pf.TempDir(keep=keep) as tmpdir:
-        if keep:
-            print(f"Using temp dir {tmpdir}")
+    with pf.TempDir() as tmpdir:
         tmp0 = tmpdir / 'surface.gts'
         tmp1 = tmpdir / 'points.dta'
         tmp2 = tmpdir / 'result.out'
@@ -308,6 +306,72 @@ def inside(surf, pts, atol='auto', multi=True, keep=False):
 
     ok = np.where(ins.sum(axis=0) > 1)[0]
     return pts.prop[ok]
+
+
+def gtsdelaunay(points, edges=None, *, options='-d -b', keep=None):
+    """Construct the constrained Delaunay triangulation of the input points
+
+    Calls the external program **pyformex-delaunay** installed from
+    pyformex/extra.
+
+    Parameters
+    ----------
+    points: Coords
+        The vertices of the triangles
+    edges: Elems('line2'), optional
+        The border edges. If not provided, a convex hull border is used.
+    options: str
+        Options to pass to the pyformex-delaunay command.
+        See **pyformex-delaunay -h** for all options.
+    keep: :term:`path-like`
+        The path of an existing directory where the temporary files should
+        be move to.
+
+    Returns
+    -------
+    TriSurface
+        An int array with the indices of the points that are inside the surface.
+    """
+    pf.External.require('gts-extra')
+    if keep:
+        keep = pf.Path(keep)
+        if not keep.is_dir():
+            raise ValueError("keep should be an existing directory")
+    with pf.TempDir() as tmpdir:
+        if keep:
+            print(f"Using temp dir {tmpdir}")
+        tmp0 = tmpdir / 'points.gts'
+        tmp1 = tmpdir / 'surface.gts'
+        tmp2 = tmp1.with_suffix('.err.')
+        # write in gts format
+        coords = pf.Coords(points)
+        if edges is None:
+            edges = []
+        edges = pf.Elems(edges, eltype='line2')
+        faces = pf.Elems([], eltype='tri3')
+        #print("gts_itf", coords, edges, faces)
+        pf.filewrite.writeGTS(tmp0, (coords, edges, faces))
+        # Execute gts command
+        cmd = f"pyformex-delaunay {options} < {tmp0} > {tmp1}"
+        from pyformex import process
+        P = process.run(cmd, shell=True)
+                        # stdin=open(tmp0, 'r'), stdout=open(tmp1, 'w'),
+                        # stderr=open(tmp2, 'w'))
+        #print(P.stdout)
+        #print(P.stderr)
+        if P.returncode:
+            print("An error occurred during execution of the command\n"
+                  f"{cmd}")
+            print(P)
+            S = None
+        else:
+            # Read the surface
+            S = pf.TriSurface.read(tmp1)
+        if keep:
+            print(f"Moving temp dir {tmpdir} to {keep}")
+            tmpdir.move(keep)
+        return S
+
 
 
 # End

@@ -35,7 +35,6 @@ Calculix.
   :level: advanced
   :topics: FEA
   :techniques: properties, export, extrude
-  :name: FePlast
 """
 import numpy as np
 import pyformex as pf

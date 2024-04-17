@@ -39,7 +39,6 @@ The turtle plugin allows the creation of line drawings through Turtle
 graphics.
 
 .. metadata
-  :name: Lima
   :level: normal
   :topics: illustration
   :techniques: dialog, lima

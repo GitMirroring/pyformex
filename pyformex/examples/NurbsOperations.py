@@ -37,7 +37,6 @@ Illustrates some special techniques on Nurbs Curves:
   :level: advanced
   :topics: Geometry, Curve
   :techniques: nurbs
-  :name: NurbsOperations
 """
 import numpy as np
 import pyformex as pf

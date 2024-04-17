@@ -33,7 +33,6 @@ Los Manantiales by Felix Candela.
   :level: normal
   :topics: geometry, surface, domes
   :techniques: dialog, color, boolean
-  :name: Manantiales
 """
 import numpy as np
 import pyformex as pf

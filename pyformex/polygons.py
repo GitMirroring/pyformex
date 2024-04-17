@@ -564,7 +564,7 @@ class Polygons(Geometry):
 
         Returns
         -------
-        normals: float array (self.size,3)
+        normals: float array (self.size, 3)
             The unit normals on the two edges ending at each vertex.
 
         Examples

@@ -378,7 +378,7 @@ def partitionByAngle():
         ])
         if res:
             pf.PF._geometry.remember()
-            with pg.Timing() as t:
+            with pf.Timing() as t:
                 p = S.partitionByAngle(angle=res['angle'], sort=res['sort by'])
                 S = S.setProp(p + res['firstprop'])
             nprops = len(S.propSet())
@@ -608,7 +608,7 @@ def slicer():
     if res:
         axis = res['Direction']
         nslices = res['# slices']
-        with pg.busyCursor(), pg.Timing("Sliced", auto=True):
+        with pg.busyCursor(), pf.Timing("Sliced", auto=True):
             slices = S.slice(dir=axis, nplanes=nslices)
         print([s.nelems() for s in slices])
         pg.draw([s for s in slices if s.nelems() > 0], color='red',
@@ -968,7 +968,7 @@ def remesh():
             if k != res['resolution']:
                 res.pop(k, None)
         res.pop('resolution', None)
-        with pg.Timing('Remeshing') as t:
+        with pf.Timing('Remeshing') as t:
             mesh = S.remesh(**res)
         if mesh:
             if pf.verbosity(2):

@@ -728,7 +728,7 @@ External('dxfparser', 'pyformex-dxfparser --version', r'dxfparser (\S+)')
 External('ffmpeg', 'ffmpeg -version', r'[fF][fF]mpeg version (\S+)')
 External('freetype', 'freetype-config --ftversion', r'(\S+)')
 External('gts-bin', 'gts2stl -h', r'Usage: (gts)')
-External('gts-extra', 'pyformex-inside -h', r'Usage: (gts)')
+External('gts-extra', 'pyformex-inside -h', r'Usage: (pyformex-inside)')
 External('imagemagick', 'import -version', r'Version: ImageMagick (\S+)')
 External('instant-meshes', 'instant-meshes -h', r'Syntax: (instant-meshes)')
 External('postabq', 'pyformex-postabq -V', r'postabq (\S+).*')
@@ -823,7 +823,7 @@ def detectedSoftware(comp='SME', detect=False):
     return soft
 
 
-def reportSoftware(soft='probe', header=None, sort=False):
+def reportSoftware(soft='probe', header=None, sort=False, color=True):
     """Create a report about a software collection
 
     Parameters
@@ -834,10 +834,12 @@ def reportSoftware(soft='probe', header=None, sort=False):
         the already detected software or 'probe' to probe all registered
         software.
     """
-    import utils
-    import color
+    from . import utils
+    from . import color
     notprobed = '-- Not probed --'
-    notfound = color.ansi.fg(255, 0, 0) + '** Not found **' + color.ansi.reset_all
+    notfound = '** Not found **'
+    if color:
+        notfound = color.ansi.fg(255, 0, 0) + notfound + color.ansi.reset_all
 
     def format_dict(d, sort):
         keys = sorted(d.keys()) if sort else d

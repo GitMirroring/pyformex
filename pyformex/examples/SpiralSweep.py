@@ -33,7 +33,6 @@ of a plane cross section along thay curve.
   :level: normal
   :topics: geometry, curve, mesh
   :techniques: sweep, spiral
-  :name: SpiralSweep
 """
 import re
 import random

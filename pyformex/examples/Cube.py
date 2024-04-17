@@ -33,7 +33,6 @@ scheme is to be used: no color (black), a single color, a single color per
 face, or a color gradient over the faces.
 
 .. metadata
-  :name: Cube
   :level: normal
   :topics: geometry, surface
   :techniques: color, elements, reverse

@@ -33,7 +33,6 @@ approximating a given point set.
   :level: advanced
   :topics: geometry, curve
   :techniques: nurbs, connect, border, frenet
-  :name: NurbsInterpolation
 """
 import numpy as np
 import pyformex as pf

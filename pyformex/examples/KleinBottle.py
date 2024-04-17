@@ -34,7 +34,6 @@ The geometry is created by computing the position of the nodes from
 mathematical formulas.
 
 .. metadata
-  :name: KleinBottle
   :level: beginner
   :topics: geometry, surface, mesh
   :techniques: dialog, bkcolor, transparency

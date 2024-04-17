@@ -924,15 +924,8 @@ class Path(str):
         -------
         Path
             The new Path.
-
-        Notes
-        -----
-        Changing a directory component will move the file. Moving a file
-        accross file system boundaries may not work. If the destination
-        is an existing file, it will be overwritten.
         """
-        os.replace(self, dst)
-        return Path(dst)
+        return Path(shutil.move(self, dst))
 
     def copy(self, dst):
         """Copy the file under another name.
@@ -941,6 +934,11 @@ class Path(str):
         ----------
         dst: :term:`path_like`
             Destination path.
+
+        Returns
+        -------
+        Path
+            The destination Path.
         """
         return Path(shutil.copy(self, dst))
 
@@ -1421,6 +1419,8 @@ class Path(str):
             Exclude matching is done after the include matching, so if both
             are provided and an file maches both an include and an exclude re,
             it will not be included in the output list.
+        **kargs:
+            Other parameters to be passed to :meth:`walk`.
         """
         # remove some undocumented parameters
         kargs.pop('symlinks', None)

@@ -536,7 +536,7 @@ class Geometry(ABC):
         bb: Coords (2,3) or alike
             The bounding box to test for.
         dirs: tuple of ints (0,1,2)
-            The viewing directions in which to check the bbox bounds.
+            The global axis directions in which to check the bbox bounds.
         nodes:
             Same as in :meth:`formex.Formex.test` or :meth:`mesh.Mesh.test`.
 

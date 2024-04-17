@@ -667,8 +667,11 @@ def writeGTS(fn, surf):
         The output file name, commonly having a suffix '.gts'.
         If the suffix ends on '.gz' or '.bz2', the file will transparently
         be compressed during writing.
-    surf: TriSurface
-        The TriSurface to write to the file.
+    surf: TriSurface | tuple
+        The TriSurface to write to the file. It can also be a tuple
+        (coords, edges, faces), where coords a :class:`Coords`, edges is
+        an :class:`Elems` of type 'line2' and faces is
+        an :class:`Elems` of type 'tri3'. The latter two may be empty.
 
     Examples
     --------
@@ -693,15 +696,20 @@ def writeGTS(fn, surf):
     <BLANKLINE>
     >>> f.remove()
     """
+    if isinstance(surf, pf.TriSurface):
+        coords = surf.coords
+        edges = surf.edges
+        faces = surf.elem_edges
+    else:
+        coords, edges, faces = surf
+        if not (isinstance(coords, pf.Coords) and
+                isinstance(edges, pf.Elems) and edges.eltype.name == 'Line2' and
+                isinstance(faces, pf.Elems) and faces.eltype.name == 'Tri3'):
+            raise ValueError("Invalid items in tuple 'surf'")
+    print("writeGTS", coords, edges, faces)
     fn = Path(fn)
-    from pyformex.trisurface import TriSurface
-    if not isinstance(surf, TriSurface):
-        raise ValueError("Expected TriSurface as second argument'")
     if pf.verbosity(1):
         print(f"Write GTS file {fn.absolute()}")
-    coords = surf.coords
-    edges = surf.edges
-    faces = surf.elem_edges
     with pf.File(fn, 'wb') as fil:
         writeText(fil, f"{coords.shape[0]} {edges.shape[0]} "
                        f"{faces.shape[0]}\n")

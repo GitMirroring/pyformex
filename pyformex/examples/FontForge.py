@@ -34,7 +34,6 @@ installed. On Debian GNU/Linux you can achieve this by installing the package
 See also: examples.Contour
 
 .. metadata
-  :name: FontForge
   :level: advanced
   :topics: curve, font
   :techniques: bezier, borderfill
@@ -185,18 +184,16 @@ def drawCurve(curve, color, fill=None, with_border=True, with_points=True):
         # print(x.shape)
         # draw(Formex(x),color=red)
         # return
-        if fill == 'polygonfill':
-            # print("POLYGONFILL")
-            # print(border)
-            surface = pf.fillBorder(border, 'planar')
+        if fill in ('planar', 'radial', 'border'):
+            print(f"fillBorder {fill}")
+            surface = pf.fillBorder(border, fill)
         else:
-            # Test importing voronoi
+            from pyformex.plugins.gts_itf import gtsdelaunay
             try:
-                # from voronoi import voronoi
-                surface = delaunay(border.coords)
+                surface = gtsdelaunay(border.coords)
             except Exception:
                 # print(sys.path)
-                pf.warning("DELAUNAY fill is not available")
+                pf.warning("DELAUNAY fill failed")
                 surface = []
         pf.draw(surface, color=color)
         # drawNumbers(surface)
@@ -224,9 +221,11 @@ def show(fontname, character, fill=None):
     pf.clear()
 
     if fill:
-        if len(curve) == 1:
+        ncurv = len(curve)
+        print(f"# curves: {ncurv}")
+        if ncurv == 1:
             drawCurve(curve[0], 'blue', fill=fill)
-        elif len(curve) == 2:
+        elif ncurv == 2:
             drawCurve2(curve, 'blue', fill=fill)
     else:
         for c in curve:
@@ -253,7 +252,7 @@ pf.PF.setdefault(store, {
 
 def run():
     global debug_on
-    choices = ['None', 'polygonfill']  # 'delaunay']
+    choices = ['planar', 'radial', 'border', 'delaunay', 'none']
     import random
     random.shuffle(choices)
     res = pf.askItems(caption=_name, store=_name+'_data', items=[

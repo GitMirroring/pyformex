@@ -3481,6 +3481,10 @@ def fillBorder(border, method='radial', dir=None):
         e = e[S.elems]
         elems = elems[e]
 
+    elif method == 'delaunay':
+        from pyformex.plugins.gts_itf import gtsdelaunay
+        return gtsdelaunay(coords)
+
     else:
         raise ValueError("Strategy should be either 'radial', 'border' or 'planar'")
 

@@ -46,7 +46,6 @@ After the pause, the original structure is removed, and transparency is set off.
   :level: normal
   :topics: geometry
   :techniques: dialog, color, isopar, undraw
-  :name: Isopar
 """
 import numpy as np
 import pyformex as pf

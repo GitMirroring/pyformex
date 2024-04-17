@@ -33,7 +33,6 @@ implemented element types.
   :level: normal
   :topics: geometry, mesh
   :techniques: dialog, elements
-  :name: Elements
 """
 import pyformex as pf
 from pyformex import _I, _C

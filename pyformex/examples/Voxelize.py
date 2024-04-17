@@ -33,7 +33,6 @@ voxelization of a closed surface.
   :level: advanced
   :topics: surface
   :techniques: voxelize, image
-  :name: Voxelize
 """
 import numpy as np
 import pyformex as pf

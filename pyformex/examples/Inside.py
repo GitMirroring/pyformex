@@ -29,7 +29,6 @@
 This example shows how to find out if points are inside a closed surface.
 
 .. metadata
-  :name: Inside
   :level: normal
   :topics: surface, vtk
   :techniques: inside, timer, multitask

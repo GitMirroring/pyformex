@@ -233,7 +233,6 @@ class File:
 ## Temporary Files ##
 #####################
 
-
 class TempDir(tempfile.TemporaryDirectory):
     """A temporary directory that can be used as a context manager.
 
@@ -242,30 +241,80 @@ class TempDir(tempfile.TemporaryDirectory):
 
     - the default value for prefix is set to ``pyf_``,
     - it has an extra attribute '.path' returning the directory name as a Path,
-    - the context manager returns a Path instead of a str,
-    - the context wrapper can automatically change into the tempdir
-    - the context manager automatically changes back to the original workdir
+    - the context manager returns the path attribute
+    - the context wrapper can automatically change into the tempdir and
+      changes back to the original workdir after leaving the **with** block
 
+    Parameters
+    ----------
+    chdir: bool
+        If True, change into this directory when used in a **with** clause,
+        and change back when leaving the block.
+
+    Attributes
+    ----------
+    path: Path
+        The path of the temporary directory.
+
+    Notes
+    -----
+    If you want to permanently keep the contents of the temporary directory,
+    you have to copy or move the directory before the TempDir instance gets
+    destroyed (see :meth:`Path.move`)
+
+    Examples
+    --------
+    As a context manager, deleting is automatic
+
+    >>> with TempDir() as path:
+    ...     print(path.exists())
+    True
+    >>> print(path.exists())
+    False
+
+    Otherwise, deletion is done when the instance is deleted:
+
+    >>> tmpdir = TempDir()
+    >>> path = tmpdir.path
+    >>> print(path.exists())
+    True
+    >>> del tmpdir
+    >>> print(path.exists())
+    False
+
+    Use the context manager for changing directory only:
+
+    >>> tmpdir = TempDir(chdir=True)
+    >>> with tmpdir as path:
+    ...     print(path.exists())
+    ...     assert(Path.cwd() == path)
+    True
+    >>> print(path.exists())
+    False
     """
-    def __init__(self, suffix=None, prefix='pyf_', dir=None, chdir=False, keep=False):
+    def __init__(self, suffix=None, prefix='pyf_', dir=None, *, chdir=False):
+        self.prev = os.getcwd() if chdir else None
         super().__init__(suffix, prefix, dir)
-        self.prev = os.getcwd()
-        self.chdir = chdir
-        self.keep = keep
 
     @property
     def path(self):
         return Path(self.name)
 
     def __enter__(self):
-        if self.chdir:
-            os.chdir(self.name)
+        if self.prev:
+            os.chdir(self.path)
         return self.path
 
     def __exit__(self, *args):
-        os.chdir(self.prev)
-        if not self.keep:
-            super().__exit__(*args)
+        if self.prev:
+            os.chdir(self.prev)
+        super().__exit__(*args)
+
+    def __str__(self):
+        s = f"TempDir({self.name})"
+        if not self.path.exists():
+            s += ' (DELETED)'
+        return s
 
 
 def TempFile(*args, **kargs):
