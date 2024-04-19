@@ -2141,7 +2141,8 @@ class Dialog(QtWidgets.QDialog):
     caption: str, optional
         The title to be shown in the window decoration. Default is
         'pyFormex-dialog'. Dialog windows remember their position based
-        on this caption.
+        on this caption. Captions (other than the default) of open windows
+        should be unique.
     parent: QWidget, optional
         The parent widget. Setting this will destroy the dialog when the parent
         is destroyed. The default is the pyFormex main window.
@@ -2258,12 +2259,6 @@ class Dialog(QtWidgets.QDialog):
         """Create a dialog window to let the user input some values."""
         if parent is None:
             parent = pf.GUI
-        super().__init__(parent)
-        if flags:
-            self.setWindowFlags(flags)
-
-        self.signals = signals.Signals()
-
         if caption is None:
             caption = Dialog.default_caption
         else:
@@ -2271,15 +2266,30 @@ class Dialog(QtWidgets.QDialog):
         # Disallow multiple windows with same name
         if parent == pf.GUI and caption != Dialog.default_caption:
             d = pf.GUI.dialog(caption)
-            if d is None:
-                pf.GUI.dialogs.append(self)
-            else:
+            while d is not None:
                 d.show()
                 d.raise_()
-                raise ValueError(
-                    f"A Dialog with the name '{caption}' already exists."
-                    " You can close all dialogs with Actions->Reset GUI.")
-
+                msg = f"A Dialog with the name '{caption}' already exists."
+                ans = pf.ask(msg + " I can now do one of these:\n"
+                             "- Close the old window and create the new one\n"
+                             "- Keep the old window and hope for the best\n"
+                             "- Raise an exception",
+                             ['Close', 'Keep', 'Raise'], default='Close')
+                if ans == "Close":
+                    d.close()
+                    d = pf.GUI.dialog(caption)
+                elif ans == "Keep":
+                    break
+                else:
+                    # pf.GUI.blocking_dialogs =
+                    raise ValueError(
+                        f"A Dialog with the name '{caption}' already exists."
+                        " You can close all dialogs with Actions->Reset GUI.")
+        super().__init__(parent)
+        pf.GUI.dialogs.append(self)
+        if flags:
+            self.setWindowFlags(flags)
+        self.signals = signals.Signals()
         self.setObjectName(caption)
         self.setWindowTitle(caption)
         if modal is not None:
