@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Interactive 2D drawing in a 3D space
 
 This pyFormex plugin provides some interactive 2D drawing functions.
@@ -35,7 +34,6 @@ has 3D coordinates in the global cartesian coordinate system.
 import numpy as np
 import pyformex as pf
 from pyformex.plugins import objects
-from pyformex.plugins.geometry_menu import geomList
 from pyformex.opengl.decors import Grid
 _I = pf.gui.widgets._I
 
@@ -311,7 +309,7 @@ def set_grid(*, autosize, dx, dy, width, height, point, normal,
     ny = int(np.ceil(height/dy))
     obj = None
     if autosize:
-        obj = geomList()
+        obj = pf.PF._geometry.check()
         if obj:
             bb = pf.bbox(obj)
             nx = ny = 20

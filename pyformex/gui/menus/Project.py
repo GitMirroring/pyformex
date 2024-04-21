@@ -26,6 +26,7 @@
 ##
 """Project menu.
 
+Menu for handling Project contents and Project files.
 """
 import pyformex as pf
 from .. import guiscript as pg
@@ -237,7 +238,7 @@ class ProjectDialog(pg.Dialog):
     """Project Dialog"""
     def __init__(self, project, selector='public'):
         self.proj = project
-        #self.proj.setfilter(selector)
+        # self.proj.setfilter(selector)
         # NOTE: filter has to come after objects because it sets it
         items = [
             _I('objects', itemtype='select', empty_ok=True, maxh=0,
@@ -258,16 +259,16 @@ class ProjectDialog(pg.Dialog):
             ('Print', self.print_sel),
             ('Print All', self.print_all),
             ('Close', self.hide),
-            ]
+        ]
         super().__init__(caption='Project Dialog', items=items,
-                          actions=actions)
+                         actions=actions)
 
     def change_filter(self, item):
-        #print("CHANGING FILTER")
+        # print("CHANGING FILTER")
         item1 = self['objects']
         print(f"{item=}, {item1=}")
         selector = item.value()
-        #self.proj.setfilter(selector)
+        # self.proj.setfilter(selector)
         self['objects'].setChoices(self.proj.nametypes(selector))
 
     def refresh_choices(self, item=None):
@@ -276,16 +277,18 @@ class ProjectDialog(pg.Dialog):
         selector = item.value()
         self['objects'].setChoices(self.proj.nametypes(selector))
 
+    # TODO: this is unfinished
     def refresh_selection(self):
-        selection = [n for n in self.selection() if n in self.proj]
-        self['objects'].setChoices(self.proj.nametypes(selector))
+        # selection = [n for n in self.selection() if n in self.proj]
+        # self['objects'].setChoices(self.proj.nametypes(selector))
+        pass
 
     def refresh(self):
         self.refresh_choices()
         self.refresh_selection()
 
     def closeEvent(self, event):
-        #print("Closing Project Manager")
+        # print("Closing Project Manager")
         global pm
         pf.PM = pm = None
         event.accept()
@@ -392,7 +395,7 @@ def create():
     res = pg.askItems([('name', '')])
     if res:
         name = res['name']
-        if name in database:
+        if name in pf.PF:
             pf.warning(f"{name=} already exists!")
         else:
             pf.PF.update({name: '__initial__'})

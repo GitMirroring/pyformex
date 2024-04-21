@@ -342,23 +342,23 @@ def gtsdelaunay(points, edges=None, *, options='-d -b', keep=None):
             print(f"Using temp dir {tmpdir}")
         tmp0 = tmpdir / 'points.gts'
         tmp1 = tmpdir / 'surface.gts'
-        tmp2 = tmp1.with_suffix('.err.')
+        # tmp2 = tmp1.with_suffix('.err.')
         # write in gts format
         coords = pf.Coords(points)
         if edges is None:
             edges = []
         edges = pf.Elems(edges, eltype='line2')
         faces = pf.Elems([], eltype='tri3')
-        #print("gts_itf", coords, edges, faces)
+        # print("gts_itf", coords, edges, faces)
         pf.filewrite.writeGTS(tmp0, (coords, edges, faces))
         # Execute gts command
         cmd = f"pyformex-delaunay {options} < {tmp0} > {tmp1}"
         from pyformex import process
         P = process.run(cmd, shell=True)
-                        # stdin=open(tmp0, 'r'), stdout=open(tmp1, 'w'),
-                        # stderr=open(tmp2, 'w'))
-        #print(P.stdout)
-        #print(P.stderr)
+        # stdin=open(tmp0, 'r'), stdout=open(tmp1, 'w'),
+        # stderr=open(tmp2, 'w'))
+        # print(P.stdout)
+        # print(P.stderr)
         if P.returncode:
             print("An error occurred during execution of the command\n"
                   f"{cmd}")

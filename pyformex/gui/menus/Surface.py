@@ -24,13 +24,14 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""surface_menu.py
+"""Surface Menu
 
-Surface operations plugin menu for pyFormex.
+Surface operations menu for pyFormex. This menu contains specific options
+for TriSurface objects. The options from the Geometry and Mesh menus are
+also applicable to these objects.
 """
 import numpy as np
 import pyformex as pf
-from . import Geometry
 from pyformex.trisurface import TriSurface
 import pyformex.gui.guicore as pg
 from pyformex.plugins import plot2d
@@ -39,7 +40,6 @@ _I = pg._I
 _G = pg._G
 _C = pg._C
 
-_name_ = 'surface_menu_'
 
 ##################### surface operations ##########################
 
@@ -109,7 +109,7 @@ def showBorder():
                 pg.drawText(str(i), b.center(), color=c, size=18)  # ontop=True)
             pf.PF.update({'border': coloredB})
         else:
-            pf.warning("The surface %s does not have a border" % selection[0])
+            pf.warning("The surface %s does not have a border" % pf.PM.selection[0])
             pf.PF.forget('border')
     return S
 
@@ -466,8 +466,8 @@ def clipAtPlane():
             func = TriSurface.cclip
         FL = [func(F, F.test(nodes=nodes, dir=N, min=P, atol=atol)) for F in FL]
         FL = [F.setProp(prop) for F in FL]
-        pf.PF.update(dict([('%s/clip' % n, F) for n, F in zip(selection, FL)]))
-        pf.PF._geometry.set(['%s/clip' % n for n in selection])
+        pf.PF.update(dict([('%s/clip' % n, F) for n, F in zip(pf.PM.selection, FL)]))
+        pf.PF._geometry.set(['%s/clip' % n for n in pf.PM.selection])
         pf.PF._geometry.draw()
 
 
@@ -503,11 +503,11 @@ def cutWithPlane():
                 G_pos.append(TriSurface(F[0]))
                 G_neg.append(TriSurface(F[1]))
             pf.PF.update(dict([(n+'/pos', g)
-                               for n, g in zip(selection, G_pos)]))
+                               for n, g in zip(pf.PM.selection, G_pos)]))
             pf.PF.update(dict([(n+'/neg' % n, g)
-                               for n, g in zip(selection, G_neg)]))
-            pf.PF._geometry.set([n+'/pos' for n in selection] +
-                          [n+'/neg' % n for n in selection])
+                               for n, g in zip(pf.PM.selection, G_neg)]))
+            pf.PF._geometry.set([n+'/pos' for n in pf.PM.selection] +
+                                [n+'/neg' % n for n in pf.PM.selection])
             pf.PF._geometry.draw()
         else:
             pf.PF._geometry.changeValues([F.cutWithPlane(
@@ -593,7 +593,8 @@ def intersectWithPlane():
         N = res['Normal']
         M = [S.intersectionWithPlane(P, N) for S in FL]
         pg.draw(M, color='red')
-        pf.PF.update(dict([('%s/%s' % (n, suffix), m) for (n, m) in zip(selection, M)]))
+        pf.PF.update(dict([('%s/%s' % (n, suffix), m)
+                           for (n, m) in zip(pf.PM.selection, M)]))
 
 
 def slicer():
@@ -613,7 +614,7 @@ def slicer():
         print([s.nelems() for s in slices])
         pg.draw([s for s in slices if s.nelems() > 0], color='red',
                 bbox='last', view=None)
-        pf.PF.update({'%s/slices' % selection[0]: slices})
+        pf.PF.update({'%s/slices' % pf.PM.selection[0]: slices})
 
 
 def spliner():
@@ -641,11 +642,11 @@ def spliner():
         print(hasnan)
         print(sum(hasnan))
         # print [s.closed for s in split]
-        pf.PF.update({'%s/split' % selection[0]: split})
+        pf.PF.update({'%s/split' % pf.PM.selection[0]: split})
         pg.draw(split, color='blue', bbox='last', view=None)
         splines = [BezierSpline(s.coords[s.elems[:, 0]], closed=True) for s in split]
         pg.draw(splines, color='red', bbox='last', view=None)
-        pf.PF.update({'%s/splines' % selection[0]: splines})
+        pf.PF.update({'%s/splines' % pf.PM.selection[0]: splines})
 
 
 def refine():
@@ -773,7 +774,7 @@ def check():
 def split():
     S = pf.PF._geometry.check(single=True)
     if S:
-        print(S.split(base=selection[0], verbose=True))
+        print(S.split(base=pf.PM.selection[0], verbose=True))
 
 
 def coarsen():

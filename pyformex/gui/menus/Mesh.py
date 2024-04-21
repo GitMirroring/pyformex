@@ -24,12 +24,12 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""mesh_menu.py
+"""Mesh Menu
 
-Plugin menu with mesh operations.
+Plugin menu with operations on Mesh objects. Most options from the
+generic Geometry menu are also applicable to Mesh type objects.
 """
 import pyformex as pf
-from . import Geometry
 _I = pf.gui.widgets._I
 
 ##################### Mesh functions ######################################

@@ -53,7 +53,6 @@ from . import guiscript
 from . import widgets
 from . import drawlock
 from . import views
-from .menus import (File, Settings, Project, Viewport)
 from ..opengl import canvas_settings
 
 #####################################
@@ -209,7 +208,7 @@ class Gui(QtWidgets.QMainWindow):
             print('Creating Status Bar')
         self.statusbar = self.statusBar()
         self.curproj = self.addStatusbarButtons(
-            'Project:', actions=[('None', Project.openProject)])
+            'Project:', actions=[('None', menus.Project.openProject)])
         self.curfile = self.addStatusbarButtons(
             '', actions=[('Script:', self.toggleAppScript),
                          ('None', menus.File.openScript)])
@@ -656,7 +655,7 @@ class Gui(QtWidgets.QMainWindow):
             project = Path(project)
         self.curproj.setText(project.name if project else 'None')
         if savecfg:
-            Settings.updateSettings({
+            menus.Settings.updateSettings({
                 'curproj': project if project else '',
                 'workdir': project.parent if project else Path('.')
             }, save=True)
@@ -1057,7 +1056,6 @@ def exitDialog():
     options = ["Save", "SaveAs", "Ignore", "Cancel"]
     ans = ask("There are unsaved objects in your Project. What shall I do?",
               options, caption="pyFormex Exit Dialog")
-    save = options.index(ans)
     if ans == "Save":
         return menus.Project.saveProject()
     elif ans == "SaveAs":
@@ -1590,7 +1588,7 @@ You should seriously consider to bail out now!!!
     if pf.cfg['openlastproj'] and pf.cfg['curproj']:
         fn = Path(pf.cfg['curproj'])
         if fn.exists():
-            Project.set_project(pf.Project(fn))
+            menus.Project.set_project(pf.Project(fn))
     #
     if pf.debugon(pf.DEBUG.GUI):
         print("GUI Started")

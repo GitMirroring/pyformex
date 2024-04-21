@@ -871,12 +871,12 @@ class InputSelect(InputItem):
         """Mark all items as not selected/checked."""
         self.setValue([])
 
-    #TODO: keep the selection (where possible) when choices change
+    # TODO: keep the selection (where possible) when choices change
     def setChoices(self, choices):
         """Set the list of choices"""
         self._choices_ = [str(s) for s in choices]
         if self._sort_:
-              self._choices_.sort()
+            self._choices_.sort()
         self.input.clear()
         self.input.addItems(self._choices_)
 
@@ -2621,10 +2621,11 @@ class Dialog(QtWidgets.QDialog):
         itemtype = item.get('itemtype', None)
 
         if 'choices' in item:
-            if itemtype == 'select' and not item['choices'] and item.get('empty_ok', False):
+            if (itemtype == 'select' and not item['choices']
+                    and item.get('empty_ok', False)):
                 # Allow empty select widgets if empty_ok was specified
                 item['value'] = '' if item.get('single', False) else []
-                print(item)
+                # print(item)
                 pass
             else:
                 item['value'], item['choices'] = Dialog.sanitize_value_choices(

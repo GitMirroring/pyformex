@@ -24,13 +24,11 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""Geometry menu
+"""Geometry Menu
 
-This is a pyFormex plugin menu. It is not intended to be loaded into
-pyFormex using the plugin facility.
-
-The geometry menu is the major interactive geometry menu in pyFormex.
-Many features from other tool menus may ```later be inegrated into this one.
+The Geometry menu is the major interactive menu to handle all kinds of
+geometry in pyFormex. It includes import from and export to a vast choice
+of file formats. There are some simple interactive geometry creators.
 """
 import numpy as np
 import pyformex as pf
@@ -42,8 +40,6 @@ from pyformex.plugins import sectionize
 pg = pf.gui.guicore
 _I = pg._I
 _C = pg._C
-
-_name = 'geometry_menu_'
 
 
 #############  Print info about selection ###############
@@ -203,11 +199,6 @@ def shrinkRedraw():
     pg.setShrink()
     pf.PF._geometry.draw()
 
-
-def geomList():
-    """Return a list with all the currently displayed geometry actors"""
-    return pf.PF._geometry.check()
-
 def set_selection(clas=Geometry):
     geometry_subclasses = {
         'formex': Formex,
@@ -221,7 +212,7 @@ def set_selection(clas=Geometry):
         allowed = None
         clas = Geometry
     sel = pf.PF._geometry
-    #print(f"SET SELECTION {clas} = {sel}")
+    # print(f"SET SELECTION {clas} = {sel}")
     if sel:
         res = sel.ask(allowed=allowed)
         if res is None:
@@ -809,7 +800,7 @@ def cutSelection():
             pf.PF.update(dict([('%s/neg' % n, g) for n, g in
                                zip(pf.PF._geometry, G_neg)]))
             pf.PF._geometry.set(['%s/pos' % n for n in pf.PF._geometry] +
-                                 ['%s/neg' % n for n in pf.PF._geometry])
+                                ['%s/neg' % n for n in pf.PF._geometry])
             pf.PF._geometry.draw()
         else:
             pf.PF._geometry.changeValues([

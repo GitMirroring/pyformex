@@ -32,7 +32,7 @@ on a plane with any orientation in space. The constructed geometry always
 has 3D coordinates in the global cartesian coordinate system.
 """
 import pyformex as pf
-from . import draw2d
+from pyformex.plugins import draw2d
 
 ################################## Menu #############################
 

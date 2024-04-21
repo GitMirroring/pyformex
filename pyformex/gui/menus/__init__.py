@@ -35,6 +35,7 @@ import importlib
 
 import pyformex as pf
 from ..menu import Menu
+from . import (Project, File, Settings, Viewport)  # REQUIRED
 
 class PluginMenu():
     """A registered reloadable plugin menu.
@@ -155,7 +156,7 @@ class PluginMenu():
         list of tuple
             A list of tuples (name, nicename), where name is the
             module name of the plugin and Nice Name is the beautified
-            displayed name for user readability. Thus 'geometry_menu'
+            displayed name for user readability. Thus 'Geometry'
             can be displayed as 'Geometry Menu').
         """
         return [(m.name, m.nicename) for m in clas._register_.values()]
@@ -164,10 +165,10 @@ class PluginMenu():
 # Register the pyFormex plugin menus
 PluginMenu('File', persistent=True)
 PluginMenu('Settings', persistent=True)
-PluginMenu('Viewport')
+PluginMenu('Viewport', persistent=True)
 PluginMenu('Camera')
 PluginMenu('Actions')
-PluginMenu('Project')
+PluginMenu('Project', persistent=True)
 PluginMenu('Geometry')
 PluginMenu('Mesh')
 PluginMenu('Surface')
@@ -193,6 +194,8 @@ def loadConfiguredPlugins(ok_plugins=None, parent=None):
         ok_plugins = pf.cfg['gui/menus']
     elif ok_plugins == 'all':
         ok_plugins = list(PluginMenu._register_.keys())
+    if parent is None:
+        parent = pf.GUI.menu
     if pf.debugon(pf.DEBUG.MENU):
         print("Configured plugins:", ok_plugins)
     for p in PluginMenu._register_.values():  # this defines the order !

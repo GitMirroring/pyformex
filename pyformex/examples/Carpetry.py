@@ -37,7 +37,7 @@ creation of colored value plots on surfaces.
 import random
 import pyformex as pf
 from pyformex import _I
-from pyformex.plugins import surface_menu
+from pyformex.gui.menus import Surface as surface_menu
 _name = pf.Path(__file__).stem
 
 
