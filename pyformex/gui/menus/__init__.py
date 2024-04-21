@@ -93,8 +93,8 @@ class PluginMenu():
     def nicename(self):
         return self.name + ' Menu'
 
-    def load(self, reload=False):
-        """Load the plugin menu"""
+    # def load(self, reload=False):
+    #     """Load the plugin menu"""
 
     def show(self, parent=None, before='help', reload=False):
         """Show the menu."""
@@ -187,18 +187,22 @@ def loadConfiguredPlugins(ok_plugins=None, parent=None):
     Loads the specified plugins and unloads all others. If None
     specified, load the user configured plugins.
     """
+    if pf.debugon(pf.DEBUG.MENU):
+        print(f"{ok_plugins=}, {parent=}")
     if ok_plugins is None:
-        ok_plugins = pf.cfg['gui/pluginmenus']
+        ok_plugins = pf.cfg['gui/menus']
     elif ok_plugins == 'all':
         ok_plugins = list(PluginMenu._register_.keys())
-    if pf.debugon(pf.DEBUG.PLUGIN):
+    if pf.debugon(pf.DEBUG.MENU):
         print("Configured plugins:", ok_plugins)
     for p in PluginMenu._register_.values():  # this defines the order !
-        if pf.debugon(pf.DEBUG.PLUGIN):
+        if pf.debugon(pf.DEBUG.MENU):
             print("Plugin menu:", p.name)
         if p.name in ok_plugins:
+            print("SHOW")
             p.show(parent=parent)
         elif p.parent and not p.persistent:
+            print("CLOSE")
             p.close()
 
 

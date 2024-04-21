@@ -131,8 +131,8 @@ def settings():
         res = dia.results
         dia.close()
         res['_save_'] = save
-        ok_plugins = utils.subDict(res, '_plugins/')
-        res['gui/menus'] = [p for p in ok_plugins if ok_plugins[p]]
+        ok_menus = utils.subDict(res, '_menus/')
+        res['gui/menus'] = [p for p in ok_menus if ok_menus[p]]
         res['gui/actionbuttons'] = [
             t for t in _actionbuttons if res[f'_gui/{t}button']]
         if res['webgl/script'] == 'custom':
@@ -719,7 +719,11 @@ def updateToolbars():
     pf.GUI.updateToolBars()
 
 def updateMenus():
-    pf.gui.menus.loadConfiguredPlugins()
+    print("Currently configured menus: {pf.cfg['gui/menus']}")
+    for m in pf.cfg['gui/menus']:
+        print(f"{m}: {'not' if pf.GUI.menu[m] is None else ''} displayed")
+    print("Currently not displayed:")
+    #pf.gui.menus.loadConfiguredPlugins()
 
 def updateBackground():
     pf.canvas.update()

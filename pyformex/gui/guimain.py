@@ -296,17 +296,17 @@ class Gui(QtWidgets.QMainWindow):
 
         ###############  RENDERMODE menu and toolbar #############
         pmenu = self.menu['viewport']
-        mmenu = QtWidgets.QMenu('Render Mode')
-        modes = ['wireframe', 'smooth', 'smoothwire', 'flat', 'flatwire']
-        self.modebtns = menu.ActionList(
-            modes, guifunc.renderMode, menu=mmenu, toolbar=self.modebar)
-        pmenu.insertMenu(pmenu['background color'], mmenu)
-
-        mmenu = QtWidgets.QMenu('Wire Mode')
-        modes = ['none', 'all', 'border', 'feature']
-        self.wmodebtns = menu.ActionList(
-            modes, guifunc.wireMode, menu=mmenu, toolbar=None)
-        pmenu.insertMenu(pmenu['background color'], mmenu)
+        if pmenu is not None:
+            mmenu = QtWidgets.QMenu('Render Mode')
+            modes = ['wireframe', 'smooth', 'smoothwire', 'flat', 'flatwire']
+            self.modebtns = menu.ActionList(
+                modes, guifunc.renderMode, menu=mmenu, toolbar=self.modebar)
+            pmenu.insertMenu(pmenu['background color'], mmenu)
+            mmenu = QtWidgets.QMenu('Wire Mode')
+            modes = ['none', 'all', 'border', 'feature']
+            self.wmodebtns = menu.ActionList(
+                modes, guifunc.wireMode, menu=mmenu, toolbar=None)
+            pmenu.insertMenu(pmenu['background color'], mmenu)
 
         # Add the toggle type buttons
         if self.modebar and pf.cfg['gui/wirebutton']:
@@ -1505,13 +1505,6 @@ You should seriously consider to bail out now!!!
         pf.GUI.toggleCoordsTracker(pf.cfg['gui/coordsbox'])
     if pf.debugon(pf.DEBUG.GUI):
         print(f"Using window name {pf.GUI.windowTitle()}")
-
-    # MENUS HERE
-    # TODO: can this be moved up?
-    # Load more configured plugin menus
-    if splash is not None:
-        splash.showMessage("Loading plugins")
-    # menus.loadConfiguredPlugins(pf.cfg['gui/pluginmenus'])
 
     # Script/App menu
     if splash is not None:
