@@ -202,10 +202,10 @@ def loadConfiguredPlugins(ok_plugins=None, parent=None):
         if pf.debugon(pf.DEBUG.MENU):
             print("Plugin menu:", p.name)
         if p.name in ok_plugins:
-            print("SHOW")
+            #print("SHOW")
             p.show(parent=parent)
         elif p.parent and not p.persistent:
-            print("CLOSE")
+            #print("CLOSE")
             p.close()
 
 

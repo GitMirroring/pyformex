@@ -206,9 +206,19 @@ class Project(TrackedDict):
         'drawable': lambda k, v: pf.is_drawable(v),
         'geometry': lambda k, v: isinstance(v, Geometry),
         }
+    _sorting = {
+        'None': None,
+        'Name': lambda i: i[0],
+        'Type': lambda i: (i[1].__class__.__name__, i[0]),
+    }
+    _display = {
+        'Name': lambda i: i[0],
+        'Type': lambda i: i[1].__class__.__name__,
+        'Name+Type': lambda i: f"{i[0]}: {i[1].__class__.__name__}",
+    }
 
     def __init__(self, filename=None, data={}):
-        """Create a new project."""
+        """Initialize a Project."""
         if filename:
             filename = Path(filename)
             if filename.filetype() not in Project._filetypes:
@@ -217,7 +227,7 @@ class Project(TrackedDict):
                     f"{Project._filetypes}")
         self.filename = filename
         super().__init__()
-        if filename:
+        if self.filename and self.filename.exists():
             self.filename = self.load(filename)
         if data:
             self.update(data)
@@ -225,6 +235,8 @@ class Project(TrackedDict):
         self._filtered = {}
         self._filters = Project._filters.copy()  # Need a copy!
         self.selector = 'public'
+        self.sortkey = 'Name'
+        self.display = 'Name+Type'
         self.createDatabases()
 
 
@@ -308,9 +320,14 @@ class Project(TrackedDict):
             self.clear()
 
 
-    def addfilter(self, name, clas=None, like=None, filtr=None):
+    def addfilter(self, fname, clas=None, like=None, filtr=None):
         """Add a persistent filter"""
-        self._filters[name] = create_filter(clas=None, like=None, filtr=None)
+        if pf.debugon(pf.DEBUG.PROJECT):
+            print(f"Add new Project filter {fname}: {clas=}, {like=}, {filtr=}")
+        if fname in self._filtered:
+            # Delete old filtered contents
+            del self._filtered[fname]
+        self._filters[fname] = create_filter(clas=clas, like=like, filtr=filtr)
 
 
     def available_filters(self):
@@ -323,80 +340,58 @@ class Project(TrackedDict):
         return (item for item in self.items() if filtr(*item))
 
 
-    def filtered(self, name):
+    def filtered(self, fname):
         """Persistent project contents filter"""
-        if self.hits or name not in self._filtered:
-            self._filtered[name] = dict(self.filtered_items(self._filters[name]))
-        return self._filtered[name]
+        if self.hits or fname not in self._filtered:
+            self._filtered[fname] = dict(self.filtered_items(self._filters[fname]))
+        return self._filtered[fname]
 
 
-    def setfilter(self, name):
-        if name is None:
-            name = 'all'
-        if name not in self._filters:
-            raise ValueError(f"No such Project filter: {name}")
-        self.selector = name
+    def setfilter(self, fname):
+        if fname is None:
+            fname = 'all'
+        if fname not in self._filters:
+            raise ValueError(f"No such Project filter: {fname}")
+        self.selector = fname
 
 
-    def selected(self, name=None):
+    def selected(self, fname=None, *, clas=None, like=None, filtr=None):
         """Returned filtered dict"""
-        if name:
-            self.setfilter(name)
+        if clas is not None or like is not None or filtr is not None:
+            fname = '_custom_'
+            self.addfilter(fname, clas, like, filtr)
+        self.setfilter(fname)
         return self.filtered(self.selector)
 
 
-    def names(self, name=None):
-        return list(self.selected(name).keys())
-
-
-    def types(self, name=None):
-        return [type(o) for o in self.selected(name).values()]
-
-
-    def nametypes(self, name=None):
-        return [f"{k}  ({v.__class__.__name__})"
-                for k, v in self.selected(name).items()]
-
-
-    @staticmethod
-    def add_type(name, obj):
-        return f"{name}  ({obj.__class__.__name__})"
-
-    @staticmethod
-    def strip_type(name_type):
-        return name_type.split()[0]
-
-
-    @property
-    def _drawable(self):
-        return self.filtered('drawable')
-
-
-    def contents(self, *, clas=None, like=None, filtr=None, sort=False):
+    def contents(self, fname=None, *, clas=None, like=None, filtr=None,
+                 sort=None, display=None):
         """Return a name list of objects that match the given criteria.
 
         Parameters
         ----------
+        fname: str
+            The name of one of the built-in or added filters.
         clas: class | list of classes
-            If provided, only instances of these class(es) will be returned.
+            If provided, only instances of these class(es) are included.
         like: str
             A Python regular expression, see :mod:`re`. If provided, only
-            object names fully matching this RE will be returned.
+            object names fully matching this RE are included.
         filtr: func
-            A function taking an object name as parameter and returning True
-            or False. If specified, only object names returning True will be
-            returned.
-        sort: bool
-            If True, the returned list will be sorted.
+            A function taking a (name, object) tuple as parameter and
+            returning True or False. If provided, only object names
+            returning True will be included.
+        sort: str
+            Either 'Name' or 'Type'. If provided, the returned list is sorted
+            according to the specified key.
+        display: str
+            Either 'Nmae' of 'Type' or 'Name+Type' (default). Specifies what
+            the returned list will contain.
 
         Returns
         -------
         dict_keys | generator
             The keys matching the criteria.
-
-        Warning
-        -------
-        Changed in version 4.0:
 
         Examples
         --------
@@ -408,6 +403,7 @@ class Project(TrackedDict):
         >>> P = Project(data={'Mint':2, 'M':M, 'S':S, 'F':F, 'M1':M1})
         >>> P.contents()
         ['Mint', 'M', 'S', 'F', 'M1']
+        P.contents(display
         >>> P.contents(clas=Mesh)
         ['M', 'S', 'M1']
         >>> P.contents(clas=Mesh, filtr=lambda k, v: hasattr(v, 'inside'))
@@ -415,17 +411,38 @@ class Project(TrackedDict):
         >>> P.contents(like='M.*', sort=True)   # match anything starting with M
         ['M', 'M1', 'Mint']
         """
-        if filtr is not None:
-            # Test if we have a new type of filter (2 params):
-            from inspect import signature
-            if len(signature(filtr).parameters) == 1:
-                oldfiltr = filtr
-                filtr = lambda k, v: oldfiltr(k)
-        customfilter = create_filter(clas=clas, like=like, filtr=filtr)
-        names = [k for k, v in self.filtered_items(customfilter)]
-        if sort:
-            names.sort()
-        return names
+        sel = self.selected(fname=fname, clas=clas, like=like, filtr=filtr)
+        if sort is None:
+            sort = self.sortkey
+        if display is None:
+            display = self.display
+        sortkey = self._sorting[sort]
+        display = self._display[display]
+        return [display(i) for i in sorted(sel.items(), key=sortkey)]
+
+
+    def names(self, **kargs):
+        kargs['display'] = 'Name'
+        return self.contents(**kargs)
+
+
+    def types(self, **kargs):
+        kargs['display'] = 'Type'
+        return self.contents(**kargs)
+
+
+    @staticmethod
+    def add_type(name, obj):
+        return self._display['Name+Type'](name, obj)
+
+    @staticmethod
+    def strip_type(name_type):
+        return name_type.split(': ')[0]
+
+
+    @property
+    def _drawable(self):
+        return self.filtered('drawable')
 
 
     def rename(self, oldname, newname):

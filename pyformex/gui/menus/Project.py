@@ -30,7 +30,7 @@ Menu for handling Project contents and Project files.
 """
 import pyformex as pf
 from .. import guiscript as pg
-from ..widgets import _I
+from ..widgets import _I, _C
 
 
 ##################### handle project files ##########################
@@ -241,16 +241,25 @@ class ProjectDialog(pg.Dialog):
         # self.proj.setfilter(selector)
         # NOTE: filter has to come after objects because it sets it
         items = [
-            _I('objects', itemtype='select', empty_ok=True, maxh=0,
-               choices=self.proj.nametypes(selector), fast_sel=True),
-            _I('filter', selector,
+            _I('objects', itemtype='select', text='Contents',
+               empty_ok=True, maxh=0,
+               choices=self.proj.contents(selector), fast_sel=True),
+            _I('filter', selector, text='Filter',
                choices=self.proj.available_filters(),
                func=self.refresh_choices),
-            _I('like', '',
-               # func=self.change_like,
+            _I('like', '', func=self.refresh_choices, text='Names matching',
                tooltip="A regular expression to match the full object key"),
-            _I('clas', '',
+            _I('clas', '', text='Type',
+               buttons=[('Apply', self.refresh_choices)],
                tooltip="A class or tuple of classes"),
+            _I('sort', self.proj.sortkey, text='Sorting',
+               choices=list(self.proj._sorting.keys()),
+               itemtype='hradio', func=self.refresh_choices,
+               tooltip="How to sort the contents"),
+            _I('display', self.proj.display, text='Display',
+               choices=list(self.proj._display.keys()),
+               itemtype='hradio', func=self.refresh_choices,
+               tooltip="How to sort the contents"),
         ]
         actions = [
             ('Refresh', self.refresh),
@@ -263,24 +272,41 @@ class ProjectDialog(pg.Dialog):
         super().__init__(caption='Project Dialog', items=items,
                          actions=actions)
 
-    def change_filter(self, item):
-        # print("CHANGING FILTER")
-        item1 = self['objects']
-        print(f"{item=}, {item1=}")
-        selector = item.value()
-        # self.proj.setfilter(selector)
-        self['objects'].setChoices(self.proj.nametypes(selector))
-
     def refresh_choices(self, item=None):
-        if item is None:
-            item = self['filter']
-        selector = item.value()
-        self['objects'].setChoices(self.proj.nametypes(selector))
+        print(f"Refresh from {item}")
+        try:
+            fname = self['filter'].value()
+        except:
+            print("Can not get 'filter'")
+            fname = 'public'
+        try:
+            like = self['like'].value()
+        except:
+            print("Can not get 'like'")
+            like = ''
+        try:
+            clas = self['clas'].value()
+            clas = eval(clas) if clas else None
+        except:
+            print("Can not get 'clas'")
+            clas = None
+        if not like:
+            like = None
+        try:
+            sort = self['sort'].value()
+        except:
+            sort = self.proj.sortkey
+        try:
+            display = self['display'].value()
+        except:
+            display = self.proj.display
+        self['objects'].setChoices(self.proj.contents(
+            fname=fname, clas=clas, like=like, sort=sort, display=display))
 
     # TODO: this is unfinished
     def refresh_selection(self):
         # selection = [n for n in self.selection() if n in self.proj]
-        # self['objects'].setChoices(self.proj.nametypes(selector))
+        # self['objects'].setChoices(self.proj.contents(selector))
         pass
 
     def refresh(self):
@@ -300,7 +326,8 @@ class ProjectDialog(pg.Dialog):
     @selection.setter
     def selection(self, names):
         print(f"SET SELECTION TO {names}")
-        self['objects'].setChoices([pf.PF.add_type(n) for n in names])
+        self['objects'].setChoices(
+            [self.proj._display[self.proj.display](name, self.proj[name])])
 
     def print_all(self):
         print([pf.PF.strip_type(n) for n in self['objects']._choices_])
