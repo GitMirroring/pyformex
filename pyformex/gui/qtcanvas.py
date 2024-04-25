@@ -275,6 +275,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.drawmode = None
         self.drawing_mode = None
         self.drawing = None
+        self.events = []
         # Drawing options
         self.resetOptions()
 

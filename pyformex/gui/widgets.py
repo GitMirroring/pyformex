@@ -1102,8 +1102,8 @@ class InputPush(InputItem):
                  iconsonly=False, direction='h', count=0,
                  small=False, **kargs):
         """Initialize the input item."""
-        # Already Done?
-        # value, choices = Dialog.sanitize_value_choices(value, choices)
+        if not choices:
+            value, choices = Dialog.sanitize_value_choices(value, choices)
         self.input = QtWidgets.QWidget()
         # The vertical layouts do not seem to work in a simple QWidget
         # self.input = QtWidgets.QGroupBox()
@@ -1548,7 +1548,10 @@ class InputButton(InputItem):
         attributes like name, value, text, can be retrieved.
 
     """
-    # Revived from deprecation
+    # Revived from deprecation: the InputButton is a single button
+    # and its value can be set. The InputPush is a box of buttons
+    # that can only execute different functions but not change the
+    # button values.
     # @utils.deprecated_by('InputPush')
     def __init__(self, name, value, **kargs):
         """Initialize the input item."""
@@ -2254,9 +2257,13 @@ class Dialog(QtWidgets.QDialog):
                  store=None, save=None,
                  prefix='', autoprefix=False, flat=None,
                  scroll=False, buttonsattop=pf.cfg['gui/buttonsattop'],
-                 size='smart',  # align_right=False,
+                 size='smart',
+                 **kargs,  # disregarded extra parameters
                  ):
         """Create a dialog window to let the user input some values."""
+        if kargs:
+            pf.warning(f"Extraneous arguments to Dialog are disregarded: "
+                       f"{list(kargs.keys())}")
         if parent is None:
             parent = pf.GUI
         if caption is None:

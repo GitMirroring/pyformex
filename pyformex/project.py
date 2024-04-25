@@ -211,10 +211,11 @@ class Project(TrackedDict):
         'Name': lambda i: i[0],
         'Type': lambda i: (i[1].__class__.__name__, i[0]),
     }
+    _sep = ': '   # separator between name and type
     _display = {
         'Name': lambda i: i[0],
         'Type': lambda i: i[1].__class__.__name__,
-        'Name+Type': lambda i: f"{i[0]}: {i[1].__class__.__name__}",
+        'Name+Type': lambda i: f"{i[0]}{Project._sep}{i[1].__class__.__name__}",
     }
 
     def __init__(self, filename=None, data={}):
@@ -437,7 +438,7 @@ class Project(TrackedDict):
 
     @staticmethod
     def strip_type(name_type):
-        return name_type.split(': ')[0]
+        return name_type.split(self._sep)[0]
 
 
     @property

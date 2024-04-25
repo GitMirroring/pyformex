@@ -523,11 +523,11 @@ def askDirname(path=None, change=True, byfile=False, **kargs):
     return dirname
 
 
-def askImageFile(fn=None, compr=False):
+def askImageFile(fn=None, compr=False, extra=[]):
     """Ask the user to select an image file"""
     if not fn:
         fn = pf.cfg['pyformexdir']
-    return askFilename(fn, filter=['img', 'all'], mode='exist')
+    return askFilename(fn, filter=['img', 'all'], mode='exist', extra=extra)
 
 
 def editFile(fn=None, *, filter=['txt', 'python', 'all'], exist=False):

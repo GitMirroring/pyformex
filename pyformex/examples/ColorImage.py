@@ -133,7 +133,7 @@ def run():
     w, h = 200, 200
     viewer = ImageView(filename)  # image viewer widget
     res = pf.askItems(modal=False, items=[
-        _I('filename', filename, text='Image file', itemtype='push',
+        _I('filename', filename, text='Image file', itemtype='button',
            func=selectImage),
         viewer,   # image previewing widget
         _I('nx', w, text='width'),

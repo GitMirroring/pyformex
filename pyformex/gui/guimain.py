@@ -1263,7 +1263,7 @@ class Application(QtWidgets.QApplication):
 
     def currentStyle(self):
         """Return the application style in use"""
-        return self.style().metaObject().className()[1:-5]
+        return self.style().metaObject().className()[1:-5].lower()
 
     def getStyles(self):
         """Return the available styles, removing the faulty ones."""
@@ -1275,9 +1275,14 @@ class Application(QtWidgets.QApplication):
 
         style is a string, one of those returned by :meth:`getStyles`
         """
-        if style.lower() not in self.getStyles():
+        styles = self.getStyles()
+        if style.lower() not in styles:
             print(f"Can not set style: {style}")
-            return
+            print(f"Available styles: {styles}")
+            if 'fusion' in styles:
+                style = 'fusion'
+            else:
+                return
         super().setStyle(style)
 
     def setFont(self, font):

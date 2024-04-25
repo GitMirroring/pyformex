@@ -315,7 +315,7 @@ class SaveImageDialog(FileDialog):
 
         kargs = {}
         kargs['caption'] = "pyFormex Save Image Dialog"
-        kargs['exist'] = False
+        # kargs['exist'] = False  # Obsolete
         extra = [
             _C('', [
                 _I('extent', choices=image.image_extents(),

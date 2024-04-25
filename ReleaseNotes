@@ -46,5 +46,6 @@ pyFormex 4.0 marks a major step in pyFormex operational mode.
 - new seed function seed3
 - improved warning system
 - unification of GUI menus and plugin menus
+- 'pyformex --nogui' now enters an interactive nonGUI mode
 
 .. End

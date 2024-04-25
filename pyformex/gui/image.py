@@ -853,7 +853,7 @@ def saveImage(filename=None,    # noqa: C901
                     sta += save_qt(filename, format, quality, canvas=vp,
                                    size=size, alpha=alpha)
                     if sta == 0:
-                        print(f"Image file {filename} written")
+                        print(f"Image file written: {filename.absolute()}")
                     else:
                         break
 
@@ -862,7 +862,7 @@ def saveImage(filename=None,    # noqa: C901
             sta = save_gl2ps(pf.canvas, filename, filetype=format)
 
         if sta == 0 and extent != 'allvps':
-            print(f"Image file {filename} written")
+            print(f"Image file written: {filename.absolute()}")
         else:
             if pf.debugon(pf.DEBUG.IMAGE):
                 print("Error while saving image", filename)

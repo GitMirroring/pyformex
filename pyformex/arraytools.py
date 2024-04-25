@@ -5363,6 +5363,156 @@ def fmtData1d(data, npl=8, sep=', ', linesep='\n', fmt=str):
                          for i in range(0, len(data), npl)])
 
 
+def permutation_matrix(pos):
+    """Compute the permutation matrix of the numbers 0..len(pos)
+
+    The permutation matrix is a square matrix with exactly one value 1
+    on each row and column and all other values equal to 0.
+
+    Parameters
+    ----------
+    pos: :term:`array_like`
+        An int array with a permutation of the numbers in range(len(pos)).
+
+    Returns
+    -------
+    ndarray
+        The permutation matrix of the given permutation index
+
+    Example
+    -------
+    >>> pos = [2,3,4,1,0]
+    >>> permutation_matrix(pos)
+    array([[0, 0, 1, 0, 0],
+           [0, 0, 0, 1, 0],
+           [0, 0, 0, 0, 1],
+           [0, 1, 0, 0, 0],
+           [1, 0, 0, 0, 0]])
+    """
+    pos = np.asarray(pos)
+    n = pos.shape[0]
+    if not (np.unique(pos) == np.arange(n)).all():
+        raise ValueError(f"Input is not a permutation of range({n})")
+    M = np.zeros((n,n), dtype=Int)
+    M[np.arange(n), pos] = 1
+    return M
+
+
+def permutation_parity(pos):
+    """Compute the parity of a permutation of the numbers 0..len(pos)
+
+    The parity is the determinant of the permutation matrix and is either
+    +1 (even) or -1 (odd).
+
+    Parameters
+    ----------
+    pos: :term:`array_like`
+        An int array with a permutation of the numbers in range(len(pos)).
+
+    Returns
+    -------
+    int (+1|-1)
+        The parity of the permutation
+
+    Example
+    -------
+    >>> pos = [2,3,4,1,0]
+    >>> permutation_parity(pos)
+    -1
+    """
+    M = permutation_matrix(pos)
+    return int(np.linalg.det(M))
+
+
+def permutation_cycles(pos):
+    """Compute the cycles of a permutation of the numbers 0..len(pos)
+
+    A permutation can be decomposed in a number of cycles of subsequent
+    pair interchanges.
+
+    Parameters
+    ----------
+    pos: :term:`array_like`
+        An int array with a permutation of the numbers in range(len(pos)).
+
+    Returns
+    -------
+    Varray
+        A Varray where the rows are the cycles of the permutation.
+
+    Example
+    -------
+    >>> pos = [2,3,4,1,0]
+    >>> permutation_cycles(pos)
+    Varray([[2, 4, 0], [3, 1]])
+
+    The permutation [2,3,4,1,0] can thus be obtained from [0,1,2,3,4] by
+    subsequently interchanging the elements (2,4), (4,0) and (3,1).
+    """
+    from .varray import Varray
+    pos = np.asarray(pos)
+    n = pos.shape[0]
+    if not (np.unique(pos) == np.arange(n)).all():
+        raise ValueError(f"Input is not a permutation of range({n})")
+    cycles = []
+    cyclelen = [0]
+    i = j = 0     # start index  and end value of cycle
+    cnt = n
+    while cnt > 0:
+        cnt -= 1
+        k = pos[i]
+        pos[i] = -1
+        cycles.append(k)
+        if j != k:
+            i = k
+            continue
+        else:
+            cyclelen.append(len(cycles))
+            w = where_1d(pos >= 0)
+            if len(w) > 0:
+                i = j = w[0]
+            else:
+                break
+    assert len(cycles) == n
+    assert (np.unique(cycles) == np.arange(n)).all()
+    return Varray(cycles, cyclelen)
+
+
+def permutation_parity2(pos):
+    """Compute the parity of a permutation of the numbers 0..len(pos)
+
+    The parity is the determinant of the permutation matrix and is either
+    +1 (even) or -1 (odd). The parity can also be computed from the
+    permutation cycles: the permutation is odd if (and only if) there
+    are an odd number of cycles of even length. This function computes
+    the parity from the cycles.
+
+    Parameters
+    ----------
+    pos: :term:`array_like`
+        An int array with a permutation of the numbers in range(len(pos)).
+
+    Returns
+    -------
+    int (+1|-1)
+        The parity of the permutation
+
+    See Also
+    --------
+    permutation_cycles: compute the cycle decomposition of the permutation
+    permutation_parity: compute the parity from the permutation matrix
+
+    Example
+    -------
+    >>> pos = [2,3,4,1,0]
+    >>> permutation_parity2(pos)
+    -1
+    """
+    cycle_lengths = permutation_cycles(pos).lengths
+    n_even = ((cycle_lengths % 2) == 0).sum()
+    return -1 if n_even % 2 else 1
+
+
 # selftest
 if __name__ == "__main__":
     import os
