@@ -82,13 +82,14 @@ def create_grid(nx, ny, cs=64, bg='yellow', fg='black', pt=24, st='normal',
                     '-draw', f"text {x},{y} '{k}'"])
 
     args.append(output)
-    P = pf.command(args)
+    P = pf.command(args, verbose=False, check=False)
     if P.returncode == 0:
         return output
 
 
 
-def sliding_puzzle(filename, nx, ny, shownumbers=False, numcolor='black'):
+def sliding_puzzle(filename, nx, ny, shownumbers=False, level='Random',
+                   numcolor='black'):
     """Create a sliding puzzle of size (nx,ny) from the image filename"""
 
     pf.resetAll()
@@ -99,43 +100,13 @@ def sliding_puzzle(filename, nx, ny, shownumbers=False, numcolor='black'):
     ne = nx * ny
     Base = pf.Formex('4:0123').replic2(nx, ny, 1., 1.)
     tc = Base.coords[..., :2] * (1./nx, 1./ny)
-
     tgt = np.arange(ne)
-
-    def shuffle():
-        """Shuffle cells and find a proper invisible cell"""
-        pos = np.random.permutation(ne)
-        #pos = np.arange(ne)
-        print(f"{pos=}")
-        parity = pf.at.permutation_parity(pos)
-        print(f"{parity=}")
-        #y0, x0 = divmod(tgt, nx)
-        y, x = divmod(pos, nx)
-        #taxicab = abs(y-y0) + abs(x-x0)
-        taxicab = y+x
-        print(f"{taxicab=}")
-        if parity > 0:
-            invis = np.where(taxicab % 2 == 0)[0]
-        else:
-            invis = np.where(taxicab % 2 == 1)[0]
-        last = np.where(pos==ne-1)[0][0]
-        print("invis candidates:", invis)
-        print(f"last {last} in invis: {last in invis}")
-        if last in invis:
-            invis = last
-        else:
-            invis = np.random.choice(invis)
-        return pos, invis
-
-
-    pos, invis = shuffle()
-    print("INVIS", invis)
     pos = np.arange(ne)
     invis = ne-1
+    solvable = level == 'Moves'
+    nmoves = 0
 
-    tc = tc[pos]
-
-    def setMoves(tocell):
+    def get_moves(tocell):
         """Set possible moves to cell"""
         y, x = divmod(tocell, nx)
         # print(f"{tocell=} -> {x=}, {y=}")
@@ -150,80 +121,100 @@ def sliding_puzzle(filename, nx, ny, shownumbers=False, numcolor='black'):
             moves[tocell+nx] = 'd'
         return moves
 
-    def move(fromcell, tocell, dir):
-        nonlocal A, B
-        # print(f"Moving cell {fromcell} to {tocell} in direction {dir}")
-        pos[[fromcell, tocell]] = pos[[tocell, fromcell]]
-        tc[[fromcell, tocell]] = tc[[tocell, fromcell]]
+    def adjacent(cell1, cell2):
+        """Check if cells are adjacent"""
+        return cell1 in get_moves(cell2)
+
+    def move(cell1, cell2):
+        """Interchange cell1 and cell2. Return the incorrect cells"""
+        nonlocal nmoves
+        pos[[cell1, cell2]] = pos[[cell2, cell1]]
+        tc[[cell1, cell2]] = tc[[cell2, cell1]]
         ok = pos == tgt
-        done = ok.all()
+        todo = np.where(~ok)[0]
+        done = len(todo) == 0
         color[:, 3] = 0.5
         color[ok, 3] = 1.0
-        # color[:, 3] = np.where(ok, 1.0, 0.6)
-        # print(color[:, 3])
-        color[fromcell, 3] = invisible if not done else 1.0
+        nmoves += 1
+        return todo
+
+    def draw():
+        nonlocal A
+        """Draw the new situation"""
         A = pf.draw(Base, texture=filename, color=color, texmode=2, texcoords=tc,
                     undraw=A)
         if shownumbers:
-            pf.undraw(B)   # todo: add undraw to drawNumbers
-            B = pf.drawNumbers(Base, numbers=pos, gravity='c', color=numcolor,
-                               size=40)
-        return done
+            showNumbers()
 
+    def showNumbers():
+        nonlocal B
+        pf.undraw(B)   # todo: add undraw to drawNumbers
+        B = pf.drawNumbers(Base.coords[:, 2], numbers=pos, gravity='sw',
+                           color=numcolor, size=30)
 
-    def random_moves(n=0, sleep=0):
-        """Do n random moves"""
-        nonlocal invis
-        while n > 0:
-            n -= 1
-            moves = setMoves(invis)
-            print(f"{moves=}")
-            cell = np.random.choice(list(moves.keys()))
-            print(f"{cell=}")
-            done = move(cell, invis, moves[cell])
-            if done:
-                print("Congrats, you've solved the puzzle")
-                C = pf.drawText(
-                    "CONGRATULATIONS!",
-                    pos=(pf.canvas.width()/2, pf.canvas.height()/2),
-                    size=100, color='red', gravity='c')
-                pf.sleep(3)
-                if shownumbers:
-                    pf.undraw(B)
-                pf.undraw(C)
-                break
-            else:
-                # print(f"{pos}")
-                invis = cell
-            if sleep:
-                pf.sleep(sleep)
-
-
-    def quick_moves(n=0):
+    def shuffle_by_moves(n=0):
         """Do n random moves without showing"""
         nonlocal invis
         while n > 0:
             n -= 1
-            moves = setMoves(invis)
+            moves = get_moves(invis)
             cell = np.random.choice(list(moves.keys()))
             pos[[invis, cell]] = pos[[cell, invis]]
             tc[[invis, cell]] = tc[[cell, invis]]
-            invis=cell
+            invis = cell
 
-    quick_moves(100)
-    print(pos)
+    def taxicab_parity(invis, nx):
+        """Compute taxicab parity of the invis location"""
+        y, x = divmod(invis, nx)
+        return (y + x) %2
 
+    def get_invariant(pos, invis):
+        """Compute and display parity"""
+        perm_parity = {-1:1, 1:0}[pf.at.permutation_parity(pos)]
+        tax_parity = taxicab_parity(invis, nx)
+        invariant = (perm_parity + tax_parity) % 2
+        # print(f"Invariant = {perm_parity}, {tax_parity}, {invariant}")
+        return invariant
+
+    def shuffle_random():
+        """Shuffle cells and find a proper invisible cell"""
+        nonlocal invis
+        np.random.shuffle(pos)
+        tc[:] = tc[pos]
+        invis = np.where(pos==ne-1)[0][0]
+        # print(f"{pos=}, {invis=}")
+        invariant = get_invariant(pos, invis)
+        final_invariant = taxicab_parity(ne-1, nx)
+        # print(f"{final_invariant=}")
+        if invariant != final_invariant:
+            print(f"UNSOLVABLE: I will swap cells 0 and 1")
+            cell0 = np.where(pos==0)[0][0]
+            cell1 = np.where(pos==1)[0][0]
+            pos[cell0] = 1
+            pos[cell1] = 0
+            print(f"{pos=}, {invis=}")
+            invariant = get_invariant(pos, invis)
+            if invariant != final_invariant:
+                pf.warning("This puzzle will need a swap at the end")
+
+
+    if level == 'Moves':
+        shuffle_by_moves(10*ne)
+    else:
+        shuffle_random()
+
+    # print(f"STARTING {pos=}, {invis=}")
     color = pf.colorArray([(1., 1., 1., 1.0)] * ne)
-    invisible = 0.1  # 0.3 to make slightly visible
+    invisible = 0.0  # 0.2 to make slightly visible
     color[invis, 3] = invisible
     A = pf.draw(Base, texture=filename, color=color, texmode=2, texcoords=tc)
+    B = None
     pf.lockView()
     if shownumbers:
-        B = pf.drawNumbers(Base, numbers=pos, gravity='c', color=numcolor,
-                           size=40)
+        showNumbers();
     print("Click on a cell to move it to the free space")
     while True:
-        moves = setMoves(invis)
+        moves = get_moves(invis)
         # print(f"{moves=}")
         sel = pf.pick('element', prompt='', oneshot=True)
         # print(sel)
@@ -231,9 +222,20 @@ def sliding_puzzle(filename, nx, ny, shownumbers=False, numcolor='black'):
             cell = sel[0][0]
             # print(f"{cell=}")
             if cell in moves:
-                done = move(cell, invis, moves[cell])
-                if done:
-                    print("Congrats, you've solved the puzzle")
+                todo = move(cell, invis)
+                invis = cell
+                # get_invariant(pos, invis)
+                if not solvable and len(todo) == 2 and (todo != invis).all():
+                    print(f"Possible block {todo=} {invis=}")
+                    print("Cells are adjacent:", adjacent(*todo))
+                    if pf.ack(f"This puzzle is not solvable. Should I swap "
+                              f"cells {todo[0], todo[1]}?"):
+                        todo = move(*todo)
+                color[invis, 3] = 1.0 if len(todo) == 0 else invisible
+                draw()
+                if len(todo) == 0:
+                    print(f"Congrats, you've solved the puzzle in "
+                          f"{nmoves} moves = {nmoves/ne} moves per cell")
                     C = pf.drawText(
                         "CONGRATULATIONS!",
                         pos=(pf.canvas.width()/2, pf.canvas.height()/2),
@@ -243,13 +245,11 @@ def sliding_puzzle(filename, nx, ny, shownumbers=False, numcolor='black'):
                         pf.undraw(B)
                     pf.undraw(C)
                     break
-                else:
-                    # print(f"{pos}")
-                    invis = cell
             else:
                 print("Can not move this cell")
         else:
-            if pf.ack("No cell picked: do you want to stop playing?"):
+            if pf.ask("No cell picked: stop or continue?",
+                      ['Stop', 'Continue']) == 'Stop':
                    break
 
 
@@ -282,10 +282,12 @@ def run():
         viewer,   # image previewing widget
         _I('nx', 4, min=2, text='Number of cells in horizontal direction'),
         _I('ny', 4, min=2, text='Number of cells in vertical direction'),
-        _I('shownumbers', False, text='Show cell numbers'),
+        _I('shownumbers', True, text='Show cell numbers'),
+        _I('level', choices=['Random', 'Moves'],
+           text='Shuffling method'),
         ])
     if res:
-        print(res)
+        # print(res)
         if pf.Path(res['filename']).name == 'puzzle.png':
             filename = create_grid(res['nx'], res['ny'], ofs=1,
                                    numbers=not res['shownumbers'])
