@@ -325,7 +325,9 @@ class Labels:
 
     def undraw(self):
         """Remove the labels from the rendering"""
-        pg.undraw(self.actors)
+        if pf.canvas:   # Test because Tools menu Labels may be created
+                        # before canvas
+            pg.undraw(self.actors)
 
 
 def labelPoints(labels=None, gentext=None, edit=False):

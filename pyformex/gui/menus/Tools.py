@@ -49,7 +49,6 @@ Dialog = pg.Dialog
 if pf.options.doctest is None:
     LABELS = tools.Labels()
 
-
 def labelPoints(edit=False):
     tools.labelPoints(LABELS, edit=edit)
 
@@ -414,7 +413,7 @@ def sendMail():
         pf.warning("You have to configure your email settings first")
         return
 
-    res = pg.askItems([
+    res = pg.askItems(caption='pyFormex sendmail', items=[
         _I('sender', sender, text="From:", readonly=True),
         _I('to', '', text="To:"),
         _I('cc', '', text="Cc:"),
@@ -424,15 +423,12 @@ def sendMail():
     if not res:
         return
 
-    print(**res)
-    msg = res['text']
-    print(msg)
-    to = res['to'].split(',')
-    cc = res['cc'].split(',')
-    sendmail.sendmail(message=msg, sender=res['sender'], to=to+cc)
-    print("Mail has been sent to %s" % to)
-    if cc:
-        print("  with copy to %s" % cc)
+    print(res)
+    msg = sendmail.message(**res)
+    sendmail.send_message(msg)
+    print("Mail has been sent to", res['to'])
+    if res['cc']:
+        print("  with copy to", res['cc'])
 
 ###################### images #############################
 
@@ -514,75 +510,71 @@ def showImage3D():
         pf.drawImage3D(im, pixel=res['pixel cell'])
 
 
-################### menu #################
+########## The menu ##########
 
-def create_menu(before='help'):
-    """Create the Tools menu."""
-    MenuData = [
-        ('Labels', [
-            ('Quick Create/Remove', labelPoints, {'data': False}),
-            ('Create/Edit/Remove', labelPoints, {'data': True}),
-            ('Customize', labelPointsDialog),
-            ('Hide Labels', LABELS.undraw),
-            ('Show Labels', LABELS.draw),
-            ('Clear Labels', LABELS.clear),
-            ('Print Labels', LABELS.printc),
-        ]),
-        ('Query/Label 2D', [
-            ('Point', labelPoints2DDialog, {'data': 'point'}),
-            ('Coords', labelPoints2DDialog, {'data': 'coords'}),
-            ('Distance', labelPoints2DDialog, {'data': 'dist'}),
-            ('Angle', labelPoints2DDialog, {'data': 'angle'}),
-        ]),
-        ('Query', [
-            ('Actors', toolbar.query, {'data': 'actor'}),
-            ('Elements', toolbar.query, {'data': 'element'}),
-            ('Points', toolbar.query, {'data': 'point'}),
-            ('Distance', toolbar.query_distance),
-            ('Angle', toolbar.query_angle),
-        ]),
-        ('Pick', [
-            ("Actors", toolbar.picksel, {'data': 'actor'}),
-            ("Elements", toolbar.picksel, {'data': 'element'}),
-            ("Points", toolbar.picksel, {'data': 'point'}),
-        ]),
-        ('With picked', [
-            ('Show Report', report_selection),
-            ('Set Property', setprop_selection),
-            ('Remove', remove_selection),
-            ('Grow', grow_selection),
-            ('Partition', partition_selection),
-            ('Get Partition', get_partition),
-            # ('Export', export_selection),
-            ('Focus', focus_selection),
-            ('Actor dialog', actor_dialog),
-        ]),
-        ("Remove Highlights", pg.removeHighlight),
-        ("---", None),
-        ("Create Plane", [
-            ("Coordinates",
-             [("Point and normal", createPlaneCoordsPointNormal),
-              ("Three points", createPlaneCoords3Points),
-              ]),
-            ("Visually",
-             [("Three points", createPlaneVisual3Points),
-              ]),
-        ]),
-        ('Planes', [
-            ("Select", planes.ask),
-            ("Draw Selection", planes.draw),
-            ("Forget Selection", planes.forget),
-        ]),
-        ("---", None),
-        ("Show an Image file on the canvas", showImage),
-        ("Show an Image file as Formex", showImage3D),
-        ("DOS to Unix", dos2unix, dict(
-            tooltip="Convert a text file from DOS to Unix line terminators")),
-        ("Unix to DOS", unix2dos),
-        ("Send Mail", sendMail),
-        ("---", None),
-    ]
-    return menu.Menu('Tools', items=MenuData, parent=pf.GUI.menu, before=before)
-
+menu_items = [
+    ('Labels', [
+        ('Quick Create/Remove', labelPoints, {'data': False}),
+        ('Create/Edit/Remove', labelPoints, {'data': True}),
+        ('Customize', labelPointsDialog),
+        ('Hide Labels', LABELS.undraw),
+        ('Show Labels', LABELS.draw),
+        ('Clear Labels', LABELS.clear),
+        ('Print Labels', LABELS.printc),
+    ]),
+    ('Query/Label 2D', [
+        ('Point', labelPoints2DDialog, {'data': 'point'}),
+        ('Coords', labelPoints2DDialog, {'data': 'coords'}),
+        ('Distance', labelPoints2DDialog, {'data': 'dist'}),
+        ('Angle', labelPoints2DDialog, {'data': 'angle'}),
+    ]),
+    ('Query', [
+        ('Actors', toolbar.query, {'data': 'actor'}),
+        ('Elements', toolbar.query, {'data': 'element'}),
+        ('Points', toolbar.query, {'data': 'point'}),
+        ('Distance', toolbar.query_distance),
+        ('Angle', toolbar.query_angle),
+    ]),
+    ('Pick', [
+        ("Actors", toolbar.picksel, {'data': 'actor'}),
+        ("Elements", toolbar.picksel, {'data': 'element'}),
+        ("Points", toolbar.picksel, {'data': 'point'}),
+    ]),
+    ('With picked', [
+        ('Show Report', report_selection),
+        ('Set Property', setprop_selection),
+        ('Remove', remove_selection),
+        ('Grow', grow_selection),
+        ('Partition', partition_selection),
+        ('Get Partition', get_partition),
+        # ('Export', export_selection),
+        ('Focus', focus_selection),
+        ('Actor dialog', actor_dialog),
+    ]),
+    ("Remove Highlights", pg.removeHighlight),
+    ("---", None),
+    ("Create Plane", [
+        ("Coordinates",
+         [("Point and normal", createPlaneCoordsPointNormal),
+          ("Three points", createPlaneCoords3Points),
+          ]),
+        ("Visually",
+         [("Three points", createPlaneVisual3Points),
+          ]),
+    ]),
+    ('Planes', [
+        ("Select", planes.ask),
+        ("Draw Selection", planes.draw),
+        ("Forget Selection", planes.forget),
+    ]),
+    ("---", None),
+    ("Show an Image file on the canvas", showImage),
+    ("Show an Image file as Formex", showImage3D),
+    ("DOS to Unix", dos2unix, dict(
+        tooltip="Convert a text file from DOS to Unix line terminators")),
+    ("Unix to DOS", unix2dos),
+    ("Send Mail", sendMail),
+    ("---", None),
+]
 
 # End

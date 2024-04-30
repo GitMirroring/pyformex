@@ -40,7 +40,7 @@ _level = 'normal'
 _topics = ['Mesh', 'Geometry']
 _techniques = ['Octree', 'Vtk']
 
-from pyformex.gui.draw import *
+from pyformex import *
 from pyformex.simple import sphere3
 from pyformex.plugins.vtk_itf import octree
 
