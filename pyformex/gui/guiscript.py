@@ -823,11 +823,9 @@ Your background task has finished. The result of the process is::
 ########################## print information ################################
 
 
-def printbbox():
-    print(pf.canvas.bbox)
-
 def printviewportsettings():
     pf.GUI.viewports.printSettings()
+
 
 def reportCamera():
     """Print the current camera report"""
@@ -836,7 +834,7 @@ def reportCamera():
 
 #################### camera ##################################
 
-def get_factor(factor):
+def _get_factor(factor):
     if isinstance(factor, str):
         factor = pf.cfg['gui/' + factor]
     else:
@@ -845,47 +843,47 @@ def get_factor(factor):
 
 # Digital zoom
 def zoomIn(factor='zoomfactor'):
-    pf.canvas.camera.zoomArea(1./get_factor(factor))
+    pf.canvas.camera.zoomArea(1./_get_factor(factor))
     pf.canvas.update()
 def zoomOut(factor='zoomfactor'):
-    pf.canvas.camera.zoomArea(get_factor(factor))
+    pf.canvas.camera.zoomArea(_get_factor(factor))
     pf.canvas.update()
 
 # Digital pan/tilt
 def panRight(factor='panfactor'):
-    pf.canvas.camera.transArea(-get_factor(factor), 0.)
+    pf.canvas.camera.transArea(-_get_factor(factor), 0.)
     pf.canvas.update()
 def panLeft(factor='panfactor'):
-    pf.canvas.camera.transArea(get_factor(factor), 0.)
+    pf.canvas.camera.transArea(_get_factor(factor), 0.)
     pf.canvas.update()
 
 def panUp(factor='panfactor'):
-    pf.canvas.camera.transArea(0., -get_factor(factor))
+    pf.canvas.camera.transArea(0., -_get_factor(factor))
     pf.canvas.update()
 def panDown(factor='panfactor'):
-    pf.canvas.camera.transArea(0., get_factor(factor))
+    pf.canvas.camera.transArea(0., _get_factor(factor))
     pf.canvas.update()
 
 # Rotate around focus
 def rotRight(factor='rotfactor'):
-    pf.canvas.camera.rotate(get_factor(factor), 0, 1, 0)
+    pf.canvas.camera.rotate(_get_factor(factor), 0, 1, 0)
     pf.canvas.update()
 def rotLeft(factor='rotfactor'):
-    pf.canvas.camera.rotate(-get_factor(factor), 0, 1, 0)
+    pf.canvas.camera.rotate(-_get_factor(factor), 0, 1, 0)
     pf.canvas.update()
 
 def rotUp(factor='rotfactor'):
-    pf.canvas.camera.rotate(-get_factor(factor), 1, 0, 0)
+    pf.canvas.camera.rotate(-_get_factor(factor), 1, 0, 0)
     pf.canvas.update()
 def rotDown(factor='rotfactor'):
-    pf.canvas.camera.rotate(get_factor(factor), 1, 0, 0)
+    pf.canvas.camera.rotate(_get_factor(factor), 1, 0, 0)
     pf.canvas.update()
 
 def twistLeft(factor='rotfactor'):
-    pf.canvas.camera.rotate(get_factor(factor), 0, 0, 1)
+    pf.canvas.camera.rotate(_get_factor(factor), 0, 0, 1)
     pf.canvas.update()
 def twistRight(factor='rotfactor'):
-    pf.canvas.camera.rotate(-get_factor(factor), 0, 0, 1)
+    pf.canvas.camera.rotate(-_get_factor(factor), 0, 0, 1)
     pf.canvas.update()
 
 def barrelRoll(n=36):
@@ -899,12 +897,12 @@ def barrelRoll(n=36):
 def dollyOut(factor='zoomfactor'):
     if not pf.canvas.camera.perspective:
         utils.warn('warn_dolly_zoom_projection')
-    pf.canvas.camera.dolly(get_factor(factor))
+    pf.canvas.camera.dolly(_get_factor(factor))
     pf.canvas.update()
 def dollyIn(factor='zoomfactor'):
     if not pf.canvas.camera.perspective:
         utils.warn('warn_dolly_zoom_projection')
-    pf.canvas.camera.dolly(1./get_factor(factor))
+    pf.canvas.camera.dolly(1./_get_factor(factor))
     pf.canvas.update()
 
 def truck(right=0., up=0., out=0.):

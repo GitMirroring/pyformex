@@ -241,6 +241,13 @@ class Project(TrackedDict):
         self.createDatabases()
 
 
+    __repr__ = object.__repr__   # override dict.__repr__
+
+
+    def __str__(self):
+        return self.pformat()
+
+
     def load(self, filename=None, **kargs):
         """Load a project from file.
 
@@ -432,18 +439,32 @@ class Project(TrackedDict):
         return self.contents(**kargs)
 
 
-    @staticmethod
-    def add_type(name, obj):
+    def add_type(self, name, obj):
         return self._display['Name+Type'](name, obj)
 
-    @staticmethod
-    def strip_type(name_type):
+
+    def strip_type(self, name_type):
         return name_type.split(self._sep)[0]
 
 
     @property
     def _drawable(self):
         return self.filtered('drawable')
+
+
+    def pformat(self, header='Project contents:\n', keys=None):
+        """Pretty print (some) contents"""
+        if keys is None:
+            keys = sorted(self.keys())
+        s = header
+        for k in keys:
+            s += f"* {k}: {pf.utils.indentTail(str(self[k]))}\n"
+        return s
+
+
+    def pprint(self, *args, **kargs):
+        """Pretty print (some) contents"""
+        print(self.pformat(*args, **kargs))
 
 
     def rename(self, oldname, newname):
@@ -546,12 +567,6 @@ class Project(TrackedDict):
         {'a': 0, 'b': 1, 'c': 2}
         """
         self.update(zip(names, values))
-
-    # @property
-    # @memoize
-    # def selectgeom(self):
-    #     """A selector of Geometry objects from the project"""
-    #     return objects.DrawableObjects(clas=Geometry)
 
 
     def createDatabases(self):

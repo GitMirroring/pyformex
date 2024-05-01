@@ -1054,7 +1054,7 @@ def exitDialog():
     print(f"Project contents: {pf.PF.contents()}")
 
     options = ["Save", "SaveAs", "Ignore", "Cancel"]
-    ans = ask("There are unsaved objects in your Project. What shall I do?",
+    ans = ask("There are unsaved changes to your Project. What shall I do?",
               options, caption="pyFormex Exit Dialog")
     if ans == "Save":
         return menus.Project.saveProject()

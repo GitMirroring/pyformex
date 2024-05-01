@@ -71,6 +71,7 @@ exec_version() {
 ECHO=":"   # do nothing command (implements -D option)
 PYTHON=${PYTHON:-python3}     # Python interpreter to use
 PYOPTS=-O    # Python interpreter options
+#PYOPTS=      # -O caused segmentation fault on exit
 VERSION=   # A specified pyFormex version
 
 # Undocumented PRE-pyformex options

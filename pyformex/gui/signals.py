@@ -48,6 +48,7 @@ class Signals(QtCore.QObject):
     - SAVE: save current rendering
     - FULLSCREEN: toggle fullscreen mode
     - VALIDATED: the dialog data were validated
+    - SELECTED: a selection has been made
     - RECTANGLE: a rectangle has been picked
     """
     CANCEL = Signal()
@@ -58,6 +59,7 @@ class Signals(QtCore.QObject):
     SAVE = Signal()
     FULLSCREEN = Signal()
     VALIDATED = Signal()
+    SELECTED = Signal()
 
 
 # End

@@ -814,11 +814,16 @@ class InputSelect(InputItem):
 
         self.updateGeometry()
 
-    def setSelected(self, selected, flag=True):
+    def setSelected(self, selected, flag=True, excl=False):
         """Mark the specified items as selected or not."""
-        for s in selected:
-            for i in self.input.findItems(s, QtCore.Qt.MatchExactly):
-                i.setSelected(flag)
+        if excl:
+            for i in range(self.input.count()):
+                it = self.input.item(i)
+                it.setSelected(it.text() in selected)
+        else:
+            for s in selected:
+                for i in self.input.findItems(s, QtCore.Qt.MatchExactly):
+                    i.setSelected(flag)
 
     def setChecked(self, selected, flag=True):
         """Mark the specified items as checked or not."""
@@ -1061,9 +1066,12 @@ class InputPush(InputItem):
         The list of possible values. If ``value`` is specified and not
         contained in ``choices``, it is prepended to it. If not specified,
         it is set to a list containing only the specified ``value``.
-    func: callable, optional
-        A function that will be called whenever the currently selected value
-        is changed.
+    func: callable
+        The function to call when the button is clicked. The function
+        receives the input field as argument. From this argument, the field's
+        attributes like name, value(), text, can be retrieved.
+        The function should return the value to be set, or None if it is to be
+        unchanged. If no function is specified, the value can not be changed.
     icons: list, optional
         List of icon names to display on the buttons. The list should have
         the same length as choices. A None may be used for buttons that do
@@ -1080,12 +1088,6 @@ class InputPush(InputItem):
     small: bool, optional
         If True, small buttons are used instead of the normal ones. This may
         be a good option if you have a lot of choices.
-    func: callable
-        The function to call when the button is clicked. The function
-        receives the input field as argument. From this argument, the field's
-        attributes like name, value(), text, can be retrieved.
-        The function should return the value to be set, or None if it is to be
-        unchanged. If no function is specified, the value can not be changed.
 
     Raises
     ------
@@ -1096,11 +1098,14 @@ class InputPush(InputItem):
     InputCombo: alternate selection widget using a combo box
     InputRadio: alternate selection widget using radio buttons
     InputSelect: selection widget allowing zero, one or more selected items
-
     """
+    # TODO: under development: checkable=False: no button is checked, value
+    #       is '', func receives the clicked button as a parameter
+    #       This is proper for an execution function. Could become a standalone
+    #       class ButtonGroup (to be merged with ButtonBox?)
     def __init__(self, name, value=None, choices=[], func=None, icons=None,
                  iconsonly=False, direction='h', count=0,
-                 small=False, **kargs):
+                 small=False, checkable=True, **kargs):
         """Initialize the input item."""
         if not choices:
             value, choices = Dialog.sanitize_value_choices(value, choices)
@@ -1110,6 +1115,7 @@ class InputPush(InputItem):
         # self.input.setFlat(True)
         # self.input.setStyleSheet("QGroupBox { border: 0px;}")
         super().__init__(name, func=func, **kargs)
+        self.count = count
         if direction[0] == 'v' and count <= 0:
             self.box = QtWidgets.QVBoxLayout()
             self.box.setContentsMargins(0, 10, 0, 10)
@@ -1122,6 +1128,9 @@ class InputPush(InputItem):
 
         self.bg = QtWidgets.QButtonGroup()
         self.choices = choices
+        self.checkable = checkable
+        if self.func and not checkable:
+            self.bg.buttonClicked.connect(self.func)
         for i, v in enumerate(choices):
             if small:
                 b = QtWidgets.QToolButton()
@@ -1132,14 +1141,14 @@ class InputPush(InputItem):
             if not iconsonly:
                 b.setText(v)
 
-            b.setCheckable(True)
+            b.setCheckable(checkable)
             if icons and icons[i]:
                 b.setIcon(pyformexIcon(icons[i]))
 
-            if v == value:
+            if v == value and checkable:
                 b.setChecked(True)
 
-            if self.func:
+            if self.func and checkable:
                 b.clicked.connect(self.on_value_change)
 
             self.bg.addButton(b, i)
@@ -1168,10 +1177,16 @@ class InputPush(InputItem):
 
     def value(self):
         """Return the widget's value."""
-        return self.choices[self.bg.checkedId()]
+        bid = self.bg.checkedId()
+        if bid >= 0:
+            return self.choices[bid]
+        else:
+            return ''
 
     def setValue(self, val):
-        """Change the widget's value."""
+        """Change the widget's checked button."""
+        if not checkable:
+            return
         val = str(val)
         for b in self.bg.buttons():
             b.setChecked(b.text() == val)
@@ -2739,7 +2754,6 @@ class Dialog(QtWidgets.QDialog):
         if len(items) > 0:
             return items[0]
         else:
-            print(self.fieldNames())
             raise ValueError(f"No input field named: {name}")
             # return self.groups.get(name,None)
 
@@ -2906,7 +2920,7 @@ class Dialog(QtWidgets.QDialog):
         self.close()
 
 
-    def waitResults(self):
+    def waitResults(self, close=True, hide=False):
         """Wait for the results from an input dialog.
 
         Processes the user interaction with the dialog until the user
@@ -2927,7 +2941,10 @@ class Dialog(QtWidgets.QDialog):
         self.rejected.connect(loop.quit)
         loop.exec_()
         # self.results.returncode = self.returncode
-        self.close()
+        if hide:
+            self.hide()
+        if close:
+            self.close()
         return self.results
 
 

@@ -33,7 +33,7 @@ with pyFormex.
 
 .. metadata
   :level: advanced
-  :topics: text
+  :topics: text, font
   :techniques: contour, font
 """
 import pyformex as pf

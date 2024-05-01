@@ -94,9 +94,6 @@ class PluginMenu():
     def nicename(self):
         return self.name + ' Menu'
 
-    # def load(self, reload=False):
-    #     """Load the plugin menu"""
-
     def show(self, parent=None, before='help', reload=False):
         """Show the menu."""
         if pf.debugon(pf.DEBUG.PLUGIN):
@@ -138,7 +135,7 @@ class PluginMenu():
                 enabler(self.menu)
 
     def reload(self):
-        self.load(reload=True)
+        self.show(reload=True)
 
     def close(self):
         """Close the menu."""

@@ -4574,7 +4574,7 @@ def otherAxes(i):
     return ((i+1) % 3, (i+2) % 3)
 
 
-def bbox(objects):
+def bbox(obj):
     """Compute the bounding box of a list of objects.
 
     The bounding box of an object is the smallest rectangular cuboid
@@ -4585,8 +4585,8 @@ def bbox(objects):
 
     Parameters
     ----------
-    objects: object or list of objects
-        One or more (list or tuple) objects that have a method :meth:`bbox`
+    obj: object|list|tuple|dict
+        One or more (list, tuple or dict) objects that have a method :meth:`bbox`
         returning the object's bounding box as a Coords with two points.
 
     Returns
@@ -4610,13 +4610,17 @@ def bbox(objects):
     >>> bbox((Coords([-1.,1.,0.]),Coords([2,-3])))
     Coords([[-1., -3.,  0.],
             [ 2.,  1.,  0.]])
-
+    >>> bbox("abc")
     """
-    if not isinstance(objects, (list, tuple)):
-        objects = [objects]
-    bboxes = [f.bbox() for f in objects
-              if hasattr(f, 'bbox') and not np.isnan(f.bbox()).any()]
-    bboxes = [bb for bb in bboxes if bb is not None]
+    if isinstance(obj, dict):
+        obj = [obj.values()]
+    if not isinstance(obj, (list, tuple)):
+        try:
+            return obj.bbox()
+        except AttributeError:
+            return None
+    bboxes = [bbox(f) for f in obj]
+    bboxes = [bb for bb in bboxes if bb is not None and not np.isnan(bb).any()]
     if len(bboxes) == 0:
         o = origin()
         bboxes = [[o, o]]

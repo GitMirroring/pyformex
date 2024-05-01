@@ -41,6 +41,8 @@ def printwindow():
     r = pf.GUI.XGeometry()
     print(f"Qt geom(w,h,x,y): {r}")
 
+def printbbox():
+    print(pf.canvas.bbox())
 
 _geometry = None
 
@@ -130,7 +132,7 @@ menu_items = [
     ('Print Loaded Apps', pf.script.printLoadedApps),
     ('Print sys.path', printSysPath),
     ('Print loaded modules', printModules),
-    ('Print Bbox', pg.printbbox),
+    ('Print Scene Bbox', printbbox),
     ('Print Viewport Settings', pg.printviewportsettings),
     ('Print Window Geometry', printwindow),
     ## ('Reset Picking Mode',resetPick),

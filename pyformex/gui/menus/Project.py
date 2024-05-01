@@ -188,7 +188,8 @@ def listProject():
 
 def clearProject():
     """Clear the contents of the current project"""
-    pf.PF.clear()
+    if pf.ack("Are you sure you want to delete everything?"):
+        pf.PF.clear()
 
 
 def closeProject(save=None, clear=None):
@@ -238,57 +239,75 @@ class ProjectDialog(pg.Dialog):
     """Project Dialog"""
     def __init__(self, project, selector='public'):
         self.proj = project
-        # self.proj.setfilter(selector)
+        self.sel_actions = {
+            'Accept': self.accept_sel,
+            'List': self.list_sel,
+            'Print': self.print_sel,
+            'Bbox': self.print_bbox,
+            'Draw': self.draw_sel,
+            'Delete': self.delete_sel,
+            'Keep': self.keep_sel,
+            'Invert': self.invert_sel,
+            'Rename': self.rename_sel,
+            'Edit': self.edit_sel,
+        }
         # NOTE: filter has to come after objects because it sets it
         items = [
+            _I('action', choices=list(self.sel_actions.keys()), itemtype='push',
+               text='With selection:', func=self.on_sel_action, count=6,
+               checkable=False),
             _I('objects', itemtype='select', text='Contents',
-               empty_ok=True, maxh=0,
-               choices=self.proj.contents(selector), fast_sel=True),
-            _I('filter', selector, text='Filter',
-               choices=self.proj.available_filters(),
-               func=self.refresh_choices),
+               choices=self.proj.contents(selector), empty_ok=True, maxh=0,
+               # buttons=[('Refresh', self.refresh),],
+               fast_sel=True),
+            _C('', [
+                _I('filter', selector, text='Filter',
+                   choices=self.proj.available_filters(),
+                   func=self.refresh_choices),
+                ], spacer='r'),
+            _C('', [
+                _I('sort', self.proj.sortkey, text='Sorting',
+                   choices=list(self.proj._sorting.keys()),
+                   func=self.refresh_choices,
+                   tooltip="How to sort the contents"),
+                ], spacer='r'),
+            _C('', [
+                _I('display', self.proj.display, text='Display',
+                   choices=list(self.proj._display.keys()),
+                   func=self.refresh_choices,
+                   tooltip="How to sort the contents"),
+                ], spacer=''),
             _I('like', '', func=self.refresh_choices, text='Names matching',
                tooltip="A regular expression to match the full object key"),
-            _I('clas', '', text='Type',
-               buttons=[('Apply', self.refresh_choices)],
+            _I('clas', '', text='Type(s)', func=self.refresh_choices,
+               # buttons=[('Apply', self.refresh_choices)],
                tooltip="A class or tuple of classes"),
-            _I('sort', self.proj.sortkey, text='Sorting',
-               choices=list(self.proj._sorting.keys()),
-               itemtype='hradio', func=self.refresh_choices,
-               tooltip="How to sort the contents"),
-            _I('display', self.proj.display, text='Display',
-               choices=list(self.proj._display.keys()),
-               itemtype='hradio', func=self.refresh_choices,
-               tooltip="How to sort the contents"),
         ]
         actions = [
             ('Refresh', self.refresh),
-            ('Delete', self.delete_sel),
-            ('Draw', self.draw_sel),
-            ('Print', self.print_sel),
-            ('Print All', self.print_all),
-            ('Close', self.hide),
+            ('List All', self.list_all),
+            ('Hide', self.hide),
         ]
-        super().__init__(caption='Project Dialog', items=items,
+        super().__init__(caption='Project Manager', items=items,
                          actions=actions)
 
     def refresh_choices(self, item=None):
-        print(f"Refresh from {item}")
+        # print(f"Refresh from {item}")
         try:
             fname = self['filter'].value()
         except:
-            print("Can not get 'filter'")
+            # print("Can not get 'filter'")
             fname = 'public'
         try:
             like = self['like'].value()
         except:
-            print("Can not get 'like'")
+            # print("Can not get 'like'")
             like = ''
         try:
             clas = self['clas'].value()
             clas = eval(clas) if clas else None
         except:
-            print("Can not get 'clas'")
+            # print("Can not get 'clas'")
             clas = None
         if not like:
             like = None
@@ -306,7 +325,8 @@ class ProjectDialog(pg.Dialog):
     # TODO: this is unfinished
     def refresh_selection(self):
         # selection = [n for n in self.selection() if n in self.proj]
-        # self['objects'].setChoices(self.proj.contents(selector))
+        #self['objects'].setChoices(self.proj.contents(selector))
+        #self['objects'].setSelected(
         pass
 
     def refresh(self):
@@ -319,21 +339,56 @@ class ProjectDialog(pg.Dialog):
         pf.PM = pm = None
         event.accept()
 
+    def on_sel_action(self, button):
+        sel = self.selection
+        if not sel:
+            return
+        action = button.text()
+        if action in self.sel_actions:
+            self.sel_actions[action]()
+
+    @property
+    def choices(self):
+        return [pf.PF.strip_type(n) for n in self['objects']._choices_]
+
     @property
     def selection(self):
         return [pf.PF.strip_type(n) for n in self['objects'].value()]
 
     @selection.setter
     def selection(self, names):
-        print(f"SET SELECTION TO {names}")
-        self['objects'].setChoices(
-            [self.proj._display[self.proj.display](name, self.proj[name])])
+        print(f"SET SELECTION TO {names=}")
+        print(f"{self['objects']._choices_=}")
+        displ_names = [n for n in self['objects']._choices_
+                       if pf.PF.strip_type(n) in names]
+        print(f"{displ_names=}")
+        self['objects'].setSelected(displ_names, excl=True)
 
-    def print_all(self):
-        print([pf.PF.strip_type(n) for n in self['objects']._choices_])
+    #TODO: this should be implemented by setting a persistent filter in Project
+    def sel_objects(self):
+        """Return the selected objects"""
+        return dict([i for i in pf.PF.items() if i[0] in self.selection])
+
+    def sel_values(self):
+        return [pf.PF[name] for name in self.selection]
+
+    def not_implemented(self):
+        pf.warning("This option is not implemented (yet)")
+
+    edit_sel = not_implemented
+
+    def list_all(self):
+        """Print all names passing filter"""
+        print(self.choices)
+
+    def list_sel(self):
+        print(self.selection)
 
     def print_sel(self):
-        print(self.selection)
+        pf.PF.pprint('Project selection:\n', self.selection)
+
+    def print_bbox(self):
+        print(pf.bbox(self.sel_values()))
 
     def draw_sel(self):
         print(f"DRAW {self.selection}")
@@ -346,87 +401,69 @@ class ProjectDialog(pg.Dialog):
         self.selection = []
         self.refresh_choices()
 
+    def keep_sel(self):
+        pf.PF.forget([k for k in pf.PF.keys() if k not in self.selection])
+        self.refresh_choices()
 
-pf.PM = pm = None
+    def invert_sel(self):
+        self.selection = [k for k in self.choices if k not in self.selection]
+        self.refresh_selection()
+
+    def rename_sel(self):
+        """Rename selected variables"""
+        newnames = []
+        for name in self.selection:
+            res = pg.askItems([('Name', name)], caption='Rename variable')
+            if res:
+                newname = res['Name']
+                if newname != name:
+                    if newname in pf.PF:
+                        pf.warning(f"An object named {newname} already exists. "
+                                   f"I will not rename {name}.")
+                        newname = name
+                    else:
+                        pf.PF.rename(name, newname)
+            newnames.append(newname)
+        self.refresh_choices()
+        self.selection = newnames
+
+    def accept_sel(self):
+        if self.validate():
+            self.returncode = pg.Dialog.ACCEPTED
+            self.signals.SELECTED.emit()
+        else:
+            self.returncode = pg.Dialog.REJECTED
+            self.results = {}
+
+    def wait_sel(self, close=False, hide=False):
+        from ..widgets import QtCore
+        self.show()
+        loop = QtCore.QEventLoop()
+        self.signals.SELECTED.connect(loop.quit)
+        self.rejected.connect(loop.quit)
+        loop.exec_()
+        if hide:
+            self.hide()
+        if close:
+            self.close()
+        return self.results
+
+    def ask_sel(self):
+        sel = self.wait_sel()
+        if self.returncode == pg.Dialog.ACCEPTED:
+            return self.selection
+
+pf.PM = None
 
 def projectmanager():
     """Select and draw global variables."""
-    global pm
-    if pm is None:
-        pf.PM = pm = ProjectDialog(pf.PF)
-    pm.show()
-
+    if pf.PM is None:
+        pf.PM = ProjectDialog(pf.PF)
+    pf.PM.show()
+    return pf.PM
 
 def printall():
-    """Print all project names."""
-    print(pf.PF.contents(sort=True))
-
-
-def setfilter():
-    """Set a filter."""
-    res = pf.askItems(caption="Set Project Filter", items=[
-        _I('filter', pf.PF.selector, choices=pf.PF.available_filters()),
-    ])
-    if res:
-        pf.PF.setfilter(res['filter'])
-
-
-def select():
-    """Select and draw global variables."""
-    res = pf.askItems(caption="Select objects", items=[
-        _I('objects', itemtype='select', choices=pf.PF.names()),
-    ])
-    if res:
-        objects = res['objects']
-        print(objects)
-        pf.draw(objects)
-
-
-
-def printsel():
-    """Print selected project names."""
-    print(pf.PF._objects.names)
-
-
-def printval():
-    """Print selected global variables."""
-    pf.PF._objects.ask()
-    pf.PF._objects.printval()
-
-
-def printbbox():
-    """Print selected global variables."""
-    pf.PF._geometry.ask()
-    pf.PF._geometry.printbbox()
-
-
-def draw():
-    """Draw selected variables."""
-    pf.PF._geometry.ask()
-
-
-def keep_():
-    """Keep global variables."""
-    pf.PF._objects.ask()
-    pf.PF._objects.keep()
-
-
-def forget_():
-    """Forget global variables."""
-    pf.PF._objects.ask()
-    pf.PF._objects.forget()
-
-
-def create():
-    """Create a new global variable with default initial contents."""
-    res = pg.askItems([('name', '')])
-    if res:
-        name = res['name']
-        if name in pf.PF:
-            pf.warning(f"{name=} already exists!")
-        else:
-            pf.PF.update({name: '__initial__'})
-
+    print(sorted(pf.PF.keys()))
 
 def edit():
     """Edit a global variable."""
@@ -444,25 +481,6 @@ def edit():
                 print(res)
                 pf.PF.update(res)
 
-
-def rename_():
-    """Rename a global variable."""
-    pf.PF._objects.ask(single=True)
-    F = pf.PF._objects.check(single=True)
-    if F is not None:
-        oldname = pf.PF._objects.names[0]
-        res = pg.askItems([('Name', oldname)], caption='Rename variable')
-        if res:
-            name = res['Name']
-            pf.PF.update({name: F})
-            pf.PF._objects.forget()
-            pf.PF._objects.set(name)
-
-
-def delete_all():
-    printall()
-    if pg.ack("Are you sure you want to unrecoverably delete all global variables?"):
-        pf.PF.clear()
 
 
 def editFormex(F, name):
@@ -499,18 +517,8 @@ menu_items = [
     ('---', None),
     ('Manager', projectmanager),
     ('Clear', clearProject),
-    ('List Contents', printall),
-    ('Set filter', setfilter),
-    ('Select', select),
-    ('List Selection', printsel),
-    ('Print Value', printval),
-    ('Print BBox', printbbox),
-    ('Draw', draw),
-    ('Create', create),
+    ('Contents', printall),
     ('Change Value', edit),
-    ('Rename', rename_),
-    ('Keep', keep_),
-    ('Delete', forget_),
     ('---', None),
     ('Convert Old Project File', convertProjectFile),
     ('Uncompress Old Project File', uncompressProjectFile),

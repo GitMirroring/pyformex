@@ -39,6 +39,7 @@ pyFormex 4.0 marks a major step in pyFormex operational mode.
 - Globals menu incorporated in Project menu
 - generalized Coords.reflect, added reflectLine and reflectPoint
 - improved exit dialog (does not exit if saving did not succeed)
+- improved handling of duplicate windows
 - freeze module: can make data immutable
 - add ansi color handling for terminals
 - pf.draw has an undraw option
@@ -47,5 +48,8 @@ pyFormex 4.0 marks a major step in pyFormex operational mode.
 - improved warning system
 - unification of GUI menus and plugin menus
 - 'pyformex --nogui' now enters an interactive nonGUI mode
+- update the sendmail module to use ssl/tls
+- sendmail can be configured to use e.g. gmail account for sending mail
+- Tools menu contains a simple mail sending dialog
 
 .. End

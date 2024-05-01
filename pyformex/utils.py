@@ -1613,6 +1613,22 @@ def underlineHeader(s, c='-'):
     return s[:i] + '\n' + c*i + s[i:]
 
 
+def indent(text, n=2):
+    """Indent the lines of text"""
+    import textwrap
+    return textwrap.indent(text, ' ' * n)
+
+
+def indentTail(text, n=2):
+    """Indent the lines of text except the first one"""
+    first, *tail = text.split('\n', 1)
+    if tail:
+        return first + '\n' + indent(tail[0], n)
+    else:
+        # No '\n' in text
+        return first
+
+
 def sameLength(lines, length=-1, adjust='l'):
     """Make a sequence of strings the same length.
 
