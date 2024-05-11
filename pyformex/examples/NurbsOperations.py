@@ -226,7 +226,8 @@ def run():
         dialog.close()
     dialog = pf.Dialog(caption=_name, store=_name+'_data', items=[
         _G('Curve Selection', [
-            _I('curv', 'default', choices=pf.hsorted(nurbs_book_examples),
+            _I('curv', 'default',
+               choices=hsorted(nurbs_book_examples, key=pf.sortkey('h')),
                buttons=[('Show Curve', showCurve), ('Show Reverse', showReverse)]),
         ]),
         _G('Knot Insertion', [

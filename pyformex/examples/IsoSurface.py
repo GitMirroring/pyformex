@@ -78,7 +78,7 @@ def run():
         else:
             files = fn
 
-        files = pf.hsorted(files)
+        files = sorted(files, key=pf.sortkey('h'))
         print(files)
 
         # skip some files?

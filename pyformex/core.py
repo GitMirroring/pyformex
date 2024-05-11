@@ -80,7 +80,7 @@ from .elements import Elems
 from .field import Field
 from .fileread import readGeometry
 from .filetools import (File, TempFile, TempDir, NameSequence, autoName,
-                        getDocString, metadoc, hsorted)
+                        getDocString, metadoc)
 from .filewrite import  writeGeometry
 from .formex import Formex, connect
 from .geomfile import GeometryFile
@@ -88,7 +88,7 @@ from .globalformat import floatformat, intformat
 from ._main import onExit, savePreferences
 from .mesh import Mesh
 from .multi import splitArgs, multitask
-from .path import Path
+from .path import Path, sortkey
 from .polygons import Polygons
 from .project import Project
 from .pzffile import PzfFile

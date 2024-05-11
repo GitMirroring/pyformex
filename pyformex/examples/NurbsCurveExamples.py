@@ -453,7 +453,8 @@ def run():
     pf.linewidth(1)
 
     res = pf.askItems([
-        _I('curv', 'default', choices=pf.hsorted(nurbs_book_examples)),
+        _I('curv', 'default',
+           choices=sorted(nurbs_book_examples, key=pf.sortkey('h'))),
     ])
     if res:
         N = createNurbs(res['curv'])

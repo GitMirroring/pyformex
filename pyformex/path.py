@@ -102,10 +102,6 @@ def hsortkey(s):
         of type str and int. There are always an odd number of items. The
         last item may be an empty string.
 
-    See Also
-    --------
-    hsortkey_ignore: similar, but ignores the case of the alphabetic parts
-
     Examples
     --------
     >>> hsortkey('abc23def45ghi')
@@ -132,20 +128,31 @@ def hsortkey(s):
     return key
 
 
-def hsortkey_ignore(s):
-    """Create a key for human sorting while ignoring case.
+_SORTKEY = {
+    'h': hsortkey,
+    'i': lambda s: s.lower(),
+    'hi': lambda s: hsortkey(s.lower()),
+}
 
-    This is like hsortkey but ignores case.
+def sortkey(sort):
+    """Return a sortkey function for useful common cases of string sorting
+
+    Parameters
+    ----------
 
     Examples
     --------
-    >>> hsortkey_ignore('abc23DEF45ghi')
-    ['abc', 23, 'def', 45, 'ghi']
+    >>> files = ['aa', 'c10', 'BB', 'c2', 'C11']
+    >>> sorted(files)
+    ['BB', 'C11', 'aa', 'c10', 'c2']
+    >>> sorted(files, key=sortkey('h'))
+    ['BB', 'C11', 'aa', 'c2', 'c10']
+    >>> sorted(files, key=sortkey('i'))
+    ['aa', 'BB', 'c10', 'C11', 'c2']
+    >>> sorted(files, key=sortkey('hi'))
+    ['aa', 'BB', 'c2', 'c10', 'C11']
     """
-    key = hsortkey(s)
-    for i in range(0, len(key), 2):
-        key[i] = key[i].lower()
-    return key
+    return _SORTKEY.get(sort, None)
 
 
 def matchAny(target, *regexps):

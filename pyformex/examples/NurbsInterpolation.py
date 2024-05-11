@@ -185,7 +185,7 @@ point_patterns = [
     'ABCDABCD',
 ]
 
-point_ids = pf.hsorted(point_set) + point_patterns
+point_ids = sorted(point_set, key=pf.sortkey('h')) + point_patterns
 
 def interpolationCurve(Q, p, D, D0, D1, strat):
     print(f"END TANGENTS: {D0} {D1}")
