@@ -2749,12 +2749,15 @@ class Dialog(QtWidgets.QDialog):
 
 
     def __getitem__(self, name):
-        """Return the input item with specified name."""
+        """Return the input item with specified name.
+
+        Raises KeyError if no item exists with that name.
+        """
         items = [f for f in self.fields if f.key == name]
         if len(items) > 0:
             return items[0]
         else:
-            raise ValueError(f"No input field named: {name}")
+            raise KeyError(f"No input field named: {name}")
             # return self.groups.get(name,None)
 
 

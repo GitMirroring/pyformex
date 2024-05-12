@@ -88,7 +88,7 @@ from .globalformat import floatformat, intformat
 from ._main import onExit, savePreferences
 from .mesh import Mesh
 from .multi import splitArgs, multitask
-from .path import Path, sortkey
+from .path import Path, hsortkey, sortkey
 from .polygons import Polygons
 from .project import Project
 from .pzffile import PzfFile

@@ -28,10 +28,10 @@
 
 """
 import pyformex as pf
-from pyformex.gui import menu
-from . import draw2d
-from .nurbs import NurbsCurve
-from .objects import DrawableObjects
+from . import Draw2d
+from .. import menu
+from pyformex.plugins.nurbs import NurbsCurve
+from pyformex.plugins.objects import DrawableObjects
 pg = pf.gui.guicore
 _I = pg._I
 
@@ -134,14 +134,14 @@ def createNurbsCurve(N, name=None):
 def createInteractive():
     mode = 'nurbs'
     res = pg.askItems([('degree', 3), ('closed', False)])
-    draw2d.obj_params.update(res)
-    print("z value = %s" % draw2d.the_zvalue)
-    points = draw2d.draw2D(mode='point', npoints=-1, zvalue=draw2d.the_zvalue,
-                           preview=draw2d.obj_params.get('preview', False))
+    Draw2d.obj_params.update(res)
+    print("z value = %s" % Draw2d.the_zvalue)
+    points = Draw2d.draw2D(mode='point', npoints=-1, zvalue=Draw2d.the_zvalue,
+                           preview=Draw2d.obj_params.get('preview', False))
     if points is None:
         return
     print("POINTS %s" % points)
-    N = draw2d.drawnObject(points, mode=mode)
+    N = Draw2d.drawnObject(points, mode=mode)
     pf.canvas.removeHighlight()
     if N:
         createNurbsCurve(N, name=None)
@@ -177,8 +177,8 @@ def create_menu(before='help'):
     """Create the menu."""
     MenuData = [
         ("&Select drawable", selection.ask),
-        ("&Set grid", draw2d.create_grid),
-        ("&Remove grid", draw2d.remove_grid),
+        ("&Set grid", Draw2d.create_grid),
+        ("&Remove grid", Draw2d.remove_grid),
         ("---", None),
         ("&Create Nurbs Curve ", [
             ("Interactive", createInteractive),

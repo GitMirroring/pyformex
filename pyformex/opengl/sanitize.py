@@ -81,7 +81,7 @@ def saneColor(color):
     >>> saneColor(['red', 'green', 'blue'])
     array([[1. , 0. , 0. ],
            [0. , 1. , 0. ],
-           [0.2, 0.5, 1. ]])
+           [0.1, 0.1, 0.8]])
     >>> saneColor(None)
     array([0., 0., 0.])
     >>> saneColor(1)

@@ -60,12 +60,9 @@ class Objects:
     >>> F = S.toFormex()
     >>> pf.PF.update({'a':2, 'M':M, 'S':S, 'F':F, 'M1':M1})
     >>> Objects(clas=Mesh).listAll()
-    ['M', 'S', 'M1']
-    >>> Objects(clas=Mesh,
-    ...     filter=lambda o: isinstance(pf.PF[o], TriSurface)).listAll()
-    ['S']
+    ['M', 'M1', 'S']
     """
-    def __init__(self, clas=None, like=None, filter=None, namelist=[]):
+    def __init__(self, clas=None, like=None, namelist=[]):
         """Create a new selection of objects"""
         self.clas = clas
         self.like = like
@@ -149,7 +146,8 @@ class Objects:
         """
         if allowed is None:
             allowed = self.clas
-        return pf.PF.contents(clas=allowed, like=self.like, filtr=self.filter)
+        return pf.PF.contents(clas=allowed, like=self.like, filtr=self.filter,
+                              display='Name')
 
 
     def selectAll(self):

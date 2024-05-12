@@ -29,15 +29,77 @@
 Functions for managing a project in pyFormex.
 """
 import re
+from enum import Flag
+
 import pyformex as pf
 from . import utils
-from .path import Path
+from .path import Path, _SORTKEY
 from .track import TrackedDict
 from .pzffile import PzfFile
 from .pyffile import PyfFile
 from .geometry import Geometry
 
-__all__ = ['Project']
+__all__ = ['Project', 'SORTKEY', ]
+
+
+class SORTKEY(Flag):
+    """A class with debug items.
+
+    This class holds the defined debug items as attributes.
+    Each debug topic is a binary value with a single bit set (a power of 2).
+    Debug items can be combined with & (AND), | (OR) and ^ (XOR).
+    Two extra values are defined: NONE switches off all debugging, ALL
+    activates all debug items.
+
+    Examples
+    --------
+    >>> print(SORTKEY['HUMAN'])
+    SORTKEY.HUMAN
+    """
+    NONE = 0
+    (HUMAN, IGNORE, NAME, TYPE) = (2**i for i in range(4))
+
+    N = NAME
+    H = HUMAN | NAME
+    I = IGNORE | NAME
+    HI = HUMAN | IGNORE | NAME
+    T = TYPENAME = NAME | TYPE
+    TH = HUMAN | T
+    TI = IGNORE | T
+    THI = HUMAN | IGNORE | T
+
+    def split(self):
+        """Returns human, ignore, name, type"""
+        return tuple(bool(self & m) for m in SORTKEY)
+
+    @staticmethod
+    def combine(sortkey=0, **kargs):
+        """Combine parameters into a SORTKEY
+
+        >>> print(SORTKEY.combine(name=True, ignore=True))
+        SORTKEY.I
+        >>> print(SORTKEY.combine(TH=True, ignore=True))
+        SORTKEY.THI
+        """
+        sortkey = SORTKEY(sortkey)
+        for k in kargs:
+            if kargs[k]:
+                sortkey |= SORTKEY[k.upper()]
+        return sortkey
+
+    @staticmethod
+    def sanitize(val):
+        if val == '':
+            val = SORTKEY.NONE
+        if not isinstance(val, SORTKEY):
+            try:
+                val = SORTKEY[val.upper()]
+            except Exception as e:
+                print(e)
+                print(f"Invalid SORTKEY input ({val}) replaced with SORTKEY.NONE")
+                val = SORTKEY.NONE
+        return val
+
 
 
 def create_filter(clas=None, like=None, filtr=None):
@@ -178,22 +240,42 @@ class Project(TrackedDict):
         The protocol to be used in pickling the data to file. If not specified,
         the highest protocol supported by the pickle module is used.
 
+    Attributes
+    ----------
+    sortkey: str
+        The way the objects should be sorted on displays. Should be one of
+        'Name', 'Hsort', 'Type' or 'None'. 'Hsort' sorts on name but in a
+        human friendly way
+    sortkey: str
+        Specifies how the objects should be sorted by default.
+        See the **sort** parameter of :meth:`contents` for possible
+        values and their meaning. The default is 'h'.
+    display: str, optional
+        Specifies what the returned list will contain.
+        See the **display** parameter of :meth:`contents` for possible
+        values and their meaning.
+
     Examples
     --------
     >>> d = dict(a=1,b=2,c=3,d=[1,2,3],e={'f':4,'g':5})
     >>> P = Project()
     >>> P.update(d)
     >>> print(P)
-    {'a': 1, 'b': 2, 'c': 3, 'd': [1, 2, 3], 'e': {'f': 4, 'g': 5}}
+    Project contents:
+    * a: 1
+    * b: 2
+    * c: 3
+    * d: [1, 2, 3]
+    * e: {'f': 4, 'g': 5}
     >>> from .filetools import TempFile
     >>> with TempFile(suffix='.pzf') as tmp:
     ...     P.save(filename=tmp.path)
     ...     Q = P
     ...     P.clear()
-    ...     print(P)
+    ...     print(len(P))
     ...     P.load(tmp.path)
     ...     P == Q
-    {}
+    0
     Path('...pzf')
     True
     """
@@ -207,9 +289,14 @@ class Project(TrackedDict):
         'geometry': lambda k, v: isinstance(v, Geometry),
         }
     _sorting = {
-        'None': None,
-        'Name': lambda i: i[0],
-        'Type': lambda i: (i[1].__class__.__name__, i[0]),
+        SORTKEY.N: lambda i: i[0],
+        SORTKEY.H: lambda i: pf.hsortkey(i[0]),
+        SORTKEY.I: lambda i: i[0].lower(),
+        SORTKEY.HI: lambda i: pf.hsortkey(i[0].lower()),
+        SORTKEY.T: lambda i: (i[1].__class__.__name__, i[0]),
+        SORTKEY.TH: lambda i: (i[1].__class__.__name__, pf.hsortkey(i[0])),
+        SORTKEY.TI: lambda i: (i[1].__class__.__name__, i[0].lower()),
+        SORTKEY.THI: lambda i: (i[1].__class__.__name__, pf.hsortkey(i[0].lower())),
     }
     _sep = ': '   # separator between name and type
     _display = {
@@ -236,9 +323,110 @@ class Project(TrackedDict):
         self._filtered = {}
         self._filters = Project._filters.copy()  # Need a copy!
         self.selector = 'public'
-        self.sortkey = 'Name'
+        self._sortkey = SORTKEY.H
         self.display = 'Name+Type'
         self.createDatabases()
+
+    @property
+    def sortkey(self):
+        return self._sortkey
+
+    @sortkey.setter
+    def sortkey(self, val):
+        self._sortkey = SORTKEY.sanitixe(val)
+
+    def contents(self, fname=None, *, clas=None, like=None, filtr=None,
+                 sort=None, display=None):
+        """Return a name list of objects that match the given criteria.
+
+        Parameters
+        ----------
+        fname: str
+            The name of one of the built-in or added filters.
+        clas: class | list of classes
+            If provided, only instances of these class(es) are included.
+        like: str
+            A Python regular expression, see :mod:`re`. If provided, only
+            object names fully matching this RE are included.
+        filtr: func
+            A function taking a (name, object) tuple as parameter and
+            returning True or False. If provided, only object names
+            returning True will be included.
+        sort: str, optional
+            Specifies how the objects are sorted. One of:
+
+            - '': no sorting, use object insertion order,
+            - 'n': sort on object name (lexical: 'A2' before 'a1'),
+            - 'h': human sort on object name ('a9' before 'a10'),
+            - 'i': sort on name ignoring case ('a1' before A1'),
+            - 'hi': human sort ignoring case ('a9' before 'A10'),
+            - 'tn': first sort on type, then one name,
+            - 'th': first sort on type, then human sort on name,
+            - 'ti': first sort on type, then case ignoring sort on name,
+            - 'thi': first sort on type, the case ignoring human sort on name.
+
+            If not provided (or None), the Project's :attr:`sortkey` attribute
+            is used, which defaults to 'h'.
+        display: str, optional
+            Specifies what the returned list will contain.
+            If one of 'Name' or 'Type', returns only the name or the type of
+            the item. Any other string returns 'Name: Type'. (default).
+            If not provided, the Project's :attr:`display` attribute is used.
+
+        Returns
+        -------
+        list of str
+            The name, type or name+type of the objects matching the criteria.
+
+        Examples
+        --------
+        >>> from pyformex.core import Mesh, TriSurface
+        >>> M = Mesh()
+        >>> M1 = Mesh(eltype='tri3')
+        >>> S = M1.toSurface()
+        >>> F = S.toFormex()
+        >>> P = Project(data={'M10':M, 'MS':S, 'MF':F, 'M2':M1, 'm3':M})
+        >>> P.contents()
+        ['M2: Mesh', 'M10: Mesh', 'MF: Formex', 'MS: TriSurface', 'm3: Mesh']
+        >>> P.contents(clas=Mesh, display='Name')
+        ['M2', 'M10', 'MS', 'm3']
+        >>> P.display = 'Name'
+        >>> P.contents(sort='')
+        ['M10', 'MS', 'MF', 'M2', 'm3']
+        >>> P.contents(sort='h')
+        ['M2', 'M10', 'MF', 'MS', 'm3']
+        >>> P.contents(sort='i')
+        ['M10', 'M2', 'm3', 'MF', 'MS']
+        >>> P.contents(sort='hi')
+        ['M2', 'm3', 'M10', 'MF', 'MS']
+        >>> P.contents(clas=Mesh, filtr=lambda k, v: hasattr(v, 'inside'))
+        ['MS']
+        >>> P.contents(like='M.*', sort='th')   # match anything starting with M
+        ['MF', 'M2', 'M10', 'MS']
+        """
+        sel = self.selected(fname=fname, clas=clas, like=like, filtr=filtr)
+        if sort is None:
+            sort = self.sortkey
+        else:
+            sort = SORTKEY.sanitize(sort)
+        if display is None:
+            display = self.display
+        display = self._display.get(display, self._display['Name'])
+        if sort in self._sorting:
+            sortfunc = self._sorting[sort]
+            return [display(i) for i in sorted(sel.items(), key=sortfunc)]
+        else:
+            return [display(i) for i in sel.items()]
+
+
+    def names(self, **kargs):
+        kargs['display'] = 'Name'
+        return self.contents(**kargs)
+
+
+    def types(self, **kargs):
+        kargs['display'] = 'Type'
+        return self.contents(**kargs)
 
 
     __repr__ = object.__repr__   # override dict.__repr__
@@ -372,73 +560,6 @@ class Project(TrackedDict):
         return self.filtered(self.selector)
 
 
-    def contents(self, fname=None, *, clas=None, like=None, filtr=None,
-                 sort=None, display=None):
-        """Return a name list of objects that match the given criteria.
-
-        Parameters
-        ----------
-        fname: str
-            The name of one of the built-in or added filters.
-        clas: class | list of classes
-            If provided, only instances of these class(es) are included.
-        like: str
-            A Python regular expression, see :mod:`re`. If provided, only
-            object names fully matching this RE are included.
-        filtr: func
-            A function taking a (name, object) tuple as parameter and
-            returning True or False. If provided, only object names
-            returning True will be included.
-        sort: str
-            Either 'Name' or 'Type'. If provided, the returned list is sorted
-            according to the specified key.
-        display: str
-            Either 'Nmae' of 'Type' or 'Name+Type' (default). Specifies what
-            the returned list will contain.
-
-        Returns
-        -------
-        dict_keys | generator
-            The keys matching the criteria.
-
-        Examples
-        --------
-        >>> from pyformex.core import Mesh, TriSurface
-        >>> M = Mesh()
-        >>> M1 = Mesh(eltype='tri3')
-        >>> S = M1.toSurface()
-        >>> F = S.toFormex()
-        >>> P = Project(data={'Mint':2, 'M':M, 'S':S, 'F':F, 'M1':M1})
-        >>> P.contents()
-        ['Mint', 'M', 'S', 'F', 'M1']
-        P.contents(display
-        >>> P.contents(clas=Mesh)
-        ['M', 'S', 'M1']
-        >>> P.contents(clas=Mesh, filtr=lambda k, v: hasattr(v, 'inside'))
-        ['S']
-        >>> P.contents(like='M.*', sort=True)   # match anything starting with M
-        ['M', 'M1', 'Mint']
-        """
-        sel = self.selected(fname=fname, clas=clas, like=like, filtr=filtr)
-        if sort is None:
-            sort = self.sortkey
-        if display is None:
-            display = self.display
-        sortkey = self._sorting[sort]
-        display = self._display[display]
-        return [display(i) for i in sorted(sel.items(), key=sortkey)]
-
-
-    def names(self, **kargs):
-        kargs['display'] = 'Name'
-        return self.contents(**kargs)
-
-
-    def types(self, **kargs):
-        kargs['display'] = 'Type'
-        return self.contents(**kargs)
-
-
     def add_type(self, name, obj):
         return self._display['Name+Type'](name, obj)
 
@@ -467,6 +588,11 @@ class Project(TrackedDict):
         print(self.pformat(*args, **kargs))
 
 
+    def asdict(self):
+        """Return the Project as a plain dict"""
+        return dict(self)
+
+
     def rename(self, oldname, newname):
         """Rename an object.
 
@@ -483,7 +609,7 @@ class Project(TrackedDict):
         --------
         >>> P = Project(data={'a':0, 'b':1})
         >>> P.rename('b', 'c')
-        >>> P
+        >>> P.asdict()
         {'a': 0, 'c': 1}
         >>> P.rename('b', 'd')
         Traceback (most recent call last):
@@ -514,13 +640,11 @@ class Project(TrackedDict):
         --------
         >>> P = Project(data={'a':0, 'b':1})
         >>> P.forget('b', 'c')
-        >>> P
+        >>> P.asdict()
         {'a': 0}
         """
         for name in set(self) & set(names):
-            print(f"PROJECT DELETE {name}")
             del self[name]
-        print(f"REMAINING {list(self)}")
 
 
     def keep(self, *names):
@@ -536,7 +660,7 @@ class Project(TrackedDict):
         --------
         >>> P = Project(data={'a':0, 'b':1})
         >>> P.keep('a', 'd')
-        >>> P
+        >>> P.asdict()
         {'a': 0}
         """
         for name in set(self) - set(names):
@@ -563,7 +687,7 @@ class Project(TrackedDict):
         --------
         >>> P = Project(data={'a':0})
         >>> P.update2(('b', 'c'), (1, 2))
-        >>> P
+        >>> P.asdict()
         {'a': 0, 'b': 1, 'c': 2}
         """
         self.update(zip(names, values))
@@ -573,7 +697,6 @@ class Project(TrackedDict):
         """Create collections with selected objects from the project."""
         from pyformex.plugins import objects
         from pyformex.geometry import Geometry
-        self._objects = objects.Objects()
         self._geometry = objects.DrawableObjects(clas=Geometry)
 
 # End

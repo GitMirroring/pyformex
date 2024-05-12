@@ -36,7 +36,7 @@ pyFormex 4.0 marks a major step in pyFormex operational mode.
   stable and supported over future releases
 - new interactive Project manager
 - Project saved by default in PZF format, same as Geometry export
-- Globals menu incorporated in Project menu
+- Globals menu incorporated in Project/Manager
 - generalized Coords.reflect, added reflectLine and reflectPoint
 - improved exit dialog (does not exit if saving did not succeed)
 - improved handling of duplicate windows
@@ -47,6 +47,7 @@ pyFormex 4.0 marks a major step in pyFormex operational mode.
 - new seed function seed3
 - improved warning system
 - unification of GUI menus and plugin menus
+- menus are reloadable to reflect updates (very useful in development)
 - 'pyformex --nogui' now enters an interactive nonGUI mode
 - update the sendmail module to use ssl/tls
 - sendmail can be configured to use e.g. gmail account for sending mail

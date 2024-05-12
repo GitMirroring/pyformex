@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Write geometry to file in a whole number of formats.
 
 This module defines both the basic routines to write geometrical data
@@ -706,7 +705,6 @@ def writeGTS(fn, surf):
                 isinstance(edges, pf.Elems) and edges.eltype.name == 'Line2' and
                 isinstance(faces, pf.Elems) and faces.eltype.name == 'Tri3'):
             raise ValueError("Invalid items in tuple 'surf'")
-    print("writeGTS", coords, edges, faces)
     fn = Path(fn)
     if pf.verbosity(1):
         print(f"Write GTS file {fn.absolute()}")

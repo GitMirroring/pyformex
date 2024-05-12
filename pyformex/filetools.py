@@ -555,23 +555,6 @@ def zipExtract(filename, members=None):
     zfil.extractall(members=members)
 
 
-def hsorted(l):
-    """Sort a list of strings in human order.
-
-    When human sort a list of strings, they tend to interprete the
-    numerical fields like numbers and sort these parts numerically,
-    instead of the lexicographic sorting by the computer.
-
-    Returns the list of strings sorted in human order.
-
-    Example:
-    >>> hsorted(['a1b','a11b','a1.1b','a2b','a1'])
-    ['a1', 'a1.1b', 'a1b', 'a2b', 'a11b']
-    """
-    from pyformex.path import hsortkey
-    return sorted(l, key=hsortkey)
-
-
 def numsplit(s):
     """Split a string in numerical and non-numerical parts.
 

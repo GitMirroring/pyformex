@@ -29,6 +29,7 @@
 Menu for handling Project contents and Project files.
 """
 import pyformex as pf
+from pyformex.project import Project, SORTKEY
 from .. import guiscript as pg
 from ..widgets import _I, _C
 
@@ -234,9 +235,14 @@ def uncompressProjectFile():
 
 ##################### handle project contents ##########################
 
-
 class ProjectDialog(pg.Dialog):
     """Project Dialog"""
+    sortmethods = {
+        'No sorting': SORTKEY.NONE,
+        'Name': SORTKEY.NAME,
+        'Type, Name': SORTKEY.TYPENAME,
+    }
+
     def __init__(self, project, selector='public'):
         self.proj = project
         self.sel_actions = {
@@ -250,8 +256,12 @@ class ProjectDialog(pg.Dialog):
             'Invert': self.invert_sel,
             'Rename': self.rename_sel,
             'Edit': self.edit_sel,
+            'Export': self.export_sel,
         }
         # NOTE: filter has to come after objects because it sets it
+        human, ignore, name, typ = self.proj.sortkey.split()
+        typename = self.proj.sortkey & SORTKEY.TYPENAME
+        sort = pf.utils.rev_lookup(self.sortmethods, typename)
         items = [
             _I('action', choices=list(self.sel_actions.keys()), itemtype='push',
                text='With selection:', func=self.on_sel_action, count=6,
@@ -266,8 +276,18 @@ class ProjectDialog(pg.Dialog):
                    func=self.refresh_choices),
                 ], spacer='r'),
             _C('', [
-                _I('sort', self.proj.sortkey, text='Sorting',
-                   choices=list(self.proj._sorting.keys()),
+                _I('sort', sort, text='Sort',
+                   choices=list(self.sortmethods.keys()),
+                   func=self.refresh_choices,
+                   tooltip="How to sort the contents"),
+                ], spacer='r'),
+            _C('', [
+                _I('human', human, text='Human sort',
+                   func=self.refresh_choices,
+                   tooltip="How to sort the contents"),
+                ], spacer='r'),
+            _C('', [
+                _I('ignore', ignore, text='Ignore case',
                    func=self.refresh_choices,
                    tooltip="How to sort the contents"),
                 ], spacer='r'),
@@ -293,31 +313,34 @@ class ProjectDialog(pg.Dialog):
 
     def refresh_choices(self, item=None):
         # print(f"Refresh from {item}")
+        # we need the try because this function may be called
+        # before all fields are constructed.
+        # TODO: try to do late activation of widget callback functions
         try:
             fname = self['filter'].value()
-        except:
-            # print("Can not get 'filter'")
-            fname = 'public'
+        except KeyError:
+            fname = None
         try:
             like = self['like'].value()
-        except:
-            # print("Can not get 'like'")
-            like = ''
+            if not like:
+                like = None
+        except KeyError:
+            like = None
         try:
             clas = self['clas'].value()
             clas = eval(clas) if clas else None
-        except:
-            # print("Can not get 'clas'")
+        except KeyError:
             clas = None
-        if not like:
-            like = None
         try:
-            sort = self['sort'].value()
-        except:
+            sort = self.sortmethods[self['sort'].value()]
+            human = self['human'].value()
+            ignore = self['ignore'].value()
+            sort = SORTKEY.combine(sort, human=human, ignore=ignore)
+        except KeyError:
             sort = self.proj.sortkey
         try:
             display = self['display'].value()
-        except:
+        except KeyError:
             display = self.proj.display
         self['objects'].setChoices(self.proj.contents(
             fname=fname, clas=clas, like=like, sort=sort, display=display))
@@ -342,6 +365,7 @@ class ProjectDialog(pg.Dialog):
     def on_sel_action(self, button):
         sel = self.selection
         if not sel:
+            pf.warning("You have to make a selection first")
             return
         action = button.text()
         if action in self.sel_actions:
@@ -364,18 +388,16 @@ class ProjectDialog(pg.Dialog):
         print(f"{displ_names=}")
         self['objects'].setSelected(displ_names, excl=True)
 
-    #TODO: this should be implemented by setting a persistent filter in Project
-    def sel_objects(self):
-        """Return the selected objects"""
-        return dict([i for i in pf.PF.items() if i[0] in self.selection])
-
     def sel_values(self):
         return [pf.PF[name] for name in self.selection]
 
+    #TODO: this should be implemented by setting a persistent filter in Project
+    def sel_objects(self):
+        """Return the selected objects"""
+        return dict(zip(self.selection, self.sel_values()))
+
     def not_implemented(self):
         pf.warning("This option is not implemented (yet)")
-
-    edit_sel = not_implemented
 
     def list_all(self):
         """Print all names passing filter"""
@@ -427,6 +449,20 @@ class ProjectDialog(pg.Dialog):
         self.refresh_choices()
         self.selection = newnames
 
+    def edit_sel(self):
+        """Edit a global variable."""
+        for name in self.selection:
+            obj = pf.PF[name]
+            if hasattr(obj, 'edit'):
+                # Call specialized editor
+                F.edit(name)
+            elif isinstance(obj, (str, int, float)):
+                # Use general editor
+                res = pg.askItems([(name, obj)])
+                if res:
+                    print(res)
+                    pf.PF.update(res)
+
     def accept_sel(self):
         if self.validate():
             self.returncode = pg.Dialog.ACCEPTED
@@ -434,6 +470,11 @@ class ProjectDialog(pg.Dialog):
         else:
             self.returncode = pg.Dialog.REJECTED
             self.results = {}
+
+    def cancel_sel(self):
+        self.returncode = pg.Dialog.REJECTED
+        self.results = {}
+        self.signals.SELECTED.emit()
 
     def wait_sel(self, close=False, hide=False):
         from ..widgets import QtCore
@@ -448,10 +489,24 @@ class ProjectDialog(pg.Dialog):
             self.close()
         return self.results
 
-    def ask_sel(self):
+    def ask_sel(self, single=False, allowed=None):
+        """Ask the user to make a selection"""
         sel = self.wait_sel()
         if self.returncode == pg.Dialog.ACCEPTED:
             return self.selection
+
+
+    def export_sel(self, ftype=['pzf', 'pyf']):
+        compr = False
+        cur = pf.cfg['workdir']
+        res = pg.askFile(cur, filter=ftype, compr=compr)
+        if res:
+            # convert widget data to writeGeometry parameters
+            fn = res.pop('filename')
+            print(f"Writing geometry file {fn}")
+            nobj = pf.writeGeometry(fn, self.sel_objects(), compr=compr, **res)
+            print(f"Objects written: {nobj}")
+
 
 pf.PM = None
 
@@ -462,25 +517,9 @@ def projectmanager():
     pf.PM.show()
     return pf.PM
 
+
 def printall():
     print(sorted(pf.PF.keys()))
-
-def edit():
-    """Edit a global variable."""
-    pf.PF._objects.ask(single=True)
-    F = pf.PF._objects.check(single=True)
-    if F is not None:
-        name = pf.PF._objects.names[0]
-        if hasattr(F, 'edit'):
-            # Call specialized editor
-            F.edit(name)
-        else:
-            # Use general editor
-            res = pg.askItems([(name, repr(F), 'text')])
-            if res:
-                print(res)
-                pf.PF.update(res)
-
 
 
 def editFormex(F, name):
@@ -518,7 +557,6 @@ menu_items = [
     ('Manager', projectmanager),
     ('Clear', clearProject),
     ('Contents', printall),
-    ('Change Value', edit),
     ('---', None),
     ('Convert Old Project File', convertProjectFile),
     ('Uncompress Old Project File', uncompressProjectFile),

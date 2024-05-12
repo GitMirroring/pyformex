@@ -44,6 +44,7 @@ _C = pg._C
 
 #############  Print info about selection ###############
 
+from .Project import projectmanager
 
 def printNames():
     """Print the selected names"""
