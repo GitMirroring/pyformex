@@ -29,7 +29,7 @@
 """
 import sys
 from functools import partial
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 
 import pyformex as pf
 from pyformex import utils
@@ -230,9 +230,6 @@ class Rendermode:
         if s == 'smooth' and self.avgnormals:
             s += 'norm'
         return s
-
-    def asdict(self):
-        return asdict(self)
 
     # __str__ = to_str
 

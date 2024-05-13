@@ -279,7 +279,7 @@ class Project(TrackedDict):
     Path('...pzf')
     True
     """
-    _filetypes = ('pzf', 'pyf', 'pyf.gz')
+    _filetypes = ('pzf', 'hdf5', 'pyf', 'pyf.gz')
 
     _filters = {
         'all': lambda k, v: True,
@@ -301,8 +301,9 @@ class Project(TrackedDict):
     _sep = ': '   # separator between name and type
     _display = {
         'Name': lambda i: i[0],
-        'Type': lambda i: i[1].__class__.__name__,
         'Name+Type': lambda i: f"{i[0]}{Project._sep}{i[1].__class__.__name__}",
+        'Type+Name': lambda i: f"{i[1].__class__.__name__}{Project._sep}{i[0]}",
+        'Type': lambda i: i[1].__class__.__name__,
     }
 
     def __init__(self, filename=None, data={}):
@@ -462,13 +463,15 @@ class Project(TrackedDict):
             filename = self.filename
         if not filename:
             raise ValueError("Need a filename to load")
-        if filename.ftype in ('pyf', 'pyf.gz'):
-            self.update(PyfFile(filename).load(**kargs))
-        elif filename.ftype in ('pzf', ):
+        if filename.ftype == 'pzf':
             self.update(PzfFile(filename).load(**kargs))
+        elif filename.ftype =='hdf5':
+            from pyformex.hdf5file import read_hdf5
+            self.update(read_hdf5(filename))
+        elif filename.ftype in ('pyf', 'pyf.gz'):
+            self.update(PyfFile(filename).load(**kargs))
         else:
-            raise ValueError(
-                f"Project filename should be one of {Project._filetypes}")
+            pf.error(f"Invalid Project file type {filename.ftype}")
         return filename
 
 
@@ -478,7 +481,7 @@ class Project(TrackedDict):
         Parameters
         ----------
         filename: :term:`path_like`
-            The name of the file to save to (.pzf, .pyf, .pyf.gz).
+            The name of the file to save to (.pzf, .hdf5, .pyf, .pyf.gz).
             If not provided, the filename set in the Project is used.
             An exception is raised if neither is specified.
         kargs:
@@ -491,13 +494,15 @@ class Project(TrackedDict):
             filename = self.filename
         if not filename:
             raise ValueError("Need a filename to save")
-        if filename.ftype in ('pzf', ):
+        if filename.ftype == 'pzf':
             PzfFile(filename).save(**self, **kargs)
+        elif filename.ftype == 'hdf5':
+            from pyformex.hdf5file import write_hdf5
+            write_hdf5(filename, **self)
         elif filename.ftype in ('pyf', 'pyf.gz'):
             PyfFile(filename).save(self, **kargs)
         else:
-            raise ValueError(
-                f"Project filename should be one of {Project._filetypes}")
+            pf.error(f"Invalid Project file type {filename.ftype}")
         self.hits = 0
 
 
@@ -588,11 +593,6 @@ class Project(TrackedDict):
         print(self.pformat(*args, **kargs))
 
 
-    def asdict(self):
-        """Return the Project as a plain dict"""
-        return dict(self)
-
-
     def rename(self, oldname, newname):
         """Rename an object.
 
@@ -609,7 +609,7 @@ class Project(TrackedDict):
         --------
         >>> P = Project(data={'a':0, 'b':1})
         >>> P.rename('b', 'c')
-        >>> P.asdict()
+        >>> dict(P)
         {'a': 0, 'c': 1}
         >>> P.rename('b', 'd')
         Traceback (most recent call last):
@@ -640,7 +640,7 @@ class Project(TrackedDict):
         --------
         >>> P = Project(data={'a':0, 'b':1})
         >>> P.forget('b', 'c')
-        >>> P.asdict()
+        >>> dict(P)
         {'a': 0}
         """
         for name in set(self) & set(names):
@@ -660,7 +660,7 @@ class Project(TrackedDict):
         --------
         >>> P = Project(data={'a':0, 'b':1})
         >>> P.keep('a', 'd')
-        >>> P.asdict()
+        >>> dict(P)
         {'a': 0}
         """
         for name in set(self) - set(names):
@@ -687,7 +687,7 @@ class Project(TrackedDict):
         --------
         >>> P = Project(data={'a':0})
         >>> P.update2(('b', 'c'), (1, 2))
-        >>> P.asdict()
+        >>> dict(P)
         {'a': 0, 'b': 1, 'c': 2}
         """
         self.update(zip(names, values))

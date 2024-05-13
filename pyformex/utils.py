@@ -64,6 +64,7 @@ ply = 'Stanford Polygon File Format files (*.ply)'
 png = 'PNG images (*.png)'
 poly = 'Polygon files (*.off *.obj *.ply)'
 postproc = 'Postproc scripts (*.post.py)'
+project = 'pyFormex Projects (*.pzf *.hdf5 *.pyf)'
 pyformex = 'pyFormex scripts (*.py)'
 pyf = 'pyFormex projects (*.pyf)'
 python = 'Python files (*.py)'
@@ -864,6 +865,7 @@ FileType('ply', 'Stanford Polygon File Format files', 'ply')
 FileType('png', 'PNG images', 'png')
 FileType('poly', 'Polygon files', 'off', 'obj', 'ply')
 FileType('postproc', 'Postproc scripts', 'post.py')
+FileType('project', 'pyFormex Projects', 'pzf', 'hdf5', 'pyf')
 FileType('pyformex', 'pyFormex scripts', 'py')
 FileType('pyf', 'pyFormex projects', 'pyf')
 FileType('python', 'Python files', 'py')

@@ -106,6 +106,11 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
         PzfFile(filename).save(**obj, **kargs)
         nobj = len(obj)
 
+    elif ftype == 'hdf5':
+        from .hdf5file import write_hdf5
+        write_hdf5(filename, **obj)
+        nobj = len(obj)
+
     elif ftype == 'pyf':
         pf.Project(filename, data=obj).save()
         nobj = len(obj)

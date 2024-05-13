@@ -208,7 +208,8 @@ class Gui(QtWidgets.QMainWindow):
             print('Creating Status Bar')
         self.statusbar = self.statusBar()
         self.curproj = self.addStatusbarButtons(
-            'Project:', actions=[('None', menus.Project.openProject)])
+            '', actions=[('Project:', menus.Project.projectmanager),
+                         ('None', menus.Project.openProject)])
         self.curfile = self.addStatusbarButtons(
             '', actions=[('Script:', self.toggleAppScript),
                          ('None', menus.File.openScript)])
@@ -653,7 +654,7 @@ class Gui(QtWidgets.QMainWindow):
         """Show and remember the current project name."""
         if project:
             project = Path(project)
-        self.curproj.setText(project.name if project else 'None')
+        self.curproj.setText(project.name if project else 'None', 1)
         if savecfg:
             menus.Settings.updateSettings({
                 'curproj': project if project else '',

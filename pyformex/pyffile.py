@@ -24,9 +24,11 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""project.py
+"""pyffile.py
 
-Functions for managing a project in pyFormex.
+Functions for reading and writing a project in pyFormex legacy PYF format.
+The use of the PYF format is deprecated. It is highly recommended to save
+your projects in PZF or HDF5 format. See :mod:`pzffile` and :mod:`hdf5file`.
 """
 import gzip
 import pickle
@@ -118,6 +120,8 @@ file to the latest format. Otherwise future versions of pyFormex might not be
 able to read it back.
 """
 
+# TODO: Schedule the removal of WRITING pyf files,
+#       probably with a long deprecation period
 
 class PyfFile:
     """Persistent storage of pyFormex data.
@@ -130,7 +134,6 @@ class PyfFile:
     A pyFormex :class:`PyfFile` is a Python dict containing named data
     of any kind, and can be saved to a file to create persistence over
     different pyFormex sessions. Two formats are available: PYF and PZF.
-
 
     The :class:`PyfFile` class is used by pyFormex for the ``pyformex.PF``
     global variable that collects variables exported from pyFormex scripts.
@@ -293,7 +296,8 @@ class PyfFile:
         Parameters
         ----------
         project: dict
-            The project dict to store
+            The project dict to store. Make sure everything in it can be
+            pickled.
         """
         if 'w' not in self.access:
             if pf.debugon(pf.DEBUG.PROJECT):
@@ -313,10 +317,10 @@ class PyfFile:
             if self.gzip:
                 pyf = gzip.GzipFile(mode='w'+self.mode,
                                     compresslevel=self.gzip, fileobj=f)
-                pickle.dump(project, pyf, self.protocol)
+                pickle.dump(dict(project), pyf, self.protocol)
                 pyf.close()
             else:
-                pickle.dump(project, f, self.protocol)
+                pickle.dump(dict(project), f, self.protocol)
         self.hits = 0
 
 

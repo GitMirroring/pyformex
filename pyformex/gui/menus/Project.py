@@ -45,7 +45,7 @@ def askProjectFilename(fn=None, exist=False, caption='Select Project File'):
         fn = pf.PF.filename
     if fn is None:
         fn = '.'
-    return pf.askFilename(fn, ['pzf', 'pyf'], auto_suffix=True, caption=caption)
+    return pf.askFilename(fn, 'project', auto_suffix=True, caption=caption)
 
 
 def openProject(fn=None, exist=False, read_only=False):
@@ -72,7 +72,12 @@ def openProject(fn=None, exist=False, read_only=False):
     print(f"Opening project{fn}")
     with pg.busyCursor():  # loading may take a while
         closeProject()
-        proj = pf.project.Project(fn)
+        try:
+            proj = pf.project.Project(fn)
+        except Exception as e:
+            pf.error(f"..\n\nCould not open project file {fn} "
+                     f"due to the following error:\n {e}")
+            proj = None
     if proj is not None:
         set_project(proj)
 
@@ -242,6 +247,9 @@ class ProjectDialog(pg.Dialog):
         'Name': SORTKEY.NAME,
         'Type, Name': SORTKEY.TYPENAME,
     }
+    # exporttypes = ['pzf', 'pyf']
+    # if pf.Module.has('h5py'):
+    #     exporttypes.append('hdf5')
 
     def __init__(self, project, selector='public'):
         self.proj = project
@@ -304,6 +312,7 @@ class ProjectDialog(pg.Dialog):
                tooltip="A class or tuple of classes"),
         ]
         actions = [
+            ('Open', openProject),
             ('Refresh', self.refresh),
             ('List All', self.list_all),
             ('Hide', self.hide),
@@ -403,6 +412,8 @@ class ProjectDialog(pg.Dialog):
         """Print all names passing filter"""
         print(self.choices)
 
+    ### functions operating on a selection ###
+
     def list_sel(self):
         print(self.selection)
 
@@ -463,6 +474,21 @@ class ProjectDialog(pg.Dialog):
                     print(res)
                     pf.PF.update(res)
 
+
+    def export_sel(self, ftype=None):
+        ftype = 'project'
+        compr = False
+        cur = pf.cfg['workdir']
+        res = pg.askFile(cur, filter=ftype, compr=compr)
+        if res:
+            # convert widget data to writeGeometry parameters
+            fn = res.pop('filename')
+            print(f"Writing geometry file {fn}")
+            nobj = pf.writeGeometry(fn, self.sel_objects(), compr=compr, **res)
+            print(f"Objects written: {nobj}")
+
+    ### functions for making a selection ###
+
     def accept_sel(self):
         if self.validate():
             self.returncode = pg.Dialog.ACCEPTED
@@ -494,18 +520,6 @@ class ProjectDialog(pg.Dialog):
         sel = self.wait_sel()
         if self.returncode == pg.Dialog.ACCEPTED:
             return self.selection
-
-
-    def export_sel(self, ftype=['pzf', 'pyf']):
-        compr = False
-        cur = pf.cfg['workdir']
-        res = pg.askFile(cur, filter=ftype, compr=compr)
-        if res:
-            # convert widget data to writeGeometry parameters
-            fn = res.pop('filename')
-            print(f"Writing geometry file {fn}")
-            nobj = pf.writeGeometry(fn, self.sel_objects(), compr=compr, **res)
-            print(f"Objects written: {nobj}")
 
 
 pf.PM = None
@@ -553,10 +567,10 @@ menu_items = [
     ('Save', saveProject),
     ('Save As', saveAsProject),
     ('Close', closeProject),
-    ('---', None),
-    ('Manager', projectmanager),
     ('Clear', clearProject),
     ('Contents', printall),
+    ('---', None),
+    ('Manager', projectmanager),
     ('---', None),
     ('Convert Old Project File', convertProjectFile),
     ('Uncompress Old Project File', uncompressProjectFile),
