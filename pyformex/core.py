@@ -56,6 +56,7 @@ from . import arraytools
 from . import candy
 from . import color
 from . import coords
+from . import curve
 from . import fileread
 from . import filewrite
 from . import formex

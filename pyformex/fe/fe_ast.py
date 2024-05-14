@@ -34,8 +34,8 @@ import sys
 import numpy as np
 
 import pyformex as pf
-from pyformex.plugins.properties import PropertyDB
-from pyformex.plugins.fe import Model
+from .properties import PropertyDB
+from .femodel import FEModel
 
 def astInputNames(job):
     """Returns corresponding Code Aster input filename.
@@ -369,7 +369,7 @@ def fmtSections(prop):
 class AstData():
     """Data required for Code Aster mesh (.mail) and command (.comm) files.
 
-    - `model` : a :class:`Model` instance.
+    - `model` : a :class:`FEModel` instance.
     - `prop` : the `Property` database.
     - `steps` : a list of `Step` instances.
     - `res` : a list of `Result` instances.
@@ -381,9 +381,9 @@ class AstData():
     def __init__(self, model, prop, nprop=None, eprop=None, steps=[], res=[],
                  out=[], bound=None, type='3D'):
         """Create new AstData."""
-        if not isinstance(model, Model) or not isinstance(prop, PropertyDB):
+        if not isinstance(model, FEModel) or not isinstance(prop, PropertyDB):
             raise ValueError(
-                "Invalid arguments: expected Model and PropertyDB,"
+                "Invalid arguments: expected FEModel and PropertyDB,"
                 " got %s and %s" % (type(model), type(prop)))
 
         self.model = model

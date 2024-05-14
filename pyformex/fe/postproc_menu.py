@@ -34,7 +34,7 @@ from ..gui import menu, QtGui, QtCore, QtWidgets, widgets
 from ..gui.guicore import _I, _T
 from .postproc import frameScale, norm2
 from .fe_post import FeResult
-from .objects import Objects
+from ..plugins.objects import Objects
 pg = pf.gui.guicore
 
 

@@ -35,7 +35,7 @@ from . import gl
 from .gl import GL, GLU
 
 from pyformex import arraytools as at
-from pyformex.coords import Coords, bbox
+from pyformex.coords import Coords
 from pyformex.simple import cuboid2d
 from .canvas_settings import (CanvasSettings, Light, LightProfile,
                               Rendermode, RenderProfiles)
@@ -229,7 +229,7 @@ class Canvas:
 
     def sceneBbox(self):
         """Return the bbox of all actors in the scene"""
-        return bbox(self.scene.actors)
+        return pf.bbox(self.scene.actors)
 
 
     ## def enable_lighting(self, state):

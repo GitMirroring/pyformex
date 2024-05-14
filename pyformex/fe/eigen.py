@@ -68,8 +68,9 @@ Available functions for solving eigenproblems:
 import numpy as np
 
 # Set precision for printing arrays
-prec = 6
-np.set_printoptions(precision=prec, linewidth=132)
+# WE SHOULD NOT DO THIS: loading the module would change globally
+# prec = 6
+# np.set_printoptions(precision=prec, linewidth=132)
 
 
 def vector(x):

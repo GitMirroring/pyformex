@@ -51,7 +51,8 @@ from .plugins.neu_exp import writeNEU
 from .pzffile import PzfFile
 
 
-__all__ = ('writeGeometry')
+__all__ = ('writeGeometry', 'writePGF', 'writeOFF', 'writeOBJ', 'writePLY',
+           'writeGTS', 'writeSTL', 'writePZF', 'writeHDF5', 'writePYF')
 
 
 def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
@@ -168,6 +169,23 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
         pf.error(f"Don't know how to export in '{ftype}' format")
 
     return nobj
+
+
+def writePZF(filename, obj):
+    PzfFile(filename, 'w').save(**obj)
+    return len(obj)
+
+
+def writeHDF5(filename, obj):
+    from .hdf5file import write_hdf5
+    write_hdf5(filename, **obj)
+    return len(obj)
+
+
+def writePYF(filename, obj):
+    from .pyffile import PyfFile
+    PyfFile(filename, 'w').save(obj)
+    return len(obj)
 
 
 def writePGF(filename, objects, sep=' ', mode='w', shortlines=False,

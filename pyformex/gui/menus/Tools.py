@@ -46,8 +46,8 @@ Dialog = pg.Dialog
 
 ##################### Create Points and Labels ###################
 
-if pf.options.doctest is None:
-    LABELS = tools.Labels()
+#if pf.options.doctest is None:
+LABELS = tools.Labels()
 
 def labelPoints(edit=False):
     tools.labelPoints(LABELS, edit=edit)

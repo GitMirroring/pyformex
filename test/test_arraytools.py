@@ -78,37 +78,37 @@ def test_cumsum0():
 def test_sind():
     assert np.isclose(sind(30), 0.5)
     assert np.isclose(sind(30,DEG), 0.5)
-    assert np.isclose(sind(pi/6,RAD), 0.5)
+    assert np.isclose(sind(np.pi/6,RAD), 0.5)
 
 def test_cosd():
     assert np.isclose(cosd(60), 0.5)
     assert np.isclose(cosd(60,DEG), 0.5)
-    assert np.isclose(cosd(pi/3,RAD), 0.5)
+    assert np.isclose(cosd(np.pi/3,RAD), 0.5)
 
 def test_tand():
     assert np.isclose(tand(45), 1.)
     assert np.isclose(tand(45,DEG), 1.)
-    assert np.isclose(tand(pi/4,RAD), 1.)
+    assert np.isclose(tand(np.pi/4,RAD), 1.)
 
 def test_arcsind():
     assert np.isclose(arcsind(0.5), 30)
     assert np.isclose(arcsind(0.5,DEG), 30)
-    assert np.isclose(arcsind(0.5,RAD), pi/6)
+    assert np.isclose(arcsind(0.5,RAD), np.pi/6)
 
 def test_arccosd():
     assert np.isclose(arccosd(0.5), 60)
     assert np.isclose(arccosd(0.5,DEG), 60)
-    assert np.isclose(arccosd(0.5,RAD), pi/3)
+    assert np.isclose(arccosd(0.5,RAD), np.pi/3)
 
 def test_arctand():
     assert np.isclose(arctand(1.), 45)
     assert np.isclose(arctand(1.,DEG), 45)
-    assert np.isclose(arctand(1.,RAD), pi/4)
+    assert np.isclose(arctand(1.,RAD), np.pi/4)
 
 def test_arctand2():
-    assert np.isclose(arctand2(0.5,sqrt(3)/2), 30)
-    assert np.isclose(arctand2(0.5,sqrt(3)/2,DEG), 30)
-    assert np.isclose(arctand2(0.5,sqrt(3)/2,RAD), pi/6)
+    assert np.isclose(arctand2(0.5,np.sqrt(3)/2), 30)
+    assert np.isclose(arctand2(0.5,np.sqrt(3)/2,DEG), 30)
+    assert np.isclose(arctand2(0.5,np.sqrt(3)/2,RAD), np.pi/6)
 
 @pytest.mark.parametrize('number, output', [
     (1.3, 1),
@@ -153,8 +153,8 @@ def test_length():
 def test_normalize():
     A = [[3.0, 3.0], [4.0,-3.0], [0.0, 0.0]]
 #    with pytest.warns(RuntimeWarning):
-#        eq(normalize(A), [[0.71, 0.71],[0.8, -0.6], [nan,nan]])
-    assert eq(normalize(A), [[0.71, 0.71],[0.8, -0.6], [nan,nan]])
+#        eq(normalize(A), [[0.71, 0.71],[0.8, -0.6], [np.nan,np.nan]])
+    assert eq(normalize(A), [[0.71, 0.71],[0.8, -0.6], [np.nan,np.nan]])
     assert eq(normalize(A,ignore_zeros=True), [[0.71, 0.71], [0.8, -0.6], [0., 0.]])
     assert eq(normalize(A,on_zeros='i'), [[0.71, 0.71], [0.8, -0.6], [0., 0.]])
     with pytest.raises(ValueError):
@@ -181,8 +181,8 @@ def test_orthog():
     (None, 5.0),
     (2, 5.0),
     (1, 8.6),
-    (inf, 3.2),
-    (-inf, 2.4),
+    (np.inf, 3.2),
+    (-np.inf, 2.4),
     (3, 4.19),
     (1.5, 5.98),
     (0.5, 25.71),

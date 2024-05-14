@@ -47,7 +47,8 @@ from .polygons import Polygons
 from .project import Project
 from .pzffile import PzfFile
 
-__all__ = ('readGeometry', )
+__all__ = ('readGeometry', 'readPGF', 'readOFF', 'readOBJ', 'readPLY',
+           'readGTS', 'readSTL', 'readPZF', 'readHDF5', 'readPYF')
 
 
 def readGeometry(filename, filetype=None, target=None, **kargs):
@@ -114,16 +115,11 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
 
     print(f"Reading file {filename} of type {filetype.upper()}")
 
-    if filetype == 'pzf':
-        res = PzfFile(filename).load()
+    if filetype in ('pzf', 'hdf5', 'pyf', 'pgf'):
+        reader = globals()['read' + filetype.upper()]
+        res = reader(filename)
 
-    elif filetype == 'pyf':
-        res = dict(Project(filename, access='r'))
-
-    elif filetype == 'pgf':
-        res = readPGF(filename)
-
-    elif filetype in ['obj', 'off', 'ply'] and target != 'surface':
+    elif filetype in ('obj', 'off', 'ply') and target != 'surface':
         reader = globals()['read'+filetype.upper()]
         poly = reader(filename)
         name = poly.attrib('name')
@@ -167,6 +163,20 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
             f"Can not import files of type {filetype} ({filename})")
 
     return res
+
+
+def readPZF(filename):
+    return PzfFile(filename).load()
+
+
+def readHDF5(filename):
+    from .hdf5file import read_hdf5
+    return read_hdf5(filename)
+
+
+def readPYF(filename):
+    from .pyffile import PyfFile
+    return PyfFile(filename).load()
 
 
 def readPGF(filename, count=-1):

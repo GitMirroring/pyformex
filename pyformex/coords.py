@@ -4612,13 +4612,12 @@ def bbox(obj):
             [ 2.,  1.,  0.]])
     >>> bbox("abc")
     """
+    if hasattr(obj, 'bbox'):
+        return obj.bbox()
     if isinstance(obj, dict):
-        obj = [obj.values()]
+        obj = list(obj.values())
     if not isinstance(obj, (list, tuple)):
-        try:
-            return obj.bbox()
-        except AttributeError:
-            return None
+        return None
     bboxes = [bbox(f) for f in obj]
     bboxes = [bb for bb in bboxes if bb is not None and not np.isnan(bb).any()]
     if len(bboxes) == 0:

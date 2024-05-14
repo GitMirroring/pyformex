@@ -69,6 +69,7 @@ if __debug__:
 
 # Are we running tests?
 _pytest = 'pytest' in sys.modules
+
 _doctest = False
 # Are we importing from Sphinx doc generator?
 _sphinx = 'sphinx' in sys.modules
@@ -89,6 +90,15 @@ console = None  # alternate Python console
 # PF = {}  # explicitely exported globals
 
 from .debug import *  # noqa: F403
+if _pytest:
+    class Options:
+        pass
+    options = Options()
+    options.debuglevel = DEBUG.NONE
+    options.verbose = 0
+    options.uselib = True
+    def verbose(i, s):
+        print(s)
 
 ####################################################################
 ##  Configuration ##
@@ -120,7 +130,7 @@ def publicVars(module=None, skip='_'):
     else:
         _dict = vars(module)
     return [item for item in _dict.items() if (
-        not item[0].startswith(skip) or item[0] in _dict.get('_aliases_', []))]
+        not item[0].startswith(skip) or item[0] in _dict.get('_public_', []))]
 
 # Import the public vars from a module into the pyFormex language
 def _import_language(module):

@@ -30,7 +30,8 @@ This module should not be used for new applications and older
 applications should be adapted to remove their depencence on it.
 """
 import pyformex as pf
-pf.utils.warn('depr_gui_draw')
+if pf.options.doctest is None:
+    pf.utils.warn('depr_gui_draw')
 if pf.options.legacy:
     from .. import utils
     from ..core import *

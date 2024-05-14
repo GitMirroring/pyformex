@@ -58,7 +58,6 @@ from pyformex import arraytools as at
 from .properties import PropertyDB, ElemLoad, Nset, Eset
 from .femodel import FEModel
 from pyformex.mydict import Dict
-from pyformex import utils
 
 ##################################################
 ## Some Abaqus .inp format output routines
@@ -84,14 +83,14 @@ def abqInputNames(job):
     Examples
     --------
     >>> jobname, filename = abqInputNames('myjob.inp')
-    >>> jobname, filename.relative_to(Path.cwd())
-    ('myjob', pf.Path('myjob.inp'))
+    >>> jobname, filename.relative_to(pf.Path.cwd())
+    ('myjob', Path('myjob.inp'))
     >>> jobname, filename = abqInputNames('/home/user/mydict/myjob.inp')
     >>> print(jobname, filename)
     myjob /home/user/mydict/myjob.inp
     >>> jobname, filename = abqInputNames('mydict/myjob')
-    >>> jobname, filename.relative_to(Path.cwd())
-    ('myjob', pf.Path('mydict/myjob.inp'))
+    >>> jobname, filename.relative_to(pf.Path.cwd())
+    ('myjob', Path('mydict/myjob.inp'))
 
     """
     job = pf.Path(job)
@@ -454,7 +453,7 @@ def fmtComment(text=None):
     ** of two lines.
 
     """
-    out = utils.prefixText(str(text), "**")
+    out = pf.utils.prefixText(str(text), "**")
     if not out.endswith('\n'):
         out += '\n'
     return out
@@ -1458,7 +1457,7 @@ def fmtMassSection(section, setname):
 
     Examples
     --------
-    >>> from pyformex.plugins.properties import ElemSection
+    >>> from .properties import ElemSection
     >>> es = ElemSection(name='mass', sectiontype='MASS', mass=1.E-6,
     ...     options=', ALPHA = 1e3')
     >>> print(fmtMassSection(es, 'SETNAME'))
@@ -2449,7 +2448,7 @@ class Interaction(Dict):
     """
     def __init__(self, name, friction=None, surfacebehavior=None,
                  surfaceinteraction=None, extra=None):
-        utils.warn('warn_Interaction_changed')
+        pf.utils.warn('warn_Interaction_changed')
 
         Dict.__init__(self, Dict.returnNone)
         self.name = name
@@ -2848,7 +2847,6 @@ class Step(Dict):
     --------
     >>> import io
     >>> buf = io.StringIO()
-    >>> from pyformex.plugins.properties import PropertyDB
     >>> P = PropertyDB()
     >>> step = Step('Dynamic', time=0.3, options=", inc=1000, unsymm=yes")
     >>> pf.options.verbose = 0 # silence output
@@ -3051,7 +3049,7 @@ class AbqData():
     model: :class:`~plugins.fe.FEModel`
         The FEModel representing the geometry of the problem. This is a
         Finite Element discretization of the real geometry.
-    prop: :class:`plugins.properties.PropertyDB`
+    prop: :class:`fe.properties.PropertyDB`
         The database containing all physical properties (materials, loads,
         boundary conditions) pretaining to the FEModel.
     nprop: int array-like

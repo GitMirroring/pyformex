@@ -33,11 +33,12 @@ language and everyhing can be access easily by a single import::
   import pyformex as pf
 
 """
-_aliases_ = ['_I', '_G', '_C', '_T']
+# make these public, despite the leading underscore
+_public_ = ['_I', '_G', '_C', '_T']
 
-# TODO: check what is already in guiscript (need more modules here?)
 from . import menu
 
+# TODO: check what is in guiscript and should be imported here
 from .guiscript import *
 from .widgets import _I, _G, _C, _T, Dialog, ImageView
 from .dialogs import FileDialog

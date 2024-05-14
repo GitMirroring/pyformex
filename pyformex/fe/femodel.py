@@ -32,12 +32,9 @@ set of nodal coordinates and one of more sets of elements.
 
 import numpy as np
 
-from pyformex import utils
+import pyformex as pf
 from pyformex import arraytools as at
-from pyformex.coords import Coords
-from pyformex.connectivity import Connectivity
 from pyformex.mesh import Mesh, mergeMeshes
-from pyformex.elements import Elems
 
 
 ######################## Finite Element Model ##########################
@@ -312,7 +309,7 @@ class FEModel():
         oldnew = old[new]
         newold = np.argsort(oldnew)
         self.coords = self.coords[oldnew]
-        self.elems = [Connectivity(newold[e], eltype=e.eltype) for e in self.elems]
+        self.elems = [pf.Elems(newold[e], eltype=e.eltype) for e in self.elems]
         return oldnew, newold
 
 
@@ -341,10 +338,10 @@ def Model(coords, elems, prop=None, fuse=False, **kargs):
 
     if not isinstance(elems, list):
         elems = [elems]
-    if not isinstance(coords, Coords):
-        coords = Coords(coords)
-    elems = [Elems(e, eltype=e.eltype) for e in elems]
-    meshes = [Mesh(coords, e) for e in elems]
+    if not isinstance(coords, pf.Coords):
+        coords = pf.Coords(coords)
+    elems = [pf.Elems(e, eltype=e.eltype) for e in elems]
+    meshes = [pf.Mesh(coords, e) for e in elems]
     if prop and None not in prop:
         meshes = [m.setProp(p) for m, p in zip(meshes, prop)]
     return FEModel(meshes, fuse=fuse, **kargs)
@@ -353,7 +350,7 @@ def Model(coords, elems, prop=None, fuse=False, **kargs):
 #######################################
 ## deprecated ##
 
-@utils.deprecated_by('fe.FEModel')
+@pf.utils.deprecated_by('fe.FEModel')
 def mergedModel(meshes, **kargs):
     """Returns the fe Model obtained from merging individual meshes.
 
