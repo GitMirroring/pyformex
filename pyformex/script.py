@@ -111,7 +111,7 @@ def warning(message):
 # TODO: replace this with a real warn function
 # Error printing in nongui mode
 def _print_err(*args, **kargs):
-    kargs.pop('uplevel')
+    kargs.pop('uplevel', None)
     kargs.setdefault('file', sys.stderr)
     pf.print(*args, color='red', **kargs)
 

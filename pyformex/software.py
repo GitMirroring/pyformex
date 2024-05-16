@@ -597,7 +597,7 @@ class Module(Software):
 
 
 Module('pyformex').version = pf.__version__  # avoid detection
-Module('calpy')
+Module('calpy', modname='calpy')
 Module('docutils')
 Module('fontforge')
 Module('gl2ps', attr='GL2PS_VERSION')

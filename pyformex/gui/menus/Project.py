@@ -282,43 +282,48 @@ class ProjectDialog(pg.Dialog):
                 _I('filter', selector, text='Filter',
                    choices=self.proj.available_filters(),
                    func=self.refresh_choices),
-                ], spacer='r'),
+            ], spacer='r'),
             _C('', [
                 _I('sort', sort, text='Sort',
                    choices=list(self.sortmethods.keys()),
                    func=self.refresh_choices,
                    tooltip="How to sort the contents"),
-                ], spacer='r'),
+            ], spacer='r'),
             _C('', [
                 _I('human', human, text='Human sort',
                    func=self.refresh_choices,
                    tooltip="How to sort the contents"),
-                ], spacer='r'),
+            ], spacer='r'),
             _C('', [
                 _I('ignore', ignore, text='Ignore case',
                    func=self.refresh_choices,
                    tooltip="How to sort the contents"),
-                ], spacer='r'),
+            ], spacer='r'),
             _C('', [
                 _I('display', self.proj.display, text='Display',
                    choices=list(self.proj._display.keys()),
                    func=self.refresh_choices,
                    tooltip="How to sort the contents"),
-                ], spacer=''),
+            ], spacer=''),
+            # _C('', [
             _I('like', '', func=self.refresh_choices, text='Names matching',
                tooltip="A regular expression to match the full object key"),
-            _I('clas', '', text='Type(s)', func=self.refresh_choices,
-               # buttons=[('Apply', self.refresh_choices)],
+            # ], spacer='', newline=True),
+            # _C('', [
+            _I('clas', '', text='Type(s)',
+               # func=self.refresh_choices,
+               buttons=[('Apply', self.refresh_choices)],
                tooltip="A class or tuple of classes"),
+            # ], spacer=''),
         ]
-        actions = [
-            ('Open', openProject),
-            ('Refresh', self.refresh),
+        actions = project_actions + [
             ('List All', self.list_all),
+            ('List Matches', self.list_matches),
+            ('Refresh', self.refresh),
             ('Hide', self.hide),
         ]
         super().__init__(caption='Project Manager', items=items,
-                         actions=actions)
+                         actions=actions, message='Project:')
 
     def refresh_choices(self, item=None):
         # print(f"Refresh from {item}")
@@ -382,23 +387,23 @@ class ProjectDialog(pg.Dialog):
 
     @property
     def choices(self):
-        return [pf.PF.strip_type(n) for n in self['objects']._choices_]
+        return [self.proj.strip_type(n) for n in self['objects']._choices_]
 
     @property
     def selection(self):
-        return [pf.PF.strip_type(n) for n in self['objects'].value()]
+        return [self.proj.strip_type(n) for n in self['objects'].value()]
 
     @selection.setter
     def selection(self, names):
         print(f"SET SELECTION TO {names=}")
         print(f"{self['objects']._choices_=}")
         displ_names = [n for n in self['objects']._choices_
-                       if pf.PF.strip_type(n) in names]
+                       if self.proj.strip_type(n) in names]
         print(f"{displ_names=}")
         self['objects'].setSelected(displ_names, excl=True)
 
     def sel_values(self):
-        return [pf.PF[name] for name in self.selection]
+        return [self.proj[name] for name in self.selection]
 
     #TODO: this should be implemented by setting a persistent filter in Project
     def sel_objects(self):
@@ -409,6 +414,10 @@ class ProjectDialog(pg.Dialog):
         pf.warning("This option is not implemented (yet)")
 
     def list_all(self):
+        """Print all Project keys"""
+        print(self.proj.contents('all', display='Name'))
+
+    def list_matches(self):
         """Print all names passing filter"""
         print(self.choices)
 
@@ -418,7 +427,7 @@ class ProjectDialog(pg.Dialog):
         print(self.selection)
 
     def print_sel(self):
-        pf.PF.pprint('Project selection:\n', self.selection)
+        self.proj.pprint('Project selection:\n', self.selection)
 
     def print_bbox(self):
         print(pf.bbox(self.sel_values()))
@@ -430,12 +439,12 @@ class ProjectDialog(pg.Dialog):
 
     def delete_sel(self):
         print(f"DELETE {self.selection}")
-        pf.PF.forget(*self.selection)
+        self.proj.forget(*self.selection)
         self.selection = []
         self.refresh_choices()
 
     def keep_sel(self):
-        pf.PF.forget([k for k in pf.PF.keys() if k not in self.selection])
+        self.proj.forget([k for k in self.proj.keys() if k not in self.selection])
         self.refresh_choices()
 
     def invert_sel(self):
@@ -450,12 +459,12 @@ class ProjectDialog(pg.Dialog):
             if res:
                 newname = res['Name']
                 if newname != name:
-                    if newname in pf.PF:
+                    if newname in self.proj:
                         pf.warning(f"An object named {newname} already exists. "
                                    f"I will not rename {name}.")
                         newname = name
                     else:
-                        pf.PF.rename(name, newname)
+                        self.proj.rename(name, newname)
             newnames.append(newname)
         self.refresh_choices()
         self.selection = newnames
@@ -463,7 +472,7 @@ class ProjectDialog(pg.Dialog):
     def edit_sel(self):
         """Edit a global variable."""
         for name in self.selection:
-            obj = pf.PF[name]
+            obj = self.proj[name]
             if hasattr(obj, 'edit'):
                 # Call specialized editor
                 F.edit(name)
@@ -472,7 +481,7 @@ class ProjectDialog(pg.Dialog):
                 res = pg.askItems([(name, obj)])
                 if res:
                     print(res)
-                    pf.PF.update(res)
+                    self.proj.update(res)
 
 
     def export_sel(self, ftype=None):
@@ -532,10 +541,6 @@ def projectmanager():
     return pf.PM
 
 
-def printall():
-    print(sorted(pf.PF.keys()))
-
-
 def editFormex(F, name):
     """Edit a Formex"""
     items = [_I('coords', repr(F.coords), 'text')]
@@ -557,17 +562,23 @@ def editFormex(F, name):
 
 pf.Formex.edit = editFormex
 
+def printall():
+    """Print all names in the project"""
+    # REMARK: this is different from projectmanager().print_all
+    print(sorted(pf.PF.keys()))
 
 
 ########## The menu ##########
 
-menu_items = [
+project_actions = [
     ('Open', openProject),
     ('Import', importProject),
     ('Save', saveProject),
     ('Save As', saveAsProject),
     ('Close', closeProject),
     ('Clear', clearProject),
+]
+menu_items = project_actions + [
     ('Contents', printall),
     ('---', None),
     ('Manager', projectmanager),
