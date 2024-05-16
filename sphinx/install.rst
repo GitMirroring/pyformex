@@ -186,7 +186,7 @@ you can install all basic prerequisites and recommended packages and
 all their dependencies with the following command (executed in the
 unpacked pyFormex source, see :ref:`sec:official-release`)::
 
-  sudo ./apt_install_deps
+  sudo ./install_deps_apt
 
 
 .. _sec:official-release:
@@ -363,7 +363,7 @@ Quick installation from official .tar.gz release or from git clone:
 
 1. Install dependencies. On recent Debian/Ubuntu you can just run::
 
-     sudo ./apt_install_deps
+     sudo ./install_deps_apt
 
 2. Install pyFormex. This can be done either in user space, or system-wide
    (as root)::

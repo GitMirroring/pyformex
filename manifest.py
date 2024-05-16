@@ -131,7 +131,7 @@ TRACKED_FILES = [
     'RELEASE',
     'install.sh',
     'install_desktop_file',
-    'apt_install_deps',
+    'install_deps_apt',
     'ReleaseNotes',
     'manifest.py',
     'setup.py',

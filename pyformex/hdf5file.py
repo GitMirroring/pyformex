@@ -37,9 +37,11 @@ See more on `https://en.wikipedia.org/wiki/Hierarchical_Data_Format`_.
 This module is currently under development and should be considered experimental.
 Do not rely on it yet as the only ouput format for your data.
 """
+from . import software
+software.Module.require('h5py')
+
 import numpy as np
 import pyformex as pf
-pf.Module.require('h5py')
 import h5py
 from .filetools import File
 

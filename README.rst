@@ -60,7 +60,7 @@ Quick installation from official .tar.gz release or from git clone:
 
 1. Install dependencies. On recent Debian/Ubuntu you can just run::
 
-     sudo ./apt_install_deps
+     sudo ./install_deps_apt
 
 2. Install pyFormex. This can be done either in user space, or system-wide
    (as root)::

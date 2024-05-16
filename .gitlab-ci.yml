@@ -13,7 +13,7 @@ before_script:
 test:
   stage: test
   script:
-    - bash apt_install_deps
+    - bash install_deps_apt
     - bash run_tests lib import version doctest pytest
 
 test_debian_11:
@@ -35,7 +35,7 @@ test_ubuntu_22_04:
 build:
   stage: build
   script:
-    - bash apt_install_deps
+    - bash install_deps_apt
     - make ci_build PKGDIR=_install
     - make ci_install PKGDIR=_install
     - ls -l
@@ -56,7 +56,7 @@ build_debian_11:
 pages:
   stage: deploy
   script:
-    - sh apt_install_deps
+    - sh install_deps_apt
     - make website-ci
     - rsync -rt website/_build/html/ public
     - rsync -rt pyformex/doc/html/ public/doc-$DOCVERSION

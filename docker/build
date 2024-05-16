@@ -83,11 +83,11 @@ USER: $USER
 #####################################
 EOF
 
-$ECHO ln -f ../apt_install_deps . || exit 1
+$ECHO ln -f ../install_deps_apt . || exit 1
 $ECHO rm homedir/pyformex*.tar.gz || exit 1
 $ECHO cp ../dist/pyformex-$PYFVER.tar.gz homedir || exit 1
 $ECHO chmod u+w homedir/* || exit 1
 $ECHO docker build --build-arg "FROM=$FROM" --build-arg "PYFVER=$PYFVER" -f $DOCKERFILE -t $TARGET $OPTIONS . || exit 1
-$ECHO rm -f apt_install_deps || exit 1
+$ECHO rm -f install_deps_apt || exit 1
 
 # End

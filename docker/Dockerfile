@@ -12,8 +12,8 @@ ARG USER=demo
 
 ENV HOME=/home/$USER
 
-COPY apt_install_deps entry.sh /
-RUN /apt_install_deps "" sudo joe libnss-wrapper emacs-gtk python3-vtk7; \
+COPY install_deps_apt entry.sh /
+RUN /install_deps_apt "" sudo joe libnss-wrapper emacs-gtk python3-vtk7; \
     apt-get clean
 
 # Create the user and give full sudo rights

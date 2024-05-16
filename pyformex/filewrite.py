@@ -50,7 +50,6 @@ from .formex import Formex
 from .plugins.neu_exp import writeNEU
 from .pzffile import PzfFile
 
-
 __all__ = ('writeGeometry', 'writePGF', 'writeOFF', 'writeOBJ', 'writePLY',
            'writeGTS', 'writeSTL', 'writePZF', 'writeHDF5', 'writePYF')
 

@@ -333,7 +333,7 @@ have internet connection from your Linux system.
   for a full list of the prerequisites. On a Debian-like system you can
   install from the top level git tree with:
 
-    ./apt_install_deps
+    ./install_deps_apt
 
 
 - You certainly need to (learn to) use a decent text editor. pyFormex
@@ -1159,11 +1159,11 @@ Test installation on other distributions
     # wget http://download.savannah.nongnu.org/releases/pyformex/pyformex-2.2.tar.gz
     # tar xvzf pyformex-2.2.tar.gz
     # cd pyformex-2.2
-    # bash apt_install_deps
+    # bash install_deps_apt
 
 - If this fails with *pyside2* packages not found, try::
 
-    # bash apt_install_deps debian:9
+    # bash install_deps_apt debian:9
 
 Remove old packages from mini-dinstall repository
 -------------------------------------------------
