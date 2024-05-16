@@ -40,13 +40,16 @@ Do not rely on it yet as the only ouput format for your data.
 from . import software
 software.Module.require('h5py')
 
+import h5py
 import numpy as np
 import pyformex as pf
-import h5py
 from .filetools import File
 
 h5py.get_config().track_order = True
 
+if pf._pytest:
+    print("IMPORTING CORE LANG", file=open('output', 'w'))
+    pf._import_core()
 
 # TODO: - create a Hdf5File class, like PzfFile
 #       - add transparent compression

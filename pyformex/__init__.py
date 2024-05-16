@@ -138,12 +138,11 @@ def _import_language(module):
         print(f"FINALIZE_STARTUP {publicKeys(module)=}")
     globals().update(publicVars(module))
 
-
-# def _finalize_gui_startup():
-#     from .gui import guicore
-#     if __debug__:
-#         print(f"FINALIZE_GUI_STARTUP {publicKeys(guicore)=}")
-#     globals().update(publicVars(guicore))
+def _import_core():
+    if '_core_imported' in globals():
+        return
+    from . import core
+    _import_language(core)
 
 
 if __debug__:
