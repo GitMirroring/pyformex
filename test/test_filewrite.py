@@ -42,7 +42,7 @@ from pyformex.mesh import Mesh
 M = Mesh(eltype='quad4').convert('tri3-u')
 d = {'mesh': M}
 
-pf.mkdir('test/work')
+pf.Path('test/work').mkdir(parents=True)
 pf.verbose(1,"\n===> Writing uncompressed files")
 pf.verbose(1,f"\n===> curdir is {os.getcwd()}")
 

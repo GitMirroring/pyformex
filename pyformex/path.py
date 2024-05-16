@@ -865,7 +865,7 @@ class Path(str):
         """
         return Path(os.path.relpath(self, start=other))
 
-    def mkdir(self, mode=0o775, parents=False, exist_ok=False):
+    def mkdir(self, mode=0o775, parents=False, exist_ok=True):
         """Create a directory.
 
         Parameters
@@ -874,18 +874,18 @@ class Path(str):
             The mode to be set on the created directory.
         parents: bool
             If True, nonexisting intermediate directories will also be
-            created. The default requires all parent directories to exist.
+            created. The default (False) requires all parent directories
+            to exist.
         exist_ok: bool
-            If True and the target already exist and is a directory, it will
-            be silently accepted. The default (False) will raise an exeption
-            if the target exists.
-
+            If True (default) and the target already exists and is a directory,
+            it is silently accepted and its mode is set.
+            If False, a FileExistsError is raised if the target exists.
         """
         if self.exists():
             if exist_ok and self.resolve().is_dir():
                 self.chmod(mode)
             else:
-                raise ValueError(f"{self!r} exists already")
+                raise FileExistsError(f"{self!r}")
         else:
             if parents:
                 os.makedirs(self, mode)
