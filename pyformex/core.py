@@ -84,6 +84,7 @@ from .filetools import (File, TempFile, TempDir, NameSequence, autoName,
                         getDocString, metadoc)
 from .filewrite import  writeGeometry
 from .formex import Formex, connect
+from .geometry import Geometry
 from .geomfile import GeometryFile
 from .globalformat import floatformat, intformat
 from ._main import onExit, savePreferences

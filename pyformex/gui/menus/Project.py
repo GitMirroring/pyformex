@@ -240,8 +240,33 @@ def uncompressProjectFile():
 
 ##################### handle project contents ##########################
 
-class ProjectDialog(pg.Dialog):
-    """Project Dialog"""
+
+def fmt_bbox(bb):
+    import numpy as np
+    return 'BBox(' + np.array2string(bb, separator=', ').replace('\n','') + ')'
+
+
+def objectInfo(obj, info):
+    """Return some info about an object"""
+    if info == 'Bbox':
+        s = f"({obj.__class__.__name__}): {fmt_bbox(pf.bbox(obj))}"
+    elif info == 'SurfaceType' and hasattr(obj,'surfaceType'):
+        manifold, orientable, closed, mincon, maxcon = obj.surfaceType()
+        if not manifold:
+            s = "is not a manifold"
+        else:
+            s_closed = 'a closed' if closed else 'an open'
+            s_orient = 'orientable' if orientable else 'non-orientable'
+            s = f"is {s_closed} {s_orient} manifold"
+    elif info == 'SurfaceStats' and hasattr(obj, 'stats'):
+        s = obj.stats()
+    else:
+        s = ''
+    return s
+
+
+class ProjectManager(pg.Dialog):
+    """Project Manager"""
     sortmethods = {
         'No sorting': SORTKEY.NONE,
         'Name': SORTKEY.NAME,
@@ -254,25 +279,27 @@ class ProjectDialog(pg.Dialog):
     def __init__(self, project, selector='public'):
         self.proj = project
         self.sel_actions = {
-            'Accept': self.accept_sel,
-            'List': self.list_sel,
-            'Print': self.print_sel,
-            'Bbox': self.print_bbox,
-            'Draw': self.draw_sel,
-            'Delete': self.delete_sel,
-            'Keep': self.keep_sel,
-            'Invert': self.invert_sel,
-            'Rename': self.rename_sel,
-            'Edit': self.edit_sel,
-            'Export': self.export_sel,
-        }
+            'Accept': (self.accept_sel,),
+            'List': (self.list_sel,),
+            'Draw': (self.draw_sel,),
+            'Delete': (self.delete_sel,),
+            'Keep': (self.keep_sel,),
+            'Invert': (self.invert_sel,),
+            'Rename': (self.rename_sel,),
+            'Edit': (self.edit_sel,),
+            'Export': (self.export_sel,),
+            'Object': (self.print_sel,),
+            'Bbox': (self.print_info, 'Bbox'),
+            'SurfaceType': (self.print_info, 'SurfaceType'),
+            'SurfaceStats': (self.print_info, 'SurfaceStats'),
+       }
         # NOTE: filter has to come after objects because it sets it
         human, ignore, name, typ = self.proj.sortkey.split()
         typename = self.proj.sortkey & SORTKEY.TYPENAME
         sort = pf.utils.rev_lookup(self.sortmethods, typename)
         items = [
             _I('action', choices=list(self.sel_actions.keys()), itemtype='push',
-               text='With selection:', func=self.on_sel_action, count=6,
+               text='With selection:', func=self.on_sel_action, count=9,
                checkable=False),
             _I('objects', itemtype='select', text='Contents',
                choices=self.proj.contents(selector), empty_ok=True, maxh=0,
@@ -383,7 +410,8 @@ class ProjectDialog(pg.Dialog):
             return
         action = button.text()
         if action in self.sel_actions:
-            self.sel_actions[action]()
+            func, *data = self.sel_actions[action]
+            func(*data)
 
     @property
     def choices(self):
@@ -391,6 +419,7 @@ class ProjectDialog(pg.Dialog):
 
     @property
     def selection(self):
+        """Returns names of selected objects"""
         return [self.proj.strip_type(n) for n in self['objects'].value()]
 
     @selection.setter
@@ -403,12 +432,17 @@ class ProjectDialog(pg.Dialog):
         self['objects'].setSelected(displ_names, excl=True)
 
     def sel_values(self):
+        """Returns selected objects"""
         return [self.proj[name] for name in self.selection]
 
-    #TODO: this should be implemented by setting a persistent filter in Project
+    def sel_items(self):
+        """Returns selected items"""
+        return zip(self.selection, self.sel_values())
+
+    #TODO: can this be implemented by setting a persistent filter in Project
     def sel_objects(self):
-        """Return the selected objects"""
-        return dict(zip(self.selection, self.sel_values()))
+        """Return a dict with the selected objects"""
+        return dict(self.sel_items())
 
     def not_implemented(self):
         pf.warning("This option is not implemented (yet)")
@@ -429,8 +463,16 @@ class ProjectDialog(pg.Dialog):
     def print_sel(self):
         self.proj.pprint('Project selection:\n', self.selection)
 
-    def print_bbox(self):
-        print(pf.bbox(self.sel_values()))
+    def print_info(self, info):
+        """Print some info about an object"""
+        print(f"{info} info for selection:")
+        for name, obj in self.sel_items():
+            s = objectInfo(obj, info)
+            if s:
+                print(f"* {name} {s}")
+        if info == 'bbox':
+            bb = pf.bbox(self.sel_values())
+            print("** Overall:", fmt_bbox(bb))
 
     def draw_sel(self):
         print(f"DRAW {self.selection}")
@@ -536,7 +578,7 @@ pf.PM = None
 def projectmanager():
     """Select and draw global variables."""
     if pf.PM is None:
-        pf.PM = ProjectDialog(pf.PF)
+        pf.PM = ProjectManager(pf.PF)
     pf.PM.show()
     return pf.PM
 
@@ -566,7 +608,6 @@ def printall():
     """Print all names in the project"""
     # REMARK: this is different from projectmanager().print_all
     print(sorted(pf.PF.keys()))
-
 
 ########## The menu ##########
 

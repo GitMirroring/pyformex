@@ -84,6 +84,7 @@ geometry = 'All Geometry files (*.gts *.inp *.neu *.obj *.off *.pgf *.ply *.pzf 
 
 import os
 import re
+import io
 import random
 import types
 import warnings
@@ -1433,7 +1434,19 @@ def slugify(text, delim='-'):
             result.append(bytes.decode(word))
     return delim.join(result)
 
-###################### ReST conversion ###################
+###################### text formatting ###################
+
+
+
+def sprint(*args, **kargs):
+    """Print to a string
+
+    This takes all the parameters as :func:`print` but returs the result in
+    a string.
+    """
+    with io.StringIO() as output:
+        print(*args, file=output, **kargs)
+        return output.getvalue()
 
 
 def isTextFile(fn):
@@ -1773,7 +1786,6 @@ def isString(o):
 
 def isFile(o):
     """Test if an object is a file"""
-    import io
     return isinstance(o, io.IOBase)
 
 

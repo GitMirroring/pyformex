@@ -998,9 +998,7 @@ def printc(*args, sep=' ', end='\n', file=None, flush=False,
     if file:
         color = bgcolor = None
     if color or bgcolor:
-        output = io.StringIO()
-        print(*args, sep=sep, end='', file=output, flush=True)
-        output = output.getvalue()
+        output = utils.sprint(*args, sep=sep, end='', file=output, flush=True)
         bg = Color(bgcolor).bg if bgcolor else ''
         fg = Color(color).fg if color else ''
         print(bg, fg, output, ansi.reset_all, sep='', end='\n', flush=True)

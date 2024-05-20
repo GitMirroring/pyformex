@@ -243,10 +243,6 @@ class Project(TrackedDict):
     Attributes
     ----------
     sortkey: str
-        The way the objects should be sorted on displays. Should be one of
-        'Name', 'Hsort', 'Type' or 'None'. 'Hsort' sorts on name but in a
-        human friendly way
-    sortkey: str
         Specifies how the objects should be sorted by default.
         See the **sort** parameter of :meth:`contents` for possible
         values and their meaning. The default is 'h'.
@@ -302,8 +298,8 @@ class Project(TrackedDict):
     _display = {
         'Name': lambda i: i[0],
         'Name+Type': lambda i: f"{i[0]}{Project._sep}{i[1].__class__.__name__}",
-        'Type+Name': lambda i: f"{i[1].__class__.__name__}{Project._sep}{i[0]}",
-        'Type': lambda i: i[1].__class__.__name__,
+        # 'Type+Name': lambda i: f"{i[1].__class__.__name__}{Project._sep}{i[0]}",
+        # 'Type': lambda i: i[1].__class__.__name__,
     }
 
     def __init__(self, filename=None, data={}):
@@ -323,7 +319,7 @@ class Project(TrackedDict):
         self.hits = 0
         self._filtered = {}
         self._filters = Project._filters.copy()  # Need a copy!
-        self.selector = 'public'
+        self._curfilter = 'public'
         self._sortkey = SORTKEY.H
         self.display = 'Name+Type'
         self.createDatabases()
@@ -370,9 +366,10 @@ class Project(TrackedDict):
             is used, which defaults to 'h'.
         display: str, optional
             Specifies what the returned list will contain.
-            If one of 'Name' or 'Type', returns only the name or the type of
-            the item. Any other string returns 'Name: Type'. (default).
-            If not provided, the Project's :attr:`display` attribute is used.
+            If 'Name', returns only the name or the item.
+            If 'Name+Type', returns a string 'Name: Type' for each item.
+            If not provided, the Project's :attr:`display` attribute is used,
+            which defaults to 'Name+Type'.
 
         Returns
         -------
@@ -405,7 +402,7 @@ class Project(TrackedDict):
         >>> P.contents(like='M.*', sort='th')   # match anything starting with M
         ['MF', 'M2', 'M10', 'MS']
         """
-        sel = self.selected(fname=fname, clas=clas, like=like, filtr=filtr)
+        sel = self.filtered(fname=fname, clas=clas, like=like, filtr=filtr)
         if sort is None:
             sort = self.sortkey
         else:
@@ -537,32 +534,40 @@ class Project(TrackedDict):
 
 
     def filtered_items(self, filtr):
-        """Filter items"""
+        """Return items that pass a filter function"""
         return (item for item in self.items() if filtr(*item))
 
 
-    def filtered(self, fname):
-        """Persistent project contents filter"""
+    def apply_filter(self, fname):
+        """Apply a named filter and remember result."""
         if self.hits or fname not in self._filtered:
             self._filtered[fname] = dict(self.filtered_items(self._filters[fname]))
         return self._filtered[fname]
 
 
-    def setfilter(self, fname):
+    def set_filter(self, fname):
         if fname is None:
             fname = 'all'
         if fname not in self._filters:
             raise ValueError(f"No such Project filter: {fname}")
-        self.selector = fname
+        self._curfilter = fname
 
 
-    def selected(self, fname=None, *, clas=None, like=None, filtr=None):
-        """Returned filtered dict"""
+    def filtered(self, fname=None, *, clas=None, like=None, filtr=None):
+        """Returned a dict with filtered items
+
+        The arguments have the same meaning as in :meth:`contents`.
+
+        Returns
+        -------
+        dict
+            The items from the Project that pass the filter.
+        """
         if clas is not None or like is not None or filtr is not None:
             fname = '_custom_'
             self.addfilter(fname, clas, like, filtr)
-        self.setfilter(fname)
-        return self.filtered(self.selector)
+        self.set_filter(fname)
+        return self.apply_filter(self._curfilter)
 
 
     def add_type(self, name, obj):
@@ -575,7 +580,7 @@ class Project(TrackedDict):
 
     @property
     def _drawable(self):
-        return self.filtered('drawable')
+        return self.apply_filter('drawable')
 
 
     def pformat(self, header='Project contents:\n', keys=None):

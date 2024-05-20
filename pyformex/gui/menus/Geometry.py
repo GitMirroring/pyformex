@@ -46,51 +46,6 @@ _C = pg._C
 
 from .Project import projectmanager
 
-def printNames():
-    """Print the selected names"""
-    print(pf.PF._geometry.names)
-
-
-def printInfo(info, allowed=None):
-    """Print some info about an object"""
-    for name in pf.PF._geometry.names:
-        obj = pf.PF[name]
-        s = f"* {name} ({obj.__class__.__name__})"
-        if allowed is None or isinstance(obj, allowed):
-            s += objectInfo(obj, info)
-        print(s)
-    if info == 'bbox' and len(pf.PF._geometry.names) > 0:
-        bb = pf.bbox(pf.PF._geometry.check())
-        print(f"** Overal bbox: {bb}")
-
-
-def objectInfo(obj, info):
-    """Return some info about an object"""
-    if info == 'value':
-        s = f"{obj}"
-    elif info == 'size':
-        s = (f" has {obj.ncoords()} vertices, {obj.nedges()} edges "
-             f"and {obj.nelems()} faces")
-    elif info == 'bbox':
-        s = f" has bbox: {obj.bbox()}"
-    elif info == 'type' and isinstance(obj, TriSurface):
-        manifold, orientable, closed, mincon, maxcon = obj.surfaceType()
-        if not manifold:
-            s = " is not a manifold"
-        else:
-            s_closed = 'a closed' if closed else 'an open'
-            s_orient = 'orientable' if orientable else 'non-orientable'
-            s = f" is {s_closed} {s_orient} manifold"
-    elif info == 'area':
-        s = f" has area {obj.area()}"
-    elif info == 'volume':
-        s = f" has volume {obj.volume()}"
-    elif info == 'stats' and isinstance(obj, TriSurface):
-        s = f" stats:\n{obj.stats()}"
-    else:
-        s = ""
-    return s
-
 
 ####### Annotation functions ########
 
@@ -1285,18 +1240,18 @@ menu_items = [
         ('Curve', set_selection, {'data': 'curve'}),
         ('NurbsCurve', set_selection, {'data': 'nurbs'}),
     ]),
-    ("Selection", [
-        ("List", printNames),
-        ('Print Type', printInfo, {'data': 'type'}),
-        ('Print Data Size', printInfo, {'data': 'size'}),
-        ('Print BBox', printInfo, {'data': 'bbox'}),
-        ('Print Object', printInfo, {'data': 'value'}),
-        ('Print Area', printInfo, {'data': 'area'}),
-        ('Print Volume', printInfo, {'data': 'volume'}),
-        ('Print Stats', printInfo, {'data': 'stats'}),
-        ("Clear", pf.PF._geometry.clear),
-        ("Forget", pf.PF._geometry.forget),
-    ]),
+    # ("Selection", [
+    #     ("List", printNames),
+    #     ('Print Type', printInfo, {'data': 'type'}),
+    #     ('Print Data Size', printInfo, {'data': 'size'}),
+    #     ('Print BBox', printInfo, {'data': 'bbox'}),
+    #     ('Print Object', printInfo, {'data': 'value'}),
+    #     ('Print Area', printInfo, {'data': 'area'}),
+    #     ('Print Volume', printInfo, {'data': 'volume'}),
+    #     ('Print Stats', printInfo, {'data': 'stats'}),
+    #     ("Clear", pf.PF._geometry.clear),
+    #     ("Forget", pf.PF._geometry.forget),
+    # ]),
     ("(Re)Draw", pf.PF._geometry.draw),
     ("---", None),
     ("Create Object", [
