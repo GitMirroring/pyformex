@@ -28,7 +28,7 @@
 """Control debug and verbosity output.
 
 """
-from enum import Flag  # noqa: E402
+from enum import Flag
 import pyformex as pf
 
 __all__ = ['DEBUG', 'debugon', 'verbosity']

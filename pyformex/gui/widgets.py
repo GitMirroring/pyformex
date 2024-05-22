@@ -2454,11 +2454,14 @@ class Dialog(QtWidgets.QDialog):
             actions = [('Cancel',), ('OK',)]
             if default is None:
                 default = 'OK'
+        kargs = dict(name=message, value=default, parent=self, spacer='l')
         if isinstance(actions, dict):
-            kargs = dict(name=message, value=default, parent=self, spacer='l')
-            kargs.update(**actions)
-            self.actions = ButtonBox(**kargs)
+            # we use choices, func and possibly icons
+            kargs['choices'] = actions.pop('choices')
+            kargs['func'] = actions.pop('func')
+            kargs['icons'] = actions.pop('icons', None)
         else:
+            # transform actions
             default_funcs = {
                 'ok': self.accept,
                 'cancel': self.reject,
@@ -2472,9 +2475,12 @@ class Dialog(QtWidgets.QDialog):
                     newactions.append((a[0], f))
                 else:
                     newactions.append(a)
-            self.actions = ButtonBox(
-                name=message, value=default, parent=self, spacer='l',
-                actions=newactions)
+            if newactions:
+                kargs['actions'] = newactions
+            else:
+                kargs = {}
+        if kargs:
+            self.actions = ButtonBox(**kargs)
 
         # add a layout to hold the input form and action buttons
         self._layout = QtWidgets.QVBoxLayout(self)

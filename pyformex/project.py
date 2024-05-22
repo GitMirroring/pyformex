@@ -648,7 +648,7 @@ class Project(TrackedDict):
         >>> dict(P)
         {'a': 0}
         """
-        for name in set(self) & set(names):
+        for name in set(self) & set(*names):
             del self[name]
 
 
@@ -658,7 +658,7 @@ class Project(TrackedDict):
         Parameters
         ----------
         *names: str
-            One or more object names of object to be kept in the project.
+            One or more names of objects to be kept in the project.
             Removal is silent: non-existing names are silently skipped.
 
         Examples
@@ -668,7 +668,7 @@ class Project(TrackedDict):
         >>> dict(P)
         {'a': 0}
         """
-        for name in set(self) - set(names):
+        for name in set(self) - set(*names):
             del self[name]
 
 

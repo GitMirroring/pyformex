@@ -31,7 +31,7 @@ Menu for handling Project contents and Project files.
 import pyformex as pf
 from pyformex.project import Project, SORTKEY
 from .. import guiscript as pg
-from ..widgets import _I, _C
+from ..widgets import _I, _C, _H
 
 
 ##################### handle project files ##########################
@@ -224,20 +224,6 @@ def closeProject(save=None, clear=None):
     pf.PF.clear()
 
 
-def convertProjectFile():
-    proj = pf.project.Project(pf.PF.filename)
-    if proj is not None:
-        if pf.debugon(pf.DEBUG.PROJECT | pf.DEBUG.INFO):
-            print("Converting project file", proj.filename)
-        proj.convert(proj.filename.replace('.pyf', '_converted.pyf'))
-
-
-def uncompressProjectFile():
-    proj = openProject(pf.PF.filename, access=['u'], default='u', exist=True)
-    if proj is not None:
-        proj.uncompress(proj.filename.replace('.pyf', '_uncompressed.pyf'))
-
-
 ##################### handle project contents ##########################
 
 
@@ -278,6 +264,20 @@ class ProjectManager(pg.Dialog):
 
     def __init__(self, project, selector='public'):
         self.proj = project
+        self.proj_actions = {
+            'Open': openProject,
+            'Save': saveProject,
+            'Save As': saveAsProject,
+            'Import': importProject,
+            'Close': closeProject,
+            'Clear': clearProject,
+            'Select All': self.select_all,
+            'Deselect All': self.deselect_all,
+            'Refresh': self.refresh,
+            'List All': self.list_all,
+            'List Matches': self.list_matches,
+            'Hide': self.hide,
+        }
         self.sel_actions = {
             'Accept': (self.accept_sel,),
             'List': (self.list_sel,),
@@ -286,7 +286,7 @@ class ProjectManager(pg.Dialog):
             'Keep': (self.keep_sel,),
             'Invert': (self.invert_sel,),
             'Rename': (self.rename_sel,),
-            'Edit': (self.edit_sel,),
+            # 'Edit': (self.edit_sel,),
             'Export': (self.export_sel,),
             'Object': (self.print_sel,),
             'Bbox': (self.print_info, 'Bbox'),
@@ -298,59 +298,50 @@ class ProjectManager(pg.Dialog):
         typename = self.proj.sortkey & SORTKEY.TYPENAME
         sort = pf.utils.rev_lookup(self.sortmethods, typename)
         items = [
-            _I('action', choices=list(self.sel_actions.keys()), itemtype='push',
-               text='With selection:', func=self.on_sel_action, count=9,
-               checkable=False),
-            _I('objects', itemtype='select', text='Contents',
-               choices=self.proj.contents(selector), empty_ok=True, maxh=0,
-               # buttons=[('Refresh', self.refresh),],
-               fast_sel=True),
             _C('', [
+                _I('objects', itemtype='select', text='Contents',
+                   choices=self.proj.contents(selector), empty_ok=True, maxh=0),
+                ]),
+            _C('', [
+                _I('proj_actions', text='Project actions:', itemtype='label'),
+                _I('paction', choices=list(self.proj_actions.keys()),
+                   itemtype='push', text='',
+                   func=self.on_proj_action, count=3, checkable=False),
+                _I('sel_actions', text='With selection:', itemtype='label'),
+                _I('action', choices=list(self.sel_actions.keys()),
+                   itemtype='push', text='',
+                   func=self.on_sel_action, count=3, checkable=False),
+                ]),
+            _H('', [
                 _I('filter', selector, text='Filter',
                    choices=self.proj.available_filters(),
-                   func=self.refresh_choices),
-            ], spacer='r'),
-            _C('', [
+                   func=self.refresh_choices, spacer='r'),
                 _I('sort', sort, text='Sort',
                    choices=list(self.sortmethods.keys()),
-                   func=self.refresh_choices,
-                   tooltip="How to sort the contents"),
-            ], spacer='r'),
-            _C('', [
+                   tooltip="How to sort the contents",
+                   func=self.refresh_choices, spacer='r'),
                 _I('human', human, text='Human sort',
-                   func=self.refresh_choices,
-                   tooltip="How to sort the contents"),
-            ], spacer='r'),
-            _C('', [
+                   tooltip="Use human sorting?",
+                   func=self.refresh_choices, spacer='r'),
                 _I('ignore', ignore, text='Ignore case',
-                   func=self.refresh_choices,
-                   tooltip="How to sort the contents"),
-            ], spacer='r'),
-            _C('', [
+                   tooltip="How to sort the contents",
+                   func=self.refresh_choices, spacer='r'),
                 _I('display', self.proj.display, text='Display',
                    choices=list(self.proj._display.keys()),
-                   func=self.refresh_choices,
-                   tooltip="How to sort the contents"),
-            ], spacer=''),
-            # _C('', [
-            _I('like', '', func=self.refresh_choices, text='Names matching',
-               tooltip="A regular expression to match the full object key"),
-            # ], spacer='', newline=True),
-            # _C('', [
-            _I('clas', '', text='Type(s)',
-               # func=self.refresh_choices,
-               buttons=[('Apply', self.refresh_choices)],
-               tooltip="A class or tuple of classes"),
-            # ], spacer=''),
-        ]
-        actions = project_actions + [
-            ('List All', self.list_all),
-            ('List Matches', self.list_matches),
-            ('Refresh', self.refresh),
-            ('Hide', self.hide),
+                   tooltip="How to display the object",
+                   func=self.refresh_choices, spacer=''),
+            ]),
+            _H('', [
+                _I('like', '', func=self.refresh_choices, text='Names matching',
+                   tooltip="A regular expression to match the full object key"),
+                _I('clas', '', text='Type(s)',
+                   # func=self.refresh_choices,
+                   buttons=[('Apply', self.refresh_choices)],
+                   tooltip="A class or tuple of classes"),
+            ]),
         ]
         super().__init__(caption='Project Manager', items=items,
-                         actions=actions, message='Project:')
+                         actions=[], message='Project:')
 
     def refresh_choices(self, item=None):
         # print(f"Refresh from {item}")
@@ -402,6 +393,13 @@ class ProjectManager(pg.Dialog):
         global pm
         pf.PM = pm = None
         event.accept()
+
+    def on_proj_action(self, button):
+        print(button)
+        action = button.text()
+        if action in self.proj_actions:
+            func = self.proj_actions[action]
+            func()
 
     def on_sel_action(self, button):
         sel = self.selection
@@ -470,7 +468,7 @@ class ProjectManager(pg.Dialog):
             s = objectInfo(obj, info)
             if s:
                 print(f"* {name} {s}")
-        if info == 'bbox':
+        if info == 'Bbox':
             bb = pf.bbox(self.sel_values())
             print("** Overall:", fmt_bbox(bb))
 
@@ -478,6 +476,12 @@ class ProjectManager(pg.Dialog):
         print(f"DRAW {self.selection}")
         pf.clear()
         pf.draw(self.selection)
+
+    def select_all(self):
+        self.selection = self.choices
+
+    def deselect_all(self):
+        self.selection = []
 
     def delete_sel(self):
         print(f"DELETE {self.selection}")
@@ -610,22 +614,8 @@ def printall():
     print(sorted(pf.PF.keys()))
 
 ########## The menu ##########
-
-project_actions = [
-    ('Open', openProject),
-    ('Import', importProject),
-    ('Save', saveProject),
-    ('Save As', saveAsProject),
-    ('Close', closeProject),
-    ('Clear', clearProject),
-]
-menu_items = project_actions + [
-    ('Contents', printall),
-    ('---', None),
+menu_items = [
     ('Manager', projectmanager),
-    ('---', None),
-    ('Convert Old Project File', convertProjectFile),
-    ('Uncompress Old Project File', uncompressProjectFile),
 ]
 
 # End
