@@ -2090,56 +2090,6 @@ class DictDiff():
 """)
 
 
-#######################################################
-##  Namespace  ##
-#################
-
-class Namespace(types.SimpleNamespace):
-    """A SimpleNamespace subclass that also has dict access methods.
-
-    The Namespace class adds three dunder methods to the
-    :class:`types.SimpleNamespace` class:
-    __getitem__, __setitem__ and__delitem__.
-    This allows the attributes also to be accessed with dict methods.
-    Furthermore, it defines an _attrs method to get a list of the
-    defined attributes.
-
-    Examples
-    --------
-    >>> S = Namespace(a=0, b=1)
-    >>> print(S)
-    Namespace(a=0, b=1)
-    >>> S['c'] = 2
-    >>> S.a = 3
-    >>> print(S)
-    Namespace(a=3, b=1, c=2)
-    >>> print(S.a, S['a'])
-    3 3
-    >>> del S.a
-    >>> T = Namespace(**{'b':1, 'c':2})
-    >>> print(S, T)
-    Namespace(b=1, c=2) Namespace(b=1, c=2)
-    >>> print(S == T)
-    True
-    >>> del S['c']
-    >>> print(S == T)
-    False
-    >>> print(T._attrs())
-    ['b', 'c']
-    """
-    def __getitem__(self, k):
-        return self.__getattribute__(k)
-
-    def __setitem__(self, k, v):
-        self.__setattr__(k, v)
-
-    def __delitem__(self, k):
-        self.__delattr__(k)
-
-    def _attrs(self):
-        return list(self.__dict__)
-
-
 ###################### file conversion ###################
 
 

@@ -832,7 +832,7 @@ class TriSurface(Mesh):
 
         Returns
         -------
-        :class:`~utils.Namespace`
+        :class:`~namespace.Namespace`
             An object with the following attributes:
 
             - S: the shape index
@@ -857,6 +857,7 @@ class TriSurface(Mesh):
           +----------+----------+--------------+----------+----------+
          -1        -5/8       -3/8            3/8        5/8         1
         """
+        from .namespace import Namespace
         # calculate neigh-ring neighborhood of the nodes
         adj = _adjacency_arrays(self.edges, nsteps=neigh)[-1]
         adjNotOk = adj < 0
@@ -943,7 +944,7 @@ class TriSurface(Mesh):
         # calculate the shape index and curvedness
         S = 2./np.pi * np.arctan((k1+k2)/(k1-k2))
         C = np.sqrt((k1**2 + k2**2) / 2)
-        return utils.Namespace(K=K, H=H, S=S, C=C, k1=k1, k2=k2, d1=e1, d2=e2)
+        return Namespace(K=K, H=H, S=S, C=C, k1=k1, k2=k2, d1=e1, d2=e2)
 
 
     # TODO: store this information internally

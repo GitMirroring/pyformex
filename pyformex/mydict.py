@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Extensions to Python's built-in dict class.
 
 Dict is a dictionary with default values and alternate attribute syntax.
@@ -41,10 +40,13 @@ while still preserving the intended functionality.
 (C) 2005,2008,2019 Benedict Verhegghe
 Distributed under the GNU GPL version 3 or later
 """
-
 from collections import defaultdict
 from collections.abc import Mapping
 
+
+#######################################################
+##  Dict  ##
+############
 
 class Dict(defaultdict):
 
@@ -262,6 +264,11 @@ class Dict(defaultdict):
         """
         dict.update(self, data)
         dict.update(self, kargs)
+
+
+#######################################################
+##  CDict  ##
+#############
 
 
 class CDict(Dict):

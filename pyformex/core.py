@@ -90,6 +90,7 @@ from .globalformat import floatformat, intformat
 from ._main import onExit, savePreferences
 from .mesh import Mesh
 from .multi import splitArgs, multitask
+from .namespace import Namespace
 from .path import Path, hsortkey, sortkey
 from .polygons import Polygons
 from .project import Project
@@ -99,7 +100,7 @@ from .software import Module, External, formatDict
 from .script import chdir, mkdir, breakpt, exit
 from .timing import Timing
 from .trisurface import TriSurface, mergedSurface, fillBorder
-from .utils import command, Namespace
+from .utils import command
 from .varray import Varray
 
 from .plugins.nurbs import NurbsCurve, globalInterpolationCurve, NurbsSurface
