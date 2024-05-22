@@ -34,13 +34,13 @@ language and everyhing can be access easily by a single import::
 
 """
 # make these public, despite the leading underscore
-_public_ = ['_I', '_G', '_C', '_T']
+_public_ = ['_I', '_G', '_C', '_T', '_H']
 
 from . import menu
 
 # TODO: check what is in guiscript and should be imported here
 from .guiscript import *
-from .widgets import _I, _G, _C, _T, Dialog, ImageView
+from .widgets import _I, _G, _C, _T, _H, Dialog, ImageView
 from .dialogs import FileDialog
 from .image import saveImage
 from .toolbar import pick

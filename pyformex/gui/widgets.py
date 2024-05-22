@@ -1945,39 +1945,6 @@ class InputGroup(QtWidgets.QGroupBox):
             self.setChecked(val)
 
 
-class InputHBox(QtWidgets.QWidget):
-    """A column of items in a hbox input form.
-
-    Usually, all InputItems in a Dialog are put vertically in the form.
-    Using the :func:`_C` function in the Dialog input, a horizontal box
-    is created in the form, which each can be filled with multiple columns
-    of InputItems.
-
-    Parameters
-    ----------
-    name: str
-        Name of the hbox.
-    """
-
-    def __init__(self, name, hbox, **kargs):
-        """Initialize the input item."""
-        super().__init__()
-        self.key = name
-        self.form = InputForm()
-        self.setLayout(self.form)
-        if 'maxwidth' in kargs:
-            self.setMaximumWidth(kargs['maxwidth'])
-        spacer = kargs.get('spacer', '')
-        if 'l' in spacer:
-            hbox.addItem(hspacer())
-        hbox.addWidget(self)
-        if 'r' in spacer:
-            hbox.addItem(hspacer())
-
-    def name(self):
-        return self.key
-
-
 class InputTab(QtWidgets.QWidget):
     """A tab page in an input form.
 
@@ -2001,6 +1968,69 @@ class InputTab(QtWidgets.QWidget):
         self.form = InputForm()
         self.setLayout(self.form)
         tab.addTab(self, kargs.get('text', name))
+
+    def name(self):
+        return self.key
+
+
+class InputColumn(QtWidgets.QWidget):
+    """Multiple columns items in a hbox input form.
+
+    Usually, all InputItems in a Dialog are put vertically in the form.
+    Using the :func:`_C` function in the Dialog input, a horizontal box
+    is created in the form, which each can be filled with multiple columns
+    of InputItems.
+
+    Parameters
+    ----------
+    name: str
+        Name of the hbox.
+    bbox
+    """
+    def __init__(self, name, hbox, **kargs):
+        """Initialize the input item."""
+        super().__init__()
+        self.key = name
+        self.form = InputForm()
+        self.setLayout(self.form)
+        if 'maxwidth' in kargs:
+            self.setMaximumWidth(kargs['maxwidth'])
+        spacer = kargs.get('spacer', '')
+        if 'l' in spacer:
+            hbox.addItem(hspacer())
+        hbox.addWidget(self)
+        if 'r' in spacer:
+            hbox.addItem(hspacer())
+
+    def name(self):
+        return self.key
+
+
+class InputHBox(QtWidgets.QWidget):
+    """A column of items in a hbox input form.
+
+    Usually, all InputItems in a Dialog are put vertically in the form.
+    Using the :func:`_C` function in the Dialog input, a horizontal box
+    is created in the form, which each can be filled with multiple columns
+    of InputItems.
+
+    Parameters
+    ----------
+    name: str
+        Name of the hbox.
+    """
+    def __init__(self, name, **kargs):
+        """Initialize the input item."""
+        super().__init__()
+        self.key = name
+        self.form = QtWidgets.QHBoxLayout()
+        self.form.setContentsMargins(0, 0, 0, 0)
+        self.setLayout(self.form)
+        text = kargs.get('text', name)
+        if text:
+            self.label = QtWidgets.QLabel()
+            self.label.setText(text)
+            self.form.addWidget(self.label)
 
     def name(self):
         return self.key
@@ -2038,13 +2068,6 @@ def groupInputItem(name, items=[], **kargs):
     kargs['itemtype'] = 'group'
     return kargs
 
-def columnInputItem(name, items=[], **kargs):
-    """A convenience function to create an InputItem dictionary"""
-    kargs['name'] = name
-    kargs['items'] = items
-    kargs['itemtype'] = 'hbox'
-    return kargs
-
 def tabInputItem(name, items=[], **kargs):
     """A convenience function to create an InputItem dictionary"""
     kargs['name'] = name
@@ -2052,12 +2075,27 @@ def tabInputItem(name, items=[], **kargs):
     kargs['itemtype'] = 'tab'
     return kargs
 
+def columnInputItem(name, items=[], **kargs):
+    """A convenience function to create an InputItem dictionary"""
+    kargs['name'] = name
+    kargs['items'] = items
+    kargs['itemtype'] = 'column'
+    return kargs
+
+def hboxInputItem(name, items=[], **kargs):
+    """A convenience function to create an InputItem dictionary"""
+    kargs['name'] = name
+    kargs['items'] = items
+    kargs['itemtype'] = 'hbox'
+    return kargs
+
 
 # Short aliases
 _I = simpleInputItem
 _G = groupInputItem
-_C = columnInputItem
 _T = tabInputItem
+_C = columnInputItem
+_H = hboxInputItem
 
 
 # define a function to have the same enabling name as for InputItem
@@ -2376,36 +2414,36 @@ class Dialog(QtWidgets.QDialog):
 
         # add the enablers
         init_signals = []
-        for en in enablers:
-            src = self[en[0]]
-            if src:
-                val = en[1]
-                for t in en[2:]:
-                    tgt = self[t]
-                    if tgt:
-                        try:
-                            tgt.enabled_by.append((src, val))
-                        except Exception:
-                            tgt.enabled_by = [(src, val)]
-                        signal = None
-                        if isinstance(src, InputBool):
-                            signal = src.input.stateChanged[int]
-                        elif isinstance(src, InputRadio):
-                            utils.warn('warn_radio_enabler')
-                            # BV: this does not work
-                            # signal = src.input.buttonClicked[int]
-                        elif isinstance(src, InputCombo):
-                            signal = src.input.currentIndexChanged[int]
-                        elif isinstance(src, InputGroup):
-                            signal = src.input.clicked[bool]
-                        else:
-                            raise ValueError(
-                                f"Can not enable from a {type(src.input)}"
-                                f" input field")
-
-                        if signal:
-                            init_signals.append(signal)
-                            signal.connect(tgt.enableItem)
+        for key, val, *targets in enablers:
+            src = self[key]
+            if not src:
+                raise ValueError(f"No such item in Dialog: '{src}'")
+            for t in targets:
+                tgt = self[t]
+                if not tgt:
+                    raise ValueError(f"No such item in Dialog: '{tgt}'")
+                try:
+                    tgt.enabled_by.append((src, val))
+                except Exception:
+                    tgt.enabled_by = [(src, val)]
+                signal = None
+                if isinstance(src, InputBool):
+                    signal = src.input.stateChanged[int]
+                elif isinstance(src, InputRadio):
+                    utils.warn('warn_radio_enabler')
+                    # BV: this does not work
+                    # signal = src.input.buttonClicked[int]
+                elif isinstance(src, InputCombo):
+                    signal = src.input.currentIndexChanged[int]
+                elif isinstance(src, InputGroup):
+                    signal = src.input.clicked[bool]
+                else:
+                    raise ValueError(
+                        f"Can not enable from a {type(src.input)}"
+                        f" input field")
+                if signal:
+                    init_signals.append(signal)
+                    signal.connect(tgt.enableItem)
 
         # emit the signal to adjust initial state
         for signal in init_signals:
@@ -2473,7 +2511,7 @@ class Dialog(QtWidgets.QDialog):
         items: list of input items
             The items to be put in the form. Each item is normally a dict
             with the keyword parameters to construct an instance of one
-            of the InputItem subclasses, InputGroup, InputHbox, InputTab.
+            of the InputItem subclasses, InputGroup, InputColumn, InputTab.
             It can however also be a QWidget, allowing highly customizable
             Dialogs.
         """
@@ -2492,6 +2530,9 @@ class Dialog(QtWidgets.QDialog):
                     # item.setdefault('prefix', prefix)
                     # self.add_group(form, **item)
                     self.add_group(form, prefix, **item)
+
+                elif itemtype == 'column':
+                    self.add_column(form, prefix, **item)
 
                 elif itemtype == 'hbox':
                     self.add_hbox(form, prefix, **item)
@@ -2538,14 +2579,13 @@ class Dialog(QtWidgets.QDialog):
         form.addWidget(w)
         if w.isCheckable:
             self.fields.append(w)
-
         if self.autoprefix:
             prefix += name+'/'
         self.add_items(w.form, prefix, items)
 
 
-    def add_hbox(self, form, prefix, name, items, newline=False, **kargs):
-        """Add a column with input items.
+    def add_hbox(self, form, prefix, name, items, **kargs):
+        """Add a horizontal box with input items.
 
         Parameters
         ----------
@@ -2559,25 +2599,49 @@ class Dialog(QtWidgets.QDialog):
             A list a keyword parameters for constructing InputItems to be
             put in the hbox.
         **kargs: keyword arguments
-            Extra arguments passed to the InputHbox initialization.
+            Extra arguments passed to the InputHBox initialization.
         """
-        if form.last == 'hbox' and not newline:
-            # Add to previous hbox widget
+        w = InputHBox(prefix+name, **kargs)
+        form.addWidget(w)
+        if self.autoprefix:
+            prefix += name+'/'
+        self.add_items(w.form, prefix, items)
+
+
+    def add_column(self, form, prefix, name, items, newline=False, **kargs):
+        """Add multiple columns with input items.
+
+        Parameters
+        ----------
+        form: InputForm
+            The form in which to add the items.
+        prefix: str
+            A string to be prepended to all item names.
+        name: str
+            Name of the hbox.
+        items: list of dict
+            A list a keyword parameters for constructing InputItems to be
+            put in the hbox.
+        **kargs: keyword arguments
+            Extra arguments passed to the InputColumn initialization.
+        """
+        if form.last == 'column' and not newline:
+            # We are already in multicolumn mode: add to previous hbox widget
             hbox = form.hboxes[-1]
         else:
-            # Create a new hbox widget
+            # Start multicolumn mode
             w = QtWidgets.QWidget()
             hbox = QtWidgets.QHBoxLayout()
             w.setLayout(hbox)
             form.addWidget(w)
             form.hboxes.append(hbox)
 
-        w = InputHBox(prefix+name, hbox, **kargs)
+        w = InputColumn(prefix+name, hbox, **kargs)
         # w.resize(1000,w.height())
         if self.autoprefix:
             prefix += name+'/'
         self.add_items(w.form, prefix, items)
-        w.form.addStretch()  # makes items in hbox align to top
+        w.form.addStretch()  # makes items in columns align to top
 
 
     def add_tab(self, form, prefix, name, items, **kargs):

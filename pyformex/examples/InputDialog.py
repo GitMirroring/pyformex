@@ -34,7 +34,7 @@ Example demonstrating the components of input dialogs.
   :techniques: dialog
 """
 import pyformex as pf
-from pyformex import _I, _G, _C, _T
+from pyformex import _I, _G, _C, _T, _H
 _name = pf.Path(__file__).stem
 
 # BV
@@ -60,8 +60,12 @@ The label text is empty.
     _I('text', 'A multiline text input field', text="itemtype 'text'",
        itemtype='text',
        tooltip="This is a multiline text input field"),
+    _H('horizontal', text='Horizontal Layout:', items=[
+        _I('item0', 'item0'),
+        _I('item1', 'item1'),
+        _I('item2', 'item2'),
+        ]),
 ]
-
 input_select_1 = [
     _I('bool', False, text="itemtype bool", stretch='ba',
        tooltip="This is a boolean field that can only get the values True "
@@ -200,6 +204,7 @@ def timeOut():
 def run():
     global dialog
 
+    print(pf.formatDict(input_data))
     # Create the modeless dialog widget
     dialog = pf.Dialog(caption=_name, items=input_data,
                        enablers=input_enablers, autoprefix=True,
