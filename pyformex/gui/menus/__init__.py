@@ -35,7 +35,7 @@ import importlib
 
 import pyformex as pf
 from ..menu import Menu
-from . import (Project, File, Settings, Viewport)  # REQUIRED
+from . import (File, Settings, Viewport)  # REQUIRED
 
 class PluginMenu():
     """A registered reloadable plugin menu.
@@ -165,8 +165,7 @@ PluginMenu('Settings', persistent=True)
 PluginMenu('Viewport', persistent=True)
 PluginMenu('Camera')
 PluginMenu('Actions')
-PluginMenu('Project', persistent=True)
-PluginMenu('Geometry')
+PluginMenu('Geometry', persistent=True)
 PluginMenu('Mesh')
 PluginMenu('Surface')
 PluginMenu('Tools')

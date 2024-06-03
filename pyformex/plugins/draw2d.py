@@ -33,7 +33,6 @@ has 3D coordinates in the global cartesian coordinate system.
 """
 import numpy as np
 import pyformex as pf
-from pyformex.plugins import objects
 from pyformex.opengl.decors import Grid
 _I = pf.gui.widgets._I
 
@@ -154,14 +153,6 @@ def drawObject2D(mode, npoints=-1, zvalue=0., preview=False, coords=None):
     points = draw2D(mode, npoints=npoints, zvalue=zvalue, preview=preview,
                     coords=coords)
     return drawnObject(points, mode=mode)
-
-
-def selectObject(mode=None):
-    selection = objects.drawAble(like=mode+'-')
-    res = pf.selectItems(selection.listAll(), caption=f'Known {mode}s',
-                         sort=True)
-    # TODO: UNFINISHED
-    return res
 
 
 ###################################

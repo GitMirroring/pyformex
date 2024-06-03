@@ -459,7 +459,7 @@ def clipAtPlane():
         nodes = res['Nodes']
         atol = res['Tolerance']
         prop = res['Property']
-        pf.PF._geometry.remember(True)
+        pf.PF._geometry.remember()
         if side == 'positive':
             func = TriSurface.clip
         else:
@@ -493,7 +493,7 @@ def cutWithPlane():
         p = res['New props']
         side = res['Side']
         atol = res['Tolerance']
-        pf.PF._geometry.remember(True)
+        pf.PF._geometry.remember()
         if side == 'both':
             G = [F.toFormex().cutWithPlane(
                 P, N, side=side, atol=atol, newprops=p) for F in FL]

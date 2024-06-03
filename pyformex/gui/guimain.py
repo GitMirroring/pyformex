@@ -53,6 +53,7 @@ from . import guiscript
 from . import widgets
 from . import drawlock
 from . import views
+from . import project_manager as pm
 from ..opengl import canvas_settings
 
 #####################################
@@ -208,8 +209,8 @@ class Gui(QtWidgets.QMainWindow):
             print('Creating Status Bar')
         self.statusbar = self.statusBar()
         self.curproj = self.addStatusbarButtons(
-            '', actions=[('Project:', menus.Project.projectmanager),
-                         ('None', menus.Project.openProject)])
+            '', actions=[('Project:', pm.projectmanager),
+                         ('None', pm.openProject)])
         self.curfile = self.addStatusbarButtons(
             '', actions=[('Script:', self.toggleAppScript),
                          ('None', menus.File.openScript)])
@@ -1058,9 +1059,9 @@ def exitDialog():
     ans = ask("There are unsaved changes to your Project. What shall I do?",
               options, caption="pyFormex Exit Dialog")
     if ans == "Save":
-        return menus.Project.saveProject()
+        return pm.saveProject()
     elif ans == "SaveAs":
-        return menus.Project.saveAsProject()
+        return pm.saveAsProject()
     elif ans == "Ignore":
         return True
     elif ans == "Cancel":
@@ -1594,7 +1595,7 @@ You should seriously consider to bail out now!!!
     if pf.cfg['openlastproj'] and pf.cfg['curproj']:
         fn = Path(pf.cfg['curproj'])
         if fn.exists():
-            menus.Project.set_project(pf.Project(fn))
+            pm.set_project(pf.Project(fn))
     #
     if pf.debugon(pf.DEBUG.GUI):
         print("GUI Started")

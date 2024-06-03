@@ -98,7 +98,7 @@ searchdirs = []
 autoplay = True    # start script/app when selected from menu
 aggregate = True   # import guicore language into pf
 autoglobals = True
-showapploaderrors = False
+showapploaderrors = True
 openlastproj = False
 uselib = True
 
@@ -123,9 +123,13 @@ filters = set( \
 [numpy]
 printoptions = {'precision': 4, 'suppress': True}
 
+################# project ###############
+[project]
+filters = {}
+
 ################# fonts settings ##############
 [fonts]
-default = 'DejaVuSansMono'   #  default monospace font
+default = 'DejaVuSansMono'    #  default monospace font
 include = r'\.ttf$'           #  grep pattern for fonts to include
 exclude = r'FreeMono\|Emoji'  #  grep pattern for fonts to exclude
 
@@ -166,7 +170,7 @@ exitconfirm = 'smart'  # other options: 'never', 'always'
 dooze = 0.0
 rst2html = True      # rst text is converted to html for nice display
 # Menus to load
-menus = ['File', 'Settings', 'Viewport', 'Camera', 'Actions', 'Project',\
+menus = ['File', 'Settings', 'Viewport', 'Camera', 'Actions', \
          'Geometry', 'Mesh', 'Surface', 'Help']
 
 viewmenu = True      # add views menu

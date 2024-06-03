@@ -31,7 +31,7 @@ import pyformex as pf
 from . import Draw2d
 from .. import menu
 from pyformex.plugins.nurbs import NurbsCurve
-from pyformex.plugins.objects import DrawableObjects
+from pyformex.gui.project_manager import DrawableObjects
 pg = pf.gui.guicore
 _I = pg._I
 

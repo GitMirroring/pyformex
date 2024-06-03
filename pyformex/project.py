@@ -102,31 +102,42 @@ class SORTKEY(Flag):
 
 
 
-def create_filter(clas=None, like=None, filtr=None):
+def create_filter(clas=None, like=None, func=None):
+    if isinstance(clas, str):
+        clas = eval(clas)
+    if isinstance(func, str):
+        func = eval(func)
     if clas:
         if like:
-            if filtr:
+            if func:
                 return lambda k, v: (isinstance(v, clas)
                                      and re.fullmatch(like, k)
-                                     and filtr(k, v))
+                                     and func(k, v))
             else:
                 return lambda k, v: isinstance(v, clas) and re.fullmatch(like, k)
         else:
-            if filtr:
-                return lambda k, v: isinstance(v, clas) and filtr(k, v)
+            if func:
+                return lambda k, v: isinstance(v, clas) and func(k, v)
             else:
                 return lambda k, v: isinstance(v, clas)
     else:
         if like:
-            if filtr:
-                return lambda k, v: re.fullmatch(like, k) and filtr(k, v)
+            if func:
+                return lambda k, v: re.fullmatch(like, k) and func(k, v)
             else:
                 return lambda k, v: re.fullmatch(like, k)
         else:
-            if filtr:
-                return filtr
+            if func:
+                return func
             else:
                 return lambda k, v: True
+
+def configured_filters(filters):
+    filt = {}
+    for k, v in filters:
+        filt[k] = create_filter(**v)
+    return filt
+
 
 
 class Project(TrackedDict):
@@ -282,7 +293,14 @@ class Project(TrackedDict):
         'hidden': lambda k, v: k.startswith('_'),
         'public': lambda k, v: not k.startswith('_'),
         'drawable': lambda k, v: pf.is_drawable(v),
-        'geometry': lambda k, v: isinstance(v, Geometry),
+        'Geometry': lambda k, v: isinstance(v, pf.Geometry),
+        'Coords': lambda k, v: isinstance(v, pf.Coords),
+        'Formex': lambda k, v: isinstance(v, pf.Formex),
+        'Mesh': lambda k, v: isinstance(v, pf.Mesh),
+        'TriSurface': lambda k, v: isinstance(v, pf.TriSurface),
+        'PolyLine': lambda k, v: isinstance(v, pf.PolyLine),
+        'Curve': lambda k, v: isinstance(v, pf.BezierSpline),
+        'NurbsCurve': lambda k, v: isinstance(v, pf.NurbsCurve),
         }
     _sorting = {
         SORTKEY.N: lambda i: i[0],
@@ -318,11 +336,13 @@ class Project(TrackedDict):
             self.update(data)
         self.hits = 0
         self._filtered = {}
-        self._filters = Project._filters.copy()  # Need a copy!
+        self._filters = (
+            configured_filters(pf.cfg['project/filters']) | Project._filters)
         self._curfilter = 'public'
         self._sortkey = SORTKEY.H
         self.display = 'Name+Type'
-        self.createDatabases()
+        self.selection = []
+        self._values = {}  # stored selection for rollback
 
     @property
     def sortkey(self):
@@ -330,9 +350,9 @@ class Project(TrackedDict):
 
     @sortkey.setter
     def sortkey(self, val):
-        self._sortkey = SORTKEY.sanitixe(val)
+        self._sortkey = SORTKEY.sanitize(val)
 
-    def contents(self, fname=None, *, clas=None, like=None, filtr=None,
+    def contents(self, fname=None, *, clas=None, like=None, func=None,
                  sort=None, display=None):
         """Return a name list of objects that match the given criteria.
 
@@ -340,12 +360,12 @@ class Project(TrackedDict):
         ----------
         fname: str
             The name of one of the built-in or added filters.
-        clas: class | list of classes
+        clas: class | tuple of classes
             If provided, only instances of these class(es) are included.
         like: str
             A Python regular expression, see :mod:`re`. If provided, only
             object names fully matching this RE are included.
-        filtr: func
+        func: function
             A function taking a (name, object) tuple as parameter and
             returning True or False. If provided, only object names
             returning True will be included.
@@ -397,12 +417,12 @@ class Project(TrackedDict):
         ['M10', 'M2', 'm3', 'MF', 'MS']
         >>> P.contents(sort='hi')
         ['M2', 'm3', 'M10', 'MF', 'MS']
-        >>> P.contents(clas=Mesh, filtr=lambda k, v: hasattr(v, 'inside'))
+        >>> P.contents(clas=Mesh, func=lambda k, v: hasattr(v, 'inside'))
         ['MS']
         >>> P.contents(like='M.*', sort='th')   # match anything starting with M
         ['MF', 'M2', 'M10', 'MS']
         """
-        sel = self.filtered(fname=fname, clas=clas, like=like, filtr=filtr)
+        sel = self.filtered(fname=fname, clas=clas, like=like, func=func)
         if sort is None:
             sort = self.sortkey
         else:
@@ -415,6 +435,64 @@ class Project(TrackedDict):
             return [display(i) for i in sorted(sel.items(), key=sortfunc)]
         else:
             return [display(i) for i in sel.items()]
+
+
+    def addfilter(self, fname, clas=None, like=None, func=None):
+        """Add a persistent filter"""
+        if pf.debugon(pf.DEBUG.PROJECT):
+            print(f"Add new Project filter {fname}: {clas=}, {like=}, {func=}")
+        if fname in self._filtered:
+            # Delete old filtered contents
+            del self._filtered[fname]
+        self._filters[fname] = create_filter(clas=clas, like=like, func=func)
+
+
+    def available_filters(self):
+        """List the available filters"""
+        return list(self._filters.keys())
+
+
+    def filtered_items(self, func):
+        """Return items that pass a filter function"""
+        return (item for item in self.items() if func(*item))
+
+
+    def apply_filter(self, fname):
+        """Apply a named filter and remember result."""
+        if self.hits or fname not in self._filtered:
+            self._filtered[fname] = dict(self.filtered_items(self._filters[fname]))
+        return self._filtered[fname]
+
+
+    def set_filter(self, fname=None, *, clas=None, like=None, func=None):
+        """Set the current Project filter
+
+        Parameters have the same meaning as in :meth:`contents`.
+        If any of clas, like or func is provided, fname is disregarded
+        and a new filter is created under the name '_custom_'.
+        Else, fname should be an existing filter name or None (which is
+        equivalent to 'all').
+        """
+        if clas is not None or like is not None or func is not None:
+            fname = '_custom_'
+            self.addfilter(fname, clas, like, func)
+        if not fname:  # allows None or ''
+            fname = 'all'
+        if fname not in self._filters:
+            raise ValueError(f"No such Project filter: {fname=}")
+        self._curfilter = fname
+
+
+    def filtered(self, fname=None, *, clas=None, like=None, func=None):
+        """Set the current filter and return a dict with filtered items
+
+        Returns
+        -------
+        dict
+            The items from the Project that pass the filter.
+        """
+        self.set_filter(fname, clas=clas, like=like, func=func)
+        return self.apply_filter(self._curfilter)
 
 
     def names(self, **kargs):
@@ -518,58 +596,6 @@ class Project(TrackedDict):
             self.clear()
 
 
-    def addfilter(self, fname, clas=None, like=None, filtr=None):
-        """Add a persistent filter"""
-        if pf.debugon(pf.DEBUG.PROJECT):
-            print(f"Add new Project filter {fname}: {clas=}, {like=}, {filtr=}")
-        if fname in self._filtered:
-            # Delete old filtered contents
-            del self._filtered[fname]
-        self._filters[fname] = create_filter(clas=clas, like=like, filtr=filtr)
-
-
-    def available_filters(self):
-        """List the available filters"""
-        return list(self._filters.keys())
-
-
-    def filtered_items(self, filtr):
-        """Return items that pass a filter function"""
-        return (item for item in self.items() if filtr(*item))
-
-
-    def apply_filter(self, fname):
-        """Apply a named filter and remember result."""
-        if self.hits or fname not in self._filtered:
-            self._filtered[fname] = dict(self.filtered_items(self._filters[fname]))
-        return self._filtered[fname]
-
-
-    def set_filter(self, fname):
-        if fname is None:
-            fname = 'all'
-        if fname not in self._filters:
-            raise ValueError(f"No such Project filter: {fname}")
-        self._curfilter = fname
-
-
-    def filtered(self, fname=None, *, clas=None, like=None, filtr=None):
-        """Returned a dict with filtered items
-
-        The arguments have the same meaning as in :meth:`contents`.
-
-        Returns
-        -------
-        dict
-            The items from the Project that pass the filter.
-        """
-        if clas is not None or like is not None or filtr is not None:
-            fname = '_custom_'
-            self.addfilter(fname, clas, like, filtr)
-        self.set_filter(fname)
-        return self.apply_filter(self._curfilter)
-
-
     def add_type(self, name, obj):
         return self._display['Name+Type'](name, obj)
 
@@ -648,7 +674,7 @@ class Project(TrackedDict):
         >>> dict(P)
         {'a': 0}
         """
-        for name in set(self) & set(*names):
+        for name in set(self) & set(names):
             del self[name]
 
 
@@ -668,7 +694,7 @@ class Project(TrackedDict):
         >>> dict(P)
         {'a': 0}
         """
-        for name in set(self) - set(*names):
+        for name in set(self) - set(names):
             del self[name]
 
 
@@ -698,10 +724,34 @@ class Project(TrackedDict):
         self.update(zip(names, values))
 
 
-    def createDatabases(self):
-        """Create collections with selected objects from the project."""
-        from pyformex.plugins import objects
-        from pyformex.geometry import Geometry
-        self._geometry = objects.DrawableObjects(clas=Geometry)
+    def remember(self, names=None):
+        """Remember the current values of the variables in selection.
+
+        names: list or dict
+        """
+        if names:
+            self._values = dict((n,self[n]) for n in names)
+        else:
+            self._values = dict(self)   # a shallow copy
+
+
+    def rollback(self):
+        """Undo the last remembered changes
+
+        Examples
+        --------
+        >>> P = Project(data=dict(a=0, b=1, c=2))
+        >>> P.remember(['a', 'c'])
+        >>> P['a'] = 5
+        >>> P['b'] = 6
+        >>> dict(P)
+        {'a': 5, 'b': 6, 'c': 2}
+        >>> P.rollback()
+        >>> dict(P)
+        {'a': 0, 'b': 6, 'c': 2}
+        """
+        if self._values:
+            self.update(self._values)
+            self._values = {}
 
 # End

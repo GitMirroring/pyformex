@@ -36,7 +36,7 @@ import pyformex as pf
 from pyformex import utils
 from pyformex.gui import menu
 from pyformex.gui import toolbar
-from pyformex.plugins import objects
+# from pyformex.plugins import objects
 from pyformex.plugins import tools
 from pyformex.plugins.tools import Plane
 pg = pf.gui.guicore
@@ -312,7 +312,7 @@ def actor_dialog():
 
 ##################### planes ##########################
 
-planes = objects.DrawableObjects(clas=Plane)
+# planes = objects.DrawableObjects(clas=Plane)
 pname = pf.autoName(Plane)
 
 def editPlane(plane, name):

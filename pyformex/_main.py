@@ -198,6 +198,9 @@ def _sanitize_config(cfg):    # noqa: C901
     cfg is the user configuration that is to be saved.
     """
     from pyformex import Path
+    if cfg == pf.refcfg:
+        # refcfg is the reference config
+        return
     if pf.debugon(pf.DEBUG.CONFIG):
         print('Sanitizing settings')
     if pf.debugon(pf.DEBUG.WARNING):
@@ -251,6 +254,11 @@ def _sanitize_config(cfg):    # noqa: C901
         print("DELETING CONFIG VARIABLES:", delkeys)
         for key in delkeys:
             del cfg[key]
+
+    # Remove invalid menus
+    if 'gui/menus' in cfg:
+        cfg['gui/menus'] = [m for m in cfg['gui/menus']
+                            if m in pf.refcfg['gui/menus']]
 
 
 def savePreferences():

@@ -47,7 +47,7 @@ from .toolbar import pick
 from .timer import Timer
 from .colorscale import ColorScale, Palette
 from .menus.Viewport import clearAll
-from .menus.Project import projectmanager as Pmgr
+from .project_manager import projectmanager as pmgr
 from ..opengl.decors import ColorLegend
 from ..plugins.imagearray import Image, image2array
 
