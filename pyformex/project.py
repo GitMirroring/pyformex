@@ -342,7 +342,7 @@ class Project(TrackedDict):
         self._sortkey = SORTKEY.H
         self.display = 'Name+Type'
         self.selection = []
-        self._values = {}  # stored selection for rollback
+        self._saved = {}  # stored selection for rollback
 
     @property
     def sortkey(self):
@@ -730,9 +730,9 @@ class Project(TrackedDict):
         names: list or dict
         """
         if names:
-            self._values = dict((n,self[n]) for n in names)
+            self._saved = dict((n,self[n]) for n in names)
         else:
-            self._values = dict(self)   # a shallow copy
+            self._saved = dict(self)   # a shallow copy
 
 
     def rollback(self):
@@ -750,8 +750,10 @@ class Project(TrackedDict):
         >>> dict(P)
         {'a': 0, 'b': 6, 'c': 2}
         """
-        if self._values:
+        if self._saved:
             self.update(self._values)
-            self._values = {}
+            self._saved = {}
+        else:
+            print("Nothing saved to roll back!")
 
 # End

@@ -810,7 +810,7 @@ class Curve(Geometry):
         X, T, N, B = self.frenet()
         if csys:
             geom = geom.fromCS(csys)
-        return [geom.fromCS(CoordSys(rot=np.row_stack([t, n, b]), trl=x))
+        return [geom.fromCS(CoordSys(rot=np.vstack([t, n, b]), trl=x))
                 for x, t, n, b in zip(X, T, N, B)]
 
 

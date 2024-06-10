@@ -700,7 +700,7 @@ class Dynarray():
         a = Dynarray(self)
         for i in range(a.nrows):
             a[i] = i
-        c = np.row_stack([self.flat, a.flat])
+        c = np.vstack([self.flat, a.flat])
         neg = c[0] < 0
         if neg.any():
             if ignore_neg:

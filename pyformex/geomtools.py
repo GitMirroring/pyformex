@@ -823,7 +823,7 @@ def intersectionPointsLWT(q, m, F, mode='all', return_all=False):
             # If so, we should move this into distanceFromLine
             # this is much slower for large arrays
             # d = distanceFromLine(c,(q,m),mode).transpose()
-            d = np.row_stack([distanceFromLine(c, ([q[i]], [m[i]]), mode)
+            d = np.vstack([distanceFromLine(c, ([q[i]], [m[i]]), mode)
                               for i in range(q.shape[0])])
             wl, wt = at.where_nd(d <= r)
         elif mode == 'pair':
@@ -903,7 +903,7 @@ def intersectionPointsSWT(S, F, mode='all', return_all=False):
             # TODO: check why
             # d = distanceFromLine(c,S,mode).transpose()
             mode = 'pair'
-            d = np.row_stack([distanceFromLine(c, S[i], mode)
+            d = np.vstack([distanceFromLine(c, S[i], mode)
                               for i in range(S.shape[0])])
             wl, wt = at.where_nd(d <= r)
         elif mode == 'pair':
@@ -1894,7 +1894,7 @@ def split_polygon(coords, faces):
     # compute lengths of the diagonals
     diag = [Mesh(coords, diags[:, i, :], eltype='line2').lengths()
             for i in range(diags.shape[1])]
-    diag = np.row_stack(diag)
+    diag = np.vstack(diag)
     # find the shortest diagonal for each element
     diag = diag.argmin(axis=0).reshape(-1, 1)
     csel = np.arange(nelems).reshape(-1, 1)

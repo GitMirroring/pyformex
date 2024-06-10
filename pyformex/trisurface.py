@@ -890,8 +890,8 @@ class TriSurface(Mesh):
             tmax = t[np.arange(len(k)), imax]
         except Exception:
             # bug with numpy.nanargmax: cannot convert float NaN to integer
-            kmax = np.resize(np.NaN, (k.shape[0]))
-            tmax = np.resize(np.NaN, (t.shape[0], 3))
+            kmax = np.resize(np.nan, (k.shape[0]))
+            tmax = np.resize(np.nan, (t.shape[0], 3))
             w = ~(np.isnan(k).all(1))
             imax = np.nanargmax(k[w], -1)
             kmax[w] = k[w, imax]
@@ -3726,7 +3726,7 @@ def _adjacency_arrays(elems, nsteps=1):
         nodes = nodes.normalize()
         # Remove nodes of lower adjacency
         ladj = np.concatenate(adj[-2:], -1)
-        t = [np.in1d(n, l, assume_unique=True) for n, l in zip(nodes, ladj)]
+        t = [np.isin(n, l, assume_unique=True) for n, l in zip(nodes, ladj)]
         t = np.asarray(t)
         nodes[t] = -1
         nodes = nodes.sortRows()

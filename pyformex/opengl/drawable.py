@@ -979,7 +979,7 @@ class Actor(BaseActor):
             edge_sel = [self.object.__class__.edgeSelector(l)
                         for l in self.object.elems.lengths]
             # print("EDGE_SEL", edge_sel)
-            elems = np.row_stack([f[i] for f, i in zip(face_ind, edge_sel)])
+            elems = np.vstack([f[i] for f, i in zip(face_ind, edge_sel)])
             # print("EDGES", elems)
         else:
             raise pf.ImplementationError("This shouldn't happen")

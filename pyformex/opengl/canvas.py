@@ -280,8 +280,7 @@ class Canvas:
         # to store these (in __init__.draw) and Dict does not allow
         # a 'clear' key.
         if 'clear' in d and isinstance(d['clear'], bool):
-            d['clear_'] = d['clear']
-            del d['clear']
+            d['clear_'] = d.pop('clear')
         self.drawoptions.update(d)
 
 

@@ -653,7 +653,7 @@ class Varray():
                [2, 2],
                [3, 1]])
         """
-        return np.row_stack([self.index2d(i) for i in self.index(sel)])
+        return np.vstack([self.index2d(i) for i in self.index(sel)])
 
 
     def sorted(self):

@@ -1672,22 +1672,17 @@ def draw(F, **kargs):    # noqa: C901
     The values are the contributions of the red, green and blue components.
     """
     _camera = None
-
     undraw_ = kargs.pop('undraw', None)
-    clear_ = kargs.pop('clear', None)
-    if clear_ is not None:
-        kargs['clear_'] = clear
-
-    draw_options = ['view', 'bbox', 'clear_', 'shrink', 'shrink_factor',
-                    'wait', 'silent', 'single', ]
-
+    # translate 'clear' to 'clear_' because Attributes doesn't allow 'clear'
+    kargs['clear_'] = kargs.pop('clear', None)
     # handle the shrink special case: bool or float
     if 'shrink' in kargs:
         if at.isFloat(kargs['shrink']):
             kargs['shrink_factor'] = kargs['shrink']
             kargs['shrink'] = True
-
     # Get default drawing options and overwrite with specified values
+    draw_options = ['view', 'bbox', 'clear_', 'shrink', 'shrink_factor',
+                    'wait', 'silent', 'single', ]
     opts = Attributes(pf.canvas.drawoptions)
     opts.update(utils.selectDict(kargs, draw_options, remove=True))
 

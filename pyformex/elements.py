@@ -1571,7 +1571,7 @@ class Lagrange1D(ElementType):
                          nplex=nplex, rst=rst, h=h, **kargs)
 
     def els(self, nr):
-        return np.row_stack([(np.arange(self.nplex) + i*self.dr)
+        return np.vstack([(np.arange(self.nplex) + i*self.dr)
                             for i in range(nr)])
 
     def wts(self, rdiv):
@@ -1594,13 +1594,13 @@ Line4.gl2faces = Elems([(0, 1), (1, 2), (2, 3)], Line2)
 def tri3_els(self, nr, ns=None):
     # ns is not used: always equal to nr
     n = nr+1
-    els1 = [np.row_stack([np.array([0, 1, n-j])
+    els1 = [np.vstack([np.array([0, 1, n-j])
                           + i for i in range(nr-j)])
             + j * n - j*(j-1)//2 for j in range(nr)]
-    els2 = [np.row_stack([np.array([1, 1+n-j, n-j])
+    els2 = [np.vstack([np.array([1, 1+n-j, n-j])
                           + i for i in range(nr-j-1)])
             + j * n - j*(j-1)//2 for j in range(nr-1)]
-    elems = np.row_stack(els1+els2)
+    elems = np.vstack(els1+els2)
     return elems
 
 # New tri3_wts: accepts unequal divisions.
@@ -1615,7 +1615,7 @@ def tri3_wts(self, rdiv, sdiv=None):
         if nr != ns:
             raise ValueError("Tri3: number of divisions along r and s"
                              " directions should be equal")
-    ij = np.row_stack([(i,j) for j in range(ns) for i in range(nr-j)])
+    ij = np.vstack([(i,j) for j in range(ns) for i in range(nr-j)])
     rst = np.column_stack(
         [(r[i], s[j]) for j in range(ns) for i in range(nr-j)])
     # Fix for unequal divisions
@@ -1634,16 +1634,16 @@ def tri6_els(self, nr, ns=None):
     n5 = 2*nr+1
     n9 = 4*nr+1
     els1 = [
-        np.row_stack([
+        np.vstack([
             np.array([0, 2, n9-4*j, 1, n5+1-2*j, n5-2*j])
             + 2*i for i in range(nr-j)])
         + j * n9 - 2*j*(j-1) for j in range(nr)]
     els2 = [
-        np.row_stack([
+        np.vstack([
             np.array([2, n9+2-4*j, n9-4*j, n5+2-2*j, n9+1-4*j, n5+1-2*j])
             + 2*i for i in range(nr-j-1)]) +
         + j * n9 - 2*j*(j-1) for j in range(nr-1)]
-    elems = np.row_stack(els1+els2)
+    elems = np.vstack(els1+els2)
     return elems
 
 def tri6_wts(self, rdiv, sdiv=None):
@@ -1657,7 +1657,7 @@ def tri6_wts(self, rdiv, sdiv=None):
         if nr != ns:
             raise ValueError("Tri3: number of divisions along r and s"
                              " directions should be equal")
-    ij = np.row_stack([(i,j) for j in range(ns) for i in range(nr-j)])
+    ij = np.vstack([(i,j) for j in range(ns) for i in range(nr-j)])
     rst = np.column_stack(
         [(r[i], s[j]) for j in range(ns) for i in range(nr-j)])
     # Fix for unequal divisions
@@ -1737,7 +1737,7 @@ class Lagrange2D(ElementType):
         r = np.linspace(0, 1, dr+1)
         s = np.linspace(0, 1, ds+1)
         r, s = np.meshgrid(r, s)
-        rst = np.row_stack([r.ravel(), s.ravel()])
+        rst = np.vstack([r.ravel(), s.ravel()])
         h = [lagrange2(dr, ds, i, j) for j in range(ds+1) for i in range(dr+1)]
         super().__init__(name=name, doc=doc, ndim=ndim, degree=degree,
                          nplex=nplex, rst=rst, h=h, **kargs)
@@ -1761,7 +1761,7 @@ class Lagrange2D(ElementType):
                 if hasattr(self, 'order'):
                     elij = elij[self.order]
                 stack.append(elij)
-        return np.row_stack(stack)
+        return np.vstack(stack)
 
     def wts(self, rdiv, sdiv=None):
         r = seeds(rdiv, self.dr)
@@ -1946,11 +1946,11 @@ def tet4_els(self, nr, ns=None, nt=None):
             for i in range(n-j-k):
                 a[k,j,i] = nodid
                 nodid += 1
-    els1 = np.row_stack([
+    els1 = np.vstack([
         (a[k,j,i], a[k,j,i+1], a[k,j+1,i], a[k+1,j,i])
         for k in range(nr) for j in range(nr-k) for i in range(nr-j-k)])
     n1 = nr-1
-    els2 = [np.row_stack([
+    els2 = [np.vstack([
         (a[k+1,j,i], a[k+1,j+1,i], a[k+1,j,i+1], a[k,j+1,i]),
         (a[k,j+1,i], a[k,j+1,i+1], a[k+1,j+1,i], a[k+1,j,i+1]),
         (a[k,j+1,i], a[k+1,j,i], a[k,j,i+1], a[k+1,j,i+1]),
@@ -1975,7 +1975,7 @@ def tet4_wts(self, rdiv, sdiv=None, tdiv=None):
     if nr != ns:
         raise ValueError("Tet4: number of divisions along r, s and t"
                          " directions should be equal")
-    ijk = np.row_stack([(i,j,k) for k in range(nt)
+    ijk = np.vstack([(i,j,k) for k in range(nt)
                        for j in range(ns-k) for i in range(nr-k-j)])
     rst = np.column_stack([(r[i], s[j], t[k]) for k in range(nt)
                            for j in range(ns-k) for i in range(nr-k-j)])
@@ -2115,7 +2115,7 @@ class Lagrange3D(ElementType):
         s = np.linspace(0, 1, ds+1)
         t = np.linspace(0, 1, dt+1)
         t, s, r = np.meshgrid(t, s, r, indexing='ij')  # !!! Notice order
-        rst = np.row_stack([r.ravel(), s.ravel(), t.ravel()])
+        rst = np.vstack([r.ravel(), s.ravel(), t.ravel()])
         h = [lagrange3(dr, ds, dt, i, j, k)
              for k in range(dt+1) for j in range(ds+1) for i in range(dr+1)]
         super().__init__(name=name, doc=doc, ndim=ndim, degree=degree,
@@ -2145,7 +2145,7 @@ class Lagrange3D(ElementType):
                     if hasattr(self, 'order'):
                         elij = elij[self.order]
                     stack.append(elij)
-        return np.row_stack(stack)
+        return np.vstack(stack)
 
     def wts(self, rdiv, sdiv=None, tdiv=None):
         r = seeds(rdiv, self.dr)
@@ -2207,7 +2207,7 @@ Hex20 = ElementType(
                    (0, 1, 5, 4, 8, 17, 12, 16), (3, 7, 6, 2, 19, 14, 18, 10),
                    (0, 3, 2, 1, 11, 10, 9, 8), (4, 5, 6, 7, 12, 13, 14, 15)],
                   Quad8),
-    rst = np.row_stack([
+    rst = np.vstack([
         np.concatenate([Quad8.rst, Quad8.rst, Quad8.rst[:,:4]], axis=-1),
         np.concatenate([[0.]*8, [1.]*8, [0.5]*4]),
     ]),
@@ -2233,7 +2233,7 @@ Hex16 = ElementType(
                    (0, 1, 5, 4, 8, 1, 12, 4), (3, 7, 6, 2, 3, 14, 6, 10),
                    (0, 3, 2, 1, 11, 10, 9, 8), (4, 5, 6, 7, 12, 13, 14, 15)],
                   Quad8),
-    rst = np.row_stack([
+    rst = np.vstack([
         np.concatenate([Quad8.rst, Quad8.rst], axis=-1),
         np.concatenate([[0.]*8, [1.]*8]),
     ]),

@@ -406,7 +406,7 @@ class Polygons(Geometry):
         TODO: only 'fan' is implemented!
         """
         sels = [self.__class__.triangleSelector(l) for l in self.elems.lengths]
-        elems = np.row_stack([e[s] for e, s in zip(self.elems, sels)])
+        elems = np.vstack([e[s] for e, s in zip(self.elems, sels)])
         return Elems(elems, eltype='tri3')
 
 
@@ -418,13 +418,13 @@ class Polygons(Geometry):
         TODO: only 'fan' is implemented!
         """
         sels = [self.__class__.edgeSelector(l) for l in self.elems.lengths]
-        elems = np.row_stack([e[s] for e, s in zip(self.elems, sels)])
+        elems = np.vstack([e[s] for e, s in zip(self.elems, sels)])
         return Elems(elems, eltype='line2')
 
 
     def compute_tables(self):
         faces = self.elems
-        edges = np.row_stack([
+        edges = np.vstack([
             faces.data[i:j][Polygons.edgeSelector(j-i)]
             for i, j in faces.rowlimits()])
         uniq, uniqid = at.uniqueRowsIndex(edges, permutations='all')

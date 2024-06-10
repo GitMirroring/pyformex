@@ -375,7 +375,7 @@ class Adjacency(np.ndarray):
         """
         p = [[[i, j] for j in k if j >= 0]
              for i, k in enumerate(self[:-1]) if max(k) >= 0]
-        p = np.row_stack(p)
+        p = np.vstack(p)
         return p[p[:, 1] > p[:, 0]]
 
 

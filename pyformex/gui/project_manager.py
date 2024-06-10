@@ -34,6 +34,14 @@ from . import guiscript as pg
 from .widgets import QtCore, _I, _C, _H
 
 
+def draw_changes(old, new):
+    """Draws old and new versions of selected objects.
+
+    old are drawn in yellow, new in the current color.
+    """
+    pg.draw(new, clear=True, ontop=True)
+    pg.draw(old, color='yellow', bbox=None, clear=False, wait=False)
+
 ##################### handle project files ##########################
 
 
@@ -99,7 +107,9 @@ def set_project(proj):
     if pf.PM:
         pf.PM.close()
     pf.GUI.setcurproj(pf.PF.filename)
-    listProject()
+    pm = projectmanager()
+    pm.refresh()
+    pm.list_all()
 
 
 def importProject(fn=None):
@@ -134,7 +144,9 @@ def importProject(fn=None):
                 return
             print("Importing symbols:", sorted(proj.keys()))
             pf.PF.update(proj)
-            listProject()
+            pm = projectmanager()
+            pm.refresh()
+            pm.list_all()
 
 
 def saveAsProject(fn=None):
@@ -187,17 +199,6 @@ def saveProject():
             return True
 
 
-def listProject():
-    """Print all global variable names"""
-    print("pyFormex globals:", pf.PF.contents())
-
-
-def clearProject():
-    """Clear the contents of the current project"""
-    if pf.ack("Are you sure you want to delete everything?"):
-        pf.PF.clear()
-
-
 def closeProject(save=None, clear=None):
     """Close the current project, possibly saving it.
 
@@ -222,6 +223,7 @@ def closeProject(save=None, clear=None):
     pf.PF.filename = None
     pf.GUI.setcurproj(pf.PF.filename)
     pf.PF.clear()
+    projectmanager().refresh()
 
 
 ##################### handle project contents ##########################
@@ -277,7 +279,7 @@ class ProjectManager(pg.Dialog):
             'Save As': saveAsProject,
             'Import': importProject,
             'Close': closeProject,
-            'Clear': clearProject,
+            'Clear': self.clear_proj,
             'List All': self.list_all,
             'List Matches': self.list_matches,
             'Refresh': self.refresh,
@@ -467,8 +469,7 @@ class ProjectManager(pg.Dialog):
         """Return a dict with the selected objects"""
         return dict(self.sel_items())
 
-    def not_implemented(self):
-        pf.warning("This option is not implemented (yet)")
+    ########### Project actions ############
 
     def list_all(self):
         """Print all Project keys"""
@@ -478,7 +479,14 @@ class ProjectManager(pg.Dialog):
         """Print all names passing filter"""
         print(self.choices)
 
-    ### functions operating on a selection ###
+    def clear_proj(self):
+        """Clear the contents of the current project"""
+        if pf.ack("Are you sure you want to delete everything?"):
+            self.proj.clear()
+            self.selection = []
+            self.refresh()
+
+    ########## Selection actions ###########
 
     def list_sel(self):
         print(self.selection)
@@ -666,7 +674,20 @@ class ProjectManager(pg.Dialog):
                                 ask=False)
         return ok
 
-    def replace_sel(self, newvalues):
+    def get_sel(self, *, allowed=pf.Geometry, single=False, warn=True,
+                ask=True):
+        """Check the current selection and return the selected objects
+
+        """
+        if self.check_sel(allowed=allowed, single=single, warn=warn, ask=ask):
+            if single:
+                return self.sel_values[0]
+            else:
+                return self.sel_values
+        else:
+            return []
+
+    def replace_sel(self, newvalues, draw=False):
         """Replace the current values of selection by new ones.
 
         The old values are stored locally, to enable undo operations.
@@ -675,14 +696,35 @@ class ProjectManager(pg.Dialog):
         be changed inplace!
         """
         names = self.selection
+        if len(names) != len(newvalues):
+            raise ValueError("newvalues should have same length as selection")
         self.proj.remember(names)
         self.proj.update2(names, newvalues)
+        if draw:
+            draw_changes(self.proj._saved, self.sel_values)
 
 
 pf.PM = None
 
-def projectmanager(show=True):
-    """Select and draw global variables."""
+def projectmanager(show=None):
+    """Create/show/hide the Project Manager.
+
+    The Project Manager is a persistent object in this module.
+    If it already exists, it is reused. Else, a new one is created and set.
+    It can be hidden or shown.
+
+    Parameters
+    ----------
+    show: bool, optional
+        If True, shows the Project Manager. If False, hides it. If not
+        specified, leaves it as it was (which is shown for a newly created
+        Project Manager is always shown).
+
+    Returns
+    -------
+    ProjectManager
+        The current Project Manager.
+    """
     if pf.PM is None:
         pf.PM = ProjectManager(pf.PF)
     if show:

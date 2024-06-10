@@ -209,7 +209,7 @@ class Gui(QtWidgets.QMainWindow):
             print('Creating Status Bar')
         self.statusbar = self.statusBar()
         self.curproj = self.addStatusbarButtons(
-            '', actions=[('Project:', pm.projectmanager),
+            '', actions=[('Project:', lambda: pm.projectmanager(True)),
                          ('None', pm.openProject)])
         self.curfile = self.addStatusbarButtons(
             '', actions=[('Script:', self.toggleAppScript),

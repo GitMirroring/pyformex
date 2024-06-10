@@ -2378,7 +2378,7 @@ def rotmat(x):
     v = normalize(x[2]-x[0])
     v = normalize(orthog(v, u))
     w = np.cross(u, v)  # is orthog and normalized
-    m = np.row_stack([u, v, w])
+    m = np.vstack([u, v, w])
     return m
 
 
@@ -2530,7 +2530,7 @@ def rotMatrix(u, w=[0., 0., 1.]):
         v = np.cross(w, u)
     v = unitVector(v)
     w = unitVector(np.cross(u, v))
-    m = np.row_stack([u, v, w])
+    m = np.vstack([u, v, w])
     return m
 
 

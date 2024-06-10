@@ -574,7 +574,7 @@ class Coords(np.ndarray):
         """
         if self.size > 0:
             x = self.points()
-            bb = np.row_stack([x.min(axis=0), x.max(axis=0)])
+            bb = np.vstack([x.min(axis=0), x.max(axis=0)])
         else:
             o = origin()
             bb = [o, o]
