@@ -197,9 +197,9 @@ class GeometryFileDialog(FileDialog):
                  intend=None, convert=True,
                  **kargs):
         """Create the dialog."""
-        print(f"KARGS1 {kargs}")
+        # print(f"KARGS1 {kargs}")
         kargs.setdefault('caption', "pyFormex Geometry File Dialog")
-        kargs.setdefault('exist', False)
+        # kargs.setdefault('exist', False)
         # TODO: should set mode based on access and exist
         kargs['mode'] = 'file'
         if intend == 'r':
@@ -228,7 +228,7 @@ class GeometryFileDialog(FileDialog):
                    "files, but higher load and save times."
                    )
             ])
-        print(f"KARGS2 {kargs}")
+        # print(f"KARGS2 {kargs}")
         super().__init__(path, filter='pgf', extra=extra, **kargs)
 
 

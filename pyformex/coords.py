@@ -1470,7 +1470,7 @@ class Coords(np.ndarray):
         return np.asarray(T)
 
 
-    def testBbox(self, bb, dirs=(0, 1, 2),atol=0.):
+    def testBbox(self, bb, dirs=(0, 1, 2), atol=0.):
         """Test which points are inside a given bbox.
 
         The test can be applied in 1, 2 or 3 viewing directions.
@@ -1482,7 +1482,7 @@ class Coords(np.ndarray):
         bb: Coords (2,3) or alike
             The bounding box to test for.
         dirs: tuple of ints (0,1,2)
-            The globl axis directions in which to check the bbox bounds.
+            The global axis directions in which to check the bbox bounds.
         nodes:
             Same as in :meth:`formex.Formex.test` or :meth:`mesh.Mesh.test`.
 
@@ -4610,18 +4610,19 @@ def bbox(obj):
             [ 2.,  1.,  0.]])
     >>> bbox("abc")
     """
-    if hasattr(obj, 'bbox'):
-        return obj.bbox()
     if isinstance(obj, dict):
         obj = list(obj.values())
-    if not isinstance(obj, (list, tuple)):
-        return None
-    bboxes = [bbox(f) for f in obj]
-    bboxes = [bb for bb in bboxes if bb is not None and not np.isnan(bb).any()]
-    if len(bboxes) == 0:
-        o = origin()
-        bboxes = [[o, o]]
-    return Coords(np.concatenate(bboxes)).bbox()
+    # !! we have to process list first to capture pf.List before hasattr
+    if isinstance(obj, (list, tuple)):
+        bboxes = [bbox(f) for f in obj]
+        bboxes = [bb for bb in bboxes if bb is not None and not np.isnan(bb).any()]
+        if len(bboxes) == 0:
+            o = origin()
+            return Coords([o, o])
+        else:
+            return Coords(np.concatenate(bboxes)).bbox()
+    elif hasattr(obj, 'bbox'):
+        return obj.bbox()
 
 
 def bboxIntersection(A, B):

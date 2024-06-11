@@ -37,8 +37,6 @@ import importlib
 import pyformex as pf
 from pyformex import Path
 
-from pyformex.track import TrackedDict
-
 __all__ = ['PyfFile']
 
 _signature_ = pf.fullVersion()
@@ -408,7 +406,7 @@ class PyfFile:
                 if not quiet:
                     print("Unpickling clear")
                 f.seek(pos)
-                p = Unpickler(f, try_resolve).load()
+                project = Unpickler(f, try_resolve).load()
             return project
 
 

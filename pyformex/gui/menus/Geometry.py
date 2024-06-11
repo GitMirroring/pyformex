@@ -34,6 +34,7 @@ import numpy as np
 import pyformex as pf
 from ..project_manager import projectmanager as pmgr
 from ..annotations import Annotations
+print(f"GEOMETRY: {Annotations=}")
 from pyformex.geometry import Geometry
 from pyformex import Formex, Mesh, TriSurface, Polygons
 # from pyformex.plugins import objects
@@ -55,10 +56,8 @@ def set_selection(clas=pf.Geometry):
     if isinstance(clas, str):
         clas = getattr(pf, clas)
     pm = pmgr(show=True)
-    sel = pm.ask_sel(clas=clas)
-    # print(f"SET SELECTION {clas} = {sel}")
-    if sel:
-        Annotations.draw()
+    pm.ask_sel(clas=clas)
+    pm.draw_sel()
 
 
 ##################### read and write ##########################
@@ -156,7 +155,8 @@ def importPzf(_canvas=True, _camera=True):
             pf.canvas.initCamera(res['_camera'])
             pf.canvas.update()
             draw_args = {'view': None}  # Keep the camera view
-    pmgr().draw_sel(**draw_args)
+    print(pf.canvas.camera.angles)
+    pmgr().draw_sel(clear=False, **draw_args)
 
 def importPoly():
     importGeometry(ftype=['poly'])
@@ -222,7 +222,7 @@ def readInp(fn=None):
                 pf.fileread.convertInp(f)
 
 
-def exportGeometry(ftype, single=False, compr=True, allowed=None, **kargs):
+def exportGeometry(ftype, single=False, compr=True, clas=None, **kargs):
     """Write geometry to file.
 
     Parameters
@@ -234,35 +234,20 @@ def exportGeometry(ftype, single=False, compr=True, allowed=None, **kargs):
         If True, only a single object can be written to the file.
     compr: bool
         If True, transparent compression is supported for the format.
-    allowed: class | tuple of class
+    clas: class | tuple of class
         Allowed Geometry types for this format.
     """
-    if ftype == 'pzf':
-        db = pf.PF.objects
-    else:
-        db = pf.PF._geometry
-    if not db.checkOrAsk(single=single, allowed=allowed):
+    pm = pmgr()
+    pm.ask_sel(clas=clas, single=single)
+    if not pm.selection:
         return
-    print(f"Exporting {list(db.keys())}")
-
-    def _change_selection(buttons):
-        print(buttons)
-        item = buttons.parent
-        db.ask(single=single, allowed=allowed)
-        item.setValue(len(db.names))
-
-    if ftype == 'pzf':
-        kargs['extra'].append(
-            _I('_select', len(db.names), itemtype='info',
-               text="Number of selected objects",
-               buttons=[('Change selection', _change_selection)]))
+    print(f"Exporting {pm.selection}")
 
     cur = pf.cfg['workdir']
     res = pg.askFile(cur, filter=ftype, compr=compr, **kargs)
     if res:
         # convert widget data to writeGeometry parameters
         if ftype == 'pzf':
-            res.pop('_select')
             env = res.pop('environ')
             if env == 'Camera':
                 res['_camera'] = True
@@ -270,12 +255,19 @@ def exportGeometry(ftype, single=False, compr=True, allowed=None, **kargs):
                 res['_canvas'] = True
         fn = res.pop('filename')
         print(f"Writing geometry file {fn}")
-        nobj = pf.writeGeometry(fn, db.odict(), compr=compr, **res)
+        nobj = pf.writeGeometry(fn, pm.sel_dict(), compr=compr, **res)
         print(f"Objects written: {nobj}")
 
 
 def exportPzf():
-    exportGeometry('pzf', single=False, extra=[
+    exportGeometry('pzf', single=False, clas=None, extra=[
+        _I('environ', choices=['None', 'Camera', 'Canvas'],
+           itemtype='hradio', text='Add environment',),
+    ])
+
+
+def exportPyf():
+    exportGeometry('pyf', single=False, clas=None, extra=[
         _I('environ', choices=['None', 'Camera', 'Canvas'],
            itemtype='hradio', text='Add environment',),
     ])
@@ -286,41 +278,41 @@ def exportPgf():
         'compression': 4,
         'fmode': 'binary',
     }
-    exportGeometry('pgf', single=False, **kargs)
+    exportGeometry('pgf', single=False, clas=pf.Geometry, **kargs)
 
 def exportOff():
-    exportGeometry('off', single=True, allowed=(Mesh, Polygons))
+    exportGeometry('off', single=True, clas=(pf.Mesh, pf.Polygons))
 
 def exportObj():
-    exportGeometry('obj', single=True, allowed=(Mesh, Polygons))
+    exportGeometry('obj', single=True, clas=(pf.Mesh, pf.Polygons))
 
 def exportPly():
-    exportGeometry('ply', single=True, allowed=(Mesh, Polygons))
+    exportGeometry('ply', single=True, clas=(pf.Mesh, pf.Polygons))
 
 def exportNeu():
-    exportGeometry('neu', single=True, allowed=Mesh)
+    exportGeometry('neu', single=True, clas=pf.Mesh)
 
 def exportStl():
-    exportGeometry('stl', single=True, allowed=TriSurface, extra=[
+    exportGeometry('stl', single=True, clas=pf.TriSurface, extra=[
         _I('binary', True),
         _I('color', 'red', itemtype='color'),
         _I('alpha', 0.5),
     ])
 
 def exportGts():
-    exportGeometry('gts', single=True, allowed=TriSurface)
+    exportGeometry('gts', single=True, clas=pf.TriSurface)
 
 def exportSurf():
     exportGeometry(['smesh', 'vtp', 'vtk'],
-                   single=True, allowed=TriSurface, compr=False)
+                   single=True, clas=pf.TriSurface, compr=False)
 
 def exportInp():
-    exportGeometry(['inp'], single=True, allowed=Mesh, extra=[
+    exportGeometry(['inp'], single=True, clas=pf.Mesh, extra=[
         _I('eltype', 'ELTYPE', text='Abaqus element type (required)'),
     ])
 
 def exportMesh():
-    exportGeometry(['*'], single=True, allowed=Mesh, extra=[
+    exportGeometry(['*'], single=True, clas=pf.Mesh, extra=[
         _I('writer', 'meshio', itemtype='info'),
     ])
 
@@ -622,14 +614,15 @@ def clipSelection():
 def cutSelection():
     """Cut the selection with a plane."""
     pm = pmgr()
-    if pm.check_sel():
-        names = pm.selection
-        oknames = [n for n in names if pf.PF[n].nplex() in [2, 3]]
-        if len(oknames) < len(names):
-            pm.selection = names = oknames
-        FL = pf.List(pm.sel_values)
-    if not FL:
+    if not pm.check_sel():
         return
+    names = pm.selection
+    oknames = [n for n in names if pf.PF[n].nplex() in [2, 3]]
+    if len(oknames) == 0:
+        return
+    if len(oknames) < len(names):
+        pm.selection = names = oknames
+    FL = pf.List(pm.sel_values)
     dsize = pf.bbox(FL).dsize()
     if dsize > 0.:
         esize = 10 ** (pf.at.niceLogSize(dsize)-5)
@@ -688,6 +681,7 @@ def storeSelectDraw(name, obj):
         name = next(pf.autoName(obj.__class__.__name__))
     pf.PF[name] = obj
     pm = pmgr()
+    pm.refresh()
     pm.list_all()
     pm.selection = [name]
     pm.list_sel()
@@ -932,7 +926,7 @@ def transformPrincipal():
 def concatenateSelection():
     """Concatenate the selection."""
     pm = pf.pmgr()
-    FL = pm.get_sel(allowed=pf.Formex)
+    FL = pm.get_sel(clas=pf.Formex)
     if not FL:
         return
 
@@ -953,7 +947,7 @@ def concatenateSelection():
 def merge():
     """Merge the selected surfaces."""
     pm = pf.pmgr()
-    FL = pm.get_sel(allowed=pf.TriSurface, warn=False)
+    FL = pm.get_sel(clas=pf.TriSurface, warn=False)
     if len(FL) < 2:
         pf.warning("You should at least select two surfaces!")
         return
@@ -968,7 +962,7 @@ def merge():
 def partitionSelection():
     """Partition the selection."""
     pm = pf.pmgr()
-    F = pm.get_sel(allowed=pf.Formex, single=True)
+    F = pm.get_sel(clas=pf.Formex, single=True)
     if not F:
         return
 
@@ -989,7 +983,7 @@ def partitionSelection():
 def sectionizeSelection():
     """Sectionize the selection."""
     pm = pf.pmgr()
-    F = pm.get_sel(allowed=pf.Formex, single=True)
+    F = pm.get_sel(clas=pf.Formex, single=True)
     if not F:
         return
 

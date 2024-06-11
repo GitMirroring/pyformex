@@ -77,7 +77,7 @@ def load_user_config():  # noqa: C901
         userprefs.append(Path(pf.options.config).expanduser())
     if len(userprefs) == 0:
         # We should always have a place to store the user preferences
-        userprefs = [ pf.cfg['userprefs']]
+        userprefs = [pf.cfg['userprefs']]
 
     # Use last one to save preferences
     if pf.debugon(pf.DEBUG.CONFIG):

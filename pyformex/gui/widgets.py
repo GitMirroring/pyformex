@@ -782,17 +782,9 @@ class InputSelect(InputItem):
         self.input = ListWidget(maxh=maxh)
         super().__init__(name, **kargs)
         self._sort_ = bool(sort)
-        self.setChoices(choices)
-
-        mode = 'extended'
         self._check_ = check
-        if check:
-            mode = None
-            single = False
-        if single:
-            mode = 'single'
-
-        self.input.setSelectionMode(selection_mode[mode])
+        self.setSingleMode(single)
+        self.setChoices(choices)
         self.setValue(value)
 
         self.input.setSize()
@@ -811,8 +803,16 @@ class InputSelect(InputItem):
             self.scroll.setWidgetResizable(False)
             self.scroll.setWidget(self.input)
             self.layout().insertWidget(pos, self.scroll)
-
         self.updateGeometry()
+
+    def setSelectionMode(self, mode):
+        if self._check_:
+            mode = None
+        mode = selection_mode.get(mode, selection_mode['extended'])
+        self.input.setSelectionMode(mode)
+
+    def setSingleMode(self, onoff):
+        self.setSelectionMode('single' if onoff else 'extended')
 
     def setSelected(self, selected, flag=True, excl=False):
         """Mark the specified items as selected or not."""

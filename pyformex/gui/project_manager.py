@@ -32,15 +32,7 @@ import pyformex as pf
 from pyformex.project import Project, SORTKEY
 from . import guiscript as pg
 from .widgets import QtCore, _I, _C, _H
-
-
-def draw_changes(old, new):
-    """Draws old and new versions of selected objects.
-
-    old are drawn in yellow, new in the current color.
-    """
-    pg.draw(new, clear=True, ontop=True)
-    pg.draw(old, color='yellow', bbox=None, clear=False, wait=False)
+from .annotations import Annotations
 
 ##################### handle project files ##########################
 
@@ -221,6 +213,7 @@ def closeProject(save=None, clear=None):
         if save:
             saveProject()
     pf.PF.filename = None
+    pf.PF.hits = 0
     pf.GUI.setcurproj(pf.PF.filename)
     pf.PF.clear()
     projectmanager().refresh()
@@ -505,10 +498,15 @@ class ProjectManager(pg.Dialog):
             bb = pf.bbox(self.sel_values)
             print("** Overall:", fmt_bbox(bb))
 
-    def draw_sel(self, **kargs):
-        # print(f"DRAW {self.selection}")
-        pf.clear()
-        pf.draw(self.selection, **kargs)
+    def draw_sel(self, clear=True, **kargs):
+        print("DRAWING WITH ", kargs)
+        print(pf.canvas.camera.angles)
+        pf.draw(self.selection, clear=clear, **kargs)
+        if Annotations._active:
+            print("Drawing Annotations")
+            print(pf.canvas.camera.angles)
+            Annotations.draw(self.selection, clear=False, **kargs)
+            print(pf.canvas.camera.angles)
 
     def select_all(self):
         self.selection = self.choices
@@ -602,12 +600,20 @@ class ProjectManager(pg.Dialog):
             self.close()
         return self.results
 
-    def ask_sel(self, fname=None, *, clas=None, like=None, func=None):
+    def ask_sel(self, fname=None, *, clas=None, like=None, func=None,
+                single=False):
         """Ask the user to make a selection
 
-        The parameters are the same as in :method:`Project.contents`.
         Pops up the Project Manager with the provided arguments, lets
         the user make a selection, and returns the selected object names.
+        Takes all the parameters like :method:`Project.contents`. Only the
+        extra parameters are explained below.
+
+        Parameters
+        ----------
+        single: bool, optional
+            If True, only a single object should be selected. The default
+            allows a multiple objects selection.
 
         Returns
         -------
@@ -621,31 +627,32 @@ class ProjectManager(pg.Dialog):
             self['filter'].setChoices(pf.PF.available_filters())
             self._no_callback = False
             self['filter'].setValue(self.proj._curfilter)
+        self['objects'].setSingleMode(single)
         sel = self.wait_sel()
         self.hide()
-        if self.returncode == pg.Dialog.ACCEPTED:
-            return self.selection
+        ret = self.selection if self.returncode == pg.Dialog.ACCEPTED else None
+        self['objects'].setSingleMode(False)
+        return ret
 
-    def check_sel(self, *, allowed=pf.Geometry, single=False, warn=True,
-                  ask=True):
+    def check_sel(self, *, fname=None, clas=None, like=None, func=None,
+                  single=False, warn=True, ask=True):
         """Check the current selection.
 
         Checks that a current selection exists and conforms to the
-        provided requirements.
+        provided requirements. Takes all the parameters like
+        :meth:`ask_sel` and the extra ones explained below.
 
         Parameters
         ----------
-        allowed: type or tuple of type, optional
-            One or more object types. If provided, the current selection
-            will be narrowed down to objects of this type.
-        single: bool, optional
-            If True, only a single object should be selected. The default
-            allows a multiple objects selection.
         warn: bool, optional
             If True (default), a warning is displayed if the selection
             is empty or there is more than one selected object when
             ``single=True`` was specified. Setting to False suppresses
             the warning, which may be useful in batch processing.
+        ask: bool, optional
+            If True and the selection is not ok, calls ask_sel with
+            the same parameters to let the user adkust the selection.
+            Then runs the check again.
 
         Returns
         -------
@@ -669,17 +676,18 @@ class ProjectManager(pg.Dialog):
         else:
             ok = True
         if not ok and ask:
-            self.ask_sel(fname=allowed.__name__)
-            ok = self.check_sel(allowed=allowed, single=single, warn=False,
-                                ask=False)
+            self.ask_sel(fname=fname, clas=clas, like=like, func=func,
+                         single=single)
+            ok = self.check_sel(fname=fname, clas=clas, like=like, func=func,
+                                single=single, warn=False, ask=False)
         return ok
 
-    def get_sel(self, *, allowed=pf.Geometry, single=False, warn=True,
-                ask=True):
+    def get_sel(self, **kargs):
         """Check the current selection and return the selected objects
 
+        Parameters are like for check_sel.
         """
-        if self.check_sel(allowed=allowed, single=single, warn=warn, ask=ask):
+        if self.check_sel(**kargs):
             if single:
                 return self.sel_values[0]
             else:
@@ -701,7 +709,9 @@ class ProjectManager(pg.Dialog):
         self.proj.remember(names)
         self.proj.update2(names, newvalues)
         if draw:
-            draw_changes(self.proj._saved, self.sel_values)
+            self.draw_sel(ontop=True)
+            pg.draw(self.proj._saved, color='yellow', bbox=None, clear=False,
+                    wait=False)
 
 
 pf.PM = None

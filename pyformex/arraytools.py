@@ -85,6 +85,7 @@ class InvalidKind(ValueError):
 # Functions for checking types, values and array dimensions
 ###########################################################
 
+
 where_nd = np.nonzero
 
 
@@ -5393,7 +5394,7 @@ def permutation_matrix(pos):
     n = pos.shape[0]
     if not (np.unique(pos) == np.arange(n)).all():
         raise ValueError(f"Input is not a permutation of range({n})")
-    M = np.zeros((n,n), dtype=Int)
+    M = np.zeros((n, n), dtype=Int)
     M[np.arange(n), pos] = 1
     return M
 

@@ -40,10 +40,10 @@ Do not rely on it yet as the only ouput format for your data.
 from . import software
 software.Module.require('h5py')
 
-import h5py
-import numpy as np
-import pyformex as pf
-from .filetools import File
+import h5py  # noqa: E402
+import numpy as np  # noqa: E402
+import pyformex as pf  # noqa: E402
+from .filetools import File  # noqa: E402
 
 h5py.get_config().track_order = True
 
@@ -126,7 +126,7 @@ hdf5_dump = {
 }
 
 # functions creating group
-simple_attrs=False
+simple_attrs = False
 
 def dump_any(obj, parent, name, attrs=None):
     clas = type(obj)
@@ -168,9 +168,9 @@ def write_hdf5(filename, **kargs):
 def h5py_dataset_iterator(g, prefix=''):
     for key, item in g.items():
         path = '{}/{}'.format(prefix, key)
-        if isinstance(item, h5py.Dataset): # test for dataset
+        if isinstance(item, h5py.Dataset):  # test for dataset
             yield (path, item)
-        elif isinstance(item, h5py.Group): # test for group (go down)
+        elif isinstance(item, h5py.Group):  # test for group (go down)
             yield from h5py_dataset_iterator(item, path)
 
 
@@ -178,9 +178,9 @@ def h5py_iterator(grp, prefix=''):
     print(f"Group {grp.name} Attrs: {dict(grp.attrs)}")
     for key, item in grp.items():
         path = f"{prefix}/{key}"
-        if isinstance(item, h5py.Group): # test for group (go down)
+        if isinstance(item, h5py.Group):  # test for group (go down)
             yield from h5py_iterator(item, path)
-        elif isinstance(item, h5py.Dataset): # test for dataset
+        elif isinstance(item, h5py.Dataset):  # test for dataset
             yield (path, item)
 
 
@@ -193,7 +193,6 @@ def list_hdf5(filename):
 
 
 def load_pyf_obj(obj, clas):
-    import pyformex
     try:
         clas = eval(clas)
     except AttributeError:
@@ -230,7 +229,9 @@ def load_hdf5_dset(obj):
     else:
         return val
 
+
 update_attrs = False
+
 def load_hdf5_group(obj):
     clas = obj.attrs.get('class', '')
     print(f"{obj.name=} {clas=}")

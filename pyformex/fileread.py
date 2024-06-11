@@ -44,7 +44,6 @@ from .elements import Elems
 from .mesh import Mesh
 from .trisurface import TriSurface
 from .polygons import Polygons
-from .project import Project
 from .pzffile import PzfFile
 
 __all__ = ('readGeometry', 'readPGF', 'readOFF', 'readOBJ', 'readPLY',

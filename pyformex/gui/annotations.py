@@ -40,9 +40,9 @@ class _Annotations:
     def __init__(self):
         self.available = {}  # all the registered annotations
         self._active = set()  # set of active annotations (function names)
+        self._names = []
         self._drawn = {}  # Drawn annotations (Drawables/Actors)
-        self._actors = []  # Drawn objects (Actors)
-
+        # self._actors = []  # Drawn objects (Actors)
 
     def register(**kargs):
         """Register annotation function.
@@ -62,9 +62,10 @@ class _Annotations:
         """
         self.available.update(kargs)
 
-
     def active(self, f):
-        """Return the status of annotation f (function or name)"""
+        """Return the status of annotation f (function or name)
+
+        """
         if isinstance(f, str):
             f = self.available.get(f, None)
         return f in self._active
@@ -87,26 +88,34 @@ class _Annotations:
         else:
             active = onoff
         if active:
+            print(f"ACTIVATE {f}")
             self._active.add(f)
-            self.draw(f)
+            self.drawAnnotation(f)
         else:
+            print(f"DESACTIVATE {f}")
             self._active.discard(f)
-            self.remove(f)
+            self.removeAnnotation(f)
 
 
     def drawAnnotation(self, f):
-        """Draw some annotation for the current selection."""
-        print(f"drawAnnotation {f}")
-        self._drawn[f] = [f(n) for n in pf.PM.selection]
+        """Draw some annotation for the specified names."""
+        self._drawn[f] = [f(n) for n in self._names]
 
 
-    def draw(self, **kargs):
-        """Draw selection with annotations"""
-        pf.clear()
+    # TODO: if names is None, use all object from Scene  or from pf.pmgr() ?
+    def draw(self, names, annot=None):
+        """Draw annotations on objects
+
+        names: list of object names
+        annot: list of annotation names. If not given, use all active.
+        """
+        self._names = [n for n in names if pf.is_drawable(pf.PF[n])]
+        if annot is None:
+            annot = self._active
+        else:
+            annot = [self.available[f] for f in annot]
         with pf.busyCursor():
-            self._actors = pf.draw(pf.PM.selection, clear=False, wait=False,
-                                   **kargs)
-            for f in self._active:
+            for f in annot:
                 if pf.debugon(pf.DEBUG.DRAW):
                     print("Drawing ANNOTATION:", f)
                 self.drawAnnotation(f)
@@ -142,6 +151,7 @@ class _Annotations:
 
 
 Annotations = _Annotations()
+print(f"ANNOTATIONS: {Annotations=}")
 
 
 def annotation(name):
@@ -213,7 +223,7 @@ def draw_convex_hull2D(n):
 def draw_normals(n, avg=False):
     """Draw the surface normals at centers or averaged normals at the nodes."""
     S = pf.PF[n]
-    if not isinstance(S, TriSurface):
+    if not isinstance(S, pf.TriSurface):
         return
     if avg:
         C = S.coords

@@ -140,7 +140,7 @@ def send_message(message, sender=None, to=None, smtpdata=None):
     username = data.get('username', None)
     password = data.get('password', None)
     print(f"Connecting to SMTP {server=}, {port=}, {username=}, {password=}")
-    #eturn
+    # return
     if port == 465:
         SMTP = smtplib.SMTP_SSL
     else:

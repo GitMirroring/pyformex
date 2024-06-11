@@ -86,7 +86,6 @@ import os
 import re
 import io
 import random
-import types
 import warnings
 import functools
 

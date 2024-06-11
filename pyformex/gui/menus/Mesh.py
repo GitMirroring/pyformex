@@ -30,21 +30,18 @@ Plugin menu with operations on Mesh objects. Most options from the
 generic Geometry menu are also applicable to Mesh type objects.
 """
 import pyformex as pf
+from ..project_manager import projectmanager as pmgr
 _I = pf.gui.widgets._I
 
 ##################### Mesh functions ######################################
 
 def doOnSelectedMeshes(method):
     """Apply some method to all selected meshes"""
-    meshes = pf.PF._geometry.checkOrAsk(allowed=pf.Mesh)
-    if not meshes:
-        return
-
-    meshes = [method(m) for m in meshes]
-    pf.PF.update2(pf.PF._geometry.names, meshes)
-    pf.clear()
-    pf.PF._geometry.draw()
-
+    pm = pmgr()
+    if pm.check_sel(allowed=pf.Mesh):
+        meshes = [method(m) for m in pm.sel_values]
+        pf.PF.update2(pm.selection, meshes)
+        pm.draw_sel()
 
 def reverseMesh():
     """Fuse the nodes of a Mesh"""

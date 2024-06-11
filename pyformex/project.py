@@ -32,12 +32,10 @@ import re
 from enum import Flag
 
 import pyformex as pf
-from . import utils
-from .path import Path, _SORTKEY
+from .path import Path
 from .track import TrackedDict
 from .pzffile import PzfFile
 from .pyffile import PyfFile
-from .geometry import Geometry
 
 __all__ = ['Project', 'SORTKEY', ]
 
@@ -301,7 +299,7 @@ class Project(TrackedDict):
         'PolyLine': lambda k, v: isinstance(v, pf.PolyLine),
         'Curve': lambda k, v: isinstance(v, pf.BezierSpline),
         'NurbsCurve': lambda k, v: isinstance(v, pf.NurbsCurve),
-        }
+    }
     _sorting = {
         SORTKEY.N: lambda i: i[0],
         SORTKEY.H: lambda i: pf.hsortkey(i[0]),
@@ -540,7 +538,7 @@ class Project(TrackedDict):
             raise ValueError("Need a filename to load")
         if filename.ftype == 'pzf':
             self.update(PzfFile(filename).load(**kargs))
-        elif filename.ftype =='hdf5':
+        elif filename.ftype == 'hdf5':
             from pyformex.hdf5file import read_hdf5
             self.update(read_hdf5(filename))
         elif filename.ftype in ('pyf', 'pyf.gz'):
@@ -730,7 +728,7 @@ class Project(TrackedDict):
         names: list or dict
         """
         if names:
-            self._saved = dict((n,self[n]) for n in names)
+            self._saved = dict((n, self[n]) for n in names)
         else:
             self._saved = dict(self)   # a shallow copy
 

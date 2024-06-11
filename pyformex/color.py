@@ -994,11 +994,10 @@ def printc(*args, sep=' ', end='\n', file=None, flush=False,
     bgcolor: :term:`color_like`
         The backgropund color to be used for the displayed text.
     """
-    import io
     if file:
         color = bgcolor = None
     if color or bgcolor:
-        output = utils.sprint(*args, sep=sep, end='', file=output, flush=True)
+        output = utils.sprint(*args, sep=sep, end='', flush=True)
         bg = Color(bgcolor).bg if bgcolor else ''
         fg = Color(color).fg if color else ''
         print(bg, fg, output, ansi.reset_all, sep='', end='\n', flush=True)

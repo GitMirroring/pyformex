@@ -89,7 +89,7 @@ console = None  # alternate Python console
 # PF can be set later because of the GLobals __setattr__ at the bottom
 # PF = {}  # explicitely exported globals
 
-from .debug import *  # noqa: F403
+from .debug import DEBUG, debugon, verbosity
 if _pytest:
     class Options:
         pass

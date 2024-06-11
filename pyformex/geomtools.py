@@ -824,7 +824,7 @@ def intersectionPointsLWT(q, m, F, mode='all', return_all=False):
             # this is much slower for large arrays
             # d = distanceFromLine(c,(q,m),mode).transpose()
             d = np.vstack([distanceFromLine(c, ([q[i]], [m[i]]), mode)
-                              for i in range(q.shape[0])])
+                           for i in range(q.shape[0])])
             wl, wt = at.where_nd(d <= r)
         elif mode == 'pair':
             d = distanceFromLine(c, (q, m), mode)
@@ -904,7 +904,7 @@ def intersectionPointsSWT(S, F, mode='all', return_all=False):
             # d = distanceFromLine(c,S,mode).transpose()
             mode = 'pair'
             d = np.vstack([distanceFromLine(c, S[i], mode)
-                              for i in range(S.shape[0])])
+                           for i in range(S.shape[0])])
             wl, wt = at.where_nd(d <= r)
         elif mode == 'pair':
             d = distanceFromLine(c, S, mode)

@@ -1572,7 +1572,7 @@ class Lagrange1D(ElementType):
 
     def els(self, nr):
         return np.vstack([(np.arange(self.nplex) + i*self.dr)
-                            for i in range(nr)])
+                          for i in range(nr)])
 
     def wts(self, rdiv):
         r = seeds(rdiv, self.dr)
@@ -1595,10 +1595,10 @@ def tri3_els(self, nr, ns=None):
     # ns is not used: always equal to nr
     n = nr+1
     els1 = [np.vstack([np.array([0, 1, n-j])
-                          + i for i in range(nr-j)])
+                       + i for i in range(nr-j)])
             + j * n - j*(j-1)//2 for j in range(nr)]
     els2 = [np.vstack([np.array([1, 1+n-j, n-j])
-                          + i for i in range(nr-j-1)])
+                       + i for i in range(nr-j-1)])
             + j * n - j*(j-1)//2 for j in range(nr-1)]
     elems = np.vstack(els1+els2)
     return elems
@@ -1976,7 +1976,7 @@ def tet4_wts(self, rdiv, sdiv=None, tdiv=None):
         raise ValueError("Tet4: number of divisions along r, s and t"
                          " directions should be equal")
     ijk = np.vstack([(i,j,k) for k in range(nt)
-                       for j in range(ns-k) for i in range(nr-k-j)])
+                     for j in range(ns-k) for i in range(nr-k-j)])
     rst = np.column_stack([(r[i], s[j], t[k]) for k in range(nt)
                            for j in range(ns-k) for i in range(nr-k-j)])
     # fix for unequal divisions

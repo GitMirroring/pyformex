@@ -54,7 +54,7 @@ __all__ = ('writeGeometry', 'writePGF', 'writeOFF', 'writeOBJ', 'writePLY',
            'writeGTS', 'writeSTL', 'writePZF', 'writeHDF5', 'writePYF')
 
 
-def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):
+def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):  # noqa: C901
     """Write geometry items to the specified file.
 
     This is a wrapper function around the many dedicated file

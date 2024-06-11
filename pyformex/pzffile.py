@@ -557,7 +557,7 @@ class PzfFile:
             else:
                 try:
                     d = obj.pzf_dict()
-                except AttributeError as e:
+                except AttributeError:
                     if _unknown in ('c', 'j', 'p', 'r', 'P'):
                         pyfdict[name] = obj
                     else:
@@ -570,7 +570,7 @@ class PzfFile:
             if pf.verbosity(2):
                 print(f"Saving {len(d)} file(s) for object {obj}")
         if pyfdict:
-            savedict[f"_unknown{self._sep1}dict"] = {'kargs:P':pyfdict}
+            savedict[f"_unknown{self._sep1}dict"] = {'kargs:P': pyfdict}
         self.write_files(savedict,
                          compress=_compress, mode='a' if _append else 'w')
 

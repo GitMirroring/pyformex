@@ -192,6 +192,14 @@ class List(list):
     Any other method will return a new List with the method applied to
     each of the items, using the same arguments (if any).
 
+    Parameters
+    ----------
+    keepclass: bool
+        If False (default), the result of a non-list method on the List will
+        be a plain list. If True, the result will again be a List object.
+        While the latter allows to chain multiple List methods, it may
+        cause problems with methods that reduce the list to a single object.
+
     Examples
     --------
     >>> L = List(['one', 'two'])
@@ -206,9 +214,16 @@ class List(list):
     >>> L += ['three']
     >>> L
     List(['one', 'two', 'three'])
+
+    Notes
+    -----
+    For a List instance ``hasattr`` returns True for any attr.
+    Use hasattr only on the List class or on the items contained in the
+    List.
     """
-    def __init__(self, *args):
-        return super().__init__(*args)
+    def __init__(self, *args, keep=False):
+        self._keep_ = keep
+        super().__init__(*args)
 
     def __repr__(self):
         return f"List({super().__repr__()})"
@@ -229,8 +244,9 @@ class List(list):
     def __getattr__(self, attr):
         """Any non-existing attribute will come here"""
         def on_all(*args, **kwargs):
-            return self.__class__([getattr(obj, attr)(*args, **kwargs)
-                                   for obj in self])
+            ret = [getattr(obj, attr)(*args, **kwargs) for obj in self]
+            return self.__class__(ret) if self._keep_ else ret
+
         return on_all
 
     def __getstate__(self):
