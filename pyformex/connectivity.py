@@ -142,7 +142,7 @@ class Connectivity(np.ndarray):
 
     _exclude_members_ = ['reorderNodes']
 
-    def __new__(self, data=[], dtyp=None, copy=False, nplex=0, eltype=None):
+    def __new__(self, data=[], dtyp=None, copy=None, nplex=0, eltype=None):
         """Create a new Connectivity object."""
         if isinstance(data, Connectivity):
             if nplex == 0:
@@ -157,7 +157,10 @@ class Connectivity(np.ndarray):
                 eltype = None
 
         # Turn the data into an array, and copy if requested
-        ar = np.array(data, dtype=dtyp, copy=copy)
+        if np.lib.NumpyVersion(np.__version__) >= '2.0.0b1':
+            ar = np.asarray(data, dtype=dtyp, copy=copy)
+        else:
+            ar = np.array(data, dtype=dtyp, copy=True if copy else False)
         if ar.ndim < 2:
             if nplex > 0:
                 ar = ar.reshape(-1, nplex)

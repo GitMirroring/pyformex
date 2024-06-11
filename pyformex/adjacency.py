@@ -136,12 +136,15 @@ class Adjacency(np.ndarray):
     >>> Adjacency([[]])
     Adjacency([], shape=(1, 0))
     """
-    def __new__(clas, data=[], dtyp=None, copy=False, normalize=True,
+    def __new__(clas, data=[], dtyp=None, copy=None, normalize=True,
                 allow_self=False, bidirectional=False, check_max=True):
         """Create a new Adjacency table."""
 
         # Turn the data into an array, and copy if requested
-        ar = np.array(data, dtype=dtyp, copy=copy)
+        if np.lib.NumpyVersion(np.__version__) >= '2.0.0b1':
+            ar = np.asarray(data, dtype=dtyp, copy=copy)
+        else:
+            ar = np.array(data, dtype=dtyp, copy=True if copy else False)
         if ar.ndim != 2:
             raise ValueError("Expected 2-dim data")
 

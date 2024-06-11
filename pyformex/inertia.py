@@ -251,7 +251,7 @@ class Tensor(np.ndarray):
 
         >>> t = Tensor([-19., 4.6, -8.3, 11.8, 6.45, -4.7 ])
         >>> p,a = t.principal()
-        >>> r = t.rotate(np.linalg.linalg.inv(a))
+        >>> r = t.rotate(np.linalg.inv(a))
         >>> print(r + 1.e-5)   # add a tol to avoid printing negative zeroes
         [[ 11.6178   0.       0.    ]
          [  0.      -9.0015   0.    ]

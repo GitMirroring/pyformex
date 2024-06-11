@@ -108,14 +108,17 @@ class Coords4(np.ndarray):
     """
 
     def __new__(cls, data=None, w=None, normalize=True, dtyp=at.Float,
-                copy=False):
+                copy=None):
         """Create a new instance of :class:`Coords4`."""
         if data is None:
             # create an empty array
             ar = np.ndarray((0, 4), dtype=dtyp)
         else:
             # turn the data into an array, and copy if requested
-            ar = np.array(data, dtype=dtyp, copy=copy)
+            if np.lib.NumpyVersion(np.__version__) >= '2.0.0b1':
+                ar = np.asarray(data, dtype=dtyp, copy=copy)
+            else:
+                ar = np.array(data, dtype=dtyp, copy=True if copy else False)
 
         if ar.shape[-1] in [3, 4]:
             pass

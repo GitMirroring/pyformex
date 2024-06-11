@@ -33,8 +33,6 @@ from pyformex import geomtools
 from pyformex.opengl import decors
 import pyformex.gui.guicore as pg
 
-inverse = np.linalg.linalg.inv
-
 VA = None
 
 def prepare(V):
@@ -60,7 +58,7 @@ def testview(F, V, P):
     m = pf.canvas.camera.getRot()
     P += p
     print("TOTAL TRANSLATE: %s" % P)
-    V = V.affine(inverse(m[0:3, 0:3])).translate(-P)
+    V = V.affine(np.linalg.inv(m[0:3, 0:3])).translate(-P)
     print(V.center())
     print(F.center())
     pg.undraw(VA)

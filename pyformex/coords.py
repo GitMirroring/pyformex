@@ -234,7 +234,7 @@ class Coords(np.ndarray):
     # Maybe by overloading __getitem__, but should we bother???
     #
 
-    def __new__(clas, data=None, dtyp=at.Float, copy=False):
+    def __new__(clas, data=None, dtyp=at.Float, copy=None):
         """Create a new instance of :class:`Coords`."""
 
         if data is None:
@@ -247,13 +247,16 @@ class Coords(np.ndarray):
             # DO NOT ADD ndmin=1 HERE ! (see below)
             if isinstance(data, str):
                 data = pattern(data, aslist=True)
-            ar = np.array(data, dtype=dtyp, copy=copy)
+            if np.lib.NumpyVersion(np.__version__) >= '2.0.0b1':
+                ar = np.asarray(data, dtype=dtyp, copy=copy)
+            else:
+                ar = np.array(data, dtype=dtyp, copy=True if copy else False)
 
         if ar.dtype.kind != 'f':
             raise ValueError("data type should be of kind 'f'")
 
         #
-        # The Coords object needs to be at least 1-D array, no a scalar
+        # The Coords object needs to be at least 1-D array, no scalar
         # We could force 'ar' above to be at least 1-D, but that would
         # turn every scalar into a 1-D vector, which would circumvent
         # detection of input errors (e.g. with translation, where input
@@ -1675,10 +1678,7 @@ class Coords(np.ndarray):
         if at.isInt(dir):
             out[..., dir] += step
         else:
-            dir = Coords(dir, copy=True)
-            if step != 1.:
-                dir *= step
-            out += dir
+            out += step * Coords(dir)
         return out
 
 
@@ -3723,9 +3723,7 @@ class Coords(np.ndarray):
             for i in range(1, n):
                 f[i, ..., dir] += i*step
         else:
-            dir = Coords(dir, copy=True)
-            if step != 1.:
-                dir *= step
+            dir = step * Coords(dir)
             for i in range(1, n):
                 f[i] += i*dir
         return Coords(f)
