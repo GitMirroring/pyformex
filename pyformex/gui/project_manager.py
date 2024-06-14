@@ -314,8 +314,8 @@ class ProjectManager(pg.Dialog):
                 _I('_objects', itemtype='label',
                    text='Filtered contents / Selection:'),
                 _I('objects', itemtype='select', text='',
-                   choices=self.proj.contents(fname), empty_ok=True, maxh=0),
-                ]),
+                   choices=self.proj.contents(fname), empty_ok=True, maxh=-2),
+                ], stretch=False),
             _H('', [
                 _I('filter', fname, text='Filter',
                    choices=self.proj.available_filters(),

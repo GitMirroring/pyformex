@@ -779,7 +779,10 @@ class InputSelect(InputItem):
                 kargs['buttons'].extend(but)
             else:
                 kargs['buttons'] = but
-        self.input = ListWidget(maxh=maxh)
+        if maxh == -2:
+            self.input = QtWidgets.QListWidget()
+        else:
+            self.input = ListWidget(maxh=maxh)
         super().__init__(name, **kargs)
         self._sort_ = bool(sort)
         self._check_ = check
@@ -787,7 +790,8 @@ class InputSelect(InputItem):
         self.setChoices(choices)
         self.setValue(value)
 
-        self.input.setSize()
+        if maxh > -2:
+            self.input.setSize()
         if maxh > -1:
             # TODO: move this to InputItem
             pos = self.layout().indexOf(self.input)
@@ -2647,7 +2651,8 @@ class Dialog(QtWidgets.QDialog):
         if self.autoprefix:
             prefix += name+'/'
         self.add_items(w.form, prefix, items)
-        w.form.addStretch()  # makes items in columns align to top
+        if kargs.get('stretch', True):
+            w.form.addStretch()  # makes items in columns align to top
 
 
     def add_tab(self, form, prefix, name, items, **kargs):
@@ -3297,7 +3302,9 @@ class ListWidget(QtWidgets.QListWidget):
         w, h = self.reqSize()
         if pf.debugon(pf.DEBUG.WIDGET):
             print(f"Required list size is {w=}, {h=}")
-        if self.maxh > -1:
+        if self.maxh < 0:
+            self.setFixedSize(w, h)
+        else:
             self.setSizePolicy(QtWidgets.QSizePolicy.Expanding,
                                QtWidgets.QSizePolicy.Expanding)
             if self.maxh > 0:
@@ -3305,10 +3312,7 @@ class ListWidget(QtWidgets.QListWidget):
             ws, hs = objSize(QtWidgets.QListWidget.sizeHint(self))
             if pf.debugon(pf.DEBUG.WIDGET):
                 print(f"QListWidget hints size {ws=}, {hs=}")
-
-        if self.maxh < 0:
-            self.setFixedSize(w, h)
-
+            w, h = ws, hs
         if pf.debugon(pf.DEBUG.WIDGET):
             print(f"Setting list size to {w}, {h}")
         self._size = QtCore.QSize(w, h)
