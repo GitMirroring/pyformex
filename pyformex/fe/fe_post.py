@@ -84,7 +84,7 @@ class FeResult():
     def __init__(self, name=_name_, datasize={'U': 3, 'S': 6, 'COORD': 3}):
         self.name = name
         self.datasize = datasize.copy()
-        self.about = {'creator': pf.Version(),
+        self.about = {'creator': pf.version(),
                       'created': datetime.datetime.now(),
                       }
         self.modeldone = False

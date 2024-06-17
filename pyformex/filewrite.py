@@ -364,7 +364,7 @@ def writeOFF(fn, coords, faces=None, *, name=None,
     with pf.File(fn, 'wb') as fil:
         writeText(fil, "OFF\n")
         if signature:
-            writeText(fil, f"# OFF file written by {pf.Version()} on {now}\n")
+            writeText(fil, f"# OFF file written by {pf.version()} on {now}\n")
         if comment is not None:
             writeText(fil, f"# {comment}\n")
         if name is not None:
@@ -483,7 +483,7 @@ def writeOBJ(fn, coords, faces=None, *, edges=None, points=None,
         print(f"Write OBJ file {fn.absolute()}")
     now = datetime.datetime.now().isoformat()
     with pf.File(fn, 'w') as fil:
-        fil.write(f"# OBJ file written by {pf.Version()} on {now}"+'\n')
+        fil.write(f"# OBJ file written by {pf.version()} on {now}"+'\n')
         if comment:
             fil.write(f"# {comment}\n")
         if name is not None:
@@ -611,7 +611,7 @@ def writePLY(fn, coords, faces=None, *, edges=None,
         fmt = "ascii 1.0"
     header = ["ply",
               f"format {fmt}",
-              f"comment PLY file written by {pf.Version()} on {now}"]
+              f"comment PLY file written by {pf.version()} on {now}"]
     if comment is not None:
         header.append(f"comment {comment}")
     if name is not None:
@@ -736,7 +736,7 @@ def writeGTS(fn, surf):
         writeData(fil, coords, fmt='%f', sep=' ')
         writeData(fil, edges+1, fmt='%i', sep=' ')
         writeData(fil, faces+1, fmt='%i', sep=' ')
-        writeText(fil, f"#GTS file written by {pf.Version()}\n")
+        writeText(fil, f"#GTS file written by {pf.version()}\n")
     if pf.verbosity(2):
         print(f"File size: {fn.size} bytes")
 
@@ -885,7 +885,7 @@ def write_stl_bin(fil, x, color=None):
     """
     if color is not None:
         color = pf.Color(color).RGBA
-    ver = pf.fullVersion().encode('latin1')
+    ver = pf.fullversion().encode('latin1')
     if len(ver) > 50:
         ver = ver[:50]
     if color is None:
@@ -921,7 +921,7 @@ def write_stl_asc(fil, x):
     x: (ntri,4,3) float array
         Array with 1 normal and 3 vertices and 1 normal per triangle.
     """
-    fil.write(f"solid  Created by {pf.fullVersion()}\n")
+    fil.write(f"solid  Created by {pf.fullversion()}\n")
     for e in x:
         fil.write("  facet normal %s %s %s\n" % tuple(e[0]))
         fil.write("    outer loop\n")

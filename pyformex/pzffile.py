@@ -433,7 +433,7 @@ class PzfFile:
         meta = {
             'format': 'PZF',
             'version': _pzf_version,
-            'creator': pf.fullVersion(),
+            'creator': pf.fullversion(),
             'datetime': time.localtime(time.time())[:6],
             'compress': compress,
         }

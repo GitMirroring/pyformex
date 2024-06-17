@@ -39,7 +39,7 @@ from pyformex import Path
 
 __all__ = ['PyfFile']
 
-_signature_ = pf.fullVersion()
+_signature_ = pf.fullversion()
 default_protocol = pickle.DEFAULT_PROTOCOL
 
 module_relocations = {

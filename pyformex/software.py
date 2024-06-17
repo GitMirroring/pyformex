@@ -36,153 +36,66 @@ import re
 import operator
 
 import pyformex as pf
-
-
-# We have included this source here because distutils will be removed
-# from Python, the replacement setuptools.distutils does not contain
-# version.LooseVersion, and the recommanded Version replacement from
-# packaging.version only deals with Python style version numbers.
-# We however also want to treat version numbers of a bunch of non-Python
-# packages, which may not follow Python's versioning style.
+from pyformex.path import hsortkey
 
 class RequirementError(Exception):
     pass
 
 
-class Version:
-    """Abstract base class for version numbering classes.  Just provides
-    constructor (__init__) and reproducer (__repr__), because those
-    seem to be the same for all version numbering classes; and route
-    rich comparisons to _cmp.
+class Version(list):
+    """Version numbering with sane comparison.
 
-    Based on distutils.version, which is scheduled for withdrawal from Python.
+    Like so many other projects pyFormex has long time been using
+    distutils.SaneVersion to compare version strings with possibly
+    unknown and complex structure. After distutils got removed from Python
+    we have had the source copied into pyFormex for some time.
+    Then I had another look at it and realized that the
+    :func:`pyformex.path.hsortkey` function was an ideal candidate to
+    compare version numbers: it was developed to sort file names in a
+    human way, sorting the numerical parts in the the strings in
+    numerical order and the non-numeric parts in lexical order.
+    It even treats dots as a special case.
 
-    Interface for version-number classes -- must be implemented
-    by the following classes (the concrete ones -- Version should
-    be treated as an abstract class)::
+    So here's a class that treats any string as a version number.
+    It even handles cases where SaneVersion fails, because we guarantee
+    the type of the subsequent components of the splitted string.
+    And we can rebuild the original version string from the components.
 
-        __init__ (string) - create and take same action as 'parse'
-        parse (string)    - convert a string representation to whatever
-                            internal representation is appropriate for
-                            this style of version numbering
-        __str__ (self)    - convert back to a string; should be very similar
-                            (if not identical to) the string supplied to parse
-        __repr__ (self)   - generate Python code to recreate
-                            the instance
-        _cmp (self, other) - compare two version numbers ('other' may
-                            be an unparsed version string, or another
-                            instance of your version class)
-    """
-    def __init__(self, vstring):
-        self.parse(vstring)
-
-    def __repr__(self):
-        return "%s ('%s')" % (self.__class__.__name__, str(self))
-
-    def __eq__(self, other):
-        c = self._cmp(other)
-        if c is NotImplemented:
-            return c
-        return c == 0
-
-    def __lt__(self, other):
-        c = self._cmp(other)
-        if c is NotImplemented:
-            return c
-        return c < 0
-
-    def __le__(self, other):
-        c = self._cmp(other)
-        if c is NotImplemented:
-            return c
-        return c <= 0
-
-    def __gt__(self, other):
-        c = self._cmp(other)
-        if c is NotImplemented:
-            return c
-        return c > 0
-
-    def __ge__(self, other):
-        c = self._cmp(other)
-        if c is NotImplemented:
-            return c
-        return c >= 0
-
-
-class SaneVersion(Version):
-    """Version numbering for anarchists and software realists.
-
-    Based on distutils.version, which is scheduled for removal from Python.
-
-    Implements the standard interface for version number classes as
-    described above.  A version number consists of a series of numbers,
-    separated by either periods or strings of letters.  When comparing
-    version numbers, the numeric components will be compared
-    numerically, and the alphabetic components lexically.  The following
-    are all valid version numbers, in no particular order:
-
-        1.5.1
-        1.5.2b2
-        161
-        3.10a
-        8.02
-        3.4j
-        1996.07.12
-        3.2.pl0
-        3.1.1.6
-        2g6
-        11g
-        0.960923
-        2.2beta29
-        1.13++
-        5.5.kw
-        2.0b1pl0
-
-    In fact, there is no such thing as an invalid version number under
-    this scheme; the rules for comparison are simple and predictable,
-    but may not always give the results you want (for some definition
-    of "want").
+    A Version instance is a list of alternating str and int components,
+    starting and ending wit a str. Empty strings are inserted where needed.
+    Dots are converted into a -1 int value, so they are sorted before
+    another value.
 
     Examples
     --------
-    >>> SaneVersion('2.2beta29').version
-    [2, 2, 'beta', 29]
+    >>> v = Version('1.29a3')
+    >>> v
+    ['', 1, '', -1, '', 29, 'a', 3, '']
+    >>> print(v)
+    1.29a3
+    >>> print(v.pure())
+    1.29.3
+    >>> print(v.pure(2))
+    1.29
+    >>> v > Version('1.29')
+    True
+    >>> v < Version('1.30')
+    True
+    >>> v < Version('1.29b')
+    True
     """
-    component_re = re.compile(r'(\d+ | [a-z]+ | \.)', re.VERBOSE)
+    def __init__(self, version):
+        super().__init__(hsortkey(version))
 
-    def parse(self, vstring):
-        # I've given up on thinking I can reconstruct the version string
-        # from the parsed tuple -- so I just store the string here for
-        # use by __str__
-        self.vstring = vstring
-        components = [x for x in self.component_re.split(vstring)
-                      if x and x != '.']
-        for i, obj in enumerate(components):
-            try:
-                components[i] = int(obj)
-            except ValueError:
-                pass
-        self.version = components
+    def pure(self, max=3):
+        """Return purely numeric parts"""
+        return '.'.join(list(str(c) for c in self
+                             if isinstance(c, int) and c >= 0)[:max])
 
     def __str__(self):
-        return self.vstring
-
-    def __repr__(self):
-        return "SaneVersion ('%s')" % str(self)
-
-    def _cmp(self, other):
-        if isinstance(other, str):
-            other = SaneVersion(other)
-        elif not isinstance(other, SaneVersion):
-            return NotImplemented
-
-        if self.version == other.version:
-            return 0
-        if self.version < other.version:
-            return -1
-        if self.version > other.version:
-            return 1
+        """Return the full version string"""
+        return ''.join('.' if isinstance(c, int) and c < 0 else str(c)
+                       for c in self)
 
 
 class Software():
@@ -199,8 +112,6 @@ class Software():
         the real software name, but can be different if the real software
         name is complex. We try to use simple lower case names in pyFormex.
 
-
-    The default software object only has two attributes:
 
     Examples
     --------
@@ -228,7 +139,7 @@ class Software():
     Traceback (most recent call last):
     ValueError: A Software with name 'foo' is already registered
     """
-    register = dict()
+    register = {}    # Derived classes should recreate this
 
     def __init__(self, name):
         """Create a registered software name"""
@@ -242,6 +153,9 @@ class Software():
     def __str__(self):
         return f"{self.__class__.__name__} {self.name} {self._version}"
 
+    @classmethod
+    def registered(clas):
+        return list(clas.register.keys())
 
     @property
     def version(self):
@@ -315,17 +229,15 @@ class Software():
 
 
     @classmethod
-    def detect_all(clas, req=None):
+    def detect_all(clas, names=None):
         """Detect all registered or required softwares.
 
         Parameters
         ----------
-        clas: class
-            The :class:`Software` subclass for which to do detection.
-        req: list of str
+        names: list of str, optional
             The list of names of registered software components of type
-            **clas** that need to be detected. If not provided, all the
-            registered components of that class are detected.
+            **clas** that need to be detected. If not provided,
+            all the registered components of that class are probed.
 
         Notes
         -----
@@ -333,10 +245,35 @@ class Software():
         however be used to detect a list of requirements or to report
         a full detection report on all registered softwares.
         """
-        if req is None:
-            req = clas.register
-        for name in req:
+        if names == None:
+            names = clas.register
+        for name in names:
             clas.register[name].detect()
+
+
+    @classmethod
+    def detected(clas, names=None, probe=True):
+        """Return the current detection state of softwares and their version.
+
+        Parameters
+        ----------
+        names: list of str, optional
+            The list of names of registered software components of this
+            **clas** that need to be returned. If not provided, all the
+            registered components of that class are returned.
+
+        Returns
+        -------
+        dict
+            A dict with the software name as key and the detected version
+            as value.
+        """
+        if probe:
+            clas.detect_all(names)
+        items = clas.register.items()
+        if names is not None:
+            items = ((k,v) for (k,v) in items if k in names)
+        return dict((k, v._version) for (k,v) in items)
 
 
     @classmethod
@@ -347,20 +284,6 @@ class Software():
             if not version:
                 version = '** Not Found **'
             print(f"  {name} ({version})")
-
-
-    @classmethod
-    def detected(clas, all=False):
-        """Return the already detected softwares and their version.
-
-        Returns
-        -------
-        dict
-            A dict with the software name as key and the detected version
-            as value.
-        """
-        return dict([(k, clas.register[k]._version) for k in
-                     clas.register if all or clas.register[k]._version])
 
 
     @classmethod
@@ -426,14 +349,14 @@ class Software():
                     realname = clas.register[name].name
                     errmsg = f"""..
 
-**{clas.__name__} version {name} ({ver}) does not meet requirements ({version})!**
+**{clas.__name__} version {name} ({ver}) does not meet requirement {version}!**
 
 You activated some functionality requiring {clas.__name__} '{realname}'.
 However, the required version for that software could not be found.
 """
                     pf.error(errmsg, uplevel=1)
                     raise RequirementError(
-                        f"Required version ({version}) of {clas.__name__} "
+                        f"Required version {version} of {clas.__name__} "
                         f"'{name}' ({realname}) not found")
 
 
@@ -485,7 +408,7 @@ class Module(Software):
     >>> Module.print_all()
       numpy (1...)
       pil (** Not Found **)
-    >>> SaneVersion(Module.has('numpy')) >= SaneVersion('1.16')
+    >>> Version(Module.has('numpy')) >= Version('1.16')
     True
     >>> Module.print_all()
       numpy (1...)
@@ -512,11 +435,10 @@ class Module(Software):
     >>> Module.require('foo','>= 1.1.7')
     >>> Module.require('foo','>= 1.3.0')
     Traceback (most recent call last):
-    pyformex.software.RequirementError: Required version (>= 1.3.0) \
+    pyformex.software.RequirementError: Required version >= 1.3.0 \
      of Module 'foo' (FooBar) not found
     """
-
-    register = dict()
+    register = {}    # Create the register
 
     def __init__(self, name, modname=None, attr=None, incompatible=None):
         """Create a registered Python module detection rule"""
@@ -556,7 +478,7 @@ class Module(Software):
         """
         try:
             if pf.debugon(pf.DEBUG.DETECT):
-                print(f"{self.name=}")
+                print(f"Detect Module {self.name}")
             if self.incompatible:
                 if any([m in sys.modules for m in self.incompatible]):
                     raise ImportError(
@@ -665,8 +587,7 @@ class External(Software):
     >>> External.detect_all()
     >>> External.print_all()
     """
-
-    register = dict()
+    register = {}    # Create the register
 
     def __init__(self, name, command, regex):
         """Create a registered external executable detection rule"""
@@ -719,7 +640,6 @@ class External(Software):
         super().detect(version, fatal)
         return self.version
 
-
 External('python', 'python3 --version', r'Python (\S+)')
 External('admesh', 'admesh --version', r'ADMesh - version (\S+)')
 External('calculix', "ccx -v|tr '\n' ' '", r'[\n]*.*ersion (\S+)')
@@ -738,6 +658,10 @@ External('sphinx-build', "sphinx-build --version", r'sphinx-build (\S+)')
 External('tetgen', "bash -c 'type -p tetgen'", r'\S+(tetgen)')
 External('units', 'units --version', r'GNU Units version (\S+)')
 External('zip', 'zip -h', r'.*\nZip (\S+)')
+
+
+# print("Module: ", list(Module.register))
+# print("External: ", list(External.register))
 
 
 def listLibraries():
@@ -769,37 +693,17 @@ def listShaders():
     shaders = set(vshaders) & set(fshaders)
     return sorted(shaders)
 
+System = None
 
-def detectedSoftware(comp='SME', detect=False):
-    """Return a dict with detected software.
-
-    Parameters
-    ----------
-    comp: str
-        The components to be detected. The string is composed of the
-        characters 'S', M' and 'E', each identifying one of the components:
-
-        - S: detects system software including Python and pyFormex,
-        - M: detects Python modules used by pyFormex,
-        - E: detects software used by pyFormex as external commands.
-
-     Returns
-    -------
-    dict
-        A dict with one or more of the keys 'System', 'Modules' and 'Externals',
-        each having a dict as value:
-
-        - System: contains information about system, pyFormex, Python
-        - Modules: the detected Python modules
-        - Externals: the detected external programs
-    """
-    soft = {}
-    if 'S' in comp:
+def detectSystem():
+    """Detect the system versions"""
+    global System
+    if System is None:
         system, host, release, version, arch = os.uname()
         System = {
             'pyFormex_version': pf.__version__.split()[0],
             'pyFormex_installtype': pf._installtype,
-            'pyFormex_fullversion': pf.fullVersion(),
+            'pyFormex_fullversion': pf.fullversion(),
             'pyFormex_libraries': ', '.join(listLibraries()),
             'pyFormex_shaders': ', '.join(listShaders()),
             'Python_version': sys.version.split()[0],
@@ -812,55 +716,108 @@ def detectedSoftware(comp='SME', detect=False):
         }
         if pf.GUI:
             System['Qt bindings'] = pf.gui.bindings
-        soft['System'] = System
-    if 'M' in comp:
-        if detect:
-            Module.detect_all()
-        soft['Modules'] = Module.detected(all=True)
-    if 'E' in comp:
-        if detect:
-            External.detect_all()
-        soft['Externals'] = External.detected(all=True)
+    return System
+
+def detectedSoftware(probe=True, **kargs):
+    """Detect software and system parameters.
+
+    Parameters
+    ----------
+    **kargs:
+        Keyword arguments specifying which components to detect.
+        Currently, the recognized arguments are:
+
+        - System: detect system software including Python and pyFormex,
+        - Module: detect Python modules used by pyFormex,
+        - External: detect software used by pyFormex as external commands.
+
+        The value of the parameter specifies which parts of that
+        component are detected. In all cases, a value of 'all' means
+        detect all known parts of the component. For 'Module' and 'External'
+        a list of part names or a dict with part names as keys may be
+        given, and only those parts will be detected. Available part names
+        can be found from :meth:`Module.registered`
+        or :meth:`External.registered`.
+    probe: bool
+        If True, detects all the requested software components. If False,
+        returns the current detection state of the requested softwares.
+
+    Returns
+    -------
+    dict
+        A dict with one or more of the keys 'System', 'Module' and 'External',
+        each having a dict as value:
+
+        - System: contains information about system, pyFormex, Python
+        - Module: the detected Python modules
+        - External: the detected external programs
+    """
+    soft = {}
+    if kargs.get('System', False):
+        soft['System'] = detectSystem()
+    # TODO: change the names to 'Module', 'External' ??
+    # TODO: do analoguous detection for System ??
+    for comp in (Module, External):
+        name = comp.__name__
+        if parts := kargs.get(name, []):
+            if parts == 'all':
+                parts = None
+            elif isinstance(parts, dict):
+                parts = list(parts.keys())
+            elif isinstance(parts, (list, tuple)):
+                pass
+            else:
+                raise ValueError("Invalid argument value")
+            soft[name] = comp.detected(parts, probe=probe)
     return soft
 
 
-def reportSoftware(soft='probe', header=None, sort=False, color=True):
+def reportSoftware(soft='all', probe=True, header=None, sort=False, color=False):
     """Create a report about a software collection
 
     Parameters
     ----------
-    soft: dict | 'detected' | 'probe'
+    soft: dict | 'all' | 'detected'
         The software collection to be reported. This is either a
-        dict as returned by detectedSoftware, or 'detected' to report
+        dict as returned by detectedSoftware, or 'all' to report
         the already detected software or 'probe' to probe all registered
         software.
+    probe: bool
+        If True, detects all the requested software components. If False,
+        reports the current detection state of the requested softwares.
     """
-    from . import utils
-    from . import color
     notprobed = '-- Not probed --'
     notfound = '** Not found **'
+    ok = pf.color.ansi.fg(0, 128, 0)
+    ok1 = pf.color.ansi.reset_all
     if color:
-        notfound = color.ansi.fg(255, 0, 0) + notfound + color.ansi.reset_all
+        notfound = pf.color.ansi.fg(255, 0, 0) + notfound + pf.color.ansi.reset_all
+    else:
+        ok = ok1 = ''
 
     def format_dict(d, sort):
         keys = sorted(d.keys()) if sort else d
         items = [
-            f"  {k} ({d[k] if d[k] else notfound if d[k]=='' else notprobed})"
+            f"  {k}: {ok+d[k]+ok1 if d[k] else notfound if d[k]=='' else notprobed}"
             for k in keys
         ]
         return '\n'.join(items)
 
-    if isinstance(soft, str):
-        detect = soft == 'probe'
-        soft = detectedSoftware(detect=detect)
+    if soft in ['all', 'detected']:
+        soft = {
+            'System': 'all',
+            'Module': 'all',
+            'External': 'all',
+        }
+    soft = detectedSoftware(**soft, probe=probe)
     s = ""
     if header:
         header = str(header)
-        s += utils.underlineHeader(header)
+        s += pf.utils.underlineHeader(header)
     for key, desc, srt in [
             ('System', 'Installed System', False),
-            ('Modules', 'Detected Python Modules', sort),
-            ('Externals', 'Detected External Programs', sort)
+            ('Module', 'Python Modules', sort),
+            ('External', 'External Programs', sort)
     ]:
         s += f"\n{desc}:\n"
         s += format_dict(soft[key], srt)
@@ -883,31 +840,52 @@ _re_Required = re.compile(r'(?P<cmp>(==|!=|([<>]=?)))? *(?P<require>.*)')
 def compareVersion(has, want):
     """Check whether a detected version matches the requirements.
 
-    has is the version string detected.
-    want is the required version string, possibly preceded by one
-    of the doubly underscored comparison operators: __gt__, etc.
-    If no comparison operator is specified, '__eq__' is assumed.
+    Parameters
+    ----------
+    has: str
+        The version that is to be checked
+    wanted: str or list/tuple of str
+        One or more version strings to which ``has`` should be compared.
+        Each version string can be preceded by one of the comparison
+        operators. If no comparison operator is specified, '==' is used.
+        List and tuples are handled recursively and can thus be nested.
+        If a list, the result is True if any of its items gives a match.
+        If a tuple, all items in the tuple must produce a match.
 
-    Note that any tail behind x.y.z version is considered to  be later
-    version than x.y.z.
+        Note that any tail behind x.y.z version is considered to be later
+        version than x.y.z.
 
-    Returns the result of the comparison: True or False
-    Examples:
+    Returns
+    -------
+    bool:
+        The result of the comparison.
 
-      >>> compareVersion('2.7','2.4.3')
-      False
-      >>> compareVersion('2.7','>2.4.3')
-      True
-      >>> compareVersion('2.7','>= 2.4.3')
-      True
-      >>> compareVersion('2.7','>= 2.7-rc3')
-      False
-      >>> compareVersion('2.7-rc4','>= 2.7-rc3')
-      True
-
+    Examples
+    --------
+    >>> compareVersion('2.7', '2.4.3')
+    False
+    >>> compareVersion('2.7', '>2.4.3')
+    True
+    >>> compareVersion('2.7', '>= 2.4.3')
+    True
+    >>> compareVersion('2.7', '>= 2.7-rc3')
+    False
+    >>> compareVersion('2.7-rc4', '>= 2.7-rc3')
+    True
+    >>> compareVersion('2.7', ('>= 2.4.3', '< 3.0'))
+    True
+    >>> compareVersion('3.5', [('>= 2.4.3', '< 3.0'), '3.5'])
+    True
     """
     if not has:
         return False
+    if not want:
+        return True
+    elif isinstance(want, tuple):
+        return all(compareVersion(has, i) for i in want)
+    elif isinstance(want, list):
+        return any(compareVersion(has, i) for i in want)
+
     m = _re_Required.match(want)
     if not m:
         return False
@@ -917,9 +895,7 @@ def compareVersion(has, want):
     comp = d['cmp']
     if comp is None:
         comp = '=='
-    has = SaneVersion(has)
-    want = SaneVersion(want)
-    return comparators[comp](has, want)
+    return comparators[comp](Version(has), Version(want))
 
 
 def checkItem(has, want):
@@ -934,15 +910,13 @@ def checkDict(has, want):
     return [(k, has[k], want[k], checkItem(has[k], want[k])) for k in want]
 
 
-# TODO: only detect the components in requirements
-# because detecting everything is slow
 def checkSoftware(req, report=False):
     """Check that we have the matching components
 
     Returns True or False.
     If report=True, also returns a string with a full report.
     """
-    soft = detectedSoftware()
+    soft = detectedSoftware(**req)
     comp = []
     for k in req:
         comp.extend(checkDict(soft[k], req[k]))
@@ -950,7 +924,7 @@ def checkSoftware(req, report=False):
     fmt = "%30s %15s %15s %10s\n"
     if report:
         from pyformex import utils
-        s = utils.underlineHeader(fmt % ("Item", "Found", "Required", "OK?"))
+        s = pf.utils.underlineHeader(fmt % ("Item", "Found", "Required", "OK?"))
         for item in comp:
             s += fmt % item
         s += f"RESULT={'OK' if result else 'FAIL'}"
@@ -962,10 +936,10 @@ def checkSoftware(req, report=False):
 def registerSoftware(req):
     """Register the current values of required software"""
     from pyformex import utils
-    soft = detectedSoftware()
+    soft = detectedSoftware(**req)
     reg = dict()
     for k in req:
-        reg[k] = utils.selectDict(soft[k], list(req[k].keys()))
+        reg[k] = pf.utils.selectDict(soft[k], list(req[k].keys()))
     return reg
 
 
@@ -1043,22 +1017,22 @@ if __name__ in ["__draw__", "__script__"]:
     Required = {
         'System': {
             'pyFormex_installtype': 'R',
-            'Python_version': '>= 3.8.0',
+            'Python_version': ('>= 3.9.0', '<3.12.0'),
         },
-        'Modules': {
+        'Module': {
             'pyformex': '>= 2.7',
             'matplotlib': '1.1.1',
             'numpy': '1.16',
         },
-        'Externals': {
+        'External': {
             'admesh': '>= 0.95',
         },
     }
     with pg.busyCursor():
         soft = detectedSoftware()
-        print((reportSoftware(header="Detected Software")))
+        print((reportSoftware(header="Detected Software", color=False)))
         print('\n ')
-        print((reportSoftware(Required, header="Required Software")))
+        print((reportSoftware(Required, header="Required Software", color=False)))
         print('\n ')
 
         print('CHECK')

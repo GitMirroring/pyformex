@@ -74,11 +74,11 @@ def checkHtmlReqs():
         'System': {
             'pyFormex_installtype': 'G',
         },
-        'Modules': {
+        'Module': {
             'docutils': '>= 0',
             'sphinx': '>= 1.4',
         },
-        'Externals': {
+        'External': {
             'sphinx-build': '>= 1.4',
         },
     }
@@ -186,20 +186,19 @@ def opengl():
     pg.showText(s, mono=True)
 
 
-def detected(detect):
+def detected(probe):
     """Display the detected software components."""
     header = "Detected Software"
-    print(f"{detect=}")
-    if detect != 'probed':
+    if not probe:
         header = "Already " + header
     pg.showText(
         pf.cmdtools.whereami() + '\n\n' +
-        pf.software.reportSoftware(detect, header=header),
+        pf.software.reportSoftware(probe=probe, header=header, color=False),
         mono=True)
 
 def about():
     """Display short information about pyFormex."""
-    version = pf.Version()
+    version = pf.version()
     pg.showInfo(f"""..
 
 {version}
@@ -371,8 +370,8 @@ menu_items = [
     ('ReleaseNotes', (_F, docdir / 'ReleaseNotes')),
     ('License', (_F, docdir / 'LICENSE')),
     ('Detected Software', [
-        ('Detected so far', detected, {'data': 'detected'}),
-        ('Probe all', detected, {'data': 'probe'}),
+        ('Detected so far', (detected, False)),
+        ('Probe all', (detected, True)),
     ]),
     ('OpenGL Format', opengl),
     ('Settings', [

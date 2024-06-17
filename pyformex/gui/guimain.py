@@ -1098,7 +1098,7 @@ def xwininfo(*, windowid=None, name=None):
     Notes
     -----
     The window id of the pyFormex main window can be obtained from
-    pf.GUI.winId(). The name of the window is pf.Version().
+    pf.GUI.winId(). The name of the window is pf.version().
     """
     if windowid is not None:
         args = f" -id {windowid}"
@@ -1162,7 +1162,7 @@ def findOldProcesses(max=16):
     Returns the next available main window name, and a list of
     running pyFormex GUI processes, if any.
     """
-    windowname = pf.Version()
+    windowname = pf.version()
     if pf.options.gl3:
         windowname += '--gl3'
     count = 0
@@ -1181,7 +1181,7 @@ def findOldProcesses(max=16):
             if pid:
                 running.append((windowid, name, pid))
                 count += 1
-                windowname = f"{pf.Version()} ({count})"
+                windowname = f"{pf.version()} ({count})"
             else:
                 break
         else:
@@ -1348,7 +1348,7 @@ def showSplash():
         splashimage = QPixmap(splash_path)
         splash = QtWidgets.QSplashScreen(splashimage)
         splash.setFont(QtGui.QFont("Helvetica", 20))
-        splash.showMessage(pf.Version(),
+        splash.showMessage(pf.version(),
                            QtCore.Qt.AlignHCenter | QtCore.Qt.AlignTop,
                            QtCore.Qt.red)
         splash.show()
@@ -1465,7 +1465,7 @@ You should seriously consider to bail out now!!!
     # setup the console
     pf.GUI.console.clear()
     pf.GUI.console.writecolor(
-        f"{pf.fullVersion()}   (C) Benedict Verhegghe\n"
+        f"{pf.fullversion()}   (C) Benedict Verhegghe\n"
         "pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, "
         "and you are welcome to redistribute it under the conditions of the "
         "GNU General Public License, version 3 or later. See Help->License "

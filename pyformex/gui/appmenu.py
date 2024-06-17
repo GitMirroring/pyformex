@@ -645,7 +645,7 @@ cat = %r
 #
 col = %r
 #
-""" % (pf.fullVersion(), all_apps, kat, cat, col)
+""" % (pf.fullversion(), all_apps, kat, cat, col)
             with fn.open('w') as fil:
                 fil.writelines(s)
             print("Created catalog %s" % fn)

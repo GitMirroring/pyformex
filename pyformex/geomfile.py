@@ -33,7 +33,7 @@ pyFormex Geometry File (PGF) format.
 import re
 import numpy as np
 import pyformex as pf
-from pyformex.software import SaneVersion as Version
+from pyformex.software import Version
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex import filewrite

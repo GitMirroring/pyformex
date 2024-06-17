@@ -34,7 +34,7 @@ import importlib.machinery
 
 import pyformex as pf
 
-__all__ = ['Version', 'fullVersion', 'banner',
+__all__ = ['version', 'fullversion', 'banner',
            'FatalError', 'RequirementsError', 'ImplementationError',
            'pyformexdir', '_installtype',
            ]
@@ -54,21 +54,21 @@ _license_ = (
     "GNU General Public License, version 3 or later. See Help->License "
     "or the file LICENSE for details.")
 
-def Version():
+def version():
     """Return a string with the pyFormex name and version"""
     return f"pyFormex {pf.__version__}"
 
 
-def fullVersion():
+def fullversion():
     """Return a string with the pyFormex name, version and revision"""
     if __revision__ == pf.__version__:
-        return Version()
+        return version()
     else:
-        return f"{Version()} ({__revision__}) DEVELOPMENT VERSION"
+        return f"{version()} ({__revision__}) DEVELOPMENT VERSION"
 
 def banner():
     """Return the program banner"""
-    return f"{pf.fullVersion()}  (C) Benedict Verhegghe\n" + _license_
+    return f"{pf.fullversion()}  (C) Benedict Verhegghe\n" + _license_
 
 
 messages = []
@@ -123,8 +123,8 @@ if sys.hexversion & 0xFFFF0000 > target_version:
     y = human_version(sys.hexversion)
     t = human_version(target_version)
     messages.append(f"""
-Your Python version is {y}, but {Version()} has only been tested
-with Python <= {t}. We expect {Version()} to run correctly with
+Your Python version is {y}, but {version()} has only been tested
+with Python <= {t}. We expect {version()} to run correctly with
 your Python version, but if you encounter problems, please
 contact the developers at http://pyformex.org.
 """)

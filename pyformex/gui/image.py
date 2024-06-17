@@ -149,7 +149,7 @@ def get_image_formats_gl2ps():
     if utils.Module.has('gl2ps'):
         import gl2ps
         # set some globals
-        _producer = f"{pf.Version()} ({pf.cfg['help/website']})"
+        _producer = f"{pf.version()} ({pf.cfg['help/website']})"
         _gl2ps_types = {
             'ps': gl2ps.GL2PS_PS,
             'eps': gl2ps.GL2PS_EPS,
@@ -462,7 +462,7 @@ if gl2ps or pf._sphinx:
         if not title:
             title = filename
         if not producer:
-            producer = pf.fullVersion()
+            producer = pf.fullversion()
         # if not viewport:
         #     viewport = GL.glGetIntegerv(GL.GL_VIEWPORT)
         bufsize = 0

@@ -182,7 +182,7 @@ def saveProject():
         if pf.PF.hits:
             print("Saving Project contents", pf.PF.contents())
             # Always put the current version in projects saved from file menu!
-            pf.PF.signature = pf.fullVersion()
+            pf.PF.signature = pf.fullversion()
             with pg.busyCursor():
                 pf.PF.save()
                 return True

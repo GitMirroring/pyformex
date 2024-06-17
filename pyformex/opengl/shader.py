@@ -36,7 +36,7 @@ and its data onto the graphics system.
 
 """
 import pyformex as pf
-from pyformex.software import SaneVersion
+from pyformex.software import Version
 from pyformex.gui import qtgl
 from . import gl
 GL = gl.GL
@@ -61,7 +61,7 @@ def defaultShaders():
     fragmentshader = str(dirname / "fragment_shader")
     if not pf.options.shader:
 
-        if SaneVersion(pf.cfg['opengl/version']) >= SaneVersion('3.3'):
+        if Version(pf.cfg['opengl/version']) >= Version('3.3'):
             pf.options.shader = '330'
 
         # Default shaders for some hardware
@@ -73,7 +73,7 @@ def defaultShaders():
         #     pf.options.shader = 'mesa'
 
         # For Radeon, select 330 if available
-        if 'Radeon' in renderer and SaneVersion(availversion) >= SaneVersion('3.3'):
+        if 'Radeon' in renderer and Version(availversion) >= Version('3.3'):
             pf.options.shader = '330'
 
 

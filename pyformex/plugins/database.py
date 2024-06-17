@@ -143,7 +143,7 @@ class Database(dict):
         contents = list(self.values())
         contents.insert(0, {
             'format': Database.format,
-            'creator': pf.fullVersion(),
+            'creator': pf.fullversion(),
             'key': self._key,
             'nrecs': len(contents),
         })

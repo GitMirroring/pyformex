@@ -13,7 +13,7 @@
 ##
 ##  This program is free software: you can redistribute it and/or modify
 ##  it under the terms of the GNU General Public License as published by
-##  the Free Software Foundation, either version 3 of the License, or
+##  the Free Softwae Foundation, either version 3 of the License, or
 ##  (at your option) any later version.
 ##
 ##  This program is distributed in the hope that it will be useful,
@@ -43,7 +43,7 @@ There is a similar :mod:`gui.guicore` module with the GUI functionality.
 Examples
 --------
 >>> import pyformex as pf
->>> print(pf.Version())
+>>> print(pf.version())
 pyFormex 4...
 >>> print(pf.Color('red'))
 (1.0, 0.0, 0.0)
@@ -96,7 +96,7 @@ from .polygons import Polygons
 from .project import Project
 from .pzffile import PzfFile
 from .olist import List
-from .software import Module, External, formatDict
+from .software import Version, Module, External, formatDict
 from .script import chdir, mkdir, breakpt, exit
 from .timing import Timing
 from .trisurface import TriSurface, mergedSurface, fillBorder

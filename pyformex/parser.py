@@ -539,7 +539,7 @@ def parseOptions(args):
         return
 
     if options.version:
-        print(pf.fullVersion())
+        print(pf.fullversion())
         return
 
     if options.description:

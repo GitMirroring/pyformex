@@ -47,7 +47,7 @@ def whereami():
     import sys
     from inspect import cleandoc as dedent
     return dedent(
-        f"""{pf.fullVersion()}
+        f"""{pf.fullversion()}
         pyFormex executable: {pf._executable}
         pyFormex installation ({pf._installtype}): {pf.pyformexdir}
         Python sys.path: {sys.path}
@@ -430,7 +430,7 @@ def processOptions(options):
         _main.override_config('bindings', 'gui/bindings')
         from pyformex import gui  # noqa: F401 (to get correct bindings)
         print("Detecting installed helper software")
-        print(software.reportSoftware())
+        print(software.reportSoftware(color=True))
         return 0
 
     if options.doctest is not None:
