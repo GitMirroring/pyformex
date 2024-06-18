@@ -40,7 +40,7 @@ def test_system():
     P = utils.system('../pyformex/pyformex --version')
     assert P.returncode==0
     assert P.stderr==''
-    assert P.stdout.strip()==pf.fullVersion()
+    assert P.stdout.strip()==pf.fullversion()
 
 def test_command(capsys):
     P = utils.command('../pyformex/pyformex --version')

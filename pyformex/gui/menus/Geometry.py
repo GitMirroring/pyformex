@@ -34,16 +34,14 @@ import numpy as np
 import pyformex as pf
 from ..project_manager import projectmanager as pmgr
 from ..annotations import Annotations
-print(f"GEOMETRY: {Annotations=}")
+# print(f"GEOMETRY: {Annotations=}")
 from pyformex.geometry import Geometry
 from pyformex import Formex, Mesh, TriSurface, Polygons
-# from pyformex.plugins import objects
 from pyformex.plugins import partition
 from pyformex.plugins import sectionize
 pg = pf.gui.guicore
 _I = pg._I
 _C = pg._C
-
 
 
 def shrinkRedraw():

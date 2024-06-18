@@ -31,53 +31,12 @@ import pyformex as pf
 from . import Draw2d
 from .. import menu
 from pyformex.plugins.nurbs import NurbsCurve
-from pyformex.gui.project_manager import DrawableObjects
+from ..annotations import annotation
 pg = pf.gui.guicore
 _I = pg._I
 
 
-# We subclass the DrawableObject to change its toggleAnnotation method
-class NurbsObjects(DrawableObjects):
-    def __init__(self):
-        DrawableObjects.__init__(self, clas=NurbsCurve)
-
-    def toggleAnnotation(self, i=0, onoff=None):
-        """Toggle mesh annotations on/off.
-
-        This functions is like DrawableObjects.toggleAnnotation but also
-        updates the geometry_menu when changes are made.
-        """
-        DrawableObjects.toggleAnnotation(self, i, onoff)
-        toggle_menu = pf.GUI.menu['geometry']['toggle annotations']
-        # This relies on the menu having the same items as the annotation list
-        action = toggle_menu.actions()[i]
-        action.setChecked(selection.hasAnnotation(i))
-
-
-selection = NurbsObjects()
-
-selection_PL = DrawableObjects(clas=pf.PolyLine)
-selection_BS = DrawableObjects(clas=pf.BezierSpline)
-
-ntoggles = len(selection.annotations)
-def toggleEdgeNumbers():
-    selection.toggleAnnotation(0+ntoggles)
-def toggleNodeNumbers():
-    print("SURFACE_MENU: %s" % selection)
-    selection.toggleAnnotation(1+ntoggles)
-def toggleNormals():
-    selection.toggleAnnotation(2+ntoggles)
-def toggleAvgNormals():
-    selection.toggleAnnotation(3+ntoggles)
-
-
-## selection.annotations.extend([[draw_edge_numbers,False],
-##                               [draw_node_numbers,False],
-##                               [draw_normals,False],
-##                               [draw_avg_normals,False],
-##                               ])
-
-class _options():
+class _options:
     color = 'blue'
     ctrl = True
     ctrl_numbers = False

@@ -562,11 +562,12 @@ menu_items = [
          [("Three points", createPlaneVisual3Points),
           ]),
     ]),
-    ('Planes', [
-        ("Select", planes.ask),
-        ("Draw Selection", planes.draw),
-        ("Forget Selection", planes.forget),
-    ]),
+    # TODO: this can be done in the ProjectManager
+    # ('Planes', [
+    #     ("Select", planes.ask),
+    #     ("Draw Selection", planes.draw),
+    #     ("Forget Selection", planes.forget),
+    # ]),
     ("---", None),
     ("Show an Image file on the canvas", showImage),
     ("Show an Image file as Formex", showImage3D),

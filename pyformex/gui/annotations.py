@@ -151,7 +151,7 @@ class _Annotations:
 
 
 Annotations = _Annotations()
-print(f"ANNOTATIONS: {Annotations=}")
+# print(f"ANNOTATIONS: {Annotations=}")
 
 
 def annotation(name):

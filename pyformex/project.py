@@ -749,7 +749,7 @@ class Project(TrackedDict):
         {'a': 0, 'b': 6, 'c': 2}
         """
         if self._saved:
-            self.update(self._values)
+            self.update(self._saved)
             self._saved = {}
         else:
             print("Nothing saved to roll back!")

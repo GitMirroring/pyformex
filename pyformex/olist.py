@@ -204,8 +204,11 @@ class List(list):
     --------
     >>> L = List(['one', 'two'])
     >>> L.upper()
+    ['ONE', 'TWO']
+    >>> LL = List(L, keepclass=True)
+    >>> LL.upper()
     List(['ONE', 'TWO'])
-    >>> L.startswith('o')
+    >>> LL.startswith('o')
     List([True, False])
     >>> L + ['three']
     List(['one', 'two', 'three'])
@@ -221,8 +224,8 @@ class List(list):
     Use hasattr only on the List class or on the items contained in the
     List.
     """
-    def __init__(self, *args, keep=False):
-        self._keep_ = keep
+    def __init__(self, *args, keepclass=False):
+        self._keep_ = keepclass
         super().__init__(*args)
 
     def __repr__(self):

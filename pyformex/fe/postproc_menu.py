@@ -34,7 +34,6 @@ from ..gui import menu, QtGui, QtCore, QtWidgets, widgets
 from ..gui.guicore import _I, _T
 from .postproc import frameScale, norm2
 from .fe_post import FeResult
-from ..plugins.objects import Objects
 pg = pf.gui.guicore
 
 
@@ -548,7 +547,6 @@ result_types = {
 }
 
 
-selection = Objects(clas=FeResult)
 dialog = None
 DB = None
 
@@ -575,9 +573,10 @@ def selectDB(db=None):
     Returns the database or None.
     """
     if not isinstance(db, FeResult):
-        db = selection.ask1()
+        pm = pf.pmgr()
+        db = pm.ask_sel(clas=FeResult, single=True)
         if db:
-            print("Selected results database: %s" % selection.names[0])
+            print("Selected results database: %s" % pm.selection[0])
     if db:
         setDB(db)
         pg.clear()
@@ -627,7 +626,7 @@ def importCalculix(fn=None):
         DB.printSteps()
         name = 'FeResult-%s' % meshfile[:-4]
         pf.PF.update({name: DB})
-        selection.set([name])
+        pf.pmgr().selection = name
         selectDB(DB)
 
 
@@ -670,7 +669,7 @@ def importFlavia(fn=None):
         print(db.R)
         print(db.datasize)
 
-        selection.set([name])
+        pf.pmgr().selection = name
         selectDB(db)
 
 
@@ -701,7 +700,7 @@ def importDB(fn=None):
             return
 
         ### ok: select the DB
-        selection.set([name])
+        pf.pmgr().selection = name
         selectDB(db)
 
 
