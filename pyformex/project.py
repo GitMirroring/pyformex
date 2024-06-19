@@ -296,6 +296,7 @@ class Project(TrackedDict):
         'Formex': lambda k, v: isinstance(v, pf.Formex),
         'Mesh': lambda k, v: isinstance(v, pf.Mesh),
         'TriSurface': lambda k, v: isinstance(v, pf.TriSurface),
+        'Polygons': lambda k, v: isinstance(v, pf.Polygons),
         'PolyLine': lambda k, v: isinstance(v, pf.PolyLine),
         'Curve': lambda k, v: isinstance(v, pf.BezierSpline),
         'NurbsCurve': lambda k, v: isinstance(v, pf.NurbsCurve),

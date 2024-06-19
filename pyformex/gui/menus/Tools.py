@@ -34,9 +34,7 @@ import numpy as np
 
 import pyformex as pf
 from pyformex import utils
-from pyformex.gui import menu
 from pyformex.gui import toolbar
-# from pyformex.plugins import objects
 from pyformex.plugins import tools
 from pyformex.plugins.tools import Plane
 pg = pf.gui.guicore
@@ -46,7 +44,6 @@ Dialog = pg.Dialog
 
 ##################### Create Points and Labels ###################
 
-#if pf.options.doctest is None:
 LABELS = tools.Labels()
 
 def labelPoints(edit=False):

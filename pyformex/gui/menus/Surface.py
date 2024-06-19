@@ -36,6 +36,7 @@ from pyformex.trisurface import TriSurface
 import pyformex.gui.guicore as pg
 from pyformex.plugins import plot2d
 from pyformex.plugins.tools import Plane
+from .Geometry import clipSelection, clipAtPlane
 _I = pg._I
 _G = pg._G
 _C = pg._C
@@ -46,29 +47,26 @@ _C = pg._C
 
 def fixNormals(method):
     """Fix the normals of the selected surfaces."""
-    SL = pf.PF._geometry.check()
+    pm = pf.pmgr()
+    SL = pm.get_sel(clas=TriSurface)
     if SL:
-        SL = [S.fixNormals(method=method) for S in SL]
-        pf.PF.update2(pf.PF._geometry.names, SL)
-        pf.PF._geometry.draw()
+        pm.set_sel(SL.fixNormals(method=method))
 
 
 def reverseNormals():
     """Reverse the normals of the selected surfaces."""
-    SL = pf.PF._geometry.check()
+    pm = pf.pmgr()
+    SL = pm.get_sel(clas=TriSurface)
     if SL:
-        SL = [S.reverse() for S in SL]
-        pf.PF.update2(pf.PF._geometry.names, SL)
-        pf.PF._geometry.draw()
+        pm.set_sel(SL.reverse())
 
 
 def removeNonManifold():
     """Remove the nonmanifold edges."""
-    SL = pf.PF._geometry.check()
+    pm = pf.pmgr()
+    SL = pm.get_sel(clas=TriSurface)
     if SL:
-        SL = [S.removeNonManifold() for S in SL]
-        pf.PF.update2(pf.PF._geometry.names, SL)
-        pf.PF._geometry.draw()
+        pm.set_sel(SL.removeNonManifold())
 
 
 def createPointsOnSurface():
@@ -76,7 +74,8 @@ def createPointsOnSurface():
 
     """
     from . import tools_menu
-    S = pf.PF._geometry.check(single=True)
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
     if S:
         P = tools_menu.createPoints2D(surface=S)
         if P is not None:
@@ -95,7 +94,8 @@ def createPointsOnSurface():
 # Operations with surface type, border, ...
 #
 def showBorder():
-    S = pf.PF._geometry.check(single=True)
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
     if S:
         border = S.borderMeshes()
         if border:
@@ -122,6 +122,7 @@ def fillBorders():
     except KeyError:
         return
     print("Got Border")
+    pm = pf.pmgr()
     pg.clear()
     pg.draw(B)
     if B:
@@ -140,34 +141,26 @@ def fillBorders():
                 fills[f'fill-{i}'] = pf.fillBorder(
                     b, method=res['Filling method']).setProp(props[i])
             if res['merge']:
-                name = pf.PF._geometry.names[0]
-                S = pf.PF[name]
+                # name = pm.selection[0]
                 for f in fills:
                     S += fills[f]
-                pf.PF.update({name: S})
-                pf.PF._geometry.draw()
+                # pf.PF.update({name: S})
+                pm.draw_sel()
             else:
                 pf.PF.update(fills)
                 pg.draw(fills)
 
 
 def deleteTriangles():
-    S = pf.PF._geometry.check(single=True)
+    """Interactively delete triangles from a TriSurface"""
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
     if S:
         picked = pg.pick('element')
-        # print picked
         if picked:
             picked = picked[0]
-            # print picked
             if len(picked) > 0:
-                # print S.nelems()
-                S = S.cclip(picked)
-                # print "DELETE",type(S)
-                name = pf.PF._geometry.names[0]
-                # print name
-                # print S.nelems()
-                pf.PF.update({name: S})
-                pf.PF._geometry.draw()
+                pm.set_sel([S.cclip(picked)])
 
 
 # Selectable values for display/histogram
@@ -218,7 +211,8 @@ def showStatistics(key=None, domain=True, dist=False, cumdist=False, clip=None,
     key is one of the keys of SelectableStatsValues
     mode is one of ['On Domain','Histogram','Cumulative Histogram']
     """
-    S = pf.PF._geometry.check(single=True)
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
     if S:
         func, onEdges = SelectableStatsValues[key]
         kargs = {}
@@ -369,7 +363,8 @@ def showSurfaceValue(S, txt, val, onEdges):
 
 
 def partitionByAngle():
-    S = pf.PF._geometry.check(single=True)
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
     if S:
         res = pg.askItems([
             _I('angle', 60.),
@@ -377,21 +372,22 @@ def partitionByAngle():
             _I('sort by', choices=['number', 'area', 'none']),
         ])
         if res:
-            pf.PF._geometry.remember()
+            pm.proj.remember(pm.selection)
             with pf.Timing() as t:
                 p = S.partitionByAngle(angle=res['angle'], sort=res['sort by'])
-                S = S.setProp(p + res['firstprop'])
+                S.setProp(p + res['firstprop'])
             nprops = len(S.propSet())
             print(f"Partitioned in {nprops} parts ({t.mem:.6f} sec.)")
             for p in S.propSet():
                 print(" p: %s; n: %s" % (p, (S.prop == p).sum()))
-            pf.PF._geometry.draw()
+            pm.draw_sel()
 
 
 def showFeatureEdges():
-    S = pf.PF._geometry.check(single=True)
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
     if S:
-        pf.PF._geometry.draw()
+        pm.draw_sel()
         res = pg.askItems([
             _I('angle', 60.),
             _I('minangle', -60.),
@@ -409,177 +405,87 @@ def showFeatureEdges():
 # Transformation of the vertex coordinates (based on Coords)
 
 
-def clipSelection():
-    """Clip the selection.
-
-    The coords list is not changed.
-    """
-    FL = pf.PF._geometry.check()
-    if FL:
-        res = pg.askItems(caption='Clipping Parameters', items=[
-            _I('axis', 0),
-            _I('begin', 0.0),
-            _I('end', 1.0),
-            _I('nodes', 'all', choices=['all', 'any', 'none']),
-        ])
-        if res:
-            bb = pf.bbox(FL)
-            axis = res['axis']
-            xmi = bb[0][axis]
-            xma = bb[1][axis]
-            dx = xma-xmi
-            xc1 = xmi + float(res['begin']) * dx
-            xc2 = xmi + float(res['end']) * dx
-            pf.PF._geometry.changeValues([
-                F.clip(F.test(nodes=res['nodes'], dir=axis, min=xc1, max=xc2))
-                for F in FL])
-            pf.PF._geometry.drawChanges()
-
-
-def clipAtPlane():
-    """Clip the selection with a plane."""
-    FL = pf.PF._geometry.check()
-    if not FL:
-        return
-
-    dsize = pf.bbox(FL).dsize()
-    esize = 10 ** (pf.at.niceLogSize(dsize)-5)
-    res = pg.askItems(caption='Define the clipping plane', items=[
-        _I('Point', [0.0, 0.0, 0.0], itemtype='point'),
-        _I('Normal', [1.0, 0.0, 0.0], itemtype='point'),
-        _I('Keep side', itemtype='radio', choices=['positive', 'negative']),
-        _I('Nodes', itemtype='radio', choices=['all', 'any', 'none']),
-        _I('Tolerance', esize),
-        _I('Property', 1),
-    ])
-    if res:
-        P = res['Point']
-        N = res['Normal']
-        side = res['Keep side']
-        nodes = res['Nodes']
-        atol = res['Tolerance']
-        prop = res['Property']
-        pf.PF._geometry.remember()
-        if side == 'positive':
-            func = TriSurface.clip
-        else:
-            func = TriSurface.cclip
-        FL = [func(F, F.test(nodes=nodes, dir=N, min=P, atol=atol)) for F in FL]
-        FL = [F.setProp(prop) for F in FL]
-        pf.PF.update(dict([('%s/clip' % n, F) for n, F in zip(pf.PM.selection, FL)]))
-        pf.PF._geometry.set(['%s/clip' % n for n in pf.PM.selection])
-        pf.PF._geometry.draw()
-
-
 def cutWithPlane():
     """Cut the selection with a plane."""
-    FL = pf.PF._geometry.check()
+    pm = pf.pmgr()
+    FL = pm.get_sel(clas=TriSurface)
     if not FL:
         return
 
     dsize = pf.bbox(FL).dsize()
     esize = 10 ** (pf.at.niceLogSize(dsize)-5)
     res = pg.askItems(caption='Define the cutting plane', items=[
-        _I('Point', [0.0, 0.0, 0.0], itemtype='point'),
-        _I('Normal', [1.0, 0.0, 0.0], itemtype='point'),
-        _I('New props', [1, 2, 2, 3, 4, 5, 6]),
-        _I('Side', 'positive', itemtype='radio',
+        _I('p', [0.0, 0.0, 0.0], itemtype='point', text='Point'),
+        _I('n', [1.0, 0.0, 0.0], itemtype='point', text='Normal'),
+        _I('newprops', [1, 2, 2, 3, 4, 5, 6], text='New props'),
+        _I('side', 'positive', itemtype='radio', text='Side',
            choices=['positive', 'negative', 'both']),
-        _I('Tolerance', esize),
+        _I('atol', esize, text='Tolerance'),
     ])
     if res:
-        P = res['Point']
-        N = res['Normal']
-        p = res['New props']
-        side = res['Side']
-        atol = res['Tolerance']
-        pf.PF._geometry.remember()
-        if side == 'both':
-            G = [F.toFormex().cutWithPlane(
-                P, N, side=side, atol=atol, newprops=p) for F in FL]
-            G_pos = []
-            G_neg = []
-            for F in G:
-                G_pos.append(TriSurface(F[0]))
-                G_neg.append(TriSurface(F[1]))
-            pf.PF.update(dict([(n+'/pos', g)
-                               for n, g in zip(pf.PM.selection, G_pos)]))
-            pf.PF.update(dict([(n+'/neg' % n, g)
-                               for n, g in zip(pf.PM.selection, G_neg)]))
-            pf.PF._geometry.set([n+'/pos' for n in pf.PM.selection] +
-                                [n+'/neg' % n for n in pf.PM.selection])
-            pf.PF._geometry.draw()
+        parts = FL.cutWithPlane(**res)
+        if res['side'] == 'both':
+            parts_pos, parts_neg = zip(*parts)
+            names_pos = [name + '/pos' for name in pm.selection]
+            names_neg = [name + '/neg' for name in pm.selection]
+            pf.PF.update2(names_pos, parts_pos)
+            pf.PF.update2(names_neg, parts_neg)
+            pm.set_sel(names_pos + names_neg)
         else:
-            pf.PF._geometry.changeValues([F.cutWithPlane(
-                P, N, newprops=p, side=side, atol=atol) for F in FL])
-            pf.PF._geometry.drawChanges()
+            pm.replace_sel(parts)
+
 
 
 def cutSelectionByPlanes():
     """Cut the selection with one or more planes, which are already created."""
-    S = pf.PF._geometry.check(single=True)
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
     if not S:
         return
 
-    planes = pf.PF.contents(clas=Plane)
-    if len(planes) == 0:
-        pf.warning("You have to define some planes first.")
+    name = pm.selection[0]
+    planes = pm.get_sel(clas=Plane)
+    if not planes:
         return
 
-    res1 = pg.selectItems(
-        planes, caption=f"Known objects of type {pf.PF._geometry.object_type}",
-        sort=True)
-    if res1:
-        res2 = pg.askItems(caption='Cutting parameters', items=[
-            _I('Tolerance', 0.),
-            _I('Color by', 'side', itemtype='radio',
-               choices=['side', 'element type']),
-            _I('Side', 'both', itemtype='radio',
-               choices=['positive', 'negative', 'both']),
-        ])
-        if res2:
-            planes = [pf.PF[r] for r in res1]
-            p = [plane.P for plane in planes]
-            n = [plane.n for plane in planes]
-            atol = res2['Tolerance']
-            color = res2['Color by']
-            side = res2['Side']
-            if color == 'element type':
-                newprops = [1, 2, 2, 3, 4, 5, 6]
-            else:
-                newprops = None
-            fcuts = S.toFormex().cutWithPlane(
-                p, n, newprops=newprops, side=side, atol=atol)
-            if side == 'both':
-                Spos, Sneg = fcuts
-            elif side == 'positive':
-                Spos = fcuts
-                Sneg = pf.Formex()
-            elif side == 'negative':
-                Sneg = fcuts
-                Spos = pf.Formex()
-            if Spos.nelems() != 0:
-                Spos = TriSurface(Spos)
-                if color == 'side':
-                    Spos.setProp(2)
-            else:
-                Spos = None
-            if Sneg.nelems() != 0:
-                Sneg = pf.TriSurface(Sneg)
-                if color == 'side':
-                    Sneg.setProp(3)
-            else:
-                Sneg = None
-            name = pf.PF._geometry.names[0]
-            pf.PF.update({name+"/pos": Spos})
-            pf.PF.update({name+"/neg": Sneg})
-            pf.PF._geometry.set([name+"/pos", name+"/neg"]+res1)
-            pf.PF._geometry.draw()
+    res = pg.askItems(caption='Cutting parameters', items=[
+        _I('Tolerance', 0.),
+        _I('Color by', 'side', itemtype='radio',
+           choices=['side', 'element type']),
+        _I('Side', 'both', itemtype='radio',
+           choices=['positive', 'negative', 'both']),
+    ])
+    if not res:
+        return
+
+    p = [plane.P for plane in planes]
+    n = [plane.n for plane in planes]
+    atol = res['Tolerance']
+    color = res['Color by']
+    side = res['Side']
+    if color == 'element type':
+        newprops = [1, 2, 2, 3, 4, 5, 6]
+    else:
+        newprops = None
+    fcuts = S.cutWithPlane(p, n, newprops=newprops, side=side, atol=atol)
+    if side == 'both':
+        Spos, Sneg = fcuts
+    elif side == 'positive':
+        Spos = fcuts
+        Sneg = pf.TriSurface()
+    elif side == 'negative':
+        Sneg = fcuts
+        Spos = pf.TriSurface()
+    if color == 'side':
+        Spos.setProp(2)
+        Sneg.setProp(3)
+    pm.set_sel([Spos, Sneg], [name+"/pos", name+"/neg"])
 
 
 def intersectWithPlane():
     """Intersect the selection with a plane."""
-    FL = pf.PF._geometry.check()
+    pm = pf.pmgr()
+    FL = pm.get_sel(clas=TriSurface)
     if not FL:
         return
     res = pg.askItems(caption='Define the cutting plane', items=[
@@ -592,6 +498,7 @@ def intersectWithPlane():
         P = res['Point']
         N = res['Normal']
         M = [S.intersectionWithPlane(P, N) for S in FL]
+        # TODO: fix from here
         pg.draw(M, color='red')
         pf.PF.update(dict([('%s/%s' % (n, suffix), m)
                            for (n, m) in zip(pf.PM.selection, M)]))
@@ -599,7 +506,8 @@ def intersectWithPlane():
 
 def slicer():
     """Slice the surface to a sequence of cross sections."""
-    S = pf.PF._geometry.check(single=True)
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
     if not S:
         return
     res = pg.askItems(caption='Define the slicing planes', items=[
@@ -612,16 +520,15 @@ def slicer():
         with pg.busyCursor(), pf.Timing("Sliced", auto=True):
             slices = S.slice(dir=axis, nplanes=nslices)
         print([s.nelems() for s in slices])
-        pg.draw([s for s in slices if s.nelems() > 0], color='red',
-                bbox='last', view=None)
-        pf.PF.update({'%s/slices' % pf.PM.selection[0]: slices})
+        pm.set_sel(slices, suffix='/slices')
 
 
 def spliner():
     """Slice the surface to a sequence of cross sections."""
     from pyformex import olist
     from pyformex.curve import BezierSpline
-    S = pf.PF._geometry.check(single=True)
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
     if not S:
         return
     res = pg.askItems(caption='Define the slicing planes', items=[
@@ -630,6 +537,7 @@ def spliner():
         # _I('remove_invalid', False),
     ])
     if res:
+        # TODO: this needs checking and cleanup
         axis = res['Direction']
         nslices = res['# slices']
         # remove_cruft = res['remove_invalid']
@@ -650,30 +558,29 @@ def spliner():
 
 
 def refine():
-    S = pf.PF._geometry.check(single=True)
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
     if S:
         res = pg.askItems(caption='Refine parameters', items=[
             _I('max_edges', -1),
             _I('min_cost', -1.0),
         ])
         if res:
-            pf.PF._geometry.remember()
             if res['max_edges'] <= 0:
                 res['max_edges'] = None
             if res['min_cost'] <= 0:
                 res['min_cost'] = None
-            S = S.refine(**res)
-            pf.PF._geometry.changeValues([S])
-            pf.PF._geometry.drawChanges()
+            pm.replace_sel([S.refine(**res)])
 
 
 def create_volume():
     """Generate a volume tetraeder mesh inside a surface."""
-    S = pf.PF._geometry.check(single=True)
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
     if S:
         M = S.tetgen(quality=True)
-        pf.PF.update({'tetmesh': M})
-        pf.PF._geometry.set([])
+        # TODO: set filter of pm to 'Mesh'
+        pm.set_sel([M], ['tetmesh'])
         print("Created and selected tetraeder mesh 'tetmesh'")
 
 ###################################################################
@@ -761,7 +668,8 @@ def create_volume():
 
 
 def check():
-    S = pf.PF._geometry.check(single=True)
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
     if S:
         sta, out = S.check()
         print((sta, out))
@@ -772,13 +680,15 @@ def check():
 
 
 def split():
-    S = pf.PF._geometry.check(single=True)
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
     if S:
         print(S.split(base=pf.PM.selection[0], verbose=True))
 
 
 def coarsen():
-    S = pf.PF._geometry.check(single=True)
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
     if S:
         res = pg.askItems(caption='Coarsen surface', items=[
             _I('min_edges', -1),
@@ -794,14 +704,11 @@ def coarsen():
             _I('verbose', False),
         ])
         if res:
-            pf.PF._geometry.remember()
             if res['min_edges'] <= 0:
                 res['min_edges'] = None
             if res['max_cost'] <= 0:
                 res['max_cost'] = None
-            S = S.coarsen(**res)
-            pf.PF._geometry.changeValues([S])
-            pf.PF._geometry.drawChanges()
+            pm.replace_sel([S.coarsen(**res)])
 
 
 def boolean():
@@ -872,20 +779,14 @@ def remesh():
     Shows a Dialog to set the parameters for the remeshing.
     Then creates and shows the new mesh.
     """
-    if not pf.PF._geometry.check(single=True):
-        pf.PF._geometry.ask(single=True)
-
-    if not pf.PF._geometry.names:
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface, single=True)
+    if not S:
         return
-
-    name = pf.PF._geometry.names[0]
-    S = pf.PF[name]
 
     # ask parameters
     _name = 'Remesh parameters'
-    nseq = pf.NameSequence(name)
-    next(nseq)
-    newname = next(nseq)
+    name = pm.selection[0]
     methods = ['acvd']
     for m in ['instant-meshes']:
         if pf.External.has(m):
@@ -901,7 +802,7 @@ def remesh():
     crease = 90
     intrinsic = False
     res = pg.askItems(caption=_name, store=_name+'_data', items=[
-        _I('name', newname),
+        _I('name', next(pf.NameSequence(name))),
         _I('method', method, choices=methods),
         _G('a', text='Parameters for acvd', items=[
             _I('npoints', vertices),
@@ -974,11 +875,9 @@ def remesh():
         if mesh:
             if pf.verbosity(2):
                 print(f"Converted {name} to {mesh.elName()} Mesh"
-                      f"named {qname} in {t.mem:.6f} sec.")
+                      f" named {qname} in {t.mem:.6f} sec.")
                 print(mesh)
-            pf.PF.update({qname: mesh})
-            pf.PF._geometry.set([qname])
-            pf.PF._geometry.draw()
+            pm.set_sel([mesh], [qname])
         else:
             if pf.verbosity(2):
                 print("Conversion failed")
@@ -991,26 +890,10 @@ def tri2quad_auto(suffix='_quad4'):
     If a suffix '' is given, the input names are used and the input objects
     will be cleared from memory.
     """
-    if not pf.PF._geometry.check():
-        pf.PF._geometry.ask()
-
-    if not pf.PF._geometry.names:
-        return
-
-    names = pf.PF._geometry.names
-    objects = [pf.PF[n] for n in names]
-    if suffix:
-        names = [n + suffix for n in names]
-
-    print(f"Converting {names} to quad4")
-    meshes = [o.remesh() for o in objects]
-    meshes = dict([(n, o) for n, o in zip(names, meshes) if o is not None])
-    names = list(meshes.keys())
-    print(f"Converted {names} to quad4")
-    pf.PF.update(meshes)
-
-    pf.PF._geometry.set(names)
-    pf.PF._geometry.draw()
+    pm = pf.pmgr()
+    FL = pm.get_sel(clas=TriSurface)
+    if FL:
+        self.set_sel(Fl.remesh(), suffix=suffix, fname='Mesh')
 
 
 ########## The menu ##########

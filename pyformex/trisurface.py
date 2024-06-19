@@ -1912,7 +1912,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         return self.partitionByCurve(feat, sort)
 
 
-    # This may replace CutWithPlane after it has been proved stable
+    # This may replace cutWithPlane after it has been proved stable
     # and has been expanded to multiple planes
     def cutWithPlane1(self, p, n, side='',    # noqa: C901
                       return_intersection=False, atol=0.):
@@ -3637,7 +3637,6 @@ def remesh_instant(S, *, infile=None, outfile=None, nplex=None, **kargs):
     with the original TriSurface and remeshed surface remain available.
     """
     pf.External.require('instant-meshes')
-    from pyformex.core import readGeometry
     if infile:
         infile = Path(infile)
     else:
@@ -3665,7 +3664,7 @@ def remesh_instant(S, *, infile=None, outfile=None, nplex=None, **kargs):
     print(kargs)
     outfile = instant_meshes(infile=infile, outfile=outfile, **kargs)
     if outfile:
-        res = readGeometry(outfile)
+        res = pf.readGeometry(outfile)
         if res:
             k = list(res)[0]
             M = res[k]

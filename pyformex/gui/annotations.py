@@ -44,7 +44,7 @@ class _Annotations:
         self._drawn = {}  # Drawn annotations (Drawables/Actors)
         # self._actors = []  # Drawn objects (Actors)
 
-    def register(**kargs):
+    def register(self, **kargs):
         """Register annotation function.
 
         An annotation function is a function that takes the name of an
@@ -143,7 +143,7 @@ class _Annotations:
             if ontop in (True, False, ''):
                 if not isinstance(annot, list):
                     annot = [annot]
-                for a in f:
+                for a in annot:
                     if ontop == '':
                         ontop = not a.ontop
                     print(a, ontop)
@@ -185,15 +185,15 @@ def draw_node_numbers(n):
 def draw_edge_numbers(n):
     """Draw the edge numbers of an object."""
     O = pf.PF[n]
-    if isinstance(O, Mesh):
-        E = Formex(O.coords[O.edges])
+    if isinstance(O, pf.Mesh):
+        E = pf.Formex(O.coords[O.edges])
         return pf.drawNumbers(E, color='blue')
 
 @annotation('Free edges')
 def draw_free_edges(n):
     """Draw the feature edges of an object."""
     O = pf.PF[n]
-    if isinstance(O, Mesh):
+    if isinstance(O, pf.Mesh):
         return pf.drawFreeEdges(O, color='red')
 
 @annotation('Bounding box')

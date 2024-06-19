@@ -29,7 +29,7 @@
 Menu for handling Project contents and Project files.
 """
 import pyformex as pf
-from pyformex.project import Project, SORTKEY
+from pyformex.project import SORTKEY
 from . import guiscript as pg
 from .widgets import QtCore, _I, _C, _H
 from .annotations import Annotations
@@ -224,14 +224,14 @@ def closeProject(save=None, clear=None):
 
 def fmt_bbox(bb):
     import numpy as np
-    return 'BBox(' + np.array2string(bb, separator=', ').replace('\n','') + ')'
+    return 'BBox(' + np.array2string(bb, separator=', ').replace('\n', '') + ')'
 
 
 def objectInfo(obj, info):
     """Return some info about an object"""
     if info == 'Bbox':
         s = f"({obj.__class__.__name__}): {fmt_bbox(pf.bbox(obj))}"
-    elif info == 'SurfaceType' and hasattr(obj,'surfaceType'):
+    elif info == 'SurfaceType' and hasattr(obj, 'surfaceType'):
         manifold, orientable, closed, mincon, maxcon = obj.surfaceType()
         if not manifold:
             s = "is not a manifold"
@@ -276,7 +276,7 @@ class ProjectManager(pg.Dialog):
             'List All': self.list_all,
             'List Matches': self.list_matches,
             'Refresh': self.refresh,
-         }
+        }
         self.sel_actions = {
             'List': self.list_sel,
             'Draw': self.draw_sel,
@@ -290,7 +290,7 @@ class ProjectManager(pg.Dialog):
             'Bbox': (self.print_info, 'Bbox'),
             'SurfaceType': (self.print_info, 'SurfaceType'),
             'SurfaceStats': (self.print_info, 'SurfaceStats'),
-       }
+        }
         # NOTE: filter has to come after objects because it sets it
         human, ignore, name, typ = self.proj.sortkey.split()
         typename = self.proj.sortkey & SORTKEY.TYPENAME
@@ -309,13 +309,13 @@ class ProjectManager(pg.Dialog):
                 _I('action', choices=list(self.sel_actions.keys()),
                    itemtype='push', text='',
                    func=self.on_sel_action, count=3, checkable=False),
-                ]),
+            ]),
             _C('', [
                 _I('_objects', itemtype='label',
                    text='Filtered contents / Selection:'),
                 _I('objects', itemtype='select', text='',
                    choices=self.proj.contents(fname), empty_ok=True, maxh=-2),
-                ], stretch=False),
+            ], stretch=False),
             _H('', [
                 _I('filter', fname, text='Filter',
                    choices=self.proj.available_filters(),
@@ -344,7 +344,7 @@ class ProjectManager(pg.Dialog):
         ]
         enablers = [
             # ('clas', '**custom**', 'customclas')
-            ]
+        ]
         self._no_callback = False
         super().__init__(caption='Project Manager', items=items,
                          enablers=enablers, actions=[], message='Project:')
@@ -380,8 +380,6 @@ class ProjectManager(pg.Dialog):
             clas = None
         except KeyError:
             clas = None
-        key = item.key if item else 'None'
-        # print(f"REFRESH_CHOICES {fname=}, {clas=}, {like=}, {key=}")
         try:
             sort = self._sortmethods[self['sort'].value()]
             human = self['human'].value()
@@ -441,11 +439,8 @@ class ProjectManager(pg.Dialog):
     @selection.setter
     def selection(self, names):
         """Set the selected objects"""
-        # print(f"SET SELECTION TO {names=}")
-        # print(f"{self['objects']._choices_=}")
         displ_names = [n for n in self['objects']._choices_
                        if self.proj.strip_type(n) in names]
-        # print(f"{displ_names=}")
         self['objects'].setSelected(displ_names, excl=True)
 
     @property
@@ -457,7 +452,7 @@ class ProjectManager(pg.Dialog):
         """Returns selected items"""
         return zip(self.selection, self.sel_values)
 
-    #TODO: can this be implemented by setting a persistent filter in Project
+    # TODO: can this be implemented by setting a persistent filter in Project
     def sel_dict(self):
         """Return a dict with the selected objects"""
         return dict(self.sel_items())
@@ -499,12 +494,12 @@ class ProjectManager(pg.Dialog):
             print("** Overall:", fmt_bbox(bb))
 
     def draw_sel(self, clear=True, **kargs):
-        print("DRAWING WITH ", kargs)
-        print(pf.canvas.camera.angles)
+        # print("DRAWING WITH ", kargs)
+        # print(pf.canvas.camera.angles)
         pf.draw(self.selection, clear=clear, **kargs)
         if Annotations._active:
-            print("Drawing Annotations")
-            print(pf.canvas.camera.angles)
+            # print("Drawing Annotations")
+            # print(pf.canvas.camera.angles)
             Annotations.draw(self.selection, clear=False, **kargs)
             print(pf.canvas.camera.angles)
 
@@ -552,7 +547,7 @@ class ProjectManager(pg.Dialog):
             obj = self.proj[name]
             if hasattr(obj, 'edit'):
                 # Call specialized editor
-                F.edit(name)
+                obj.edit(name)
             elif isinstance(obj, (str, int, float)):
                 # Use general editor
                 res = pg.askItems([(name, obj)])
@@ -600,6 +595,15 @@ class ProjectManager(pg.Dialog):
             self.close()
         return self.results
 
+    def set_filter(self, fname=None, *, clas=None, like=None, func=None):
+        """Set the Project filter and update Project Manager accordingly"""
+        self.proj.set_filter(fname=fname, clas=clas, like=like, func=func)
+        self._no_callback = True
+        self['filter'].setChoices(pf.PF.available_filters())
+        self._no_callback = False
+        self['filter'].setValue(self.proj._curfilter)
+
+
     def ask_sel(self, fname=None, *, clas=None, like=None, func=None,
                 single=False):
         """Ask the user to make a selection
@@ -622,13 +626,9 @@ class ProjectManager(pg.Dialog):
             or nothing was selected.
         """
         if fname or clas or like or func:
-            self.proj.set_filter(fname=fname, clas=clas, like=like, func=func)
-            self._no_callback = True
-            self['filter'].setChoices(pf.PF.available_filters())
-            self._no_callback = False
-            self['filter'].setValue(self.proj._curfilter)
+            self.set_filter(fname=fname, clas=clas, like=like, func=func)
         self['objects'].setSingleMode(single)
-        sel = self.wait_sel()
+        self.wait_sel()
         self.hide()
         ret = self.selection if self.returncode == pg.Dialog.ACCEPTED else None
         self['objects'].setSingleMode(False)
@@ -661,17 +661,18 @@ class ProjectManager(pg.Dialog):
             provided requirements.
         """
         names = self.selection
-        if allowed:
-            anames = [n for n in names if isinstance(pf.PF[n], allowed)]
+        # TODO: test ALL filters !!
+        if clas:
+            anames = [n for n in names if isinstance(pf.PF[n], clas)]
             if len(anames) < len(names):
                 self.selection = names = anames
         if len(names) == 0:
             if warn:
-                pf.warning(f"No objects were selected")
+                pf.warning("No objects were selected")
             ok = False
         elif single and len(names) > 1:
             if warn:
-                pf.warning(f"You should select exactly one object")
+                pf.warning("You should select exactly one object")
             ok = False
         else:
             ok = True
@@ -686,33 +687,99 @@ class ProjectManager(pg.Dialog):
         """Check the current selection and return the selected objects
 
         Parameters are like for check_sel.
+
+        Returns
+        -------
+        list | object
+            If ``single=True`` was specified, a single object from the current
+            Project. Else, a list of such objects. The returned list is
+            actually a :class:`~pyformex.olist.List` instance, so it can
+            directly accept transformations. If nothing was selected, an
+            empty list is returned.
         """
         if self.check_sel(**kargs):
-            if single:
+            if kargs.get('single', False):
                 return self.sel_values[0]
             else:
-                return self.sel_values
+                return pf.List(self.sel_values)
         else:
             return []
 
-    def replace_sel(self, newvalues, draw=False):
-        """Replace the current values of selection by new ones.
+    def set_sel(self, values, names=None, suffix=None, fname=None):
+        """Set a new selection specifying names and values, and redraw.
 
-        The old values are stored locally, to enable undo operations.
+        Parameters
+        ----------
+        values: list
+            List of values.
+        names: list, optional
+            List of object names, same length as values. If not provided,
+            the current selection is used.
+        suffix: str
+            String to append to all names.
+        fname: str
+            Filter name to set on the Project.
+        """
+        if names is None:
+            names = self.selection
+        if len(names) != len(values):
+            raise ValueError("values and names should have the same length")
+        if suffix:
+            names = [name + suffix for name in names]
+        self.proj.update2(names, values)
+        if fname:
+            self.set_filter(fname)
+        self.selection = names
+        self.draw_sel()
 
-        This is only needed to change the values of objects that can not
-        be changed inplace!
+    def remember_sel(self):
+        """Remember the selection"""
+        self.proj.remember(self.selection)
+
+    # TODO: could be merged into set_sel ??
+    def replace_sel(self, values, remember=False):
+        """Replace the current values of selection by new ones and redraw.
+
+        Parameters
+        ----------
+        values: list
+            The new objects to store under the names of the current
+            selection.
+        remember: bool
+            If True, the old values are remembered (to enable undo operation),
+            and drawn in yellow.
         """
         names = self.selection
-        if len(names) != len(newvalues):
-            raise ValueError("newvalues should have same length as selection")
-        self.proj.remember(names)
-        self.proj.update2(names, newvalues)
-        if draw:
-            self.draw_sel(ontop=True)
+        if len(names) != len(values):
+            raise ValueError("values should have same length as selection")
+        if remember:
+            self.proj.remember(names)
+        self.proj.update2(names, values)
+        self.draw_sel(ontop=True)
+        if remember:
             pg.draw(self.proj._saved, color='yellow', bbox=None, clear=False,
                     wait=False)
 
+    def readGeometry(self, files, target=None, select=True, draw=True, **kargs):
+        """Read a number of Geometry files, select and draw the results"""
+        objects = {}
+        if not isinstance(files, (list, tuple)):
+            files = (files, )
+        for path in files:
+            print(f"Reading geometry file {path}")
+            with pg.busyCursor():
+                obj = pf.readGeometry(filename=path, **kargs, target=target)
+                pf.PF.update(obj)
+            print("Items read: " + ', '.join([
+                f"{k}: {obj[k].__class__.__name__}" for k in obj]))
+            objects.update(obj)
+            # print(list(all_obj.keys()))
+        if select:
+            self.set_filter('Geometry')
+            self.selection = [k for k in obj.keys() if not k.startswith('_')]
+            if draw:
+                self.draw_sel()
+        return objects
 
 pf.PM = None
 

@@ -300,7 +300,7 @@ def set_grid(*, autosize, dx, dy, width, height, point, normal,
     ny = int(np.ceil(height/dy))
     obj = None
     if autosize:
-        obj = pf.PF._geometry.check()
+        obj = pf.pmgr().sel_values
         if obj:
             bb = pf.bbox(obj)
             nx = ny = 20

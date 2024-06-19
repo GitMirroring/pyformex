@@ -1189,7 +1189,7 @@ class InputPush(InputItem):
 
     def setValue(self, val):
         """Change the widget's checked button."""
-        if not checkable:
+        if not self.checkable:
             return
         val = str(val)
         for b in self.bg.buttons():

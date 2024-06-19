@@ -36,6 +36,15 @@ from .. import toolbar
 # The menu actions can be simply function names instead of strings, if the
 # functions have already been defined here.
 
+_gui_geometry = None
+
+def saveGeometry():
+    global _gui_geometry
+    _gui_geometry = pf.GUI.saveGeometry()
+
+def restoreGeometry():
+    pf.GUI.restoreGeometry(_gui_geometry)
+
 def printwindow():
     # pf.app.syncX()
     r = pf.GUI.XGeometry()
@@ -43,15 +52,6 @@ def printwindow():
 
 def printbbox():
     print(pf.canvas.bbox())
-
-_geometry = None
-
-def saveGeometry():
-    global _geometry
-    _geometry = pf.GUI.saveGeometry()
-
-def restoreGeometry():
-    pf.GUI.restoreGeometry(_geometry)
 
 def closeLogFile():
     if pg.logfile:

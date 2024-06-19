@@ -34,9 +34,6 @@ import numpy as np
 import pyformex as pf
 from ..project_manager import projectmanager as pmgr
 from ..annotations import Annotations
-# print(f"GEOMETRY: {Annotations=}")
-from pyformex.geometry import Geometry
-from pyformex import Formex, Mesh, TriSurface, Polygons
 from pyformex.plugins import partition
 from pyformex.plugins import sectionize
 pg = pf.gui.guicore
@@ -110,29 +107,11 @@ def importGeometry(path=None, ftype=None, compr=False, multi=False, target=None,
     dia = FileDialog(path=path, filter=ftype, mode=mode, extra=extra,
                      compr=compr)
     res = dia.getResults()
-    all_obj = {}
-    if res:
-        files = res.pop('filename')
-        if not isinstance(files, list):
-            files = [files]
-        for path in files:
-            print(f"Reading geometry file {path}")
-            with pg.busyCursor():
-                obj = pf.readGeometry(filename=path, **res, target=target)
-                pf.PF.update(obj)
-            print("Items read: " + ', '.join([
-                f"{k}:{obj[k].__class__.__name__}" for k in obj]))
-            all_obj.update(obj)
-            print(list(all_obj.keys()))
-        if select:
-            pm = pmgr()
-            pm.selection = [k for k in all_obj.keys() if not k.startswith('_')]
-            if draw:
-                pm.draw_sel()
-                pg.zoomAll()
-        return all_obj
-    return {}
-
+    if not res:
+        return {}
+    files = res.pop('filename')
+    pm = pf.pmgr()
+    return pm.readGeometry(files, target=target, select=select, draw=draw, **res)
 
 def importPgf():
     importGeometry(ftype='pgf', compr=True)
@@ -409,7 +388,7 @@ def editAttrib(obj):
             else:
                 item = _I(key, value, itemtype='color')
         elif key in ('alpha', 'bkalpha'):
-            item  = _I(key, value, itemtype='fslider', min=0.0, max=1.0)
+            item = _I(key, value, itemtype='fslider', min=0.0, max=1.0)
         elif isinstance(value, bool):
             item = _I(key, value, itemtype='bool')
         else:
@@ -436,7 +415,7 @@ def edit_attributes():
 
 ##################### conversion ##########################
 
-#TODO: conversion should keep attrib and fields where possible
+# TODO: conversion should keep attrib and fields where possible
 def convert(method, suffix=''):
     """Transform the selected Geometry objects with the specified method.
 
@@ -501,7 +480,7 @@ def scaleSelection():
         if res:
             FL = pf.List(pm.sel_values)
             scale = res['scale1'] if res['uniform'] else res['scale3']
-            pm.replace_sel(FL.scale(scale=scale), draw=True)
+            pm.replace_sel(FL.scale(scale=scale), remember=True)
 
 
 def translateSelection():
@@ -526,7 +505,7 @@ def translateSelection():
             dir = res['axis'] if res['global'] else res['direction']
             dist = res['distance']
             FL = pf.List(pm.sel_values)
-            pm.replace_sel(FL.translate(dir=dir, step=dist), draw=True)
+            pm.replace_sel(FL.translate(dir=dir, step=dist), remember=True)
 
 
 def centerSelection():
@@ -534,7 +513,7 @@ def centerSelection():
     pm = pmgr()
     if pm.check_sel():
         FL = pf.List(pm.sel_values)
-        pm.replace_sel(F.translate(-F.center()), draw=True)
+        pm.replace_sel(FL.centered(), remember=True)
 
 
 def rotateSelection():
@@ -562,12 +541,12 @@ def rotateSelection():
             axis = res['axis'] if res['global'] else res['direction']
             angle = res['angle']
             around = res['point']
-            print(type(around))
+            # print(type(around))
             if all([x == 0.0 for x in around]):
                 around = None
             FL = pf.List(pm.sel_values)
             pm.replace_sel(FL.rotate(angle=angle, axis=axis, around=around),
-                           draw=True)
+                           remember=True)
 
 
 def permuteAxes():
@@ -581,7 +560,7 @@ def permuteAxes():
         if res:
             order = res['order']
             FL = pf.List(pm.sel_values)
-            pm.replace_sel(FL.permuteAxes(order), draw=True)
+            pm.replace_sel(FL.permuteAxes(order), remember=True)
 
 
 def clipSelection():
@@ -606,7 +585,42 @@ def clipSelection():
             xc2 = xmi + res['max'] * dx
             FL = [F.clip(F.test(nodes=res['nodes'], dir=axis, min=xc1, max=xc2))
                   for F in FL]
-            pm.replace_sel(FL, draw=True)
+            pm.replace_sel(FL, remember=True)
+
+
+def clipAtPlane():
+    """Clip the selection with a plane."""
+    FL = pf.PF._geometry.check()
+    if not FL:
+        return
+
+    dsize = pf.bbox(FL).dsize()
+    esize = 10 ** (pf.at.niceLogSize(dsize)-5)
+    res = pg.askItems(caption='Define the clipping plane', items=[
+        _I('Point', [0.0, 0.0, 0.0], itemtype='point'),
+        _I('Normal', [1.0, 0.0, 0.0], itemtype='point'),
+        _I('Keep side', itemtype='radio', choices=['positive', 'negative']),
+        _I('Nodes', itemtype='radio', choices=['all', 'any', 'none']),
+        _I('Tolerance', esize),
+        _I('Property', 1),
+    ])
+    if res:
+        P = res['Point']
+        N = res['Normal']
+        side = res['Keep side']
+        nodes = res['Nodes']
+        atol = res['Tolerance']
+        prop = res['Property']
+        pf.PF._geometry.remember()
+        if side == 'positive':
+            func = pf.TriSurface.clip
+        else:
+            func = pf.TriSurface.cclip
+        FL = [func(F, F.test(nodes=nodes, dir=N, min=P, atol=atol)) for F in FL]
+        FL = [F.setProp(prop) for F in FL]
+        pf.PF.update(dict([('%s/clip' % n, F) for n, F in zip(pf.PM.selection, FL)]))
+        pf.PF._geometry.set(['%s/clip' % n for n in pf.PM.selection])
+        pf.PF._geometry.draw()
 
 
 def cutSelection():
@@ -650,7 +664,7 @@ def cutSelection():
             pm.selection = list(newdict.keys())
             pm.draw_sel()
         else:
-            pm.replace_sel(FL, draw=True)
+            pm.replace_sel(FL, remember=True)
 
 
 #############################################
@@ -690,7 +704,7 @@ def convertFormex(F, totype):
     if totype != 'Formex':
         F = F.toMesh()
         if totype == 'TriSurface':
-            F = TriSurface(F)
+            F = pf.TriSurface(F)
     return F
 
 
@@ -731,7 +745,7 @@ def createGrid():
         if name == '__auto__':
             name = next(pf.autoName(objtype))
         base = res.pop('base')
-        F = Formex(base).replic2(**res)
+        F = pf.Formex(base).replic2(**res)
         F = convertFormex(F, objtype)
         storeSelectDraw(name, F)
 
@@ -871,7 +885,7 @@ def showPrincipal():
     if not F:
         return
     # compute the axes
-    if isinstance(F, TriSurface):
+    if isinstance(F, pf.TriSurface):
         res = pg.ask("Does the model represent a surface or a volume?",
                      ["Surface", "Volume"])
         I = F.inertia(res == "Volume")
@@ -902,7 +916,7 @@ def rotatePrincipal():
     if FL:
         FL = pf.List(FL)
         ctr, rot = data[0].ctr, data[2]
-        pm.replace_sel(FL.trl(-ctr).rot(rot.transpose()).trl(ctr), draw=True)
+        pm.replace_sel(FL.trl(-ctr).rot(rot.transpose()).trl(ctr), remember=True)
 
 
 def transformPrincipal():
@@ -915,7 +929,7 @@ def transformPrincipal():
     FL = pm.get_sel()
     if FL:
         ctr, rot = data[0].ctr, data[2]
-        pm.replace_sel(FL.trl(-ctr).rot(rot.transpose()), draw=True)
+        pm.replace_sel(FL.trl(-ctr).rot(rot.transpose()), remember=True)
 
 # TODO: generalize for Formex + Mesh (Curve?)
 ################### Perform operations on Formex #######################
@@ -935,7 +949,7 @@ def concatenateSelection():
         ])
         if res:
             name = res['name']
-            pf.PF.update({name: Formex.concatenate(FL)})
+            pf.PF.update({name: pf.Formex.concatenate(FL)})
             pm.selection = [name]
             pm.draw_sel()
     else:
@@ -950,7 +964,7 @@ def merge():
         pf.warning("You should at least select two surfaces!")
         return
 
-    S = TriSurface.concatenate(FL)
+    S = pf.TriSurface.concatenate(FL)
     name = '--merged-surface--'
     pf.PF[name] = S
     pm.selection = [name]
@@ -1008,7 +1022,7 @@ def sectionizeSelection():
         ctrline = sectionize.connectPoints(ctr)
         if pg.ack('Draw circles on Formex ?'):
             sectionize.drawAllCircles(F, circles)
-        circles = Formex.concatenate(circles)
+        circles = pf.Formex.concatenate(circles)
         circles.setProp(3)
         ctrline.setProp(1)
         pg.draw(ctrline, color='red')
@@ -1088,6 +1102,7 @@ def menufunc(action):
     data = action.data()
     if data and isinstance(data, tuple) and callable(data[0]):
         data[0](*data[1:])
+
 
 menu_func = menufunc
 
@@ -1171,6 +1186,7 @@ menu_items = [
         ("Rotate", rotateSelection),
         ("Permute Axes", permuteAxes),
         ("Clip", clipSelection),
+        ("Clip At Plane", clipAtPlane),
         ("Cut With Plane", cutSelection),
         ("Undo Last Changes", pf.PF.rollback),
     ]),

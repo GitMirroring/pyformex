@@ -31,7 +31,7 @@ import pyformex as pf
 from . import Draw2d
 from .. import menu
 from pyformex.plugins.nurbs import NurbsCurve
-from ..annotations import annotation
+# from ..annotations import annotation
 pg = pf.gui.guicore
 _I = pg._I
 
@@ -82,11 +82,11 @@ def createNurbsCurve(N, name=None):
     name = res['name']
     if name == an.peek():
         next(an)
-    print(name)
-    print(pf.PF)
-    pf.PF.update({name: N})
-    print(pf.PF)
-    selection.set([name])
+    pm = pf.pmgr()
+    pm.proj[name] = N
+    pm.proj.set_filter(clas=NurbsCurve)
+    # pm.refresh()  # Needed?
+    pm.selection = [name]
     return name
 
 

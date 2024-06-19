@@ -245,7 +245,7 @@ class Software():
         however be used to detect a list of requirements or to report
         a full detection report on all registered softwares.
         """
-        if names == None:
+        if names is None:
             names = clas.register
         for name in names:
             clas.register[name].detect()
@@ -272,8 +272,8 @@ class Software():
             clas.detect_all(names)
         items = clas.register.items()
         if names is not None:
-            items = ((k,v) for (k,v) in items if k in names)
-        return dict((k, v._version) for (k,v) in items)
+            items = ((k, v) for (k, v) in items if k in names)
+        return dict((k, v._version) for (k, v) in items)
 
 
     @classmethod
@@ -640,6 +640,7 @@ class External(Software):
         super().detect(version, fatal)
         return self.version
 
+
 External('python', 'python3 --version', r'Python (\S+)')
 External('admesh', 'admesh --version', r'ADMesh - version (\S+)')
 External('calculix', "ccx -v|tr '\n' ' '", r'[\n]*.*ersion (\S+)')
@@ -692,6 +693,7 @@ def listShaders():
     fshaders = [f[16:-2] for f in files if f.startswith('f')]
     shaders = set(vshaders) & set(fshaders)
     return sorted(shaders)
+
 
 System = None
 
@@ -923,7 +925,6 @@ def checkSoftware(req, report=False):
     result = all([s[3] == 'OK' for s in comp])
     fmt = "%30s %15s %15s %10s\n"
     if report:
-        from pyformex import utils
         s = pf.utils.underlineHeader(fmt % ("Item", "Found", "Required", "OK?"))
         for item in comp:
             s += fmt % item
@@ -935,7 +936,6 @@ def checkSoftware(req, report=False):
 
 def registerSoftware(req):
     """Register the current values of required software"""
-    from pyformex import utils
     soft = detectedSoftware(**req)
     reg = dict()
     for k in req:

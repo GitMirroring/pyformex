@@ -38,10 +38,9 @@ _I = pf.gui.widgets._I
 def doOnSelectedMeshes(method):
     """Apply some method to all selected meshes"""
     pm = pmgr()
-    if pm.check_sel(allowed=pf.Mesh):
+    if pm.check_sel(clas=pf.Mesh):
         meshes = [method(m) for m in pm.sel_values]
-        pf.PF.update2(pm.selection, meshes)
-        pm.draw_sel()
+        pm.replace_sel(meshes)
 
 def reverseMesh():
     """Fuse the nodes of a Mesh"""
@@ -64,10 +63,9 @@ def peelOffMesh():
 
 def fuseMesh():
     """Fuse the nodes of a Mesh"""
-    meshes = pf.PF._geometry.checkOrAsk(allowed=pf.Mesh)
-    if not meshes:
+    pm = pmgr()
+    if not pm.check_sel(clas=pf.Mesh):
         return
-
     res = pf.askItems(caption='Fuse parameters', items=[
         _I('rtol', 1.e-5, text='Relative Tolerance'),
         _I('atol', 1.e-5, text='Absolute Tolerance'),
@@ -75,28 +73,22 @@ def fuseMesh():
         _I('ppb', 1, text='Points per box')])
     if not res:
         return
-
+    meshes = pm.sel_values
     before = [m.ncoords() for m in meshes]
     meshes = [m.fuse(**res) for m in meshes]
     after = [m.ncoords() for m in meshes]
     print("Number of points before fusing: %s" % before)
     print("Number of points after fusing: %s" % after)
-    names = ["%s_fused" % n for n in pf.PF._geometry.names]
-    pf.PF.update2(names, meshes)
-    pf.PF._geometry.set(names)
-    pf.clear()
-    pf.PF._geometry.draw()
+    pm.set_sel(meshes, suffix='_fused')
 
 
 def smoothMesh():
     """Smooth the Mesh."""
-    meshes = pf.PF._geometry.checkOrAsk(allowed=pf.Mesh)
-    if not meshes:
+    pm = pmgr()
+    if not pm.check_sel(clas=pf.Mesh):
         return
-
     _name = 'Smoothing parameters'
-    _data = _name + '_data'
-    res = pf.askItems(caption=_name, store=_data, items=[
+    res = pf.askItems(caption=_name, store=_name+'_data', items=[
         _I('niter', 1, min=1),
         _I('lamb', 0.5, min=0.0, max=1.0),
         _I('mu', -0.5, min=-1.0, max=0.0),
@@ -106,23 +98,19 @@ def smoothMesh():
         _I('weight', choices=['uniform', 'inverse', 'distance',
                               'sqinverse', 'sqdistance']),
     ],)
-    if not res:
-        return
-
-    meshes = [m.smooth(**res) for m in meshes]
-    pf.PF.update2(pf.PF._geometry.names, meshes)
-    pf.clear()
-    pf.PF._geometry.draw()
+    if res:
+        pm.replace_sel([m.smooth(**res) for m in pm.sel_values])
 
 
 def subdivideMesh():
     """Create a mesh by subdividing existing elements.
 
     """
-    meshes = pf.PF._geometry.checkOrAsk(allowed=pf.Mesh)
-    if not meshes:
+    pm = pmgr()
+    if not pm.check_sel(clas=pf.Mesh):
         return
 
+    meshes = pm.sel_values
     eltypes = {m.elName() for m in meshes}
     print("eltypes in selected meshes: %s" % eltypes)
     if len(eltypes) > 1:
@@ -141,33 +129,31 @@ def subdivideMesh():
     elif eltype == 'quad4':
         items = [_I('nx', 4), _I('ny', 4)]
     res = pf.askItems(items)
-
     if not res:
         return
     if eltype == 'tri3':
         ndiv = [res['ndiv']]
     elif eltype == 'quad4':
         ndiv = [res['nx'], res['ny']]
-    meshes = [m.subdivide(*ndiv) for m in meshes]
-    pf.PF.update2(pf.PF._geometry.names, meshes)
-    pf.clear()
-    pf.PF._geometry.draw()
+    pm.replace_sel([m.subdivide(*ndiv) for m in meshes])
 
 
 def convertMesh():
     """Transform the element type of the selected meshes.
 
     """
-    meshes = pf.PF._geometry.checkOrAsk(allowed=pf.Mesh)
-    if not meshes:
+    pm = pmgr()
+    if not pm.check_sel(clas=pf.Mesh):
         return
 
+    meshes = pm.sel_values
     eltypes = {m.eltype for m in meshes}
     print("eltypes in selected meshes: %s" % [str(e) for e in eltypes])
     if len(eltypes) > 1:
         pf.warning("I can only convert meshes with the same element type\n"
                    "Please narrow your selection before trying conversion.")
         return
+
     if len(eltypes) == 1:
         fromtype = eltypes.pop()
         choices = [f"{fromtype} -> {to}" for to in fromtype.conversions]
@@ -187,86 +173,51 @@ def convertMesh():
             _merge = res['_merge']
             print("Selected conversion %s" % _conversion)
             totype = _conversion.split()[-1]
-            names = ["%s_converted" % n for n in pf.PF._geometry.names]
             meshes = [m.convert(totype) for m in meshes]
             if _merge == 'Each':
                 meshes = [m.fuse() for m in meshes]
             elif _merge == 'All':
                 from pyformex.mesh import mergeMeshes
-                # print(_merge)
                 coords, elems = mergeMeshes(meshes)
-                # print(elems)
-                ## names = [ "_merged_mesh_%s" % e.nplex() for e in elems ]
-                ## meshes = [ pf.Mesh(coords,e,eltype=meshes[0].eltype) for e in elems ]
-                ## print meshes[0].elems
                 meshes = [pf.Mesh(coords, e, m.prop, m.eltype)
                           for e, m in zip(elems, meshes)]
             if _compact:
                 print("compacting meshes")
                 meshes = [m.compact() for m in meshes]
-
-            pf.PF.update2(names, meshes)
-            pf.PF._geometry.set(names)
-            pf.clear()
-            pf.PF._geometry.draw()
+            pm.set_sel(meshes, suffix='_converted')
 
 
 def renumberMesh(order='elems'):
     """Renumber the nodes of the selected Meshes.
 
     """
-    meshes = pf.PF._geometry.checkOrAsk(allowed=pf.Mesh)
-    if not meshes:
-        return
-
-    meshes = [M.renumber(order) for M in meshes]
-    pf.PF.update2(pf.PF._geometry.names, meshes)
-    pf.clear()
-    pf.PF._geometry.draw()
-
-
-def renumberMeshRandom():
-    """Renumber the nodes of the selected Meshes in random order.
-
-    """
-    renumberMesh('random')
-
-
-def renumberMeshFront():
-    """Renumber the nodes of the selected Meshes in random order.
-
-    """
-    renumberMesh('front')
+    pm = pmgr()
+    if pm.check_sel(clas=pf.Mesh):
+        pm.replace_sel([M.renumber(order) for M in pm.sel_values])
 
 
 def getBorderMesh():
     """Create the border Meshes for the selected Meshes.
 
     """
-    meshes = pf.PF._geometry.checkOrAsk(allowed=pf.Mesh)
-    if not meshes:
-        return
-
-    meshes = [M.getBorderMesh() for M in meshes]
-    names = ["%s_border" % n for n in pf.PF._geometry.names]
-    pf.PF.update2(names, meshes)
-    pf.PF._geometry.set(names)
-    pf.clear()
-    pf.PF._geometry.draw()
+    pm = pmgr()
+    if pm.check_sel(clas=pf.Mesh):
+        meshes = [M.getBorderMesh() for M in pm.sel_values]
+        pm.set_sel(meshes, suffix='_border')
 
 
 def colorByFront():
-    S = pf.PF._geometry.check(single=True)
-    if S:
+    pm = pmgr()
+    if pm.check_sel(clas=pf.Mesh, single=True):
+        M = pm.sel_values[0]
         res = pf.askItems([_I('front type', choices=['node', 'edge']),
                            _I('number of colors', -1),
                            _I('front width', 1),
                            _I('start at', 0),
                            _I('first prop', 0),
                            ])
-        pf.app.processEvents()
         if res:
-            pf.PF._geometry.remember()
+            pm.remember_sel()
             with pf.Timing() as t:
                 ftype = res['front type']
                 nwidth = res['front width']
@@ -274,24 +225,25 @@ def colorByFront():
                 startat = res['start at']
                 firstprop = res['first prop']
                 if ftype == 'node':
-                    p = S.frontWalk(level=0, maxval=maxval, startat=startat)
+                    p = M.frontWalk(level=0, maxval=maxval, startat=startat)
                 else:
-                    p = S.frontWalk(level=1, maxval=maxval, startat=startat)
-                S.setProp(p//nwidth + firstprop)
-            nprops = len(S.propSet())
+                    p = M.frontWalk(level=1, maxval=maxval, startat=startat)
+                M.setProp(p//nwidth + firstprop)
+            nprops = len(M.propSet())
             print(f"Colored in {nprops} parts ({t.mem:.6f} sec.)")
-            pf.PF._geometry.draw()
+            pm.draw_sel()
 
 
 def partitionByConnection():
-    S = pf.PF._geometry.check(single=True)
-    if S:
-        pf.PF._geometry.remember()
+    pm = pmgr()
+    if pm.check_sel(clas=pf.Mesh, single=True):
+        M = pm.sel_values[0]
+        pm.remember_sel()
         with pf.Timing() as t:
-            S.prop = S.partitionByConnection()
-        nprops = S.prop.max()+1
+            M.prop = M.partitionByConnection()
+        nprops = M.prop.max()+1
         print(f"Partitioned in {nprops} parts ({t.mem:.6f} sec.)")
-        pf.PF._geometry.draw()
+        pm.draw_sel()
 
 
 ########## The menu ##########
@@ -304,9 +256,9 @@ menu_items = [
     ("&Remove degenerate", removeDegenerate),
     ("&Remove duplicate", removeDuplicate),
     ("&Renumber nodes", [
-        ("In element order", renumberMesh),
-        ("In random order", renumberMeshRandom),
-        ("In frontal order", renumberMeshFront),
+        ("In element order", (renumberMesh, 'elems')),
+        ("In random order", (renumberMesh, 'random')),
+        ("In frontal order", (renumberMesh, 'front')),
     ]),
     ("&Subdivide", subdivideMesh),
     ("&Smooth", smoothMesh),
@@ -314,7 +266,7 @@ menu_items = [
     ("&Peel off border", peelOffMesh),
     ("&Color By Front", colorByFront),
     ("&Partition By Connection", partitionByConnection),
-    ("---", None),
+    # ("---", None),
 ]
 
 # End
