@@ -82,6 +82,7 @@ from .field import Field
 from .fileread import readGeometry
 from .filetools import (File, TempFile, TempDir, NameSequence, autoName,
                         getDocString, metadoc)
+from .filetype import fileTypes, fileDescriptor, setFiletypeFromFilter
 from .filewrite import  writeGeometry
 from .formex import Formex, connect
 from .geometry import Geometry

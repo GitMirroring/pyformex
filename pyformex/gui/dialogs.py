@@ -71,7 +71,8 @@ class FileDialog(Dialog):
         Specifies a (set of) filter(s) to be applied on the files in the
         selection directory. Only the selectable files will be presented in
         the selector widget. The ``filter`` argument is passed
-        through the :func:`utils.fileDescription` function to create the
+        through the :func:`pyformex.filetype.fileDescriptor` function
+        to create the
         actual filter set. If multiple filters are included, the user can
         switch between them in the dialog.
     mode: str

@@ -1754,7 +1754,8 @@ class InputFile(InputItem):
           where DESCRIPTION is a text describing the file type
           and PATTERNS is one or more filename matching patterns,
           separated by blanks. Example: 'Image files (\\*.png \\*.jpg)'
-        - a key that can be passed to :func:`utils.fileDescriptions`
+        - a key that can be passed to
+          :func:`pyformex.filetype.fileDescriptor`
           to generate such a string. The function contains ready
           made filters for most common file types used in pyFormex.
     mode: str
@@ -1790,7 +1791,7 @@ class InputFile(InputItem):
         if value is None:
             value = '.'
         path = Path(value)
-        filter = utils.fileDescription(filter, compr)
+        filter = pf.fileDescriptor(filter, compr)
         self.mode = mode[0]
         if self.mode not in 'fedam':
             self.mode = 'f'
@@ -1853,7 +1854,7 @@ class InputFile(InputItem):
                 elif self.mode == 'f' and self.auto_suffix:
                     # force suffix
                     filter = self.input.selectedNameFilter()
-                    val = utils.setFiletypeFromFilter(val, filter)
+                    val = pf.setFiletypeFromFilter(val, filter)
 
         return val
 
