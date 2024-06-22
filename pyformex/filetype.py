@@ -26,87 +26,28 @@
 ##
 """Common file type specifications
 
-This module defines the :class:`FileType` class, which holds the basic
+This module defines the :class:`Filetype` class, which holds the basic
 information about one of the common file types used by pyFormex. The user
 can define more file types if needed. All file types are collected in
-a single dict :attr:`FileTypes` using a simple mnemonic string as key.
+a single dict :attr:`Filetypes` using a simple mnemonic string as key.
 Furthermore this module defines some functions to help in the use of
 file types, e.g. in dialogs.
-
-Attributes
-----------
-FileTypes: dict
-    A collection of :class:`FileType` records. Each FileType instance holds
-    the definition of a file type, and is accessible from this dict with a
-    simple mnemonic key. On startup the dict is populated with the file types
-    commonly used in pyFormex. Users can add their own definitions to the dict,
-    just by creating an instance of :class:`FileType`.
-
-Examples
---------
->>> for k,v in FileTypes.items(): print(f"{k} = '{v}'")
-all = 'All files (*)'
-ccx = 'CalCuliX files (*.dat *.inp)'
-dcm = 'DICOM images (*.dcm)'
-dxf = 'AutoCAD DXF files (*.dxf)'
-dxftext = 'Converted AutoCAD files (*.dxftext)'
-flavia = 'flavia results (*.flavia.msh *.flavia.res)'
-gts = 'GTS files (*.gts)'
-gz = 'Compressed files (*.gz *.bz2)'
-html = 'Web pages (*.html)'
-icon = 'Icons (*.xpm)'
-img = 'Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)'
-inp = 'Abaqus or CalCuliX input files (*.inp)'
-neu = 'Gambit Neutral files (*.neu)'
-obj = 'Wavefront OBJ files (*.obj)'
-off = 'Geomview object files (*.off)'
-pgf = 'pyFormex geometry files (*.pgf)'
-ply = 'Stanford Polygon File Format files (*.ply)'
-png = 'PNG images (*.png)'
-poly = 'Polygon files (*.off *.obj *.ply)'
-postproc = 'Postproc scripts (*.post.py)'
-project = 'pyFormex Projects (*.pzf *.hdf5 *.pyf)'
-pyformex = 'pyFormex scripts (*.py)'
-pyf = 'pyFormex projects (*.pyf)'
-python = 'Python files (*.py)'
-pzf = 'pyFormex zip files (*.pzf)'
-smesh = 'Tetgen surface mesh files (*.smesh)'
-stl = 'STL files (*.stl)'
-stlb = 'Binary STL files (*.stl)'
-surface = 'Surface models (*.gts *.stl *.off *.obj *.ply)'
-tetsurf = 'Tetgen surface (*.smesh)'
-tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
-text = 'Text files (*.txt *.out *.rst *.md *.py *.html)'
-video = 'Video (*.mp4)'
-vtk = 'VTK types (*.vtk *.vtp)'
-vtp = 'vtkPolyData file (*.vtp)'
-geometry = 'Geometry files (*.gts *.inp *.neu *.obj *.off *.pgf *.ply *.pzf *.stl *.vtk *.vtp)'
-"""  # noqa: E501
+"""
 import re
 
-from pyformex.path import Path
-
-FileTypes = {}
-
-def combined_suffixes(*args):
-    suff = set()
-    for arg in args:
-        try:
-            suff |= set(FileTypes[arg].suffixes())
-        except KeyError:
-            suff |= {arg}
-    return sorted(suff)
+from .path import Path
+from .metaclass import RegistryMeta
 
 
-class FileType:
+class Filetype(metaclass=RegistryMeta):
     """A class for holding file types and the related filename patterns.
 
     Parameters
     ----------
     key: str
         A short and unique mnemonic string, by preference lower case,
-        that wil be used as lookup key for this FileType definition
-        in the global :attr:`FileTypes` collection.
+        that wil be used as lookup key for this Filetype definition
+        in the global :attr:`Filetypes` collection.
     text: str
         A textual description of the file type.
     *suffixes: sequence of str
@@ -115,19 +56,67 @@ class FileType:
         of suffixes is allowed. If None are provided, all files will match
         the file type.
 
-    See Also
+    Examples
     --------
-    FileTypes: the set of FileType's known by pyFormex
-
+    >>> for key in Filetype.dict: print(f"{key} = '{Filetype[key]}'")
+    all = 'All files (*)'
+    ccx = 'CalCuliX files (*.dat *.inp)'
+    dcm = 'DICOM images (*.dcm)'
+    dxf = 'AutoCAD DXF files (*.dxf)'
+    dxftext = 'Converted AutoCAD files (*.dxftext)'
+    flavia = 'flavia results (*.flavia.msh *.flavia.res)'
+    gts = 'GTS files (*.gts)'
+    gz = 'Compressed files (*.gz *.bz2)'
+    html = 'Web pages (*.html)'
+    icon = 'Icons (*.xpm)'
+    img = 'Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)'
+    inp = 'Abaqus or CalCuliX input files (*.inp)'
+    neu = 'Gambit Neutral files (*.neu)'
+    obj = 'Wavefront OBJ files (*.obj)'
+    off = 'Geomview object files (*.off)'
+    pgf = 'pyFormex geometry files (*.pgf)'
+    ply = 'Stanford Polygon File Format files (*.ply)'
+    png = 'PNG images (*.png)'
+    poly = 'Polygon files (*.off *.obj *.ply)'
+    postproc = 'Postproc scripts (*.post.py)'
+    project = 'pyFormex Projects (*.pzf *.hdf5 *.pyf)'
+    pyformex = 'pyFormex scripts (*.py)'
+    pyf = 'pyFormex projects (*.pyf)'
+    python = 'Python files (*.py)'
+    pzf = 'pyFormex zip files (*.pzf)'
+    smesh = 'Tetgen surface mesh files (*.smesh)'
+    stl = 'STL files (*.stl)'
+    stlb = 'Binary STL files (*.stl)'
+    surface = 'Surface models (*.gts *.stl *.off *.obj *.ply)'
+    tetsurf = 'Tetgen surface (*.smesh)'
+    tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
+    text = 'Text files (*.txt *.out *.rst *.md *.py *.html)'
+    video = 'Video (*.mp4)'
+    vtk = 'VTK types (*.vtk *.vtp)'
+    vtp = 'vtkPolyData file (*.vtp)'
+    geometry = 'Geometry files (*.gts *.inp *.neu *.obj *.off *.pgf *.ply\
+               *.pzf *.stl *.vtk *.vtp)'
     """
     def __init__(self, key, text, *suffixes):
         self.text = text
         self.suff = suffixes
-        FileTypes[key] = self
 
+    # @classmethod
+    # def fromdesc(clas, desc):
+
+
+    @classmethod
+    def combine_suffixes(clas, *args):
+        suff = set()
+        for arg in args:
+            if arg in clas.dict:
+                suff |= set(clas[arg].suffixes())
+            else:
+                suff |= {arg}
+        return sorted(suff)
 
     def suffixes(self, compr=False):
-        """Return a list of file suffixes for the FileType.
+        """Return a list of file suffixes for the Filetype.
 
         Parameters
         ----------
@@ -137,22 +126,21 @@ class FileType:
 
         Examples
         --------
-        >>> FileTypes['pgf'].suffixes()
+        >>> Filetype['pgf'].suffixes()
         ['pgf']
-        >>> FileTypes['pgf'].suffixes(compr=True)
+        >>> Filetype['pgf'].suffixes(compr=True)
         ['pgf', 'pgf.gz', 'pgf.bz2']
-        >>> FileTypes['all'].suffixes()
+        >>> Filetype['all'].suffixes()
         []
         """
         suff = list(self.suff)
         if compr:
-            compr_types = FileTypes['gz'].suff
+            compr_types = Filetype['gz'].suff
             suff.extend([f"{s}.{c}" for s in suff for c in compr_types])
         return suff
 
-
     def patterns(self, compr=False):
-        """Return a list with the file patterns matching the FileType.
+        """Return a list with the file patterns matching the Filetype.
 
         Parameters
         ----------
@@ -162,11 +150,11 @@ class FileType:
 
         Examples
         --------
-        >>> FileTypes['pgf'].patterns()
+        >>> Filetype['pgf'].patterns()
         ['*.pgf']
-        >>> FileTypes['pgf'].patterns(compr=True)
+        >>> Filetype['pgf'].patterns(compr=True)
         ['*.pgf', '*.pgf.gz', '*.pgf.bz2']
-        >>> FileTypes['all'].patterns()
+        >>> Filetype['all'].patterns()
         ['*']
         """
         if self.suff:
@@ -174,9 +162,8 @@ class FileType:
         else:
             return ['*']
 
-
     def desc(self, compr=False):
-        """Create a filetype description compatible with Qt Widgets.
+        """Create a filetype descriptor compatible with Qt Widgets.
 
         Parameters
         ----------
@@ -189,13 +176,11 @@ class FileType:
         str
             A string that can be directly used in the Qt File Dialog
             widgets to filter the selectable files. This string has the
-            format::
-
-                file type text (*.ext1 *.ext2)
+            format ``file type text (*.ext1 *.ext2)``.
 
         Examples
         --------
-        >>> FileTypes['img'].desc()
+        >>> Filetype['img'].desc()
         'Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)'
         >>> fileDescriptor('inp')
         'Abaqus or CalCuliX input files (*.inp)'
@@ -214,43 +199,43 @@ class FileType:
 
 # The builtin file types. Only types that are relevant for pyFormex
 # should be added here. Users can of course add their own types.
-FileType('all', 'All files')
-FileType('ccx', 'CalCuliX files', 'dat', 'inp')
-FileType('dcm', 'DICOM images', 'dcm')
-FileType('dxf', 'AutoCAD DXF files', 'dxf')
-FileType('dxftext', 'Converted AutoCAD files', 'dxftext')
-FileType('flavia', 'flavia results', 'flavia.msh', 'flavia.res')
-FileType('gts', 'GTS files', 'gts')
-FileType('gz', 'Compressed files', 'gz', 'bz2')
-FileType('html', 'Web pages', 'html')
-FileType('icon', 'Icons', 'xpm')
-FileType('img', 'Images', 'png', 'jpg', 'jpeg', 'eps', 'gif', 'bmp')
-FileType('inp', 'Abaqus or CalCuliX input files', 'inp')
-FileType('neu', 'Gambit Neutral files', 'neu')
-FileType('obj', 'Wavefront OBJ files', 'obj')
-FileType('off', 'Geomview object files', 'off')
-FileType('pgf', 'pyFormex geometry files', 'pgf')
-FileType('ply', 'Stanford Polygon File Format files', 'ply')
-FileType('png', 'PNG images', 'png')
-FileType('poly', 'Polygon files', 'off', 'obj', 'ply')
-FileType('postproc', 'Postproc scripts', 'post.py')
-FileType('project', 'pyFormex Projects', 'pzf', 'hdf5', 'pyf')
-FileType('pyformex', 'pyFormex scripts', 'py')
-FileType('pyf', 'pyFormex projects', 'pyf')
-FileType('python', 'Python files', 'py')
-FileType('pzf', 'pyFormex zip files', 'pzf')
-FileType('smesh', 'Tetgen surface mesh files', 'smesh')
-FileType('stl', 'STL files', 'stl')
-FileType('stlb', 'Binary STL files', 'stl')  # Use only for output
-FileType('surface', 'Surface models', 'gts', 'stl', 'off', 'obj', 'ply')
-FileType('tetsurf', 'Tetgen surface', 'smesh')
-FileType('tetgen', 'Tetgen files', 'poly', 'smesh', 'ele', 'face',
+Filetype('all', 'All files')
+Filetype('ccx', 'CalCuliX files', 'dat', 'inp')
+Filetype('dcm', 'DICOM images', 'dcm')
+Filetype('dxf', 'AutoCAD DXF files', 'dxf')
+Filetype('dxftext', 'Converted AutoCAD files', 'dxftext')
+Filetype('flavia', 'flavia results', 'flavia.msh', 'flavia.res')
+Filetype('gts', 'GTS files', 'gts')
+Filetype('gz', 'Compressed files', 'gz', 'bz2')
+Filetype('html', 'Web pages', 'html')
+Filetype('icon', 'Icons', 'xpm')
+Filetype('img', 'Images', 'png', 'jpg', 'jpeg', 'eps', 'gif', 'bmp')
+Filetype('inp', 'Abaqus or CalCuliX input files', 'inp')
+Filetype('neu', 'Gambit Neutral files', 'neu')
+Filetype('obj', 'Wavefront OBJ files', 'obj')
+Filetype('off', 'Geomview object files', 'off')
+Filetype('pgf', 'pyFormex geometry files', 'pgf')
+Filetype('ply', 'Stanford Polygon File Format files', 'ply')
+Filetype('png', 'PNG images', 'png')
+Filetype('poly', 'Polygon files', 'off', 'obj', 'ply')
+Filetype('postproc', 'Postproc scripts', 'post.py')
+Filetype('project', 'pyFormex Projects', 'pzf', 'hdf5', 'pyf')
+Filetype('pyformex', 'pyFormex scripts', 'py')
+Filetype('pyf', 'pyFormex projects', 'pyf')
+Filetype('python', 'Python files', 'py')
+Filetype('pzf', 'pyFormex zip files', 'pzf')
+Filetype('smesh', 'Tetgen surface mesh files', 'smesh')
+Filetype('stl', 'STL files', 'stl')
+Filetype('stlb', 'Binary STL files', 'stl')  # Use only for output
+Filetype('surface', 'Surface models', 'gts', 'stl', 'off', 'obj', 'ply')
+Filetype('tetsurf', 'Tetgen surface', 'smesh')
+Filetype('tetgen', 'Tetgen files', 'poly', 'smesh', 'ele', 'face',
          'edge', 'node', 'neigh')
-FileType('text', 'Text files', 'txt', 'out', 'rst', 'md', 'py', 'html')
-FileType('video', 'Video', 'mp4')
-FileType('vtk', 'VTK types', 'vtk', 'vtp')
-FileType('vtp', 'vtkPolyData file', 'vtp')
-FileType('geometry', 'Geometry files', *combined_suffixes(
+Filetype('text', 'Text files', 'txt', 'out', 'rst', 'md', 'py', 'html')
+Filetype('video', 'Video', 'mp4')
+Filetype('vtk', 'VTK types', 'vtk', 'vtp')
+Filetype('vtp', 'vtkPolyData file', 'vtp')
+Filetype('geometry', 'Geometry files', *Filetype.combine_suffixes(
     'pzf', 'pgf', 'surface', 'poly', 'vtk', 'inp', 'neu'))
 
 
@@ -267,7 +252,7 @@ def fileDescriptor(ftype, compr=False):
 
     Returns
     -------
-    str of list of str
+    str or list of str
         The file description(s) corresponding with the specified file type(s).
         The return value(s) depend(s) on the value of the input string(s) in the
         the following way (see Examples below):
@@ -298,40 +283,13 @@ def fileDescriptor(ftype, compr=False):
     if isinstance(ftype, list):
         return [fileDescriptor(f, compr) for f in ftype]
     ltype = ftype.lower()
-    if ltype in FileTypes:
-        ret = FileTypes[ltype].desc(compr)
+    if ltype in Filetype.dict:
+        ret = Filetype[ltype].desc(compr)
     elif ftype.isalnum():
         ret = f"{ftype.upper()} files (*.{ftype})"
     else:
         ret = ftype
     return ret
-
-
-def fileTypes(ftype, compr=False):
-    """Return the list of file extension types for a given type.
-
-    Parameters
-    ----------
-    ftype: str
-        The file type (see :func:`fileDescriptor`.
-    compr: bool,optional
-        If True, the compressed file types are automatically added.
-
-    Returns
-    -------
-    list of str
-        A list of the normalized matching extensions for this type.
-        Normalized extension do not have the leading dot and are
-        lower case only.
-
-    Examples
-    --------
-    >>> fileTypes('pgf')
-    ['pgf']
-    >>> fileTypes('pgf',compr=True)
-    ['pgf', 'pgf.gz', 'pgf.bz2']
-    """
-    return FileTypes[ftype].suffixes(compr)
 
 
 def fileTypesFromFilter(fdesc):
@@ -340,8 +298,8 @@ def fileTypesFromFilter(fdesc):
     A file type descriptor is a string consisting of an initial part
     followed by a second part enclosed in parentheses. The second part
     is a space separated list of glob patterns. An example
-    file descriptor is 'file type text (\\*.ext1 \\*.ext2)'.
-    This is the format as returned by :meth:`FileType.desc`.
+    file descriptor is ``file type text (\\*.ext1 \\*.ext2)``.
+    This is the format as returned by :meth:`Filetype.desc`.
 
     Parameters
     ----------
@@ -360,9 +318,9 @@ def fileTypesFromFilter(fdesc):
 
     Examples
     --------
-    >>> fileTypesFromFilter(FileTypes['img'].desc())
+    >>> fileTypesFromFilter(Filetype['img'].desc())
     ['png', 'jpg', 'jpeg', 'eps', 'gif', 'bmp']
-    >>> fileTypesFromFilter(FileTypes['pgf'].desc(compr=True))
+    >>> fileTypesFromFilter(Filetype['pgf'].desc(compr=True))
     ['pgf', 'pgf.gz', 'pgf.bz2']
     >>> fileTypesFromFilter('* *.png')
     ['', 'png']

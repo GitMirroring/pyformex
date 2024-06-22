@@ -33,7 +33,7 @@ import pyformex as pf
 if pf.options.doctest is None:
     pf.utils.warn('depr_gui_draw')
 if pf.options.legacy:
-    from .. import utils
+    from pyformex import utils
     from ..core import *
     from ..script import *
     from ..color import *

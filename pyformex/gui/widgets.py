@@ -39,6 +39,7 @@ from pyformex.gui import signals
 
 from pyformex.path import Path
 from pyformex.color import Color
+from pyformex.filetype import fileDescriptor, setFiletypeFromFilter
 from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
 
 class ValidationError(Exception):
@@ -1791,7 +1792,7 @@ class InputFile(InputItem):
         if value is None:
             value = '.'
         path = Path(value)
-        filter = pf.fileDescriptor(filter, compr)
+        filter = fileDescriptor(filter, compr)
         self.mode = mode[0]
         if self.mode not in 'fedam':
             self.mode = 'f'
@@ -1854,7 +1855,7 @@ class InputFile(InputItem):
                 elif self.mode == 'f' and self.auto_suffix:
                     # force suffix
                     filter = self.input.selectedNameFilter()
-                    val = pf.setFiletypeFromFilter(val, filter)
+                    val = setFiletypeFromFilter(val, filter)
 
         return val
 

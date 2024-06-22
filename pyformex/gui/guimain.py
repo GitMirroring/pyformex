@@ -34,27 +34,25 @@ import os
 import datetime
 
 import pyformex as pf
-from .. import Path
-from .. import process
-from .. import utils
-
-from . import (QtCore, QtGui, QtWidgets, QPixmap)
-from . import signals
-from . import qtgl
-from . import qtutils
-from . import menu
-from . import menus
-from . import appmenu
-from . import toolbar
-from . import viewport
-from . import pyconsole
-from . import guifunc
-from . import guiscript
-from . import widgets
-from . import drawlock
-from . import views
-from . import project_manager as pm
-from ..opengl import canvas_settings
+from pyformex import process
+from pyformex import utils
+from pyformex.gui import (QtCore, QtGui, QtWidgets, QPixmap)
+from pyformex.gui import signals
+from pyformex.gui import qtgl
+from pyformex.gui import qtutils
+from pyformex.gui import menu
+from pyformex.gui import menus
+from pyformex.gui import appmenu
+from pyformex.gui import toolbar
+from pyformex.gui import viewport
+from pyformex.gui import pyconsole
+from pyformex.gui import guifunc
+from pyformex.gui import guiscript
+from pyformex.gui import widgets
+from pyformex.gui import drawlock
+from pyformex.gui import views
+from pyformex.gui import project_manager as pm
+from pyformex.opengl import canvas_settings
 
 #####################################
 ################# GUI ###############
@@ -594,7 +592,7 @@ class Gui(QtWidgets.QMainWindow):
         from pyformex import apps
         appname = pf.cfg['curfile']
         if utils.is_script(appname):
-            path = Path(appname).parent
+            path = pf.Path(appname).parent
             appdir = apps.findAppDir(path)
             if appdir:
                 appname = appname.stem
@@ -654,12 +652,12 @@ class Gui(QtWidgets.QMainWindow):
     def setcurproj(self, project=None, savecfg=True):
         """Show and remember the current project name."""
         if project:
-            project = Path(project)
+            project = pf.Path(project)
         self.curproj.setText(project.name if project else 'None', 1)
         if savecfg:
             menus.Settings.updateSettings({
                 'curproj': project if project else '',
-                'workdir': project.parent if project else Path('.')
+                'workdir': project.parent if project else pf.Path('.')
             }, save=True)
 
     def setcurfile(self, appname):
@@ -694,7 +692,7 @@ class Gui(QtWidgets.QMainWindow):
         else:
             # script file
             label = 'Script:'
-            name = Path(appname).name
+            name = pf.Path(appname).name
             self.canPlay = self.canEdit = utils.is_script(appname)
 
         pf.prefcfg['curfile'] = appname
@@ -713,7 +711,7 @@ class Gui(QtWidgets.QMainWindow):
 
     def setcurdir(self):
         """Show the current workdir."""
-        dirname = Path.cwd()
+        dirname = pf.Path.cwd()
         shortname = dirname.name
         self.curdir.setText(shortname)
         self.curdir.setToolTip(str(dirname))
@@ -952,7 +950,7 @@ class Gui(QtWidgets.QMainWindow):
                 print(f"Setting workdir to {workdir}")
         except Exception:
             # Save the current dir as workdir
-            menus.Settings.updateSettings({'workdir': Path.cwd(), '_save_': True})
+            menus.Settings.updateSettings({'workdir': pf.Path.cwd(), '_save_': True})
         # correctly display the current workdir
         self.setcurdir()
         pf.interactive = True
@@ -1543,7 +1541,7 @@ You should seriously consider to bail out now!!!
         ))
 
     # finalize imports
-    from . import guicore
+    from pyformex.gui import guicore
     if pf.cfg['aggregate']:
         pf._import_language(guicore)
 
@@ -1593,7 +1591,7 @@ You should seriously consider to bail out now!!!
 
     # load last project
     if pf.cfg['openlastproj'] and pf.cfg['curproj']:
-        fn = Path(pf.cfg['curproj'])
+        fn = pf.Path(pf.cfg['curproj'])
         if fn.exists():
             pm.set_project(pf.Project(fn))
     #

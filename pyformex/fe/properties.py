@@ -34,7 +34,7 @@ import copy
 import numpy as np
 
 import pyformex as pf
-from .. import arraytools as at
+from pyformex import arraytools as at
 from ..mydict import Dict, CDict
 from ..plugins.database import Database
 

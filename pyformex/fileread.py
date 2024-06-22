@@ -135,9 +135,9 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
 
     # Beware! this should come after 'obj'... poly types, otherwise
     # non-triangles in the files will be skipped
-    elif (filetype in pf.fileTypes('surface') or
-          filetype in pf.fileTypes('tetsurf') or
-          filetype in pf.fileTypes('vtk')):
+    elif (filetype in pf.Filetype['surface'].suffixes() or
+          filetype in pf.Filetype['tetsurf'].suffixes() or
+          filetype in pf.Filetype['vtk'].suffixes()):
         S = TriSurface.read(filename)
         name = next(pf.autoName(TriSurface))
         res = {name: S}
@@ -153,7 +153,7 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
                 res[f"{name}-{i}"] = mesh.setProp(p)
             j += 1
 
-    elif filetype in pf.fileTypes('tetgen'):
+    elif filetype in pf.Filetype['tetgen'].suffixes():
         from .plugins import tetgen
         res = tetgen.readTetgen(filename)
 

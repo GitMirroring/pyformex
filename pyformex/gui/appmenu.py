@@ -28,9 +28,9 @@
 
 """
 import pyformex as pf
-from .. import apps
-from .. import utils
-from .. import olist
+from pyformex import apps
+from pyformex import utils
+from pyformex import olist
 from . import menu
 from . import guiscript as pg
 from .menus import Settings

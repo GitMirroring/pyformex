@@ -37,6 +37,7 @@ import operator
 
 import pyformex as pf
 from pyformex.path import hsortkey
+from pyformex.metaclass import RegistryMeta
 
 class RequirementError(Exception):
     pass
@@ -98,7 +99,7 @@ class Version(list):
                        for c in self)
 
 
-class Software():
+class Software(metaclass=RegistryMeta):
     """Register for software versions.
 
     This class holds a register of the version of installed software.
@@ -111,7 +112,6 @@ class Software():
         The software name as known in pyFormex: this is often the same as
         the real software name, but can be different if the real software
         name is complex. We try to use simple lower case names in pyFormex.
-
 
     Examples
     --------
@@ -137,25 +137,20 @@ class Software():
       foo (** Not Found **)
     >>> Software('foo')
     Traceback (most recent call last):
-    ValueError: A Software with name 'foo' is already registered
+    ...
+    ValueError: Software('foo') already exists
     """
-    register = {}    # Derived classes should recreate this
-
     def __init__(self, name):
         """Create a registered software name"""
-        if name in Software.register:
-            raise ValueError(f"A {self.__class__.__name__} "
-                             f"with name '{name}' is already registered")
         self.name = name
         self._version = None
-        self.__class__.register[name] = self
 
     def __str__(self):
         return f"{self.__class__.__name__} {self.name} {self._version}"
 
     @classmethod
     def registered(clas):
-        return list(clas.register.keys())
+        return list(clas.dict.keys())
 
     @property
     def version(self):
@@ -246,9 +241,9 @@ class Software():
         a full detection report on all registered softwares.
         """
         if names is None:
-            names = clas.register
+            names = clas.dict
         for name in names:
-            clas.register[name].detect()
+            clas.dict[name].detect()
 
 
     @classmethod
@@ -270,7 +265,7 @@ class Software():
         """
         if probe:
             clas.detect_all(names)
-        items = clas.register.items()
+        items = clas.dict.items()
         if names is not None:
             items = ((k, v) for (k, v) in items if k in names)
         return dict((k, v._version) for (k, v) in items)
@@ -279,8 +274,8 @@ class Software():
     @classmethod
     def print_all(clas):
         """Print the list of registered softwares"""
-        for name in clas.register:
-            version = clas.register[name].version
+        for name in clas.dict:
+            version = clas[name].version
             if not version:
                 version = '** Not Found **'
             print(f"  {name} ({version})")
@@ -296,11 +291,11 @@ class Software():
         By default, the software is only checked on the first call.
         The optional argument check==True forces a new detection.
         """
-        if name not in clas.register:
+        if name not in clas.dict:
             raise RequirementError(f"{name} is not a registered {clas.__name__}")
-        if check or clas.register[name].version is None:
-            clas.register[name].detect(fatal=fatal, quiet=quiet)
-        return clas.register[name].version
+        if check or clas[name].version is None:
+            clas[name].detect(fatal=fatal, quiet=quiet)
+        return clas[name].version
 
 
     @classmethod
@@ -330,7 +325,7 @@ class Software():
 
         ver = clas.has(name)
         if not ver:
-            realname = clas.register[name].name
+            realname = clas[name].name
             errmsg = f"""..
 
     **{clas.__name__} {name} not found!**
@@ -346,7 +341,7 @@ class Software():
         else:
             if version is not None:
                 if not compareVersion(ver, version):
-                    realname = clas.register[name].name
+                    realname = clas[name].name
                     errmsg = f"""..
 
 **{clas.__name__} version {name} ({ver}) does not meet requirement {version}!**
@@ -400,7 +395,7 @@ class Module(Software):
 
     Examples
     --------
-    >>> Module.register.clear()
+    >>> Module.dict.clear()
     >>> Module.detect_all()
     >>> Module.print_all()
     >>> np = Module('numpy')
@@ -428,7 +423,7 @@ class Module(Software):
 
     Now fake a detection of Module 'foo'
 
-    >>> Module.register['foo'].version = '1.2.3'
+    >>> Module['foo'].version = '1.2.3'
     >>> Module.has('foo')
     '1.2.3'
     >>> Module.require('foo')
@@ -438,8 +433,6 @@ class Module(Software):
     pyformex.software.RequirementError: Required version >= 1.3.0 \
      of Module 'foo' (FooBar) not found
     """
-    register = {}    # Create the register
-
     def __init__(self, name, modname=None, attr=None, incompatible=None):
         """Create a registered Python module detection rule"""
         super().__init__(name)
@@ -583,12 +576,10 @@ class External(Software):
 
     Examples
     --------
-    >>> External.register.clear()
+    >>> External.dict.clear()
     >>> External.detect_all()
     >>> External.print_all()
     """
-    register = {}    # Create the register
-
     def __init__(self, name, command, regex):
         """Create a registered external executable detection rule"""
         super().__init__(name)
@@ -659,10 +650,6 @@ External('sphinx-build', "sphinx-build --version", r'sphinx-build (\S+)')
 External('tetgen', "bash -c 'type -p tetgen'", r'\S+(tetgen)')
 External('units', 'units --version', r'GNU Units version (\S+)')
 External('zip', 'zip -h', r'.*\nZip (\S+)')
-
-
-# print("Module: ", list(Module.register))
-# print("External: ", list(External.register))
 
 
 def listLibraries():
@@ -738,8 +725,8 @@ def detectedSoftware(probe=True, **kargs):
         detect all known parts of the component. For 'Module' and 'External'
         a list of part names or a dict with part names as keys may be
         given, and only those parts will be detected. Available part names
-        can be found from :meth:`Module.registered`
-        or :meth:`External.registered`.
+        can be found from :meth:`Module.dict.keys()`
+        or :meth:`External.dict.keys()`.
     probe: bool
         If True, detects all the requested software components. If False,
         returns the current detection state of the requested softwares.
