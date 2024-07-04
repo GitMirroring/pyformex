@@ -31,6 +31,12 @@ pyFormex-4.0 Releasenotes
 pyFormex 4.0 marks a major step in pyFormex operational mode.
 
 
+goals (not ready)
+- prepare for Python 3.12
+- prepare for PyQt6/PySide6
+- prepare for Numpy 2.0
+
+achievements (more or less ready)
 - pyFormex core language is easily accessible without any '*' imports.
 - pyFormex core language gets a public API which is intended to become
   stable and supported over future releases

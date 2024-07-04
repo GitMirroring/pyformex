@@ -494,8 +494,8 @@ class Module(Software):
                 m = getattr(m, a)
                 if pf.debugon(pf.DEBUG.DETECT):
                     print(m)
-        except Exception as e:
-            # failure: unexisting or unregistered modules
+        except (ModuleNotFoundError, ImportError, AttributeError) as e:
+            # failure: unregistered, unexisting, missing attribute
             if fatal:
                 raise e
             m = ''

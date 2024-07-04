@@ -38,9 +38,13 @@ This module also detects the underlying windowing system.
 Currently, the pyFormex GUI is only guaranteed on X11.
 For other systems, a warning will be printed that some things may not work.
 """
+import sys
 import pyformex as pf
 
-known_bindings = ('pyside2', 'pyqt5', 'pyside6', 'pyqt6')
+known_bindings = ['pyside2', 'pyqt5', 'pyside6', 'pyqt6']
+if sys.version_info.minor >= 12:
+    known_bindings.remove('pyside2')  # PySide2 segfaults with Python 3.12
+
 bindings = pf.cfg['gui/bindings'].lower()
 
 if bindings in known_bindings:
@@ -61,6 +65,15 @@ elif bindings == 'pyqt5':
     from PyQt5 import QtCore, QtGui, QtOpenGL, QtWidgets    # noqa: F401
     from PyQt5.QtCore import pyqtSignal as Signal    # noqa: F401
     from PyQt5.QtCore import pyqtSlot as Slot    # noqa: F401
+
+elif bindings == 'pyside6':
+    from PySide6 import QtCore, QtGui, QtOpenGL, QtWidgets    # noqa: F401
+    from PySide6.QtCore import Signal, Slot    # noqa: F401
+
+elif bindings == 'pyqt6':
+    from PyQt6 import QtCore, QtGui, QtOpenGL, QtWidgets    # noqa: F401
+    from PyQt6.QtCore import pyqtSignal as Signal    # noqa: F401
+    from PyQt6.QtCore import pyqtSlot as Slot    # noqa: F401
 
 else:
     bindings = ''

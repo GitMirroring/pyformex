@@ -122,7 +122,11 @@ def showMessage(text, actions=['OK'], level='info', align='00',
     """
     if nice and not text.startswith('..'):
         text = utils.forceRest(f'pyformex {level}\n' + text)
-    return pf.GUI.popupMessage(text, level=level, actions=actions, **kargs)
+    if pf.GUI:
+        return pf.GUI.popupMessage(text, level=level, actions=actions, **kargs)
+    else:
+        from pyformex.gui.guimain import Gui
+        return Gui.popupMessage(None, text, level=level, actions=actions, **kargs)
 
 
 def showInfo(text, actions=['OK'], modal=True, **kargs):
@@ -144,6 +148,7 @@ def ack(question, **kargs):
     return ask(question, ['Yes', 'No'], **kargs) == 'Yes'
 
 
+# TODO: crashes with 3.12
 def showText(text, *, format='', itemtype='text', actions=[('OK',)], modal=True,
              mono=False, caption='pyFormex Text Display'):
     """Display a text in a dialog window.

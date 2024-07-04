@@ -453,8 +453,8 @@ class MenuBar(QtWidgets.QMenuBar, BaseMenu):
     def __init__(self, title='MenuBar', parent=None, before=None,
                  items=None, func=None):
         """Create the menubar."""
+        self._title = title  # QMenuBar does not have title
         super().__init__()
-        self._title = title  # QMEnuBar does not have title
         BaseMenu.__init__(self, parent, before=before, items=items, func=func)
 
     def title(self):

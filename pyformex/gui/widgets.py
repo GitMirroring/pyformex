@@ -658,7 +658,7 @@ class InputText(InputItem):
             if height < 0:
                 height = docsize.height() + (
                     self.input.height() - self.input.viewport().height())
-                height = max(height, 0.75*width)
+                height = max(height, int(0.75*width))
             size = QtCore.QSize(width, height)
         else:
             size = QtWidgets.QTextEdit.sizeHint(self.input)
