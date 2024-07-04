@@ -73,11 +73,11 @@ def createPointsOnSurface():
     """Interactively create points on the selected TriSurface.
 
     """
-    from . import tools_menu
+    from . import Tools
     pm = pf.pmgr()
     S = pm.get_sel(clas=TriSurface, single=True)
     if S:
-        P = tools_menu.createPoints2D(surface=S)
+        P = Tools.createPoints2D(surface=S)
         if P is not None:
             pname = pf.autoName('coords').peek()
             res = pg.askItems([
@@ -97,6 +97,7 @@ def showBorder():
     pm = pf.pmgr()
     S = pm.get_sel(clas=TriSurface, single=True)
     if S:
+        pm.draw_sel(color=0)
         border = S.borderMeshes()
         if border:
             print("The border consists of %s parts" % len(border))
@@ -387,7 +388,7 @@ def showFeatureEdges():
     pm = pf.pmgr()
     S = pm.get_sel(clas=TriSurface, single=True)
     if S:
-        pm.draw_sel()
+        pm.draw_sel(color=0)
         res = pg.askItems([
             _I('angle', 60.),
             _I('minangle', -60.),
@@ -683,7 +684,7 @@ def split():
     pm = pf.pmgr()
     S = pm.get_sel(clas=TriSurface, single=True)
     if S:
-        print(S.split(base=pf.PM.selection[0], verbose=True))
+        print(S.split(pf.PM.selection[0], verbose=True))
 
 
 def coarsen():
@@ -719,40 +720,44 @@ def boolean():
     '-' : difference,
     '*' : interesection
     """
-    surfs = pf.PF.contents(clas=TriSurface)
-    if len(surfs) == 0:
-        pf.warning("You currently have no exported surfaces!")
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=TriSurface)
+    if len(S) != 2:
+        pf.error("You should select exactly two surfaces!")
         return
-
+    names = pm.selection
     ops = ['+ (Union)', '- (Difference)', '* (Intersection)']
     res = pg.askItems(caption='Boolean Operation', items=[
-        _I('surface 1', choices=surfs),
-        _I('surface 2', choices=surfs),
+        _I('surface 1', choices=names, default=names[0]),
+        _I('surface 2', choices=names, default=names[1]),
         _I('operation', choices=ops),
         _I('check self intersection', False),
         _I('verbose', False),
     ])
     if res:
-        SA = pf.PF[res['surface 1']]
-        SB = pf.PF[res['surface 2']]
+        name0, name1 = res['surface 1'], res['surface 2']
+        SA = pf.PF[name0]
+        SB = pf.PF[name1]
         SC = SA.boolean(SB, op=res['operation'].strip()[0],
                         check=res['check self intersection'],
                         verbose=res['verbose'])
-        pf.PF.update({'__auto__': SC})
-        pf.PF._geometry.set('__auto__')
-        pf.PF._geometry.draw()
+        if not SC:
+            pf.error("The boolean operation on (name0, name1) failed")
+            return
+        name = next(pf.autoName('trisurface'))
+        pm.set_sel([SC], [name], fname='TriSurface')
 
 
 def intersection():
     """Intersection curve of two surfaces."""
-    surfs = pf.PF.contents(clas=TriSurface)
-    if len(surfs) == 0:
+    names = pf.PF.contents(clas=TriSurface)
+    if len(names) == 0:
         pf.warning("You currently have no exported surfaces!")
         return
 
     res = pg.askItems(caption='Intersection Curve', items=[
-        _I('surface 1', choices=surfs),
-        _I('surface 2', choices=surfs),
+        _I('surface 1', choices=names),
+        _I('surface 2', choices=names),
         _I('check self intersection', False),
         _I('verbose', False),
     ])

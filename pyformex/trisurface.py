@@ -3052,10 +3052,14 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         ----
         This method uses the external command 'gtsset' and will not run if
         it is not installed (available from pyformex/extras).
+        If the boolean operation fails, None is returned.
         """
         from pyformex.plugins.gts_itf import gtsset
-        return gtsset(self, surf, op, filt='', ext='.gts',
-                      check=check, verbose=verbose).fuse().compact()
+        S = gtsset(self, surf, op, filt='', ext='.gts',
+                   check=check, verbose=verbose)
+        if S is not None:
+            S = S.fuse().compact()
+        return S
 
 
     def intersection(self, surf, check=False, verbose=False):

@@ -263,6 +263,7 @@ class ProjectManager(pg.Dialog):
             'Accept': self.accept_sel,
             'Cancel': self.cancel_sel,
             'Hide': self.hide,
+            'Refresh': self.refresh,
             'Select All': self.select_all,
             'Deselect All': self.deselect_all,
         }
@@ -275,7 +276,6 @@ class ProjectManager(pg.Dialog):
             'Clear': self.clear_proj,
             'List All': self.list_all,
             'List Matches': self.list_matches,
-            'Refresh': self.refresh,
         }
         self.sel_actions = {
             'List': self.list_sel,
@@ -297,6 +297,12 @@ class ProjectManager(pg.Dialog):
         sort = pf.utils.rev_lookup(self._sortmethods, typename)
         items = [
             _C('', [
+                _I('_objects', itemtype='label',
+                   text='Filtered contents / Selection:'),
+                _I('objects', itemtype='select', text='',
+                   choices=self.proj.contents(fname), empty_ok=True, maxh=-2),
+            ], stretch=False),
+            _C('', [
                 _I('dial_actions', text='Dialog:', itemtype='label'),
                 _I('paction', choices=list(self.dial_actions.keys()),
                    itemtype='push', text='',
@@ -309,17 +315,19 @@ class ProjectManager(pg.Dialog):
                 _I('action', choices=list(self.sel_actions.keys()),
                    itemtype='push', text='',
                    func=self.on_sel_action, count=3, checkable=False),
-            ]),
-            _C('', [
-                _I('_objects', itemtype='label',
-                   text='Filtered contents / Selection:'),
-                _I('objects', itemtype='select', text='',
-                   choices=self.proj.contents(fname), empty_ok=True, maxh=-2),
-            ], stretch=False),
-            _H('', [
-                _I('filter', fname, text='Filter',
+                _I('filter', fname, text='Filter',   # BELOW 'objects' !!
                    choices=self.proj.available_filters(),
                    func=self.refresh, spacer='r'),
+                _I('like', '', func=self.refresh, text='Names matching',
+                   tooltip="A regular expression to match the full object key"),
+                _I('clas', '', text='Type(s)',
+                   tooltip="A class or tuple of classes"),
+            ]),
+            _H('', [
+                _I('display', self.proj.display, text='Display',
+                   choices=list(self.proj._display.keys()),
+                   tooltip="How to display the object",
+                   func=self.refresh_choices, spacer=''),
                 _I('sort', sort, text='Sort',
                    choices=list(self._sortmethods.keys()),
                    tooltip="How to sort the contents",
@@ -330,17 +338,9 @@ class ProjectManager(pg.Dialog):
                 _I('ignore', ignore, text='Ignore case',
                    tooltip="How to sort the contents",
                    func=self.refresh_choices, spacer='r'),
-                _I('display', self.proj.display, text='Display',
-                   choices=list(self.proj._display.keys()),
-                   tooltip="How to display the object",
-                   func=self.refresh_choices, spacer=''),
             ]),
-            _H('', [
-                _I('like', '', func=self.refresh, text='Names matching',
-                   tooltip="A regular expression to match the full object key"),
-                _I('clas', '', text='Type(s)',
-                   tooltip="A class or tuple of classes"),
-            ]),
+            # _H('', [
+            # ]),
         ]
         enablers = [
             # ('clas', '**custom**', 'customclas')
@@ -493,14 +493,14 @@ class ProjectManager(pg.Dialog):
             bb = pf.bbox(self.sel_values)
             print("** Overall:", fmt_bbox(bb))
 
-    def draw_sel(self, clear=True, **kargs):
+    def draw_sel(self, clear=True, annot=None, **kargs):
         # print("DRAWING WITH ", kargs)
         # print(pf.canvas.camera.angles)
         pf.draw(self.selection, clear=clear, **kargs)
         if Annotations._active:
             # print("Drawing Annotations")
             # print(pf.canvas.camera.angles)
-            Annotations.draw(self.selection, clear=False, **kargs)
+            Annotations.draw(self.selection, annot=annot)
             print(pf.canvas.camera.angles)
 
     def select_all(self):
@@ -755,7 +755,7 @@ class ProjectManager(pg.Dialog):
         if remember:
             self.proj.remember(names)
         self.proj.update2(names, values)
-        self.draw_sel(ontop=True)
+        self.draw_sel()
         if remember:
             pg.draw(self.proj._saved, color='yellow', bbox=None, clear=False,
                     wait=False)
