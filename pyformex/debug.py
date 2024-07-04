@@ -28,14 +28,18 @@
 """Control debug and verbosity output.
 
 """
-from enum import Flag
+import sys
+import enum
 import pyformex as pf
 
 __all__ = ['DEBUG', 'debugon', 'verbosity']
 
 
-# TODO: test fails for Python 3.9: also shows NONE and ALL
-class DEBUG(Flag):
+kargs = {} if sys.version_info.minor < 12 else {
+    # Python3.12 defaults enum.Flag boundary to 'strict', reset it
+    'boundary': enum.FlagBoundary.CONFORM}
+
+class DEBUG(enum.Flag, **kargs):
     """A class with debug items.
 
     This class holds the defined debug items as attributes.
@@ -81,12 +85,18 @@ class DEBUG(Flag):
     DEBUG.PGF
     DEBUG.VTK
     DEBUG.DOCTEST
+
+    >>> print((DEBUG.INFO | DEBUG.CONFIG | DEBUG.LIB) & DEBUG.ALL)
+    DEBUG.INFO|CONFIG|LIB
     """
     NONE = 0
     (INFO, WARNING, CONFIG, DETECT, HELP, MEM, SCRIPT, GUI, MENU, DRAW,
      CANVAS, OPENGL, LIB, MOUSE, APPS, IMAGE, PICK, MISC, ABQ, WIDGET, PROJECT,
      WEBGL, MULTI, LEGACY, PLUGIN, UNICODE, FONT, PGF, VTK, DOCTEST,
      ) = (2**i for i in range(30))
+
+    # If we allow the strict boundary, we can not use the -1
+    # if sys.version_info.minor < 11:  # For newer Python, define this later
     ALL = -1
 
     @classmethod
@@ -117,6 +127,10 @@ class DEBUG(Flag):
         from operator import or_
         from functools import reduce
         return reduce(or_, [cls.item(name) for name in names])
+
+# If we use the 'strict' boundary in Python >= 3.12, we can define ALL here
+# if sys.version_info.minor >= 11:   #
+#     DEBUG.ALL = DEBUG(DEBUG._flag_mask_)
 
 
 def debugon(topics):
