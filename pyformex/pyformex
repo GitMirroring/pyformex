@@ -75,8 +75,9 @@ PYOPTS=-O    # Python interpreter options
 VERSION=   # A specified pyFormex version
 
 # Undocumented PRE-pyformex options
-# -D    debug this script and remove -O options (should be given as first)
-# -V    show installed pyformex versions
+# -D      debug this script and remove -O options (should be given as first)
+# -Ppyver Python version to use, default is 3
+# -V      show installed pyformex versions
 # -Vver:  use pyFormex version ver
 # anything but --*, -h, -c, -m: PYTHON options
 # Python option arguments should be joined to the option like: -Wdefault
@@ -87,6 +88,7 @@ while [ "${1::1}" = "-" ]; do
 	-- ) shift; break ;;
 	--* | -h | -c | -m ) break ;;
 	-D ) ECHO="echo"; PYOPTS= ;;
+	-P* ) PYTHON="python${1:2}" ;;
 	-V* ) VERSION="${1:2}"
 	      [ -z "$VERSION" ] && VERSION='?'
 	      ;;

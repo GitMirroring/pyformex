@@ -61,6 +61,34 @@ def description():
                 s.append(line)
 
 
+class DescriptionHelpFormatter(argparse.RawDescriptionHelpFormatter):
+    """Help message formatter which retains some formatting in descriptions.
+
+    The default argparse.HelpFormatter removes all newlines and wraps the text.
+    The optional argparse.RawDescriptionHelpFormatter keeps everything as is,
+    without any wrapping.
+
+    This class is a combination of both, allowing text wrapping while still
+    having the possibility of paragraphs and raw formatted sections. It splits
+    the text in parts (paragraphs) at double newlines ('\n\n`).
+    Parts starting with '<raw>' are then formatted as raw text (with the '<raw>'
+    removed), while other parts are formatted as wrapped text. The results are
+    joined with a newline. Use four newlines to create an empty line in the
+    output.
+    """
+    def _fill_part(self, text, width, indent):
+        if text.startswith('<raw>'):
+            text = text[5:]
+            formatter = argparse.RawDescriptionHelpFormatter
+        else:
+            formatter = argparse.HelpFormatter
+        return formatter._fill_text(self, text, width, indent)
+
+    def _fill_text(self, text, width, indent):
+        return '\n'.join(self._fill_part(part, width, indent)
+                         for part in text.split('\n\n'))
+
+
 def createParser():
     """Create a parser for the pyFormex command line.
 
@@ -70,17 +98,41 @@ def createParser():
         A parser for the pyFormex command line.
     """
     import pyformex as pf
-    desc = description() + " More info on http://pyformex.org"
+    desc = description() + " More info on http://pyformex.org."
     epilog = """
-All pyFormex options are available as long options.
-pyFormex options and arguments may be preceded with (short) options for the
-Python interpreter. --, -h or -c force the start of pyFormex options.
-Example: pyformex -v -- -v0 will pass -v to Python and -v0 to pyFormex.
+All pyFormex options are long options, except for a few ones that have a
+short alias: -c, -h, -v.
+
+The 'pyformex' executable script also accepts some Python related short options
+that influence the Python interpreter startup and pyFormex package selection.
+These startoptions must be specified before the pyFormex options and arguments.
+Any long option ('--*), '-h', '-c', or '--' will end the startoptions and
+pass the remaining ones to pyFormex. Startoptions can not be used when pyFormex
+is launched from an already running Python interpreter. If a startoption
+takes a parameter, it should be joined with the option like in '-Wdefault'.
+
+
+
+<raw>startoptions:
+  -D      Show the executable script verbose output, do not use Python
+          optimizations and acknowledge assert statements.
+  -PVER   Use Python3 version VER. If provided, a Python executable 'pythonVER'
+          will be used. Default is 3.
+  -V      Show installed pyFormex versions (for multiversion installations)
+  -VVER   Use pyFormex version VER. If provided, pyformex will be imported
+          from a package 'pyformex-ver', allowing to select a version in
+          multiversion installs. The default is to import package 'pyformex'.
+  --      End the startup options. The following will be passed to the running
+          pyFormex. Example: 'pyformex -v -- -v0' will pass -v to Python and
+          -v0 to pyFormex.
+
+Other Python options reported by 'python3 -h' may or may not be applicable.
 """
     parser = argparse.ArgumentParser(
         prog=pf.__name__,
         description=desc,
         epilog=epilog,
+        formatter_class=DescriptionHelpFormatter,
         add_help=False,  # Because we do not want to exit here on help!
     )
 
