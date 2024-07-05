@@ -550,7 +550,7 @@ def main(args=[]):  # noqa: C901
 
         if not pf.options.gui:
             # Display the banner now
-            pf.print(pf.banner())
+            pf.printwrap(pf.banner())
 
         # Display the startup warnings
         if pf._startup.messages:

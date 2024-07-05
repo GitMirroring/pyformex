@@ -1462,12 +1462,7 @@ You should seriously consider to bail out now!!!
 
     # setup the console
     pf.GUI.console.clear()
-    pf.GUI.console.writecolor(
-        f"{pf.fullversion()}   (C) Benedict Verhegghe\n"
-        "pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, "
-        "and you are welcome to redistribute it under the conditions of the "
-        "GNU General Public License, version 3 or later. See Help->License "
-        "or the file COPYING for details.")
+    pf.GUI.console.writecolor(pf.banner())
 
     # Set interaction functions
 

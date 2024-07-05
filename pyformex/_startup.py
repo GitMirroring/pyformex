@@ -34,7 +34,7 @@ import importlib.machinery
 
 import pyformex as pf
 
-__all__ = ['version', 'fullversion', 'banner',
+__all__ = ['version', 'fullversion', 'banner', 'printwrap',
            'FatalError', 'RequirementsError', 'ImplementationError',
            'pyformexdir', '_installtype',
            ]
@@ -46,13 +46,13 @@ __branch__ = "master"
 # We support 3.8+ only, because we use self documenting f-strings
 minimal_version = 0x03080000
 target_version = 0x030B0000
-numpy_version = '>=1.16'
+numpy_version = ['>=1.16', '<2.0']
 
 _license_ = (
     "pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, "
     "and you are welcome to redistribute it under the conditions of the "
-    "GNU General Public License, version 3 or later. See Help->License "
-    "or the file LICENSE for details.")
+    "GNU General Public License, version 3 or later. For details see the "
+    "LICENSE file or the Help->License menu option in the GUI.")
 
 def version():
     """Return a string with the pyFormex name and version"""
@@ -68,7 +68,7 @@ def fullversion():
 
 def banner():
     """Return the program banner"""
-    return f"{pf.fullversion()}  (C) Benedict Verhegghe\n" + _license_
+    return f"{pf.fullversion()}  (C) Benedict Verhegghe\n" + _license_ + '\n'
 
 
 messages = []
@@ -113,7 +113,7 @@ if sys.hexversion < minimal_version:
     # Older than minimal
     y = human_version(sys.hexversion)
     m = human_version(minimal_version)
-    raise RequirementsError(f"""
+    raise RequirementsError(f"""\
 Your Python version is {y}, but pyFormex requires Python >= {m}.
 We advice you to upgrade your Python version.
 """)
@@ -122,16 +122,14 @@ if sys.hexversion & 0xFFFF0000 > target_version:
     # Major,minor newer than target:
     y = human_version(sys.hexversion)
     t = human_version(target_version)
-    messages.append(f"""
-Your Python version is {y}, but {version()} has only been tested
-with Python <= {t}. We expect {version()} to run correctly with
-your Python version, but if you encounter problems, please
-contact the developers at http://pyformex.org.
-""")
+    messages.append(
+        f"Your Python version is {y}, but {version()} has only been tested\n"
+        f"with Python <= {t}. We expect {version()} to run correctly with\n"
+        f"your Python version, but if you encounter problems, please\n"
+        f"contact the developers at http://pyformex.org."
+    )
 
 # TODO: the source tree stuff could be moved to a separate module
-
-
 def run_cmd(cmd):
     """Run command"""
     import subprocess
@@ -190,8 +188,8 @@ def checkRebuildLibraries(pyformexdir, libraries):
         # No success
         messages.append(
             f"Even after an attempt to recompile there remained some"
-            f"out of date libraries in {libdir}: {nok}."
-            "\nYou should probably exit pyFormex, fix the problem and "
+            f"out of date libraries in {libdir}: {nok}.\n"
+            "You should probably exit pyFormex, fix the problem and "
             "then restart pyFormex.")
 
 
@@ -244,10 +242,18 @@ def detect_installtype():
     return pyformexdir, installtype
 
 
+def printwrap(text, **kargs):
+    """Print a text wrapped to terminal size"""
+    import textwrap
+    if 'width' not in kargs:
+        kargs['width'], _ = os.get_terminal_size()
+    print(textwrap.fill(text, **kargs))
+
 pyformexdir, _installtype = detect_installtype()
 if messages:
-    print("Startup messages:")
-    print(messages)
+    print("** pyFormex startup message **\n")
+    print('\n\n'.join(messages))
+    print()
     messages = []
 
 
