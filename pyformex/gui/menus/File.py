@@ -151,15 +151,15 @@ def saveIcon():
         image.saveIcon(fn, size=32)
 
 
-viewer = None
-def showImage():
-    """Display an image file"""
-    from pyformex.gui.imageViewer import ImageViewer
-    global viewer
-    fn = pg.askFilename(filter='img')
-    if fn:
-        viewer = ImageViewer(pf.app, fn)
-        viewer.show()
+# viewer = None
+# def showImage():
+#     """Display an image file"""
+#     from pyformex.gui.imageViewer import ImageViewer
+#     global viewer
+#     fn = pg.askFilename(filter='img')
+#     if fn:
+#         viewer = ImageViewer(pf.app, fn)
+#         viewer.show()
 
 
 def createMovieInteractive():
@@ -297,8 +297,7 @@ menu_items = [
     ('Create Movie', createMovieInteractive),
     ('Stop MultiSave', stopMultiSave),
     ('Save as Icon', saveIcon),
-    ('Show Image', showImage),
-    ## ('Export as PGF', exportPGF),
+    # ('Show Image', showImage),
     ('Export as WebGL', exportWebGL),
     ('Export as multiscene WebGL', multiWebGL),
     ('Show exported WebGL', showWebGL),
