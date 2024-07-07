@@ -102,12 +102,13 @@ def setAppDirs():
                 parent = str(p.path.parent)
                 if parent in sys.path:
                     sys.path.remove(parent)
-        print('SYSPATH IS NOW:', sys.path)
 
     _appdirs.clear()
     for p in pf.cfg['appdirs']:
+        print("APPDIR", p)
         try:
             _appdirs.append(AppDir(p[1], p[0]))
+            print('SYSPATH IS NOW:', sys.path)
         except Exception:
             # Silently skip invalid paths
             if pf.debugon(pf.DEBUG.CONFIG):

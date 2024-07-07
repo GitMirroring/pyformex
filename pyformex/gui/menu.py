@@ -32,7 +32,7 @@ the pyFormex GUI menu system.
 import pyformex as pf
 from pyformex import utils
 from pyformex.path import Path
-from pyformex.gui import QtGui, QtCore, QtWidgets, QPixmap
+from pyformex.gui import QtGui, QtCore, QtWidgets, QPixmap, QAction
 
 ############################# Menu ##############################
 
@@ -178,11 +178,11 @@ class BaseMenu():
                     #     # elif 'args' in options:
                     # else:
                     # else:
-                    #     a = QtWidgets.QAction(txt, parent=self)
+                    #     a = QAction(txt, parent=self)
                     #     a.triggered.connect(val)
                 else:
                     # don't know what to do: just store it
-                    a = QtWidgets.QAction(txt, parent=self)
+                    a = QAction(txt, parent=self)
                     a.setData(val)
                 self.insert_action(a, before)
                 for k, v in options.items():
@@ -285,7 +285,7 @@ class BaseMenu():
             i = self.index(text)
             if i >= 0:
                 return self.actions()[i]
-        elif isinstance(text, QtWidgets.QAction):
+        elif isinstance(text, QAction):
             return text
         return None
 
@@ -464,7 +464,7 @@ class MenuBar(QtWidgets.QMenuBar, BaseMenu):
 ###################### Action List #########################################
 
 
-class Action(QtWidgets.QAction):
+class Action(QAction):
     """An Action is an executable menu item.
 
     The Action class provides some extra functionality over the default QAction.

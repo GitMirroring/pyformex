@@ -427,8 +427,9 @@ def main(args=[]):  # noqa: C901
     pf._import_language(core)
 
     # Process the cmdtools options (depend upon pf.options being set)
+    # print("BEFORE", pf.options)
     from .cmdtools import processOptions
-    if processOptions(options) is not None:
+    if processOptions(pf.options) is not None:
         return 0
 
     ## Load the user configuration ##
@@ -502,11 +503,14 @@ def main(args=[]):  # noqa: C901
     if pf.cfg['syspath']:
         sys.path.extend(pf.cfg['syspath'])
 
+    print("SYSPATH", sys.path)
+
     # Set application paths
     if pf.debugon(pf.DEBUG.INFO):
         print("Loading AppDirs")
     from pyformex import apps
     apps.setAppDirs()
+    print("SYSPATH2", sys.path)
 
     args = pf.options.args
     # check if we have batch tasks (inline script or script file)

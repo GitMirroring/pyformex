@@ -426,9 +426,11 @@ def processOptions(options):
 
     if options.detect:
         from . import software
-        from . import _main
-        _main.override_config('bindings', 'gui/bindings')
-        from pyformex import gui  # noqa: F401 (to get correct bindings)
+        # from . import _main
+        # _main.override_config('bindings', 'gui/bindings')
+        # print("DETECT", pf.options)
+        # from pyformex import gui  # noqa: F401 (to get correct bindings)
+        pf.Module.unload = True  # allows detection of all bindings
         print("Detecting installed helper software")
         print(software.reportSoftware(color=True))
         return 0

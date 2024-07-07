@@ -35,9 +35,13 @@ import pyformex as pf
 __all__ = ['DEBUG', 'debugon', 'verbosity']
 
 
-kargs = {} if sys.version_info.minor < 12 else {
+try:
     # Python3.12 defaults enum.Flag boundary to 'strict', reset it
-    'boundary': enum.FlagBoundary.CONFORM}
+    kargs = {'boundary': enum.FlagBoundary.CONFORM}
+except AttributeError:
+    # Python < 3.11 did not have the FlagBoundary
+    kargs = {}
+
 
 class DEBUG(enum.Flag, **kargs):
     """A class with debug items.

@@ -210,7 +210,7 @@ def settings():
     if not cur.exists():
         pf.cfg['gui/splash'] = cur = pf.refcfg['gui/splash']
     splashviewer = pf.widgets.ImageView(cur, maxheight=200)
-    bindings_choices = ('any',) + pf.gui.known_bindings
+    bindings_choices = ('any',) + tuple(pf.gui.known_bindings)
     bindings_current = pf.cfg['gui/bindings'].lower()
     console_options = [
         _I(f := f'console/{t}', pf.cfg[f])

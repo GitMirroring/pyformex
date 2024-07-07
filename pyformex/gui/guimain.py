@@ -36,7 +36,7 @@ import datetime
 import pyformex as pf
 from pyformex import process
 from pyformex import utils
-from pyformex.gui import (QtCore, QtGui, QtWidgets, QPixmap)
+from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap
 from pyformex.gui import signals
 from pyformex.gui import qtgl
 from pyformex.gui import qtutils

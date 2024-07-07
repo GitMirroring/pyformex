@@ -99,6 +99,12 @@ class Version(list):
                        for c in self)
 
 
+def is_namespace(module):
+    """Check if a module is a namespace package"""
+    return (hasattr(module, "__path__") and
+            getattr(module, "__file__", None) is None)
+
+
 class Software(metaclass=RegistryMeta):
     """Register for software versions.
 
@@ -355,6 +361,16 @@ However, the required version for that software could not be found.
                         f"'{name}' ({realname}) not found")
 
 
+def del_mod_parents(modname):
+    """Delete a module and its parents"""
+    while True:
+        if modname not in sys.modules:
+            break
+        del sys.modules[modname]
+        modname, *tail = modname.rsplit('.', 1)
+        if not tail:
+            break
+
 
 class Module(Software):
     """Register for Python module version detection rules.
@@ -433,6 +449,8 @@ class Module(Software):
     pyformex.software.RequirementError: Required version >= 1.3.0 \
      of Module 'foo' (FooBar) not found
     """
+    unload = False
+
     def __init__(self, name, modname=None, attr=None, incompatible=None):
         """Create a registered Python module detection rule"""
         super().__init__(name)
@@ -480,6 +498,13 @@ class Module(Software):
             m = importlib.import_module(self.name)
             if pf.debugon(pf.DEBUG.DETECT):
                 print(m)
+            if is_namespace(m):
+                msg = f"Module {self.name} is a namespace package at {m.__path__}"
+                del_mod_parents(self.name)
+                raise ImportError(msg)
+            if self.unload and self.name[:4] in ('PySi', 'PyQt'):
+                print(f"UNLOADING {self=}, {self.name=}")
+                del_mod_parents(self.name)
             if isinstance(self.attr, str):
                 # simple attribute in loaded module
                 ver = (self.attr,)
@@ -498,6 +523,9 @@ class Module(Software):
             # failure: unregistered, unexisting, missing attribute
             if fatal:
                 raise e
+            else:
+                if pf.debugon(pf.DEBUG.DETECT):
+                    print(e)
             m = ''
             # If the attribute is a callable, call it
         if callable(m):
@@ -527,16 +555,15 @@ Module('numpy')
 Module('pil', modname='PIL')
 Module('pydicom')
 Module('pyopengl', modname='OpenGL')
-Module('pyqt5', modname='PyQt5.QtCore',
-       attr='PYQT_VERSION_STR',
-       incompatible=('PyQt6', 'PySide2', 'PySide6'))
-Module('pyqt5gl', modname='PyQt5.QtOpenGL',
-       attr=('PyQt5.QtCore', 'PYQT_VERSION_STR'),
-       incompatible=('PyQt6', 'PySide2', 'PySide6'))
-Module('pyqt6', modname='PyQt6.QtCore',
-       attr='PYQT_VERSION_STR',
+if sys.version_info.minor < 12:
+    Module('pyqt5', modname='PyQt5.QtCore', attr='PYQT_VERSION_STR',
+           incompatible=('PyQt6', 'PySide2', 'PySide6'))
+    Module('pyqt5gl', modname='PyQt5.QtOpenGL',
+           attr=('PyQt5.QtCore', 'PYQT_VERSION_STR'),
+           incompatible=('PyQt6', 'PySide2', 'PySide6'))
+    Module('pyside2', modname='PySide2', incompatible=('PyQt5', 'PyQt6', 'PySide6'))
+Module('pyqt6', modname='PyQt6.QtCore', attr='PYQT_VERSION_STR',
        incompatible=('PyQt5', 'PySide2', 'PySide6'))
-Module('pyside2', modname='PySide2', incompatible=('PyQt5', 'PyQt6', 'PySide6'))
 Module('pyside6', modname='PySide6', incompatible=('PyQt5', 'PyQt6', 'PySide2'))
 Module('scipy')
 Module('sphinx')

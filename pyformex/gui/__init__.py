@@ -45,6 +45,8 @@ known_bindings = ['pyside2', 'pyqt5', 'pyside6', 'pyqt6']
 if sys.version_info.minor >= 12:
     known_bindings.remove('pyside2')  # PySide2 segfaults with Python 3.12
 
+# bindings = pf.options.bindings
+# if not bindings:
 bindings = pf.cfg['gui/bindings'].lower()
 
 if bindings in known_bindings:
@@ -53,39 +55,39 @@ else:
     # Try using any existing bindings
     bindings = ''
     for b in known_bindings:
-        if pf.Module.has(b):
+        if pf.Module[b].detect():
             bindings = b
             break
 
+# Import the proper bindings: import these modules only from here!
 if bindings == 'pyside2':
     from PySide2 import QtCore, QtGui, QtOpenGL, QtWidgets    # noqa: F401
-    from PySide2.QtCore import Signal, Slot    # noqa: F401
-
 elif bindings == 'pyqt5':
     from PyQt5 import QtCore, QtGui, QtOpenGL, QtWidgets    # noqa: F401
-    from PyQt5.QtCore import pyqtSignal as Signal    # noqa: F401
-    from PyQt5.QtCore import pyqtSlot as Slot    # noqa: F401
-
 elif bindings == 'pyside6':
     from PySide6 import QtCore, QtGui, QtOpenGL, QtWidgets    # noqa: F401
-    from PySide6.QtCore import Signal, Slot    # noqa: F401
-
 elif bindings == 'pyqt6':
     from PyQt6 import QtCore, QtGui, QtOpenGL, QtWidgets    # noqa: F401
-    from PyQt6.QtCore import pyqtSignal as Signal    # noqa: F401
-    from PyQt6.QtCore import pyqtSlot as Slot    # noqa: F401
-
 else:
-    bindings = ''
-
-if not bindings:
     raise ValueError("\n" + "*"*40 + """
-The pyFormex GUI requires Python3 bindings for the Qt5 libraries.
-These are available as PySide2 or PyQt5 but I couldn't find either,
-so I can not continue.
-Install one of these bindings (at least its QtCore, QtGui, QtOpenGL
-and QtWidgets components) and then try again.
+The pyFormex GUI requires Python3 bindings for the Qt5 or Qt6 libraries.
+They are available as PySide2, PyQt5, PySide6 or PyQt6, but I couldn't find
+either of them, so I can not continue.
+Install one of these bindings and then try again.
+If it comes in several subpackages, install at least the
+QtCore, QtGui, QtOpenGL and QtWidgets components.
 """ + "*"*40)
+
+# Fix some uncompatible naming: import these names only from here!
+if bindings[:6] == 'pyside':
+    Signal, Slot = QtCore.Signal, QtCore.Slot
+else:
+    Signal, Slot = QtCore.pyqtSignal, QtCore.pyqtSlot
+
+if bindings[-1:] >= '6':
+    QAction = QtGui.QAction
+else:
+    QAction = QtWidgets.QAction
 
 
 if bindings == 'pyside2':
@@ -108,9 +110,12 @@ pf.Module.has('pil', fatal=True)
 
 # Some Qt wrappers
 
+# TODO: are these still needed???
+# Allow a Path to be passed instead of a str
 class QPixmap(QtGui.QPixmap):
     def __init__(self, *args):
         if isinstance(args[0], pf.Path):
+            print(f"QPIXMAP {args=}")
             args = (str(args[0]),) + args[1:]
         QtGui.QPixmap.__init__(self, *args)
 
@@ -118,6 +123,7 @@ class QPixmap(QtGui.QPixmap):
 class QImage(QtGui.QImage):
     def __init__(self, *args):
         if isinstance(args[0], pf.Path):
+            print(f"QIMAGE {args=}")
             args = (str(args[0]),) + args[1:]
         QtGui.QImage.__init__(self, *args)
 
