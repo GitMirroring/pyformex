@@ -105,10 +105,10 @@ def setAppDirs():
 
     _appdirs.clear()
     for p in pf.cfg['appdirs']:
-        print("APPDIR", p)
+        # print("APPDIR", p)
         try:
             _appdirs.append(AppDir(p[1], p[0]))
-            print('SYSPATH IS NOW:', sys.path)
+            # print('SYSPATH IS NOW:', sys.path)
         except Exception:
             # Silently skip invalid paths
             if pf.debugon(pf.DEBUG.CONFIG):

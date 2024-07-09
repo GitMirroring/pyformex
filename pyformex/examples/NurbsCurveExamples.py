@@ -61,7 +61,7 @@ def clearDecors():
     pf.undraw(_decors.knot_values)
 
 
-# TODO: This function should be merged with plugins.nurbs_menu.drawNurbs
+# TODO: This function should be merged with gui.menus.Nurbs.drawNurbs
 def drawNurbs(N, clear=True, **kargs):
     """Draw the Nurbs curve N, with options"""
     if not isinstance(N, pf.NurbsCurve):

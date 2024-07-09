@@ -41,7 +41,7 @@ Illustrates some special techniques on Nurbs Curves:
 import numpy as np
 import pyformex as pf
 from pyformex import _I, _G
-from pyformex.plugins.nurbs_menu import _options
+from pyformex.gui.menus.Nurbs import _options
 from .NurbsCurveExamples import drawNurbs, nurbs_book_examples, createNurbs
 _name = pf.Path(__file__).stem
 

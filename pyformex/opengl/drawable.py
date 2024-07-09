@@ -34,7 +34,6 @@ from OpenGL.arrays.vbo import VBO
 
 import pyformex as pf
 from pyformex import utils
-from pyformex import color
 from pyformex import geomtools as gt
 from pyformex import arraytools as at
 from pyformex.formex import Formex
@@ -201,7 +200,7 @@ class Drawable(Attributes):
             # And we always need this one
             # self.avbo = VBO(self.fcoords)
             self.useObjectColor = 1
-            self.objectColor = np.array(color.red)
+            self.objectColor = np.array(pf.color.red)
 
         elif self.color is not None:
             if self.color.ndim == 1:
@@ -240,7 +239,7 @@ class Drawable(Attributes):
         #
         if pf.options.fixcbo:
             if self.cbo is None:
-                self.cbo = VBO(np.array(color.red))
+                self.cbo = VBO(np.array(pf.color.red))
 
 
     # TODO: replace with changeColor?
@@ -1053,7 +1052,7 @@ class Actor(BaseActor):
             if mode == 'point':
                 D1 = Drawable(   # make faces opak
                     self, name=self.name+"_pick0", picking=True, lighting=False,
-                    color=np.array(color.black), alpha=1.0,
+                    color=np.array(pf.color.black), alpha=1.0,
                     opak=True, cullface='', drawface=0, **self.faces)
                 self._pickitems = [D0, D1]
         else:
@@ -1121,7 +1120,7 @@ class Actor(BaseActor):
         """Add or remove the edges depending on rendering mode"""
         if wiremode > 0 and self.edges is not None:
             opts = dict(name=self.name+"_wires", lighting=False,
-                        color=saneColor(color.black), opak=True)
+                        color=saneColor(pf.color.black), opak=True)
             D = None
             if wiremode == 1:
                 # all edges:
@@ -1254,7 +1253,7 @@ class Actor(BaseActor):
                 # We have a color index
                 # print(f"INDEX COLOR {colormap=}")
                 if colormap is None:
-                    colormap = np.array(color.palette)
+                    colormap = np.array(pf.color.palette)
                 color = colormap[color]
 
         # print("final color", color)

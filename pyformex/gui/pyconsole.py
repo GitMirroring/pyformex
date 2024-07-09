@@ -590,6 +590,8 @@ class ConsoleErrorProxy:
         self.console = console
     def write(self, s):
         self.console.writeerror(s)
+    def flush(self):
+        pass
 
 
 if __name__ == '__main__':

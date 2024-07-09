@@ -96,7 +96,7 @@ def run():
             pf.printc("Pan: rotate the camera around its vertical axis",
                       color='darkmagenta')
             func = cam.pan
-            inc = 30. / nsteps
+            inc = 45. / nsteps
         else:
             break
         do_2step(func, nsteps, inc)

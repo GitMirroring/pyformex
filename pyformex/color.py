@@ -367,6 +367,7 @@ class Color(tuple):
         """Return the ANSI escape sequence to set this color as background"""
         return ansi.bg(*self.RGB)
 
+    # TODO: memoize this
     def luminance(self, gamma=True):
         """Compute the luminance of a color.
 
@@ -391,6 +392,7 @@ class Color(tuple):
             r, g, b = self
         return 0.212655 * r + 0.715158 * g + 0.072187 * b
 
+    # TODO: memoize this
     def lightness(self):
         """Compute the perceived lightness of a color.
 

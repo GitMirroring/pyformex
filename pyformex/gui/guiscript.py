@@ -2335,7 +2335,7 @@ def drawFreeEdges(M, color='black'):
 
 
 def drawField(fld, comp=0, scale='RAINBOW', symmetric_scale=False,
-              cvalues=None, clageom=None, **kargs):
+              cvalues=None, clageom=None, legend=True, **kargs):
     """Draw intensity of a scalar field over a Mesh.
 
     Parameters
@@ -2363,6 +2363,8 @@ def drawField(fld, comp=0, scale='RAINBOW', symmetric_scale=False,
         the position and size (in pixels) of the colorscale. The default
         size is a height of 200 (adjusted down if the canvas is not high
         enough) and positioned near the lower left corner of the canvas.
+    legend: bool
+        If True (default) a color legend is shown. If False, it is omitted.
     **kargs:
         Other keyword arguments are passed to the draw function to draw
         the Geometry.
@@ -2409,15 +2411,16 @@ def drawField(fld, comp=0, scale='RAINBOW', symmetric_scale=False,
     CS = ColorScale(scale, vmin, vmax, vmid, 1., 1.)
     cval = np.array([CS.color(v) for v in data.flat])
     cval = cval.reshape(data.shape+(3,))
-    if clageom:
-        CLAx, CLAy, CLAw, CLAh = clageom
-    else:
-        CLAh = min(200, pf.canvas.height()-30)
-        CLAx = CLAy = CLAw = CLAh // 10
-    CLA = ColorLegend(CS, 256, CLAx, CLAy, CLAw, CLAh, scale=multiplier)
-    drawActor(CLA)
-    decorate(drawText(f"{fld.fldname} (1.e{-multiplier})",
-                      (10, 260), size=18, color='black'))
+    if legend:
+        if clageom:
+            CLAx, CLAy, CLAw, CLAh = clageom
+        else:
+            CLAh = min(200, pf.canvas.height()-30)
+            CLAx = CLAy = CLAw = CLAh // 10
+        CLA = ColorLegend(CS, 256, CLAx, CLAy, CLAw, CLAh, scale=multiplier)
+        drawActor(CLA)
+        decorate(drawText(f"{fld.fldname} (1.e{-multiplier})",
+                          (10, 260), size=18, color='black'))
     if fld.fldtype == 'node':
         draw(fld.geometry, color=cval[fld.geometry.elems], **kargs)
     else:

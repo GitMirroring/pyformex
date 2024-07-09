@@ -122,6 +122,7 @@ class dialog:
 dia = None
 
 def run():
+    global dia
     if dia is None:
         dia = dialog.create()
     else:

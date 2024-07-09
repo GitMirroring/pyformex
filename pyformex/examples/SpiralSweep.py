@@ -116,11 +116,11 @@ def createCrossSection(section, rotate, scale):
 
 def createSpiralCurve(turns, nseg, rfunc, coeffs, spiral3d, **kargs):
     from functools import partial
-    rf = partial(rfuncs[rfunc], coeffs=coeffs),
+    rf = partial(rfuncs[rfunc], a=coeffs)
     if spiral3d:
-        zf = lambda x, coeffs: spiral3d * rf(x, coeffs)
+        zf = lambda x: spiral3d * rf(x)
     else:
-        zf = lambda x, coeffs: 0.0
+        zf = lambda x: 0.0
     X = pf.simple.grid1(nseg+1).scale(turns*2*np.pi/nseg)
     Y = X.spiral((1, 0, 2), rfunc=rf, zfunc=zf, angle_spec=pf.RAD)
     return pf.PolyLine(Y)
@@ -129,17 +129,20 @@ def createSpiralCurve(turns, nseg, rfunc, coeffs, spiral3d, **kargs):
 def show():
     """Accept the data and draw according to them"""
     if not dialog.validate():
+        print("INVALID DATA")
         return
     pf.clear()
     res = dialog.results
+    print(res)
     spread = res.pop('spread')
     sweep = res.pop('sweep')
     nwires = res.pop('nwires')
     flyalong = res.pop('flyalong')
     upvector = res.pop('cross_upvector')
     cross = pf.utils.subDict(res, prefix='cross_', strip=True, remove=True)
-
+    print("SPIRAL: ", res)
     PL = createSpiralCurve(**res)
+    print(PL)
     drawSpiralCurve(PL, nwires, 'red', 'blue')
 
     if spread:

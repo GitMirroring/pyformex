@@ -503,14 +503,14 @@ def main(args=[]):  # noqa: C901
     if pf.cfg['syspath']:
         sys.path.extend(pf.cfg['syspath'])
 
-    print("SYSPATH", sys.path)
+    # print("SYSPATH", sys.path)
 
     # Set application paths
     if pf.debugon(pf.DEBUG.INFO):
         print("Loading AppDirs")
     from pyformex import apps
     apps.setAppDirs()
-    print("SYSPATH2", sys.path)
+    # print("SYSPATH2", sys.path)
 
     args = pf.options.args
     # check if we have batch tasks (inline script or script file)

@@ -149,7 +149,7 @@ def run_calpy(M, bcon, mats, matnod, loads):
 
 def run_postproc(M, outfile, displ, frc):
     """Run the postprocessing"""
-    from pyformex.plugins.postproc import frameScale
+    from pyformex.fe.postproc import frameScale
     FA = TA = None
 
     def showOutput():

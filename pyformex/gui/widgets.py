@@ -4166,7 +4166,7 @@ def setCustomColors(col):
     """Set custom colors in the QColorDialog
 
     col is a list of max. 16 color values (any values accepted by
-    color.Color
+    :class:~`pyformex.color.Color`.
     """
     custom_colors = col[:16]
     for i, c in enumerate(custom_colors):
@@ -4174,8 +4174,7 @@ def setCustomColors(col):
         # (alternately in the upper and lower row)
         # we convert this to show them from left to right in order
         j = 2*i if i < 8 else 2*(i-8)+1
-        color = Color(c)
-        color = QtGui.QColor(*color.RGB)
+        color = QtGui.QColor(*Color(c).RGB)
         QtWidgets.QColorDialog.setCustomColor(j, color)
 
 

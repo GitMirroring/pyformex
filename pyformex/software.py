@@ -555,12 +555,12 @@ Module('numpy')
 Module('pil', modname='PIL')
 Module('pydicom')
 Module('pyopengl', modname='OpenGL')
+Module('pyqt5', modname='PyQt5.QtCore', attr='PYQT_VERSION_STR',
+       incompatible=('PyQt6', 'PySide2', 'PySide6'))
+Module('pyqt5gl', modname='PyQt5.QtOpenGL',
+       attr=('PyQt5.QtCore', 'PYQT_VERSION_STR'),
+       incompatible=('PyQt6', 'PySide2', 'PySide6'))
 if sys.version_info.minor < 12:
-    Module('pyqt5', modname='PyQt5.QtCore', attr='PYQT_VERSION_STR',
-           incompatible=('PyQt6', 'PySide2', 'PySide6'))
-    Module('pyqt5gl', modname='PyQt5.QtOpenGL',
-           attr=('PyQt5.QtCore', 'PYQT_VERSION_STR'),
-           incompatible=('PyQt6', 'PySide2', 'PySide6'))
     Module('pyside2', modname='PySide2', incompatible=('PyQt5', 'PyQt6', 'PySide6'))
 Module('pyqt6', modname='PyQt6.QtCore', attr='PYQT_VERSION_STR',
        incompatible=('PyQt5', 'PySide2', 'PySide6'))

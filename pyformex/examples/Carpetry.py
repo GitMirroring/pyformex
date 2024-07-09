@@ -37,7 +37,7 @@ creation of colored value plots on surfaces.
 import random
 import pyformex as pf
 from pyformex import _I
-from pyformex.gui.menus import Surface as surface_menu
+from pyformex.gui.menus import Surface
 _name = pf.Path(__file__).stem
 
 
@@ -66,7 +66,7 @@ def run():
 
     M = pf.Mesh(eltype='quad4').subdivide(nx, ny).scale([nx, ny, 0.]).setProp(1)
 
-    V = surface_menu.SelectableStatsValues
+    V = Surface.SelectableStatsValues
     possible_keys = [k for k in V.keys() if not V[k][1]][:-1]
     nkeys = len(possible_keys)
 
@@ -92,19 +92,20 @@ def run():
             conversions.append('tri3')
 
         M = M.fuse().compact()
-        print("%s patches" % M.nelems())
-        print("conversions: %s" % conversions)
+        print(f"{M.nelems()} patches")
+        print(f"{conversions=}")
         # Coloring
         key = possible_keys[random.randint(0, nkeys-1)]
-        print("colored by %s" % key)
+        print(f"colored by {key}")
         func = V[key][0]
         S = pf.TriSurface(M)
         val = func(S)
-        pf.PF.update({'surface': S})
-        surface_menu.selection.set(['surface'])
-        surface_menu.showSurfaceValue(S, str(conversions), val, False)
-        for a in pf.canvas.scene.decorations+pf.canvas.scene.annotations:
-            pf.undraw(a)
+        pf.PF['surface'] = S
+        pm = pf.pmgr()
+        pm.selection = ['surface']
+        Surface.showSurfaceValue(S, str(conversions), val, False, legend=False)
+        # for a in pf.canvas.scene.decorations+pf.canvas.scene.annotations:
+        #     pf.undraw(a)
 
     pf.clear()
     pf.flat()

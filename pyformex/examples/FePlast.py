@@ -42,7 +42,7 @@ from pyformex import _I
 from pyformex.fe import FEModel, PropertyDB, ElemSection, ElemLoad
 from pyformex.fe.fe_abq import Step, Result, AbqData
 from pyformex.plugins import ccxdat
-from pyformex.plugins import postproc_menu
+from pyformex.fe import postproc_menu
 _name = pf.Path(__file__).stem
 
 
@@ -270,7 +270,7 @@ def run():
                         f"The results have been exported as {name}."
                         "You can now use the postproc menu to display results",
                         actions=['Cancel', 'OK']) == 'OK':
-                    postproc_menu.selection.set(name)
+                    pf.pmgr().selection = [name]
                     postproc_menu.selectDB(DB)
                     postproc_menu.open_dialog()
 

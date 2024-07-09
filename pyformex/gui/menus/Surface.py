@@ -352,14 +352,14 @@ def showStatisticsDialog():
     _stat_dia.show()
 
 
-def showSurfaceValue(S, txt, val, onEdges):
+def showSurfaceValue(S, txt, val, onEdges, legend=True):
     """Display a scalar value on the surface or its edges"""
     if onEdges:
         M = pf.Mesh(S.coords, S.edges)
     else:
         M = S
     fld = pf.Field(M, 'elemc', val)
-    pg.drawField(fld)
+    pg.drawField(fld, legend=legend)
     # drawText(txt, (10, 240), size=18)
 
 

@@ -251,9 +251,8 @@ def run():
     else:
         tmpdir = pf.TempDir()
         workdir = tmpdir.path
-    outfilename = workdir / 'WireStent_calpy.out'
-    outfile = open(outfilename, 'w')
-    print("Output is written to file '%s' in %s" % (outfilename, pf.Path.cwd()))
+    outfile = workdir / 'WireStent_calpy.out'
+    print("Output is written to file '%s' in %s" % (outfile, pf.Path.cwd()))
     with outfile.open('w') as fil:
         with redirect_stdout(fil):
             results = analysis(stent)
@@ -261,7 +260,7 @@ def run():
     if pf.options.gui:
         postproc(*results)
         if pf.ack("Show the analysis output file?"):
-            pf.showFile(outfilename)
+            pf.showFile(outfile)
 
 
 if __name__ == '__draw__':
