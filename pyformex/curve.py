@@ -1021,18 +1021,6 @@ class Curve(Geometry):
 
 
     # TODO: remove in 3.3
-    # Deprecated 2022-09-28. Kept for compatibility/convenience
-    @utils.deprecated_by('Curve.length')
-    def totalLength(self, t0, t1):
-        return self.length(u0=t0, u1=t1)
-
-    # TODO: remove in 3.3
-    # Deprecated 2022-09-08. Kept for compatibility/convenience
-    @utils.deprecated_by('Curve.approx')
-    def approximate(self, *args, **kargs):
-        return self.approx(*args, **kargs)
-
-    # TODO: remove in 3.3
     # Deprecated 2022-09-08.
     # Kept for extend parameter, until Curve.extend is implemented
     @utils.deprecated_by('Curve.pointsAt(Curve.atApprox)')

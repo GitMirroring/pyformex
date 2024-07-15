@@ -115,9 +115,9 @@ showline = False  # also show source line
 # message is an re
 # category and action are 1 character strings (see utils)
 # Beware! continuation characters are required if multiline
-filters = set( \
-#    (".*return_index", 'numpy'), \
-)
+filters = set([\
+    ('i', "Mean of empty slice", 'R', ''), \
+])
 
 ################# numpy #################
 [numpy]

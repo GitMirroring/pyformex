@@ -586,10 +586,14 @@ class Polygons(Geometry):
         w = np.where(np.isnan(vnormals).any(axis=-1))[0]
         if len(w) > 0:
             # replace nans with mean for polygon
+            # This does not work if all edges are colinear: we silence the
+            # numpy warning and let it the nan (like in TriSurface)
+            # TODO: check if we can catch the numpy warning and process
+            #       further with filter
             v = self.elems.where(w)[:, 0]
             for r, p in zip(w, v):
-                vnormals[r] = np.nanmean(
-                    vnormals[self.elems.rowslice(p)], axis=0)
+                vn = vnormals[self.elems.rowslice(p)]
+                vnormals[r] = np.nanmean(vn, axis=0)
         return vnormals
 
 

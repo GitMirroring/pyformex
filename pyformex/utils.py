@@ -204,9 +204,10 @@ def warningCategory(category):
     """
     _warn_category = {
         'P': PyformexWarning,
-        'R': PyformexRuntimeWarning,
+        'PR': PyformexRuntimeWarning,
         'W': Warning,
         'U': UserWarning,
+        'R': RuntimeWarning,
         'F': FutureWarning,
     }
     if category in _warn_category:
@@ -392,7 +393,7 @@ def show_warning(message, category, filename, lineno, file=None, line=None):
     if pf.GUI:
         if category == PyformexWarning:
             check = "Do not show this warning anymore in this and future sessions"
-        elif category == PyformexRuntimeWarning:
+        elif category in [PyformexRuntimeWarning, RuntimeWarning]:
             check = "Do not show this warning anymore during this session"
         else:
             check = None
