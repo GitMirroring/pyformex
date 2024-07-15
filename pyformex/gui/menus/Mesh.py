@@ -117,17 +117,17 @@ def subdivideMesh():
         pf.warning("I can only subdivide meshes with the same element type\n"
                    "Please narrow your selection before trying conversion.")
         return
-
-    oktypes = ['tri3', 'quad4']
     eltype = eltypes.pop()
-    if eltype not in ['tri3', 'quad4']:
-        pf.warning("I can only subdivide meshes of types %s" % ', '.join(oktypes))
-        return
-
-    if eltype == 'tri3':
+    if eltype in ('line2', 'tri3'):
         items = [_I('ndiv', 4)]
     elif eltype == 'quad4':
         items = [_I('nx', 4), _I('ny', 4)]
+    elif eltype == 'hex8':
+        items = [_I('nx', 4), _I('ny', 4), _I('nz', 4)]
+    else:
+        pf.warning(f"Can not (yet) subdivide meshes of type {eltype}")
+        return
+    items.append(_I('fuse', True, tooltip="Fuse the nodes in the result"))
     res = pf.askItems(items)
     if not res:
         return
@@ -135,7 +135,7 @@ def subdivideMesh():
         ndiv = [res['ndiv']]
     elif eltype == 'quad4':
         ndiv = [res['nx'], res['ny']]
-    pm.replace_sel([m.subdivide(*ndiv) for m in meshes])
+    pm.replace_sel([m.subdivide(*ndiv, fuse=res['fuse']) for m in meshes])
 
 
 def convertMesh():
@@ -202,8 +202,10 @@ def getBorderMesh():
     """
     pm = pmgr()
     if pm.check_sel(clas=pf.Mesh):
-        meshes = [M.getBorderMesh() for M in pm.sel_values]
-        pm.set_sel(meshes, suffix='_border')
+        meshes = [M.borderMesh() for M in pm.sel_values]
+        print("BEFORE", pm.selection)
+        pm.set_sel(meshes, suffix='_border', fname='Mesh')
+        print("AFTER", pm.selection)
 
 
 def colorByFront():

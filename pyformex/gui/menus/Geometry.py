@@ -1036,7 +1036,7 @@ def sectionizeSelection():
 
 
 def fly():
-    path = pf.PF['flypath']
+    path = pf.PF.get('flypath', None)
     if path is not None:
         pg.flyAlong(path)
     else:

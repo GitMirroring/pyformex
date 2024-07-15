@@ -720,7 +720,7 @@ class Project(TrackedDict):
         >>> dict(P)
         {'a': 0, 'b': 1, 'c': 2}
         """
-        self.update(zip(names, values))
+        self.update(zip(names, values, strict=True))
 
 
     def remember(self, names=None):

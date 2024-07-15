@@ -2692,6 +2692,8 @@ class Mesh(Geometry):
         ndiv_isint = [at.isInt(nd) for nd in ndiv]
         if not all(ndiv_isint) and fuse is None:
             fuse = True
+            print("FUSE", ndiv_isint, fuse)
+
 
         try:
             lndiv = [nd if isint else len(nd)-1
@@ -2703,6 +2705,7 @@ class Mesh(Geometry):
             if fuse is None:
                 fuse = True
             raise ValueError(f"Can not subdivide Mesh of eltype {eltype}")
+        print(f"FUSE {fuse=}")
         X = self.coords[self.elems]
         U = np.dot(wts, X).transpose([1, 0, 2]).reshape(-1, 3)
         e = np.concatenate([els+i*wts.shape[0] for i in range(self.nelems())])
@@ -2710,6 +2713,7 @@ class Mesh(Geometry):
         if self.prop is not None:
             M.setProp(at.repeatValues(self.prop, np.prod(lndiv)))
         if fuse:
+            print("FUSING NOW")
             M = M.fuse()
         return M
 

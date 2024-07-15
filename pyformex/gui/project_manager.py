@@ -722,14 +722,14 @@ class ProjectManager(pg.Dialog):
         """
         if names is None:
             names = self.selection
-        if len(names) != len(values):
-            raise ValueError("values and names should have the same length")
-        if suffix:
-            names = [name + suffix for name in names]
+            if suffix:
+                names = [name + suffix for name in names]
         self.proj.update2(names, values)
         if fname:
             self.set_filter(fname)
+        print("SET SELECTION", names)
         self.selection = names
+        print("DRAW SELECTION")
         self.draw_sel()
 
     def remember_sel(self):
