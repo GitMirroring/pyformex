@@ -249,6 +249,7 @@ def printwrap(text, **kargs):
         kargs['width'], _ = os.get_terminal_size()
     print(textwrap.fill(text, **kargs))
 
+
 pyformexdir, _installtype = detect_installtype()
 if messages:
     print("** pyFormex startup message **\n")

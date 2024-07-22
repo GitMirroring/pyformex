@@ -152,10 +152,10 @@ def load_user_config():  # noqa: C901
             if tmpdir.is_writable_dir():
                 pf.cfg['tmpdir'] = tmpdir
                 return
-        raise ValueError("""\
-I could not find a writable path for temporary files.
-You can specify one with the --tmpdir option of the pyformex command.
-""")
+        raise ValueError(
+            "I could not find a writable path for temporary files."
+            " You can specify one with the --tmpdir option of the"
+            " pyformex command.")
 
 
 def _sanitize_warnings_filters(filters):
@@ -422,9 +422,11 @@ def main(args=[]):  # noqa: C901
     pf.warning = utils.warning
     pf.error = utils.error
 
+    # TODO: move this deeper if possible
+    # BUT: need it for doctest of some modules (like fileread)
+    # WE could put this in the modules needing it (like in hdf5file)
     # Import core pyformex language into pf
-    from . import core
-    pf._import_language(core)
+    pf._import_core()
 
     # Process the cmdtools options (depend upon pf.options being set)
     # print("BEFORE", pf.options)
@@ -473,8 +475,6 @@ def main(args=[]):  # noqa: C901
     utils.setSaneLocale()
 
     ## Check required modules ##
-    software.Module.has('numpy', fatal=True)
-    # minimal supported numpy version
     software.Module.require('numpy', pf._startup.numpy_version)
     import numpy
     numpy.set_printoptions(**pf.cfg['numpy/printoptions'])

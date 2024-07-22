@@ -842,41 +842,6 @@ def grepSource(pattern, options='', relative=True, verbose=False):
         return P.stdout
 
 
-def moduleList(package='all'):
-    """Return a list of all pyFormex modules in a subpackage.
-
-    This is like :func:`sourceFiles`, but returns the files in a
-    Python module syntax.
-    """
-    exclude = ['examples', 'scripts', 'opengl3']
-    files = sourceFiles(relative=True)
-    directory = os.path.split(files[0])[0]
-    dirlen = len(directory)
-    if dirlen > 0:
-        dirlen += 1
-    # Retain only .py files and convert to Python pkg.module format
-    modules = [fn[dirlen:].replace('.py', '').replace('/', '.')
-               for fn in files if fn.endswith('.py')]
-    if package == 'core':
-        # only core
-        modules = [m for m in modules if '.' not in m]
-    elif package == 'all':
-        # everything except examples
-        modules = [m for m in modules if m.split('.')[0] not in exclude]
-    elif package == 'all+ex':
-        # everything including examples
-        pass
-    else:
-        modules = [m for m in modules if m.startswith(package+'.')]
-    for i, m in enumerate(modules):
-        if m.endswith('__init__'):
-            if m == '__init__':
-                modules[i] = 'pyformex'
-            else:
-                modules[i] = m[:-9]
-    return modules
-
-
 def findModuleSource(module):
     """Find the path of the source file of a module
 

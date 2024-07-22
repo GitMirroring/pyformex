@@ -52,7 +52,7 @@ version 3 or later.
 import datetime
 _start_time = datetime.datetime.now()
 del datetime
-import sys
+import sys  # noqa: E402
 
 __version__ = "4.0.dev0"
 _copyright = 'Copyright (C) 2004-2024 Benedict Verhegghe'
@@ -139,6 +139,7 @@ def _import_language(module):
     globals().update(publicVars(module))
 
 def _import_core():
+    global _core_imported
     if '_core_imported' in globals():
         return
     from . import core

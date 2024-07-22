@@ -24,11 +24,9 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Control debug and verbosity output.
 
 """
-import sys
 import enum
 import pyformex as pf
 

@@ -93,6 +93,63 @@ def where_1d(condition):
     return np.nonzero(condition)[0]
 
 
+def array_repr(a):
+    """String representation of an array.
+
+    This creates a string representation of an array. It is visually
+    equivalent with numpy.ndarray.__repr__ without the dtype, except
+    for 'uint.' types.
+
+    Note
+    ----
+    This function can be used to set the default string representation
+    of numpy arrays, using the following::
+
+        import numpy as np
+        np.set_string_function(array_repr)
+
+    To reset it to the default, do::
+
+        np.set_string_function(None)
+
+    Because this reference manual was created with the default numpy
+    routine replaced with ours, you will never see the dtype, except
+    for uint types. See also the examples below.
+
+    Parameters
+    ----------
+    a: array
+        Any :class:`numpy.ndarray` object.
+
+    Returns
+    -------
+        The string representation of the array as created by its
+        ``__repr__`` method, except that the ``dtype`` is left away.
+
+    Examples
+    --------
+    >>> np.set_string_function(array_repr)
+    >>> a = np.arange(5).astype(np.int8)
+    >>> print(array_repr(a))
+    array([0, 1, 2, 3, 4])
+    >>> a
+    array([0, 1, 2, 3, 4])
+
+    Reset the numpy string function to its default.
+    >>> np.set_string_function(None)
+    >>> a
+    array([0, 1, 2, 3, 4], dtype=int8)
+
+    Change back to ours.
+    >>> np.set_string_function(array_repr)
+    >>> a
+    array([0, 1, 2, 3, 4])
+
+    """
+    import re
+    return re.sub(r", dtype=[^u]\w*", "", np.array_repr(a))
+
+
 def isInt(obj):
     """Test if an object is an integer number.
 
@@ -1202,63 +1259,6 @@ def stringar(s, a):
     n = len(s)
     repl = ' '*n
     return s + str(a).replace('\n', '\n'+repl)
-
-
-def array2str(a):
-    """String representation of an array.
-
-    This creates a string representation of an array. It is visually
-    equivalent with numpy.ndarray.__repr__ without the dtype, except
-    for 'uint.' types.
-
-    Note
-    ----
-    This function can be used to set the default string representation
-    of numpy arrays, using the following::
-
-        import numpy as np
-        np.set_string_function(array2str)
-
-    To reset it to the default, do::
-
-        np.set_string_function(None)
-
-    Because this reference manual was created with the default numpy
-    routine replaced with ours, you will never see the dtype, except
-    for uint types. See also the examples below.
-
-    Parameters
-    ----------
-    a: array
-        Any :class:`numpy.ndarray` object.
-
-    Returns
-    -------
-        The string representation of the array as created by its
-        ``__repr__`` method, except that the ``dtype`` is left away.
-
-    Examples
-    --------
-    >>> np.set_string_function(array2str)
-    >>> a = np.arange(5).astype(np.int8)
-    >>> print(array2str(a))
-    array([0, 1, 2, 3, 4])
-    >>> a
-    array([0, 1, 2, 3, 4])
-
-    Reset the numpy string function to its default.
-    >>> np.set_string_function(None)
-    >>> a
-    array([0, 1, 2, 3, 4], dtype=int8)
-
-    Change back to ours.
-    >>> np.set_string_function(array2str)
-    >>> a
-    array([0, 1, 2, 3, 4])
-
-    """
-    import re
-    return re.sub(r", dtype=[^u]\w*", "", np.array_repr(a))
 
 
 def printar(s, a):
