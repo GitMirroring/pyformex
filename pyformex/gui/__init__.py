@@ -65,9 +65,11 @@ if bindings == 'pyside2':
 elif bindings == 'pyqt5':
     from PyQt5 import QtCore, QtGui, QtOpenGL, QtWidgets    # noqa: F401
 elif bindings == 'pyside6':
-    from PySide6 import QtCore, QtGui, QtOpenGL, QtWidgets    # noqa: F401
+    from PySide6 import QtCore, QtGui, QtOpenGL, QtWidgets, \
+        QtOpenGLWidgets  # noqa: F401
 elif bindings == 'pyqt6':
-    from PyQt6 import QtCore, QtGui, QtOpenGL, QtWidgets    # noqa: F401
+    from PyQt6 import QtCore, QtGui, QtOpenGL, QtWidgets, \
+        QtOpenGLWidgets  # noqa: F401
 else:
     raise ValueError("\n" + "*"*40 + """
 The pyFormex GUI requires Python3 bindings for the Qt5 or Qt6 libraries.
@@ -84,9 +86,13 @@ if bindings[:6] == 'pyside':
 else:
     Signal, Slot = QtCore.pyqtSignal, QtCore.pyqtSlot
 
+
 if bindings[-1:] >= '6':
+    OpenGLWidget = QtOpenGLWidgets.QOpenGLWidget
     QAction = QtGui.QAction
 else:
+    # OpenGLWidget = QtWidgets.QOpenGLWidget
+    OpenGLWidget = QtOpenGL.QGLWidget
     QAction = QtWidgets.QAction
 
 

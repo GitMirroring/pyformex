@@ -69,9 +69,10 @@ def projection(v, w):
 ################# Constants for event handlers #########################
 
 # keys
-ESC = QtCore.Qt.Key_Escape
-RETURN = QtCore.Qt.Key_Return    # Normal Enter
-ENTER = QtCore.Qt.Key_Enter      # Num Keypad Enter
+QKEY = QtCore.Qt.Key
+ESC = QKEY.Key_Escape
+RETURN = QKEY.Key_Return    # Normal Enter
+ENTER = QKEY.Key_Enter      # Num Keypad Enter
 
 # mouse actions
 PRESS = 0
@@ -79,16 +80,18 @@ MOVE = 1
 RELEASE = 2
 
 # mouse buttons
-LEFT = QtCore.Qt.LeftButton
-MIDDLE = QtCore.Qt.MidButton
-RIGHT = QtCore.Qt.RightButton
+QBUTTON = QtCore.Qt.MouseButton
+LEFT = QBUTTON.LeftButton
+MIDDLE = QBUTTON.MiddleButton
+RIGHT = QBUTTON.RightButton
 
 # modifiers
-NONE = QtCore.Qt.NoModifier
-SHIFT = QtCore.Qt.ShiftModifier
-CTRL = QtCore.Qt.ControlModifier
-ALT = QtCore.Qt.AltModifier
-META = QtCore.Qt.MetaModifier
+QMOD = QtCore.Qt.KeyboardModifier
+NONE = QMOD.NoModifier
+SHIFT = QMOD.ShiftModifier
+CTRL = QMOD.ControlModifier
+ALT = QMOD.AltModifier
+META = QMOD.MetaModifier
 ALLMODS = SHIFT | CTRL | ALT | META
 
 _modifier = {
@@ -104,6 +107,8 @@ _PICK_MOVE = [_modifier[i] for i in pf.cfg['gui/mouse_mod_move']]
 _PICK_SET = _modifier[pf.cfg['gui/mouse_mod_set']]
 _PICK_ADD = _modifier[pf.cfg['gui/mouse_mod_add']]
 _PICK_REMOVE = _modifier[pf.cfg['gui/mouse_mod_remove']]
+
+CURSORSHAPE = QtCore.Qt.CursorShape
 
 
 ################# Canvas Mouse Event Handler #########################
@@ -161,10 +166,10 @@ class MouseHandler():
     """
     buttons = [None, LEFT, MIDDLE, RIGHT]  # None is relevant for mouse tracking
     modifiers = [NONE, SHIFT, CTRL, ALT, META]
-    cursor_shape = {'default': QtCore.Qt.ArrowCursor,
-                    'cross': QtCore.Qt.CrossCursor,
-                    'draw': QtCore.Qt.CrossCursor,
-                    'busy': QtCore.Qt.BusyCursor,
+    cursor_shape = {'default': CURSORSHAPE.ArrowCursor,
+                    'cross': CURSORSHAPE.CrossCursor,
+                    'draw': CURSORSHAPE.CrossCursor,
+                    'busy': CURSORSHAPE.BusyCursor,
                     }
     custom_cursor_shape = {'pick': 'mouse-pick'}
 
@@ -207,8 +212,7 @@ class MouseHandler():
 
 ################# Single Interactive OpenGL Canvas ###############
 
-
-class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
+class QtCanvas(pf.gui.OpenGLWidget, canvas.Canvas):
     """A canvas for OpenGL rendering.
 
     This class provides interactive functionality for the OpenGL canvas
@@ -236,7 +240,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
     def __init__(self, *args, **kargs):
         """Initialize an empty canvas."""
-        QtOpenGL.QGLWidget.__init__(self, *args)
+        pf.gui.OpenGLWidget.__init__(self, *args)
         if pf.debugon(pf.DEBUG.OPENGL):
             fmt = qtgl.OpenGLFormat(self.format())
             print(f"QtCanvas.__init__:\n{fmt}")

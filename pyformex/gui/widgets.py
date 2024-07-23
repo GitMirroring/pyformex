@@ -59,23 +59,23 @@ def setInputTimeout(timeout):
 
 # QT List selection mode
 selection_mode = {
-    None: QtWidgets.QAbstractItemView.NoSelection,
-    'single': QtWidgets.QAbstractItemView.SingleSelection,
-    'multi': QtWidgets.QAbstractItemView.MultiSelection,
-    'contiguous': QtWidgets.QAbstractItemView.ContiguousSelection,
-    'extended': QtWidgets.QAbstractItemView.ExtendedSelection,
-    'checked': QtWidgets.QAbstractItemView.SingleSelection,
+    None: QtWidgets.QAbstractItemView.SelectionMode.NoSelection,
+    'single': QtWidgets.QAbstractItemView.SelectionMode.SingleSelection,
+    'multi': QtWidgets.QAbstractItemView.SelectionMode.MultiSelection,
+    'contiguous': QtWidgets.QAbstractItemView.SelectionMode.ContiguousSelection,
+    'extended': QtWidgets.QAbstractItemView.SelectionMode.ExtendedSelection,
+    'checked': QtWidgets.QAbstractItemView.SelectionMode.SingleSelection,
 }
 
 # QT File selection mode
 FILE_SELECTION_MODES = ['file', 'exist', 'dir', 'any', 'multi']
 # we only use the first character as key:
 FILE_SELECTION_MODE = {
-    'f': QtWidgets.QFileDialog.AnyFile,
-    'e': QtWidgets.QFileDialog.ExistingFile,
-    'd': QtWidgets.QFileDialog.Directory,
-    'a': QtWidgets.QFileDialog.AnyFile,
-    'm': QtWidgets.QFileDialog.ExistingFiles,
+    'f': QtWidgets.QFileDialog.FileMode.AnyFile,
+    'e': QtWidgets.QFileDialog.FileMode.ExistingFile,
+    'd': QtWidgets.QFileDialog.FileMode.Directory,
+    'a': QtWidgets.QFileDialog.FileMode.AnyFile,
+    'm': QtWidgets.QFileDialog.FileMode.ExistingFiles,
 }
 
 # icons
@@ -3332,7 +3332,7 @@ class ListWidget(QtWidgets.QListWidget):
 
 ########################### Table widgets ###########################
 
-_EDITROLE = QtCore.Qt.EditRole
+_EDITROLE = QtCore.Qt.ItemDataRole.EditRole
 
 
 class TableModel(QtCore.QAbstractTableModel):

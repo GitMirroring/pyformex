@@ -183,10 +183,10 @@ class Gui(QtWidgets.QMainWindow):
 
     """
 
-    toolbar_area = {'top': QtCore.Qt.TopToolBarArea,
-                    'bottom': QtCore.Qt.BottomToolBarArea,
-                    'left': QtCore.Qt.LeftToolBarArea,
-                    'right': QtCore.Qt.RightToolBarArea,
+    toolbar_area = {'top': QtCore.Qt.ToolBarArea.TopToolBarArea,
+                    'bottom': QtCore.Qt.ToolBarArea.BottomToolBarArea,
+                    'left': QtCore.Qt.ToolBarArea.LeftToolBarArea,
+                    'right': QtCore.Qt.ToolBarArea.RightToolBarArea,
                     }
 
 
@@ -1364,8 +1364,9 @@ def createGUI():    # noqa: C901
     pf.X11 = pf.app.platformName() in ('xcb', )
 
     # Set OpenGL format and check if we have DRI
-    qtgl.setOpenGLFormat()
-    dri = qtgl.hasDRI()
+    if pf.gui.bindings[-1:] != '6':
+        qtgl.setOpenGLFormat()
+        dri = qtgl.hasDRI()
 
     # Check for existing pyFormex processes
     if pf.debugon(pf.DEBUG.INFO):
