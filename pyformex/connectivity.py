@@ -238,11 +238,7 @@ class Connectivity(np.ndarray):
                       [0, 1, 3]], eltype='line3')
 
         """
-        res = np.ndarray.__repr__(self)
-        # This is not needed for doctests, but is needed for
-        # normal output
-        if self.dtype == at.Int:
-            res = res.replace(', dtype=int32', '')
+        res = at.array_repr0(self)
         if self.eltype is not None:
             res = res.replace(')', f", eltype='{self.eltype}')")
         return res

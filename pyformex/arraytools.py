@@ -39,6 +39,7 @@ Note
 
 """
 import numpy as np
+import re
 
 def numpy_version():
     """Return the numpy version as a tuple of ints.
@@ -93,28 +94,15 @@ def where_1d(condition):
     return np.nonzero(condition)[0]
 
 
+# TODO: should we move _startup.initialize_numpy here?
+# or just a 'setTypelessdata()' here
+
 def array_repr(a):
     """String representation of an array.
 
     This creates a string representation of an array. It is visually
     equivalent with numpy.ndarray.__repr__ without the dtype, except
     for 'uint.' types.
-
-    Note
-    ----
-    This function can be used to set the default string representation
-    of numpy arrays, using the following::
-
-        import numpy as np
-        np.set_string_function(array_repr)
-
-    To reset it to the default, do::
-
-        np.set_string_function(None)
-
-    Because this reference manual was created with the default numpy
-    routine replaced with ours, you will never see the dtype, except
-    for uint types. See also the examples below.
 
     Parameters
     ----------
@@ -126,28 +114,42 @@ def array_repr(a):
         The string representation of the array as created by its
         ``__repr__`` method, except that the ``dtype`` is left away.
 
+    Note
+    ----
+    The prefered way to omit the 'dtype=' from array repr's is to
+    use the 'numpy/typelessdata' configuration setting. This function
+    is retained for compatibility but is mostly useless now.
+
     Examples
     --------
-    >>> np.set_string_function(array_repr)
-    >>> a = np.arange(5).astype(np.int8)
+    >>> a = np.arange(5).astype(np.int32)
+    >>> print(repr(a))
+    array([0, 1, 2, 3, 4])
     >>> print(array_repr(a))
     array([0, 1, 2, 3, 4])
-    >>> a
-    array([0, 1, 2, 3, 4])
-
-    Reset the numpy string function to its default.
-    >>> np.set_string_function(None)
-    >>> a
-    array([0, 1, 2, 3, 4], dtype=int8)
-
-    Change back to ours.
-    >>> np.set_string_function(array_repr)
-    >>> a
-    array([0, 1, 2, 3, 4])
-
     """
-    import re
-    return re.sub(r", dtype=[^u]\w*", "", np.array_repr(a))
+    return re.sub(r", dtype=[^u]\w*32", "", np.array_repr(a))
+
+
+def array_repr0(self):
+    """String representation of an empty array
+
+    This function strips off the *32 dtype for empty arrays.
+
+    Examples
+    --------
+    >>> np.array([1.0,2.0,3.0], dtype=np.float32)
+    array([1., 2., 3.])
+    >>> a = np.array([], dtype=np.float32)
+    >>> a
+    array([], dtype=float32)
+    >>> print(array_repr0(a))
+    array([])
+    """
+    res = np.ndarray.__repr__(self)
+    if self.size == 0:
+        res = re.sub(r", dtype=[^u]\w*32", "", res)
+    return res
 
 
 def isInt(obj):

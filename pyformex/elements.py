@@ -997,7 +997,7 @@ class Elems(Connectivity):
 
     def __repr__(self):
         """String representation of an Elems"""
-        res = np.ndarray.__repr__(self)
+        res = at.array_repr0(self)
         res = re.sub("[)]$", f", eltype={self.eltype._name})", res)
         return res
 

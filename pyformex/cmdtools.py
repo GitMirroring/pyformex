@@ -203,16 +203,11 @@ def run_doctest(modules):
 
     This implements the `pyformex --doctest` functionality.
     """
-    import numpy
-    from pyformex import arraytools
-    numpy.set_printoptions(precision=4, suppress=True)
-    if software.Module.check('numpy', '<2.0b1'):
-        numpy.set_string_function(arraytools.array_repr)
-    else:
-        # TODO: need to find a solution to silence the dtype
-        # - Using an array subclass?
-        # - Customizing the doctest output
-        pass
+    ## Initialize numpy ##
+    # Note: this will use factory settings
+    pf._startup.initialize_numpy(version=pf._startup.numpy_version,
+                                 printoptions=pf.cfg['numpy/printoptions'],
+                                 typelessdata=pf.cfg['numpy/typelessdata'])
     pf._doctest = True
     # pf.error = print
     # safe_verbosityset verbosity to 0
@@ -290,7 +285,7 @@ def doctest_module(module):
     """
     import doctest
     import importlib
-    import numpy
+    import numpy as np
 
     if not module.startswith('pyformex'):
         module = 'pyformex.' + module
@@ -306,7 +301,7 @@ def doctest_module(module):
 
         if pf.debugon(pf.DEBUG.DOCTEST):
             print("Running doctests on", mod)
-        with numpy.printoptions(**printoptions):
+        with np.printoptions(**printoptions):
             from .project import Project
             pf.PF = Project()
             return doctest.testmod(

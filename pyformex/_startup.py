@@ -250,6 +250,33 @@ def printwrap(text, **kargs):
     print(textwrap.fill(text, **kargs))
 
 
+def initialize_numpy(version=None, printoptions={}, typelessdata=[]):
+    from pyformex import software
+    ## Check required modules ##
+    if version:
+        software.Module.require('numpy', version)
+    import numpy
+    if printoptions.get('legacy', None) == 'auto':
+        if software.Module.check('numpy', '>=1.25'):
+            legacy = '1.25'
+        elif software.Module.check('numpy', '>=1.21'):
+            legacy = '1.21'
+        elif software.Module.check('numpy', '>=1.13'):
+            legacy = '1.13'
+        else:
+            legacy = False
+        printoptions['legacy'] = legacy
+    if printoptions:
+        numpy.set_printoptions(**printoptions)
+    if typelessdata:
+        if software.Module.check('numpy', '>=2.0'):
+            from numpy._core import arrayprint
+        else:
+            from numpy.core import arrayprint
+        for typ in typelessdata:
+            arrayprint._typelessdata.append(getattr(numpy, typ))
+
+
 pyformexdir, _installtype = detect_installtype()
 if messages:
     print("** pyFormex startup message **\n")

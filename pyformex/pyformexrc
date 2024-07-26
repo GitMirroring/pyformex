@@ -116,12 +116,13 @@ showline = False  # also show source line
 # category and action are 1 character strings (see utils)
 # Beware! continuation characters are required if multiline
 filters = set([\
-    ('i', "Mean of empty slice", 'R', ''), \
+    ('i', "Mean of empty slice", 'R', 'numpy'), \
 ])
 
 ################# numpy #################
 [numpy]
-printoptions = {'precision': 4, 'suppress': True}
+printoptions = {'precision': 4, 'suppress': True, 'legacy': 'auto'}
+typelessdata = {'int32', 'float32'}
 
 ################# project ###############
 [project]

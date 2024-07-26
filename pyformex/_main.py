@@ -462,8 +462,6 @@ def main(args=[]):  # noqa: C901
     ## If we get here, we want to start pyFormex
     ## Process options that override the config ##
 
-    from pyformex import software
-
     # Config settings that are overridden by the matching option
     for option, setting in (
             ('bindings', 'gui/bindings'),
@@ -474,12 +472,14 @@ def main(args=[]):  # noqa: C901
 
     utils.setSaneLocale()
 
-    ## Check required modules ##
-    software.Module.require('numpy', pf._startup.numpy_version)
-    import numpy
-    numpy.set_printoptions(**pf.cfg['numpy/printoptions'])
+    ## Initialize numpy ##
+    # Note: this will use user settings
+    pf._startup.initialize_numpy(version=pf._startup.numpy_version,
+                                 printoptions=pf.cfg['numpy/printoptions'],
+                                 typelessdata=pf.cfg['numpy/typelessdata'])
 
-    # with gui:
+
+    # TODO: with gui:
     # Minimal pyside2/pyqt5 is 5.11; recommended is 5.15
 
     # Initialize the libraries

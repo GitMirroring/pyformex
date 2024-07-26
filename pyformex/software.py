@@ -417,12 +417,12 @@ class Module(Software):
     >>> np = Module('numpy')
     >>> pil = Module('pil', modname='PIL', attr='VERSION')
     >>> Module.print_all()
-      numpy (1...)
+      numpy (...)
       pil (** Not Found **)
     >>> Version(Module.has('numpy')) >= Version('1.16')
     True
     >>> Module.print_all()
-      numpy (1...)
+      numpy (...)
       pil (** Not Found **)
     >>> Module.has('foo')
     Traceback (most recent call last):

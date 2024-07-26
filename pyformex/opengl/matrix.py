@@ -110,7 +110,7 @@ class Matrix4(np.ndarray):
 
         >>> Matrix4().gl()
         Matrix4([1., 0., 0., 0., 0., 1., 0., 0., 0., 0., 1., 0., 0.,
-            0., 0., 1.], dtype=float32)
+            0., 0., 1.])
         """
         if self._gl is None:
             self._gl = self.flatten().astype(np.float32)

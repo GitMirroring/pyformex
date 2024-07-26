@@ -170,6 +170,9 @@ class Adjacency(np.ndarray):
         return ar
 
 
+    __repr__ = at.array_repr0
+
+
     def nelems(self):
         """Return the number of elements in the Adjacency table.
 

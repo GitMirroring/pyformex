@@ -433,19 +433,7 @@ class Coords(np.ndarray):
 
     ################ end property methods ##########
 
-
-    def __repr__(self):
-        """String representation of a Coords
-
-        Examples
-        --------
-        >>> Coords([1.0,2.0,3.0])
-        Coords([1., 2., 3.])
-        """
-        res = np.ndarray.__repr__(self)
-        if self.dtype == at.Float:
-            res = res.replace(', dtype=float32', '')
-        return res
+    __repr__ = at.array_repr0
 
 
     def fprint(self, fmt="%10.3e %10.3e %10.3e"):
