@@ -28,7 +28,8 @@
 
 """
 import pyformex as pf
-_I = pf.gui.widgets._I
+import pyformex.gui.guicore as pg
+_I = pg._I
 
 def about():
     pf.showInfo("""Jobs.py
@@ -146,20 +147,27 @@ def rsyncFiles(srcdir, tgtdir, include=['*'], exclude=[], exclude_first=False,
                rsh='ssh -q', chmod='ug+rwX,o-rwx', opts='-rv'):
     """Transfer files remotely using rsync
 
-    Parameters:
-
-    - `srcdir`: string: path from where to copy files. The path may be relative
-      or absolute, and it can containing a leading 'host:' part to specify a
-      remote directory (if `tgtdir` does not contain one).
-    - `tgtdir`: string: path where to copy files to. The path may be relative
-      or absolute, and it can containing a leading 'host:' part to specify a
-      If tgtdir does not exist, it is created (thought the parent should exist).
-      remote directory (if `srcdir` does not contain one).
-    - `include`: list of strings: files to include in the copying process.
-    - `exclude`: list of strings: files to exclude from the copying process.
-    - `rsh`: string: the remote shell command to be used.
-    - `chmod`: string: the permissions settings on the target system.
-    - `opts`: string: the
+    Parameters
+    ----------
+    srcdir: str
+        Path from where to copy files. The path may be relative
+        or absolute, and it can containing a leading 'host:' part to specify a
+        remote directory (if `tgtdir` does not contain one).
+    tgtdir: str
+        Path where to copy files to. The path may be relative
+        or absolute, and it can containing a leading 'host:' part to specify a
+        remote directory (if `srcdir` does not contain one).
+        If tgtdir does not exist, it is created (though the parent should exist).
+    include: list
+        List of fles to include in the copying process.
+    exclude: list
+        List of files to exclude from the copying process.
+    rsh: str
+        The remote shell command to be used. Default is ssh.
+    chmod: str
+        The permission settings on the target system.
+    opts: str
+        Extra options to pass to rsync
 
     The includes are applied before the excludes. The first match will decide
     the outcome. The default is to recursively copy all files from `srcdir` to
@@ -177,10 +185,10 @@ def rsyncFiles(srcdir, tgtdir, include=['*'], exclude=[], exclude_first=False,
     is included in `opts`, then the Process.out atribute will contain
     the list of files transfered.
 
-    Remarks:
-
-    - You need to have no-password ssh access to the remote systems
+    Notes
+    -----
     - You need to have rsync installed on source and target systems.
+    - You need to have no-password ssh access to the remote systems
 
     """
     include = ' '.join(["--include '%s'" % i for i in include])

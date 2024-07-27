@@ -377,7 +377,7 @@ class TriSurface(Mesh):
           Size: [0.1843 0.1542 0.085 ]
           Length: 0.0  Area: 0.03646  Volume: 0.0002634
         """
-        from . import fileread
+        from pyformex import fileread
         fn = Path(fn)
         if ftype is None:
             ftype, compr = fn.ftype_compr()
@@ -485,7 +485,7 @@ class TriSurface(Mesh):
         3 0 1 2
         3 2 3 0
         """
-        from . import filewrite
+        from pyformex import filewrite
         fn = Path(fn)
         if ftype is None:
             ftype, compr = fn.ftype_compr()
@@ -857,7 +857,7 @@ class TriSurface(Mesh):
           +----------+----------+--------------+----------+----------+
          -1        -5/8       -3/8            3/8        5/8         1
         """
-        from .namespace import Namespace
+        from pyformex.namespace import Namespace
         # calculate neigh-ring neighborhood of the nodes
         adj = _adjacency_arrays(self.edges, nsteps=neigh)[-1]
         adjNotOk = adj < 0
@@ -2617,7 +2617,7 @@ Quality: {qual.min():.4f} .. {qual.max():.4f}
         This is normally invoked as ``fixNormals('admesh')``.
         See :meth:`fixNormals`.
         """
-        from . import fileread
+        from pyformex import fileread
         with pf.TempDir() as tmpdir:
             tmp = tmpdir / 'surface.stl'
             tmp1 = tmpdir / 'surface.off'

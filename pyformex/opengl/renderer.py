@@ -38,14 +38,14 @@ import numpy as np
 
 import pyformex as pf
 from pyformex.attributes import Attributes
-from .matrix import Matrix4
-from .camera import orthogonal_matrix
-from .gl import GL
+from pyformex.opengl.matrix import Matrix4
+from pyformex.opengl.camera import orthogonal_matrix
+from pyformex.opengl.gl import GL
 
-if not pf._sphinx and pf.options.gl3:
+if pf.options.gl3:
     from opengl3.shader import Shader
 else:
-    from .shader import Shader
+    from pyformex.opengl.shader import Shader
 
 
 class Renderer():

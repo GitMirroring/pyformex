@@ -31,14 +31,14 @@ This module defines all OpenGL Actors that are directly available to the users.
 """
 import pyformex as pf
 
-if not pf._sphinx and pf.options.gl3:
+if pf.options.gl3:
     from pyformex.opengl3.drawable import Actor
 else:
-    from .drawable import Actor
+    from pyformex.opengl.drawable import Actor
 
 # We import the other Actors, so they they all can be imported from actors.
-from .textext import Text, TextArray, Mark  # noqa: F401
-from .decors import BboxActor, Rectangle, Line, Grid2D, ColorLegend, Grid  # noqa: F401
+from pyformex.opengl.textext import Text, TextArray, Mark  # noqa: F401
+from pyformex.opengl.decors import BboxActor, Rectangle, Line, Grid2D, ColorLegend, Grid  # noqa: F401
 
 
 #  TODO: this replaces legacy PlaneActor, but could probably be derived from

@@ -37,7 +37,6 @@ functions for the end user are:
 - :func:`quadraticInterpolate`: construct a quadratic NurbsCurve through given points
 
 """
-
 import numpy as np
 
 from pyformex import arraytools as at

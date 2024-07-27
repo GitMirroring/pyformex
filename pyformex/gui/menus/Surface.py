@@ -36,7 +36,7 @@ from pyformex.trisurface import TriSurface
 import pyformex.gui.guicore as pg
 from pyformex.plugins import plot2d
 from pyformex.plugins.tools import Plane
-from .Geometry import clipSelection, clipAtPlane
+from pyformex.gui.menus.Geometry import clipSelection, clipAtPlane
 _I = pg._I
 _G = pg._G
 _C = pg._C
@@ -73,7 +73,7 @@ def createPointsOnSurface():
     """Interactively create points on the selected TriSurface.
 
     """
-    from . import Tools
+    from pyformex.gui.menus import Tools
     pm = pf.pmgr()
     S = pm.get_sel(clas=TriSurface, single=True)
     if S:
@@ -630,7 +630,7 @@ def create_volume():
 
 # def read_tetgen(surface=True, volume=True):
 #     """Read a tetgen model from files  fn.node, fn.ele, fn.smesh."""
-#     from . import tetgen
+#     from pyformex.gui.menus import tetgen
 #     ftype = ''
 #     if surface:
 #         ftype += ' *.smesh'

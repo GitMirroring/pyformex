@@ -32,10 +32,10 @@ import re
 from enum import Flag
 
 import pyformex as pf
-from .path import Path
-from .track import TrackedDict
-from .pzffile import PzfFile
-from .pyffile import PyfFile
+from pyformex.path import Path
+from pyformex.track import TrackedDict
+from pyformex.pzffile import PzfFile
+from pyformex.pyffile import PyfFile
 
 __all__ = ['Project', 'SORTKEY', ]
 
@@ -272,7 +272,7 @@ class Project(TrackedDict):
     * c: 3
     * d: [1, 2, 3]
     * e: {'f': 4, 'g': 5}
-    >>> from .filetools import TempFile
+    >>> from pyformex.filetools import TempFile
     >>> with TempFile(suffix='.pzf') as tmp:
     ...     P.save(filename=tmp.path)
     ...     Q = P

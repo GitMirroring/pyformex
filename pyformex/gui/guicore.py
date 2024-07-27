@@ -36,19 +36,19 @@ language and everyhing can be access easily by a single import::
 # make these public, despite the leading underscore
 _public_ = ['_I', '_G', '_C', '_T', '_H']
 
-from . import menu
+from pyformex.gui import menu
 
 # TODO: check what is in guiscript and should be imported here
-from .guiscript import *
-from .widgets import _I, _G, _C, _T, _H, Dialog, ImageView
-from .dialogs import FileDialog
-from .image import saveImage
-from .toolbar import pick
-from .timer import Timer
-from .colorscale import ColorScale, Palette
-from .menus.Viewport import clearAll
-from .project_manager import projectmanager as pmgr
-from ..opengl.decors import ColorLegend
-from ..plugins.imagearray import Image, image2array
+from pyformex.gui.guiscript import *
+from pyformex.gui.widgets import _I, _G, _C, _T, _H, Dialog, ImageView
+from pyformex.gui.dialogs import FileDialog
+from pyformex.gui.image import saveImage
+from pyformex.gui.toolbar import pick
+from pyformex.gui.timer import Timer
+from pyformex.gui.colorscale import ColorScale, Palette
+from pyformex.gui.menus.Viewport import clearAll
+from pyformex.gui.projectmgr import projectmanager as pmgr
+from pyformex.opengl.decors import ColorLegend
+from pyformex.plugins.imagearray import Image, image2array
 
 # End

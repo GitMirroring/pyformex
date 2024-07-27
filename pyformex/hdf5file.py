@@ -32,22 +32,22 @@ The HDF libraries and associated tools are available under a liberal, BSD-like
 license for general use.
 HDF is supported by many commercial and non-commercial software platforms and
 programming languages.
-See more on `https://en.wikipedia.org/wiki/Hierarchical_Data_Format`_.
+See more on `<https://en.wikipedia.org/wiki/Hierarchical_Data_Format>`_.
 
 This module is currently under development and should be considered experimental.
 Do not rely on it yet as the only ouput format for your data.
 """
-from . import software
+from pyformex import software
 software.Module.require('h5py')
 
 import h5py  # noqa: E402
 import numpy as np  # noqa: E402
 import pyformex as pf  # noqa: E402
-from .filetools import File  # noqa: E402
+from pyformex.filetools import File  # noqa: E402
 
 h5py.get_config().track_order = True
 
-if pf._pytest:
+if pf._pytest or pf._sphinx:
     print("IMPORTING CORE LANG", file=open('output', 'w'))
     pf._import_core()
 
@@ -267,6 +267,18 @@ def load_hdf5_any(obj):
 
 
 def read_hdf5(filename):
+    """Load a HDF5 file
+
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The path to the HDF5 file to be loaded
+
+    Returns
+    -------
+    dict
+        The contents of the HDF5 file.
+    """
     print(f"===== Load {filename} ======")
     with h5py.File(filename, 'r') as f:
         return load_hdf5_group(f)

@@ -181,7 +181,7 @@ def addTimeOut(widget, timeout=None, timeoutfunc=None):
     to make the widget accept or reject the input. The timeoutfunc will not
     be called if the widget is destructed before the timer has finished.
     """
-    from .timer import Timer
+    from pyformex.gui.timer import Timer
     if timeout is None:
         timeout = input_timeout
     if timeoutfunc is None and hasattr(widget, 'timeout'):

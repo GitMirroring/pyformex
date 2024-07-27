@@ -30,7 +30,7 @@
 import time
 
 import pyformex as pf
-from .timer import Timer
+from pyformex.gui.timer import Timer
 
 
 class DrawLock():

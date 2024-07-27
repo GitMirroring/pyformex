@@ -33,14 +33,10 @@ import pyformex as pf
 from pyformex import arraytools as at
 from pyformex import utils
 from pyformex.gui import QtWidgets
-from . import qtutils
-from . import toolbar
+from pyformex.gui import qtutils
+from pyformex.gui import toolbar
 
-# if not pf._sphinx:
-#     if pf.options.mgl:
-#         from opengl3 import mglcanvas as mgl
-#     else:
-from .qtcanvas import QtCanvas
+from pyformex.gui.qtcanvas import QtCanvas
 
 ###########################################################################
 #####    Multiple Viewports    #######

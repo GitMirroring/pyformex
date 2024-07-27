@@ -35,8 +35,8 @@ file types, e.g. in dialogs.
 """
 import re
 
-from .path import Path
-from .metaclass import RegistryMeta
+from pyformex.path import Path
+from pyformex.metaclass import RegistryMeta
 
 
 class Filetype(metaclass=RegistryMeta):

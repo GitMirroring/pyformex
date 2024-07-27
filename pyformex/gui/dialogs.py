@@ -34,8 +34,8 @@ import pyformex as pf
 from pyformex.path import Path
 from pyformex.script import chdir
 
-from . import image
-from .widgets import Dialog, _I, _C, InputBool
+from pyformex.gui import image
+from pyformex.gui.widgets import Dialog, _I, _C, InputBool
 
 
 def addToSidebar(path):

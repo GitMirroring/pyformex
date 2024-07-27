@@ -48,7 +48,6 @@ class FEModel():
 
     Examples
     --------
-    >>> from ..formex import Formex
     >>> M0 = pf.Formex('4:01234412').toMesh().setProp(1)
     >>> M1 = pf.Formex('3:027138').toMesh().setProp(2)
     >>> FEM = FEModel([M0,M1])
@@ -296,11 +295,11 @@ class FEModel():
             new = new[:nn]
         elif old is None:
             new = np.asarray(new).reshape(-1)
-            at.checkUniqueNumbers(new, 0, nnodes)
+            at.checkUnique(new, 0, nnodes)
             old = np.arange(new.size)
         elif new is None:
             old = np.asarray(old).reshape(-1)
-            at.checkUniqueNumbers(old, 0, nnodes)
+            at.checkUnique(old, 0, nnodes)
             new = np.arange(old.size)
 
         all = np.arange(nnodes)

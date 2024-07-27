@@ -34,9 +34,9 @@ import numpy as np
 import pyformex as pf
 from pyformex import simple
 from pyformex.formex import Formex
-from .drawable import Actor
-from .textext import FontTexture
-from .sanitize import saneFloat
+from pyformex.opengl.drawable import Actor
+from pyformex.opengl.textext import FontTexture
+from pyformex.opengl.sanitize import saneFloat
 
 
 __all__ = ('BboxActor', 'Rectangle', 'Line', 'Lines', 'Grid2D', 'ColorLegend',
@@ -220,7 +220,7 @@ class ColorLegend(Actor):
         # labels
         # print(f"LABELS: {self.nlabel}")
         if self.nlabel > 0:
-            from .import textext
+            from pyformex.opengl import textext
 
             if font is None:
                 font = FontTexture.default()

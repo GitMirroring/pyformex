@@ -30,8 +30,8 @@
 import sys
 
 import pyformex as pf
-from .. import guiscript as pg
-from .Settings import updateSettings
+from pyformex.gui import guiscript as pg
+from pyformex.gui.menus.Settings import updateSettings
 _I = pg._I
 
 
@@ -179,8 +179,8 @@ def catchAndDisplay(expression):
 
 def opengl():
     """Display the OpenGL format description."""
-    from .. import qtgl
-    from ...opengl import gl
+    from pyformex.gui import qtgl
+    from pyformex.opengl import gl
     s = pf.formatDict(gl.gl_version()) + '\n'
     s += qtgl.OpenGLFormat(pf.canvas.format())
     pg.showText(s, mono=True)

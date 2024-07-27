@@ -32,7 +32,7 @@ modify the rendered scene.
 """
 
 import pyformex as pf
-from .actors import Actor
+from pyformex.opengl.actors import Actor
 from pyformex.gui.widgets import _T, _I, Dialog
 
 

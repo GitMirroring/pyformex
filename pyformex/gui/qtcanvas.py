@@ -44,10 +44,11 @@ from pyformex.opengl import canvas
 from pyformex.opengl.gl import GL
 from pyformex.plugins import imagearray
 
-from . import QtCore, QtGui, QtOpenGL, QtWidgets
-from . import qtutils
-from . import qtgl
-from .signals import Signal
+from pyformex.gui import QtCore, QtGui, QtOpenGL, QtWidgets
+from pyformex.gui import qtutils
+from pyformex.gui import qtgl
+from pyformex.gui.signals import Signal
+from pyformex.gui import OpenGLWidget
 
 # Some 2D vector operations
 # We could do this with the general functions of coords.py,
@@ -212,7 +213,7 @@ class MouseHandler():
 
 ################# Single Interactive OpenGL Canvas ###############
 
-class QtCanvas(pf.gui.OpenGLWidget, canvas.Canvas):
+class QtCanvas(OpenGLWidget, canvas.Canvas):
     """A canvas for OpenGL rendering.
 
     This class provides interactive functionality for the OpenGL canvas
@@ -240,7 +241,7 @@ class QtCanvas(pf.gui.OpenGLWidget, canvas.Canvas):
 
     def __init__(self, *args, **kargs):
         """Initialize an empty canvas."""
-        pf.gui.OpenGLWidget.__init__(self, *args)
+        OpenGLWidget.__init__(self, *args)
         if pf.debugon(pf.DEBUG.OPENGL):
             fmt = qtgl.OpenGLFormat(self.format())
             print(f"QtCanvas.__init__:\n{fmt}")
@@ -1194,7 +1195,7 @@ class QtCanvas(pf.gui.OpenGLWidget, canvas.Canvas):
 
 
     def add_point(self):
-        from . import guicore as pg
+        from pyformex.gui import guicore as pg
         self.drawing = self.drawing.append(self.drawn)
         self.removeHighlight()
         pg.draw(self.drawing, highlight=True, color=0, marksize=10,
@@ -1262,7 +1263,7 @@ class QtCanvas(pf.gui.OpenGLWidget, canvas.Canvas):
             accepted with a right mouse click or ENTER key;
             it will be False if the ESC button was hit.
         """
-        from .timer import Timer
+        from pyformex.gui.timer import Timer
         from functools import partial
         self.setFocus()
         self.draw_canceled = False

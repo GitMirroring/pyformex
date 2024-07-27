@@ -29,7 +29,7 @@
 """
 import numpy as np
 import pyformex as pf
-pg = pf.gui.guicore
+from pyformex.gui import guicore as pg
 
 _prop_ = 0
 _name_ = "_dummy_"

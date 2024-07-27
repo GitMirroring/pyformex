@@ -1,4 +1,4 @@
-# flake8: noqa ../plu
+# flake8: noqa
 ##
 ##  SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
 ##  SPDX-License-Identifier: GPL-3.0-or-later
@@ -33,8 +33,8 @@ pre-processing, post-processing and even some main processing.
 Finite element models are geometrical models that consist of a unique
 set of nodal coordinates and one of more sets of elements.
 """
-from .femodel import FEModel, Model
-from .properties import (MaterialDB, SectionDB, ElemSection, ElemLoad,
+from pyformex.fe.femodel import FEModel, Model
+from pyformex.fe.properties import (MaterialDB, SectionDB, ElemSection, ElemLoad,
            EdgeLoad, CoordSystem, Amplitude, PropertyDB, Eset, Nset)
 from pyformex.fe.fe_abq import Step, Output, Result, AbqData
 

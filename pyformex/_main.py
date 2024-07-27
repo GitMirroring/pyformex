@@ -169,7 +169,7 @@ def _sanitize_warnings_filters(filters):
     """
     if pf.debugon(pf.DEBUG.WARNING):
         print('Sanitizing warning filters', filters)
-    from .messages import _messages
+    from pyformex.messages import _messages
     if not isinstance(filters, (set, list)):
         return None
     okfilters = set()
@@ -408,7 +408,7 @@ def main(args=[]):  # noqa: C901
         args = sys.argv[1:]
 
     # Parse the command line options (and process simple options)
-    from .parser import parseOptions
+    from pyformex.parser import parseOptions
     options = parseOptions(args)
     if options is None:
         return 0
@@ -422,15 +422,9 @@ def main(args=[]):  # noqa: C901
     pf.warning = utils.warning
     pf.error = utils.error
 
-    # TODO: move this deeper if possible
-    # BUT: need it for doctest of some modules (like fileread)
-    # WE could put this in the modules needing it (like in hdf5file)
-    # Import core pyformex language into pf
-    pf._import_core()
-
     # Process the cmdtools options (depend upon pf.options being set)
     # print("BEFORE", pf.options)
-    from .cmdtools import processOptions
+    from pyformex.cmdtools import processOptions
     if processOptions(pf.options) is not None:
         return 0
 
@@ -485,9 +479,11 @@ def main(args=[]):  # noqa: C901
     # Initialize the libraries
     if pf.options.uselib is None:
         pf.options.uselib = pf.cfg['uselib']
-
     # Force initialisation of the library
     from pyformex import lib  # noqa: F401
+
+     # Import core pyformex language into pf : DO THIS AFTER LIB !
+    pf._import_core()
 
     ## Activate the warning filters
     utils.resetWarningFilters()

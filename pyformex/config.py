@@ -59,7 +59,7 @@ Config files
 """
 from types import ModuleType
 
-from .path import Path  # noqa: F401
+from pyformex.path import Path  # noqa: F401
 
 
 class Section(dict):

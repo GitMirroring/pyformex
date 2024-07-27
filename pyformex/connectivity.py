@@ -52,15 +52,7 @@ from pyformex.adjacency import Adjacency
 
 
 class Connectivity(np.ndarray):
-    #
-    # :DEV
-    # Because we have a __new__ constructor and no __init__,
-    # we have to put the signature of the object creation explicitely
-    # in the first line of the docstring.
-    #
-    """Connectivity(data=[],dtyp=None,copy=False,nplex=0,eltype=None)
-
-    A class for handling element to node connectivity.
+    """A class for handling element to node connectivity.
 
     A connectivity object is a 2-dimensional integer array with all
     non-negative values. Each row of the array defines an element by listing

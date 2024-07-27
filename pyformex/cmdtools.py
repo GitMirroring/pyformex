@@ -36,8 +36,8 @@ import os
 import warnings
 
 import pyformex as pf
-from .path import Path
-from . import software
+from pyformex.path import Path
+from pyformex import software
 
 # Note: This module and all of the above should NOT import numpy
 
@@ -60,7 +60,7 @@ def run_docmodule(module):
     module is a pyFormex module dotted path. The leading pyformex.
     may be omitted.
     """
-    from . import py2rst
+    from pyformex import py2rst
     out = py2rst.do_module(module)
     refdir = pf.cfg['sphinxdir'] / 'ref'
     if refdir.exists():
@@ -78,6 +78,7 @@ def moduleList(package='all'):
     This is like :func:`~pyformex.utils.sourceFiles`, but returns the files in a
     Python module syntax.
     """
+    import re
     from pyformex import utils
     exclude = ['examples', 'scripts', 'opengl3']
     files = utils.sourceFiles(relative=True)
@@ -98,7 +99,14 @@ def moduleList(package='all'):
         # everything including examples
         pass
     else:
-        modules = [m for m in modules if m.startswith(package+'.')]
+        if package.endswith('+'):
+            # Also include subpackages
+            package = package[:-1]
+            modules = [m for m in modules if m.startswith(package+'.')]
+        else:
+            modules = [m for m in modules
+                       if re.fullmatch(f"{package}[.][^.]+", m)]
+            modules = sorted(modules, key=str.casefold)
     for i, m in enumerate(modules):
         if m.endswith('__init__'):
             if m == '__init__':
@@ -107,8 +115,23 @@ def moduleList(package='all'):
                 modules[i] = m[:-9]
     return modules
 
+# TODO: This is hardcoded here because we call
+#    pyformex --listmodules subpkg --sphinx
+# from two places. We should probably set it in some config file, so that
+# cmdtools does not need to be changed all the time.
+_sphinx_fail_modules = {
+    'core': ['core', '_exec', '_startup'],
+    'gui': ['gui', 'gui.guicore', 'gui.draw'],
+    'gui.menus': ['gui.menus.Draw2d' ],
+    'fe': ['fe', 'fe.fe_ast'],
+    'plugins': [],
+    'opengl': ['opengl'],
+    'lib': [],
+    'appsdir': ['appsdir'],
+}
 
-def list_modules(pkgs=['all']):
+
+def list_modules(pkgs=['all'], sphinx=False):
     """Return the list of pure Python modules in a pyFormex subpackage.
 
     Parameters
@@ -122,6 +145,9 @@ def list_modules(pkgs=['all']):
         - 'all': returns all pyFormex modules
 
         An empty list is interpreted as ['all'].
+    sphinx: bool
+        If True, some modules that are known to fail with sphinx are
+        not listed. This is mainly intended for use from within sphinx.
 
     Returns
     -------
@@ -133,11 +159,16 @@ def list_modules(pkgs=['all']):
     This implements the ``pyformex --listmodules`` functionality.
 
     """
+
     modules = []
     if pkgs == []:
         pkgs = ['all']
     for subpkg in pkgs:
-        modules.extend(moduleList(subpkg))
+        mods = moduleList(subpkg)
+        if sphinx:
+            mods = [m for m in mods
+                    if m not in _sphinx_fail_modules.get(subpkg, [])]
+        modules.extend(mods)
     return modules
 
 
@@ -302,7 +333,7 @@ def doctest_module(module):
         if pf.debugon(pf.DEBUG.DOCTEST):
             print("Running doctests on", mod)
         with np.printoptions(**printoptions):
-            from .project import Project
+            from pyformex.project import Project
             pf.PF = Project()
             return doctest.testmod(
                 mod, optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
@@ -456,12 +487,12 @@ def processOptions(options):
         return 0
 
     if options.listmodules is not None:
-        print('\n'.join(list_modules(options.listmodules)))
+        print('\n'.join(list_modules(options.listmodules, options.sphinx)))
         return 0
 
     if options.detect:
-        from . import software
-        # from . import _main
+        from pyformex import software
+        # from pyformex import _main
         # _main.override_config('bindings', 'gui/bindings')
         # print("DETECT", pf.options)
         # from pyformex import gui  # noqa: F401 (to get correct bindings)
@@ -480,6 +511,7 @@ def processOptions(options):
 
     if options.docmodule is not None:
         pf._sphinx = True
+        pf._import_core()
         for a in options.docmodule:
             run_docmodule(a)
         return 0

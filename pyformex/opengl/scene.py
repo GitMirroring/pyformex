@@ -31,7 +31,7 @@ import numpy as np
 
 from pyformex import arraytools as at
 from pyformex import coords
-from .actors import Actor
+from pyformex.opengl.actors import Actor
 
 
 class ItemList(list):

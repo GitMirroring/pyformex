@@ -112,7 +112,8 @@ try:
         pf.Module.has('pyopengl', fatal=True)
 except Exception as e:
     print(e)
-pf.Module.has('pil', fatal=True)
+if not pf._sphinx:
+    pf.Module.has('pil', fatal=True)
 
 # Some Qt wrappers
 

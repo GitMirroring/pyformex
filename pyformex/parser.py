@@ -38,7 +38,7 @@ and the modules that are imported.
 """
 import argparse
 
-from .debug import DEBUG
+from pyformex.debug import DEBUG
 
 ###########################################################################
 ## parsing command line options
@@ -62,7 +62,7 @@ def description():
 
 
 class DescriptionHelpFormatter(argparse.RawDescriptionHelpFormatter):
-    """Help message formatter which retains some formatting in descriptions.
+    r"""Help message formatter which retains some formatting in descriptions.
 
     The default argparse.HelpFormatter removes all newlines and wraps the text.
     The optional argparse.RawDescriptionHelpFormatter keeps everything as is,
@@ -70,7 +70,7 @@ class DescriptionHelpFormatter(argparse.RawDescriptionHelpFormatter):
 
     This class is a combination of both, allowing text wrapping while still
     having the possibility of paragraphs and raw formatted sections. It splits
-    the text in parts (paragraphs) at double newlines ('\n\n`).
+    the text in parts (paragraphs) at double newlines ('\n\n').
     Parts starting with '<raw>' are then formatted as raw text (with the '<raw>'
     removed), while other parts are formatted as wrapped text. The results are
     joined with a newline. Use four newlines to create an empty line in the
@@ -414,6 +414,13 @@ Other Python options reported by 'python3 -h' may or may not be applicable.
         "and exit. Specify 'core' to just list the modules in the pyFormex "
         "top level. Specify 'all' to list all modules. The default is to "
         "list the modules in core, lib, plugins, gui, opengl.",
+        show_default=False,
+    )
+    MO(
+        "--sphinx",
+        action="store_true",
+        default=False,
+        help="Private flag for use of pyformex from inside sphinx.",
         show_default=False,
     )
     MO(

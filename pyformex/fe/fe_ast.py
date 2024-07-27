@@ -34,8 +34,8 @@ import sys
 import numpy as np
 
 import pyformex as pf
-from .properties import PropertyDB
-from .femodel import FEModel
+from pyformex.fe.properties import PropertyDB
+from pyformex.fe.femodel import FEModel
 
 def astInputNames(job):
     """Returns corresponding Code Aster input filename.

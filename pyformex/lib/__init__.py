@@ -37,14 +37,11 @@ __all__ = ['misc', 'nurbs', 'clust', 'accelerated']
 misc = nurbs = clust = None
 accelerated = []
 
+#print(f"LIB INIT: {pf.options=}")
+accelerate = bool(pf.options.uselib)
+gui = bool(pf.options.gui)
 
-accelerate = gui = False
-if pf.options:
-    # testing for not False makes other values than T/F (like None) pass
-    # test for existence of these is for sphinx
-    accelerate = pf.options.uselib is not False
-    gui = hasattr(pf.options, 'gui') and pf.options.gui
-
+#print(f"LIB INIT: {accelerate=}")
 
 if accelerate:
     def import_accel(name):

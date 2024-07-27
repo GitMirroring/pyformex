@@ -34,8 +34,8 @@ from types import ModuleType
 import importlib
 
 import pyformex as pf
-from ..menu import Menu
-from . import (File, Settings, Viewport)  # REQUIRED
+from pyformex.gui.menu import Menu
+from pyformex.gui.menus import (File, Settings, Viewport)  # REQUIRED
 
 class PluginMenu():
     """A registered reloadable plugin menu.

@@ -52,59 +52,60 @@ Warning
 -------
 This module is currently in transient state and subject to future changes.
 """
-from . import arraytools
-from . import candy
-from . import color
-from . import coords
-from . import curve
-from . import fileread
-from . import filewrite
-from . import formex
-from . import geomtools
-from . import inertia
-from . import mesh
-from . import software
-from . import script
-from . import simple
-from . import utils
-from .plugins import nurbs
+#print("IMPORT CORE")
+from pyformex import arraytools
+from pyformex import candy
+from pyformex import color
+from pyformex import coords
+from pyformex import curve
+from pyformex import fileread
+from pyformex import filewrite
+from pyformex import formex
+from pyformex import geomtools
+from pyformex import inertia
+from pyformex import mesh
+from pyformex import software
+from pyformex import script
+from pyformex import simple
+from pyformex import utils
+from pyformex.plugins import nurbs
 
 at = arraytools
 gt = geomtools
 
-from .arraytools import Int, Float, DEG, RAD, sind, cosd, tand
-from .color import Color, colorArray, palette
-from .coords import Coords, bbox, bboxIntersection, align, pattern, origin
-from .coordsys import CoordSys
-from .curve import BezierSpline, PolyLine, Contour
-from .elements import Elems
-from .field import Field
-from .fileread import readGeometry
-from .filetools import (File, TempFile, TempDir, NameSequence, autoName,
+from pyformex.arraytools import Int, Float, DEG, RAD, sind, cosd, tand
+from pyformex.color import Color, colorArray, palette
+from pyformex.coords import Coords, bbox, bboxIntersection, align, pattern, origin
+from pyformex.coordsys import CoordSys
+from pyformex.curve import BezierSpline, PolyLine, Contour
+from pyformex.elements import Elems
+from pyformex.field import Field
+from pyformex.fileread import readGeometry
+from pyformex.filetools import (File, TempFile, TempDir, NameSequence, autoName,
                         getDocString, metadoc)
-from .filetype import Filetype
-from .filewrite import  writeGeometry
-from .formex import Formex, connect
-from .geometry import Geometry
-from .geomfile import GeometryFile
-from .globalformat import floatformat, intformat
-from ._main import onExit, savePreferences
-from .mesh import Mesh
-from .multi import splitArgs, multitask
-from .namespace import Namespace
-from .path import Path, hsortkey, sortkey
-from .polygons import Polygons
-from .project import Project
-from .pzffile import PzfFile
-from .olist import List
-from .software import Version, Module, External, formatDict
-from .script import chdir, mkdir, breakpt, exit
-from .timing import Timing
-from .trisurface import TriSurface, mergedSurface, fillBorder
-from .utils import command
-from .varray import Varray
+from pyformex.filetype import Filetype
+from pyformex.filewrite import  writeGeometry
+from pyformex.formex import Formex, connect
+from pyformex.geometry import Geometry
+from pyformex.geomfile import GeometryFile
+from pyformex.globalformat import floatformat, intformat
+from pyformex._main import onExit, savePreferences
+from pyformex.mesh import Mesh
+from pyformex.multi import splitArgs, multitask
+from pyformex.namespace import Namespace
+from pyformex.path import Path, hsortkey, sortkey
+from pyformex.polygons import Polygons
+from pyformex.project import Project
+from pyformex.pzffile import PzfFile
+from pyformex.olist import List
+from pyformex.software import Version, Module, External, formatDict
+from pyformex.script import chdir, mkdir, breakpt, exit
+from pyformex.timing import Timing
+from pyformex.trisurface import TriSurface, mergedSurface, fillBorder
+from pyformex.utils import command
+from pyformex.varray import Varray
 
-from .plugins.nurbs import NurbsCurve, globalInterpolationCurve, NurbsSurface
+from pyformex.plugins.nurbs import NurbsCurve, globalInterpolationCurve, NurbsSurface
 
 
 # End

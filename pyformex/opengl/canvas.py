@@ -31,19 +31,19 @@ import numpy as np
 
 import pyformex as pf
 
-from . import gl
-from .gl import GL, GLU
+from pyformex.opengl import gl
+from pyformex.opengl.gl import GL, GLU
 
 from pyformex import arraytools as at
 from pyformex.coords import Coords
 from pyformex.simple import cuboid2d
-from .canvas_settings import (CanvasSettings, Light, LightProfile,
+from pyformex.opengl.canvas_settings import (CanvasSettings, Light, LightProfile,
                               Rendermode, RenderProfiles)
-from .scene import Scene
-from .renderer import Renderer
-from .actors import Actor
-from .camera import Camera
-from .decors import Grid2D
+from pyformex.opengl.scene import Scene
+from pyformex.opengl.renderer import Renderer
+from pyformex.opengl.actors import Actor
+from pyformex.opengl.camera import Camera
+from pyformex.opengl.decors import Grid2D
 
 ### Some (OLD) drawing functions ############################################
 

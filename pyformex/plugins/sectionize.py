@@ -30,7 +30,6 @@ Create, measure and approximate cross section of a Formex.
 """
 import numpy as np
 import pyformex as pf
-pg = pf.gui.guicore
 
 def connectPoints(F, close=False):
     """Return a Formex with straight segments connecting subsequent points.
@@ -83,7 +82,7 @@ def createSegments(F, ns=None, th=None):
     bb = F.bbox()
     print("Bounding box = %s" % bb)
     if ns is None or th is None:
-        res = pg.askItems([['number of sections', 20],
+        res = pf.askItems([['number of sections', 20],
                            ['relative thickness', 0.1]],
                           'Sectioning Parameters')
         if res:
@@ -120,10 +119,10 @@ def sectionize(F, segments, th=0.1, visual=True):
     ctr = []
     diam = []
     if visual:
-        pg.clear()
-        pg.linewidth(1)
-        pg.draw(F, color='yellow')
-        pg.linewidth(2)
+        pf.clear()
+        pf.linewidth(1)
+        pf.draw(F, color='yellow')
+        pf.linewidth(2)
     for s in segments:
         c = 0.5 * (s[0]+s[1])
         d = s[1]-s[0]
@@ -133,7 +132,7 @@ def sectionize(F, segments, th=0.1, visual=True):
         test = test.sum(axis=-1)
         G = F.select(test == 3)
         if visual:
-            pg.draw(G, color='blue', view=None)
+            pf.draw(G, color='blue', view=None)
             pf.canvas.update()
         print(G)
         C = G.center()
@@ -155,26 +154,26 @@ def drawCircles(sections, ctr, diam):
         C = cross.translate(ctr[i])
         B = circle.scale(diam[i]/2).translate(ctr[i])
         S = sections[i]
-        pg.clear()
-        pg.draw(S, view='left', wait=False)
-        pg.draw(C, color='red', bbox=None, wait=False)
-        pg.draw(B, color='blue', bbox=None)
+        pf.clear()
+        pf.draw(S, view='left', wait=False)
+        pf.draw(C, color='red', bbox=None, wait=False)
+        pf.draw(B, color='blue', bbox=None)
         circles.append(B)
     return circles
 
 
 def drawAllCircles(F, circles):
-    pg.clear()
-    pg.linewidth(1)
-    pg.draw(F, color='yellow', view='front')
-    pg.linewidth(2)
+    pf.clear()
+    pf.linewidth(1)
+    pf.draw(F, color='yellow', view='front')
+    pf.linewidth(2)
     for circ in circles:
         bb = circ.bbox()
         d = (bb[1] - bb[0]) * 0.5
         bb[0] -= d
         bb[1] += d
-        pg.draw(circ, color='blue', bbox=bb)
-    pg.zoomAll()
+        pf.draw(circ, color='blue', bbox=bb)
+    pf.zoomAll()
 
 
 # End

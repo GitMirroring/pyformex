@@ -42,13 +42,13 @@ import datetime
 import numpy as np
 
 import pyformex as pf
-from . import arraytools as at
-from .path import Path
-from .varray import Varray
-from .coords import Coords
-from .formex import Formex
-from .plugins.neu_exp import writeNEU
-from .pzffile import PzfFile
+from pyformex import arraytools as at
+from pyformex.path import Path
+from pyformex.varray import Varray
+from pyformex.coords import Coords
+from pyformex.formex import Formex
+from pyformex.plugins.neu_exp import writeNEU
+from pyformex.pzffile import PzfFile
 
 __all__ = ('writeGeometry', 'writePGF', 'writeOFF', 'writeOBJ', 'writePLY',
            'writeGTS', 'writeSTL', 'writePZF', 'writeHDF5', 'writePYF')
@@ -92,7 +92,7 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):  # noqa: C90
     filename = Path(filename)
     writer = kargs.pop('writer', None)
     if writer == 'meshio':
-        from .plugins.mesh_io import writeMesh
+        from pyformex.plugins.mesh_io import writeMesh
         for name in obj:
             writeMesh(filename, obj[name])
             return 1
@@ -107,7 +107,7 @@ def writeGeometry(filename, obj, ftype=None, compr=False, **kargs):  # noqa: C90
         nobj = len(obj)
 
     elif ftype == 'hdf5':
-        from .hdf5file import write_hdf5
+        from pyformex.hdf5file import write_hdf5
         write_hdf5(filename, **obj)
         nobj = len(obj)
 
@@ -176,13 +176,13 @@ def writePZF(filename, obj):
 
 
 def writeHDF5(filename, obj):
-    from .hdf5file import write_hdf5
+    from pyformex.hdf5file import write_hdf5
     write_hdf5(filename, **obj)
     return len(obj)
 
 
 def writePYF(filename, obj):
-    from .pyffile import PyfFile
+    from pyformex.pyffile import PyfFile
     PyfFile(filename, 'w').save(obj)
     return len(obj)
 

@@ -27,11 +27,6 @@
 
 """sendmail.py: a simple program to send an email message
 
-(C) 2008 Benedict Verhegghe (benedict.verhegghe@ugent.be)
-I wrote this software in my free time, for my joy, not as a commissioned task.
-Any copyright claims made by my employer should therefore be considered void.
-
-Distributed under the GNU General Public License, version 3 or later
 """
 
 import os

@@ -323,7 +323,7 @@ def gtsdelaunay(points, edges=None, *, options='-d -b', keep=None):
     options: str
         Options to pass to the pyformex-delaunay command.
         See **pyformex-delaunay -h** for all options.
-    keep: :term:`path-like`
+    keep: :term:`path_like`
         The path of an existing directory where the temporary files should
         be move to.
 

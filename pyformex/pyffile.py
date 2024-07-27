@@ -237,7 +237,7 @@ class PyfFile:
     >>> d = dict(a=1,b=2,c=3,d=[1,2,3],e={'f':4,'g':5})
     >>> print(d)
     {'a': 1, 'b': 2, 'c': 3, 'd': [1, 2, 3], 'e': ...}
-    >>> from .filetools import TempFile
+    >>> from pyformex.filetools import TempFile
     >>> with TempFile() as tmp:
     ...     PyfFile(tmp.path).save(d, quiet=True)
     ...     d.clear()

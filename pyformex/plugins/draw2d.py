@@ -34,7 +34,8 @@ has 3D coordinates in the global cartesian coordinate system.
 import numpy as np
 import pyformex as pf
 from pyformex.opengl.decors import Grid
-_I = pf.gui.widgets._I
+from pyformex.gui import guicore as pg
+_I = pg._I
 
 
 draw_modes = ('point', 'polyline', 'curve', 'nurbs', 'circle')

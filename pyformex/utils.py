@@ -326,7 +326,7 @@ def printWarningFilters():
     """Print the current warning filters."""
     for f in warnings.filters:
         color = 'red' if f[2].__name__.startswith('Pyformex') else 'black'
-        pf.print(f, color=color)
+        pf.printc(f, color=color)
 
 
 def format_warning(message, category, filename, lineno, line=None):
@@ -780,7 +780,8 @@ def listIconNames(dirs=None, types=None):
 ################
 
 
-def sourceFiles(relative=False, symlinks=True, extended=False):
+def sourceFiles(relative=False, symlinks=True, extended=False,
+                includedir=None):
     """Return the list of pyFormex .py source files.
 
     Parameters
@@ -803,10 +804,12 @@ def sourceFiles(relative=False, symlinks=True, extended=False):
     """
     path = pf.cfg['pyformexdir']
     ftypes = 'Hf' if symlinks else 'HSf'
+    if includedir is None:
+        includedir = pf.cfg['sourcedirs']
     if relative:
         path = path.relative_to(Path.cwd())
     files = path.listTree(
-        includedir=pf.cfg['sourcedirs'],
+        includedir=includedir,
         includefile=[r'.*\.py', 'pyformexrc'],
         ftypes=ftypes)
     if extended:
@@ -1045,7 +1048,7 @@ def isTextFile(fn):
     return P.returncode == 0 and 'text' in P.stdout
 
 
-if Module.has('docutils', quiet=True):
+if not pf._sphinx and Module.has('docutils', quiet=True):
     def rst2html(text, writer='html'):
         from docutils.core import publish_string
         # warnings.filterwarnings("ignore", category=DeprecationWarning)

@@ -131,20 +131,29 @@ def sturm_check(k, m, e, bound='lu', group=True, tol=0.01, verbose=False):
     the number of eigenvalues lower than s.
     This function uses that property to check the obtained eigenvalues.
 
-    e: the eigenvalues found for the eigenproblem (k, m)
-    bound: either 'l', 'u' or 'lu': specifies if a shift at the lower bound,
-      the upper bound, or both is to be performed.
-    group: if True, a check around all eigenvalues as a group is done.
-      If False, a check around each individual eigenvalue is performed.
-    boundtol: accuracy used to compute bounds around an eigenvalue. This
-      value should be larger than the accuracy of the obtained eigenvalues.
-    verbose: if True, prints report.
+    Parameters
+    ----------
+    e:
+        The eigenvalues found for the eigenproblem (k, m)
+        bound: either 'l', 'u' or 'lu': specifies if a shift at the lower bound,
+        the upper bound, or both is to be performed.
+    group:
+        If True, a check around all eigenvalues as a group is done.
+        If False, a check around each individual eigenvalue is performed.
+    tol:
+        accuracy used to compute bounds around an eigenvalue. This
+        value should be larger than the accuracy of the obtained eigenvalues.
+    verbose:
+        If True, prints report.
 
-    Returns True if all checks pass, else False.
+    Returns
+    -------
+    bool:
+        True if all checks pass, else False.
 
-    Note that the function currently does not check for clustered eigenvalues,
-    and therefore might be slighlty off the correct values if values are
-    clustered.
+    .. note:: The function currently does not check for clustered eigenvalues,
+              and therefore might be slighlty off the correct values if values
+              are clustered.
     """
     e = np.asarray(e)
     p = len(e)
@@ -180,7 +189,7 @@ def sturm_check(k, m, e, bound='lu', group=True, tol=0.01, verbose=False):
 def flip(x):
     """Flip vectors in x to make largest component positive.
 
-    x: a set of coumn vectors (n, p)
+    x: a set of column vectors (n, p)
 
     Returns the set x (n, p) with possibly some vector(s) flipped.
     """
@@ -200,13 +209,23 @@ def reorder(e, x):
 def orthonormalize(x, m=None, i=0):
     """Orthonormalize the vectors of x with respect to m.
 
-    x: a set of p column vectors (n, p), p <= n
-    m: mass matrix (n, n). Defaults to an identity matrix.
-    i: the first vector to be orthonormalized, i <= p. This can be used
-      to speed up the operations in case the first i-1 vectors are already
-      orthonormal. The operations will only be performed for vectors i..p.
+    Parameters
+    ----------
+    x:
+        a set of p column vectors (n, p), p <= n
+    m:
+        mass matrix (n, n). Defaults to an identity matrix.
+    i:
+        the first vector to be orthonormalized, i <= p. This can be used
+        to speed up the operations in case the first i-1 vectors are already
+        orthonormal. The operations will only be performed for vectors i..p.
 
-    Returns the orthogonalized vectors (n, p-i) and their length factors (p-i).
+    Returns
+    -------
+    vectors: array(n, p-i)
+        The p-i orthonormalized vectors.
+    lengths: array(p-i)
+        The length factors of the p-i vectors.
     """
     l = []
     for j in range(i, x.shape[1]):
@@ -284,8 +303,12 @@ def tjacobi(k, tol=1.e-6, maxsweeps=20, verbose=False):
     subsequent rotations. In this variant only elements larger than a
     given threshold are zeroed.
 
-    Returns e, x: the eigenvalues and eigenvectors in order of increasing
-    eigenvalue.
+    Returns
+    -------
+    e: array(ndof)
+        The eigenvalues of k in order of increasing eigenvalue.
+    x: array(ndof, ndof)
+        The eigenvectors (columnwise) corresponding with the eigenvalues e.
     """
     k = k.copy()    # avoid changing the input
     n = k.shape[0]
@@ -426,16 +449,24 @@ def inverse(k, m, p=None, x=None, tol=1.e-3, maxit=20, verbose=True):
     of the generalized eigenproblem k.x = e.m.x using simultaneous
     inverse iteration.
 
-    Parameters:
-    k: stiffness matrix (n, n)
-    m: mass matrix (n, n)
-    p: number of eigenvalues to compute. Can be omitted if x is specified.
-    x: initial guesses for the first p eigenvectors (n, p). If not specified,
-       proper initial values are constructed automatically.
-    tol: required accuracy on the eigenvalues
-    maxit: maximum number of subspace iterations. Avoids runaway on badly
-       converging problems
-    verbose: bool. If True, the convergence trace is printed
+    Parameters
+    ----------
+    k: float array(n, n)
+        The stiffness matrix.
+    m: float array(n, n)
+        The mass matrix (n, n)
+    p:
+        number of eigenvalues to compute. Can be omitted if x is specified.
+    x:
+        initial guesses for the first p eigenvectors (n, p). If not specified,
+        proper initial values are constructed automatically.
+    tol: float
+        required accuracy on the eigenvalues
+    maxit: int
+        maximum number of subspace iterations. Avoids runaway on badly
+        converging problems
+    verbose: bool
+        If True, the convergence trace is printed
 
     Returns e, x: the p smallest eigenvalues e(p) and corresponding
     eigenvectors x(n, p) in order of increasing absolute eigenvalue.
@@ -469,24 +500,34 @@ def inverse(k, m, p=None, x=None, tol=1.e-3, maxit=20, verbose=True):
     return reorder(e, x)
 
 
-def subspace(k, m, p, q=None, x=None, tol=1.e-6, maxit=20, verbose=False, check=True):
+def subspace(k, m, p, q=None, x=None, tol=1.e-6, maxit=20, verbose=False,
+             check=True):
     """Find some eigenvectors and eigenvalues of k, m by subspace iteration.
 
     Solves for the p smallest eigenvalues (and corresponding eigenvectors)
     of the generalized eigenproblem k.x = e.m.x using subspace iteration.
 
-    Parameters:
-    k: stiffness matrix (n, n)
-    m: mass matrix (n, n)
-    p: number of eigenpairs to compute (p <= n)
-    q: size of the subspace (p <= q <= n). If not specified and neither is
-       x, it is set to min(2p, p+8, n), else to the number of columns in x.
-    x: initial guesses for the first q eigenvectors (n, q). If not specified,
-       proper initial values are constructed automatically.
-    tol: required accuracy on the eigenvalues
-    maxit: maximum number of subspace iterations. Avoids runaway on badly
-       converging problems
-    verbose: bool. If True, the convergence trace is printed
+    Parameters
+    ----------
+    k:
+        stiffness matrix (n, n)
+    m:
+        mass matrix (n, n)
+    p:
+        number of eigenpairs to compute (p <= n)
+    q:
+        size of the subspace (p <= q <= n). If not specified and neither is
+        x, it is set to min(2p, p+8, n), else to the number of columns in x.
+    x:
+        initial guesses for the first q eigenvectors (n, q). If not specified,
+        proper initial values are constructed automatically.
+    tol:
+        required accuracy on the eigenvalues
+    maxit:
+        maximum number of subspace iterations. Avoids runaway on badly
+        converging problems
+    verbose: bool
+        If True, the convergence trace is printed.
 
     Returns e, x: the p smallest eigenvalues e(p) and corresponding
     eigenvectors x(n, p) in order of increasing absolute eigenvalue.
@@ -552,14 +593,20 @@ def lanczos(k, m, p, q=None, randx=False, check=True, verbosity=0):
     Solves for the p smallest eigenvalues (and corresponding eigenvectors)
     of the generalized eigenproblem k.x = e.m.x using lanczos vectors.
 
-    Parameters:
-    k: stiffness matrix (n, n)
-    m: mass matrix (n, n)
-    p: number of eigenpairs to compute (p <= n)
-    q: number of lanczos vectors to be used. Default q == p. Since each
-       following eigenvalue is obtained with smaller accuracy, this should be
-       set larger than p (e.g. 2*p) if p accurate values are required.
-    randx: use a random starting vector instead of all ones.
+    Parameters
+    ----------
+    k:
+        stiffness matrix (n, n)
+    m:
+        mass matrix (n, n)
+    p:
+        number of eigenpairs to compute (p <= n)
+    q:
+        number of lanczos vectors to be used. Default q == p. Since each
+        following eigenvalue is obtained with smaller accuracy, this should be
+        set larger than p (e.g. 2*p) if p accurate values are required.
+    randx:
+        use a random starting vector instead of all ones.
 
     Returns e, x: the p smallest eigenvalues e(p) and corresponding
     eigenvectors x(n, p) in order of increasing absolute eigenvalue.

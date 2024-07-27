@@ -31,9 +31,9 @@ import pyformex as pf
 from pyformex import apps
 from pyformex import utils
 from pyformex import olist
-from . import menu
-from . import guiscript as pg
-from .menus import Settings
+from pyformex.gui import menu
+from pyformex.gui import guiscript as pg
+from pyformex.gui.menus import Settings
 
 
 catname = 'apps.cat'

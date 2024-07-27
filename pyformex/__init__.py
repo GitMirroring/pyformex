@@ -58,22 +58,14 @@ __version__ = "4.0.dev0"
 _copyright = 'Copyright (C) 2004-2024 Benedict Verhegghe'
 _url = 'http://pyformex.org'
 
-from .path import Path
-from ._startup import *  # noqa: F403
+from pyformex.path import Path
+from pyformex._startup import *  # noqa: F403
 
 # Placeholder for excutable, if pyformex: filled in by startup.py
 _executable = Path(sys.executable)
 if __debug__:
     print(f"INIT: {_executable=}")
     print(f"{__name__=}")
-
-# Are we running tests?
-_pytest = 'pytest' in sys.modules
-
-_doctest = False
-# Are we importing from Sphinx doc generator?
-_sphinx = 'sphinx' in sys.modules
-
 
 ################ pyFormex global variables and functions ###############
 
@@ -85,25 +77,23 @@ GUI = None  # the GUI QMainWindow
 canvas = None  # the OpenGL Drawing widget controlled by the running script
 console = None  # alternate Python console
 
-# initialize some global variables used for communication between modules
-# PF can be set later because of the GLobals __setattr__ at the bottom
-# PF = {}  # explicitely exported globals
+# Initialize some global variables used for communication between modules
+from pyformex.debug import DEBUG, debugon, verbosity
 
-from .debug import DEBUG, debugon, verbosity
-if _pytest:
-    class Options:
-        pass
-    options = Options()
-    options.debuglevel = DEBUG.NONE
-    options.verbose = 0
-    options.uselib = True
-    def verbose(i, s):
-        print(s)
+# Detect special modes
+_doctest = False     # running a doctest?
+_pytest = 'pytest' in sys.modules    # importing from pytest?
+_sphinx = 'sphinx' in sys.modules    # importing from sphinx
+if _sphinx or _pytest:
+    # Create options needed for loading some modules
+    from pyformex.namespace import Namespace
+    options = Namespace(debuglevel=DEBUG.NONE, gui=False, gl3=False,
+                        verbose=0, uselib=_pytest)
 
 ####################################################################
 ##  Configuration ##
 
-from .config import Config
+from pyformex.config import Config
 # Create a config instance
 cfg = Config({'pyformexdir': pyformexdir})  # noqa:  F405
 # load the factory defaults
@@ -115,7 +105,7 @@ refcfg = None  # the reference configuration
 preffile = None  # the file where the preferenced configuration will be saved
 
 # Import the pyFormex main function
-from ._main import main, onExit, savePreferences
+from pyformex._main import main, onExit, savePreferences
 
 def publicKeys(module=None, skip='_'):
     if module is None:
@@ -142,7 +132,7 @@ def _import_core():
     global _core_imported
     if '_core_imported' in globals():
         return
-    from . import core
+    from pyformex import core
     _import_language(core)
 
 
@@ -163,12 +153,16 @@ class Globals(types.ModuleType):
         if __debug__:
             print(f"Setting global {name} ({type(value).__name__})")
         if name == 'PF':
-            from .project import Project
+            from pyformex.project import Project
             if not isinstance(value, Project):
                 raise ValueError("PF should be a Project")
         globals()[name] = value
 
 
 sys.modules[__name__].__class__ = Globals
+
+if _sphinx or _pytest:
+    print("IMPORT CORE")
+    _import_core()
 
 # End

@@ -36,16 +36,16 @@ from contextlib import contextmanager
 import numpy as np
 
 import pyformex as pf
-from . import dialogs
-from . import widgets
-from . import QtCore
-from . import toolbar
-from . import image
-from . import drawlock
-from . import views
-from ..opengl import actors
-from ..opengl import decors
-from ..opengl import camera
+from pyformex.gui import dialogs
+from pyformex.gui import widgets
+from pyformex.gui import QtCore
+from pyformex.gui import toolbar
+from pyformex.gui import image
+from pyformex.gui import drawlock
+from pyformex.gui import views
+from pyformex.opengl import actors
+from pyformex.opengl import decors
+from pyformex.opengl import camera
 
 utils = pf.utils
 at = pf.arraytools
@@ -91,7 +91,7 @@ def exitGui(res=0):
 def closeGui():
     """Close the GUI.
 
-    Calling this function from a scriptyes closes the GUI and terminates
+    Calling this function from a script closes the GUI and terminates
     pyFormex.
     """
     if pf.debugon(pf.DEBUG.GUI):
@@ -164,7 +164,7 @@ def showText(text, *, format='', itemtype='text', actions=[('OK',)], modal=True,
         A multiline text to be displayed. It can be plain text or html
         or reStructuredText (starting with '..').
     format: str
-        The format of the **text**. One of 'plain', 'html', 'rest', 'markdown'.
+        The format of the ``text``. One of 'plain', 'html', 'rest', 'markdown'.
         If not provided, autodetection and conversion will be done with
         :func:`~utils.convertText`.
     itemtype: str
@@ -180,12 +180,13 @@ def showText(text, *, format='', itemtype='text', actions=[('OK',)], modal=True,
 
     Returns
     -------
-    If modal is True, the result of the dialog after closing.
-    This is a dictionary with a single key: 'text' having the
-    displayed text as a value. If an itemtype 'text' was used, it may
-    be a changed text.
+    :
+        If modal is True, the result of the dialog after closing.
+        This is a dictionary with a single key ``'text'`` and the
+        displayed text as a value. If an itemtype 'text' was used, it may
+        be a changed text.
 
-    If modal is False, return the open dialog window.
+        If modal is False, return the open dialog window.
     """
     font = "DejaVu Sans Mono" if mono else "DejaVu Sans"
     w = Dialog(caption=caption, size=(0.75, 0.75), items=[
@@ -208,6 +209,7 @@ def showFile(filename=None, *, filter=['text', 'all'],
     filename: :term:`path_like`
         The path of the file to show. If not provided, a Dialog is
         popped up to select a file.
+
 
     Uses the :func:`showText()` function to display a text read
     from a file.
@@ -362,7 +364,7 @@ def askItems(items, *, modal=True, timeout=None, timeoutfunc=None, **kargs):
     A tuple (key,value) will be transformed to a dict
     {'key':key, 'value':value}.
 
-    See :class:`widgets.Dialog` and :`widgets.InputItem` for a more
+    See :class:`widgets.Dialog` and :class:`widgets.InputItem` for a more
     comprehensive description of the available arguments.
 
     A timeout (in seconds) can be specified to have the input dialog
@@ -558,7 +560,6 @@ def editFile(fn=None, *, filter=['txt', 'python', 'all'], exist=False):
     The main author of pyFormex uses a custom script 'edt' as editor command,
     which either loads the files in a running copy of the Emacs editor,
     or starts a new Emacs session if none is running.
-    Emacs
     """
     if not fn:
         fn = askFilename(filter=filter, mode='exist')
@@ -614,7 +615,7 @@ def printc(*args, color=None, sep=' ', end='\n'):
 
     Parameters
     ----------
-    *args:
+    args:
         The things to be printed. Every argument is converted to a string
         using :func:`str`. The strings are joined using the separator `sep`
         and the end separator `end` is appended. The resulting string is
@@ -1229,19 +1230,25 @@ def pickFocus():
 def exportWebGL(fn, createdby=50, **kargs):
     """Export the current scene to WebGL.
 
-    Parameters:
+    Parameters
+    ----------
+    fn: str
+        The (relative or absolute) filename of the .html, .js
+        and .pgf files comprising the WebGL model. It can contain a directory
+        path and any extension. The latter is dropped and not used.
+    createdby: int
+        Width in pixels of the 'Created by pyFormex' logo
+        appearing on the page. If < 0, the logo is displayed at its natural
+        width. If 0, the logo is suppressed.
+    kargs:
+        Any other keyword parameters are passed to the
+        :class:`WebGL` initialization. The `name` can not be specified: it
+        is derived from the ``fn`` parameter.
 
-    - `fn` : string: the (relative or absolute) filename of the .html, .js
-      and .pgf files comprising the WebGL model. It can contain a directory
-      path and any extension. The latter is dropped and not used.
-    - `createdby`: int: width in pixels of the 'Created by pyFormex' logo
-      appearing on the page. If < 0, the logo is displayed at its natural
-      width. If 0, the logo is suppressed.
-    - `**kargs`: any other keyword parameteris passed to the
-      :class:`WebGL` initialization. The `name` can not be specified: it
-      is derived from the `fn` parameter.
-
-    Returns the absolute pathname of the generated .html file.
+    Returns
+    -------
+    :Path
+        The absolute pathname of the generated .html file.
     """
     from pyformex.plugins.webgl import WebGL
     fn = pf.Path(fn)
@@ -2922,7 +2929,7 @@ def loadCanvas(fn=None):
 
 def select(*args):
     """Select exported symbols in geometry_menu"""
-    from .menus import Geometry
+    from pyformex.gui.menus import Geometry
     Geometry.selection.set(args)
 
 

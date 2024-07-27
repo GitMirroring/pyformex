@@ -28,11 +28,11 @@
 
 """
 import pyformex as pf
-from .. import guiscript as pg
-from .. import dialogs
-from .. import image
-from ..widgets import _I, _G
-from .Settings import updateSettings
+from pyformex.gui import guiscript as pg
+from pyformex.gui import dialogs
+from pyformex.gui import image
+from pyformex.gui.widgets import _I, _G
+from pyformex.gui.menus.Settings import updateSettings
 
 
 ##################### handle script files ##########################

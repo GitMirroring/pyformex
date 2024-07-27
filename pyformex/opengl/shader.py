@@ -38,7 +38,7 @@ and its data onto the graphics system.
 import pyformex as pf
 from pyformex.software import Version
 from pyformex.gui import qtgl
-from . import gl
+from pyformex.opengl import gl
 GL = gl.GL
 
 

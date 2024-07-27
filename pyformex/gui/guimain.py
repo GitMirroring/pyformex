@@ -51,7 +51,7 @@ from pyformex.gui import guiscript
 from pyformex.gui import widgets
 from pyformex.gui import drawlock
 from pyformex.gui import views
-from pyformex.gui import project_manager as pm
+from pyformex.gui import projectmgr as pm
 from pyformex.opengl import canvas_settings
 
 #####################################
@@ -1040,7 +1040,7 @@ def exitDialog():
 
     Returns True if the shutdown can proceed
     """
-    from .guicore import ask
+    from pyformex.gui.guicore import ask
     confirm = pf.cfg['gui/exitconfirm']
     if confirm == 'never':
         # Always shutdown without

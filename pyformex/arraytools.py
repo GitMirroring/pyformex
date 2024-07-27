@@ -33,9 +33,9 @@ to existing NumPy functions but offer some extended functionality.
 
 Note
 ----
-    While these functions were historically developed for pyFormex,
-    this module only depends on numpy and can be used outside
-    of pyFormex without changes.
+While these functions were historically developed for pyFormex,
+this module only depends on numpy and can be used outside
+of pyFormex without changes.
 
 """
 import numpy as np
@@ -134,7 +134,7 @@ def array_repr(a):
 def array_repr0(self):
     """String representation of an empty array
 
-    This function strips off the *32 dtype for empty arrays.
+    This function strips off the ``dtype=...32`` dtype for empty arrays.
 
     Examples
     --------
@@ -523,7 +523,7 @@ def checkArray1D(a, kind=None, allow=None, size=None):
     return checkArray(a, kind=kind, allow=allow, size=size).ravel()
 
 
-def checkUniqueNumbers(nrs, nmin=0, nmax=None):
+def checkUnique(nrs, nmin=0, nmax=None):
     """Check that an array contains a set of unique integers in a given range.
 
     This functions tests that all integer numbers in the array are within the
@@ -552,9 +552,9 @@ def checkUniqueNumbers(nrs, nmin=0, nmax=None):
 
     Examples
     --------
-    >>> checkUniqueNumbers([0,5,1,7,2])
+    >>> checkUnique([0,5,1,7,2])
     array([0, 1, 2, 5, 7])
-    >>> checkUniqueNumbers([0,5,1,7,-2],nmin=None)
+    >>> checkUnique([0,5,1,7,-2],nmin=None)
     array([-2, 0, 1, 5, 7])
     """
     nrs = np.asarray(nrs)
@@ -3629,7 +3629,7 @@ def subsets(a):
     >>> (val[inv] == A).all()
     True
     """
-    from .varray import Varray
+    from pyformex.varray import Varray
     a = checkArray(a, ndim=1, kind='i')
     val = np.unique(a)
     ind = Varray([where_1d(a == v) for v in val])
@@ -3770,7 +3770,7 @@ def equalRows(a, permutations='none'):
     >>> equalRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations='roll')
     Varray([[0, 2, 3], [1]])
     """
-    from .varray import Varray
+    from pyformex.varray import Varray
     ind, ok = findEqualRows(a, permutations=permutations)
     return Varray(ind, where_1d(ok))
 
@@ -3917,7 +3917,7 @@ def inverseIndex(a, sort=True):
     >>> (inverseIndex(inv) == A).all()
     True
     """
-    from .varray import Varray
+    from pyformex.varray import Varray
     return Varray(a).inverse(sort=sort).toArray()
 
 
@@ -3961,7 +3961,7 @@ def findFirst(target, values):
     >>> (A[ind[ind>=0]] == B[ind>=0]).all()
     True
     """
-    from .varray import Varray
+    from pyformex.varray import Varray
     target = checkArray1D(target, kind='i', allow='u').reshape(-1, 1)
     values = checkArray1D(values, kind='i', allow='u')
     inv = Varray(target).inverse(sort=True)
@@ -4579,7 +4579,7 @@ def histogram2(a, bins, range=None):
       [2 4 6]
       [3]
     """
-    from .varray import Varray
+    from pyformex.varray import Varray
     a = np.asarray(a)
     bins = np.histogram_bin_edges(a, bins, range)
     bins[-1] = np.nextafter(bins[-1], bins[-1]+0.5)
@@ -5452,7 +5452,7 @@ def permutation_cycles(pos):
     The permutation [2,3,4,1,0] can thus be obtained from [0,1,2,3,4] by
     subsequently interchanging the elements (2,4), (4,0) and (3,1).
     """
-    from .varray import Varray
+    from pyformex.varray import Varray
     pos = np.asarray(pos)
     n = pos.shape[0]
     if not (np.unique(pos) == np.arange(n)).all():

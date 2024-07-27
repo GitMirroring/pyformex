@@ -27,6 +27,11 @@
 
 # Makefile for pyFormex documentation
 
+# pyFormex root directory
+PYFORMEXDIR= ../pyformex
+# pyFormex executable
+PYFORMEX= ${PYFORMEXDIR}/pyformex
+
 # You can set these variables from the command line.
 SPHINXOPTS =
 SPHINXBUILD = sphinx-build
@@ -92,10 +97,13 @@ linkcheck:
 
 # Automatically created input files
 
-prereq: ref pyformex.help
+prereq: ref refman.rst pyformex.help
 
 ref:
 	make -s -C ref # We should add logging here
+
+refman.rst: create_refman.py refman.template ../pyformex/cmdtools.py
+	${PYFORMEX} --nogui $<
 
 pyformex.help: ${SOURCEDIR}/pyformex
 	${SOURCEDIR}/pyformex --help > $@

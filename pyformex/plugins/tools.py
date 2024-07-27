@@ -33,7 +33,7 @@ these tools can be invoked from the Tools menu.
 import numpy as np
 import pyformex as pf
 from pyformex.collection import Collection
-pg = pf.gui.guicore
+import pyformex.gui.guicore as pg
 _I = pg._I
 _T = pg._T
 

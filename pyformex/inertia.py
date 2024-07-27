@@ -279,7 +279,7 @@ class Inertia(Tensor):
 
     Example:
 
-    >>> from .elements import Tet4
+    >>> from pyformex.elements import Tet4
     >>> X = Tet4.vertices
     >>> print(X)
     [[0. 0. 0.]
@@ -453,7 +453,7 @@ def surface_volume_inertia(x, center_only=False):
 
     Example:
 
-    >>> from .simple import sphere
+    >>> from pyformex.simple import sphere
     >>> S = sphere(4).toFormex()
     >>> V,C,I = surface_volume_inertia(S.coords)
     >>> print(V,C,I)

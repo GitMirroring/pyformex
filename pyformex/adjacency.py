@@ -56,15 +56,7 @@ from pyformex import arraytools as at
 #
 
 class Adjacency(np.ndarray):
-    #
-    # :DEV
-    # Because we have a __new__ constructor and no __init__,
-    # we have to put the signature of the object creation explicitely
-    # in the first line of the docstring.
-    #
-    """ Adjacency(data=[],dtyp=None,copy=False,normalize=True)
-
-    A class for storing and handling adjacency tables.
+    """A class for storing and handling adjacency tables.
 
     An adjacency table defines a neighbouring relation between elements of
     a single collection. The nature of the relation is not important, but

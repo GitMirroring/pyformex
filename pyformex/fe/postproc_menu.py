@@ -30,11 +30,11 @@
 import numpy as np
 
 import pyformex as pf
-from ..gui import menu, QtGui, QtCore, QtWidgets, widgets
-from ..gui.guicore import _I, _T
-from .postproc import frameScale, norm2
-from .fe_post import FeResult
-pg = pf.gui.guicore
+from pyformex.gui import menu, QtGui, QtCore, QtWidgets, widgets
+from pyformex.gui.guicore import _I, _T
+from pyformex.fe.postproc import frameScale, norm2
+from pyformex.fe.fe_post import FeResult
+import pyformex.gui.guicore as pg
 
 
 class AttributeModel(QtCore.QAbstractTableModel):

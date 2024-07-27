@@ -37,8 +37,8 @@ from pyformex.coords import Coords
 from pyformex.coordsys import CoordSys
 from pyformex.plugins.nurbs import Coords4
 
-from .matrix import Matrix4
-from . import gl
+from pyformex.opengl.matrix import Matrix4
+from pyformex.opengl import gl
 
 #
 # Normalize and denormalize should probably be moved to arraytools.

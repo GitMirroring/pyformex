@@ -34,16 +34,16 @@ if pf.options.doctest is None:
     pf.utils.warn('depr_gui_draw')
 if pf.options.legacy:
     from pyformex import utils
-    from ..core import *
-    from ..script import *
-    from ..color import *
-    from ..coords import *
-    from .guiscript import *
-    from .widgets import _I, _G, _C, _T, Dialog
-    from .dialogs import FileDialog
-    from . import views
-    from .toolbar import pick
-    from .timer import Timer
+    from pyformex.core import *
+    from pyformex.script import *
+    from pyformex.color import *
+    from pyformex.coords import *
+    from pyformex.gui.guiscript import *
+    from pyformex.gui.widgets import _I, _G, _C, _T, Dialog
+    from pyformex.gui.dialogs import FileDialog
+    from pyformex.gui import views
+    from pyformex.gui.toolbar import pick
+    from pyformex.gui.timer import Timer
     globals().update(pf.color.PF_COLORS)
 
     #######################################################

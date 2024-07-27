@@ -38,10 +38,10 @@ import time
 import numpy as np
 
 import pyformex as pf
-from . import utils
-from .path import Path
-from .timing import Timing
-from .geometry import Geometry
+from pyformex import utils
+from pyformex.path import Path
+from pyformex.timing import Timing
+from pyformex.geometry import Geometry
 
 __all__ = ('chdir', 'mkdir', 'runAny', 'breakpt', 'exit',
            'scriptLock', 'scriptRelease')
@@ -113,10 +113,10 @@ def warning(message):
 def _print_err(*args, **kargs):
     kargs.pop('uplevel', None)
     kargs.setdefault('file', sys.stderr)
-    pf.print(*args, color='red', **kargs)
+    pf.printc(*args, color='red', **kargs)
 
 
-pf.print = pf.color.printc
+pf.printc = pf.color.printc
 pf.warning = _print_err
 pf.error = _print_err
 
@@ -145,14 +145,6 @@ def Globals():
         'np': np,
         'pf': pf,
     }
-    # if pf.GUI:
-    #     g['pg'] = pg = pf.gui
-    #     g.update({
-    #         '_I': pf.gui.guicore._I,
-    #         '_G': pf.gui.guicore._G,
-    #         '_C': pf.gui.guicore._C,
-    #         '_T': pf.gui.guicore._T,
-    #     })
     return g
 
 
@@ -236,10 +228,10 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
         pf.interpreter.runsource(scr, str(filename), 'exec')
 
     except ScriptExit:
-        pf.print("EXIT FROM SCRIPT", color='red')
+        pf.printc("EXIT FROM SCRIPT", color='red')
 
     except SystemExit:
-        pf.print("EXIT FROM SCRIPT", color='red')
+        pf.printc("EXIT FROM SCRIPT", color='red')
 
     finally:
         # honour the exit function
@@ -295,13 +287,13 @@ def run_script(fn, argv=[]):
     fn = Path(fn)
     if pf.GUI:
         pf.GUI.scripthistory.add(str(fn))
-    pf.print(f"Running script ({fn})", color=msgcolor)
+    pf.printc(f"Running script ({fn})", color=msgcolor)
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Executing with arguments: {argv}")
     encoding = None
     with scripttimer:
         res = playScript(fn.read_text(), fn, fn, argv, encoding)
-    pf.print(f"Finished script {fn} in {scripttimer.mem:.6f} seconds",
+    pf.printc(f"Finished script {fn} in {scripttimer.mem:.6f} seconds",
              color=msgcolor)
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Arguments left after execution: {argv}")
@@ -406,7 +398,7 @@ def run_app(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
     if pf.GUI:
         pf.GUI.startRun()
         pf.GUI.apphistory.add(appname)
-    pf.print(f"Running application '{appname}' from {app.__file__}",
+    pf.printc(f"Running application '{appname}' from {app.__file__}",
              color='darkgreen')
     g = Globals()
     app.__dict__.update(g)
@@ -432,7 +424,7 @@ def run_app(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
             pf.GUI.stopRun()
     if pf.debugon(pf.DEBUG.SCRIPT):
         print(f"  Arguments left after execution: {argv}")
-    pf.print(f"Finished {appname} in {scripttimer.mem:.6f} seconds",
+    pf.printc(f"Finished {appname} in {scripttimer.mem:.6f} seconds",
              color='darkgreen')
     return res
 
@@ -561,13 +553,13 @@ def breakpt(msg=None):
     global exitrequested
     if exitrequested:
         if msg:
-            pf.print(msg, color='red')
+            pf.printc(msg, color='red')
         exitrequested = False  # reset for next time
         raise SystemExit
 
 
 def raiseExit():
-    pf.print("Exit requested, will stop at next breakpoint", color='red')
+    pf.printc("Exit requested, will stop at next breakpoint", color='red')
     stopatbreakpt()
     if pf.GUI:
         pf.GUI.drawlock.release()

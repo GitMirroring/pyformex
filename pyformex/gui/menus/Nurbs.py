@@ -27,14 +27,12 @@
 """Nurbs menu
 
 """
+import numpy as np
 import pyformex as pf
-from . import Draw2d
-from .. import menu
+from pyformex.gui import menu
 from pyformex.plugins.nurbs import NurbsCurve
-# from ..annotations import annotation
-pg = pf.gui.guicore
+import pyformex.gui.guicore as pg
 _I = pg._I
-
 
 class _options:
     color = 'blue'

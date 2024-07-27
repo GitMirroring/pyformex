@@ -1,9 +1,9 @@
 ..   -*- rst -*-
-  
+
 ..
   SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
   SPDX-License-Identifier: GPL-3.0-or-later
-  
+
   This file is part of pyFormex 3.5  (Thu Feb  8 19:11:13 CET 2024)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
@@ -11,21 +11,21 @@
   Project page: https://savannah.nongnu.org/projects/pyformex/
   Development: https://gitlab.com/bverheg/pyformex
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 .. pyFormex documentation reference manual master file
 
 .. include:: defines.inc
@@ -37,6 +37,9 @@
 #########################
 pyFormex reference manual
 #########################
+
+.. warning:: This is currently under revision, as pyFormex 4 has changed
+	     substantially.
 
 .. topic:: Abstract
 
@@ -71,88 +74,22 @@ scripts without explicitly importing them. Also available is the complete
 The definitions in the other modules can only be accessed using the
 normal Python ``import`` statements.
 
-.. _sec:autoloaded-modules:
-
-Autoloaded modules
-==================
-
-The definitions in these modules are always available to your scripts, without
-the need to explicitely import them.
-
-.. mytoctree::
-   :maxdepth: 1
-   :numbered:
-   :numberedfrom: -1
-
-   ref/coords
-   ref/formex
-   ref/mesh
-   ref/arraytools
-   ref/script
-   ref/gui.draw
-   ref/colors
-
 
 .. _sec:core-modules:
 
-Other pyFormex core modules
-===========================
+pyFormex core modules
+=====================
 
-Together with the autoloaded modules, the following modules located under the
-main pyformex path are considered to belong to the pyformex core functionality.
+These modules contain the basic functionality of pyFormex. All its definitions
+can be used with or without the pyFormex GUI. These include the import classes
+for 3D geometrical modeling, but also a whole lot of low level utilities.
 
 .. mytoctree::
    :maxdepth: 1
    :numbered:
    :numberedfrom: -1
 
-   ref/adjacency
-   ref/apps
-   ref/attributes
-   ref/candy
-   ref/cmdtools
-   ref/collection
-   ref/config
-   ref/connectivity
-   ref/coordsys
-   ref/curve
-   ref/database
-   ref/elements
-   ref/field
-   ref/fileread
-   ref/filetools
-   ref/filewrite
-   ref/flatkeydb
-   ref/geometry
-   ref/geomfile
-   ref/geomtools
-   ref/globalformat
-   ref/inertia
-   ref/main
-   ref/messages
-   ref/multi
-   ref/mydict
-   ref/olist
-   ref/options
-   ref/path
-   ref/polygons
-   ref/process
-   ref/project
-   ref/pyformex
-   ref/pzffile
-   ref/simple
-   ref/software
-   ref/timing
-   ref/track
-   ref/trisurface
-   ref/utils
-   ref/varray
-
-
-..   ref/sendmail  currently fails to be imported
-
-.. ref/track    errors on py2rst
-
+%%COREMODULES%%
 
 .. _sec:gui-modules:
 
@@ -166,25 +103,26 @@ These modules create the components of the pyFormex GUI. They are located under 
    :numbered:
    :numberedfrom: -1
 
-   ref/gui.appMenu
-   ref/gui.colorscale
-   ref/gui.dialogs
-   ref/gui.drawlock
-   ref/gui.guifunc
-   ref/gui.guimain
-   ref/gui.image
-   ref/gui.menu
-   ref/gui.pyconsole
-   ref/gui.qtcanvas
-   ref/gui.qtgl
-   ref/gui.qtutils
-   ref/gui.signals
-   ref/gui.timer
-   ref/gui.toolbar
-   ref/gui.viewport
-   ref/gui.views
-   ref/gui.widgets
+%%GUIMODULES%%
 
+.. _sec:menu-modules:
+
+pyFormex plugin menus
+=====================
+
+Plugin menus are optionally loadable menus for the pyFormex GUI, providing
+specialized interactive functionality. These menus are displayed at the
+top menubar of the GUI. They can be closed (removed) and reloaded. Reloading
+is especially useful during development of the menu. The initially displayed
+menus can be configured from the Settings menu. Users can add their own menus
+to the menubar.
+
+.. mytoctree::
+   :maxdepth: 1
+   :numbered:
+   :numberedfrom: -1
+
+%%GUI.MENUSMODULES%%
 
 .. _sec:plugins-modules:
 
@@ -200,72 +138,22 @@ path, these modules are in no way different from other pyFormex modules.
    :numbered:
    :numberedfrom: -1
 
-   ref/plugins
-   ref/plugins.bifmesh
-   ref/plugins.cameratools
-   ref/plugins.clustering
-   ref/plugins.ccxdat
-   ref/plugins.ccxinp
-   ref/plugins.datareader
-   ref/plugins.dicomstack
-   ref/plugins.dxf
-   ref/plugins.fe
-   ref/plugins.fe_abq
-   ref/plugins.fe_post
-   ref/plugins.flavia
-   ref/plugins.gts_itf
-   ref/plugins.http_server
-   ref/plugins.imagearray
-   ref/plugins.isopar
-   ref/plugins.isosurface
-   ref/plugins.lima
-   ref/plugins.mesh_io
-   ref/plugins.neu_exp
-   ref/plugins.nurbs
-   ref/plugins.objects
-   ref/plugins.partition
-   ref/plugins.plot2d
-   ref/plugins.polygon
-   ref/plugins.polynomial
-   ref/plugins.postproc
-   ref/plugins.properties
-   ref/plugins.section2d
-   ref/plugins.sectionize
-   ref/plugins.tetgen
-   ref/plugins.tools
-   ref/plugins.turtle
-   ref/plugins.units
-   ref/plugins.web
-   ref/plugins.webgl
-
-..   ref/plugins.calpy_itf
-..   ref/plugins.centerline  still relevant?
-..   ref/plugins.draw2d   gives errors on py2rst
-..   ref/plugins.fe_ast  needs work
-..   ref/plugins.f2flu  still relevant?
-..   ref/plugins.formian
-..   ref/plugins.plyfile
-..   ref/plugins.surface_abq  still relevant?
-..   ref/plugins.wrl    gives errors on py2rst
+%%PLUGINSMODULES%%
 
 
-.. _sec:applications:
+.. _sec:fe:
 
-pyFormex applications
-=====================
-pyFormex is an application building framework. It contains a large set of
-examples that show some of its possibilities. But it comes also with some
-simple functional applications that can readily be used for some useful
-purpose. They are found under the App->Apps and Script->Scripts menus.
-Some of them contain functions that have a broader use than just that
-application.
+pyFormex Finite Element modules
+===============================
+
+The fe subpackage contains some modules oriented to Finitie Element operations.
 
 .. mytoctree::
    :maxdepth: 1
    :numbered:
    :numberedfrom: -1
 
-   ref/appsdir.FileDedup.rst
+%%FEMODULES%%
 
 
 .. _sec:opengl-modules:
@@ -281,45 +169,8 @@ These modules are located under pyformex/opengl.
    :numbered:
    :numberedfrom: -1
 
-   ref/opengl.actors
-   ref/opengl.camera
-   ref/opengl.canvas
-   ref/opengl.canvas_settings
-   ref/opengl.decors
-   ref/opengl.drawable
-   ref/opengl.matrix
-   ref/opengl.objectdialog
-   ref/opengl.renderer
-   ref/opengl.sanitize
-   ref/opengl.scene
-   ref/opengl.shader
-   ref/opengl.textext
-   ref/opengl.texture
+%%OPENGLMODULES%%
 
-.. _sec:menu-modules:
-
-pyFormex plugin menus
-=====================
-
-Plugin menus are optionally loadable menus for the pyFormex GUI, providing
-specialized interactive functionality. Because these are still under heavy
-development, they are currently not documented. Look to the source code or
-try them out in the GUI. They can be loaded from the File menu option and
-switched on permanently from the Settings menu.
-
-Currently avaliable:
-
-- geometry_menu
-- formex_menu
-- surface_menu
-- tools_menu
-- draw2d_menu
-- nurbs_menu
-- dxf_tools
-- postproc_menu
-- bifmesh_menu
-
-.. - fe_menu     used?
 
 .. _sec:lib-modules:
 
@@ -359,6 +210,29 @@ The initialization code will have loaded the appropriate version already.
    ref/lib.nurbs_c
    ref/lib.nurbs_e
    ref/lib.clust_c
+
+..
+  %%LIBMODULES%%
+
+
+.. _sec:applications:
+
+pyFormex applications
+=====================
+pyFormex is an application building framework. It contains a large set of
+examples that show some of its possibilities. But it comes also with some
+simple functional applications that can readily be used for some useful
+purpose. They are found under the App->Apps and Script->Scripts menus.
+Some of them contain functions that have a broader use than just that
+application.
+
+.. mytoctree::
+   :maxdepth: 1
+   :numbered:
+   :numberedfrom: -1
+
+..
+   ref/appsdir.FileDedup.rst
 
 
 

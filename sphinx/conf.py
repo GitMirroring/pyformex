@@ -290,12 +290,13 @@ def list_toctree(app, doctree, docname):
 
 noqa_regex = re.compile('^(.*)\s\s#\snoqa.*$')
 
-def trim_noqa(app, what_, name, obj, options):
-    """Disregard # noqa markers in docstrings"""
-    for i, line in enumerate(lines):
-        if noqa_regex.match(line):
-            new_line = noqa_regex.sub(r'\1', line)
-            lines[i] = new_line
+# def trim_noqa(app, what_, name, obj, *options):
+#     """Disregard # noqa markers in docstrings"""
+#     print(f"{app=}, {what_=}
+#     for i, line in enumerate(lines):
+#         if noqa_regex.match(line):
+#             new_line = noqa_regex.sub(r'\1', line)
+#             lines[i] = new_line
 
 # def autodoc_skip_member1(app,what,name,obj,skip,options):
 #     #from sphinx.ext.autodoc import autodoc_skip_member
@@ -309,7 +310,7 @@ def setup(app):
     from sphinx.ext.autodoc import cut_lines
     app.connect("doctree-resolved", list_toctree)
     app.connect('autodoc-process-docstring', cut_lines(2, what=['module']))
-    app.connect('autodoc-process-docstring', trim_noqa)
+    # app.connect('autodoc-process-docstring', trim_noqa)
     # app.connect('autodoc-skip-member', autodoc_skip_member1)
     return app
 

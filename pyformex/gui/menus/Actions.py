@@ -30,8 +30,8 @@ This modules implements specialized classes and functions for building
 the pyFormex GUI menu system.
 """
 import pyformex as pf
-from .. import guiscript as pg
-from .. import toolbar
+from pyformex.gui import guiscript as pg
+from pyformex.gui import toolbar
 
 # The menu actions can be simply function names instead of strings, if the
 # functions have already been defined here.

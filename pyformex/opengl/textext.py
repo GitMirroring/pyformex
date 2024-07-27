@@ -36,12 +36,12 @@ import numpy as np
 
 import pyformex as pf
 from pyformex import arraytools as at
-from .drawable import Actor
-from .texture import Texture
-from .gl import GL
-from ..coords import Coords
-from ..formex import Formex
-from ..plugins.imagearray import array2image, image2array
+from pyformex.opengl.drawable import Actor
+from pyformex.opengl.texture import Texture
+from pyformex.opengl.gl import GL
+from pyformex.coords import Coords
+from pyformex.formex import Formex
+from pyformex.plugins.imagearray import array2image, image2array
 
 __all__ = ['FontTexture', 'Text', 'TextArray', 'Mark']
 
@@ -79,7 +79,7 @@ class FontTexture(Texture):
             raise ValueError(f"Font file {filename} does not exist")
 
         if filename.suffix == '.ttf':
-            # generate texture from .ttf file
+            # generate texture from pyformex.opengl.ttf file
             image = self.generateFromFont(filename, size, save=False)
 
             if save:

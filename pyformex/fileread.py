@@ -35,16 +35,16 @@ import re
 import numpy as np
 
 import pyformex as pf
-from . import arraytools as at
-from . import utils
-from .path import Path
-from .varray import Varray
-from .coords import Coords
-from .elements import Elems
-from .mesh import Mesh
-from .trisurface import TriSurface
-from .polygons import Polygons
-from .pzffile import PzfFile
+from pyformex import arraytools as at
+from pyformex import utils
+from pyformex.path import Path
+from pyformex.varray import Varray
+from pyformex.coords import Coords
+from pyformex.elements import Elems
+from pyformex.mesh import Mesh
+from pyformex.trisurface import TriSurface
+from pyformex.polygons import Polygons
+from pyformex.pzffile import PzfFile
 
 __all__ = ('readGeometry', 'readPGF', 'readOFF', 'readOBJ', 'readPLY',
            'readGTS', 'readSTL', 'readPZF', 'readHDF5', 'readPYF')
@@ -62,7 +62,7 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
 
     Parameters
     ----------
-    filename: :term:`path-like`
+    filename: :term:`path_like`
         The name of the file to read. If the filetype requires the existence
         of more than one file (e.g. tetgen), only a single one should be
         specified and the others are derived from it. Usually, the filename
@@ -73,21 +73,32 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
         The file type. If not specified, it is derived from the filename
         suffix. Currently the following file types can be handled:
 
-        pzf: pyFormex Zip File, see :class:`PzfFile`,
-        pyf: pyFormex Project File, see :class:`GeometryFile`,
-        pgf: pyFormex Geometry File, see :func:`readPGF`,
-        obj: Wavefront .obj file, see :func:`readOBJ`,
-        off: Geomview .off file, see :func:`readOFF`,
-        ply: Polygon File Format, see :func:`readPLY`,
-        neu: Gambit Neutral file, see :func:`readNEU`,
-        stl: stereolithography file, see :func:`readSTL`,
-        gts: libgts file format, see :func:`readGTS`,
+            pzf
+              pyFormex Zip File, see :class:`PzfFile`,
+            pyf
+              pyFormex Project File, see :class:`GeometryFile`,
+            pgf
+              pyFormex Geometry File, see :func:`readPGF`,
+            obj
+              Wavefront .obj file, see :func:`readOBJ`,
+            off
+              Geomview .off file, see :func:`readOFF`,
+            ply
+              Polygon File Format, see :func:`readPLY`,
+            neu
+              Gambit Neutral file, see :func:`readNEU`,
+            stl
+              stereolithography file, see :func:`readSTL`,
+            gts
+              libgts file format, see :func:`readGTS`,
+
         surface: a generic filetype for any of the following formats
-            holding a triangulated surface: stl, gts, off, neu,
-            see :func:`TriSurface.read`,
+        holding a triangulated surface: stl, gts, off, neu,
+        see :func:`TriSurface.read`,
         inp: Abaqus and CalculiX input format, see :func:`readINP`,
         tetgen: a generic filetype for several tetgen files,
-            see :func:`plugins.tetgen.readTetgen`
+        see :func:`plugins.tetgen.readTetgen`
+
     target: str, optional
         The target object type. Currently, the only accepted value is
         'surface'. In combination with a file of type 'obj', 'off', 'ply'
@@ -154,7 +165,7 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
             j += 1
 
     elif filetype in pf.Filetype['tetgen'].suffixes():
-        from .plugins import tetgen
+        from pyformex.plugins import tetgen
         res = tetgen.readTetgen(filename)
 
     else:
@@ -169,12 +180,12 @@ def readPZF(filename):
 
 
 def readHDF5(filename):
-    from .hdf5file import read_hdf5
+    from pyformex.hdf5file import read_hdf5
     return read_hdf5(filename)
 
 
 def readPYF(filename):
-    from .pyffile import PyfFile
+    from pyformex.pyffile import PyfFile
     return PyfFile(filename).load()
 
 
@@ -243,7 +254,7 @@ def readOFF(filename):    # noqa: C901
 
     Examples
     --------
-    >>> from .filewrite import writeOFF
+    >>> from pyformex.filewrite import writeOFF
     >>> f = Path('test_filewrite.off')
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeOFF(f, M)
@@ -360,7 +371,7 @@ def readOBJ(filename):
 
     Examples
     --------
-    >>> from .filewrite import writeOBJ
+    >>> from pyformex.filewrite import writeOBJ
     >>> f = Path('test_filewrite.obj')
     >>> M = Mesh(eltype='quad4')
     >>> writeOBJ(f, M)
@@ -455,7 +466,7 @@ def readPLY(filename, check=True):
 
     Examples
     --------
-    >>> from .filewrite import writePLY
+    >>> from pyformex.filewrite import writePLY
     >>> f = Path('test_filewrite.ply')
     >>> M = Mesh(eltype='quad4')
     >>> writePLY(f, M)
@@ -541,7 +552,7 @@ def readGTS(filename):
 
     Examples
     --------
-    >>> from .filewrite import writeGTS
+    >>> from pyformex.filewrite import writeGTS
     >>> f = Path('test_filewrite.gts')
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeGTS(f, M.toSurface())
@@ -622,7 +633,7 @@ def readSTL(filename):
 
     Examples
     --------
-    >>> from .filewrite import writeSTL
+    >>> from pyformex.filewrite import writeSTL
     >>> f = Path('test_filewrite.stl')
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeSTL(f, M.toFormex().coords, binary=True, color=[255,0,0,128])

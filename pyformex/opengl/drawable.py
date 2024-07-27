@@ -29,7 +29,7 @@
 """
 import numpy as np
 from numpy import int32, float32
-from .gl import GL
+from pyformex.opengl.gl import GL
 from OpenGL.arrays.vbo import VBO
 
 import pyformex as pf
@@ -43,9 +43,9 @@ from pyformex.polygons import Polygons
 from pyformex.attributes import Attributes
 from pyformex.timing import Timing
 from pyformex.elements import ElementType
-from .sanitize import saneFloat, saneLineStipple, saneColor, saneColorSet
-from .texture import Texture
-from .canvas_settings import Rendermode
+from pyformex.opengl.sanitize import saneFloat, saneLineStipple, saneColor, saneColorSet
+from pyformex.opengl.texture import Texture
+from pyformex.opengl.canvas_settings import Rendermode
 
 
 ### Drawable Objects ###############################################

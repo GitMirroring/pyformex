@@ -30,7 +30,7 @@ Plugin menu with operations on Mesh objects. Most options from the
 generic Geometry menu are also applicable to Mesh type objects.
 """
 import pyformex as pf
-from ..project_manager import projectmanager as pmgr
+from pyformex.gui.projectmgr import projectmanager as pmgr
 _I = pf.gui.widgets._I
 
 ##################### Mesh functions ######################################

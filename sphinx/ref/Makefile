@@ -34,42 +34,29 @@
 # of Sphinx are not yet powerful enough.
 #
 
-AUTOMODULES= coords formex mesh arraytools script gui.draw colors
+# pyFormex root directory
+PYFORMEXDIR= ../../pyformex
+# pyFormex executable
+PYFORMEX= ${PYFORMEXDIR}/pyformex
 
-COREMODULES= adjacency apps attributes \
-    candy cmdtools collection config connectivity coords coordsys curve \
-    database elements field fileread filetools filewrite flatkeydb \
-    geometry geomfile geomtools globalformat inertia \
-    main multi mydict messages olist \
-    parser path polygons process project pzffile \
-    script simple software \
-    timing track trisurface utils varray
-# sendmail currently fails
+COREMODULES= $(shell ${PYFORMEX} --listmodules core --sphinx)
 
-GUIMODULES= $(addprefix gui., \
-    appMenu colorscale dialogs drawlock guifunc guimain \
-    image menu pyconsole qtcanvas qtgl qtutils signals\
-    timer toolbar viewport views widgets \
-    )
-OPENGLMODULES= $(addprefix opengl., \
-    actors camera canvas canvas_settings decors drawable  \
-    matrix objectdialog renderer sanitize scene shader \
-    textext texture \
-    )
-PLUGINMODULES= $(addprefix plugins., \
-    bifmesh \
-    cameratools ccxdat ccxinp clustering datareader dicomstack dxf \
-    fe fe_abq fe_post flavia gts_itf http_server \
-    imagearray isopar isosurface lima mesh_io neu_exp nurbs objects \
-    partition plot2d polygon polynomial \
-    postproc properties section2d sectionize \
-    tetgen tools turtle units web webgl \
-    )
+GUIMODULES= $(shell ${PYFORMEX} --listmodules gui --sphinx)
+
+MENUMODULES= $(shell ${PYFORMEX} --listmodules gui.menus --sphinx)
+
+PLUGINMODULES= $(shell ${PYFORMEX} --listmodules plugins --sphinx)
+
+FEMODULES= $(shell ${PYFORMEX} --listmodules fe --sphinx)
+
+OPENGLMODULES= $(shell ${PYFORMEX} --listmodules opengl --sphinx)
+
 LIBMODULES= $(addprefix lib., \
     misc_c nurbs_c clust_c misc_e nurbs_e \
     )
 
-AUTOREF= $(AUTOMODULES) $(COREMODULES) $(GUIMODULES) $(OPENGLMODULES) $(PLUGINMODULES) $(LIBMODULES)
+AUTOREF= $(COREMODULES) $(GUIMODULES) $(MENUMODULES) $(FEMODULES) \
+  $(PLUGINMODULES) $(OPENGLMODULES) $(LIBMODULES)
 AUTOSRC= $(addsuffix .rst, ${AUTOREF})
 
 # MANUALREF = lib.misc_c lib.nurbs_c
@@ -79,14 +66,15 @@ AUTOSRC= $(addsuffix .rst, ${AUTOREF})
 
 .SILENT:
 
-# pyFormex root directory
-PYFORMEXDIR= ../../pyformex
-
-# the pyFormex executable
-PYFORMEX= ${PYFORMEXDIR}/pyformex
-
-
 all: ${AUTOSRC}
+
+print:
+	@echo "COREMODULES=${COREMODULES}"
+	@echo "GUIMODULES=${GUIMODULES}"
+	@echo "MENUMODULES=${MENUMODULES}"
+	@echo "FEMODULES=${FEMODULES}"
+	@echo "AUTOSRC=${AUTOSRC}"
+
 
 clean:
 	rm -f ${AUTOSRC}
@@ -99,11 +87,6 @@ pyformex.rst: ${PYFORMEXDIR}/__init__.py
 	sed 's|__init__|pyformex|' __init__.rst > pyformex.rst && \
         rm __init__.rst
 
-plugins.rst: ${PYFORMEXDIR}/plugins/__init__.py
-	@echo "====== plugins.$* ======="
-	${PYFORMEX} --docmodule plugins
-
-
 %.rst: ${PYFORMEXDIR}/%.py
 	@echo "====== $* ======="
 	${PYFORMEX} --docmodule $*
@@ -111,6 +94,22 @@ plugins.rst: ${PYFORMEXDIR}/plugins/__init__.py
 gui.%.rst: ${PYFORMEXDIR}/gui/%.py
 	@echo "====== gui.$* ======="
 	${PYFORMEX} --docmodule gui.$*
+
+gui.menus.rst: ${PYFORMEXDIR}/gui/menus/__init__.py
+	@echo "====== gui.menus ======="
+	${PYFORMEX} --docmodule gui.menus
+
+gui.menus.%.rst: ${PYFORMEXDIR}/gui/menus/%.py
+	@echo "====== gui.menus.$* ======="
+	${PYFORMEX} --docmodule gui.menus.$*
+
+fe.%.rst: ${PYFORMEXDIR}/fe/%.py
+	@echo "====== fe.$* ======="
+	${PYFORMEX} --docmodule fe.$*
+
+plugins.rst: ${PYFORMEXDIR}/plugins/__init__.py
+	@echo "====== plugins.$* ======="
+	${PYFORMEX} --docmodule plugins
 
 opengl.%.rst: ${PYFORMEXDIR}/opengl/%.py
 	@echo "====== opengl.$* ======="

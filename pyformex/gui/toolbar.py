@@ -29,10 +29,10 @@
 This module defines the functions for creating the pyFormex window toolbars.
 """
 import pyformex as pf
-from . import guiscript as pg
-from . import QtGui, QtWidgets, QPixmap
-from . import widgets
-from . import qtutils
+from pyformex.gui import guiscript as pg
+from pyformex.gui import QtGui, QtWidgets, QPixmap
+from pyformex.gui import widgets
+from pyformex.gui import qtutils
 
 
 ############################## functions for the pick button ############
@@ -43,7 +43,7 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
          **kargs):
     """Enter interactive picking mode and return selection.
 
-    See :func:`gui.qtcanvas.Canvas.pick` for more details.
+    See :func:`pyformex.gui.qtcanvas.Canvas.pick` for more details.
     This function differs in that it provides an extra interactive interface
     in the statusbar: OK/Cancel buttons to stop the picking operation,
     and comboboxes to change the picking tool and filters.

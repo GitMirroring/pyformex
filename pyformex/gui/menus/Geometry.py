@@ -32,8 +32,8 @@ of file formats. There are some simple interactive geometry creators.
 """
 import numpy as np
 import pyformex as pf
-from ..project_manager import projectmanager as pmgr
-from ..annotations import Annotations
+from pyformex.gui.projectmgr import projectmanager as pmgr
+from pyformex.gui.annotations import Annotations
 from pyformex.plugins import partition
 from pyformex.plugins import sectionize
 pg = pf.gui.guicore
@@ -295,7 +295,7 @@ def exportMesh():
 
 # TODO: this should be merged with export_surface
 def exportWebgl():
-    from . import webgl
+    from pyformex.plugins import webgl
     F = pmgr(show=True).check_sel(single=True)
     if F:
         fn = pg.askFilename(pf.cfg['workdir'], 'stl')
@@ -1090,6 +1090,9 @@ def toggleNumbersOntop():
     Annotations.editAnnotations(ontop='')
 
 
+def undoChanges():
+    pf.PF.rollback()
+
 ########## The menu ##########
 
 # TODO: this should be made a default menufunc for all menus
@@ -1188,7 +1191,7 @@ menu_items = [
         ("Clip", clipSelection),
         ("Clip At Plane", clipAtPlane),
         ("Cut With Plane", cutSelection),
-        ("Undo Last Changes", pf.PF.rollback),
+        ("Undo Last Changes", undoChanges),
     ]),
     ("Property Numbers", [
         ("Set", setProp),

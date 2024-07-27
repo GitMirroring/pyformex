@@ -29,11 +29,11 @@
 This module defines the functions of the Viewport menu.
 """
 import pyformex as pf
-from .. import guiscript as pg
-from .. import widgets
-from .. import views
-from ...opengl import canvas
-from .Settings import updateSettings
+from pyformex.gui import guiscript as pg
+from pyformex.gui import widgets
+from pyformex.gui import views
+from pyformex.opengl import canvas
+from pyformex.gui.menus.Settings import updateSettings
 _I = pg._I
 
 def setTriade():

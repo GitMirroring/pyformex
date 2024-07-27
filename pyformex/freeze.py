@@ -47,7 +47,7 @@ this module provides the following functions:
 
 - :func:`freeze`: make an object immutable
 - :func:`thaw`: make a frozen objects mutable again
-- :funhc:`frozen`: check if an object is immutable
+- :func:`frozen`: check if an object is immutable
 
 Examples
 --------

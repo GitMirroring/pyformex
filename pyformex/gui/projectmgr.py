@@ -30,9 +30,9 @@ Menu for handling Project contents and Project files.
 """
 import pyformex as pf
 from pyformex.project import SORTKEY
-from . import guiscript as pg
-from .widgets import QtCore, _I, _C, _H
-from .annotations import Annotations
+from pyformex.gui import guiscript as pg
+from pyformex.gui.widgets import QtCore, _I, _C, _H
+from pyformex.gui.annotations import Annotations
 
 ##################### handle project files ##########################
 
@@ -58,7 +58,7 @@ def openProject(fn=None, exist=False, read_only=False):
 
     Parameters
     ----------
-    fn: :term:`path-like`
+    fn: :term:`path_like`
 
     Returns
     -------
@@ -610,7 +610,7 @@ class ProjectManager(pg.Dialog):
 
         Pops up the Project Manager with the provided arguments, lets
         the user make a selection, and returns the selected object names.
-        Takes all the parameters like :method:`Project.contents`. Only the
+        Takes all the parameters like :meth:`Project.contents`. Only the
         extra parameters are explained below.
 
         Parameters

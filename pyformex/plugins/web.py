@@ -31,7 +31,7 @@ web. It is currently highly biased to downloading 3D models from archive3d.net,
 unzipping the files, and displaying the .3ds models included.
 """
 import pyformex as pf
-pg = pf.gui.guicore
+from pyformex.gui import guicore as pg
 
 
 def download(url, tgt):

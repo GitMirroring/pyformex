@@ -35,7 +35,7 @@ import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex.mydict import Dict
-from .sanitize import saneColor
+from pyformex.opengl.sanitize import saneColor
 
 
 ############### OpenGL Lighting #################################
@@ -365,7 +365,7 @@ class CanvasSettings(Dict):
 
     def activate(self):
         """Activate the default canvas settings in the GL machine."""
-        from . import gl
+        from pyformex.opengl import gl
         for k in self:
             if k in ['smooth', 'fill', 'linewidth', 'pointsize']:
                 func = getattr(gl, 'gl_'+k)

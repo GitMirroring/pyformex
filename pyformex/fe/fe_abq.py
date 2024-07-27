@@ -55,8 +55,8 @@ import numpy as np
 
 import pyformex as pf
 from pyformex import arraytools as at
-from .properties import PropertyDB, ElemLoad, Nset, Eset
-from .femodel import FEModel
+from pyformex.fe.properties import PropertyDB, ElemLoad, Nset, Eset
+from pyformex.fe.femodel import FEModel
 from pyformex.mydict import Dict
 
 ##################################################
@@ -1457,7 +1457,7 @@ def fmtMassSection(section, setname):
 
     Examples
     --------
-    >>> from .properties import ElemSection
+    >>> from pyformex.fe.properties import ElemSection
     >>> es = ElemSection(name='mass', sectiontype='MASS', mass=1.E-6,
     ...     options=', ALPHA = 1e3')
     >>> print(fmtMassSection(es, 'SETNAME'))

@@ -64,15 +64,7 @@ class ProjectionMissing(Exception):
 
 @utils.pzf_register
 class Coords(np.ndarray):
-    #
-    # :DEV
-    # Because we have a __new__ constructor and no __init__,
-    # we have to put the signature of the object creation explicitely
-    # in the first line of the docstring.
-    #
-    """Coords(data=None,dtyp=at.Float,copy=False)
-
-    A structured collection of points in a 3D cartesian space.
+    """A structured collection of points in a 3D cartesian space.
 
     The :class:`Coords` class is the basic data structure used throughout
     pyFormex to store the coordinates of points in a 3D space.
@@ -3072,7 +3064,7 @@ class Coords(np.ndarray):
         Map a regular 4x4 point grid in the xy-plane onto a sphere with
         radius 1.5 and center at the corner of the grid.
 
-        >>> from .simple import regularGrid
+        >>> from pyformex.simple import regularGrid
         >>> X = Coords(regularGrid([0.,0.],[1.,1.],[3,3]))
         >>> X.mapd(2,lambda d:np.sqrt(1.5**2-d**2),X[0,0],[0,1])
         Coords([[[0.  , 0.  , 1.5 ],

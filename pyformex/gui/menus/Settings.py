@@ -28,9 +28,9 @@
 
 """
 import pyformex as pf
-from .. import guiscript as pg
-from .. import toolbar
-from ..widgets import _I, _G, _C, _T
+from pyformex.gui import guiscript as pg
+from pyformex.gui import toolbar
+from pyformex.gui.widgets import _I, _G, _C, _T
 utils = pf.utils
 
 
