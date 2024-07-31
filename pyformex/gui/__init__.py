@@ -117,24 +117,18 @@ if not pf._sphinx:
 
 # Some Qt wrappers
 
-# TODO: are these still needed???
 # Allow a Path to be passed instead of a str
-# class QPixmap(QtGui.QPixmap):
-#     def __init__(self, *args):
-#         if isinstance(args[0], pf.Path):
-#             print(f"QPIXMAP {args=}")
-#             args = (str(args[0]),) + args[1:]
-#         QtGui.QPixmap.__init__(self, *args)
+class QPixmap(QtGui.QPixmap):
+    def __init__(self, *args):
+        if isinstance(args[0], pf.Path):
+            args = (str(args[0]),) + args[1:]
+        QtGui.QPixmap.__init__(self, *args)
 
 
-# class QImage(QtGui.QImage):
-#     def __init__(self, *args):
-#         if isinstance(args[0], pf.Path):
-#             print(f"QIMAGE {args=}")
-#             args = (str(args[0]),) + args[1:]
-#         QtGui.QImage.__init__(self, *args)
-
-QPixmap = QtGui.QPixmap
-QImage = QtGui.QImage
+class QImage(QtGui.QImage):
+    def __init__(self, *args):
+        if isinstance(args[0], pf.Path):
+            args = (str(args[0]),) + args[1:]
+        QtGui.QImage.__init__(self, *args)
 
 # End
