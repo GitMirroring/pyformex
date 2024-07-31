@@ -252,7 +252,7 @@ class AppMenu(menu.Menu):
     The defaults were thus chosen to be convenient for the three most frequent
     uses of this class::
 
-      AppMenu('My Apps',dir="/path/to/my/appsdir")
+      AppMenu('My Apps',dir="/path/to/my/apps")
 
     creates a menu with all pyFormex apps in the specified path and its
     subdirectories.

@@ -33,10 +33,11 @@ import os
 import importlib.machinery
 
 import pyformex as pf
+from pyformex.path import Path
 
 __all__ = ['version', 'fullversion', 'banner', 'printwrap',
            'FatalError', 'RequirementsError', 'ImplementationError',
-           'pyformexdir', '_installtype',
+           'pyformexdir', '_installtype', 'Path'
            ]
 
 __revision__ = pf.__version__
@@ -230,7 +231,7 @@ def detect_installtype():
     #           deactivated.
     #
     installtype = 'R'
-    pyformexdir = pf.Path(__file__).parent
+    pyformexdir = Path(__file__).parent
     if (pyformexdir.parent / '.git').exists():
         installtype = 'G'
         clean_source(pyformexdir)

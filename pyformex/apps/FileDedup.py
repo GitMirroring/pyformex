@@ -35,7 +35,7 @@ files.
 The functions in the app's module can be used separately to present other
 use cases. This can conveniently be done as follows::
 
-    from pyformex.appsdir.FileDedup import identical_files
+    from pyformex.apps.FileDedup import identical_files
     for resolved, size, files in identical_files(dir1, dir2, dir3):
         if resolved:
             do_something_with_duplicate_files(files)
@@ -51,7 +51,7 @@ import hashlib
 from collections import defaultdict
 from pyformex.path import Path
 from pyformex import timing
-from pyformex.gui.draw import askItems, askDirname, ack, _I
+#from pyformex.gui.draw import askItems, askDirname, ack, _I
 
 
 if sys.hexversion < 0x030B0000:

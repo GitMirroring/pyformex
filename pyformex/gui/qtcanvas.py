@@ -426,7 +426,7 @@ class QtCanvas(OpenGLWidget, canvas.Canvas):
             self.picking = False
             self.display()
             self.update()
-            imagearray.removeAlpha(qim).save('pick_original.png')
+            #imagearray.removeAlpha(qim).save('pick_original.png')
 
         if remove_alpha:
             qim = imagearray.removeAlpha(qim)

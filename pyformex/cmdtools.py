@@ -127,7 +127,7 @@ _sphinx_fail_modules = {
     'plugins': [],
     'opengl': ['opengl'],
     'lib': [],
-    'appsdir': ['appsdir'],
+    'apps': ['apps.bifmesh', 'apps.FeEx', 'apps.Hesperia'],
 }
 
 
@@ -159,7 +159,6 @@ def list_modules(pkgs=['all'], sphinx=False):
     This implements the ``pyformex --listmodules`` functionality.
 
     """
-
     modules = []
     if pkgs == []:
         pkgs = ['all']

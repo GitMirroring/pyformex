@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """pyFormex
 
 pyFormex is a tool for generating, manipulating and transforming large
@@ -58,7 +57,6 @@ __version__ = "4.0.dev0"
 _copyright = 'Copyright (C) 2004-2024 Benedict Verhegghe'
 _url = 'http://pyformex.org'
 
-from pyformex.path import Path
 from pyformex._startup import *  # noqa: F403
 
 # Placeholder for excutable, if pyformex: filled in by startup.py

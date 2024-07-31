@@ -232,7 +232,7 @@ def unload(appname):
         print(f"Module {name} is not loaded")
 
 
-def listLoaded(appsdir='appsdir'):
+def listLoaded(appsdir='pyformex.apps'):
     """List the currently loaded apps
 
     Parameters

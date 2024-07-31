@@ -34,7 +34,6 @@ _techniques = ['menu', 'dialog', 'persistence', 'color']
 
 import sys
 import time
-from pyformex.gui.draw import *
 
 from pyformex import simple, utils
 from pyformex.connectivity import Connectivity
@@ -44,7 +43,7 @@ from pyformex.gui import menu
 
 
 def howto():
-    showInfo("""..
+    pf.showInfo("""..
 
 How to use the Hesperia application?
 ------------------------------------
@@ -940,8 +939,8 @@ def close_menu():
     m = pf.GUI.menu['Hesperia']
     if m:
         m.remove()
-    if 'appsdir.Hesperia' in sys.modules:
-        del sys.modules['appsdir.Hesperia']
+    if 'pyformex.apps.Hesperia' in sys.modules:
+        del sys.modules['pyformex.apps.Hesperia']
 
 def reload_menu():
     """Reload the menu."""

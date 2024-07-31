@@ -107,5 +107,4 @@ from pyformex.varray import Varray
 
 from pyformex.plugins.nurbs import NurbsCurve, globalInterpolationCurve, NurbsSurface
 
-
 # End

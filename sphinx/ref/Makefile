@@ -55,8 +55,10 @@ LIBMODULES= $(addprefix lib., \
     misc_c nurbs_c clust_c misc_e nurbs_e \
     )
 
+APPSMODULES= $(shell ${PYFORMEX} --listmodules apps --sphinx)
+
 AUTOREF= $(COREMODULES) $(GUIMODULES) $(MENUMODULES) $(FEMODULES) \
-  $(PLUGINMODULES) $(OPENGLMODULES) $(LIBMODULES)
+  $(PLUGINMODULES) $(OPENGLMODULES) $(LIBMODULES) $(APPSMODULES)
 AUTOSRC= $(addsuffix .rst, ${AUTOREF})
 
 # MANUALREF = lib.misc_c lib.nurbs_c
@@ -111,13 +113,21 @@ plugins.rst: ${PYFORMEXDIR}/plugins/__init__.py
 	@echo "====== plugins.$* ======="
 	${PYFORMEX} --docmodule plugins
 
-opengl.%.rst: ${PYFORMEXDIR}/opengl/%.py
-	@echo "====== opengl.$* ======="
-	${PYFORMEX} --docmodule opengl.$*
-
 plugins.%.rst: ${PYFORMEXDIR}/plugins/%.py
 	@echo "====== plugins.$* ======="
 	${PYFORMEX} --docmodule plugins.$*
+
+apps.rst: ${PYFORMEXDIR}/apps/__init__.py
+	@echo "====== apps.$* ======="
+	${PYFORMEX} --docmodule apps
+
+apps.%.rst: ${PYFORMEXDIR}/apps/%.py
+	@echo "====== apps.$* ======="
+	${PYFORMEX} --docmodule apps.$*
+
+opengl.%.rst: ${PYFORMEXDIR}/opengl/%.py
+	@echo "====== opengl.$* ======="
+	${PYFORMEX} --docmodule opengl.$*
 
 lib.%.rst: ${PYFORMEXDIR}/lib/%.py
 	@echo "====== lib.$* ======="

@@ -29,28 +29,13 @@
 """
 import numpy as np
 import pyformex as pf
-
-# from pyformex.trisurface import *
-# from pyformex.core import *
-# from pyformex.simple import *
-# from pyformex.connectivity import *
-# from pyformex.curve import *
-# from pyformex.plugins.isopar import *
-# from pyformex.elements import *
-
-# from pyformex.fe import *
-# from pyformex.mesh import *
-# from pyformex.project import *
-# from pyformex.geomtools import triangleCircumCircle
-import numpy as np
-import pyformex as pf
 from pyformex import olist
 from pyformex.plugins import (
     bifmesh as vsm,
     geometry_menu as gm,
     draw2d as d2,
 )
-_I = pf.gui.widgets._I
+from pyformex.gui.widgets import _I
 
 # keys for global data
 _name = pf.Path(__file__).stem

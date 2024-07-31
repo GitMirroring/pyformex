@@ -1579,7 +1579,7 @@ You should seriously consider to bail out now!!!
     # or else, buffered (right from the startup)
 
     if pf.options.runall:
-        from pyformex.appsdir.RunAll import runAll
+        from pyformex.apps.RunAll import runAll
         runAll(count=pf.options.runall, shuffle=True)
         # TODO: should we continue or exit here?
         pf.GUI.close()

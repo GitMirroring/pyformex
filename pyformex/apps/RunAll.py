@@ -31,7 +31,7 @@ pyFormex examples. It is often used to test pyFormex functionality.
 """
 import random
 import pyformex as pf
-pg = pf.gui.guicore
+import pyformex.gui.guicore as pg
 _I = pg._I
 _name = 'RunAll'
 
@@ -116,6 +116,6 @@ def run():
 
 if __name__ == "__draw__":
     run()
-    #pf.warning("This can only be run as an App, not as a Script!")
+    # pf.warning("This can only be run as an App, not as a Script!")
 
 # End

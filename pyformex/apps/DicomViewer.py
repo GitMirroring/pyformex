@@ -41,8 +41,7 @@ _techniques = ['color', 'filename', 'dialog']
 
 from pyformex import utils
 utils.Module.require('pydicom')
-from pyformex.gui.draw import *
-from pyformex.plugins.imagearray import DicomStack
+from pyformex.plugins.dicomstack import DicomStack
 
 
 def allcloseV(a, **kargs):

@@ -28,10 +28,10 @@
 
 A sliding puzzle game built with the pyFormex engine.
 """
-from PIL import Image
+# from PIL import Image
 import numpy as np
 import pyformex as pf
-from pyformex import _I
+from pyformex.gui.widgets import _I
 _name = pf.Path(__file__).stem
 
 
@@ -51,16 +51,16 @@ def create_grid(nx, ny, cs=64, bg='yellow', fg='black', pt=24, st='normal',
     w = nx * cs + lw
     h = ny * cs + lw
 
-    args = [ 'convert',
-             '-size', f'{w}x{h}', f'xc:{bg}',
-             '-stroke', f'{fg}',
-             '-strokewidth', f"{lw}",
-             '-pointsize', f'{pt}',
-             '-style', f'{st}',
-             '-weight', f'{wt}',
-             '-gravity', f'{gr}',
-             '-fill', 'none',
-             '-draw', f'rectangle 1,1 {w-2},{h-2}',
+    args = ['convert',
+            '-size', f'{w}x{h}', f'xc:{bg}',
+            '-stroke', f'{fg}',
+            '-strokewidth', f"{lw}",
+            '-pointsize', f'{pt}',
+            '-style', f'{st}',
+            '-weight', f'{wt}',
+            '-gravity', f'{gr}',
+            '-fill', 'none',
+            '-draw', f'rectangle 1,1 {w-2},{h-2}',
             ]
 
     if grid:
@@ -132,7 +132,6 @@ def sliding_puzzle(filename, nx, ny, shownumbers=False, level='Random',
         tc[[cell1, cell2]] = tc[[cell2, cell1]]
         ok = pos == tgt
         todo = np.where(~ok)[0]
-        done = len(todo) == 0
         color[:, 3] = 0.5
         color[ok, 3] = 1.0
         nmoves += 1
@@ -166,11 +165,11 @@ def sliding_puzzle(filename, nx, ny, shownumbers=False, level='Random',
     def taxicab_parity(invis, nx):
         """Compute taxicab parity of the invis location"""
         y, x = divmod(invis, nx)
-        return (y + x) %2
+        return (y + x) % 2
 
     def get_invariant(pos, invis):
         """Compute and display parity"""
-        perm_parity = {-1:1, 1:0}[pf.at.permutation_parity(pos)]
+        perm_parity = {-1: 1, 1: 0}[pf.at.permutation_parity(pos)]
         tax_parity = taxicab_parity(invis, nx)
         invariant = (perm_parity + tax_parity) % 2
         # print(f"Invariant = {perm_parity}, {tax_parity}, {invariant}")
@@ -181,15 +180,15 @@ def sliding_puzzle(filename, nx, ny, shownumbers=False, level='Random',
         nonlocal invis
         np.random.shuffle(pos)
         tc[:] = tc[pos]
-        invis = np.where(pos==ne-1)[0][0]
+        invis = np.where(pos == ne-1)[0][0]
         # print(f"{pos=}, {invis=}")
         invariant = get_invariant(pos, invis)
         final_invariant = taxicab_parity(ne-1, nx)
         # print(f"{final_invariant=}")
         if invariant != final_invariant:
-            print(f"UNSOLVABLE: I will swap cells 0 and 1")
-            cell0 = np.where(pos==0)[0][0]
-            cell1 = np.where(pos==1)[0][0]
+            print("UNSOLVABLE: I will swap cells 0 and 1")
+            cell0 = np.where(pos == 0)[0][0]
+            cell1 = np.where(pos == 1)[0][0]
             pos[cell0] = 1
             pos[cell1] = 0
             print(f"{pos=}, {invis=}")
@@ -211,7 +210,7 @@ def sliding_puzzle(filename, nx, ny, shownumbers=False, level='Random',
     B = None
     pf.lockView()
     if shownumbers:
-        showNumbers();
+        showNumbers()
     print("Click on a cell to move it to the free space")
     while True:
         moves = get_moves(invis)
@@ -250,7 +249,7 @@ def sliding_puzzle(filename, nx, ny, shownumbers=False, level='Random',
         else:
             if pf.ask("No cell picked: stop or continue?",
                       ['Stop', 'Continue']) == 'Stop':
-                   break
+                break
 
 
 def run():
@@ -285,7 +284,7 @@ def run():
         _I('shownumbers', True, text='Show cell numbers'),
         _I('level', choices=['Random', 'Moves'],
            text='Shuffling method'),
-        ])
+    ])
     if res:
         # print(res)
         if pf.Path(res['filename']).name == 'puzzle.png':

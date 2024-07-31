@@ -34,21 +34,20 @@ from collections import OrderedDict
 import numpy as np
 
 import pyformex as pf
-from pyformex.gui.draw import *
 from pyformex import utils
 # from pyformex import GUI, PF
 from pyformex.gui import menu
 from pyformex import elements
 
 from pyformex.simple import rectangle
-from pyformex.plugins.fe import FEModel
-from pyformex.plugins.properties import PropertyDB, ElemSection
-from pyformex.plugins.fe_abq import Step, AbqData, Result, Output
-from pyformex.plugins.fe_post import FeResult
-from pyformex.plugins import postproc_menu
-from pyformex.plugins import geometry_menu
+from pyformex.fe.femodel import FEModel
+from pyformex.fe.properties import PropertyDB, ElemSection
+from pyformex.fe.fe_abq import Step, AbqData, Result, Output
+from pyformex.fe.fe_post import FeResult
+from pyformex.fe import postproc_menu
+from pyformex.gui.menus import Geometry
 from pyformex.plugins import isopar
-from pyformex.plugins import PluginMenu
+from pyformex.gui.menus import PluginMenu
 
 # global data
 
@@ -64,7 +63,7 @@ if feresults:
 else:
     name = feresult_base
 
-feresult_name = utils.NameSequence(name)
+feresult_name = pf.NameSequence(name)
 
 
 def resetData():
