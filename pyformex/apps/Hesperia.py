@@ -26,21 +26,13 @@
 ##
 """Hesperia
 
+This application creates a structural modal of the roof dome of the
+Hesperia hotel in Barcelona.
 """
-
-_level = 'advanced'
-_topics = ['geometry', 'FEA', 'domes', 'surface']
-_techniques = ['menu', 'dialog', 'persistence', 'color']
-
-import sys
-import time
-
-from pyformex import simple, utils
-from pyformex.connectivity import Connectivity
-from pyformex.fe.properties import *
-from pyformex.fe.fe_abq import *
-from pyformex.gui import menu
-
+import numpy as np
+import pyformex as pf
+from pyformex import at, fe, _I
+from pyformex.mydict import Dict
 
 def howto():
     pf.showInfo("""..
@@ -51,7 +43,9 @@ How to use the Hesperia application?
 
 #. Create the geometry: it will be put in a Formex named 'F'.
 
-#. Add (or read) properties to be used for the snow loading: enter a property number, then select the corresponding facets. Save the properties if you want to use them again later.
+#. Add (or read) properties to be used for the snow loading: enter a property
+   number, then select the corresponding facets. Save the properties if you
+   want to use them again later.
 
 #. Create a Finite Element model : either shell or frame.
 
@@ -82,13 +76,13 @@ def createGeometry():
     # Add a few extra rows to close the gap after projection
     nplus = n+3
 
-    clear()
-    smoothwire()
-    view('front')
+    pf.clear()
+    pf.smoothwire()
+    pf.view('front')
     # Start with an equilateral triangle in the x-y-plane
-    A = simple.triangle()
+    A = pf.simple.triangle()
     A.setProp(1)
-    draw(A)
+    pf.draw(A)
 
     # Modular size
     a, b, c = A.sizes()
@@ -97,21 +91,21 @@ def createGeometry():
     # Create a mirrored triangle
     B = A.reflect(1)
     B.setProp(2)
-    draw(B)
+    pf.draw(B)
 
     # Replicate nplus times in 2 directions to create triangular pattern
     F = A.replic2(1, nplus, a, -b, 0, 1, bias=-a/2, taper=1)
     G = B.replic2(1, nplus-1, a, -b, 0, 1, bias=-a/2, taper=1)
 
-    clear()
+    pf.clear()
     F += G
-    draw(F)
+    pf.draw(F)
 
     # Get the top vertex and make it the origin
     P = F[0, -1]
-    draw(Formex([P]), bbox='last')
+    pf.draw(pf.Formex([P]), bbox='last')
     F = F.translate(-P)
-    draw(F)
+    pf.draw(F)
 
     # Now rotate around the x axis over an angle so that the projection on the
     # x-y plane is an isosceles triangle with top angle = 360/5 = 72 degrees.
@@ -119,22 +113,22 @@ def createGeometry():
 
     # Ratio of the height of the isosceles triangle over the icosaeder edge length.
     c = 0.5*at.tand(54.)
-    angle = at.arccosd(at.tand(54.)/sqrt(3.))
+    angle = at.arccosd(at.tand(54.)/np.sqrt(3.))
     print("Rotation Ratio: %s; Angle: %s degrees" % (c, angle))
     F = F.rotate(angle, 0)
-    clear()
-    draw(F, colormap=['black', 'magenta', 'yellow', 'black'])
+    pf.clear()
+    pf.draw(F, colormap=['black', 'magenta', 'yellow', 'black'])
 
     # Project it on the circumscribing sphere
     # The sphere has radius ru
-    golden_ratio = 0.5 * (1. + sqrt(5.))
-    ru = 0.5 * a * sqrt(golden_ratio * sqrt(5.))
+    golden_ratio = 0.5 * (1. + np.sqrt(5.))
+    ru = 0.5 * a * np.sqrt(golden_ratio * np.sqrt(5.))
     print("Radius of circumscribed sphere: %s" % ru)
 
     ru *= n
     C = [0., 0., -ru]
     F = F.projectOnSphere(ru, center=C)
-    draw(F)
+    pf.draw(F)
 
     hx, hy, h = F.sizes()
     print("Height of the dome: %s" % h)
@@ -145,20 +139,20 @@ def createGeometry():
 
     i = (n-1)*n//2
     P = F[i][0]
-    draw(Formex([P]), marksize=10, bbox='last')
+    pf.draw(pf.Formex([P]), marksize=10, bbox='last')
 
     # Get the radius of the base circle from the point's coordinates
     x, y, z = P
-    rb = sqrt(x*x+y*y)
+    rb = np.sqrt(x*x+y*y)
 
     # Give the base points a z-coordinate 0
     F = F.translate([0., 0., -z])
-    clear()
-    draw(F)
+    pf.clear()
+    pf.draw(F)
 
     # Draw the base circle
-    H = simple.circle().scale(rb)
-    draw(H)
+    H = pf.simple.circle().scale(rb)
+    pf.draw(H)
 
     # Determine intersections with base plane
     P = [0., 0., 0.]
@@ -166,18 +160,18 @@ def createGeometry():
 
     newprops = [5, 6, 6, None, 4, None, None]
     F = F.cutWithPlane(P, N, side='+', newprops=newprops)  # ,atol=0.0001)
-    #clear()
-    draw(F)
+    # pf.clear()
+    pf.draw(F)
 
     # Finally, create a rosette to make the circle complete
     # and rotate 90 degrees to orient it like in the paper
-    clear()
+    pf.clear()
     F = F.rosette(5, 72.).rotate(90)
 
     def cutOut(F, c, r):
         """Remove all elements of F contained in a sphere (c,r)"""
         d = F.distanceFromPoint(c)
-        return F.select((d < r).any(axis=-1) == False)
+        return F.cselect((d < r).any(axis=-1))
 
     # Cut out the door: remove all members having a point less than
     # edge-length a away from the base point
@@ -191,69 +185,69 @@ def createGeometry():
     F = F.scale(scale)
     print(F.bbox())
 
-    clear()
-    draw(F, alpha=0.4)
-    export({'F': F})
+    pf.clear()
+    pf.draw(F, alpha=0.4)
+    pf.PF['F'] = F
 
 
 def assignProperties():
     """Assign properties to the structure's facets"""
     # make sure we have only one actor
-    clear()
-    FA = draw(F)
-    #drawNumbers(F)
+    pf.clear()
+    FA = pf.draw(F)
+    # pf.drawNumbers(F)
     p = 0
     while True:
-        res = askItems([('Property', p)])
+        res = pf.askItems([('Property', p)])
         if not res:
             break
 
         p = res['Property']
-        sel = pick('element')
+        sel = pf.pick('element')
         if 0 in sel:
             if pf.debugon(pf.DEBUG.INFO):
                 print("PICKED NUMBERS:", sel)
             F.prop[sel[0]] = p
-        undraw(FA)
-        FA = draw(F, bbox='last')
+        pf.undraw(FA)
+        FA = pf.draw(F, bbox='last')
 
 
 def exportProperties():
     """Save the current properties under a name"""
-    res = askItems([('Property Name', 'p')])
+    res = pf.askItems([('Property Name', 'p')])
     if res:
         p = res['Property Name']
         if not p.startswith('prop:'):
             p = "prop:%s" % p
-        export({p: F.prop})
+        pf.PF[p] = F.prop
 
 
 def selectProperties():
     """Select one of the saved properties"""
-    res = askItems([('Property Name', 'p')])
+    res = pf.askItems([('Property Name', 'p')])
     if res:
         p = res['Property Name']
         if p in pf.PF:
             F.setProp(pf.PF[p])
 
 
-def saveProperties(fn = None):
+def saveProperties(fn=None):
     """Save the current properties."""
     if not fn:
-        fn = askFilename(dirname, filter="Property files (*.prop)")
+        fn = pf.askFilename(filter="Property files (*.prop)")
     if fn:
         F.prop.tofile(fn, sep=',')
 
 
-def readProperties(fn = None):
+def readProperties(fn=None):
     """Read properties from file."""
     if not fn:
-        fn = askFilename(filter="Property files (*.prop)")
+        fn = pf.askFilename(filter="Property files (*.prop)")
     if fn:
-        p = fromfile(fn, sep=',')
+        p = np.fromfile(fn, sep=',')
         F.setProp(p)
-        clear()
-        draw(F)
+        pf.clear()
+        pf.draw(F)
 
 
 def connections(elems):
@@ -265,7 +259,7 @@ def connections(elems):
     the numbers of the rows of elems that contain (at least) one value
     equal to the index of the list.
     """
-    return [(i, list(where(elems==i)[0])) for i in unique(elems.flat)]
+    return [(i, list(np.where(elems == i)[0])) for i in np.unique(elems.flat)]
 
 
 #####################################################################
@@ -276,38 +270,40 @@ def createFrameModel():
     It is supposed here that the Geometry has been created and is available
     as a global variable F.
     """
-    wireframe()
-    lights(False)
+    pf.wireframe()
+    pf.lights(False)
 
     # Turn the Formex structure into a TriSurface
     # This guarantees that element i of the Formex is element i of the TriSurface
-    S = TriSurface(F)
+    S = pf.TriSurface(F)
     nodes = S.coords
     elems = S.elems  # the triangles
 
     # Create edges and faces from edges
-    print("The structure has %s nodes, %s edges and %s faces" % (S.ncoords(), S.nedges(), S.nfaces()))
+    print(f"The structure has {S.ncoords()} nodes,"
+          f" {S.nedges()} edges and {S.nfaces()} faces")
+    print(S)
 
     # Remove the edges between to quad triangles
-    drawNumbers(S.coords)
-    quadtri = np.where(S.prop==6)[0]
+    pf.drawNumbers(S.coords)
+    quadtri = np.where(S.prop == 6)[0]
     nquadtri = quadtri.shape[0]
     print("%s triangles are part of quadrilateral faces" % nquadtri)
-    faces = S.getElemEdges()[quadtri]
+    faces = S.elem_edges[quadtri]
     cnt, ind, xbin = at.histogram2(faces.reshape(-1), np.arange(faces.max()+1))
-    rem = np.where(cnt==2)[0]
+    rem = np.where(cnt == 2)[0]
     print("Total edges %s" % len(S.edges))
     print("Removing %s edges" % len(rem))
-    edges = S.edges[complement(rem, n=len(S.edges))]
+    edges = S.edges[at.complement(rem, n=len(S.edges))]
     print("Remaining edges %s" % len(edges))
 
     # Create the steel structure
-    E = Formex(nodes[edges])
-    clear()
-    draw(E)
+    E = pf.Formex(nodes[edges])
+    pf.clear()
+    pf.draw(E)
 
 
-    warning("Beware! This application is currently under revision.")
+    pf.warning("Beware! This application is currently under revision.")
 
     conn = connections(quadtri)
     print(conn)
@@ -316,20 +312,21 @@ def createFrameModel():
     internal = [c[0] for c in conn if len(c[1]) > 1]
     print("Internal edges in quadrilaterals: %s" % internal)
 
-    E = Formex(nodes[edges], 1)
+    E = pf.Formex(nodes[edges], 1)
     E.prop[internal] = 6
-    wireframe()
-    clear()
-    draw(E)
+    pf.wireframe()
+    pf.clear()
+    pf.draw(E)
 
     # Remove internal edges
     tubes = edges[E.prop != 6]
 
-    print("Number of tube elements after removing %s internals: %s" % (len(internal), tubes.shape[0]))
+    print("Number of tube elements after removing "
+          f"{len(internal)} internals: {tubes.shape[0]}")
 
-    D = Formex(nodes[tubes], 1)
-    clear()
-    draw(D)
+    D = pf.Formex(nodes[tubes], 1)
+    pf.clear()
+    pf.draw(D)
 
     # Beam section and material properties
     b = 60
@@ -351,17 +348,17 @@ def createFrameModel():
         'moment_inertia_22': I2,
         'moment_inertia_12': I12,
         'torsional_constant': J
-        }
+    }
     steel = {
         'name': 'steel',
         'young_modulus': 206000,
         'shear_modulus': 81500,
         'density': 7.85e-9,
-        }
+    }
     print(tube)
     print(steel)
 
-    tubesection = ElemSection(section=tube, material=steel)
+    tubesection = fe.ElemSection(section=tube, material=steel)
 
     # Calculate the nodal loads
 
@@ -371,17 +368,17 @@ def createFrameModel():
     # compute bar lengths
     bars = nodes[tubes]
     barV = bars[:, 1, :] - bars[:, 0, :]
-    barL = sqrt((barV*barV).sum(axis=-1))
+    barL = np.sqrt((barV*barV).sum(axis=-1))
     print("Member length:\n%s" % barL)
 
 
-    ### DEFINE LOAD CASE (ask user) ###
-    res = askItems(
-        [_I('Steel', True),
-          _I('Glass', True),
-          _I('Snow', False),
-          _I('Solver', choices=['Calpy', 'Abaqus']),
-          ])
+    ### DEFINE LOAD CASE (pf.ask user) ###
+    res = pf.askItems([
+        _I('Steel', True),
+        _I('Glass', True),
+        _I('Snow', False),
+        _I('Solver', choices=['Calpy', 'Abaqus']),
+    ])
     if not res:
         return
 
@@ -412,9 +409,10 @@ def createFrameModel():
     if res['Snow']:
         # NON UNIFORM SNOW
         fn = '../data/hesperia-nieve.prop'
-        snowp = fromfile(fn, sep=',')
-        snow_uniform = 320e-6  # N/mm**2
-        snow_non_uniform = {1: 333e-6, 2: 133e-6, 3: 133e-6, 4: 266e-6, 5: 266e-6, 6: 667e-6}
+        snowp = np.fromfile(fn, sep=',')
+        # snow_uniform = 320e-6  # N/mm**2
+        snow_non_uniform = {1: 333e-6, 2: 133e-6, 3: 133e-6, 4: 266e-6,
+                            5: 266e-6, 6: 667e-6}
 
         # assemble non-uniform snow load
         for e, a, p in zip(S.elems, area, snowp):
@@ -423,7 +421,7 @@ def createFrameModel():
 
     # For Abaqus: put the nodal loads in the properties database
     print(NODLoad)
-    PDB = PropertyDB()
+    PDB = fe.PropertyDB()
     for lc in range(nlc):
         for i, P in enumerate(NODLoad[lc]):
             PDB.nodeProp(tag=lc, set=i, cload=[P[0], P[1], P[2], 0., 0., 0.])
@@ -447,38 +445,44 @@ def createFrameModel():
     elems = np.concatenate([tubes, supports])
     ## !!!
     ## THIS SHOULD BE FIXED !!!
-    supportsection = ElemSection(material=steel, section={
+    supportsection = fe.ElemSection(material=steel, section={
         'name': 'support',
         'cross_section': A,
         'moment_inertia_11': I1,
         'moment_inertia_22': I2,
         'moment_inertia_12': I12,
         'torsional_constant': J
-        })
-    PDB.elemProp(set=np.arange(ntubes, elems.shape[0]), section=supportsection, eltype='FRAME3D')
+    })
+    PDB.elemProp(set=np.arange(ntubes, elems.shape[0]), section=supportsection,
+                 eltype='FRAME3D')
 
     # Finally, the botnodes2 get the support conditions
     botnodes = botnodes2
 
-##     # Radial movement only
-##     np_fixed = NodeProperty(1,bound=[0,1,1,0,0,0],coords='cylindrical',coordset=[0,0,0,0,0,1])
+    # # Radial movement only
+    # np_fixed = NodeProperty(1, bound=[0,1,1,0,0,0], coords='cylindrical',
+    #                         coordset=[0,0,0,0,0,1])
 
-##     # No movement, since we left out the ring beam
-##     for i in botnodes:
-##         NodeProperty(i,bound=[1,1,1,0,0,0],coords='cylindrical',coordset=[0,0,0,0,0,1])
+    # # No movement, since we left out the ring beam
+    # for i in botnodes:
+    #     NodeProperty(i, bound=[1,1,1,0,0,0], coords='cylindrical',
+    #                  coordset=[0,0,0,0,0,1])
 
-##     np_central_loaded = NodeProperty(3, displacement=[[1,radial_displacement]],coords='cylindrical',coordset=[0,0,0,0,0,1])
-##     #np_transf = NodeProperty(0,coords='cylindrical',coordset=[0,0,0,0,0,1])
+    # np_central_loaded = NodeProperty(3, displacement=[[1,radial_displacement]],
+    #                                  coords='cylindrical',coordset=[0,0,0,0,0,1])
+    # #np_transf = NodeProperty(0,coords='cylindrical',coordset=[0,0,0,0,0,1])
 
     # Draw the supports
-    S = connect([Formex(bot), Formex(bot2)])
-    draw(S, color='black')
+    S = pf.connect([pf.Formex(bot), pf.Formex(bot2)])
+    pf.draw(S, color='black')
 
     if res['Solver'] == 'Calpy':
-        fe_model = Dict(dict(solver='Calpy', nodes=nodes, elems=elems, prop=PDB, loads=NODLoad, botnodes=botnodes, nsteps=nlc))
+        fe_model = Dict(dict(solver='Calpy', nodes=nodes, elems=elems, prop=PDB,
+                             loads=NODLoad, botnodes=botnodes, nsteps=nlc))
     else:
-        fe_model = Dict(dict(solver='Abaqus', nodes=nodes, elems=elems, prop=PDB, botnodes=botnodes, nsteps=nlc))
-    export({'fe_model': fe_model})
+        fe_model = Dict(dict(solver='Abaqus', nodes=nodes, elems=elems, prop=PDB,
+                             botnodes=botnodes, nsteps=nlc))
+    pf.PF['fe_model'] = fe_model
     print("FE model created and exported as 'fe_model'")
 
 
@@ -492,11 +496,13 @@ def createShellModel():
 
     # Turn the Formex structure into a TriSurface
     # This guarantees that element i of the Formex is element i of the TriSurface
-    S = TriSurface(F)
-    print("The structure has %s nodes, %s edges and %s faces" % (S.ncoords(), S.nedges(), S.nfaces()))
+    S = pf.TriSurface(F)
+    print(f"The structure has {S.ncoords()} nodes, {S.nedges()} edges"
+          f" and {S.nfaces()} faces")
+    print(S)
 
-    clear()
-    draw(F)
+    pf.clear()
+    pf.draw(F)
 
     # Shell section and material properties
     # VALUES SHOULD BE SET CORRECTLY
@@ -506,18 +512,18 @@ def createShellModel():
         'sectiontype': 'shell',
         'thickness': 18,
         'material': 'glass',
-        }
+    }
     glass = {
         'name': 'glass',
         'young_modulus': 72000,
         'shear_modulus': 26200,
         'density': 2.5e-9,        # T/mm**3
-        }
+    }
     print(glass_plate)
     print(glass)
-    glasssection = ElemSection(section=glass_plate, material=glass)
+    glasssection = fe.ElemSection(section=glass_plate, material=glass)
 
-    PDB = PropertyDB()
+    PDB = fe.PropertyDB()
     # All elements have same property:
     PDB.elemProp(set=np.arange(S.nelems()), section=glasssection, eltype='STRI3')
 
@@ -528,7 +534,7 @@ def createShellModel():
     print("Area:\n%s" % area)
 
     ### DEFINE LOAD CASE (ask user) ###
-    res = askItems([('Glass', True), ('Snow', False)])
+    res = pf.askItems([('Glass', True), ('Snow', False)])
     if not res:
         return
 
@@ -552,9 +558,10 @@ def createShellModel():
         NODLoad = np.zeros((S.ncoords(), 3))
         # add NON UNIFORM SNOW
         fn = '../data/hesperia-nieve.prop'
-        snowp = fromfile(fn, sep=',')
-        snow_uniform = 320e-6  # N/mm**2
-        snow_non_uniform = {1: 333e-6, 2: 133e-6, 3: 133e-6, 4: 266e-6, 5: 266e-6, 6: 667e-6}
+        snowp = np.fromfile(fn, sep=',')
+        # snow_uniform = 320e-6  # N/mm**2
+        snow_non_uniform = {1: 333e-6, 2: 133e-6, 3: 133e-6,
+                            4: 266e-6, 5: 266e-6, 6: 667e-6}
         # assemble non-uniform snow load
         for e, a, p in zip(S.elems, area, snowp):
             NODLoad[e] += [0., 0., - a * snow_non_uniform[p] / 3]
@@ -570,25 +577,29 @@ def createShellModel():
     botofs = bot + [0., 0., -0.2]
     bbot2 = np.concatenate([bot, botofs], axis=1)
     print(bbot2.shape)
-    Sup = Formex(bbot2)
-    draw(Sup)
+    Sup = pf.Formex(bbot2)
+    pf.draw(Sup)
 
-##     np_central_loaded = NodeProperty(3, displacement=[[1,radial_displacement]],coords='cylindrical',coordset=[0,0,0,0,0,1])
-##     #np_transf = NodeProperty(0,coords='cylindrical',coordset=[0,0,0,0,0,1])
+    # np_central_loaded = NodeProperty(3, displacement=[[1,radial_displacement]],
+    #                                  coords='cylindrical',coordset=[0,0,0,0,0,1])
+    # #np_transf = NodeProperty(0,coords='cylindrical',coordset=[0,0,0,0,0,1])
 
-##     # Radial movement only
-##     np_fixed = NodeProperty(1,bound=[0,1,1,0,0,0],coords='cylindrical',coordset=[0,0,0,0,0,1])
+    # # Radial movement only
+    # np_fixed = NodeProperty(1,bound=[0,1,1,0,0,0],coords='cylindrical',
+    #                         coordset=[0,0,0,0,0,1])
 
     # Since we left out the ring beam, we enforce no movement at the botnodes
-    bc = PDB.nodeProp(set=botnodes, bound=[1, 1, 1, 0, 0, 0], csys=CoordSystem('C', [0, 0, 0, 0, 0, 1]))
+    bc = PDB.nodeProp(set=botnodes, bound=[1, 1, 1, 0, 0, 0],
+                      csys=pf.CoordSystem('C', [0, 0, 0, 0, 0, 1]))
 
     # And we record the name of the bottom nodes set
-    botnodeset = Nset(bc.nr)
+    botnodeset = fe.Nset(bc.nr)
 
-    fe_model = Dict(dict(model=FEModel(S), prop=PDB, botnodeset=botnodeset, nsteps=step))
-    export({'fe_model': fe_model})
-    smooth()
-    lights(False)
+    fe_model = Dict(dict(model=fe.FEModel(S), prop=PDB, botnodeset=botnodeset,
+                         nsteps=step))
+    pf.PF['fe_model'] = fe_model
+    pf.smooth()
+    pf.lights(False)
 
 
 #####################################################################
@@ -600,18 +611,19 @@ def createAbaqusInput():
     It is supposed that the Finite Element model has been created and
     exported under the name 'fe_model'.
     """
-    checkWorkdir()
+    pf.checkWorkdir()
     try:
-        FE = named('fe_model')
+        FE = pf.PF['fe_model']
         model = FE.model
         prop = FE.prop
-        nsteps = FE.nsteps
+        # nsteps = FE.nsteps
     except Exception:
-        warning("I could not find the finite element model.\nMaybe you should try to create it first?")
+        pf.warning("I could not find the finite element model.\n"
+                   "Maybe you should try to create it first?")
         return
 
     # ask job name from user
-    res = askItems([('JobName', 'hesperia_shell')])
+    res = pf.askItems([('JobName', 'hesperia_shell')])
     if not res:
         return
 
@@ -620,20 +632,20 @@ def createAbaqusInput():
         print("No Job Name: writing to sys.stdout")
         jobname = None
 
-    out = [Output(type='history'),
-            Output(type='field'),
-            ]
+    out = [fe.Output(type='history'),
+           fe.Output(type='field'),
+           ]
 
-    res = [Result(kind='NODE', keys=['U', 'COORD']),
-            Result(kind='ELEMENT', keys=['S'], pos='AVERAGED AT NODES'),
-            Result(kind='ELEMENT', keys=['SINV'], pos='AVERAGED AT NODES'),
-            Result(kind='ELEMENT', keys=['SF'], pos='AVERAGED AT NODES'),
-            ]
+    res = [fe.Result(kind='NODE', keys=['U', 'COORD']),
+           fe.Result(kind='ELEMENT', keys=['S'], pos='AVERAGED AT NODES'),
+           fe.Result(kind='ELEMENT', keys=['SINV'], pos='AVERAGED AT NODES'),
+           fe.Result(kind='ELEMENT', keys=['SF'], pos='AVERAGED AT NODES'),
+           ]
 
-    step1 = Step(time=[1., 1., 0.01, 1.], nlgeom='no', tags=[1])
-    step2 = Step(time=[1., 1., 0.01, 1.], nlgeom='no', tags=[2])
+    step1 = fe.Step(time=[1., 1., 0.01, 1.], nlgeom='no', tags=[1])
+    step2 = fe.Step(time=[1., 1., 0.01, 1.], nlgeom='no', tags=[2])
 
-    AbqData(model, prop, [step1, step2], out=out, res=res).write(jobname)
+    fe.AbqData(model, prop, [step1, step2], out=out, res=res).write(jobname)
 
 
 #############################################################################
@@ -650,7 +662,7 @@ def runCalpyAnalysis():
     It is supposed that the Finite Element model has been created and
     exported under the name 'fe_model'.
     """
-    checkWorkdir()
+    pf.checkWorkdir()
 
     ############################
     # Load the needed calpy modules
@@ -660,25 +672,26 @@ def runCalpyAnalysis():
     calpy_itf.check()
     import calpy
     print(calpy)
-    calpy.options.optimize=True
+    calpy.options.optimize = True
     from calpy import fe_util, beam3d
     ############################
 
     try:
-        FE = named('fe_model')
-##         print FE.keys()
-##         nodes = FE.nodes
-##         elems = FE.elems
-##         prop = FE.prop
-##         nodloads = FE.loads
-##         botnodes = FE.botnodes
-##         nsteps = FE.nsteps
+        FE = pf.PF['fe_model']
+        # print FE.keys()
+        # nodes = FE.nodes
+        # elems = FE.elems
+        # prop = FE.prop
+        # nodloads = FE.loads
+        # botnodes = FE.botnodes
+        # nsteps = FE.nsteps
     except Exception:
-        warning("I could not find the finite element model.\nMaybe you should try to create it first?")
+        pf.warning("I could not find the finite element model.\n"
+                   "Maybe you should try to create it first?")
         return
 
     # ask job name from user
-    res = askItems([('JobName', 'hesperia_frame'), ('Verbose Mode', False)])
+    res = pf.askItems([('JobName', 'hesperia_frame'), ('Verbose Mode', False)])
     if not res:
         return
 
@@ -709,13 +722,13 @@ def runCalpyAnalysis():
     #   E, G, rho, A, Izz, Iyy, J
     # The beam y-axis lies in the plane of the 3 nodes i,j,k.
     mats = np.array([[mat.young_modulus,
-                  mat.shear_modulus,
-                  mat.density,
-                  mat.cross_section,
-                  mat.moment_inertia_11,
-                  mat.moment_inertia_22,
-                  mat.moment_inertia_12,
-                  ] for mat in matprops])
+                      mat.shear_modulus,
+                      mat.density,
+                      mat.cross_section,
+                      mat.moment_inertia_11,
+                      mat.moment_inertia_22,
+                      mat.moment_inertia_12,
+                      ] for mat in matprops])
     if verbose:
         print("Calpy.materials")
         print(mats)
@@ -730,13 +743,14 @@ def runCalpyAnalysis():
     # in pyFormex; therefore we add 1 to elems.
     # The third node for all beams is the last (extra) node, numbered nnod.
     # We need to reshape tubeprops to allow concatenation
-    matnr = np.zeros(nel, dtype=int32)
+    matnr = np.zeros(nel, dtype=pf.Int)
     for i, mat in enumerate(matprops):  # proces in same order as above!
         matnr[mat.set] = i+1
-    elements = np.concatenate([FE.elems + 1,         # the normal node numbers
-                            nnod * ones(shape=(nel, 1), dtype=int),  # extra node
-                            matnr.reshape((-1, 1))],  # mat number
-                           axis=1)
+    elements = np.concatenate([
+        FE.elems + 1,         # the normal node numbers
+        nnod * np.ones(shape=(nel, 1), dtype=pf.Int),  # extra node
+        matnr.reshape((-1, 1))],  # mat number
+        axis=1)
 
     if verbose:
         print("Calpy.elements")
@@ -810,13 +824,10 @@ def runCalpyAnalysis():
     # Enabling the Echo will print out the data.
     # The result consists of nodal displacements and stress resultants.
     print("Starting the Calpy analysis module --- this might take some time")
-    pf.app.processEvents()
-    #TODO: Use a Timer here
-    starttime = time.perf_counter()
-    displ, frc = beam3d.static(coords, bcon, mats, elements, loads, Echo=True)
-    print("Calpy analysis has finished --- Runtime was %s seconds." % (time.perf_counter()-starttime))
-    # Export the results, but throw way these for the extra (last) node
-    export({'calpy_results': (displ[:-1], frc)})
+    with pf.Timing("Calpy analysis"):
+        displ, frc = beam3d.static(coords, bcon, mats, elements, loads, Echo=True)
+    # Save the results, but throw way these for the extra (last) node
+    pf.PF['calpy_results'] = (displ[:-1], frc)
 
 
 def postCalpy():
@@ -824,10 +835,11 @@ def postCalpy():
     from pyformex.plugins.postproc import niceNumber, frameScale
     from pyformex.plugins.postproc_menu import showResults
     try:
-        FE = named('fe_model')
-        displ, frc = named('calpy_results')
+        FE = pf.PF['fe_model']
+        displ, frc = pf.PF['calpy_results']
     except Exception:
-        warning("I could not find the finite element model and/or the calpy results. Maybe you should try to first create them?")
+        pf.warning("I could not find the finite element model and/or the calpy"
+                   " results. Maybe you should try to first create them?")
         raise
         return
 
@@ -845,11 +857,11 @@ def postCalpy():
                     ('None', 'No results'),
                     ]
     # split in two lists
-    frc_keys = [c[0] for c in frc_contents]
+    # frc_keys = [c[0] for c in frc_contents]
     frc_desc = [c[1] for c in frc_contents]
 
     # Ask the user which results he wants
-    res = askItems([
+    res = pf.askItems([
         _I('Type of result', choices=frc_desc),
         _I('Load case', 0),
         _I('Autocalculate deformation scale', True),
@@ -877,8 +889,8 @@ def postCalpy():
 
         dis = displ[:, 0:3, loadcase]
         if autoscale:
-            siz0 = Coords(FE.nodes).sizes()
-            siz1 = Coords(dis).sizes()
+            siz0 = pf.Coords(FE.nodes).sizes()
+            siz1 = pf.Coords(dis).sizes()
             print(siz0)
             print(siz1)
             dscale = niceNumber(1./(siz1/siz0).max())
@@ -894,73 +906,43 @@ def postCalpy():
             if frcindex > 3:
                 # bending moment values at second node
                 val1 = frc[:, frcindex+2, loadcase]
+                print(f"{val1=}")
 
-        showResults(FE.nodes, FE.elems, dis, txt, val, showref, dscale, count, sleeptime)
-
+        showResults(FE.nodes, FE.elems, dis, txt, val, showref, dscale, count,
+                    sleeptime)
 
 
 #############################################################################
 ######### Create a menu with interactive tasks #############
 
-# TODO: This could/should use the PluginMenu facility
-
-def create_menu(before='help'):
-    """Create the Hesperia menu."""
-    MenuData = [
-        ("&How To Use", howto),
-        ("---", None),
-        ("&Create Geometry", createGeometry),
-        ("&Assign Properties", assignProperties),
-        ("&Export Properties", exportProperties),
-        ("&Select Properties", selectProperties),
-        ("&Save Properties", saveProperties),
-        ("&Read Properties", readProperties),
-        ("---", None),
-        ("&Create Frame Model", createFrameModel),
-        ("&Create Shell Model", createShellModel),
-        ("---", None),
-        ("&Write Abaqus input file", createAbaqusInput),
-        ("&Run Calpy Analysis", runCalpyAnalysis),
-        ("&Show Calpy Results", postCalpy),
-        ("---", None),
-        ("&Close Menu", close_menu),
-        ]
-    return menu.Menu('Hesperia', items=MenuData, parent=pf.GUI.menu, before=before)
-
-
-def show_menu():
-    """Show the menu."""
-    if not pf.GUI.menu['Hesperia']:
-        create_menu()
-        showInfo("The Hesperia menu is now loaded")
-
-def close_menu():
-    """Close the menu."""
-    m = pf.GUI.menu['Hesperia']
-    if m:
-        m.remove()
-    if 'pyformex.apps.Hesperia' in sys.modules:
-        del sys.modules['pyformex.apps.Hesperia']
-
-def reload_menu():
-    """Reload the menu."""
-    close_menu()
-    show_menu()
-
-
-####################################################################
-######### What to do when the script is executed ###################
+menu_items = [
+    ("&How To Use", howto),
+    ("---", None),
+    ("&Create Geometry", createGeometry),
+    ("&Assign Properties", assignProperties),
+    ("&Export Properties", exportProperties),
+    ("&Select Properties", selectProperties),
+    ("&Save Properties", saveProperties),
+    ("&Read Properties", readProperties),
+    ("---", None),
+    ("&Create Frame Model", createFrameModel),
+    ("&Create Shell Model", createShellModel),
+    ("---", None),
+    ("&Write Abaqus input file", createAbaqusInput),
+    ("&Run Calpy Analysis", runCalpyAnalysis),
+    ("&Show Calpy Results", postCalpy),
+    ("---", None),
+]
 
 def run():
+    # Show the Hesperia menu
+    pf.clear()
+    pf.PluginMenu('Hesperia', modname='Hesperia', package='pyformex.apps',
+                  menuctrl='inline').show()
+    pf.showInfo("The Hesperia menu is now loaded")
 
-    # The sole intent of running this script is to create a top level
-    # menu 'Hesperia'. The typical action then might be 'show_menu()'.
-    # However, during development, you might want to change the menu's
-    # actions will pyFormex is running, so a 'reload' action seems
-    # more appropriate.
-    clear()
-    reload_menu()
 
 if __name__ == '__draw__':
     run()
+
 # End

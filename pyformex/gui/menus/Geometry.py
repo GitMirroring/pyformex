@@ -1220,7 +1220,7 @@ menu_items = [
     ("---", None),
 ]
 
-def menu_enable(menu):
+def menu_setup(menu):
     menu['Export']['meshio'].setEnabled(pf.Module.has('meshio') != '')
 
 

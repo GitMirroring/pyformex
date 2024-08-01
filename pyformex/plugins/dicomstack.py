@@ -33,9 +33,8 @@ that reads a full stack of Dicom images into a 3D numpy array.
 
 Some of this code was based on ideas found on the PyQwt mailing list.
 """
-
 import numpy as np
-
+import pyformex as pf
 
 class DicomStack():
     """
@@ -80,6 +79,7 @@ class DicomStack():
     def __init__(self, files, zsort=True, reverse=False):
         """Initialize the DicomStack."""
         # defer import for startup efficiency
+        pf.Module.require('pydicom')
         import pydicom
 
         ok = []

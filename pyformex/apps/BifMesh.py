@@ -30,12 +30,9 @@
 import numpy as np
 import pyformex as pf
 from pyformex import olist
-from pyformex.plugins import (
-    bifmesh as vsm,
-    geometry_menu as gm,
-    draw2d as d2,
-)
+from pyformex.plugins import draw2d as d2
 from pyformex.gui.widgets import _I
+from pyformex.gui.menus import PluginMenu
 
 # keys for global data
 _name = pf.Path(__file__).stem
@@ -932,22 +929,22 @@ def meshBranch(HC, OC, nlong, ncirc, ntr, nbl):
 
     mesh and outer surface mesh.
     """
-    cpAin, cpAtr, cpAbl = vsm.cpAllSections(HC, OC, [True, True])
-    hex_cp = [vsm.cpStackQ16toH64(i) for i in [cpAin, cpAtr, cpAbl]]
+    cpAin, cpAtr, cpAbl = cpAllSections(HC, OC, [True, True])
+    hex_cp = [cpStackQ16toH64(i) for i in [cpAin, cpAtr, cpAbl]]
 
-    in_block = vsm.structuredHexMeshGrid(nlong, ncirc, ncirc, isophex='hex64')
-    tr_block = vsm.structuredHexMeshGrid(nlong, ncirc, ntr, isophex='hex64')
-    bl_block = vsm.structuredHexMeshGrid(nlong, ncirc, nbl, isophex='hex64')
+    in_block = structuredHexMeshGrid(nlong, ncirc, ncirc, isophex='hex64')
+    tr_block = structuredHexMeshGrid(nlong, ncirc, ntr, isophex='hex64')
+    bl_block = structuredHexMeshGrid(nlong, ncirc, nbl, isophex='hex64')
     in_mesh, tr_mesh, bl_mesh = [
-        vsm.mapHexLong(v_block, v_cp) for v_block, v_cp in zip(
+        mapHexLong(v_block, v_cp) for v_block, v_cp in zip(
             [in_block, tr_block, bl_block], hex_cp)]
     M = [m[0][:, m[1]].reshape(-1, 8, 3) for m in [in_mesh, tr_mesh, bl_mesh]]
     M = [pf.Formex(m).toMesh() for m in M]
     # M=[correctHexMeshOrientation(m) for m in M ]
     # crate quad mesh on the external surface
-    nq, eq = vsm.structuredQuadMeshGrid(nlong, ncirc)
+    nq, eq = structuredQuadMeshGrid(nlong, ncirc)
     nq = pf.Coords(np.column_stack([nq, np.ones([len(nq)])]))
-    gnq, eq = vsm.mapHexLong([nq, eq, bl_block[2]], hex_cp[2])  # group of nodes
+    gnq, eq = mapHexLong([nq, eq, bl_block[2]], hex_cp[2])  # group of nodes
     xsurf = gnq[:, eq].reshape(-1, 4, 3)
     return M, xsurf
 
@@ -1187,12 +1184,12 @@ def createBranches(branch):
 ## Menu steps ##
 
 def importGeometry():
-    cur = pf.cfg['datadir'] / 'bifurcation.off.gz'
-    gm.importSurface(cur)
-    if len(gm.selection.names) > 0:
-        # store surface under a unified name
-        pf.PF['surface'] = pf.PF[gm.selection.names[0]]
-
+    from pyformex.gui.menus.Geometry import importSurface
+    importSurface(pf.cfg['datadir'] / 'bifurcation.off.gz')
+    pm = pf.pmgr()
+    S = pm.get_sel(clas=pf.TriSurface, single=True)
+    if S:
+        pf.PF['surface'] = pm.selection[0]
 
 def positionGeometry():
     pass
@@ -1485,55 +1482,66 @@ def resetDraw():
     pf.linewidth(2)
 
 
-##########################################################################
-######### Create a menu with interactive tasks #############
-
-def create_menu(before='help'):
-    """Create the Bifmesh menu."""
-    MenuData = [
-        ("&Run through example", example),
-        ("---", None),
-        ("&1.  Import Bifurcation Geometry", importGeometry),
-        ("&2.  Input Central Point", inputCentralPoint),
-        ("&3.  Input Helper Lines", inputControlLines),
-        ("&4a. Input Slicing Parameters", inputSlicingParameters),
-        ("&4b. Create Center Lines", centerlines),
-        ("&5.  Slice the bifurcation", sliceIt),
-        ("&6.  Create Spline Mesh", splineIt),
-        ("&7a. Input Longitudinal Seeds", inputLongitudinalSeeds),
-        ("&7b. Seed Longitudinal Splines", seedLongitudinalSplines),
-        ("&8a. Input Meshing Parameters", inputMeshingParameters),
-        ("&8b. Sweeping Mesher", sweepingMesher),
-        ("&9.  Write mesh to file", writeMeshFile),
-        ("---", None),
-        ("&Create Surface Mesh", surfMesh),
-        ("---", None),
-        ("&Draw", [
-            ("&All", drawAll),
-            ("&Surface", drawSurface),
-            ("&Helper Lines", drawHelperLines),
-            ("&Control Lines", drawControlLines),
-            ("&Central Point", drawCentralPoint),
-            ("&Center Lines2D", drawCenterLines),
-            ("&Center Lines3D", drawAxisSplines),
-            ("&Cross Sections", drawCrossSections),
-            ("&Cross Splines", drawCrossSplines),
-            ("&Long Splines", drawLongSplines),
-            # ("&SurfaceMesh", drawSurfaceMesh),
-            ("&Surface Spline_Mesh", drawSurfMesh),
-            ("Set Draw Options", inputDrawOptions),
-        ]),
-        ("---", None),
-        ("&Fly Along Center Lines", flyThru),
-        ("---", None),
-    ]
-    return pf.gui.menu.Menu('Bifmesh', items=MenuData, parent=pf.GUI.menu,
-                            before=before)
-
-
-def on_reload():
+def resetApp():
     pf.resetGUI()
     resetData()
     resetDraw()
+
+
+##########################################################################
+######### Create a menu with interactive tasks #############
+
+menu_items = [
+    ("&Run through example", example),
+    ("---", None),
+    ("&1.  Import Bifurcation Geometry", importGeometry),
+    ("&2.  Input Central Point", inputCentralPoint),
+    ("&3.  Input Helper Lines", inputControlLines),
+    ("&4a. Input Slicing Parameters", inputSlicingParameters),
+    ("&4b. Create Center Lines", centerlines),
+    ("&5.  Slice the bifurcation", sliceIt),
+    ("&6.  Create Spline Mesh", splineIt),
+    ("&7a. Input Longitudinal Seeds", inputLongitudinalSeeds),
+    ("&7b. Seed Longitudinal Splines", seedLongitudinalSplines),
+    ("&8a. Input Meshing Parameters", inputMeshingParameters),
+    ("&8b. Sweeping Mesher", sweepingMesher),
+    ("&9.  Write mesh to file", writeMeshFile),
+    ("---", None),
+    ("&Create Surface Mesh", surfMesh),
+    ("---", None),
+    ("&Draw", [
+        ("&All", drawAll),
+        ("&Surface", drawSurface),
+        ("&Helper Lines", drawHelperLines),
+        ("&Control Lines", drawControlLines),
+        ("&Central Point", drawCentralPoint),
+        ("&Center Lines2D", drawCenterLines),
+        ("&Center Lines3D", drawAxisSplines),
+        ("&Cross Sections", drawCrossSections),
+        ("&Cross Splines", drawCrossSplines),
+        ("&Long Splines", drawLongSplines),
+        # ("&SurfaceMesh", drawSurfaceMesh),
+        ("&Surface Spline_Mesh", drawSurfMesh),
+        ("Set Draw Options", inputDrawOptions),
+    ]),
+    ("---", None),
+    ("&Fly Along Center Lines", flyThru),
+    ("---", None),
+    ('Reset App', resetApp),
+]
+
+def menu_setup(menu):
+    resetApp()
+
+
+## app main function ##
+def run():
+    # register the menu
+    PluginMenu('BifMesh', modname='BifMesh', package='pyformex.apps',
+               menuctrl='inline').show()
+    pf.showInfo("The BifMesh menu is ready")
+
+if __name__ == '__draw__':
+    run()
 
 # End

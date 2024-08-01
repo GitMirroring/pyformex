@@ -26,21 +26,15 @@
 ##
 """DicomViewer
 
-This example shows how to interactively switch the colors display on an
-object.
+This application reads a stack of DICOM images and lets you interactively
+navigate through the images.
 
 Select a single image from a DICOM stack to read all the images.
 Then use the slider to traverse the images.
-
 """
-
-_status = 'checked'
-_level = 'advanced'
-_topics = ['image', 'field']
-_techniques = ['color', 'filename', 'dialog']
-
-from pyformex import utils
-utils.Module.require('pydicom')
+import numpy as np
+import pyformex as pf
+from pyformex.gui.widgets import _I
 from pyformex.plugins.dicomstack import DicomStack
 
 
@@ -52,10 +46,10 @@ def allcloseV(a, **kargs):
     inside a row may differ.
     """
     if a.ndim == 1:
-        return allclose(a[1:], a[0], **kargs)
+        return np.allclose(a[1:], a[0], **kargs)
     elif a.ndim == 2:
         for i in range(a.shape[-1]):
-            if not allclose(a[1:, i], a[0, i], **kargs):
+            if not np.allclose(a[1:, i], a[0, i], **kargs):
                 return False
         return True
     else:
@@ -74,19 +68,19 @@ def changeColorDirect(i):
 def setFrame(item):
     i = item.value()
     if dialog.validate:
-        #res = dialog.results
+        # res = dialog.results
         changeColorDirect(i)
 
 
 def run():
     global width, height, FA, dialog, dotsize
-    clear()
-    smooth()
-    lights(False)
-    view('front')
+    pf.clear()
+    pf.smooth()
+    pf.lights(False)
+    pf.view('front')
 
     # reading image files
-    path = askFilename()
+    path = pf.askFilename()
     if not path:
         return
     print("You selected %s" % path)
@@ -95,22 +89,22 @@ def run():
         filepat = ['.*[.]%s$' % ext[1:]]
     else:
         filepat = None
-    files = path.parent.listTree(listdirs=False, sorted=True, includefiles=filepat)
+    files = path.parent.listTree(sorted=True, include=filepat)
 
     print("Number of files: %s" % len(files))
 
-    with busyCursor():
+    with pf.busyCursor():
         DS = DicomStack(files)
-    #print("z-value of the slices:]n",DS.zvalues())
+    # print("z-value of the slices:]n",DS.zvalues())
     spacing = DS.spacing()
     print("spacing: %s" % spacing)
     if spacing is None:
         return
 
-    raw = ack("Use RAW values instead of Hounsfield?")
+    raw = pf.ack("Use RAW values instead of Hounsfield?")
 
-    with busyCursor():
-        pixar = DS.pixar(raw).astype(Float)  # TODO: Set in DicomStack
+    with pf.busyCursor():
+        pixar = DS.pixar(raw).astype(pf.Float)  # TODO: Set in DicomStack
         print(pixar.shape)
         print("Data: %s (%s..%s)" % (pixar.dtype, pixar.min(), pixar.max()))
         scale = DS.pspacing()
@@ -128,7 +122,7 @@ def run():
             print(DS.pspacing())
             print(DS.zvalues())
 
-        #pixar = pixar[:,:,:600]
+        # pixar = pixar[:,:,:600]
         maxval = pixar.max()
         nx, ny, nz = pixar.shape
 
@@ -145,20 +139,22 @@ def run():
             # Do not use: does not work well for large data sets
             base = '4:0123'
         # TODO: Image rows are top down, should change in DicomStack
-        F = Formex(base).replic2(nx, ny).toMesh().reflect(1)
+        F = pf.Formex(base).replic2(nx, ny).toMesh().reflect(1)
 
         for iz in range(nz):
-            color = pixar[:, :, iz] / Float(maxval)
-            color = repeat(color[..., np.newaxis], 3).reshape(-1, 3)
+            color = pixar[:, :, iz] / pf.Float(maxval)
+            color = np.repeat(color[..., np.newaxis], 3).reshape(-1, 3)
             F.addField('elemc', color, 'slice_%s' % iz)
 
-        FA = draw(F, color='fld:slice_0', colormap=None, marksize=dotsize, name='image')
+        FA = pf.draw(F, color='fld:slice_0', colormap=None, marksize=dotsize,
+                     name='image')
 
     nframes = nz
     frame = 0
-    dialog = Dialog([
-        _I('frame', frame, itemtype='slider', min=0, max=nframes-1, func=setFrame),
-        ])
+    dialog = pf.Dialog([
+        _I('frame', frame, itemtype='slider', min=0, max=nframes-1,
+           func=setFrame),
+    ])
     dialog['frame'].setMinimumWidth(800)
     dialog.show()
 

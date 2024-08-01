@@ -946,7 +946,7 @@ menu_items = [
     ("---", None),
 ]
 
-def menu_enable(menu):
+def menu_setup(menu):
     # Enable menus needing optional external software
     menu['&GTS functions'].setEnabled(pf.External.has('gts-extra') != '')
     menu['&Instant Meshes'].setEnabled(pf.External.has('instant-meshes') != '')

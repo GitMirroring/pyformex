@@ -46,6 +46,7 @@ from pyformex.gui.image import saveImage
 from pyformex.gui.toolbar import pick
 from pyformex.gui.timer import Timer
 from pyformex.gui.colorscale import ColorScale, Palette
+from pyformex.gui.menus import PluginMenu
 from pyformex.gui.menus.Viewport import clearAll
 from pyformex.gui.projectmgr import projectmanager as pmgr
 from pyformex.opengl.decors import ColorLegend

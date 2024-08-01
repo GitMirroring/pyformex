@@ -49,11 +49,10 @@ import os
 import sys
 import hashlib
 from collections import defaultdict
-from pyformex.path import Path
-from pyformex import timing
-#from pyformex.gui.draw import askItems, askDirname, ack, _I
+import pyformex as pf
+from pyformex.gui.guicore import _I
 
-
+# TODO: remove when we make 3.9 the minimum
 if sys.hexversion < 0x030B0000:
     def file_digest(file_path, hash_algorithm='sha256', chunk_size=65536):
         """
@@ -148,13 +147,13 @@ def refine_chunk3(size, files):
             if resolved:
                 chunk = f.read()
             else:
-                chunk0 = f.read(CHUNKSIZE)
+                chunk0 = f.read(chunksize)
                 f.seek(start1)
-                chunk1 = f.read(CHUNKSIZE)
+                chunk1 = f.read(chunksize)
                 f.seek(start2)
-                chunk2 = f.read(CHUNKSIZE)
+                chunk2 = f.read(chunksize)
                 chunk = chunk0 + chunk1 + chunk2
-            e[chunk].append(fn)
+                e[chunk].append(fn)
     for chunk, cands in e.items():
         if len(cands) > 1:
             yield resolved, size, cands
@@ -195,7 +194,7 @@ def refine_hash(size, files, digest=DIGEST):
     for fn in files:
         with open(fn, 'rb') as f:
             hash = file_digest(f, digest).digest()  # requires 3.11 ?
-        e[hash].append(fn)
+            e[hash].append(fn)
     for chunk, cands in e.items():
         resolved = True
         if len(cands) > 1:
@@ -237,7 +236,7 @@ def identical_files(files, quick=False, verbose=False):
     This is a generator function. It can be iterated until all input files
     have been processed.
     """
-    times = timing.Timings()
+    times = pf.Timings()
     nfiles = len(files)
     files = classify_by_size(files)
     nclass = len(files)
@@ -246,7 +245,7 @@ def identical_files(files, quick=False, verbose=False):
         print(f"Starting with {nfiles} files in {nclass} classes for "
               f"{round(nbytes / (1<<30), 3)} GiB")
 
-    with timing.Timing("Classify by size", reg=times):
+    with pf.Timing("Classify by size", reg=times):
         classes = []
         for size, cands in files.items():
             if len(cands) > 1:
@@ -268,7 +267,7 @@ def identical_files(files, quick=False, verbose=False):
     for refine in refines:
         if verbose:
             print(refine.__name__)
-        with timing.Timing(refine.__name__, reg=times):
+        with pf.Timing(refine.__name__, reg=times):
             resolved = True
             newclasses = []
             for size, cands in classes:
@@ -276,8 +275,8 @@ def identical_files(files, quick=False, verbose=False):
                     if resolved:
                         yield resolved, size, files
                     else:
-                        newclasses.append((size,files))
-            classes = newclasses
+                        newclasses.append((size, files))
+                        classes = newclasses
         if verbose:
             print_classes(classes)
 
@@ -322,11 +321,11 @@ def collectFiles(*paths):
     """
     if len(paths) == 0:
         paths = ['.']
-    files = []
+        files = []
     for p in paths:
         if isinstance(p, str):
-            p = Path(p)
-        if not isinstance(p, Path):
+            p = pf.Path(p)
+        if not isinstance(p, pf.Path):
             raise ValueError(f"Expected str or Path, got {type(p)}")
         if p.is_dir():
             files.extend(p.listTree())
@@ -356,27 +355,27 @@ def deduplicate(*paths, quick=False):
         items.append(_I('_info_', info, itemtype='label', text=''))
         ok = False
         while not ok:
-            res = askItems(
+            res = pf.askItems(
                 items=items,
                 caption="FileDedup", size=None,
                 message="Check the files that you want to delete",
-                )
+            )
             ok = (
                 not res  # canceled
                 or any(not i for i in res.values())  # kept at least one file
-                or ack("Do you really want to delete ALL the duplicate files?")
-                )
+                or pf.ack("Do you really want to delete ALL the duplicate files?")
+            )
         if not res:
             break  # a cancel stops everything
         for k in res:
             if res[k]:
                 print(f"Deleting '{k}'")
-                Path(k).remove()
+                pf.Path(k).remove()
     print("Done")
 
 
 def run():
-    parent = askDirname()
+    parent = pf.askDirname()
     if parent:
         quick = False
         deduplicate(parent, quick=quick)

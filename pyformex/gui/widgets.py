@@ -1479,7 +1479,7 @@ class InputPoint(InputItem):
     """A 2D or 3D point or vector input item.
 
     An input field holding a :class:`CoordsBox` widget.
-    The default gives fields x, y and z. With ndim=2, only x and y.
+    The default gives fields x, y and z. With a value of length 2, only x and y.
 
     Parameters
     ----------

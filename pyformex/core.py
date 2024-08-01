@@ -82,9 +82,9 @@ from pyformex.elements import Elems
 from pyformex.field import Field
 from pyformex.fileread import readGeometry
 from pyformex.filetools import (File, TempFile, TempDir, NameSequence, autoName,
-                        getDocString, metadoc)
+                                getDocString, metadoc)
 from pyformex.filetype import Filetype
-from pyformex.filewrite import  writeGeometry
+from pyformex.filewrite import writeGeometry
 from pyformex.formex import Formex, connect
 from pyformex.geometry import Geometry
 from pyformex.geomfile import GeometryFile
@@ -94,17 +94,19 @@ from pyformex.mesh import Mesh
 from pyformex.multi import splitArgs, multitask
 from pyformex.namespace import Namespace
 from pyformex.path import Path, hsortkey, sortkey
+cwd = Path.cwd
 from pyformex.polygons import Polygons
 from pyformex.project import Project
 from pyformex.pzffile import PzfFile
 from pyformex.olist import List
 from pyformex.software import Version, Module, External, formatDict
 from pyformex.script import chdir, mkdir, breakpt, exit
-from pyformex.timing import Timing
+from pyformex.timing import Timing, Timings
 from pyformex.trisurface import TriSurface, mergedSurface, fillBorder
 from pyformex.utils import command
 from pyformex.varray import Varray
 
-from pyformex.plugins.nurbs import NurbsCurve, globalInterpolationCurve, NurbsSurface
+from pyformex.plugins.nurbs import (NurbsCurve, globalInterpolationCurve,
+                                    NurbsSurface)
 
 # End

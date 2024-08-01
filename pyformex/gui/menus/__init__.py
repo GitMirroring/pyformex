@@ -37,25 +37,29 @@ import pyformex as pf
 from pyformex.gui.menu import Menu
 from pyformex.gui.menus import (File, Settings, Viewport)  # REQUIRED
 
+
+# TODO: turn the menu_setup attribute into a setup argument?
 class PluginMenu():
     """A registered reloadable plugin menu.
 
-    A plugin menu is a Python module living in an accessible package.
-    The default package is pyformex.plugins. The module should define
-    a function ``create_menu(before='help')``. This function should create
-    and return a :class:`Menu` created as follows::
+    A plugin menu is a pull down menu installed in the top menu bar of the GUI.
+    It is defined in a Python module living in an accessible package.
+    The default package is ``pyformex.gui.menus``. The module should define
+    an attribute ``menu_items`` which is a list of menu items usable to
+    create a :class:`~pyformex.gui.menu.Menu` instance.
 
-        menu.Menu(name, menu_items, parent=pf.GUI.menu, before=before)
+    The plugin module can also define a function ``menu_setup(menu)``.
+    If so, this function is called when the plugin menu is (re)loaded.
+    The function takes the created menu as a parameter. It can e.g.
+    be used to enable/disable menu options, to dynamically change the
+    menu contents at runtime, to reset the PluginMenu's module or for
+    anything you want to be done on reloading the menu.
 
-    Here ``name`` is the displayed menu name and menu_items is the list
-    of items in the menu. The menu should be a child of the main pyFormex
-    menu, and be inserted before the Help menu (or a preceding menu).
+    Creating a PluginMenu creates and registers the menu, but does not
+    automatically show it. Use the :meth:`show` method to let it appear in
+    the menubar.
 
-    The plugin module can also define a function ``on_reload()``. If so,
-    this function will be called when the plugin is reloaded.
-
-    The plugin menu should then be registered by creating a PluginMenu
-    instance.
+    See the ``pyformex.gui.menus`` ``pyformex.apps`` packages for examples.
 
     Parameters
     ----------
@@ -70,19 +74,43 @@ class PluginMenu():
         '_menu' appended.
     package: str, optional
         The dotted name of the package containing the plugin module.
-        The default is 'pyformex.plugins'.
+        The default is 'pyformex.gui.menus'.
+    menuctrl: str, optional
+        Defines if and how automatic menu control items should be added.
+        A string starting with 's' will insert them as as submenu, a string
+        starting with 'i' will insert them inline with the other menu options,
+        any other string will not show the menu control items.
+        The menu control currently contains two items: reload the menu, and
+        close the menu. THe default is to insert them as a submenu.
     """
 
     # The register is kept in order of registering
     _register_ = {}
 
     def __init__(self, name, *, modname=None, package='pyformex.gui.menus',
-                 persistent=False):
+                 menuctrl='submenu', persistent=False):
         self.name = name
         self.modname = modname if modname else self.name
         self.pkg = package
         self.module = None  # not loaded
         self.parent = None
+        # Two ways for the extras
+        if menuctrl.startswith('i'):
+            # 1. as normal items in the menu
+            self._extras = [
+                ("Reload Menu", self.reload),
+                ("Close Menu", self.close),
+            ]
+        elif menuctrl.startswith('s'):
+            # 2. as a small submenu
+            self._extras = [
+                ('Menu Control', [
+                    ("Reload", self.reload),
+                    ("Close", self.close),
+                ])
+            ]
+        else:
+            self._extras = []
         self.persistent = bool(persistent)
         self.__class__._register_[self.name] = self
 
@@ -116,23 +144,13 @@ class PluginMenu():
         self.parent = parent  # set the new parent
         if self.module and not self.parent[self.name]:
             self.menu = Menu(self.name,
-                             items=self.module.menu_items,
+                             items=self.module.menu_items + self._extras,
                              func=getattr(self.module, 'menu_func', None),
                              parent=self.parent, before=before)
-            # Two ways for the extras
-            # 1. as normal items in the menu
-            # self.menu.insertItems([
-            #     ("Reload Menu", self.reload),
-            #     ("Close Menu", self.close),
-            # ])
-            # 2. as a small submenu
-            self.menu.insertItems([('Menu', [
-                ("Reload", self.reload),
-                ("Close", self.close),
-            ])])
-            enabler = getattr(module, 'menu_enable', None)
-            if callable(enabler):
-                enabler(self.menu)
+            # Process the special enable function
+            setup = getattr(module, 'menu_setup', None)
+            if callable(setup):
+                setup(self.menu)
 
     def reload(self):
         self.show(reload=True)

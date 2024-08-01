@@ -130,7 +130,7 @@ and notify you when it's ready.
         P = pg.runLongTask(cmd)
         print(f"Return with value {P.returncode}")
         updateSettings({'htmldir': builddir}, save=True)
-        menu_enable(pf.GUI.menu)
+        menu_setup(pf.GUI.menu)
 
 
 def searchIndex():
@@ -404,7 +404,7 @@ menu_items = [
 
 menu_func = showHelp
 
-def menu_enable(menu):
+def menu_setup(menu):
     """Disable items that are not available"""
     if not checkHtmlDir():
         first = menu.index('Local documentation')

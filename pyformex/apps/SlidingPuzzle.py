@@ -88,8 +88,8 @@ def create_grid(nx, ny, cs=64, bg='yellow', fg='black', pt=24, st='normal',
 
 
 
-def sliding_puzzle(filename, nx, ny, shownumbers=False, level='Random',
-                   numcolor='black'):
+def sliding_puzzle(filename, nx, ny, shownumbers=False,  # noqa: 901
+                   level='Random', numcolor='black'):
     """Create a sliding puzzle of size (nx,ny) from the image filename"""
 
     pf.resetAll()
