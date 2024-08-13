@@ -35,7 +35,7 @@ import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex.mydict import Dict
-from pyformex.opengl.sanitize import saneColor
+from pyformex.opengl.sanitize import saneColor, saneColorSet
 
 
 ############### OpenGL Lighting #################################
@@ -324,7 +324,7 @@ class CanvasSettings(Dict):
         for k, v in dict.items():
             try:
                 if k in ('bgcolor', 'fgcolor', 'bkcolor', 'slcolor',
-                         'colormap', 'bkcolormap', 'textcolor'):
+                         'textcolor', 'colormap', 'bkcolormap'):
                     if v is not None:
                         v = saneColor(v)
                 elif k in ('bgimage',):
@@ -356,10 +356,10 @@ class CanvasSettings(Dict):
                     else:
                         continue
                 ok[k] = v
-            except Exception:
+            except Exception as e:
                 if strict:
-                    raise ValueError(
-                        f"Invalid key/value for CanvasSettings: {k} = {v}")
+                    print(f"Invalid key/value for CanvasSettings: {k} = {v}")
+                    raise e
         return ok
 
 
@@ -375,7 +375,7 @@ class CanvasSettings(Dict):
                     print(f"Error in setting {k} with func {func}")
                     raise
 
-    __str__ = pf.formatDict
+    __str__ = pf.software.formatDict
 
 
     @staticmethod

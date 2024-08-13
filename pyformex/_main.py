@@ -256,9 +256,9 @@ def _sanitize_config(cfg):    # noqa: C901
             del cfg[key]
 
     # Remove invalid menus
-    if 'gui/menus' in cfg:
-        cfg['gui/menus'] = [m for m in cfg['gui/menus']
-                            if m in pf.refcfg['gui/menus']]
+    # if 'gui/menus' in cfg:
+    #     cfg['gui/menus'] = [m for m in cfg['gui/menus']
+    #                         if m in pf.refcfg['gui/menus']]
 
 
 def savePreferences():

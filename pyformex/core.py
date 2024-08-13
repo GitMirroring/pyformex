@@ -100,7 +100,7 @@ from pyformex.project import Project
 from pyformex.pzffile import PzfFile
 from pyformex.olist import List
 from pyformex.software import Version, Module, External, formatDict
-from pyformex.script import chdir, mkdir, breakpt, exit
+from pyformex.script import chdir, mkdir, breakpt, exit, sleep
 from pyformex.timing import Timing, Timings
 from pyformex.trisurface import TriSurface, mergedSurface, fillBorder
 from pyformex.utils import command

@@ -53,7 +53,7 @@ _license_ = (
     "pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, "
     "and you are welcome to redistribute it under the conditions of the "
     "GNU General Public License, version 3 or later. For details see the "
-    "LICENSE file or the Help->License menu option in the GUI.")
+    "LICENSE file or the Help/License menu option in the GUI.")
 
 def version():
     """Return a string with the pyFormex name and version"""

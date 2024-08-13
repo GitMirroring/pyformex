@@ -68,6 +68,19 @@ RGB values in 0..1 range and luminance.
            gold = (1.0, 0.8, 0.0) -> 0.644 (0.842)
          orchid = (0.8, 0.4, 0.9) -> 0.280 (0.599)
  lightlightgrey = (0.9, 0.9, 0.9) -> 0.787 (0.911)
+
+>>> Palette['default']
+('darkgrey', 'red', 'green', 'blue', 'cyan', 'magenta', 'yellow', 'white',
+ 'black', 'darkred', 'darkgreen', 'darkblue', 'darkcyan', 'darkmagenta',
+ 'darkyellow', 'lightgrey', 'mediumgrey', 'pyformex_pink', 'orange', 'purple',
+ 'brown', 'gold', 'orchid', 'lightlightgrey')
+>>> Palette['dark']
+('darkgrey', 'blue', 'black', 'darkred', 'darkgreen', 'darkblue',
+ 'darkmagenta', 'purple', 'brown')
+>>> Palette['light']
+('red', 'green', 'cyan', 'magenta', 'yellow', 'white', 'darkcyan',
+ 'darkyellow', 'lightgrey', 'mediumgrey', 'pyformex_pink', 'orange', 'gold',
+ 'orchid', 'lightlightgrey')
 """
 from functools import partial
 import numpy as np
@@ -95,8 +108,9 @@ def normalize_color_name(col):
     """Normalize a color name.
 
     Different sources use different styles to name colors.
-    This functions normalizes color names by removing spaces,
-    converting everything to lower case, and converting 'gray' to 'grey'.
+    This functions normalizes color names by removing spaces and special
+    characters, converting everything to lower case, and converting
+    'gray' to 'grey'.
 
     Examples
     --------
@@ -104,8 +118,10 @@ def normalize_color_name(col):
     'darkgrey'
     >>> normalize_color_name(' dark gray')
     'darkgrey'
+    >>> normalize_color_name('dark_gray-blue')
+    'dark_greyblue'
     """
-    col = ''.join(c for c in col if c.isalnum())
+    col = ''.join(c for c in col if c.isalnum() or c == '_')
     return col.lower().replace('gray', 'grey')
 
 
@@ -530,49 +546,6 @@ def colorArray(colors):
     return color.astype(np.float32)
 
 
-# predefined pyFormex colors
-PF_COLORS = {
-    'darkgrey'       : Color.grey(0.4),       # noqa: E203
-    'red'            : Color(1.0, 0.0, 0.0),  # noqa: E203
-    'green'          : Color(0.0, 1.0, 0.0),  # noqa: E203
-    'blue'           : Color(0.1, 0.1, 0.8),  # noqa: E203
-    'cyan'           : Color(0.0, 1.0, 1.0),  # noqa: E203
-    'magenta'        : Color(1.0, 0.0, 1.0),  # noqa: E203
-    'yellow'         : Color(1.0, 1.0, 0.0),  # noqa: E203
-    'white'          : Color.grey(1.0),       # noqa: E203
-    'black'          : Color.grey(0.0),       # noqa: E203
-    'darkred'        : Color(0.6, 0.0, 0.0),  # noqa: E203
-    'darkgreen'      : Color(0.0, 0.5, 0.0),  # noqa: E203
-    'darkblue'       : Color(0.1, 0.2, 0.6),  # noqa: E203
-    'darkcyan'       : Color(0.0, 0.6, 0.6),  # noqa: E203
-    'darkmagenta'    : Color(0.6, 0.0, 0.6),  # noqa: E203
-    'darkyellow'     : Color(0.6, 0.6, 0.0),  # noqa: E203
-    'lightgrey'      : Color.grey(0.8),       # noqa: E203
-    'mediumgrey'     : Color.grey(0.6),       # noqa: E203
-    'pyformex_pink'  : Color(1.0, 0.2, 0.4),  # noqa: E203
-    'orange'         : Color(1.0, 0.5, 0.0),  # noqa: E203
-    'purple'         : Color(0.6, 0.2, 1.0),  # noqa: E203
-    'brown'          : Color(0.6, 0.4, 0.2),  # noqa: E203
-    'gold'           : Color(1.0, 0.8, 0.0),  # noqa: E203
-    'orchid'         : Color(0.8, 0.4, 0.9),  # noqa: E203
-    'lightlightgrey' : Color.grey(0.9),       # noqa: E203
-}
-
-# make the PF-colors available as names
-globals().update(PF_COLORS)  # in the module
-
-pf_palette = tuple(PF_COLORS.keys())
-Palette = {
-    'default': pf_palette,
-    'dark': (c for c in pf_palette if Color(c).lightness() < 0.5),
-    'light': (c for c in pf_palette if Color(c).lightness() >= 0.5)
-}
-
-# Set the default Color.palette
-# Color.palette = colorArray(list(PF_COLORS.values()))
-Color.setPalette(PF_COLORS.values())
-
-
 ################################
 ## color conversion functions ##
 
@@ -770,15 +743,9 @@ def read_webcolors(filename):
     return colordict
 
 
-_COLORSETS_ = {
-    'pf': PF_COLORS,
-    'x11': 'x11',
-    'xkcd': 'xkcd',
-}
-
 def _color_file(cset):
     """Return the filename for a colorname colorset"""
-    return pf.cfg['datadir'] / cset + '_webcolors.txt'
+    return pf.cfg['datadir'] / f"webcolors_{cset}.txt"
 
 def colorsets():
     """Return names of available colorsets
@@ -946,6 +913,61 @@ def _create_color_files():
     _dump_webcolors(colors, _color_file('xkcd'), url)
 
 
+# predefined pyFormex colors
+PF_COLORS = {
+    'darkgrey'       : Color.grey(0.4),       # noqa: E203
+    'red'            : Color(1.0, 0.0, 0.0),  # noqa: E203
+    'green'          : Color(0.0, 1.0, 0.0),  # noqa: E203
+    'blue'           : Color(0.1, 0.1, 0.8),  # noqa: E203
+    'cyan'           : Color(0.0, 1.0, 1.0),  # noqa: E203
+    'magenta'        : Color(1.0, 0.0, 1.0),  # noqa: E203
+    'yellow'         : Color(1.0, 1.0, 0.0),  # noqa: E203
+    'white'          : Color.grey(1.0),       # noqa: E203
+    'black'          : Color.grey(0.0),       # noqa: E203
+    'darkred'        : Color(0.6, 0.0, 0.0),  # noqa: E203
+    'darkgreen'      : Color(0.0, 0.5, 0.0),  # noqa: E203
+    'darkblue'       : Color(0.1, 0.2, 0.6),  # noqa: E203
+    'darkcyan'       : Color(0.0, 0.6, 0.6),  # noqa: E203
+    'darkmagenta'    : Color(0.6, 0.0, 0.6),  # noqa: E203
+    'darkyellow'     : Color(0.6, 0.6, 0.0),  # noqa: E203
+    'lightgrey'      : Color.grey(0.8),       # noqa: E203
+    'mediumgrey'     : Color.grey(0.6),       # noqa: E203
+    'pyformex_pink'  : Color(1.0, 0.2, 0.4),  # noqa: E203
+    'orange'         : Color(1.0, 0.5, 0.0),  # noqa: E203
+    'purple'         : Color(0.6, 0.2, 1.0),  # noqa: E203
+    'brown'          : Color(0.6, 0.4, 0.2),  # noqa: E203
+    'gold'           : Color(1.0, 0.8, 0.0),  # noqa: E203
+    'orchid'         : Color(0.8, 0.4, 0.9),  # noqa: E203
+    'lightlightgrey' : Color.grey(0.9),       # noqa: E203
+}
+
+
+_COLORSETS_ = {
+    'pf': PF_COLORS,
+    'x11': 'x11',
+    'xkcd': 'xkcd',
+}
+
+# make the PF-colors available as names
+globals().update(PF_COLORS)  # in the module
+
+pf_palette = tuple(PF_COLORS.keys())
+Palette = {
+    'default': pf_palette,
+    'dark': tuple(c for c in pf_palette if Color(c).lightness() < 0.5),
+    'light': tuple(c for c in pf_palette if Color(c).lightness() >= 0.5)
+}
+
+# Set the default Color.palette
+# Color.palette = colorArray(list(PF_COLORS.values()))
+Color.setPalette(PF_COLORS.values())
+
+
+# TODO: can we remove some of these?
+palette = Color.palette
+grey = Color.grey
+
+
 #############################
 ## ANSI escape color codes ##
 
@@ -1006,10 +1028,6 @@ def printc(*args, sep=' ', end='\n', file=None, flush=False,
     else:
         print(*args, sep=sep, end=end, file=file, flush=flush)
 
-
-# TODO: can we remove some of these?
-palette = Color.palette
-grey = Color.grey
 
 ############################
 ## deprecated functions ##

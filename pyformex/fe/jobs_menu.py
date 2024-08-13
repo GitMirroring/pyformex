@@ -45,7 +45,7 @@ IBiTech-bioMMeda, we have made this plugin available to the
 general public, as an example of how to integrate external
 commands and hosts into a pyFormex menu.
 
-In order for these commands to work, you need to have `ssh`
+In order for these commands to work, you need to have ssh
 access to the host system.
 """)
 
@@ -145,7 +145,7 @@ def transferFiles(host, userdir, files, targetdir):
 
 def rsyncFiles(srcdir, tgtdir, include=['*'], exclude=[], exclude_first=False,
                rsh='ssh -q', chmod='ug+rwX,o-rwx', opts='-rv'):
-    """Transfer files remotely using rsync
+    r"""Transfer files remotely using rsync
 
     Parameters
     ----------
@@ -182,7 +182,7 @@ def rsyncFiles(srcdir, tgtdir, include=['*'], exclude=[], exclude_first=False,
         rsyncFiles(src,tgt,exclude=['*.png','*.jpg'],exclude_first=True)
 
     Returns the Process used to execute the command. If the -v option
-    is included in `opts`, then the Process.out atribute will contain
+    is included in ``opts``, then the Process.out atribute will contain
     the list of files transfered.
 
     Notes
@@ -205,7 +205,7 @@ def submitJob(srcdir, tgtdir, include=[], delete_old=True):
     """Submit a cluster job in srcdir to the tgtdir.
 
     This will copy the specified include files from srcdir to the tgtdir,
-    making sure that a file '*.request' is only copied after all other files
+    making sure that a file ``*.request`` is only copied after all other files
     have been copied.
     If no includes are given, all files in the srcdir are copied.
 

@@ -503,7 +503,7 @@ class Module(Software):
                 del_mod_parents(self.name)
                 raise ImportError(msg)
             if self.unload and self.name[:4] in ('PySi', 'PyQt'):
-                print(f"UNLOADING {self=}, {self.name=}")
+                # print(f"UNLOADING {self=}, {self.name=}")
                 del_mod_parents(self.name)
             if isinstance(self.attr, str):
                 # simple attribute in loaded module

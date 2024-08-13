@@ -723,7 +723,7 @@ def updateMenus():
     for m in pf.cfg['gui/menus']:
         print(f"{m}: {'not' if pf.GUI.menu[m] is None else ''} displayed")
     print("Currently not displayed:")
-    # pf.gui.menus.loadConfiguredPlugins()
+    pf.gui.menus.loadConfiguredPlugins()
 
 def updateBackground():
     pf.canvas.update()

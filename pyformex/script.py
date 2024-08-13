@@ -43,8 +43,9 @@ from pyformex.path import Path
 from pyformex.timing import Timing
 from pyformex.geometry import Geometry
 
-__all__ = ('chdir', 'mkdir', 'runAny', 'breakpt', 'exit',
-           'scriptLock', 'scriptRelease')
+# __all__ = ('chdir', 'mkdir', 'runAny', 'breakpt', 'exit',
+#            'scriptLock', 'scriptRelease')
+sleep = time.sleep
 
 ######################### Exceptions #########################################
 

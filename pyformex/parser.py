@@ -188,7 +188,7 @@ Other Python options reported by 'python3 -h' may or may not be applicable.
     MO(
         "--uselib",
         action="store_true",
-        default=None,
+        default=True,
         help="Use the pyFormex C lib if available. This is the default.",
         show_default=False,
     )
@@ -196,7 +196,6 @@ Other Python options reported by 'python3 -h' may or may not be applicable.
         "--nouselib",
         action="store_false",
         dest="uselib",
-        default=None,
         help="Do not use the pyFormex C-lib.",
         show_default=False,
     )

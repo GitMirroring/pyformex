@@ -31,8 +31,10 @@ Hesperia hotel in Barcelona.
 """
 import numpy as np
 import pyformex as pf
-from pyformex import at, fe, _I
+from pyformex import at
+from pyformex import fe
 from pyformex.mydict import Dict
+from pyformex.gui.widgets import _I
 
 def howto():
     pf.showInfo("""..

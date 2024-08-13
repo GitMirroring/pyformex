@@ -37,13 +37,7 @@ __all__ = ['misc', 'nurbs', 'clust', 'accelerated']
 misc = nurbs = clust = None
 accelerated = []
 
-#print(f"LIB INIT: {pf.options=}")
-accelerate = bool(pf.options.uselib)
-gui = bool(pf.options.gui)
-
-#print(f"LIB INIT: {accelerate=}")
-
-if accelerate:
+if pf.options.uselib:
     def import_accel(name):
         """Import an accelerated lib module by name"""
         try:
@@ -78,6 +72,7 @@ def import_emul(name):
     if pf.debugon(pf.DEBUG.LIB):
         print("Using the (slower) Python{name} functions")
     return importlib.import_module(f"pyformex.lib.{name}_e")
+
 
 if misc is None:
     misc = import_emul('misc')

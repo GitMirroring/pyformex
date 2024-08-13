@@ -271,7 +271,7 @@ class Labels:
         find: return indices of matching labels
         """
         return np.array([item.match(point, text, color)
-                         for item in self.labellist], dtype=np.bool)
+                         for item in self.labellist], dtype=bool)
 
     def find(self, point=None, text=None, color=None):
         """Return indices fo matching labels.

@@ -489,13 +489,17 @@ def processOptions(options):
         print('\n'.join(list_modules(options.listmodules, options.sphinx)))
         return 0
 
+
+    # The following options require the core
+    pf._import_core()
+
     if options.detect:
         from pyformex import software
         # from pyformex import _main
         # _main.override_config('bindings', 'gui/bindings')
         # print("DETECT", pf.options)
         # from pyformex import gui  # noqa: F401 (to get correct bindings)
-        pf.Module.unload = True  # allows detection of all bindings
+        pf.software.Module.unload = True  # allows detection of all bindings
         print("Detecting installed helper software")
         print(software.reportSoftware(color=True))
         return 0
@@ -510,7 +514,6 @@ def processOptions(options):
 
     if options.docmodule is not None:
         pf._sphinx = True
-        pf._import_core()
         for a in options.docmodule:
             run_docmodule(a)
         return 0

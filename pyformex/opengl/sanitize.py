@@ -72,7 +72,7 @@ def saneColor(color):
     """Return a sane color array or None.
 
     This is like :func:`pyformex.color.colorArray` but catches the
-    InvalidColor exception and returns the deafult color black  instead.
+    InvalidColor exception and returns the default color black  instead.
 
     Examples
     --------
@@ -94,6 +94,7 @@ def saneColor(color):
     except pf.color.InvalidColor as e:
         if pf.verbosity(3):
             print("saneColor:", e)
+            raise e
         return pf.color.colorArray(pf.color.black)
 
 
@@ -191,7 +192,8 @@ def saneColorSet(color=None, colormap=None, *, shape=(1,)):
         if colormap is None:
             # we need a color map: use the default
             colormap = pf.canvas.settings.colormap
-        colormap = saneColor(colormap)
+        else:
+            colormap = saneColor(colormap).reshape(-1,3)
         ncolors = color.max() + 1
         colormap = at.resizeArray(colormap, (ncolors, colormap.shape[1]))
         if color.ndim == 0:

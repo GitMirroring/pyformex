@@ -47,8 +47,9 @@ M = Mesh(eltype='quad4').convert('tri3-u')
 d = {'mesh': M}
 
 pf.Path('test/work').mkdir(parents=True)
-pf.verbose(1,"\n===> Writing uncompressed files")
-pf.verbose(1,f"\n===> curdir is {os.getcwd()}")
+if pf.verbosity(1):
+    print("\n===> Writing uncompressed files")
+    print(f"\n===> curdir is {os.getcwd()}")
 
 writePZF('test/work/filewrite.pzf', d)
 writePYF('test/work/filewrite.pyf', d)
@@ -68,7 +69,8 @@ writeGTS('test/work/filewrite.gts', M.toSurface())
 writeSTL('test/work/filewrite.stl', M.toFormex())
 writeSTL('test/work/filewrite_binary.stl', M.toFormex(), binary=True)
 
-pf.verbose(1,"\n===> Writing compressed files")
+if pf.verbosity(1):
+    print("\n===> Writing compressed files")
 
 writePGF('test/work/filewrite.pgf.gz', [M])
 writeOFF('test/work/filewrite.off.gz', M)
@@ -78,7 +80,8 @@ writeGTS('test/work/filewrite.gts.gz', M.toSurface())
 writeSTL('test/work/filewrite.stl.gz', M.toFormex())
 writeSTL('test/work/filewrite_binary.stl.gz', M.toFormex(), binary=True)
 
-pf.verbose(1,"\n===> Reading back uncompressed files")
+if pf.verbosity(1):
+    print("\n===> Reading back uncompressed files")
 
 readPZF('test/work/filewrite.pzf')
 readPYF('test/work/filewrite.pyf')
@@ -98,7 +101,8 @@ readGTS('test/work/filewrite.gts')
 readSTL('test/work/filewrite.stl')
 readSTL('test/work/filewrite_binary.stl')
 
-pf.verbose(1,"\n===> Reading back compressed files")
+if pf.verbosity(1):
+    print("\n===> Reading back compressed files")
 
 readPGF('test/work/filewrite.pgf.gz')
 readOFF('test/work/filewrite.off.gz')

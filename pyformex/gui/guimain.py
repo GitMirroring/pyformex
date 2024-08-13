@@ -966,7 +966,7 @@ class Gui(QtWidgets.QMainWindow):
             print("Start main loop")
         now = datetime.datetime.now()
         if pf.verbosity(3):
-            print(f"GUI startup time = {now - pf.start_time}")
+            print(f"GUI startup time = {now - pf._start_time}")
         res = pf.app.exec_()
         if pf.debugon(pf.DEBUG.INFO):
             print(f"Exit main loop with value {res}")

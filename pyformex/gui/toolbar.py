@@ -128,11 +128,11 @@ def pick(mode, *, tool='pix', filter=None, oneshot=False,
         filter_combo.setValue(filters[0])
 
     if pf.canvas.pick_mode is not None:
-        pg.warning("You need to finish the previous picking operation first!")
+        pf.warning("You need to finish the previous picking operation first!")
         return
 
     if mode not in pf.canvas.pick_modes:
-        pg.warning(f"Invalid picking {mode=}. "
+        pf.warning(f"Invalid picking {mode=}. "
                    f"Expected one of {pf.canvas.pick_modes=}")
         return
 
