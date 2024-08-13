@@ -238,17 +238,17 @@ class Formex(Geometry):
 
     Examples
     --------
-    >>> Formex.__str__ = Formex.asFormex
-    >>> print(Formex([[0,1],[2,3]]))
+    >>> Formex.F = property(Formex.asFormex)
+    >>> print(Formex([[0,1],[2,3]]).F)
     {[0.0,1.0,0.0], [2.0,3.0,0.0]}
-    >>> print(Formex('1:0123'))
+    >>> print(Formex('1:0123').F)
     {[0.0,0.0,0.0], [1.0,0.0,0.0], [1.0,1.0,0.0], [0.0,1.0,0.0]}
-    >>> print(Formex('4:0123'))
+    >>> print(Formex('4:0123').F)
     {[0.0,0.0,0.0; 1.0,0.0,0.0; 1.0,1.0,0.0; 0.0,1.0,0.0]}
-    >>> print(Formex('2:0123'))
+    >>> print(Formex('2:0123').F)
     {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,1.0,0.0; 0.0,1.0,0.0]}
     >>> F = Formex('l:1234')
-    >>> print(F)
+    >>> print(F.F)
     {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 1.0,1.0,0.0], \
     [1.0,1.0,0.0; 0.0,1.0,0.0], [0.0,1.0,0.0; 0.0,0.0,0.0]}
     >>> print(F.info())
@@ -1031,7 +1031,7 @@ class Formex(Geometry):
         --------
         >>> F = Formex([[[1.0,1.0,1.0]]])
         >>> G = F.append(F)
-        >>> print(F)
+        >>> print(F.F)
         {[1.0,1.0,1.0], [1.0,1.0,1.0]}
         >>> G is F
         True
@@ -1251,7 +1251,7 @@ class Formex(Geometry):
         Examples
         --------
         >>> F = Formex('3:.12.34')
-        >>> print(F.selectNodes((0,1)))
+        >>> print(F.selectNodes((0,1)).F)
         {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,1.0,0.0; 0.0,1.0,0.0]}
 
         """
@@ -1308,7 +1308,7 @@ class Formex(Geometry):
         --------
         >>> F = Formex('l:111')
         >>> G = Formex('l:1')
-        >>> print(F.remove(G))
+        >>> print(F.remove(G).F)
         {[1.0,0.0,0.0; 2.0,0.0,0.0], [2.0,0.0,0.0; 3.0,0.0,0.0]}
         """
         M = (self+F).toMesh(rtol=rtol, atol=atol)
@@ -1349,7 +1349,7 @@ class Formex(Geometry):
         Examples
         --------
         >>> F = Formex('l:111') + Formex('l:1')
-        >>> print(F.removeDuplicate())
+        >>> print(F.removeDuplicate().F)
         {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 2.0,0.0,0.0], \
         [2.0,0.0,0.0; 3.0,0.0,0.0]}
        """
@@ -1762,7 +1762,7 @@ class Formex(Geometry):
                 [[0.,  1.,  1.],
                  [1.,  1.,  1.]]])
 
-        >>> print(Formex([origin()]).repm((2,2)))
+        >>> print(Formex([origin()]).repm((2,2)).F)
         {[0.0,0.0,0.0], [1.0,0.0,0.0], [0.0,1.0,0.0], [1.0,1.0,0.0]}
         """
         F = self
@@ -1823,11 +1823,11 @@ class Formex(Geometry):
 
         Examples
         --------
-        >>> print(Formex([origin()]).replic2(2,2))
+        >>> print(Formex([origin()]).replic2(2,2).F)
         {[0.0,0.0,0.0], [1.0,0.0,0.0], [0.0,1.0,0.0], [1.0,1.0,0.0]}
-        >>> print(Formex([origin()]).replic2(2,2,bias=0.2))
+        >>> print(Formex([origin()]).replic2(2,2,bias=0.2).F)
         {[0.0,0.0,0.0], [1.0,0.0,0.0], [0.2,1.0,0.0], [1.2,1.0,0.0]}
-        >>> print(Formex([origin()]).replic2(2,2,taper=-1))
+        >>> print(Formex([origin()]).replic2(2,2,taper=-1).F)
         {[0.0,0.0,0.0], [1.0,0.0,0.0], [0.0,1.0,0.0]}
 
         """

@@ -52,7 +52,7 @@ def human_version(v):
     return f"{major(v)}.{minor(v)}"
 
 # Required Python version
-REQVERSION = 0x03080000  
+REQVERSION = 0x03080000
 if sys.hexversion < REQVERSION:
     ver = human_version(sys.hexversion)
     reqver = human_version(REQVERSION)
@@ -68,17 +68,6 @@ class install_lib(_install_lib):
         _install_lib.finalize_options(self)
         self.install_dir = os.path.join(self.install_dir,'pyformex-' + RELEASE)
         print(f"INSTALL_DIR = {self.install_dir}")
-
-
-# define the things to include
-import manifest
-
-def print_msgs(msgs):
-    """Print status messages"""
-    print('*' * 75)
-    for msg in msgs:
-        print(msg)
-    print('*' * 75)
 
 
 def run_setup(options):
@@ -135,20 +124,7 @@ def run_setup(options):
         url='http://pyformex.org',
         download_url='http://download.savannah.gnu.org/releases/pyformex/pyformex-%s.tar.gz' % RELEASE,
         license='GNU General Public License v3 or later (GPLv3+)',
-        packages=[
-            'pyformex',
-            'pyformex.gui',
-            'pyformex.gui.menus',
-            'pyformex.lib',
-            'pyformex.opengl',
-            'pyformex.plugins',
-            'pyformex.appsdir',
-            # 'pyformex.scripts',  # this is not a package!
-            'pyformex.examples',
-            'pyformex.fe',
-            'pyformex.freetype',
-            'pyformex.freetype.ft_enums',
-        ],
+        packages=[l.strip('\n') for l in open('PKGLIST', 'r').readlines()],
         include_package_data=True,
         classifiers=[
             'Development Status :: 5 - Production/Stable',

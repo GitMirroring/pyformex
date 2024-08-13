@@ -231,13 +231,26 @@ def rectangle(nx=1, ny=1, b=None, h=None, bias=0., diag=None):
     The rectangle lies in the (x,y) plane, with one corner at [0,0,0].
     By default, the elements are quads. By setting diag='u','d' of 'x',
     diagonals are added in /, resp. \\ and both directions, to form triangles.
+
+    Examples
+    --------
+    >>> R = rectangle()
+    >>> print(R)
+    Formex: npoints: 4, nelems: 1, nplex: 4, level: 2, eltype: None
+      BBox: [0. 0. 0.], [1. 1. 0.]
+      Size: [1. 1. 0.]
+    >>> print(R.coords)
+    [[[0. 0. 0.]
+      [1. 0. 0.]
+      [1. 1. 0.]
+      [0. 1. 0.]]]
     """
     if isinstance(diag, str):
         diag = diag[:1]
     if diag == 'x':
-        base = Formex(
-            [[[0.0, 0.0, 0.0], [1.0, -1.0, 0.0], [1.0, 1.0, 0.0]]]
-        ).rosette(4, 90.).translate([-1.0, -1.0, 0.0]).scale(0.5)
+        base = (Formex([[[0.0, 0.0, 0.0], [1.0, -1.0, 0.0], [1.0, 1.0, 0.0]]])
+                .rosette(4, 90.).translate([-1.0, -1.0, 0.0]).scale(0.5)
+                )
     else:
         base = Formex({'u': '3:012934', 'd': '3:016823'}.get(diag, '4:0123'))
     if b is None:
@@ -350,9 +363,7 @@ def circle(a1=2., a2=0., a3=360., r=None, n=None, c=None, eltype='line2',
     a3 = a3 * angle_spec
     ns = int(round(a3/a2))
     if eltype == 'line2':
-        F = Formex([[[1., 0., 0.],
-                     [np.cos(a1), np.sin(a1), 0.]]])
-
+        F = Formex([[[1., 0., 0.], [np.cos(a1), np.sin(a1), 0.]]])
     elif eltype == 'line3':
         F = Formex([[[1., 0., 0.],
                      [np.cos(a1/2.), np.sin(a1/2.), 0.],

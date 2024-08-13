@@ -2683,8 +2683,10 @@ class Mesh(Geometry):
         eltype = self.eltype
         proxy = getattr(eltype, 'subdiv_proxy', None)
         if proxy:
-            return self.convert(proxy).subdivide(*ndiv, fuse=fuse).convert(
-                eltype).compact()
+            return self.convert(proxy)\
+                       .subdivide(*ndiv, fuse=fuse)\
+                       .convert(eltype)\
+                       .compact()
 
         if len(ndiv) > eltype.ndim:
             raise ValueError(
@@ -3902,9 +3904,10 @@ class Mesh(Geometry):
         ne = self.nelems()
         if blksize > 0 and ne > blksize:
             slices = at.splitrange(n=self.nelems(), nblk=self.nelems()//blksize)
-            return np.concatenate([
-                self.select(np.arange(slices[i], slices[i+1])).scaledJacobian(
-                    scaled=scaled, blksize=-1) for i in range(len(slices)-1)])
+            return np.concatenate(
+                [self.select(np.arange(slices[i], slices[i+1]))\
+                 .scaledJacobian(scaled=scaled, blksize=-1)
+                 for i in range(len(slices)-1)])
         if self.elName() == 'hex20':
             self = self.convert('hex8')
         elif self.elName() == 'tet10':
@@ -4082,8 +4085,8 @@ class Mesh(Geometry):
             if mu != 0.0:
                 x[incl] = (1.-mu)*x[incl] + mu*(w[incl] * x[adj][incl]).sum(1)
         if data is None:
-            return self.__class__(x, self.elems, prop=self.prop,
-                                  eltype=self.eltype)
+            return self.__class__(
+                x, self.elems, prop=self.prop, eltype=self.eltype)
         else:
             return x
 

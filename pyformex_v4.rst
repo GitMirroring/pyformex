@@ -5,6 +5,7 @@ pyFormex v4 goals
 pyFormex version 4 will have some important design changes.
 Our goals are:
 
+- Make pyFormex ready for the future: Python 3.12, PyQt6/PySide6, NumPy2
 - Provide a cleaner user environment in the style of NumPy.
   So the user can do::
 
@@ -17,7 +18,9 @@ Our goals are:
   supported and changes to the public API will be slow and documented.
 - Applications will need much less imports and moving definitions
   or modules to other places will be effortless.
-- Allow more and faster changes to pyFormex without impacting the user.
+- Allow more and faster changes to pyFormex without impacting the user
+  (because of less imports).
+- Add more integration between the different pyFormex components.
 
 The details
 -----------

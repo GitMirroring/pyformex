@@ -258,9 +258,10 @@ def initialize_numpy(version=None, printoptions={}, typelessdata=[]):
         software.Module.require('numpy', version)
     import numpy
     if printoptions.get('legacy', None) == 'auto':
-        if software.Module.check('numpy', '>=1.25'):
-            legacy = '1.25'
-        elif software.Module.check('numpy', '>=1.21'):
+        # if software.Module.check('numpy', '>=1.25'):  # Only >= 2.0 ??
+        #     legacy = '1.25'
+        # el
+        if software.Module.check('numpy', '>=1.21'):
             legacy = '1.21'
         elif software.Module.check('numpy', '>=1.13'):
             legacy = '1.13'

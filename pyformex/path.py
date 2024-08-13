@@ -1069,7 +1069,10 @@ class Path(str):
             return f.write(text)
 
     def read_lines(self, encoding=None, errors=None):
-        """Open the file in text mode, read line by line, and close the file."""
+        """Open the file in text mode, read line by line, and close the file.
+
+        Returns a generator object.
+        """
         with self.open(mode='r', encoding=encoding, errors=errors) as f:
             for line in f:
                 yield line.strip('\n')

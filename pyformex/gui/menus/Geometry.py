@@ -311,7 +311,8 @@ def convertGeometryFile():
     fn = pg.askFilename(cur, filter=['pgf', 'all'])
     if fn:
         from pyformex.geomfile import GeometryFile
-        print("Converting geometry file %s to version %s" % (fn, GeometryFile._version_))
+        print(f"Converting geometry file {fn}"
+              f"to version {GeometryFile._version_}")
         GeometryFile(fn).rewrite()
 
 ##################### properties ##########################

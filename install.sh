@@ -38,9 +38,9 @@ Install pyFormex from source (either a git source or a tar.gz release).
 
 Targets:
 
-  all: do all (build + install)
+  all: build and install pyFormex
   build: build the binary version but do not install it
-  install: install the previously build binary version
+  install: install the previously built binary version
   clean: remove the build directory (used in building the wheel)
   find: find existing pyformex installations
 
@@ -80,9 +80,6 @@ Options:
      The default is /usr/local/bin for the root user, and \$HOME/.local/bin
      for other users.
 
-  -e, --egg: Use egg as the bdist format. Default is to use a wheel.
-     Deprecated.
-
   -h, --help : display this help page and exit.
 
 EOF
@@ -92,7 +89,6 @@ EOF
 # Define constants and default values for variables
 #
 . RELEASE
-#RELEASE=3.5.dev0
 PYFVER=pyformex-$RELEASE
 PYTHON=${PYTHON:-python3}
 ECHO=
@@ -103,7 +99,8 @@ SCHEME=
 BINDIR=
 BDIST=whl
 BDISTCMD=bdist_wheel
-DISTDIR=build
+BUILDDIR=build         # We can not change this with bdist_wheel command!
+DISTDIR=build         # This is where the .whl ends up
 INSTALLDIR=
 USER="$(id -un)"
 
@@ -181,9 +178,9 @@ remove_installed() {
 #
 
 do_build() {
-    $ECHO ${PYTHON} setup.py build
+    #$ECHO ${PYTHON} setup.py build -b $BUILDDIR
+    $ECHO ${PYTHON} setup.py $BDISTCMD -d $DISTDIR
     $ECHO make -C pyformex/extra build
-    $ECHO ${PYTHON} setup.py $BDISTCMD --dist-dir=$DISTDIR
 }
 
 do_install() {
@@ -192,8 +189,8 @@ do_install() {
     $ECHO install -d $INSTALLDIR $BINDIR
     find_installed
     $ECHO unzip -o $DISTDIR/$PYFVER-*.$BDIST $PYFVER'/*' -d $INSTALLDIR
-    echo "Hardwire Python version $PYTHON in startup script"
-    [ -n "$ECHO" ] || sed -i "/PYTHON=/s|=.*|=$PYTHON|" $INSTALLDIR/$PYFVER/pyformex/pyformex
+    # echo "Hardwire Python version $PYTHON in startup script"
+    # [ -n "$ECHO" ] || sed -i "/PYTHON=/s|=.*|=$PYTHON|" $INSTALLDIR/$PYFVER/pyformex/pyformex
     echo "Linking executable $INSTALLDIR/$PYFVER/pyformex/pyformex to $EXECUTABLE"
     $ECHO ln -sfn $INSTALLDIR/$PYFVER/pyformex/pyformex $EXECUTABLE
     [ -n "$DEFAULT" ] && {
@@ -252,7 +249,6 @@ while [ "$1" != "--" ]; do
 	-n|--dry-run) ECHO=echo ;;
 	-s|-S|--single-version|--Single-version) SINGLE="${1:1:1}" ;;
 	-d|--default) DEFAULT=1 ;;
-	-e|--egg) BDIST=egg; BDISTCMD=bdist_egg ;;
 	-i|--installdir) INSTALLDIR="$2"; shift ;;
 	-b|--bindir) BINDIR="$2"; shift ;;
 	-h|--help) usage; exit;;

@@ -196,6 +196,7 @@ version: ${PYFORMEXDIR}/__init__.py \
          ${PYFORMEXDIR}/pyformex \
 	 install.sh \
 	 setup.py \
+	 manifest.py \
          ${LIBDIR}/version.h \
          ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${SPHINXDIR}/Makefile
 	make showversion
