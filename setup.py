@@ -70,6 +70,52 @@ class install_lib(_install_lib):
         print(f"INSTALL_DIR = {self.install_dir}")
 
 
+PKGS = [
+    'pyformex',
+    'pyformex.apps',
+    'pyformex.bin',
+    'pyformex.data',
+    'pyformex.doc',
+    'pyformex.doc.html',
+    'pyformex.doc.html._images',
+    'pyformex.doc.html._images.math',
+    'pyformex.doc.html._modules',
+    'pyformex.doc.html._modules.apps',
+    'pyformex.doc.html._modules.fe',
+    'pyformex.doc.html._modules.gui',
+    'pyformex.doc.html._modules.gui.menus',
+    'pyformex.doc.html._modules.lib',
+    'pyformex.doc.html._modules.opengl',
+    'pyformex.doc.html._modules.plugins',
+    'pyformex.doc.html._static',
+    'pyformex.doc.html._static.scripts',
+    'pyformex.doc.html.ref',
+    'pyformex.examples',
+    'pyformex.extra',
+    'pyformex.extra.calpy',
+    'pyformex.extra.dxfparser',
+    'pyformex.extra.gts',
+    'pyformex.extra.instant',
+    'pyformex.extra.postabq',
+    'pyformex.extra.pygl2ps',
+    'pyformex.fe',
+    'pyformex.fonts',
+    'pyformex.freetype',
+    'pyformex.freetype.ft_enums',
+    'pyformex.glsl',
+    'pyformex.gui',
+    'pyformex.gui.menus',
+    'pyformex.icons',
+    'pyformex.icons.64x64',
+    'pyformex.lib',
+    'pyformex.lib.calpy',
+    'pyformex.opengl',
+    'pyformex.plugins',
+    'pyformex.scripts',
+    'pyformex.scripts.userguide',
+]
+
+
 def run_setup(options):
 
     # The acceleration libraries
@@ -124,7 +170,7 @@ def run_setup(options):
         url='http://pyformex.org',
         download_url='http://download.savannah.gnu.org/releases/pyformex/pyformex-%s.tar.gz' % RELEASE,
         license='GNU General Public License v3 or later (GPLv3+)',
-        packages=[l.strip('\n') for l in open('PKGLIST', 'r').readlines()],
+        packages=PKGS,
         include_package_data=True,
         classifiers=[
             'Development Status :: 5 - Production/Stable',

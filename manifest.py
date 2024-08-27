@@ -49,7 +49,6 @@ UNTRACKED_FILES = paths([
     PYFVER+'.desktop',
     PYFVER+'.png',
     'pyformex/doc/pyformex.1',
-    'PKGLIST',
 ])
 
 # Distribution meta files
@@ -191,6 +190,28 @@ PKGS = sorted(set([f.parent for f in DIST_FILES]))  # paths
 PKGS = [p.replace('/', '.') for p in PKGS[1:]]  # pkg format,
 
 
+
+def fix_setup():
+    # install the PKGS in setup.py
+    setup = Path('setup.py')
+    lines = []
+    copy = True
+    for line in setup.read_lines():
+        if copy:
+            lines.append(line)
+            if line.startswith('PKGS ='):
+                copy = False
+                for pkg in PKGS:
+                    lines.append(f"    '{pkg}',")
+        else:
+            if line.startswith(']'):
+                lines.append(line)
+                copy = True
+    setup.write_lines(lines)
+    print("Update setup.py")
+
+
+
 def create_manifest():
     # write the manifest file
     with open('MANIFEST.in', 'w') as fil:
@@ -210,6 +231,7 @@ def create_manifest():
             print(f'{pkglist=} has changed, saving')
         else:
             print(f'Create new {pkglist=}')
+    fix_setup()
 
 
 
