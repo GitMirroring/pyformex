@@ -155,7 +155,7 @@ exitrequested = False
 scriptInit = None  # can be set to execute something before each script
 
 
-def playScript(scr, name=None, filename=None, argv=[], encoding=None):
+def playScript(scr, name=None, filename=None, argv=None, encoding=None):
     """Run a pyFormex script specified as text.
 
     Parameters
@@ -173,9 +173,9 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
     filename: :term:`path_like`, optional
         If specified, this filename is set into the global variable __file__
         in the script executing environment.
-    argv: list, optional
-        This value is set in the global variable _argv_.
-        It is mostly used to pass an argument list to the script in --nogui
+    argv: list of str, optional
+        If provided, the global variable pf._argv_ is set to this list.
+        It is mostly used to pass an argument list to a script in --nogui
         mode.
     encoding: str, optional
         If specified, this is an encoding scheme for the script text provided
@@ -196,10 +196,11 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
 
     # Get the globals
     g = Globals()
+    if argv is not None:
+        pf._argv_ = argv
     g.update({
         '__name__': '__draw__' if pf.GUI else '__script__',
         '__file__': filename,
-        '_argv_': argv,
     })
     if pf.GUI:
         pf.GUI.startRun()

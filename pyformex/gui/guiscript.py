@@ -31,11 +31,15 @@ rendering capabilities of pyFormex. The full contents of this module
 is available to scripts running in the pyFormex GUI without the need
 to import it.
 """
-from contextlib import contextmanager
+# NOTE: All public variables in this module are imported into the
+#       pyFormex core language (if the GUI is loaded).
+#       Use private variables to avoid importing them.
 
-import numpy as np
+from contextlib import contextmanager as _contextmanager
 
-import pyformex as pf
+import numpy as _np
+
+import pyformex as _pf
 from pyformex.gui import dialogs
 from pyformex.gui import widgets
 from pyformex.gui import QtCore
@@ -47,9 +51,9 @@ from pyformex.opengl import actors
 from pyformex.opengl import decors
 from pyformex.opengl import camera
 
-utils = pf.utils
-at = pf.arraytools
-Attributes = pf.attributes.Attributes
+utils = _pf.utils
+at = _pf.arraytools
+Attributes = _pf.attributes.Attributes
 _I = widgets._I
 Dialog = widgets.Dialog
 
@@ -57,7 +61,7 @@ Dialog = widgets.Dialog
 #################### Interacting with the user ###############################
 
 
-@contextmanager
+@_contextmanager
 def busyCursor():
     """Context manager that changes the mouse cursor to a busy shape.
 
@@ -71,12 +75,12 @@ def busyCursor():
         more_fast_code
 
     """
-    pf.app.setOverrideCursor(QtCore.Qt.WaitCursor)
+    _pf.app.setOverrideCursor(QtCore.Qt.WaitCursor)
     try:
-        yield pf.app.overrideCursor()
+        yield _pf.app.overrideCursor()
     finally:
-        pf.app.restoreOverrideCursor()
-        pf.app.processEvents()
+        _pf.app.restoreOverrideCursor()
+        _pf.app.processEvents()
 
 
 def exitGui(res=0):
@@ -84,8 +88,8 @@ def exitGui(res=0):
 
     """
     print(f"Terminating the GUI with a value {res}")
-    pf.app.closeAllWindows()
-    pf.app.exit(res)
+    _pf.app.closeAllWindows()
+    _pf.app.exit(res)
 
 
 def closeGui():
@@ -94,9 +98,9 @@ def closeGui():
     Calling this function from a script closes the GUI and terminates
     pyFormex.
     """
-    if pf.debugon(pf.DEBUG.GUI):
+    if _pf.debugon(_pf.DEBUG.GUI):
         print("Closing the GUI: currently, this will also terminate pyformex.")
-    pf.GUI.close()
+    _pf.GUI.close()
 
 
 def closeDialog(name):
@@ -107,7 +111,7 @@ def closeDialog(name):
 
     This only works for dialogs owned by the pyFormex GUI.
     """
-    pf.GUI.closeDialog(name)
+    _pf.GUI.closeDialog(name)
 
 
 def showMessage(text, actions=['OK'], level='info', align='00',
@@ -122,8 +126,8 @@ def showMessage(text, actions=['OK'], level='info', align='00',
     """
     if nice and not text.startswith('..'):
         text = utils.forceRest(f'pyformex {level}\n' + text)
-    if pf.GUI:
-        return pf.GUI.popupMessage(text, level=level, actions=actions, **kargs)
+    if _pf.GUI:
+        return _pf.GUI.popupMessage(text, level=level, actions=actions, **kargs)
     else:
         from pyformex.gui.guimain import Gui
         return Gui.popupMessage(None, text, level=level, actions=actions, **kargs)
@@ -221,7 +225,7 @@ def showFile(filename=None, *, filter=['text', 'all'],
         return
     formats = {'rst': 'rest', 'html': 'html', 'md': 'markdown'}
     try:
-        filename = pf.Path(filename)
+        filename = _pf.Path(filename)
         format = formats.get(filename.ftype, '')
         mono = format not in ('rest', 'html', 'markdown')
         with filename.open('r') as fil:
@@ -238,7 +242,7 @@ def showURL(url):
     url: URL
         The URL to be shown in the browser. The URL is checked with
         :func:`utils.okURL`. If this returns True, it is passed
-        as parameter to the command configured in pf.cfg['browser'],
+        as parameter to the command configured in _pf.cfg['browser'],
         which is executed as an external command without
         waiting for its result. Else, nothing is done.
 
@@ -250,7 +254,7 @@ def showURL(url):
     """
     ok = utils.okURL(url)
     if ok:
-        cmd = pf.cfg['browser']
+        cmd = _pf.cfg['browser']
         utils.system([cmd, url], wait=False)
     return ok
 
@@ -306,12 +310,12 @@ def showDoc(obj=None, rst=True, modal=False):
     """
     text = None
     if obj is None:
-        if not pf.GUI.canPlay:
+        if not _pf.GUI.canPlay:
             return
-        obj = pf.prefcfg['curfile']
+        obj = _pf.prefcfg['curfile']
         if utils.is_script(obj):
             # print "obj is a script"
-            text = pf.getDocString(obj)
+            text = _pf.getDocString(obj)
             obj = None
         else:
             from pyformex import apps
@@ -324,12 +328,12 @@ def showDoc(obj=None, rst=True, modal=False):
         raise ValueError(f"No documentation found for object {obj}")
 
     text = utils.forceRest(text, underline=True)
-    if pf.GUI.doc_dialog is None:
+    if _pf.GUI.doc_dialog is None:
         if modal:
             actions = [('OK', None)]
         else:
-            actions = [('Close', pf.GUI.close_doc_dialog)]
-        pf.GUI.doc_dialog = showText(text, actions=actions, modal=modal)
+            actions = [('Close', _pf.GUI.close_doc_dialog)]
+        _pf.GUI.doc_dialog = showText(text, actions=actions, modal=modal)
     else:
         #
         # TODO: check why needed: without sometimes fails
@@ -337,11 +341,11 @@ def showDoc(obj=None, rst=True, modal=False):
         # probably when runall?
         #
         try:
-            pf.GUI.doc_dialog.updateData({'text': text})
-            # pf.GUI.doc_dialog.show()
-            pf.GUI.doc_dialog.raise_()
-            pf.GUI.doc_dialog.update()
-            pf.app.processEvents()
+            _pf.GUI.doc_dialog.updateData({'text': text})
+            # _pf.GUI.doc_dialog.show()
+            _pf.GUI.doc_dialog.raise_()
+            _pf.GUI.doc_dialog.update()
+            _pf.app.processEvents()
         except Exception:
             pass
 
@@ -455,8 +459,8 @@ def askFile(path=None, filter='all', *, mode='file', compr=False,
     w = _Dialog(path, filter, mode=mode, compr=compr,
                 caption=caption, sidebar=sidebar, **kargs)
     res = w.getResults(timeout=timeout)
-    pf.GUI.update()
-    pf.app.processEvents()
+    _pf.GUI.update()
+    _pf.app.processEvents()
     return res
 
 
@@ -522,18 +526,18 @@ def askDirname(path=None, change=True, byfile=False, **kargs):
         if not dirname.is_dir():
             dirname = dirname.parent
         if change:
-            pf.chdir(dirname)
+            _pf.chdir(dirname)
     else:
         dirname = None
-    pf.GUI.update()
-    pf.app.processEvents()
+    _pf.GUI.update()
+    _pf.app.processEvents()
     return dirname
 
 
 def askImageFile(fn=None, compr=False, extra=[]):
     """Ask the user to select an image file"""
     if not fn:
-        fn = pf.cfg['pyformexdir']
+        fn = _pf.cfg['pyformexdir']
     return askFilename(fn, filter=['img', 'all'], mode='exist', extra=extra)
 
 
@@ -566,13 +570,13 @@ def editFile(fn=None, *, filter=['txt', 'python', 'all'], exist=False):
     if not fn:
         return
     print("Edit File:", fn)
-    if pf.cfg['editor']:
-        fn = pf.Path(fn)
+    if _pf.cfg['editor']:
+        fn = _pf.Path(fn)
         if exist and not fn.exists():
             return
-        pf.process.run([pf.cfg['editor'], fn], wait=False)
+        _pf.process.run([_pf.cfg['editor'], fn], wait=False)
     else:
-        pf.warning('No known editor was found or configured')
+        _pf.warning('No known editor was found or configured')
 
 
 def openFile(filter=['text', 'all']):
@@ -593,9 +597,9 @@ def checkWorkdir():
 
     Returns True if the current workdir is writable.
     """
-    if not pf.Path.cwd().is_writable_dir():
-        pf.warning(
-            f"Your current working directory {pf.cfg['workdir']} is not "
+    if not _pf.Path.cwd().is_writable_dir():
+        _pf.warning(
+            f"Your current working directory {_pf.cfg['workdir']} is not "
             "writable. Change your working directory to an existing path "
             "where you have write permission.")
         while True:
@@ -623,17 +627,17 @@ def printc(*args, color=None, sep=' ', end='\n'):
     color: int | color_like
         The color to use when displaying the string. It can be anything that
         is accepted by QColor or an int. If an int, it is used as index in the
-        current palette: `pf.canvas.settings.colormap`.
+        current palette: `_pf.canvas.settings.colormap`.
     sep: str
         The separator between printed items in a single call.
     end: str
         The separator added at the end of each call.
     """
     if color is not None:
-        color = pf.Color(color)
-    pf.GUI.console.writecolor(sep.join(str(a) for a in args) + end, color=color)
-    pf.GUI.update()
-    pf.app.processEvents()
+        color = _pf.Color(color)
+    _pf.GUI.console.writecolor(sep.join(str(a) for a in args) + end, color=color)
+    _pf.GUI.update()
+    _pf.app.processEvents()
 
 
 def delay(s=None):
@@ -647,9 +651,9 @@ def delay(s=None):
     The function still returns the old setting. This may be practical
     to save that value to restore it later.
     """
-    saved = pf.GUI.drawwait
+    saved = _pf.GUI.drawwait
     if s is not None:
-        pf.GUI.drawwait = float(s) if not pf.GUI.runallmode else 0.1
+        _pf.GUI.drawwait = float(s) if not _pf.GUI.runallmode else 0.1
     return saved
 
 
@@ -665,9 +669,9 @@ def wait(relock=True):
 
     This function can be used to retard other functions than `draw` and `view`.
     """
-    pf.GUI.drawlock.wait()
+    _pf.GUI.drawlock.wait()
     if relock:
-        pf.GUI.drawlock.lock()
+        _pf.GUI.drawlock.lock()
 
 
 # Functions corresponding with control buttons
@@ -676,14 +680,14 @@ def play(refresh=False):
     """Start the current script or if already running, continue it.
 
     """
-    if len(pf.script.scriptlock) > 0:
+    if len(_pf.script.scriptlock) > 0:
         # An application is running
-        if pf.GUI.drawlock.locked:
-            pf.GUI.drawlock.release()
+        if _pf.GUI.drawlock.locked:
+            _pf.GUI.drawlock.release()
 
     else:
         # Start current application
-        pf.script.runAny(refresh=refresh)
+        _pf.script.runAny(refresh=refresh)
 
 
 def replay():
@@ -696,7 +700,7 @@ def replay():
     If the current application is a script, then it is equivalent with
     play().
     """
-    appname = pf.cfg['curfile']
+    appname = _pf.cfg['curfile']
     play(refresh=not utils.is_script(appname))
 
 
@@ -707,7 +711,7 @@ def fforward():
     Releasing the drawing lock indefinely means that the lock will not
     be set again and your script will execute till the end.
     """
-    pf.GUI.drawlock.free()
+    _pf.GUI.drawlock.free()
 
 
 #
@@ -729,25 +733,25 @@ def pause(timeout=None, msg=None):
       about the pause
     """
     def _continue_():
-        return not pf.GUI.drawlock.locked
+        return not _pf.GUI.drawlock.locked
 
     if msg is None and timeout is None:
         msg = "Use the Play/Step/Continue button to proceed"
 
-    if pf.debugon(pf.DEBUG.SCRIPT):
+    if _pf.debugon(_pf.DEBUG.SCRIPT):
         print(f"Pause ({timeout}): {msg}")
     if msg:
         print(msg)
 
-    pf.GUI.enableButtons(pf.GUI.actions, ['Step', 'Continue'], True)
-    pf.GUI.drawlock.release()
-    if pf.GUI.drawlock.allowed:
-        pf.GUI.drawlock.locked = True
+    _pf.GUI.enableButtons(_pf.GUI.actions, ['Step', 'Continue'], True)
+    _pf.GUI.drawlock.release()
+    if _pf.GUI.drawlock.allowed:
+        _pf.GUI.drawlock.locked = True
     if timeout is None:
         timeout = widgets.input_timeout
     R = drawlock.Repeater(_continue_, timeout, sleep=0.1)
     R.start()
-    pf.GUI.drawlock.release()
+    _pf.GUI.drawlock.release()
 
 
 def sleep(duration, granularity=0.01, func=None):
@@ -785,7 +789,7 @@ def monitor_qt(P, check=False):
         try:
             # Make sure qt app can continue
             while P.poll() is None:
-                pf.app.processEvents()
+                _pf.app.processEvents()
                 poll_timer.msleep(20)
             stdout, stderr = P.communicate()
         except subprocess.TimeoutExpired as e:
@@ -793,7 +797,7 @@ def monitor_qt(P, check=False):
                 raise e
             P.kill()
             stdout, stderr = P.communicate()
-            return pf.process.DoneProcess(
+            return _pf.process.DoneProcess(
                 P.args, -1, stdout=stdout, stderr=stderr, timedout=True)
         except Exception:
             # Unexpected error
@@ -803,7 +807,7 @@ def monitor_qt(P, check=False):
         if retcode and check:
             raise subprocess.CalledProcessError(
                 retcode, P.args, output=stdout, stderr=stderr)
-    return pf.process.DoneProcess(P.args, retcode, stdout=stdout, stderr=stderr)
+    return _pf.process.DoneProcess(P.args, retcode, stdout=stdout, stderr=stderr)
 
 
 def runLongTask(args, finished='info', **kargs):
@@ -830,67 +834,67 @@ Your background task has finished. The result of the process is::
 
 
 def printviewportsettings():
-    pf.GUI.viewports.printSettings()
+    _pf.GUI.viewports.printSettings()
 
 
 def reportCamera():
     """Print the current camera report"""
-    print(pf.canvas.camera.report())
+    print(_pf.canvas.camera.report())
 
 
 #################### camera ##################################
 
 def _get_factor(factor):
     if isinstance(factor, str):
-        factor = pf.cfg['gui/' + factor]
+        factor = _pf.cfg['gui/' + factor]
     else:
         factor = float(factor)
     return factor
 
 # Digital zoom
 def zoomIn(factor='zoomfactor'):
-    pf.canvas.camera.zoomArea(1./_get_factor(factor))
-    pf.canvas.update()
+    _pf.canvas.camera.zoomArea(1./_get_factor(factor))
+    _pf.canvas.update()
 def zoomOut(factor='zoomfactor'):
-    pf.canvas.camera.zoomArea(_get_factor(factor))
-    pf.canvas.update()
+    _pf.canvas.camera.zoomArea(_get_factor(factor))
+    _pf.canvas.update()
 
 # Digital pan/tilt
 def panRight(factor='panfactor'):
-    pf.canvas.camera.transArea(-_get_factor(factor), 0.)
-    pf.canvas.update()
+    _pf.canvas.camera.transArea(-_get_factor(factor), 0.)
+    _pf.canvas.update()
 def panLeft(factor='panfactor'):
-    pf.canvas.camera.transArea(_get_factor(factor), 0.)
-    pf.canvas.update()
+    _pf.canvas.camera.transArea(_get_factor(factor), 0.)
+    _pf.canvas.update()
 
 def panUp(factor='panfactor'):
-    pf.canvas.camera.transArea(0., -_get_factor(factor))
-    pf.canvas.update()
+    _pf.canvas.camera.transArea(0., -_get_factor(factor))
+    _pf.canvas.update()
 def panDown(factor='panfactor'):
-    pf.canvas.camera.transArea(0., _get_factor(factor))
-    pf.canvas.update()
+    _pf.canvas.camera.transArea(0., _get_factor(factor))
+    _pf.canvas.update()
 
 # Rotate around focus
 def rotRight(factor='rotfactor'):
-    pf.canvas.camera.rotate(_get_factor(factor), 0, 1, 0)
-    pf.canvas.update()
+    _pf.canvas.camera.rotate(_get_factor(factor), 0, 1, 0)
+    _pf.canvas.update()
 def rotLeft(factor='rotfactor'):
-    pf.canvas.camera.rotate(-_get_factor(factor), 0, 1, 0)
-    pf.canvas.update()
+    _pf.canvas.camera.rotate(-_get_factor(factor), 0, 1, 0)
+    _pf.canvas.update()
 
 def rotUp(factor='rotfactor'):
-    pf.canvas.camera.rotate(-_get_factor(factor), 1, 0, 0)
-    pf.canvas.update()
+    _pf.canvas.camera.rotate(-_get_factor(factor), 1, 0, 0)
+    _pf.canvas.update()
 def rotDown(factor='rotfactor'):
-    pf.canvas.camera.rotate(_get_factor(factor), 1, 0, 0)
-    pf.canvas.update()
+    _pf.canvas.camera.rotate(_get_factor(factor), 1, 0, 0)
+    _pf.canvas.update()
 
 def twistLeft(factor='rotfactor'):
-    pf.canvas.camera.rotate(_get_factor(factor), 0, 0, 1)
-    pf.canvas.update()
+    _pf.canvas.camera.rotate(_get_factor(factor), 0, 0, 1)
+    _pf.canvas.update()
 def twistRight(factor='rotfactor'):
-    pf.canvas.camera.rotate(-_get_factor(factor), 0, 0, 1)
-    pf.canvas.update()
+    _pf.canvas.camera.rotate(-_get_factor(factor), 0, 0, 1)
+    _pf.canvas.update()
 
 def barrelRoll(n=36):
     d = 360./n
@@ -901,75 +905,75 @@ def barrelRoll(n=36):
 
 # Physical camera movements
 def dollyOut(factor='zoomfactor'):
-    if not pf.canvas.camera.perspective:
+    if not _pf.canvas.camera.perspective:
         utils.warn('warn_dolly_zoom_projection')
-    pf.canvas.camera.dolly(_get_factor(factor))
-    pf.canvas.update()
+    _pf.canvas.camera.dolly(_get_factor(factor))
+    _pf.canvas.update()
 def dollyIn(factor='zoomfactor'):
-    if not pf.canvas.camera.perspective:
+    if not _pf.canvas.camera.perspective:
         utils.warn('warn_dolly_zoom_projection')
-    pf.canvas.camera.dolly(1./_get_factor(factor))
-    pf.canvas.update()
+    _pf.canvas.camera.dolly(1./_get_factor(factor))
+    _pf.canvas.update()
 
 def truck(right=0., up=0., out=0.):
     """Move the camera in the direction of its axes"""
-    pf.canvas.camera.truck(right=right, up=up, out=out)
-    pf.canvas.update()
+    _pf.canvas.camera.truck(right=right, up=up, out=out)
+    _pf.canvas.update()
 def rotcam(angle, axis=0):
-    pf.canvas.camera.rotcam(angle, axis)
-    pf.canvas.update()
+    _pf.canvas.camera.rotcam(angle, axis)
+    _pf.canvas.update()
 
 def lockCamera():
     """Fully lock the current camera."""
-    pf.canvas.camera.lock()
+    _pf.canvas.camera.lock()
 def lockView():
     """Lock the camera's viewing direction, but not zooming."""
-    pf.canvas.camera.lock(view=True, lens=False)
+    _pf.canvas.camera.lock(view=True, lens=False)
 def unlockCamera():
     """Fully unlock the camera."""
-    pf.canvas.camera.lock(view=False, lens=False)
+    _pf.canvas.camera.lock(view=False, lens=False)
 
 def saveCamera(fn=None):
     if fn is None:
-        fn = askFilename(pf.cfg['workdir'], 'pzf')
+        fn = askFilename(_pf.cfg['workdir'], 'pzf')
     if fn:
-        pf.PzfFile(fn).save(_camera=True),
+        _pf.PzfFile(fn).save(_camera=True),
         print(f"Saved Camera Settings to '{fn}'")
 
 def loadCamera(fn=None):
     if fn is None:
-        fn = askFilename(pf.cfg['workdir'], ['pzf', 'all'])
+        fn = askFilename(_pf.cfg['workdir'], ['pzf', 'all'])
     if fn:
         print(f"Loading Camera Settings from '{fn}'")
         if fn.endswith('.pzf'):
-            res = pf.PzfFile(fn).load()
+            res = _pf.PzfFile(fn).load()
             camera = res.get('_camera', None)
             if camera:
-                pf.canvas.initCamera(camera)
-                pf.canvas.update()
+                _pf.canvas.initCamera(camera)
+                _pf.canvas.update()
         else:
-            pf.canvas.camera.load(fn)
+            _pf.canvas.camera.load(fn)
 
 def zoomRectangle():
     """Zoom a rectangle selected by the user."""
-    pf.canvas.zoom_rectangle()
-    pf.canvas.update()
+    _pf.canvas.zoom_rectangle()
+    _pf.canvas.update()
 
 def zoomBbox(bb):
     """Zoom thus that the specified bbox becomes visible."""
-    pf.canvas.setCamera(bbox=bb)
-    pf.canvas.update()
+    _pf.canvas.setCamera(bbox=bb)
+    _pf.canvas.update()
 
 def zoomObj(object):
     """Zoom thus that the specified object becomes visible.
 
     object can be anything having a bbox() method or a list thereof.
     """
-    zoomBbox(pf.bbox(object))
+    zoomBbox(_pf.bbox(object))
 
 def zoomAll():
     """Zoom thus that all actors become visible."""
-    zoomBbox(pf.canvas.sceneBbox())
+    zoomBbox(_pf.canvas.sceneBbox())
 
 
 # Can this be replaced with zoomIn/Out?
@@ -978,8 +982,8 @@ def zoom(f):
 
     A factor > 1.0 zooms out, a factor < 1.0 zooms in.
     """
-    pf.canvas.zoom(f)
-    pf.canvas.update()
+    _pf.canvas.zoom(f)
+    _pf.canvas.update()
 
 
 def focus(point):
@@ -993,9 +997,9 @@ def focus(point):
         unchanged. The focus point becomes the center of the screen and
         the center of camera rotations.
     """
-    pf.canvas.camera.focus = point
-    pf.canvas.camera.setArea(0., 0., 1., 1., True, center=True)
-    pf.canvas.update()
+    _pf.canvas.camera.focus = point
+    _pf.canvas.camera.setArea(0., 0., 1., 1., True, center=True)
+    _pf.canvas.update()
 
 
 def flyAlong(path, upvector=[0., 1., 0.], sleeptime=None):
@@ -1016,7 +1020,7 @@ def flyAlong(path, upvector=[0., 1., 0.], sleeptime=None):
     Formex, the upvector is constant as specified in the arguments.
     """
     try:
-        if not isinstance(path, pf.Formex):
+        if not isinstance(path, _pf.Formex):
             path = path.toFormex()
         if not path.nplex() in (2, 3):
             raise ValueError
@@ -1027,10 +1031,10 @@ def flyAlong(path, upvector=[0., 1., 0.], sleeptime=None):
 
     nplex = path.nplex()
     if sleeptime is None:
-        sleeptime = pf.cfg['draw/flywait']
+        sleeptime = _pf.cfg['draw/flywait']
     saved = delay(sleeptime)
-    saved1 = pf.GUI.actions['Continue'].isEnabled()
-    pf.GUI.enableButtons(pf.GUI.actions, ['Continue'], True)
+    saved1 = _pf.GUI.actions['Continue'].isEnabled()
+    _pf.GUI.enableButtons(_pf.GUI.actions, ['Continue'], True)
 
     for elem in path:
         eye, center = elem[:2]
@@ -1038,23 +1042,23 @@ def flyAlong(path, upvector=[0., 1., 0.], sleeptime=None):
             upv = elem[2] - center
         else:
             upv = upvector
-        pf.canvas.camera.lookAt(center, eye, upv)
+        _pf.canvas.camera.lookAt(center, eye, upv)
         wait()
-        pf.canvas.display()
-        pf.canvas.update()
+        _pf.canvas.display()
+        _pf.canvas.update()
         if image.autoSaveOn():
             image.saveNext()
 
     delay(saved)
-    pf.GUI.enableButtons(pf.GUI.actions, ['Continue'], saved1)
-    pf.canvas.camera.focus = center
-    pf.canvas.camera.dist = at.length(center-eye)
-    pf.canvas.update()
+    _pf.GUI.enableButtons(_pf.GUI.actions, ['Continue'], saved1)
+    _pf.canvas.camera.focus = center
+    _pf.canvas.camera.dist = at.length(center-eye)
+    _pf.canvas.update()
 
 
 #################### viewports ##################################
 
-### BEWARE FOR EFFECTS OF SPLITTING pf.canvas and pf.GI.viewports.current
+### BEWARE FOR EFFECTS OF SPLITTING _pf.canvas and _pf.GI.viewports.current
 ### if these are called from interactive functions!
 
 
@@ -1067,14 +1071,14 @@ def viewport(n=None):
     if n is None, selects the current GUI viewport for drawing
     """
     if n is not None:
-        pf.canvas.update()
-        pf.GUI.viewports.setCurrent(n)
-    pf.canvas = pf.GUI.viewports.current
+        _pf.canvas.update()
+        _pf.GUI.viewports.setCurrent(n)
+    _pf.canvas = _pf.GUI.viewports.current
 
 
 def nViewports():
     """Return the number of viewports."""
-    return len(pf.GUI.viewports.all)
+    return len(_pf.GUI.viewports.all)
 
 def layout(nvps=None, ncols=None, nrows=None, pos=None,
            rstretch=None, cstretch=None, reset=False):
@@ -1082,19 +1086,19 @@ def layout(nvps=None, ncols=None, nrows=None, pos=None,
 
     See :meth:`MultiCanvas.changeLayout`.
     """
-    pf.GUI.viewports.changeLayout(nvps, ncols, nrows, pos,
+    _pf.GUI.viewports.changeLayout(nvps, ncols, nrows, pos,
                                   rstretch, cstretch, reset)
     viewport()
 
 def addViewport():
     """Add a new viewport."""
-    pf.GUI.viewports.addView()
+    _pf.GUI.viewports.addView()
     viewport()
 
 def removeViewport():
     """Remove the last viewport."""
     if nViewports() > 1:
-        pf.GUI.viewports.removeView()
+        _pf.GUI.viewports.removeView()
     viewport()
 
 def linkViewport(vp, tovp):
@@ -1102,16 +1106,16 @@ def linkViewport(vp, tovp):
 
     Both vp and tovp should be numbers of viewports.
     """
-    pf.GUI.viewports.link(vp, tovp)
+    _pf.GUI.viewports.link(vp, tovp)
     viewport()
 
 ####################
 
 def updateGUI():
     """Update the GUI."""
-    pf.GUI.update()
-    pf.canvas.update()
-    pf.app.processEvents()
+    _pf.GUI.update()
+    _pf.canvas.update()
+    _pf.app.processEvents()
 
 
 ######### Highlighting ###############
@@ -1119,17 +1123,17 @@ def updateGUI():
 def highlightActor(actor):
     """Highlight an actor in the scene."""
     actor.setHighlight()
-    pf.canvas.update()
+    _pf.canvas.update()
 
 
 def removeHighlight():
     """Remove the highlights from the current viewport"""
-    pf.canvas.removeHighlight()
-    pf.canvas.update()
+    _pf.canvas.removeHighlight()
+    _pf.canvas.update()
 
 def removeAnnotations():
     """Remove all annotations"""
-    pf.canvas.scene.removeAny(pf.canvas.scene.annotations)
+    _pf.canvas.scene.removeAny(_pf.canvas.scene.annotations)
 
 
 # This could probably be moved into the canvas picking functions
@@ -1141,12 +1145,12 @@ def pickProps(filter=None, oneshot=False, func=None, pickable=None, prompt=None)
     """
     C = toolbar.pick('element', filter, oneshot, func)
     for a in C.keys():
-        actor = pf.canvas.actors[a]
+        actor = _pf.canvas.actors[a]
         object = actor.object
         elems = C[a]
         if hasattr(object, 'prop') and object.prop is not None:
             # Replace elem ids with unique props
-            C[a] = np.unique(object.prop[elems])
+            C[a] = _np.unique(object.prop[elems])
         else:
             # Actor with no props: delete it
             del C.d[a]
@@ -1165,11 +1169,11 @@ def pickFocus():
     if K:
         X = []
         for k in K:
-            a = pf.canvas.actors[k]
+            a = _pf.canvas.actors[k]
             o = a.object
             x = o.points()[K[k]]
             X.append(x.center())
-        X = pf.Coords(X).center()
+        X = _pf.Coords(X).center()
         focus(X)
 
 
@@ -1190,25 +1194,25 @@ def pickFocus():
 #         """Set the drawing edit mode."""
 #         s = item.value()
 #         if s in edit_modes:
-#             pf.canvas.edit_drawing(s)
-#         if pf.canvas.drawing_mode is not None:
-#             pf.warning("You need to finish the previous drawing operation first!")
+#             _pf.canvas.edit_drawing(s)
+#         if _pf.canvas.drawing_mode is not None:
+#             _pf.warning("You need to finish the previous drawing operation first!")
 
-#     if pf.canvas.drawing_mode is not None:
-#         pf.warning("You need to finish the previous drawing operation first!")
+#     if _pf.canvas.drawing_mode is not None:
+#         _pf.warning("You need to finish the previous drawing operation first!")
 #         return
 #     if func is None:
 #         func = showLineDrawing
 #     drawing_buttons = widgets.ButtonBox('Drawing:', [
-#         ('Cancel', pf.canvas.cancel_drawing),
-#         ('OK', pf.canvas.accept_drawing)])
-#     pf.GUI.statusbar.addWidget(drawing_buttons)
+#         ('Cancel', _pf.canvas.cancel_drawing),
+#         ('OK', _pf.canvas.accept_drawing)])
+#     _pf.GUI.statusbar.addWidget(drawing_buttons)
 #     edit_combo = widgets.InputCombo(
 #         'Edit:', None, choices=edit_modes, func=_set_edit_mode)
-#     pf.GUI.statusbar.addWidget(edit_combo)
-#     lines = pf.canvas.drawLinesInter(mode, single, func)
-#     pf.GUI.statusbar.removeWidget(drawing_buttons)
-#     pf.GUI.statusbar.removeWidget(edit_combo)
+#     _pf.GUI.statusbar.addWidget(edit_combo)
+#     lines = _pf.canvas.drawLinesInter(mode, single, func)
+#     _pf.GUI.statusbar.removeWidget(drawing_buttons)
+#     _pf.GUI.statusbar.removeWidget(edit_combo)
 #     return lines
 
 
@@ -1251,18 +1255,18 @@ def exportWebGL(fn, createdby=50, **kargs):
         The absolute pathname of the generated .html file.
     """
     from pyformex.plugins.webgl import WebGL
-    fn = pf.Path(fn)
+    fn = _pf.Path(fn)
     print("Exporting current scene to", fn)
-    curdir = pf.Path.cwd()
+    curdir = _pf.Path.cwd()
     with busyCursor():
-        pf.chdir(fn.parent, create=True)
+        _pf.chdir(fn.parent, create=True)
         try:
             name = fn.stem
             W = WebGL(name=name, **kargs)
             W.addScene(name)
             fn = W.export(createdby=createdby)
         finally:
-            pf.chdir(curdir)
+            _pf.chdir(curdir)
     return fn
 
 
@@ -1283,7 +1287,7 @@ def multiWebGL(name=None, fn=None, title=None, description=None, keywords=None,
     from pyformex.plugins.webgl import WebGL
     ret = None
     if fn is not None:
-        fn = pf.Path(fn)
+        fn = _pf.Path(fn)
         with busyCursor():
             if the_multiWebGL is not None:
                 the_multiWebGL.export()
@@ -1292,7 +1296,7 @@ def multiWebGL(name=None, fn=None, title=None, description=None, keywords=None,
             print("OK", the_multiWebGL)
 
             if fn.is_absolute():
-                pf.chdir(fn.parent)
+                _pf.chdir(fn.parent)
             proj = fn.stem
             print("PROJECT", proj)
             the_multiWebGL = WebGL(proj, title=title, description=description,
@@ -1322,10 +1326,10 @@ def resetGUI():
     to their default operating mode.
     """
     ## resetPick()
-    pf.GUI.resetCursor()
-    pf.GUI.enableButtons(pf.GUI.actions, ['Play', 'Step'], True)
-    pf.GUI.enableButtons(pf.GUI.actions, ['Continue', 'Stop'], False)
-    pf.GUI.setViewButtons(pf.cfg['gui/frontview'])
+    _pf.GUI.resetCursor()
+    _pf.GUI.enableButtons(_pf.GUI.actions, ['Play', 'Step'], True)
+    _pf.GUI.enableButtons(_pf.GUI.actions, ['Continue', 'Stop'], False)
+    _pf.GUI.setViewButtons(_pf.cfg['gui/frontview'])
 
 
 ############################## drawing functions ########################
@@ -1355,13 +1359,13 @@ class TempPalette:
 
     def __enter__(self):
         if self.colormap is not None:
-            self.saved_colormap = pf.canvas.settings.colormap
-            pf.canvas.settings.colormap = self.colormap
+            self.saved_colormap = _pf.canvas.settings.colormap
+            _pf.canvas.settings.colormap = self.colormap
         return self
 
     def __exit__(self, *exc):
         if self.saved_colormap is not None:
-            pf.canvas.settings.colormap = self.saved_colormap
+            _pf.canvas.settings.colormap = self.saved_colormap
         return False  # we did not handle exceptions
 
 
@@ -1382,7 +1386,7 @@ def flatten(objects, recurse=True):
     r = []
     for i in objects:
         if isinstance(i, str):
-            i = pf.PF[i]
+            i = _pf.PF[i]
         if isinstance(i, list):
             if recurse:
                 r.extend(flatten(i, True))
@@ -1695,7 +1699,7 @@ def draw(F, **kargs):    # noqa: C901
     # Get default drawing options and overwrite with specified values
     draw_options = ['view', 'bbox', 'clear_', 'shrink', 'shrink_factor',
                     'wait', 'silent', 'single', ]
-    opts = Attributes(pf.canvas.drawoptions)
+    opts = Attributes(_pf.canvas.drawoptions)
     opts.update(utils.selectDict(kargs, draw_options, remove=True))
 
     # First try as a single drawable object
@@ -1732,18 +1736,18 @@ def draw(F, **kargs):    # noqa: C901
         FL = [_shrink(Fi, opts.shrink_factor) for Fi in FL]
 
     ## # Execute the drawlock wait before doing first canvas change
-    pf.GUI.drawlock.wait()
+    _pf.GUI.drawlock.wait()
 
     if opts.clear_:
         clear_canvas()
 
     if opts.view not in [None, 'last', 'cur']:
-        if pf.debugon(pf.DEBUG.DRAW):
+        if _pf.debugon(_pf.DEBUG.DRAW):
             print("SETTING VIEW to", opts.view)
         setView(opts.view)
 
     with busyCursor():
-        pf.app.processEvents()
+        _pf.app.processEvents()
 
         actors = []
 
@@ -1761,19 +1765,19 @@ def draw(F, **kargs):    # noqa: C901
 
             if actor is not None and not single:
                 # Immediately show the new actor
-                pf.canvas.addActor(actor)
+                _pf.canvas.addActor(actor)
 
         if single:
             # Return a single actor
             actors = actors[0] if len(actors) > 0 else None
             if actors is not None:
                 # Draw all actors in a single shot
-                pf.canvas.addActor(actors)
+                _pf.canvas.addActor(actors)
 
         view = opts.view
         bbox = opts.bbox
-        if pf.debugon(pf.DEBUG.DRAW):
-            print(pf.canvas.drawoptions)
+        if _pf.debugon(_pf.DEBUG.DRAW):
+            print(_pf.canvas.drawoptions)
             print(opts)
             print(view)
             print(bbox)
@@ -1782,30 +1786,30 @@ def draw(F, **kargs):    # noqa: C901
         # use the view and bbox args
         if view not in [None, 'cur'] or bbox not in [None, 'last']:
             if view == 'last':
-                view = pf.canvas.drawoptions['view']
+                view = _pf.canvas.drawoptions['view']
             # bbox can be an ndarray, for which '==' would fail
             if isinstance(bbox, str):
                 if bbox == 'auto':
-                    bbox = pf.canvas.scene.bbox
+                    bbox = _pf.canvas.scene.bbox
                 elif bbox == 'last':
                     bbox = None
-            pf.canvas.setCamera(bbox, view)
+            _pf.canvas.setCamera(bbox, view)
         if _camera is not None:
-            pf.canvas.initCamera(_camera)
+            _pf.canvas.initCamera(_camera)
 
         # Update the rendering
-        pf.canvas.update()
-        pf.app.processEvents()
+        _pf.canvas.update()
+        _pf.app.processEvents()
 
         # Save the rendering if autosave on
-        if pf.debugon(pf.DEBUG.DRAW):
+        if _pf.debugon(_pf.DEBUG.DRAW):
             print("AUTOSAVE", image.autoSaveOn())
         if image.autoSaveOn():
             image.saveNext()
 
         # Make sure next drawing operation is retarded
         if opts.wait:
-            pf.GUI.drawlock.lock()
+            _pf.GUI.drawlock.lock()
 
     # Undraw some Actors if provided
     if undraw_:
@@ -1819,11 +1823,11 @@ def _setFocus(object, bbox, view):
     """Set focus after a draw operation"""
     if view is not None or bbox not in [None, 'last']:
         if view == 'last':
-            view = pf.canvas.drawoptions['view']
+            view = _pf.canvas.drawoptions['view']
         if bbox == 'auto':
-            bbox = pf.bbox(object)
-        pf.canvas.setCamera(bbox, view)
-    pf.canvas.update()
+            bbox = _pf.bbox(object)
+        _pf.canvas.setCamera(bbox, view)
+    _pf.canvas.update()
 
 
 def setDrawOptions(kargs0={}, **kargs):
@@ -1837,41 +1841,41 @@ def setDrawOptions(kargs0={}, **kargs):
     d = {}
     d.update(kargs0)
     d.update(kargs)
-    pf.canvas.setOptions(d)
+    _pf.canvas.setOptions(d)
 
 
 def showDrawOptions():
-    print("Current Drawing Options:", pf.canvas.drawoptions)
-    print("Current Viewport Settings:", pf.canvas.settings)
+    print("Current Drawing Options:", _pf.canvas.drawoptions)
+    print("Current Viewport Settings:", _pf.canvas.settings)
 
 
 def reset():
     """reset the canvas"""
-    frontview(pf.cfg['gui/frontview'])
-    pf.canvas.resetDefaults()
-    pf.canvas.resetOptions()
-    pf.GUI.drawwait = pf.cfg['draw/wait']
+    frontview(_pf.cfg['gui/frontview'])
+    _pf.canvas.resetDefaults()
+    _pf.canvas.resetOptions()
+    _pf.GUI.drawwait = _pf.cfg['draw/wait']
     try:
-        if len(pf.GUI.viewports.all) == 1:
+        if len(_pf.GUI.viewports.all) == 1:
             size = (-1, -1)
             canvasSize(*size)
     except Exception:
         print("Warning: Resetting canvas before initialization?")
     clear(sticky=True)
-    pf.canvas.camera.unlock()
+    _pf.canvas.camera.unlock()
     view('front')
 
 
 def resetAll():
     layout(1)
     reset()
-    renderMode(pf.cfg['draw/rendermode'])
+    renderMode(_pf.cfg['draw/rendermode'])
 
 
 def frontview(front):
     """Set the frontview configuration"""
     if front in ['xy', 'xz']:
-        pf.GUI.setViewButtons(front)
+        _pf.GUI.setViewButtons(front)
     else:
         raise ValueError("front should be one of 'xy' or 'xz'")
 
@@ -1897,7 +1901,7 @@ def setShrink(shrink=None):
     Useful values for the shrink factor are in the range 0.0 to 1.0.
     The initial value is 0.8.
     The current shrink status and factor are stored in
-    ``pf.canvas.drawoptions['shrink_factor']``.
+    ``_pf.canvas.drawoptions['shrink_factor']``.
     """
     if at.isFloat(shrink):
         d = {
@@ -1906,7 +1910,7 @@ def setShrink(shrink=None):
         }
     else:
         if shrink is None:
-            shrink = not pf.canvas.drawoptions['shrink']
+            shrink = not _pf.canvas.drawoptions['shrink']
         d = {'shrink': bool(shrink)}
     setDrawOptions(d)
 
@@ -1918,7 +1922,7 @@ def _shrink(F, factor):
     around its own center.
     """
     try:
-        if not isinstance(F, pf.Formex):
+        if not isinstance(F, _pf.Formex):
             F = F.toFormex()
         return F.shrink(factor)
     except AttributeError:
@@ -1939,7 +1943,7 @@ def drawVectors(P, v, size=None, nolight=True, **drawOptions):
         Q = P + v
     else:
         Q = P + size*at.normalize(v)
-    return draw(pf.formex.connect([P, Q]), nolight=nolight, **drawOptions)
+    return draw(_pf.formex.connect([P, Q]), nolight=nolight, **drawOptions)
 
 
 def drawPlane(P, N, size=(1.0, 1.0), **drawOptions):
@@ -2018,7 +2022,7 @@ def drawMarks(X, M, *, colors=None, prefix='', ontop=True, fuse=False,
         # TODO: if multiple colors are used, we should also pick the
         # corrrect colors.
         X, ind = X.fuse()
-        ind = pf.Varray(ind.reshape(-1, 1)).inverse()
+        ind = _pf.Varray(ind.reshape(-1, 1)).inverse()
         M = [','.join([str(M[i]) for i in row]) for row in ind]
     # print(colors, kargs)
     A = actors.TextArray(val=M, pos=X, colors=colors, prefix=prefix, **kargs)
@@ -2057,7 +2061,7 @@ def drawNumbers(G, numbers=None, *, offset=0, trl=None, ontop=True, **kargs):
         for doing the real work.
     """
     if ontop is None:
-        ontop = pf.cfg['draw/numbersontop']
+        ontop = _pf.cfg['draw/numbersontop']
     try:
         X = G.centroids()
     except Exception:
@@ -2066,7 +2070,7 @@ def drawNumbers(G, numbers=None, *, offset=0, trl=None, ontop=True, **kargs):
         X = X.trl(trl)
     X = X.reshape(-1, 3)
     if numbers is None:
-        numbers = np.arange(X.shape[0])
+        numbers = _np.arange(X.shape[0])
     if offset:
         numbers = numbers + offset
     # TODO: do not make fuse the default, because it mixes up the order
@@ -2085,7 +2089,7 @@ def drawPropNumbers(F, **kargs):
     If the object F thus not have property numbers, -1 values are drawn.
     """
     if F.prop is None:
-        nrs = -np.ones(F.nelems(), dtype=np.Int)
+        nrs = -_np.ones(F.nelems(), dtype=_np.Int)
     else:
         nrs = F.prop
     drawNumbers(F, nrs, **kargs)
@@ -2102,7 +2106,7 @@ def drawVertexNumbers(F, color='black', trl=None, ontop=False):
     FC = F.coords.reshape((-1, 3))
     if trl is not None:
         FC = FC.trl(trl)
-    return drawMarks(FC, np.resize(np.arange(F.coords.shape[-2]), (FC.shape[0])),
+    return drawMarks(FC, _np.resize(_np.arange(F.coords.shape[-2]), (FC.shape[0])),
                      color=color, ontop=ontop)
 
 
@@ -2125,12 +2129,12 @@ def drawBbox(F, *, actor=None, color='black', **kargs):
     """
     bb = F.bbox()
     if actor is None:
-        actor = pf.cfg['geometry_menu/bbox']
+        actor = _pf.cfg['geometry_menu/bbox']
     if actor == 'bbox':
         A = actors.BboxActor(F.bbox(), color=color, **kargs)
         drawActor(A)
     else:
-        nx = np.array([4, 4, 4])
+        nx = _np.array([4, 4, 4])
         A = actors.Grid(nx=nx, ox=bb[0], dx=(bb[1]-bb[0])/nx, planes='f')
         # Beware! Grid is a Geometry, not an Actor
         A = draw(A)
@@ -2144,7 +2148,7 @@ def drawBboxGrid(F):
     Returns the drawn Annotation.
     """
     bb = F.bbox()
-    nx = np.array([4, 4, 4])
+    nx = _np.array([4, 4, 4])
     G = actors.Grid(nx=nx, ox=bb[0], dx=(bb[1]-bb[0])/nx, planes='f')
     annotate(G)
     return G
@@ -2203,7 +2207,7 @@ def drawAxes(cs=None, **kargs):
     List
         The list of Actors drawn.
     """
-    return draw(pf.candy.Axes(cs, **kargs))
+    return draw(_pf.candy.Axes(cs, **kargs))
 
 
 def drawPrincipal(F, weight=None, **kargs):
@@ -2256,9 +2260,9 @@ def drawImage(image, size=(0, 0), pos=(-1, -1), color='white', ontop=False):
     from pyformex.plugins.imagearray import image2array
     from pyformex.opengl.decors import Rectangle
     # Create the colors
-    if isinstance(image, np.ndarray):
+    if isinstance(image, _np.ndarray):
         # undocumented feature: allow direct draw of an array
-        if image.dtype != np.uint8 or image.ndim != 3 or image.shape[-1] != 4:
+        if image.dtype != _np.uint8 or image.ndim != 3 or image.shape[-1] != 4:
             raise ValueError(
                 "Expected an uint8 array with shape (height, width, 4")
     else:
@@ -2267,9 +2271,9 @@ def drawImage(image, size=(0, 0), pos=(-1, -1), color='white', ontop=False):
     # color = color.reshape(-1,3)
     x, y = pos
     if x < 0:
-        x = (pf.canvas.width() - w) // 2
+        x = (_pf.canvas.width() - w) // 2
     if y < 0:
-        y = (pf.canvas.height() - h) // 2
+        y = (_pf.canvas.height() - h) // 2
     R = Rectangle(x, y, x+w, y+h, color=color, texture=image, ontop=ontop)
     decorate(R)
     return R
@@ -2309,7 +2313,7 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
 
     with busyCursor():
         # Create the colors
-        if isinstance(image, np.ndarray):
+        if isinstance(image, _np.ndarray):
             # undocumented feature: allow direct draw of 2d array
             color = image
             if color.dtype.kind == 'i':
@@ -2321,12 +2325,12 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
 
         # Create a 2D grid of nx*ny elements
         # !! THIS CAN PROBABLY BE DONE FASTER
-        if isinstance(pixel, pf.Formex) and pixel.nelems() == 1:
+        if isinstance(pixel, _pf.Formex) and pixel.nelems() == 1:
             F = pixel
         elif pixel == 'quad':
-            F = pf.Formex('4:0123')
+            F = _pf.Formex('4:0123')
         else:
-            F = pf.Formex('1:0')
+            F = _pf.Formex('1:0')
         F = F.replicm((nx, ny)).centered()
         F.attrib(color=color.reshape(-1, 3), colormap=colortable, nolight=True,
                  imageshape=(nx, ny))
@@ -2385,7 +2389,7 @@ def drawField(fld, comp=0, scale='RAINBOW', symmetric_scale=False,
     from pyformex.opengl.decors import ColorLegend
 
     # Get the data
-    data = np.nan_to_num(fld.comp(comp))
+    data = _np.nan_to_num(fld.comp(comp))
 
     # create a colorscale and draw the colorlegend
     vmid = None
@@ -2404,7 +2408,7 @@ def drawField(fld, comp=0, scale='RAINBOW', symmetric_scale=False,
     scalev = [vmin, vmid, vmax]
     if max(scalev) > 0.0:
         logv = [abs(a) for a in scalev if a != 0.0]
-        logs = np.log10(logv)
+        logs = _np.log10(logv)
         logma = int(logs.max())
     else:
         # All data = 0.0
@@ -2416,13 +2420,13 @@ def drawField(fld, comp=0, scale='RAINBOW', symmetric_scale=False,
         multiplier = 0
 
     CS = ColorScale(scale, vmin, vmax, vmid, 1., 1.)
-    cval = np.array([CS.color(v) for v in data.flat])
+    cval = _np.array([CS.color(v) for v in data.flat])
     cval = cval.reshape(data.shape+(3,))
     if legend:
         if clageom:
             CLAx, CLAy, CLAw, CLAh = clageom
         else:
-            CLAh = min(200, pf.canvas.height()-30)
+            CLAh = min(200, _pf.canvas.height()-30)
             CLAx = CLAy = CLAw = CLAh // 10
         CLA = ColorLegend(CS, 256, CLAx, CLAy, CLAw, CLAh, scale=multiplier)
         drawActor(CLA)
@@ -2436,14 +2440,14 @@ def drawField(fld, comp=0, scale='RAINBOW', symmetric_scale=False,
 
 def drawActor(A):
     """Draw an actor and update the screen."""
-    pf.canvas.addActor(A)
-    pf.canvas.update()
+    _pf.canvas.addActor(A)
+    _pf.canvas.update()
 
 
 def drawAny(A):
     """Draw an Actor/Annotation/Decoration and update the screen."""
-    pf.canvas.addAny(A)
-    pf.canvas.update()
+    _pf.canvas.addAny(A)
+    _pf.canvas.update()
 
 
 def undraw(items):
@@ -2453,9 +2457,9 @@ def undraw(items):
     the item that was drawn from the canvas.
     A single item or a list of items may be specified.
     """
-    pf.canvas.removeAny(items)
-    pf.canvas.update()
-#    pf.app.processEvents()
+    _pf.canvas.removeAny(items)
+    _pf.canvas.update()
+#    _pf.app.processEvents()
 
 
 #############################################################
@@ -2464,12 +2468,12 @@ def undraw(items):
 
 # TODO: merge with view??
 def viewAngles(long=0., lat=0., twist=0.):
-    pf.GUI.drawlock.wait()
+    _pf.GUI.drawlock.wait()
     orient = views.getOrientation()
-    pf.canvas.setCamera(None, angles=(long, lat, twist), orient=orient)
-    pf.canvas.update()
+    _pf.canvas.setCamera(None, angles=(long, lat, twist), orient=orient)
+    _pf.canvas.update()
     if wait:
-        pf.GUI.drawlock.lock()
+        _pf.GUI.drawlock.lock()
 
 
 def view(v, wait=True):
@@ -2483,17 +2487,17 @@ def view(v, wait=True):
     Just like :func:`draw`, this function obeys the drawing lock mechanism,
     and by default it will restart the lock to retard the next draing operation.
     """
-    pf.GUI.drawlock.wait()
+    _pf.GUI.drawlock.wait()
     if v != 'last':
         angles, orient = views.getAngles(v)
         if not angles:
-            pf.warning(f"A view named '{v}' has not been created yet")
+            _pf.warning(f"A view named '{v}' has not been created yet")
             return
-        pf.canvas.setCamera(None, angles, orient)
+        _pf.canvas.setCamera(None, angles, orient)
     setView(v)
-    pf.canvas.update()
+    _pf.canvas.update()
     if wait:
-        pf.GUI.drawlock.lock()
+        _pf.GUI.drawlock.lock()
 
 
 # TODO: angles as subsequent rotations x, y, z? If so, use other name: newView
@@ -2506,7 +2510,7 @@ def createView(name, angles, addtogui=False):
     """
     views.setAngles(name, angles)
     if addtogui:
-        pf.GUI.createView(name, angles)
+        _pf.GUI.createView(name, angles)
 
 
 def setView(name, angles=None):
@@ -2523,7 +2527,7 @@ def setView(name, angles=None):
 
 
 def saveView(name, addtogui=False):
-    pf.GUI.saveView(name)
+    _pf.GUI.saveView(name)
 
 
 def frontView():
@@ -2580,20 +2584,20 @@ def setTriade(on=None, pos='lb', siz=50, triade=None):
 
     """
     if on is None:
-        on = not pf.canvas.hasTriade()
+        on = not _pf.canvas.hasTriade()
     if on:
-        if triade is None and pf.canvas.triade is None:
+        if triade is None and _pf.canvas.triade is None:
             triade = 'axes'
         if triade == 'axes':
             from pyformex import candy
             triade = candy.Axes(reverse=False)
         elif triade == 'man':
-            triade = pf.Formex.read(pf.cfg['datadir'] / 'man.pgf')
-        pf.canvas.setTriade(pos, siz, triade)
+            triade = _pf.Formex.read(_pf.cfg['datadir'] / 'man.pgf')
+        _pf.canvas.setTriade(pos, siz, triade)
     else:
-        pf.canvas.removeTriade()
-    pf.canvas.update()
-    pf.app.processEvents()
+        _pf.canvas.removeTriade()
+    _pf.canvas.update()
+    _pf.app.processEvents()
 
 
 def setGrid(on=None, d=None, s=None, **kargs):
@@ -2630,21 +2634,21 @@ def setGrid(on=None, d=None, s=None, **kargs):
     """
     if on is None:
         # toggle
-        on = not pf.canvas.hasGrid()
+        on = not _pf.canvas.hasGrid()
     if on:
         # show grid
-        w, h = pf.canvas.width(), pf.canvas.height()
+        w, h = _pf.canvas.width(), _pf.canvas.height()
         # anchor point is at the center
         x, y = w//2, h//2
         if s is None:
             # Use full desktop size, and anchor at the lower left
-            g = pf.app.desktop().screenGeometry()
+            g = _pf.app.desktop().screenGeometry()
             w, h = g.width(), g.height()
             x, y = w//2, h//2
             s = (w, h)
         if d is None:
             # reuse or default
-            if pf.canvas.grid is None:
+            if _pf.canvas.grid is None:
                 # create default
                 d = 100
             else:
@@ -2660,36 +2664,36 @@ def setGrid(on=None, d=None, s=None, **kargs):
                 sx, sy = s, s
             else:
                 sx, sy = s
-            nx, ny = int(np.ceil(float(sx)/dx/2)), int(np.ceil(float(sy)/dy/2))
+            nx, ny = int(_np.ceil(float(sx)/dx/2)), int(_np.ceil(float(sy)/dy/2))
             x0, y0 = x-nx*dx, y-ny*dy
             x1, y1 = x+nx*dx, y+ny*dy
             print(x0, y0, x1, y1)
             grid = decors.Grid2D(x0, y0, x1, y1, 2*nx, 2*ny, rendertype=2, **kargs)
-        pf.canvas.setGrid(grid)
+        _pf.canvas.setGrid(grid)
     else:
         # hide grid
-        pf.canvas.removeGrid()
-    pf.canvas.update()
-    pf.app.processEvents()
+        _pf.canvas.removeGrid()
+    _pf.canvas.update()
+    _pf.app.processEvents()
 
 
 def annotate(annot):
     """Draw an annotation."""
-    pf.canvas.addAnnotation(annot)
-    pf.canvas.update()
+    _pf.canvas.addAnnotation(annot)
+    _pf.canvas.update()
 
 def unannotate(annot):
-    pf.canvas.removeAnnotation(annot)
-    pf.canvas.update()
+    _pf.canvas.removeAnnotation(annot)
+    _pf.canvas.update()
 
 def decorate(decor):
     """Draw a decoration."""
-    pf.canvas.addDecoration(decor)
-    pf.canvas.update()
+    _pf.canvas.addDecoration(decor)
+    _pf.canvas.update()
 
 def undecorate(decor):
-    pf.canvas.removeDecoration(decor)
-    pf.canvas.update()
+    _pf.canvas.removeDecoration(decor)
+    _pf.canvas.update()
 
 def bgcolor(color=None, image=None):
     """Change the background color and image.
@@ -2704,37 +2708,37 @@ def bgcolor(color=None, image=None):
       overlayed on the background colors. Specify a solid white background
       color to sea the image unaltered.
     """
-    pf.canvas.setBackground(color=color, image=image)
-    pf.canvas.display()
-    pf.canvas.update()
+    _pf.canvas.setBackground(color=color, image=image)
+    _pf.canvas.display()
+    _pf.canvas.update()
 
 
 def fgcolor(color):
     """Set the default foreground color."""
-    pf.canvas.setFgColor(color)
+    _pf.canvas.setFgColor(color)
 
 def hicolor(color):
     """Set the highlight color."""
-    pf.canvas.setSlColor(color)
+    _pf.canvas.setSlColor(color)
 
 
 def colormap(color=None):
     """Gets/Sets the current canvas color map"""
-    return pf.canvas.settings.colormap
+    return _pf.canvas.settings.colormap
 
 
 def colorindex(color):
     """Return the index of a color in the current colormap"""
-    cmap = pf.canvas.settings.colormap
-    color = np.array(color)
-    i = np.where((cmap == color).all(axis=1))[0]
+    cmap = _pf.canvas.settings.colormap
+    color = _np.array(color)
+    i = _np.where((cmap == color).all(axis=1))[0]
     if len(i) > 0:
         return i[0]
     else:
         i = len(cmap)
         print(f"Add color {i} = {color} to viewport colormap")
         color = color.reshape(1, 3)
-        pf.canvas.settings.colormap = np.concatenate([cmap, color], axis=0)
+        _pf.canvas.settings.colormap = _np.concatenate([cmap, color], axis=0)
     return i
 
 
@@ -2745,17 +2749,17 @@ def renderMode(mode):
     ----------
     mode: str
         The predefined render mode to be set. The available modes can
-        be obtained with ``pf.canvas.renderModes()``.
+        be obtained with ``_pf.canvas.renderModes()``.
     """
     # TODO: check ERROR The following redraws twice !!!
-    pf.canvas.setRenderMode(mode)
-    pf.canvas.update()
-    toolbar.updateViewportButtons(pf.canvas)
+    _pf.canvas.setRenderMode(mode)
+    _pf.canvas.update()
+    toolbar.updateViewportButtons(_pf.canvas)
     toolbar.updateNormalsButton()
     toolbar.updateTransparencyButton()
     toolbar.updateLightButton()
     toolbar.updateWireButton()
-    pf.app.processEvents()
+    _pf.app.processEvents()
 
 
 def wireMode(mode):
@@ -2775,9 +2779,9 @@ def wireMode(mode):
         is zero, it becomes 1; if the old mode was None, it is left
         unchanged.
     """
-    pf.canvas.setWireMode(mode)
-    pf.canvas.update()
-    pf.app.processEvents()
+    _pf.canvas.setWireMode(mode)
+    _pf.canvas.update()
+    _pf.app.processEvents()
 
 
 # These rendermode chaning functions are retained for compatiility.
@@ -2800,29 +2804,29 @@ def flatwire():
 
 ## def opacity(alpha):
 ##     """Set the viewports transparency."""
-##     pf.canvas.alpha = float(alpha)
+##     _pf.canvas.alpha = float(alpha)
 
 def lights(state=True):
     """Set the lights on or off"""
-    pf.canvas.setToggle('lighting', state)
-    pf.canvas.update()
+    _pf.canvas.setToggle('lighting', state)
+    _pf.canvas.update()
     toolbar.updateLightButton()
-    pf.app.processEvents()
+    _pf.app.processEvents()
 
 
 def transparent(state=True):
     """Set the transparency mode on or off."""
-    pf.canvas.setToggle('alphablend', state)
-    pf.canvas.update()
+    _pf.canvas.setToggle('alphablend', state)
+    _pf.canvas.update()
     toolbar.updateTransparencyButton()
-    pf.app.processEvents()
+    _pf.app.processEvents()
 
 
 def perspective(state=True):
-    pf.canvas.setToggle('perspective', state)
-    pf.canvas.update()
+    _pf.canvas.setToggle('perspective', state)
+    _pf.canvas.update()
     toolbar.updatePerspectiveButton()
-    pf.app.processEvents()
+    _pf.app.processEvents()
 
 
 def set_material_value(typ, val):
@@ -2831,37 +2835,37 @@ def set_material_value(typ, val):
     typ is one of 'ambient','specular','emission','shininess'
     val is a value between 0.0 and 1.0
     """
-    setattr(pf.canvas, typ, val)
-    pf.canvas.setToggle('lighting', True)
-    pf.canvas.update()
-    pf.app.processEvents()
+    setattr(_pf.canvas, typ, val)
+    _pf.canvas.setToggle('lighting', True)
+    _pf.canvas.update()
+    _pf.app.processEvents()
 
 def set_light(light, **args):
     light = int(light)
-    pf.canvas.lights.set(light, **args)
-    pf.canvas.setToggle('lighting', True)
-    pf.canvas.update()
-    pf.app.processEvents()
+    _pf.canvas.lights.set(light, **args)
+    _pf.canvas.setToggle('lighting', True)
+    _pf.canvas.update()
+    _pf.app.processEvents()
 
 def set_light_value(light, key, val):
     light = int(light)
-    pf.canvas.lights.set_value(light, key, val)
-    pf.canvas.setToggle('lighting', True)
-    pf.canvas.update()
-    pf.app.processEvents()
+    _pf.canvas.lights.set_value(light, key, val)
+    _pf.canvas.setToggle('lighting', True)
+    _pf.canvas.update()
+    _pf.app.processEvents()
 
 
 def linewidth(wid):
     """Set the linewidth to be used in line drawings."""
-    pf.canvas.setLineWidth(wid)
+    _pf.canvas.setLineWidth(wid)
 
 def linestipple(factor, pattern):
     """Set the linewidth to be used in line drawings."""
-    pf.canvas.setLineStipple(factor, pattern)
+    _pf.canvas.setLineStipple(factor, pattern)
 
 def pointsize(siz):
     """Set the size to be used in point drawings."""
-    pf.canvas.setPointSize(siz)
+    _pf.canvas.setPointSize(siz)
 
 
 def canvasSize(width, height):
@@ -2874,15 +2878,15 @@ def canvasSize(width, height):
     Note that changing the canvas size when multiple viewports are
     active is not approved.
     """
-    pf.canvas.changeSize(width, height)
+    _pf.canvas.changeSize(width, height)
 
 
 # This is not intended for the user
 def clear_canvas(sticky=False):
-    pf.canvas.removeAll(sticky)
-    pf.canvas.triade = None
-    pf.canvas.grid = None
-    pf.canvas.clearCanvas()
+    _pf.canvas.removeAll(sticky)
+    _pf.canvas.triade = None
+    _pf.canvas.grid = None
+    _pf.canvas.clearCanvas()
 
 
 def clear(sticky=False):
@@ -2894,37 +2898,37 @@ def clear(sticky=False):
     This function waits for the drawing lock to be released, but will
     not reset it.
     """
-    pf.GUI.drawlock.wait()
+    _pf.GUI.drawlock.wait()
     clear_canvas(sticky)
-    pf.canvas.update()
+    _pf.canvas.update()
 
 
 def redraw():
-    pf.canvas.redrawAll()
-    pf.canvas.update()
+    _pf.canvas.redrawAll()
+    _pf.canvas.update()
 
 
 def saveCanvas(fn=None):
     if fn is None:
-        fn = askFilename(pf.cfg['workdir'], 'all')
+        fn = askFilename(_pf.cfg['workdir'], 'all')
     if fn:
-        pf.PzfFile(fn).save(_canvas=True)
+        _pf.PzfFile(fn).save(_canvas=True)
         print(f"Saved Canvas Settings to '{fn}'")
 
 
 def loadCanvas(fn=None):
     """Load Canvas settings from a file"""
     if fn is None:
-        fn = askFilename(pf.cfg['workdir'], ['pzf', 'all'])
+        fn = askFilename(_pf.cfg['workdir'], ['pzf', 'all'])
     if fn:
         print(f"Loading Canvas Settings from '{fn}'")
         if fn.endswith('.pzf'):
-            res = pf.PzfFile(fn).load()
+            res = _pf.PzfFile(fn).load()
             canvas = res.get('_canvas', None)
             if canvas:
-                pf.GUI.viewports.loadConfig(canvas)
+                _pf.GUI.viewports.loadConfig(canvas)
         else:
-            pf.GUI.viewports.load(fn)
+            _pf.GUI.viewports.load(fn)
 
 
 def select(*args):
@@ -2932,8 +2936,5 @@ def select(*args):
     from pyformex.gui.menus import Geometry
     Geometry.selection.set(args)
 
-
-# Cleanup
-del contextmanager
 
 ## End
