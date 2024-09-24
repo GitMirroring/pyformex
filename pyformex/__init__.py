@@ -106,13 +106,14 @@ preffile = None  # the file where the preferenced configuration will be saved
 from pyformex._main import main, onExit, savePreferences
 
 def publicKeys(module=None, skip='_'):
+    """List the public keys in the pyFormex core language"""
     if module is None:
         keys = globals().keys()
     else:
         keys = dir(module)
     return sorted([k for k in keys if not k.startswith(skip)])
 
-def publicVars(module=None, skip='_'):
+def _public_vars(module=None, skip='_'):
     if module is None:
         _dict = globals()
     else:
@@ -124,7 +125,7 @@ def publicVars(module=None, skip='_'):
 def _import_language(module):
     if __debug__:
         print(f"FINALIZE_STARTUP {publicKeys(module)=}")
-    globals().update(publicVars(module))
+    globals().update(_public_vars(module))
 
 def _import_core():
     global _core_imported
