@@ -2654,7 +2654,7 @@ def pointsOnBezierCurve(P, u):
 
     An array with the nu points of the Bezier curve corresponding with the
     specified parametric values.
-    ERROR: currently u is a single paramtric value!
+    ERROR: currently u is a single parametric value!
 
     See also:
     examples BezierCurve, Casteljau

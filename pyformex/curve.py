@@ -713,9 +713,15 @@ class Curve(Geometry):
         i, r = i[0], r[0]             # take first element
         j, s = self.localParam(u1)
         j, s = j[0], s[0]
-        l0 = self.lengths(t=(r, 1.), j=i)
+        if i == j == 0:
+            l0 = []
+        else:
+            l0 = self.lengths(t=(r, 1.), j=i)
         l1 = self.lengths(j=np.arange(i+1, j))
-        l2 = self.lengths(t=(0., s), j=j)
+        if i == j == self.nparts - 1:
+            l2 = []
+        else:
+            l2 = self.lengths(t=(0., s), j=j)
         return np.concatenate([l0, l1, l2]).sum()
 
 
@@ -1791,7 +1797,7 @@ class BezierSpline(Curve):
         ----------
         t: tuple of float
             The range of parameter values over which to integrate the length.
-            Default is 0.0..1.0, to obtaind the full part length.
+            Default is 0.0..1.0, to obtain the full part length.
         j: int or int :term:`array_like`
             The part number(s) for which to return lengths.
             If not provided, lengths for all parts are returned.
