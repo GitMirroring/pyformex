@@ -55,6 +55,7 @@ Special Keys:
 - DOWN: go down in history
 - CTRL-UP: go to first line in history
 - CTRl-DOWN: go to last line in history
+- CTRL-?: print the history
 - PAGEUP: search backward in history
 - PAGEDOWN: search forward in history
 - TAB: if cursor is at start or after a space: increase indent to next

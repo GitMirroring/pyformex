@@ -93,6 +93,11 @@ def clearBoard():
     pf.GUI.console.clear()
 
 
+def showHistory():
+    text = '\n'.join(pf.GUI.console.editline.history)
+    pf.showText(text, mono=True)
+
+
 def toggleConsole(onoff=None):
     if pf.GUI.console:
         if onoff is None:
@@ -121,6 +126,7 @@ menu_items = [
     ('Console', [
         ('Save Output', saveBoard),
         ('Clear Output', clearBoard),
+        ('Show History', showHistory),
         ('Toggle Console', toggleConsole),
         ('Toggle Input Area', toggleConsoleInput),
     ]),
