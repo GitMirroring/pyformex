@@ -41,23 +41,32 @@ For other systems, a warning will be printed that some things may not work.
 import sys
 import pyformex as pf
 
-known_bindings = ['pyside2', 'pyqt5', 'pyside6', 'pyqt6']
+known_bindings = {
+    'pyside2': '>= 5.15',
+    'pyqt5': '>= 5.15',
+    'pyside6': '',
+    'pyqt6': '',
+}
 if sys.version_info.minor >= 12:
-    known_bindings.remove('pyside2')  # PySide2 segfaults with Python 3.12
+    del known_bindings['pyside2']  # PySide2 segfaults with Python 3.12
 
 # bindings = pf.options.bindings
 # if not bindings:
 bindings = pf.cfg['gui/bindings'].lower()
 
 if bindings in known_bindings:
-    pf.Module.require(bindings)
+    # Force use of thiese bindings
+    pf.Module.require(bindings, known_bindings[bindings])
 else:
     # Try using any existing bindings
     bindings = ''
     for b in known_bindings:
         if pf.Module[b].detect():
             bindings = b
+            pf.Module.require(bindings, known_bindings[bindings])
             break
+
+# print(f"USING {bindings=}")
 
 # Import the proper bindings: import these modules only from here!
 if bindings == 'pyside2':

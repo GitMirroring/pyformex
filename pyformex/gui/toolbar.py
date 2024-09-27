@@ -328,12 +328,13 @@ def addButton(toolbar, tooltip, icon, func, repeat=False, toggle=False,
     - `checked`: initial state for a toggle buton.
     - `icon1`: for a toggle button, icon to display when button is not checked.
     """
-    iconset = QtGui.QIcon()
+    QICON = QtGui.QIcon
+    iconset = QICON()
     icon_on = QPixmap(pf.utils.findIcon(icon))
-    iconset.addPixmap(icon_on, QtGui.QIcon.Normal, QtGui.QIcon.On)
+    iconset.addPixmap(icon_on, QICON.Mode.Normal, QICON.State.On)
     if toggle and icon0:
         icon_off = QPixmap(pf.utils.findIcon(icon0))
-        iconset.addPixmap(icon_off, QtGui.QIcon.Normal, QtGui.QIcon.Off)
+        iconset.addPixmap(icon_off, QICON.Mode,Normal, QICON.State.Off)
     a = toolbar.addAction(iconset, tooltip, func)
     a.setEnabled(enabled)
     b = toolbar.widgetForAction(a)

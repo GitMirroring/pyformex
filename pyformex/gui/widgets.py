@@ -3991,10 +3991,11 @@ class ToggleToolButton:
     toolbar: the toolbar where the button is added
     """
     def __init__(self, toolbar, icons, func, status, checked=False, tooltip=''):
-        iconset = QtGui.QIcon()
-        for i, state in enumerate((QtGui.QIcon.Off, QtGui.QIcon.On)):
+        QICON = QtGui.QIcon
+        iconset = QICON()
+        for i, state in enumerate((QICON.State.Off, QICON.State.On)):
             icon = QPixmap(utils.findIcon(icons[i]))
-            iconset.addPixmap(icon, QtGui.QIcon.Normal, state)
+            iconset.addPixmap(icon, QICON.Mode.Normal, state)
         a = toolbar.addAction(iconset, tooltip, func)
         a.setEnabled(True)
         b = toolbar.widgetForAction(a)
@@ -4025,12 +4026,13 @@ class MultistateToolButton:
     toolbar: the toolbar where the button is added
     """
     def __init__(self, toolbar, icons, func, state=0, tooltip=''):
+        QICON = QtGui.QIcon
         nstates = len(icons)
         iconset = []
         for i in range(nstates):
-            icon = QtGui.QIcon()
+            icon = QICON()
             pm = QPixmap(utils.findIcon(icons[i]))
-            icon.addPixmap(pm, QtGui.QIcon.Normal, QtGui.QIcon.Off)
+            icon.addPixmap(pm, QICON.Mode.Normal, QICON.State.Off)
             iconset.append(icon)
         a = toolbar.addAction(iconset[0], tooltip, self.next_state)
         a.setEnabled(True)

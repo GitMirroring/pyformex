@@ -54,6 +54,8 @@ from pyformex.gui import views
 from pyformex.gui import projectmgr as pm
 from pyformex.opengl import canvas_settings
 
+QKEY = QtCore.Qt.Key
+
 #####################################
 ################# GUI ###############
 #####################################
@@ -234,7 +236,7 @@ class Gui(QtWidgets.QMainWindow):
         # Create a splitter
         self.splitter = QtWidgets.QSplitter()
         self.boxlayout.addWidget(self.splitter)
-        self.splitter.setOrientation(QtCore.Qt.Vertical)
+        self.splitter.setOrientation(QtCore.Qt.Orientation.Vertical)
 
         # The central widget is where the rendering viewports will be
         # For now, use an empty widget
@@ -242,8 +244,9 @@ class Gui(QtWidgets.QMainWindow):
             print('Creating Central Widget')
         self.central = QtWidgets.QWidget()
         self.central.autoFillBackground()
-        self.central.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding,
-                                   QtWidgets.QSizePolicy.MinimumExpanding)
+        self.central.setSizePolicy(
+            QtWidgets.QSizePolicy.Policy.MinimumExpanding,
+            QtWidgets.QSizePolicy.Policy.MinimumExpanding)
         # self.central.resize(*size)
         if pf.options.canvas:
             self.viewports = viewport.MultiCanvas(parent=self.central)
@@ -385,8 +388,8 @@ class Gui(QtWidgets.QMainWindow):
 
         # Set up hot keys: hitting the key will emit the corresponding signal
         self.hotkey = {
-            QtCore.Qt.Key_F2: self.signals.SAVE,
-            QtCore.Qt.Key_F11: self.signals.FULLSCREEN,
+            QKEY.Key_F2: self.signals.SAVE,
+            QKEY.Key_F11: self.signals.FULLSCREEN,
         }
 
         # keep a list of the Dialog children
@@ -1237,7 +1240,7 @@ class Application(QtWidgets.QApplication):
         # The idiots that think otherwise, perhaps never use files
         # as interface between programs.
         locale = QtCore.QLocale.c()
-        locale.setNumberOptions(QtCore.QLocale.RejectGroupSeparator)
+        locale.setNumberOptions(QtCore.QLocale.NumberOption.RejectGroupSeparator)
         QtCore.QLocale.setDefault(locale)
         # Initialize the QApplication
         super().__init__(args)
@@ -1346,9 +1349,9 @@ def showSplash():
         splashimage = QPixmap(splash_path)
         splash = QtWidgets.QSplashScreen(splashimage)
         splash.setFont(QtGui.QFont("Helvetica", 20))
-        splash.showMessage(pf.version(),
-                           QtCore.Qt.AlignHCenter | QtCore.Qt.AlignTop,
-                           QtCore.Qt.red)
+        splash.showMessage(pf.version(), QtCore.Qt.AlignmentFlag.AlignHCenter |
+                           QtCore.Qt.AlignmentFlag.AlignTop,
+                           QtGui.QColor('red'))
         splash.show()
     return splash
 

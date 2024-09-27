@@ -105,6 +105,7 @@ else:
         except ModuleNotFoundError:
             print("You need PySide2 or PyQt5 to run this")
 Qt = QtCore.Qt
+QKEY = QtCore.Qt.Key
 
 
 class LineEdit(QtWidgets.QLineEdit):
@@ -167,9 +168,9 @@ class LineEdit(QtWidgets.QLineEdit):
     # otherwise, we could just use keyPressEvent
     def event(self, ev):
         """Event handler: handles special keys."""
-        if ev.type() == QtCore.QEvent.KeyPress:
+        if ev.type() == QtCore.QEvent.Type.KeyPress:
             # First handle TAB
-            if ev.key() == Qt.Key_Tab:
+            if ev.key() == QKEY.Key_Tab:
                 pos = self.cursorPosition()
                 text = self.text()[:pos]
                 if text and (text[-1:] != ' ' or self.completions):
@@ -183,7 +184,7 @@ class LineEdit(QtWidgets.QLineEdit):
             self.deselect()
             # First handle history navigation keys
             # and keys that do not end it
-            if ev.key() == Qt.Key_Up:
+            if ev.key() == QKEY.Key_Up:
                 if self.historyindex == len(self.history):
                     self.pending = self.text()
                 if ev.modifiers() == Qt.NoModifier:
@@ -192,7 +193,7 @@ class LineEdit(QtWidgets.QLineEdit):
                     self.recall(0)
                 return True
 
-            elif ev.key() == Qt.Key_Down:
+            elif ev.key() == QKEY.Key_Down:
                 if ev.modifiers() == Qt.NoModifier:
                     if self.historyindex != len(self.history):
                         self.recall(self.historyindex + 1)
@@ -200,23 +201,23 @@ class LineEdit(QtWidgets.QLineEdit):
                     self.recall(len(self.history) - 1)
                 return True
 
-            elif ev.key() == Qt.Key_PageUp:
+            elif ev.key() == QKEY.Key_PageUp:
                 pos = self.cursorPosition()
                 text = self.text()[:pos]
                 self.searchup(text)
                 return True
 
-            elif ev.key() == Qt.Key_PageDown:
+            elif ev.key() == QKEY.Key_PageDown:
                 pos = self.cursorPosition()
                 text = self.text()[:pos]
                 self.searchdown(text)
                 return True
 
-            elif ev.key() == Qt.Key_Tab:
+            elif ev.key() == QKEY.Key_Tab:
                 self.tabindent(True)
                 return True
 
-            elif ev.key() == Qt.Key_Backtab:
+            elif ev.key() == QKEY.Key_Backtab:
                 self.tabindent(False)
                 return True
 
@@ -229,7 +230,7 @@ class LineEdit(QtWidgets.QLineEdit):
                     return True
 
             # Any other key turns off history navigation
-            if ev.key() == Qt.Key_Return:
+            if ev.key() == QKEY.Key_Return:
                 self.returnkey()
                 return True
 
@@ -577,7 +578,7 @@ class PyConsole(QtWidgets.QWidget):
     def movetoend(self):
         """Move the output cursor to the end."""
         cursor = self.outdisplay.textCursor()
-        cursor.movePosition(QtGui.QTextCursor.End)
+        cursor.movePosition(QtGui.QTextCursor.MoveOperation.End)
         self.outdisplay.setTextCursor(cursor)
         self.outdisplay.ensureCursorVisible()
 

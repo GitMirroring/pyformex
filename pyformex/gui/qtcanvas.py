@@ -1105,10 +1105,10 @@ class QtCanvas(OpenGLWidget, canvas.Canvas):
         """
         button = getattr(QtCore.Qt, button.capitalize()+'Button')
         event1 = QtGui.QMouseEvent(
-            QtCore.QEvent.MouseButtonPress, QtCore.QPoint(*xy),
+            QtCore.QEvent.Type.MouseButtonPress, QtCore.QPoint(*xy),
             button, button, QtCore.Qt.NoModifier)
         event2 = QtGui.QMouseEvent(
-            QtCore.QEvent.MouseButtonRelease, QtCore.QPoint(*xy),
+            QtCore.QEvent.Type.MouseButtonRelease, QtCore.QPoint(*xy),
             button, QtCore.Qt.NoButton, QtCore.Qt.NoModifier)
         return [[event1, event2]]
 
@@ -1146,19 +1146,19 @@ class QtCanvas(OpenGLWidget, canvas.Canvas):
         else:
             x0, y0, x1, y1 = rect
         event1 = QtGui.QMouseEvent(
-            QtCore.QEvent.MouseButtonPress, QtCore.QPoint(x0, y0),
+            QtCore.QEvent.Type.MouseButtonPress, QtCore.QPoint(x0, y0),
             QtCore.Qt.LeftButton, QtCore.Qt.LeftButton, QtCore.Qt.NoModifier)
         event2 = QtGui.QMouseEvent(
-            QtCore.QEvent.MouseMove, QtCore.QPoint(x1, y1),
+            QtCore.QEvent.Type.MouseMove, QtCore.QPoint(x1, y1),
             QtCore.Qt.NoButton, QtCore.Qt.LeftButton, QtCore.Qt.NoModifier)
         event3 = QtGui.QMouseEvent(
-            QtCore.QEvent.MouseButtonRelease, QtCore.QPoint(x1, y1),
+            QtCore.QEvent.Type.MouseButtonRelease, QtCore.QPoint(x1, y1),
             QtCore.Qt.LeftButton, QtCore.Qt.NoButton, QtCore.Qt.NoModifier)
         event4 = QtGui.QMouseEvent(
-            QtCore.QEvent.MouseButtonPress, QtCore.QPoint(x1, y1),
+            QtCore.QEvent.Type.MouseButtonPress, QtCore.QPoint(x1, y1),
             QtCore.Qt.RightButton, QtCore.Qt.RightButton, QtCore.Qt.NoModifier)
         event5 = QtGui.QMouseEvent(
-            QtCore.QEvent.MouseButtonRelease, QtCore.QPoint(x1, y1),
+            QtCore.QEvent.Type.MouseButtonRelease, QtCore.QPoint(x1, y1),
             QtCore.Qt.RightButton, QtCore.Qt.NoButton, QtCore.Qt.NoModifier)
         return [[event1, event2, event3], [event4, event5]]
 
