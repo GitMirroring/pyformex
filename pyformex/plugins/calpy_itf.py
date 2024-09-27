@@ -49,6 +49,7 @@ def detect(trypaths=None):
 
     calpy = pf.External.has('calpy')
     if not calpy:
+        print("NO CALPY: RETURN")
         return
 
     print("You have calpy version %s" % calpy)
@@ -93,7 +94,8 @@ def check(trypaths=None):
     try:
         import calpy    # noqa: F401
     except ImportError:
-        pass
+        print("CANNOT IMPORT CALPY")
+        print(sys.path)
 
     if utils.Module.has('calpy', check=True):
         return True
@@ -111,10 +113,16 @@ else:
     if pf.debugon(pf.DEBUG.PLUGIN):
         print("Loading plugin %s", __file__)
 
-    if check():
+    ok = bool(check())
+    if ok:
+        try:
+            from calpy.plane import Quad
+        except ImportError as e:
+            print(e)
+            ok = False
 
-        from calpy import plane
-        class QuadInterpolator(plane.Quad):
+    if ok:
+        class QuadInterpolator(Quad):
             """A class to interface with calpy's Quad class.
 
             We want to use the calpy interpolation facilities without
@@ -134,14 +142,12 @@ else:
                 tempfilename = 'dummy'
 
             def __init__(self, nelems, nplex, gprule):
-                plane.Quad.__init__(self, 'myQuad', gprule, self.Model)
+                Quad.__init__(self, 'myQuad', gprule, self.Model)
                 self.nnod = nplex
                 self.nelems = nelems
                 self.natCoords = np.array(
                     [1, 1, -1, 1, -1, -1, 1, -1, 0, 1, -1, 0, 0, -1, 1, 0, 0, 0],
                     dtype=float).reshape((9, 2))[:self.nnod, :]
-    else:
-        print("Could not import calpy")
 
 
 ### End

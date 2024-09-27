@@ -171,20 +171,20 @@ def input_message(prompt=True):
     while True:
         try:
             s = input()
-            slower = s[:5].lower()
-            if slower.startswith('to:'):
-                to.append(s[3:])
-            elif slower.startswith('cc:'):
-                cc.append(s[3:])
-            elif slower.startswith('subj:'):
-                subj = s[5:]
-            elif slower.startswith('from:'):
-                sender = s[5:]
-            else:
-                msg += s + '\n'
-
-        except EOFError:
+        except EOFError:  # user hits CTRL-D on blank line
             break
+        slower = s[:5].lower()
+        if slower.startswith('to:'):
+            to.append(s[3:])
+        elif slower.startswith('cc:'):
+            cc.append(s[3:])
+        elif slower.startswith('subj:'):
+            subj = s[5:]
+        elif slower.startswith('from:'):
+            sender = s[5:]
+        else:
+            msg += s + '\n'
+
     return to, cc, subj, msg, sender
 
 

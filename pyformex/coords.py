@@ -4945,11 +4945,10 @@ def fpattern(s, nplex=1):
         slashes = []
         while True:
             i = data.find('/')
-            if i >= 0:
-                slashes.append(i)
-                data = data[:i] + data[i+1:]
-            else:
+            if i < 0:
                 break
+            slashes.append(i)
+            data = data[:i] + data[i+1:]
         data = Coords.concatenate([origin(), pattern(data)])
         data = np.stack([data[:-1], data[1:]], axis=1)
         if slashes:

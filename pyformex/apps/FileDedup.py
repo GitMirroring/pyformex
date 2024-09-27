@@ -52,7 +52,7 @@ from collections import defaultdict
 import pyformex as pf
 from pyformex.gui.guicore import _I
 
-# TODO: remove when we make 3.9 the minimum
+# TODO: remove when we make 3.11 the minimum
 if sys.hexversion < 0x030B0000:
     def file_digest(file_path, hash_algorithm='sha256', chunk_size=65536):
         """
