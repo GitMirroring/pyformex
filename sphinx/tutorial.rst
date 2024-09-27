@@ -1,9 +1,9 @@
 ..
-  
+
 ..
   SPDX-FileCopyrightText: © 2007-2024 Benedict Verhegghe <bverheg@gmail.com>
   SPDX-License-Identifier: GPL-3.0-or-later
-  
+
   This file is part of pyFormex 3.5  (Thu Feb  8 19:11:13 CET 2024)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
@@ -11,21 +11,21 @@
   Project page: https://savannah.nongnu.org/projects/pyformex/
   Development: https://gitlab.com/bverheg/pyformex
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 .. include:: defines.inc
 .. include:: gui.inc
 .. include:: links.inc
@@ -49,20 +49,26 @@ pyFormex tutorial
 The philosophy
 ==============
 
-pyFormex is a Python implementation of Formex algebra. Using
-pyFormex, it is very easy to generate large geometrical models of 3D
-structures by a sequence of mathematical transformations.  It is
-especially suited for the automated design of spatial structures. But
-it can also be used for other tasks, like operating on 3D geometry
-obtained from other sources, or for finite element pre- and
-postprocessing, or just for creating some nice pictures.
+pyFormex started as a Python implementation of Formex algebra. It makes
+it very well suited for automatically generating large geometrical models
+of 3D structures by applying a sequence of mathematical transformations
+to some simple primitives.
+But it can be used for a slew of other things, like operating on
+imported 3D geometry geometry, pre- and postprocessing of finite
+element meshes, interfacing between other programs, or just for creating
+some nice pictures.
 
-By writing a simple script, a large and complex geometry can be created by
-copying, translating, rotating, or otherwise transforming geometrical entities.
-pyFormex will interpret the script and draw what you have created.
+pyFormex can be used in a non-GUI mode, executing a script of instructions
+to read, create, transform and write geometrical entities in batch mode.
+This can even be done on a headless computer, like a node on a cloud or
+an HPC computer. In GUI mode, pyFormex provides a wide range of tools to help
+in interactively build geometry. But it is not a purely interactive geometry
+builder. You typically create a script to construct the geometry in the way
+you want it, and possibly let the script call GUI operations to ask for user
+interaction at specific steps or to show the model that was created.
 This is clearly very different from the traditional (mostly interactive) way
 of creating a geometrical model, like is done in most CAD packages.
-There are some huge advantages in using pyFormex:
+There are some huge advantages in using the pyFormex way:
 
 * It is especially suited for the automated design of spatial frame structures.
   A dome, an arc, a hypar shell, ..., when constructed as a space frame, can be
@@ -97,13 +103,13 @@ There are some huge advantages in using pyFormex:
   to provide an interface with either extended or restricted
   functionality.
 
-* \pyformex scripts are written in the `Python`_ programming language.
-  This implies that the scripts are also Python-based. It is a very
-  easy language to learn, and if you are interested in reading more
-  about it, there are good tutorials and beginner's guides available
-  on the `Python documentation`_ website. However, if
-  you're only using Python to write pyFormex scripts, the tutorial
-  you're reading right now should be enough.
+* The pyFormex modeling language is a superset of the `Python`_ programming
+  language. This implies that your scripts have to be valid Python code.
+  If you already know the basics of Python, you are well prepared.
+  Python is an easy language to learn and there are good tutorials
+  and beginner's guides available on the `Python documentation`_ website.
+  However, if you just want to learn pyFormex, this tutorial will provide
+  enough Python knowledge for now.
 
 
 .. _sec:getting-started:
@@ -111,235 +117,77 @@ There are some huge advantages in using pyFormex:
 Getting started
 ===============
 
+pyFormex has three modes for executing Python code: console, script and app.
+In console mode, a single statement (single line or compound statement) is
+executed at once. This mode is well suited for experimenting, debugging and
+introspection into the created data. As soon as your model is anything more
+than trivial, you may prefer script or app mode. In script mode, the code to
+create your model is written on a text file, and the whole text file is
+executed at once. If you encounter a bug, you edit the text file and correct
+the bug, and rerun the script. Finally, app mode is more suited for finished
+production ready code or complex multifile applications. The main app is
+imported as a Python module, and can be executed multiple times without
+reloading it. This tutorial will mainly use console and script mode.
+
 * Start the pyFormex GUI by entering the command ``pyformex`` in a
   terminal. Depending on your instalation, there may also be a menu
   item in the application menu to start pyFormex, or even a quickstart button
-  in the panel. Using the terminal however can still be useful,
-  especially in the case of errors, because otherwise the GUI might
-  suppress some of the error messages that normally are sent to the
-  terminal.
+  in the panel. Using the terminal however can still be useful for passing
+  startup options. See the ``pyformex --help`` command for available options.
 
-* Create a new pyFormex script using the
-  :menuselection:`File-->Create new script` option. This will open a file
-  dialog: enter a filename ``example0.py`` (be sure to be in a directory
-  where you have write permissions). Pressing the ``Save`` button will open
-  up your favorite editor with a pyFormex script template like the one below.
+  The default pyFormex GUI has a top menu bar, some toolbars, and a status bar
+  at the bottom. The central part of the GUI contains three parts:
 
-  .. literalinclude:: static/scripts/template.py
-     :linenos:
+  - the canvas: used to render the geometry;
+  - the message board: where messages (errors, warnings or pure information)
+    are displayed;
+  - the console: a single editable line where you can enter Python/pyFOrmex code.
 
-.. note:: If the editor does not open, you may need to configure
-   the editor command:  see :ref:`Settings --> Commands <settings-commands>`.
+* Enter the following text in the console, behind the prompt. The prompt may look
+  like ``>>>``
+  or ``[#]``
+  where ``#`` is the line number. For simplicity, we
+  always use ``>>>`` in this tutorial.
 
-   Make sure you are using an editor that understands Python code. Most modern
-   editors will give you syntax highlighting and help with indentation.
+    >>> print("My first pyFormex application")
 
-* The template script shows the typical layout of a pyFormex script:
+  When you hit enter, that line is copied to the message board above it, and
+  then executed. Obviously this prints the supplied text.
 
-  - The script starts with some comment lines (all lines starting with a '#').
-    For the sake of this tutorial, you can just disregard the comments. But
-    this section typical displays a file identification, the copyright notice
-    and the license conditions.
-  - Then comes a multiline documentation string, contained between two ``"""``
-    delimiters. By preference, this docstring is composed of a short first
-    line, then a blank line and finally one or more lines explaining the
-    intention of the script.
-  - Next are the pyFormex instructions.
-  - The script ends with a comment line ``# End``. We recommend you to do this
-    also. It serves as a warning for inadvertent truncation of your file.
+* The above was pure Python. Let's use some pyFormex modeling tools::
 
-* In the status bar at the bottom of the pyFormex GUI, you will now
-  see the name of the script, together with a green dot. This tells
-  you that the script has been recognized by the system as a
-  pyFormex script, and is ready to run.
+    >>> F = pf.Formex([[[0,0], [1,0]], [[1,1], [0,1]]])
+    >>> pf.draw(F)
 
-* Read the docstring of the template script: it gives some basic information
-  on the two application models in pyFormex. For this tutorial we will however
-  stick to the simpler *script* model. Therefore, replace the whole code section  between
-  the ``from __future__`` line and ``# End`` with just this single line::
+  The first line creates a model consisting of two line segments.
+  The second line draws the model. In the canvas you should see something
+  like this image.
 
-     print("This is a pyFormex script")
+.. _`fig:parallel`:
 
-.. note:: The ``from __future__ import print_function`` line makes Python
-   import a feature from the future Python3 language, turning the ``print``
-   statement into a function. This means that you have to write
-   ``print(something)`` instead of ``print something``. If you are
-   acquainted with Python and it hinders you, remove that line (but
-   remember that you will have to learn the newer syntax sooner or later).
-   If you are a starting Python user, leave it there and learn to use
-   the future syntax right from the start.
+.. figure:: images/parallel.png
+   :align: center
+   :alt: Two parallel lines
 
-* Save your changes to the script (in your editor), and execute it in
-  pyFormex by selecting the :menuselection:`File --> Play` menu option,
-  or by just pushing the |button-play| button in the
-  toolbar. In the message area (just above the bottom status bar), a line is
-  printed announcing the start and end of execution. Any output created
-  by the script during execution is displayed in between this two
-  lines. As expected, the template script just prints the text from the
-  print statement.
+   Two parallel lines
 
-* Now change the text of the string in the print statement, but do not save
-  your changes yet.
-  Execute the script again, and notice that the printed text has not changed!
-  This is because the editor is an external program to pyFormex, and *the
-  executed script is always the text as read from file*, not necessarily equal
-  to what is displayed in your editor.
+* The ``pf`` in ``pf.Formex`` and ``pf.draw`` refers to the ``pyformex`` module.
+  You can see this by entering the command::
 
-  Save the script, run it again, and you will see the output has changed.
+    >>> pf
 
-* Next, change the text of the script to look like the one below, and save it as
-  ``example1.py``. Again, note that the editor and pyFormex are separate
-  programs, and saving the script does not change the name of the current
-  script in pyFormex.
+  which will display something like::
 
-  .. literalinclude:: static/scripts/example1.py
-     :linenos:
+    <module 'pyformex' from '...'>
 
-  Selecting an existing script file for execution in pyFormex is done with
-  the :menuselection:`File --> Open` option. Open the ``example1.py`` file
-  you just saved and check that its name is indeed displayed in the status bar.
-  You can now execute the script if you want, but it will not produce anything
-  visible. We'll learn you how to visualize geometry later on.
+  The whole pyFormex modeling language is available under the ``pf`` alias.
+  If you write a pyFormex script or app, we advise you to put this line
+  near the top imports::
 
-* Exit |pyFormex| (using the :menuselection:`File --> Exit`) and then restart
-  it. You should again see the ``example1.py`` displayed as the current script.
-  On exit, pyFormex stores your last script name, and on restart it prepares
-  to run it again. You can also easily select one the most recent scripts you
-  used from the :menuselection:`File --> History` option. Select the oldest
-  (bottom) one. Then close all your editor windows.
+    import pyformex as pf
 
-* Open the ``example1.py`` again, either using :menuselection:`File --> Open`
-  or :menuselection:`File --> History`. The script will not be loaded into your
-  editor. That is becaused often you will just want to *run* the script, not
-  *change* it. Use the :menuselection:`File --> Edit` option to load the
-  current script into the editor.
-
-Now that you know how to load, change and execute scripts in pyFormex, we're
-all set for exploring its power. But first, let's introduce you to
-some basic Python and NumPy concepts. If you are already familiar with
-them, you can just skip these sections.
-
-
-.. _sec:intro-python:
-
-Some basic Python concepts
-==========================
-
-pyFormex is written in the Python language, and Python is also the
-scripting language used by pyFormex. Since the whole intent of pyFormex
-is to generate geometrical structures from scripts, you will at least
-need to have some basic knowledge of Python before you can use it for
-your own projects.
-
-The `Python documentation`_ website contains a variety of good
-documents to introduce you. If you are new to Python, but have already
-some programming experience, the `Python tutorial`_ may be a good
-starting point. Or else, you can take a look at one of the other beginners'
-guides. Stick with the Python 2.x documentation for now. Though
-pyFormex might one day use Python 3.x, we are still far off that
-day, because all the underlying packages need to be converted to
-Python 3 first.
-
-Do not be afraid of having to learn a new programming language. Python is
-known as own of the easiest languages to get started with: just a few basic
-concepts suffice to produce quite powerful scripts. Most developers and users of
-pyFormex have started without any knowledge of Python.
-
-For the really impatient who do not want to go through the `Python
-tutorial`_ before diving into pyFormex, we have gathered hereafter
-some of the most important Python concepts, hopefully enabling you to
-continue with this tutorial.
-
-Here is a small example Python script.
-
-.. literalinclude:: static/scripts/python_intro.py
-   :linenos:
-
-
-* A '#' starts a comment: the '#', and anything following it on the same line,
-  is disregarded. A Python script typically starts with a comment line like
-  line 1 of the above script.
-
-* Strings in Python can be delimited either by single quotes ('),
-  double quotes (") or by triple double quotes ("""). The starting and
-  ending delimiters have to be equal though. Strings in triple quotes
-  can span several lines, like the string on lines 2-5.
-
-* Indentation is essential. Indentation is Python's way of
-  grouping statements. In small, sequential scripts,
-  indentation is not needed and you should make sure that you start
-  each new line in the first column.
-  An ``if`` test or a ``for`` loop will however need indentation to
-  mark the statement(s) inside the condition or loop.
-  Thus, in the example, lines 8-15 are the block of statements that are
-  executed repeatedly under the ``for`` loop construct in line 7.
-  Notice that the condition and loop statements end with a ':'.
-
-  You should make sure that statements belonging to the same block are
-  indented consistently.
-  We advice you not to use tabs for indenting. A good practice
-  commonly followed by most Python programmers is to indent with 4
-  spaces.
-
-  The indentation makes Python code easy to read for humans. Most modern
-  editors will recognize Python code and help you with the indentation.
-
-
-* Variables in Python do not need to be declared before using them. In
-  fact, Python has no variables, only typed objects. An assignment is
-  just the binding of a name to an object. That binding can be changed
-  at each moment by a new assignment to the same name.
-
-* Sequences of objects can be grouped in tuples or lists, and
-  individual items of them are accessed by an index starting from 0.
-
-* Function definitions can use both positional arguments and keyword arguments,
-  but the keyword arguments must follow the positional arguments.
-  The order in which keyword arguments are specified is not important.
-
-* You can use names defined in other modules, but you need to import
-  those first. This can be done by importing the whole module and then
-  using a name relative to that module::
-
-   import mymodule
-   print(mymodule.some_variable)
-
-  or you can import specific names from a module::
-
-   from mymodule import some_variable
-   print(some_variable)
-
-  or you can import everything from a module (not recommended, because
-  you can easily clutter your name space)::
-
-   from mymodule import *
-   print(some_variable)
-
-
-.. _sec:intro-numpy:
-
-Some basic NumPy concepts
-=========================
-
-.. warning:: This section still needs to be written!
-
-Numerical Python (or NumPy for short) is an extension to the Python language
-providing efficient operations on large (numerical) arrays. relies heavily on
-NumPy, and most likely you will need to use some NumPy functions in your
-scripts. As NumPy is still quite young, the available documentation is not so
-extensive yet. Still, the tentative NumPy
-tutorial http://www.scipy.org/Tentative_NumPy_Tutorial already provides the
-basics.
-
-If you have ever used some other matrix language, you will find a lot of similar
-concepts in NumPy.
-
-To do: Introduce the (for users) most important NumPy concepts.
-
-.. index:: single: ndarray
-
-pyFormex uses the NumPy :class:`ndarray` as implementation of fast
-numerical arrays in Python.
+  This will make sure you have the pyFormex language available under ``pf``,
+  just like in this tutorial.
 
 
 .. _sec:formex:
@@ -351,8 +199,8 @@ Formex data model
    single: Formex
    single: plexitude
 
-The most important geometrical object in pyFormex is the
-:class:`Formex` class. A :class:`Formex` (plural:Formices) can
+The most basic geometrical model in pyFormex is the :class:`Formex` class.
+A :class:`Formex` (plural:Formices) can
 describe a variety of geometrical objects: points, lines, surfaces,
 volumes. The most simple geometrical object is the point, which in
 three dimensions is only determined by its coordinates ``(x,y,z)``,
@@ -385,7 +233,7 @@ are stored along the first axis (0) of the :class:`Formex`. The figure
 
    The beginning user should be aware not to confuse the three axes of
    a :class:`Formex` with the axes of the 3D space. Both are numbered
-   0..2. The three coordinate axes form the components of the last
+   0..2. The three coordinate axes are the components of the last
    axis of a Formex.
 
 For simplicity of the implemented algorithms, internally pyFormex
@@ -415,11 +263,18 @@ use the basic pyFormex interface functions. The real power of the
 Creating a Formex
 =================
 
-There are many, many ways to create :class:`Formex` instances in your
-scripts.  Most of the geometrical operations and transformations in
-pyFormex return geometry as a :class:`Formex`. But how do you create
-a new geometric structure from simple coordinate data? Well, there are
-several ways to do that too, and we'll introduce them one by one.
+There are many ways to create :class:`Formex` instances in your
+scripts. In most cases thsy will just be returned by some
+geometrical operation on existing objects.
+But how do you create a new geometric structure from simple coordinate data?
+Well, there are several ways to do that too, and we'll introduce them one by one.
+
+.. note:: You can access the internal documentation of any object using
+	  the ``help`` function::
+
+	    >>> help(pf.Formex)
+
+	  Without parameters ``help()`` will show information abolut the console.
 
 
 .. _subsec:direct_input:
@@ -428,20 +283,16 @@ Direct input of structured coordinate data
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The most straightforward way to create a Formex is by directly
-specifying the coordinates of the points of all its elements in a way
-compatible to creating a 3D :class:`ndarray`::
+specifying the coordinates of the points of all its elements, like was
+done above. The data should be compatible with a 3D :class:`ndarray` of
+floating point type::
 
-    F = Formex([[[0.,0.],[1.,0.]],[[1.,1.],[0.,1.]]])
+    >>> F = pf.Formex([[[0.,0.], [1.,0.]], [[1.,1.], [0.,1.]]])
 
 The data form a nested list of three levels deep. Each innermost level list
 holds the coordinates of a single point. There are four of them: [0.,0.], [1.,0.], [1.,1.] and [0.,1.]. Remark that we left out the third (z) coordinate and it will be set equal to zero. Also, though the values are integer, we added a dot
-to force floating point values.
-
-.. warning:: Python by default uses integer math on integer arguments!
-   We advice you to always write the decimal point in values that initialize
-   variables that can have floating point values, such as lengths, angles,
-   thicknesses. Use integer values only to initialize variables that can
-   only have an integer value, such as the number of elements.
+to flag they are really floating point values. If you omit the dot, values will
+be converted automatically.
 
 The second list level groups the points into elements. In this case
 there are two elements, each containing two points. The outermost list
@@ -464,33 +315,22 @@ Plexitude      Geometrical interpretation
 4 or higher    Polygons (possibly nonplanar)
 ============== ===============================
 
-
 We will see later how to override this default. For now, let's draw Formices
-with the default. Go back to the ``example1.py`` script in your editor, containing the line above, and add the ``draw(F)`` instruction to make it look like::
+with the default.
 
-    F = Formex([[[0.,0.],[1.,0.]],[[1.,1.],[0.,1.]]])
-    draw(F)
+Go back to the previous example and remove the two central ']' and '[' brackets in the first line.
 
-Save the script and execute it in pyFormex. You will see the following picture
-appear in the canvas.
+.. note:: In the console, you can use the ``UP`` key to go back in history,
+	  or enter some text and use ``PAGEUP`` to search back in history.
 
-.. _`fig:parallel`:
+::
 
-.. figure:: images/parallel.png
-   :align: center
-   :alt: Two parallel lines
-
-   Two parallel lines
-
-
-Now let's remove the two central ']' and '[' brackets in the first line::
-
-   F = Formex([[[0.,0.],[1.,0.],[1.,1.],[0.,1.]]])
-   draw(F,color=blue)
+  >>> F = pf.Formex([[[0.,0.], [1.,0.], [1.,1.], [0.,1.]]])
+  >>> pf.draw(F, color='blue')
 
 With the same data we have now created a 4-plex Formex with only one element.
-Execute the script again (do not forget to save it first) and you will see
-a square. Note that the draw command allows you to specify a color.
+Now you will see a square. Note that the draw command allows you to specify
+a color.
 
 .. _`fig:square`:
 
@@ -1038,6 +878,108 @@ of the objects to save. ::
     print(D.keys())
 
 
+.. USING SCRIPTS
+
+* Create a new pyFormex script using the
+  :menuselection:`File-->Create new script` option. This will open a file
+  dialog: enter a filename ``example0.py`` (be sure to be in a directory
+  where you have write permissions). Pressing the ``Save`` button will open
+  up your favorite editor with a pyFormex script template like the one below.
+
+  .. literalinclude:: static/scripts/template.py
+     :linenos:
+
+.. note:: If the editor does not open, you may need to configure
+   the editor command:  see :ref:`Settings --> Commands <settings-commands>`.
+
+   Make sure you are using an editor that understands Python code. Most modern
+   editors will give you syntax highlighting and help with indentation.
+
+* The template script shows the typical layout of a pyFormex script:
+
+  - The script starts with some comment lines (all lines starting with a '#').
+    For the sake of this tutorial, you can just disregard the comments. But
+    this section typical displays a file identification, the copyright notice
+    and the license conditions.
+  - Then comes a multiline documentation string, contained between two ``"""``
+    delimiters. By preference, this docstring is composed of a short first
+    line, then a blank line and finally one or more lines explaining the
+    intention of the script.
+  - Next are the pyFormex instructions.
+  - The script ends with a comment line ``# End``. We recommend you to do this
+    also. It serves as a warning for inadvertent truncation of your file.
+
+* In the status bar at the bottom of the pyFormex GUI, you will now
+  see the name of the script, together with a green dot. This tells
+  you that the script has been recognized by the system as a
+  pyFormex script, and is ready to run.
+
+
+* Read the docstring of the template script: it gives some basic information
+  on the two application models in pyFormex. For this tutorial we will however
+  stick to the simpler *script* model. Therefore, replace the whole code section  between
+  the ``from __future__`` line and ``# End`` with just this single line::
+
+     print("This is a pyFormex script")
+
+.. note:: The ``from __future__ import print_function`` line makes Python
+   import a feature from the future Python3 language, turning the ``print``
+   statement into a function. This means that you have to write
+   ``print(something)`` instead of ``print something``. If you are
+   acquainted with Python and it hinders you, remove that line (but
+   remember that you will have to learn the newer syntax sooner or later).
+   If you are a starting Python user, leave it there and learn to use
+   the future syntax right from the start.
+
+* Save your changes to the script (in your editor), and execute it in
+  pyFormex by selecting the :menuselection:`File --> Play` menu option,
+  or by just pushing the |button-play| button in the
+  toolbar. In the message area (just above the bottom status bar), a line is
+  printed announcing the start and end of execution. Any output created
+  by the script during execution is displayed in between this two
+  lines. As expected, the template script just prints the text from the
+  print statement.
+
+* Now change the text of the string in the print statement, but do not save
+  your changes yet.
+  Execute the script again, and notice that the printed text has not changed!
+  This is because the editor is an external program to pyFormex, and *the
+  executed script is always the text as read from file*, not necessarily equal
+  to what is displayed in your editor.
+
+  Save the script, run it again, and you will see the output has changed.
+
+* Next, change the text of the script to look like the one below, and save it as
+  ``example1.py``. Again, note that the editor and pyFormex are separate
+  programs, and saving the script does not change the name of the current
+  script in pyFormex.
+
+  .. literalinclude:: static/scripts/example1.py
+     :linenos:
+
+  Selecting an existing script file for execution in pyFormex is done with
+  the :menuselection:`File --> Open` option. Open the ``example1.py`` file
+  you just saved and check that its name is indeed displayed in the status bar.
+  You can now execute the script if you want, but it will not produce anything
+  visible. We'll learn you how to visualize geometry later on.
+
+* Exit |pyFormex| (using the :menuselection:`File --> Exit`) and then restart
+  it. You should again see the ``example1.py`` displayed as the current script.
+  On exit, pyFormex stores your last script name, and on restart it prepares
+  to run it again. You can also easily select one the most recent scripts you
+  used from the :menuselection:`File --> History` option. Select the oldest
+  (bottom) one. Then close all your editor windows.
+
+* Open the ``example1.py`` again, either using :menuselection:`File --> Open`
+  or :menuselection:`File --> History`. The script will not be loaded into your
+  editor. That is becaused often you will just want to *run* the script, not
+  *change* it. Use the :menuselection:`File --> Edit` option to load the
+  current script into the editor.
+
+Now that you know how to load, change and execute scripts in pyFormex, we're
+all set for exploring its power.
+
+
 .. _sec:saving_images:
 
 Saving images
@@ -1396,6 +1338,124 @@ original F (within the tolerance used in merging of the nodes). ::
 
 The ``allclose`` function in the second line tests that all coordinates in both
 arrays are the same, within a small tolerance.
+
+
+.. _sec:intro-python:
+
+Some basic Python concepts
+==========================
+
+pyFormex is written in the Python language, and Python is also the
+scripting language used by pyFormex. Since the whole intent of pyFormex
+is to generate geometrical structures from scripts, you will at least
+need to have some basic knowledge of Python before you can use it for
+your own projects.
+
+The `Python documentation`_ website contains a variety of good
+documents to introduce you. If you are new to Python, but have already
+some programming experience, the `Python tutorial`_ may be a good
+starting point.
+
+Do not be afraid of having to learn a new programming language. Python is
+known as own of the easiest languages to get started with: just a few basic
+concepts suffice to produce quite powerful scripts. Most developers and users of
+pyFormex have started without any knowledge of Python.
+
+For the really impatient who do not want to go through the `Python
+tutorial`_ before diving into pyFormex, we have gathered hereafter
+some of the most important Python concepts, hopefully enabling you to
+continue with this tutorial.
+
+Here is a small example Python script.
+
+.. literalinclude:: static/scripts/python_intro.py
+   :linenos:
+
+
+* A '#' starts a comment: the '#', and anything following it on the same line,
+  is disregarded. A Python script typically starts with a comment line like
+  line 1 of the above script.
+
+* Strings in Python can be delimited either by single quotes ('),
+  double quotes (") or by triple double quotes ("""). The starting and
+  ending delimiters have to be equal. Strings in triple quotes
+  can span several lines, like the string on lines 2-5.
+
+* Indentation is essential. Indentation is Python's way of
+  grouping statements. In small, sequential scripts,
+  indentation is not needed and you should make sure that you start
+  each new line in the first column.
+  An ``if`` test or a ``for`` loop will however need indentation to
+  mark the statement(s) inside the condition or loop.
+  Thus, in the example, lines 8-15 are the block of statements that are
+  executed repeatedly under the ``for`` loop construct in line 7.
+  Notice that the condition and loop statements end with a ':'.
+
+  You should make sure that statements belonging to the same block are
+  indented consistently.
+  We advice you not to use tabs for indenting. A good practice
+  commonly followed by most Python programmers is to indent with 4
+  spaces.
+
+  The indentation makes Python code easy to read for humans. Most modern
+  editors will recognize Python code and help you with the indentation.
+
+
+* Variables in Python do not need to be declared before using them. In
+  fact, Python has no variables, only typed objects. An assignment is
+  just the binding of a name to an object. That binding can be changed
+  at each moment by a new assignment to the same name.
+
+* Sequences of objects can be grouped in tuples or lists, and
+  individual items of them are accessed by an index starting from 0.
+
+* Function definitions can use both positional arguments and keyword arguments,
+  but the keyword arguments must follow the positional arguments.
+  The order in which keyword arguments are specified is not important.
+
+* You can use names defined in other modules, but you need to import
+  those first. This can be done by importing the whole module and then
+  using a name relative to that module::
+
+   import mymodule
+   print(mymodule.some_variable)
+
+  or you can import specific names from a module::
+
+   from mymodule import some_variable
+   print(some_variable)
+
+  or you can import everything from a module (not recommended, because
+  you can easily clutter your name space)::
+
+   from mymodule import *
+   print(some_variable)
+
+
+.. _sec:intro-numpy:
+
+Some basic NumPy concepts
+=========================
+
+.. warning:: This section still needs to be written!
+
+Numerical Python (or NumPy for short) is an extension to the Python language
+providing efficient operations on large (numerical) arrays. relies heavily on
+NumPy, and most likely you will need to use some NumPy functions in your
+scripts. As NumPy is still quite young, the available documentation is not so
+extensive yet. Still, the tentative NumPy
+tutorial http://www.scipy.org/Tentative_NumPy_Tutorial already provides the
+basics.
+
+If you have ever used some other matrix language, you will find a lot of similar
+concepts in NumPy.
+
+To do: Introduce the (for users) most important NumPy concepts.
+
+.. index:: single: ndarray
+
+pyFormex uses the NumPy :class:`ndarray` as implementation of fast
+numerical arrays in Python.
 
 
 .. End
