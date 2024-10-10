@@ -14,7 +14,7 @@ DOCVERSION=4.0
 # AFTER creating (and tagging) the release.
 RELEASE=${VERSION}.dev1
 
-# Lowest accepted Python version: these two should match
+# Lowest accepted Python version: these two should be compatible
 MINVERSION=0x03090000  # Minimal Python version (3.9)
 TGTVERSION=0x030B0000  # Targeted Python version (3.11)
 

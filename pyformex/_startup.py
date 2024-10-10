@@ -158,6 +158,7 @@ def clean_source(pyformexdir):
                 str(e) + f"\nError while executing {source_clean} was ignored")
 
 def checkLibraries(libdir, libraries):
+    """Check which extension modules need to be recompiled"""
     if __debug__:
         print("Check compiled libraries (.so)")
     import sysconfig
