@@ -2056,6 +2056,36 @@ def orthog(A, B, axis=-1):
     return A - parallel(A, B, axis=axis)
 
 
+def cross2d(A, B, axis=-1):
+    """Return the cross product of 2d vectors
+
+    Parameters
+    ----------
+    A: float :term:`array_like`
+        Float array containing 2d vectors in direction of axis.
+    B: float :term:`array_like`
+        Array containing vectors in the direction of axis. Same shape
+        as A, or broadcast-compatible.
+
+    Returns
+    -------
+    : float array, same shape as A and B.
+        The cross product of the 2d vectors in A and B, as given by:
+
+        A[...,0] * B[..., 1] - A[...,1] * B[..., 0]
+
+    Notes
+    -----
+    As of numpy 2.0, the use of np.cross for 2d vectors is deprecated.
+    This function replaces it for cases where you do not want to spell
+    out the one-liner given above.
+    """
+    if axis != -1:
+        A = np.moveaxis(A, axis, -1)
+        B = np.moveaxis(B, axis, -1)
+    return A[...,0] * B[..., 1] - A[...,1] * B[..., 0]
+
+
 def inside(p, mi, ma):
     """Return true if point p is inside bbox defined by points mi and ma.
 
@@ -2812,10 +2842,10 @@ def solveMany(A, B):
             AA = np.expand_dims(A, 3)
             BB = np.expand_dims(B, 2)
             if ndof == 2:
-                N = np.cross(AA[:, :, 0], AA[:, :, 1], axis=1)
+                N = cross2d(AA[:, :, 0], AA[:, :, 1], axis=1)
                 AS = np.roll(AA, -1, axis=2)
                 AS[:, :, 1] *= -1.
-                X = np.cross(BB, AS, axis=1) / N[:, np.newaxis]
+                X = cross2d(BB, AS, axis=1) / N[:, np.newaxis]
 
             elif ndof == 3:
                 C = np.cross(np.roll(AA, -1, axis=2),

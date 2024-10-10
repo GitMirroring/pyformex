@@ -256,12 +256,17 @@ def initialize_numpy(version=None, printoptions={}, typelessdata=[]):
     ## Check required modules ##
     if version:
         software.Module.require('numpy', version)
+    if software.Module.check('numpy', '>=2.0'):
+        print("WARNING! You are using NumPy 2.0, which is not fully supported yet")
+        ans = input('Continue? Y/n ')
+        if ans[:1].lower() == 'n':
+            import sys
+            sys.exit()
     import numpy
     if printoptions.get('legacy', None) == 'auto':
-        # if software.Module.check('numpy', '>=1.25'):  # Only >= 2.0 ??
-        #     legacy = '1.25'
-        # el
-        if software.Module.check('numpy', '>=1.21'):
+        if software.Module.check('numpy', '>=2.0'):
+             legacy = '1.25'
+        elif software.Module.check('numpy', '>=1.21'):
             legacy = '1.21'
         elif software.Module.check('numpy', '>=1.13'):
             legacy = '1.13'
