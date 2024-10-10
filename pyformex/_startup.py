@@ -188,7 +188,7 @@ def checkRebuildLibraries(pyformexdir, libraries):
     if nok:
         # No success
         messages.append(
-            f"Even after an attempt to recompile there remained some"
+            f"Even after an attempt to recompile there remained some "
             f"out of date libraries in {libdir}: {nok}.\n"
             "You should probably exit pyFormex, fix the problem and "
             "then restart pyFormex.")
@@ -253,7 +253,7 @@ def printwrap(text, **kargs):
 
 def initialize_numpy(version=None, printoptions={}, typelessdata=[]):
     from pyformex import software
-    ## Check required modules ##
+    # Check required modules
     if version:
         software.Module.require('numpy', version)
     if software.Module.check('numpy', '>=2.0'):

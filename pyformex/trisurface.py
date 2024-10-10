@@ -765,9 +765,9 @@ class TriSurface(Mesh):
         >>> print(I.mass)
         12.50...
         >>> print(I.tensor)
-        [[ 8.3375  0.     -0.    ]
-         [ 0.      8.3375  0.    ]
-         [-0.      0.      8.3375]]
+        [[...8.3375  0.     ...0.    ]
+         [...0.      8.3375  0.    ]
+         [...0.      0.      8.3375]]
 
         Let's use an area-equivalent spherical approximation instead: this
         has the nodes slightly outside the sphere and the centroids inside.
@@ -983,7 +983,7 @@ class TriSurface(Mesh):
         (True, True, True, 2, 2)
         >>> simple.MoebiusRing().toSurface().surfaceType()
         (True, False, False, 1, 2)
-        >>> from pyformex.examples.KleinBottle import KleinBottle
+        >>> from pyformex.candy import KleinBottle
         >>> S = KleinBottle().toSurface()
         >>> S.surfaceType()
         (True, True, False, 1, 2)
