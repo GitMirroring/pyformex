@@ -53,7 +53,7 @@ _start_time = datetime.datetime.now()
 del datetime
 import sys  # noqa: E402
 
-__version__ = "4.0.dev0"
+__version__ = "4.0.dev1"
 _copyright = 'Copyright (C) 2004-2024 Benedict Verhegghe'
 _url = 'http://pyformex.org'
 

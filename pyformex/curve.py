@@ -59,10 +59,6 @@ from pyformex.mesh import Mesh
 from pyformex import geomtools as gt
 from pyformex.varray import Varray
 
-# TODO: remove this when we make 3.9 the minimum version
-import sys
-cache = functools.cache if sys.hexversion >= 0x03090000 else functools.lru_cache
-
 _numpy_printoptions_ = {'precision': 3}
 
 ###########################################################################
@@ -4008,7 +4004,7 @@ def _fix_angles(angle0, angle1):
 # Keep binomial as an alias for compatibilty
 binomial = math.comb
 
-@cache
+@functools.cache
 def binomialCoeffs(p):
     """Compute all binomial coefficients for a given degree p.
 
@@ -4035,7 +4031,7 @@ def binomialCoeffs(p):
     return np.array([binomial(p, i) for i in range(p+1)])
 
 
-@cache
+@functools.cache
 def bezierPowerMatrix(p):
     """Compute the Bezier to power curve transformation matrix for degree p.
 
