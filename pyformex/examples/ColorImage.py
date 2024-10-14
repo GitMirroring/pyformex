@@ -45,43 +45,35 @@ import numpy as np
 from PIL import Image
 import pyformex as pf
 from pyformex import _I
-from pyformex.gui.widgets import ImageView
 _name = pf.Path(__file__).stem
-
-viewer = None
-
-def selectImage(field):
-    fn = pf.askImageFile(field.value())
-    if fn:
-        viewer.showImage(fn)
-        loadImage(fn)
-    return fn
 
 
 def loadImage(fn):
-    global image, scaled_image
+    global image, scaled_image, metadata
     image = Image.open(fn)
+    if hasattr(image, 'text'):
+        print(f"Metadata: {image.text}")
+    else:
+        print("No metadata")
     w, h = image.size
     print(f"{image.size=}")
     dialog = pf.currentDialog()
-    if dialog:
-        dialog.updateData({'nx': w, 'ny': h})
-    maxsiz = 40000.
+    maxsiz = 40000  # to avoid extraneous computation time
     if w*h > maxsiz:
         scale = np.sqrt(maxsiz/w/h)
         w = int(w*scale)
         h = int(h*scale)
-    return w, h
+        image = image.resize((w,h))
+    return image
 
 
-def drawTransformedImage(filename, nx, ny, transform):
-    if image is None:
-        print("Loading image")
-        loadImage(filename)
+def drawTransformedImage(filename, transform, orientation):
+    image = loadImage(filename)
     if image is None:
         return
 
     # Create the colors
+    nx, ny = image.size
     print(f"Resized to {(nx, ny)}")
     color = pf.image2array(image, size=(nx, ny), gl=True).reshape(-1, 3)
     print(f"Converting image to color array of shape {color.shape}")
@@ -104,43 +96,23 @@ def drawTransformedImage(filename, nx, ny, transform):
     print("Drawing Colored grid")
     pf.draw(F, color=color)
     # pf.drawText('Created with pyFormex', (20, 40), size=24)
-    pf.view('iso0')
+    pf.view(orientation)
     # pf.zoomAll()
 
 
-    ## pf.layout(2)
-    ## pf.viewport(0)
-    ## drawTransform('cylindrical')
-    ## pf.zoomAll()
-
-    ## pf.viewport(1)
-    ## drawTransform('spherical')
-    ## pf.zoomAll()
-
-
 def run():
-    global image, scaled_image, viewer
-    if viewer:
-        viewer.close()
     pf.resetAll()
     pf.flat()
     pf.lights(False)
     pf.transparent(False)
     # default image file
     filename = pf.cfg['datadir'] / 'butterfly.png'
-    image = None
-    scaled_image = None
-    w, h = 200, 200
-    viewer = ImageView(filename)  # image viewer widget
-    res = pf.askItems(modal=False, items=[
-        _I('filename', filename, text='Image file', itemtype='button',
-           func=selectImage),
-        viewer,   # image previewing widget
-        _I('nx', w, text='width'),
-        _I('ny', h, text='height'),
+    dia = pf.ImageLoadDialog(filename, extra=[
         _I('transform', itemtype='hradio', choices=(
             'flat', 'cylindrical', 'spherical', 'projected_on_cylinder')),
+        _I('orientation', 'iso0'),
     ])
+    res = dia.getResults()
     if res:
         drawTransformedImage(**res)
 

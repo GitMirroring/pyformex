@@ -41,7 +41,7 @@ from pyformex.gui import menu
 # TODO: check what is in guiscript and should be imported here
 from pyformex.gui.guiscript import *
 from pyformex.gui.widgets import _I, _G, _C, _T, _H, Dialog, ImageView
-from pyformex.gui.dialogs import FileDialog
+from pyformex.gui.dialogs import *
 from pyformex.gui.image import saveImage
 from pyformex.gui.toolbar import pick
 from pyformex.gui.timer import Timer

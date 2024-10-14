@@ -430,8 +430,7 @@ def selectItems(choices, caption='Select from list', default=[], single=False,
 
 
 def askFile(path=None, filter='all', *, mode='file', compr=False,
-            timeout=None, caption=None, sidebar=None, extra=[],
-            **kargs):
+            timeout=None, imgpreview=False, **kargs):
     """Ask for one or more files using a customized file dialog.
 
     Shows a modal :class:`FileDialog` and allows the user to select file(s)
@@ -452,12 +451,16 @@ def askFile(path=None, filter='all', *, mode='file', compr=False,
         filter.
     """
     if filter == 'pgf':
+        # use specialized dialog
         _Dialog = dialogs.GeometryFileDialog
+        kargs.pop('extra', None)  # not accepted
+    elif imgpreview:
+        # use specialized dialog
+        _Dialog = dialogs.ImageLoadDialog
     else:
+        # use generic file dialog
         _Dialog = dialogs.FileDialog
-        kargs['extra'] = extra
-    w = _Dialog(path, filter, mode=mode, compr=compr,
-                caption=caption, sidebar=sidebar, **kargs)
+    w = _Dialog(path, filter, mode=mode, compr=compr, **kargs)
     res = w.getResults(timeout=timeout)
     _pf.GUI.update()
     _pf.app.processEvents()
@@ -534,11 +537,12 @@ def askDirname(path=None, change=True, byfile=False, **kargs):
     return dirname
 
 
-def askImageFile(fn=None, compr=False, extra=[]):
-    """Ask the user to select an image file"""
-    if not fn:
-        fn = _pf.cfg['pyformexdir']
-    return askFilename(fn, filter=['img', 'all'], mode='exist', extra=extra)
+def askImageFile(fn=None, filter=['img', 'all'], extra=[], preview=False):
+    """Ask the user to select an image file
+
+    """
+    return askFilename(fn, filter=filter, mode='exist', compr=False,
+                       extra=extra, imgpreview=preview)
 
 
 def editFile(fn=None, *, filter=['txt', 'python', 'all'], exist=False):
@@ -2228,7 +2232,7 @@ def drawImage(image, size=(0, 0), pos=(-1, -1), color='white', ontop=False):
     ----------
     image:  :term:`path_like` | PIL.Image.Image
         The name of a file containing an image, or an image already loaded
-        with PIL.Image.open. See also :func:`loadImage`.
+        with PIL.Image.open.
     size: tuple of int
         A tuple (width, height) (in pixels) of the displayed image.
         If the supplied image has a different size, it will be rescaled.

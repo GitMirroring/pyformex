@@ -1516,7 +1516,8 @@ class InputIVector(InputItem):
     value: list of int
         The initial values of the integers in the list. The values can
         be changed, but no values can be added or deleted.
-
+    fields: list of str
+        The field names
     """
 
     def __init__(self, name, value, **kargs):
@@ -1785,7 +1786,6 @@ class InputFile(InputItem):
     --------
     InputFilename: a filename input field with popup file selection dialog
     """
-
     def __init__(self, name, value, filter='*', mode='file', compr=False,
                  auto_suffix=True, sidebar=[], **kargs):
         """Initialize the input item."""
@@ -1823,14 +1823,12 @@ class InputFile(InputItem):
         # store the dialog for the sake of overloaded self.input.done
         self._dialog = kargs['dialog']
 
-
     def done(self, value):
         """Close the dialog when the selector is closed, e.g. on double click"""
         if value:
             self._dialog.accept()
         else:
             self._dialog.reject()
-
 
     def value(self):
         """Return the widget's value."""
@@ -1856,9 +1854,7 @@ class InputFile(InputItem):
                     # force suffix
                     filter = self.input.selectedNameFilter()
                     val = setFiletypeFromFilter(val, filter)
-
         return val
-
 
     def setValue(self, value):
         self.input.selectFile(value)
@@ -4107,22 +4103,29 @@ class CoordsBox(QtWidgets.QWidget):
 class ImageView(QtWidgets.QLabel):
     """A widget displaying an image.
 
+    image: QImage or filename
     """
-
-    def __init__(self, image=None, maxheight=None, parent=None):
+    def __init__(self, image=None, maxheight=None, maxwidth=None,
+                  minheight=None, minwidth=None, parent=None):
         """Create a new ImageView widget."""
         super().__init__(parent)
         self.setBackgroundRole(QtGui.QPalette.Base)
-        self.setSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
+        self.setSizePolicy(QtWidgets.QSizePolicy.Minimum,
+                           QtWidgets.QSizePolicy.Minimum)
         if maxheight:
             self.setMaximumHeight(maxheight)
+        if maxwidth:
+            self.setMaximumWidth(maxwidth)
+        if minheight:
+            self.setMinimumHeight(minheight)
+        if minwidth:
+            self.setMinimumWidth(minwidth)
         if image is None:
             self.filename = self.image = None
         else:
-            self.showImage(image, maxheight=maxheight)
+            self.showImage(image)
 
-
-    def showImage(self, image, maxheight=None):
+    def showImage(self, image):
         """Show an image in the viewer.
 
         Parameters
@@ -4146,20 +4149,17 @@ class ImageView(QtWidgets.QLabel):
                     image = QImage(fname)
                 except Exception:
                     raise ValueError(f"Cannot load image file {filename}")
-            if maxheight:
-                image = image.scaledToHeight(maxheight)
+        w, h = objSize(image)
+        W, H = objSize(self)
+        scale = min(W/w, H/h)
+        #if scale < 1.0:
+        image = image.scaled(scale * image.size())
         self.setPixmap(QPixmap.fromImage(image))
         self.filename = filename
         self.image = image
-        self.zoom = 1.0
-
 
     def value(self):
         return self.filename
-
-
-# Deprecated but still accepted
-InputDialog = Dialog
 
 
 # initialize custom colors in color dialog

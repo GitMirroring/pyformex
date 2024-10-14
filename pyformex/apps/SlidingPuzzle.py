@@ -262,7 +262,7 @@ def run():
     from pyformex.gui.widgets import ImageView
     viewer = ImageView(filename)  # image viewer widget
 
-    # Integrate this in a LoadImageDialog? or in a LoadImageViewer?
+    # TODO: Integrate this in a ImageLoadDialog? or in a LoadImageViewer?
     def selectImage(field):
         fn = pf.askImageFile(field.value())
         if fn:

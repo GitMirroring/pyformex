@@ -106,6 +106,29 @@ def editApp(appname=None):
 ##################### other functions ##########################
 
 
+def showImage(filename=None):
+    pf.clear()
+    dia = pf.ImageLoadDialog(filename, store='showImage_data', extra=[
+        _I('size', (0, 0), itemtype='ivector', fields=('w', 'h'),
+           text='Resize (if negative or zero: unchanged)'),
+        _I('pos', (-1, -1), itemtype='ivector', fields=('x', 'y'),
+           text='Insertion position (if negative: centered'),
+    ])
+    res = dia.getResults()
+    if res:
+        pf.drawImage(res.pop('filename'), **res)
+
+
+def showImage3D(filename=None):
+    pf.clear()
+    dia = pf.ImageLoadDialog(filename, store='showImage3D_data', extra=[
+        _I('pixel cell', choices=['dot', 'quad'])
+    ])
+    res = dia.getResults()
+    if res:
+        pf.drawImage3D(res['filename'], pixel=res['pixel cell'])
+
+
 def saveImage(multi=False):
     """Save an image to file.
 
@@ -116,7 +139,7 @@ def saveImage(multi=False):
      - start the multisave/autosave mode
      - do nothing
     """
-    dia = dialogs.SaveImageDialog(multi=multi)
+    dia = dialogs.ImageSaveDialog(multi=multi)
     res = dia.getResults()
 
     if res:
@@ -297,7 +320,10 @@ menu_items = [
     ('Create Movie', createMovieInteractive),
     ('Stop MultiSave', stopMultiSave),
     ('Save as Icon', saveIcon),
-    # ('Show Image', showImage),
+    ('Show Image', [
+        ('on canvas', showImage),
+        ('on 3d grid', showImage3D),
+    ]),
     ('Export as WebGL', exportWebGL),
     ('Export as multiscene WebGL', multiWebGL),
     ('Show exported WebGL', showWebGL),

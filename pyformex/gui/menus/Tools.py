@@ -39,6 +39,7 @@ from pyformex.plugins import tools
 from pyformex.plugins.tools import Plane
 pg = pf.gui.guicore
 _I = pg._I
+_H = pg._H
 Dialog = pg.Dialog
 
 
@@ -427,85 +428,6 @@ def sendMail():
     if res['cc']:
         print("  with copy to", res['cc'])
 
-###################### images #############################
-
-# TODO: this should return a PIL image (by preference)
-def selectImage(extra_items=[]):
-    """Open a dialog to read an image file.
-
-    """
-    global image
-    from pyformex.gui.widgets import ImageView
-    from pyformex.plugins.imagearray import Image, imageresize
-
-    # some default values
-    filename = pf.cfg['datadir'] / 'butterfly.png'
-    w, h = 200, 200
-    image = None  # the loaded image
-    # diag = None  # the image dialog
-
-    # construct the image previewer widget
-    viewer = ImageView(filename, maxheight=h)
-
-    def select_image(field):
-        """Helper function to load and preview image"""
-        fn = pg.askImageFile(field.value())
-        if fn:
-            viewer.showImage(fn)
-            load_image(fn)
-        return fn
-
-    def load_image(fn):
-        """Helper function to load the image and set its size in the dialog"""
-        global image
-        image = Image.open(fn)
-        print(f"{image.size=}")
-        w, h = image.size
-        diag = pg.currentDialog()
-        if diag:
-            diag.updateData({'nx': w, 'ny': h})
-        maxsiz = 40000.
-        if w*h > maxsiz:
-            scale = np.sqrt(maxsiz/w/h)
-            w = int(w*scale)
-            h = int(h*scale)
-        return w, h
-
-    res = pg.askItems([
-        _I('filename', filename, text='Image file', itemtype='button',
-           func=select_image),
-        _I('viewer', viewer, itemtype='widget'),  # the image previewing widget
-        _I('nx', w, text='width'),
-        _I('ny', h, text='height'),
-    ] + extra_items)
-
-    if not res:
-        return None, None
-
-    if image is None:
-        print("Loading image")
-        load_image(res['filename'])
-
-    image = imageresize(image, res['nx'], res['ny'])
-    return image, res
-
-
-def showImage():
-    pg.clear()
-    im, res = selectImage([
-        _I('pos', [-1, -1], itemtype='ivector',
-           text='Insertion position (negative value centers on canvas'),
-    ])
-    if im:
-        pg.drawImage(im, pos=tuple(res['pos']))
-
-
-def showImage3D():
-    pf.clear()
-    im, res = selectImage([_I('pixel cell', choices=['dot', 'quad'])])
-    if im:
-        pf.drawImage3D(im, pixel=res['pixel cell'])
-
 
 ########## The menu ##########
 
@@ -566,8 +488,6 @@ menu_items = [
     #     ("Forget Selection", planes.forget),
     # ]),
     ("---", None),
-    ("Show an Image file on the canvas", showImage),
-    ("Show an Image file as Formex", showImage3D),
     ("DOS to Unix", dos2unix, dict(
         tooltip="Convert a text file from DOS to Unix line terminators")),
     ("Unix to DOS", unix2dos),

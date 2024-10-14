@@ -35,7 +35,10 @@ from pyformex.path import Path
 from pyformex.script import chdir
 
 from pyformex.gui import image
-from pyformex.gui.widgets import Dialog, _I, _C, InputBool
+from pyformex.gui.widgets import Dialog, _I, _C, InputBool, ImageView
+
+__all__ = ['FileDialog', 'GeometryFileDialog', 'ProjectDialog',
+           'ImageSaveDialog', 'ImageLoadDialog']
 
 
 def addToSidebar(path):
@@ -127,7 +130,7 @@ class FileDialog(Dialog):
     GeometryFileDialog: A FileDialog to select a pyFormex Geometry File (PGF)
     ProjectDialog: A FileDialog to select a pyFormex Project File (PYF)
     ImageSaveDialog: A FileDialog for saving the rendering to an image file
-
+    ImageLoadDialog: A FileDialog for loading an existing image file
     """
     message = {
         'file': 'Select a file, existing or new',
@@ -198,7 +201,6 @@ class GeometryFileDialog(FileDialog):
                  intend=None, convert=True,
                  **kargs):
         """Create the dialog."""
-        # print(f"KARGS1 {kargs}")
         kargs.setdefault('caption', "pyFormex Geometry File Dialog")
         # kargs.setdefault('exist', False)
         # TODO: should set mode based on access and exist
@@ -229,7 +231,6 @@ class GeometryFileDialog(FileDialog):
                    "files, but higher load and save times."
                    )
             ])
-        # print(f"KARGS2 {kargs}")
         super().__init__(path, filter='pgf', extra=extra, **kargs)
 
 
@@ -284,7 +285,7 @@ class ProjectDialog(FileDialog):
         super().__init__(path, filter='pyf', extra=extra, **kargs)
 
 
-class SaveImageDialog(FileDialog):
+class ImageSaveDialog(FileDialog):
     """A dialog for saving an image to a file.
 
     This is a specialized Dialog for the input of all data required to
@@ -310,9 +311,9 @@ class SaveImageDialog(FileDialog):
 
     def __init__(self, path=None, filter=['img', 'icon', 'all'], *, multi=False):
         """Create the dialog."""
-        if SaveImageDialog.default_size is None:
+        if ImageSaveDialog.default_size is None:
             # Late initialization because pf.canvas needed
-            SaveImageDialog.default_size = pf.canvas.getSize()
+            ImageSaveDialog.default_size = pf.canvas.getSize()
 
         kargs = {}
         kargs['caption'] = "pyFormex Save Image Dialog"
@@ -333,7 +334,7 @@ class SaveImageDialog(FileDialog):
                    tooltip="Adjust one or both image dimensions. Beware, "
                    " this may give incorrect results if transparency is used."),
                 _I('size', itemtype='ivector',
-                   value=SaveImageDialog.default_size,
+                   value=ImageSaveDialog.default_size,
                    fields=['W', 'H'],
                    text="Size:",
                    tooltip="The size of the save image."),
@@ -395,7 +396,7 @@ class SaveImageDialog(FileDialog):
     def validate(self):
         if super().validate():
             res = self.results
-            w, h = SaveImageDialog.default_size = res['size']
+            w, h = ImageSaveDialog.default_size = res['size']
             resize = res['set_size'][0]
             if resize == 'W':
                 h = -1
@@ -409,6 +410,46 @@ class SaveImageDialog(FileDialog):
             if res['format'] == 'From Extension':
                 res['format'] = None
         return self.valid
+
+
+class ImageLoadDialog(FileDialog):
+    """A dialog for loading and previewing an existing image file.
+
+    This is a specialized Dialog for selecting an existing image file
+    with preview of the image during file selection.
+
+    Parameters
+    ----------
+    path: :term:`path_like`
+        The initial path displayed in the file selector widget.
+        See FileDialog.
+    filer: list of str
+        The filters for the files selectable in the file selecter widget.
+        See FileDialog.
+
+    """
+    def __init__(self, path=None, filter=['png', 'img', 'icon', 'all'], *,
+                 extra=[], **kargs):
+        """Create the dialog."""
+        kargs.setdefault('caption', "pyFormex Load Image Dialog")
+        kargs['mode'] = 'exist'
+
+        # construct the image previewer widget
+        self.viewer = ImageView(path, minheight=150, minwidth=400,
+                                maxheight=200, maxwidth=600)
+        extra = [
+            self.viewer,
+            # _I('viewer', self.viewer, itemtype='widget'),
+        ] + extra
+        super().__init__(path, filter=filter, extra=extra, **kargs)
+        self['filename'].input.currentChanged.connect(self.preview)
+
+    def value(self):
+        return self['filename'].value()
+
+    def preview(self, fn):
+        """Show the currently selected file in the preview"""
+        self.viewer.showImage(fn)
 
 
 class RecordSessionDialog(FileDialog):
@@ -447,3 +488,5 @@ class RecordSessionDialog(FileDialog):
 
         super().__init__(path, filter, extra=extra,
                          caption="pyFormex Record Session Dialog")
+
+# End
