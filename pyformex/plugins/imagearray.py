@@ -72,6 +72,14 @@ def image2array(image, mode=None, size=None, flip=True, gl=False):
         when using images as fonts in :class:`FontTexture`, because the
         FontTexture engine itself takes account of the top-down image
         storage.
+    gl: bool
+        If True, converts the array to OpenGL colors (np.float32). The default
+        is to return uint values depending on mode (typically uint32).
+
+    Returns
+    -------
+    ndarray
+        An ndarray with the pixel data of the image.
 
     Examples
     --------
@@ -134,22 +142,62 @@ def imageresize(image, w=0, h=0):
     return image
 
 
-def array2image(ar, filename):
+def pngInfo(data):
+    """Create PNG metadata"""
+    from PIL.PngImagePlugin import PngInfo
+    metadata = PngInfo()
+    for k, v in data.items():
+        metadata.add_itxt(str(k), str(v))
+    return metadata
+
+
+def array2image(ar, filename, pnginfo=None):
     """
     Save an image stored in a numpy array to file.
 
     Parameters
     ----------
-    ar: array
+    ar: array | Image.Image
         Array holding the pixel data. This is typically an Int8 type
         array with shape (height, width, 3) where the last axis holds
         the RGB color data.
     filename: :term:`path_like`
         The name of the file where the image is to be saved.
+    pnginfo: dict
+        A dict with metadata to add into the image file. Only available
+        for PNG files! If you open the image with ``im = Image.open('...')``
+
+    Examples
+    --------
+    >>> im = Image.open(pf.cfg['datadir'] / 'butterfly.png')
+    >>> print(f"{im.size=}, {im.mode=}")
+    im.size=(420, 419), im.mode='RGB'
+    >>> ar = image2array(im)
+    >>> print(ar.shape, ar.dtype)
+    (419, 420, 3) uint8
+    >>> info = {'size': im.size, 'comment': 'Created by pyFormex'}
+    >>> testfile = pf.cfg['tmpdir'] / 'testimage.png'
+    >>> array2image(ar, testfile, pnginfo=info)
+    >>> rim = Image.open(testfile)
+    >>> print(rim.size, rim.mode)
+    (420, 419) RGB
+    >>> print(rim.text)
+    {'size': '(420, 419)', 'comment': 'Created by pyFormex'}
     """
-    im = Image.fromarray(ar)
-    print(f"SAVING IMAGE {ar.shape=}, {im.mode=}")
-    im.save(filename)
+    if isinstance(ar, np.ndarray):
+        im = Image.fromarray(ar)
+    else:
+        im = ar
+    if not isinstance(im, Image.Image):
+        raise ValueError("Expected an ndarray or a PIL Image")
+    if pf.verbosity(2):
+        print(f"Saving image {filename}: {ar.shape=}, {im.mode=}")
+    kargs = {}
+    if pnginfo:
+        kargs['pnginfo'] = pngInfo(pnginfo)
+        if pf.verbosity(2):
+            print(f"With PngInfo: {pnginfo}")
+    im.save(filename, **kargs)
 
 
 def image2string(filename):
