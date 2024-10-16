@@ -2172,14 +2172,27 @@ def drawText(text, pos, **kargs):
     Parameters
     ----------
     text: str
-        The string to be displayed
+        The string to be displayed.
     pos: :term:`array_like`
         Defines where to show the text. Either a (2,) int array with the
         (fixed) canvas coordinates, or a (3,) float array with the world
         coordinates.
     **kargs:
        Other parameters to be passed to :class:`opengl.textext.Text`.
+
+    Note
+    ----
+    If the text only contains ASCII characters 32..128, it can be displayed
+    with pyFormex builtin texture fonts. If you want to display other unicode
+    characters, you currently need to specify a font that includes all those
+    characters. The easiest way to do this is to generate a FontTexture
+    on the fly from the same text (see also the UnicodeText example)::
+
+        text = 'abç°ë€'
+        pf.drawText(text, pos=..., font=pf.FontTexture(charlist=text))
+
     """
+    # TODO: this should have an easy option to generate FontTextures on the fly
     A = actors.Text(text, pos, **kargs)
     drawActor(A)
     return A

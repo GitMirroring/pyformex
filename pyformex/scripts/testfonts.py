@@ -37,11 +37,12 @@ from pyformex.gui.guicore import *
 from pyformex.opengl.actors import *
 from pyformex.opengl.textext import *
 
-do_save = ack("Save the generated texturefonts to pyformex/fonts? Only do so if you know what you're doing!")
 
 
 def run():
     clear()
+    do_save = ack("Save the generated texturefonts to pyformex/fonts? "
+                  "Only do so if you know what you're doing!")
     lights(False)
     interactive = True
     for f in utils.listMonoFonts():
@@ -64,18 +65,23 @@ def run1(f, save=False):
     x, y = 20, pf.canvas.getSize()[1] - 20
     drawText(f, (x, y), font=font, size=24)
     c = np.arange(32, 128).reshape(nrows, ncols)
-    a = [''.join([chr(c) for c in range(32+i*ncols, 32+(i+1)*ncols)]) for i in range(nrows)]
+    a = [''.join([chr(c) for c in range(32+i*ncols, 32+(i+1)*ncols)])
+         for i in range(nrows)]
     #print(a)
     for ai in a:
         y -= 32
         drawText(ai, (x, y), font=font, size=24)
     for size in (12, 18, 24, 32, 40, 48):
         y -= size+8
-        drawText("This is a sample at size %s" % size, (x, y), font=font, size=size)
+        drawText(f"This is a sample at size {size}", (x, y), font=font,
+                 size=size)
 
+
+if __name__ == '__draw__':
+    run()
 
 # You can also run on a single font:
 #run1('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf',save=True)
 #run1('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Oblique.ttf',save=True)
 
-run()
+# End

@@ -50,6 +50,7 @@ from pyformex.gui.menus import PluginMenu
 from pyformex.gui.menus.Viewport import clearAll
 from pyformex.gui.projectmgr import projectmanager as pmgr
 from pyformex.opengl.decors import ColorLegend
-from pyformex.plugins.imagearray import Image, image2array
+from pyformex.opengl.fonttexture import FontTexture
+from pyformex.plugins.imagearray import Image, image2array, array2image
 
 # End
