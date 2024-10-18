@@ -250,7 +250,7 @@ class PlyElementParseError(PlyParseError):
     '''
     Raised when a PLY element cannot be parsed.
 
-    The attributes `element', `row', `property', and `message' give
+    The attributes `element`, `row`, `property`, and `message` give
     additional information.
 
     '''

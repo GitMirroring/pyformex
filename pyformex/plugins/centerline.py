@@ -139,19 +139,24 @@ def voronoiInner(fn):
 def selectMaxVor(nodesVor, radii, r1=1., r2=2., q=0.7, maxruns=-1):
     """Select the local maxima of the voronoi spheres.
 
-    Description of the procedure:
-    1) The largest voronoi sphere in the record is selected (voronoi node N and
+    Procedure:
+
+    1. The largest voronoi sphere in the record is selected (voronoi node N and
        radius R).
-    2) All the voronoi nodes laying within a cube all deleted from the record.
+    2. All the voronoi nodes laying within a cube all deleted from the record.
        This cube is defined by:
-        a) the centrum of the cube N.
-        b) the edge length which is 2*r1*R.
-    3) Some voronoi nodes laying within a 2nd, larger cube are also deleted.
+
+       - the centrum of the cube N.
+       - the edge length which is 2*r1*R.
+
+    3. Some voronoi nodes laying within a 2nd, larger cube are also deleted.
        This is when their corresponding radius is smaller than q times R.
        This cube is defined by:
-        a) the centrum of the cube N.
-        b) the edge length which is 2*r2*R.
-    4) These three operations are repeated until all nodes are deleted.
+
+       - the centrum of the cube N.
+       - the edge length which is 2*r2*R.
+
+    4. These three operations are repeated until all nodes are deleted.
     """
     nodesCent = np.array([])
     radCent = np.array([])

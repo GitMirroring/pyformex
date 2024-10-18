@@ -24,7 +24,6 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-
 """Interface with SciPy.
 
 This module provides an interface with some functions of the SciPy library.
@@ -38,7 +37,7 @@ On Debian/Ubuntu-likes install package 'python3-scipy'.
 """
 from pyformex import arraytools as at
 from pyformex import software
-from pyformex.connectivity import Connectivity
+from pyformex.elements import Elems
 
 software.Module.require('scipy', '>=0.12.0')
 
@@ -65,7 +64,7 @@ def convexHull(points):
     -----
     This requires SciPy version 0.12.0 or higher.
 
-    If :func:`scipy.spatial.ConvexHull raises an error, an empty Connectivity
+    If :func:`scipy.spatial.ConvexHull` raises an error, an empty Connectivity
     is returned. This happens if all the points of a 3D set are in a plane or
     all the points of a 2D set are on a line.
 
@@ -83,6 +82,6 @@ def convexHull(points):
         hull = []
 
     eltype = 'tri3' if ndim == 3 else 'line2'
-    return Connectivity(hull, nplex=ndim, eltype=eltype)
+    return Elems(hull, eltype=eltype)
 
 # End

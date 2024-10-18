@@ -31,7 +31,7 @@ Visualization Toolkit (VTK).
 Documentation for VTK can be found on http://www.vtk.org/
 
 This module provides the basic interface to convert data structures between
-vtk and pyFormex.
+VTK and pyFormex.
 """
 import re
 import numpy as np
@@ -368,11 +368,11 @@ def convertFromVPD(vpd, samePlex=True):    # noqa: C901
 
     Returns:
 
-        - a list with points, cells, polygons, lines, vertices numpy arrays
-          if samePlex is True or pyFormex varray if samePlex is False.
-        - `fielddata`: a dict of {name:fielddata_numpy_array}
-        - `celldata`: a dict of {name:celldata_numpy_array}
-        - `pointdata`: a dict of {name:pointdata_numpy_array}
+    - a list with points, cells, polygons, lines, vertices numpy arrays
+      if samePlex is True or pyFormex varray if samePlex is False.
+    - `fielddata`: a dict of {name:fielddata_numpy_array}
+    - `celldata`: a dict of {name:celldata_numpy_array}
+    - `pointdata`: a dict of {name:pointdata_numpy_array}
 
 
     Returns None for the missing arrays, empty dict for empty data.
@@ -506,7 +506,7 @@ def writeVTP(fn, mesh, fielddata={}, celldata={}, pointdata={}, checkMesh=True,
     - `pointdata`: dictionary of arrays associated to the points (renumbered).
     - `checkMesh`: bool: if True, raises a warning if mesh is not clean.
     - `writernm`: specify which vtk writer should be used.
-     If None the writer is selected based on fn extension.
+      If None the writer is selected based on fn extension.
 
     If the Mesh has property numbers, they are stored in a vtk array named prop.
     Additional arrays can be added and will be written as type double.
@@ -633,10 +633,10 @@ def readVTKObject(fn, samePlex=True, readernm=None):
 
     Returns the same output of convertFomVPD:
 
-        - a list with coords, cells, polygons, lines, vertices numpy arrays
-        - `fielddata`: a dict of {name:fielddata_numpy_array}
-        - `celldata`: a dict of {name:celldata_numpy_array}
-        - `pointdata`: a dict of {name:pointdata_numpy_array}
+    - a list with coords, cells, polygons, lines, vertices numpy arrays
+    - `fielddata`: a dict of {name:fielddata_numpy_array}
+    - `celldata`: a dict of {name:celldata_numpy_array}
+    - `pointdata`: a dict of {name:pointdata_numpy_array}
 
 
     Returns None for the missing data.
@@ -753,6 +753,7 @@ def intersectionWithLines(self, q, q2, method='line', atol=1e-5, closest=False,
       line order.
 
     Returns:
+
     - a fused set of intersection points (Coords)
     - a (1,3) array with the indices of intersection point, line and
       triangle
@@ -963,7 +964,8 @@ def _vtkClipper(self, vtkif, insideout):
         of the selection
 
     Returns:
-      - `m`: list of Mesh of different element types.
+
+    - `m`: list of Mesh of different element types.
 
     In vtk `clip` means that the intersected elements are cut to
     get a part of a mesh. Here vtkClipDataSet has been used.
@@ -1022,7 +1024,7 @@ def _vtkPlane(p, n):
 def _vtkPlanes(p, n):
     """ Set a vtkPlanes implicit function.
 
-     Parameters:
+    Parameters:
 
     - `p`: points of the planes
     - `n`: correspondent normals of the planes
