@@ -316,12 +316,12 @@ def collectFiles(*paths):
     Returns
     -------
     list of :class:`~path.Path`
-        A list of all files under the provided **paths**.
+        A list of all files under the provided ``paths``.
 
     """
     if len(paths) == 0:
         paths = ['.']
-        files = []
+    files = []
     for p in paths:
         if isinstance(p, str):
             p = pf.Path(p)
