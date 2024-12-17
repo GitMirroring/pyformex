@@ -1694,7 +1694,9 @@ def draw(F, **kargs):    # noqa: C901
     _camera = None
     undraw_ = kargs.pop('undraw', None)
     # translate 'clear' to 'clear_' because Attributes doesn't allow 'clear'
-    kargs['clear_'] = kargs.pop('clear', None)
+    clear = kargs.pop('clear', None)
+    if clear:
+        kargs['clear_'] = clear
     # handle the shrink special case: bool or float
     if 'shrink' in kargs:
         if at.isFloat(kargs['shrink']):
