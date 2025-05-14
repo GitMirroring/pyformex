@@ -22,6 +22,11 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+#
+# Example usage to create and install a desktop entry for some version:
+#   $ ./create_desktop_file -a 3.4 -x pyformex-3.4
+#   $ ./install_desktop_file pyformex-3.4
+#
 echo "pyFormex desktop integration"
 . RELEASE
 # Options need be in order:  [-a ANNOT] [-x EXEC] OPTIONS
