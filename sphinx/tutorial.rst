@@ -144,9 +144,7 @@ reloading it. This tutorial will mainly use console and script mode.
   - the console: a single editable line where you can enter Python/pyFOrmex code.
 
 * Enter the following text in the console, behind the prompt. The prompt may look
-  like ``>>>``
-  or ``[#]``
-  where ``#`` is the line number. For simplicity, we
+  like ``>>>`` or ``[#]`` where ``#`` is the line number. For simplicity, we
   always use ``>>>`` in this tutorial.
 
     >>> print("My first pyFormex application")
@@ -171,23 +169,41 @@ reloading it. This tutorial will mainly use console and script mode.
 
    Two parallel lines
 
-* The ``pf`` in ``pf.Formex`` and ``pf.draw`` refers to the ``pyformex`` module.
-  You can see this by entering the command::
+* We can see a textual representation of the model created above by simply
+  entering its name::
+
+    >>> F
+
+  This prints out::
+
+    Formex([[[0., 0., 0.],
+            [1., 0., 0.]],
+
+           [[1., 1., 0.],
+            [0., 1., 0.]]])
+
+  pyFormex contains several classes for representing geometrical models.
+  ``Formex`` and ``Mesh`` are the two most generally applicable ones. They
+  are explained below. In this case a ``Formex`` is used. The numerical data
+  are the coordinates of the begin and end points of the two line segments.
+
+* The ``pf`` in ``pf.Formex`` and ``pf.draw`` refers to the ``pyformex`` main
+  module. You can see this by entering the line::
 
     >>> pf
 
-  which will display something like::
+  This will print something like::
 
     <module 'pyformex' from '...'>
 
-  The whole pyFormex modeling language is available under the ``pf`` alias.
-  If you write a pyFormex script or app, we advise you to put this line
-  near the top imports::
+  In the command line, the whole pyFormex modeling language is available under
+  the ``pf`` alias. When writing advanced pyFormex scripts, the prefered way to
+  import pyformex is::
 
     import pyformex as pf
 
   This will make sure you have the pyFormex language available under ``pf``,
-  just like in this tutorial.
+  just like in the command line.
 
 
 .. _sec:formex:
@@ -264,7 +280,7 @@ Creating a Formex
 =================
 
 There are many ways to create :class:`Formex` instances in your
-scripts. In most cases thsy will just be returned by some
+scripts. In most cases they will just be returned by some
 geometrical operation on existing objects.
 But how do you create a new geometric structure from simple coordinate data?
 Well, there are several ways to do that too, and we'll introduce them one by one.
@@ -297,7 +313,9 @@ be converted automatically.
 The second list level groups the points into elements. In this case
 there are two elements, each containing two points. The outermost list
 level then is the :class:`Formex`: it has plexitude 2 and contains 2
-elements.  But what geometrical entities does this represent? The
+elements.
+
+Now what geometrical entities does a Formex represent? The
 plexitude alone does not specify what kind of geometric objects we are
 dealing about. A 2-plex element would presumably represent a straight
 line segment between two points in space, but it could just as well be
@@ -326,12 +344,11 @@ Go back to the previous example and remove the two central ']' and '[' brackets 
 ::
 
   >>> F = pf.Formex([[[0.,0.], [1.,0.], [1.,1.], [0.,1.]]])
+  >>> pf.resetAll()
   >>> pf.draw(F, color='blue')
 
 With the same data we have now created a 4-plex Formex with only one element.
-Now you will see a square. Note that the draw command allows you to specify
-a color.
-
+Now you will see a blue square.
 .. _`fig:square`:
 
 .. figure:: images/square.png
@@ -340,7 +357,15 @@ a color.
 
    A square.
 
-But wait a minute! Does this represent a square surface, or just the four lines constituting the circumference of the square? Actually, it is a square surface, but since the pyFormex GUI by default displays in wireframe mode, unless you have changed it, you will only see the border of the square. You can make surfaces and solids get fully rendered by selecting the :menuselection:`Viewport --> Render Mode --> Flat` option or using the shortcut |button-flat| button in the toolbar.
+Note that the draw command can take many optional
+arguments to specify how the drawing should look. The pf.resetAll() resets the
+defaults to the initial.
+
+But wait a minute! Does this represent a square surface, or just the four lines
+constituting the circumference of the square? Actually, it is a square surface,
+but since the pyFormex GUI by default displays in wireframe mode, unless you
+have changed it, you will only see the border of the square. You can make
+surfaces and solids get fully rendered by selecting the :menuselection:`Viewport --> Render Mode --> Flat` option or using the shortcut |button-flat| button in the toolbar.
 You will then see
 
 .. _`fig:square-filled`:
@@ -359,60 +384,60 @@ Wireframe` menu option or |button-wireframe| toolbar button.
 Now suppose you want to define a Formex representing the four border
 lines of the square, and not the surface inside that
 border. Obviously, you need a 4 element 2-plex Formex, using data
-structured like this::
+like this::
 
-    F = Formex([[[0.,0.],[0.,1.]],
-                [[0.,1.],[1.,1.]],
-                [[1.,1.],[1.,0.]],
-                [[1.,0.],[0.,0.]]])
-    draw(F,color=blue,clear=True)
+  >>> G = pf.Formex([[[0.,0.],[0.,1.]], [[0.,1.],[1.,1.]],
+  ...                [[1.,1.],[1.,0.]], [[1.,0.],[0.,0.]]])
+  >>> pf.draw(G, color='blue', clear=True)
 
 Try it, and you will see an image identical to the earlier figure
 :ref:`fig:square`.
 But now this image represents four straight lines, while the same
 image formerly represented a square plane surface.
+When modeling geometry, always be aware that what you
+think you see is not necessarily what it really is!
+Changing the rendering mode, the perspective and the viewpoint can
+often help you to find out what the image is really representing.
+But printing out information about the object is the definitive way to
+fully assess it::
 
-.. warning:: When modeling geometry, always be aware that what you
-   think you see is not necessarily what it really is!
+  >>> print(G)
 
-The ``clear=True`` option in the draw statement makes sure the screen
+prints::
+
+  Formex: npoints: 8, nelems: 4, nplex: 2, level: 1, eltype: None
+  BBox: [0. 0. 0.], [1. 1. 0.]
+  Size: [1. 1. 0.]
+
+Or you can just use the shape of the stored coordinate array::
+
+  >>> print(F.shape, G.shape)
+
+which gives::
+
+  (1, 4, 3) (4, 2, 3)
+
+The first contains one element with 4 points (a polygon that happens to be a
+square) and the second contains 4 elements with 2 points each (line segments).
+
+The ``clear=True`` option in the draw statement above makes sure the screen
 is cleared before drawing. By default the pyFormex draw
 statement does not clear the screen but just adds to what was already
 drawn. You can make the ``clear=True`` option the default from the
-:menuselection:`Viewport --> Drawing Options` menu.  Do this now before continuing.
+:menuselection:`Viewport --> Drawing Options` menu or with a command::
 
-Changing the rendering mode, the perspective and the viewpoint can
-often help you to find out what the image is really representing.
-But interrogating the Formex data itself is the definite way to make sure::
+  >>> pf.setDrawOptions(clear=True)
 
-    F = Formex([[[0.,0.],[1.,0.],[1.,1.],[0.,1.]]])
-    print(F.shape)
-    F = Formex([[[0.,0.],[1.,0.]],[[1.,1.],[0.,1.]]])
-    print(F.shape)
-
-.. warning:: In older versions of pyFormex (pre 0.9.0) `shape` was a method,
-   and you had to write `F.shape()` instead of `F.shape`.
-
-
-This will print the length of the three axes of the coordinate array. In
-the first case you get ``(1, 4, 3)`` (1 element of plexitude 4),
-while the second one gives ``(2, 2, 3)`` (2 elements of plexitude 2).
-
-You can also print the whole Formex, using ``print(F)``, giving you the
-coordinate data in a more readable fashion than the list input. The
-last example above will yield:
-``{[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,1.0,0.0; 0.0,1.0,0.0]}``.
-In the output, coordinates are separated by commas and points by
-semicolons. Elements are contained between brackets and the full
-Formex is placed inside braces.
+Do this now before continuing.
 
 
 Until now we have only dealt with plane structures, but 3D structures
 are as easy to create from the coordinate data. The following Formex
 represents a pyramid defined by four points (a tetrahedron)::
 
-    F = Formex([[[0.,0.,0.],[1.,0.,0.],[0.,1.,0.],[0.,0.,1.]]],eltype='tet4')
-    draw(F)
+  >>> H = pf.Formex([[[0.,0.,0.],[1.,0.,0.],[0.,1.,0.],[0.,0.,1.]]],
+  ...     eltype='tet4')
+  >>> pf.draw(H)
 
 Depending on your current rendering mode, this will produce an image
 like one of the following:
