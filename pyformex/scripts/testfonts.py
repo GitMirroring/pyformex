@@ -33,48 +33,58 @@ The save option should probably be refined (overwrite existing?)
 and put into the dialog.
 
 """
-from pyformex.gui.guicore import *
-from pyformex.opengl.actors import *
-from pyformex.opengl.textext import *
-
+import pyformex as pf
+# from pyformex.opengl.actors import *
+# from pyformex.opengl.textext import *
 
 
 def run():
-    clear()
-    do_save = ack("Save the generated texturefonts to pyformex/fonts? "
-                  "Only do so if you know what you're doing!")
-    lights(False)
+    pf.clear()
+    fontdir = pf.cfg['userconfdir'] / 'fonts'
+    if not fontdir.exists():
+        pf.mkdir(fontdir)
+
+    fontdir = pf.askDirname(fontdir, caption="Where to store the texture fonts")
+    do_save = fontdir is not None and fontdir.is_writable_dir()
+    if do_save:
+        print(f"Generated texture fonts will be stored in {fontdir}")
+
+    pf.flat()
     interactive = True
-    for f in utils.listMonoFonts():
-        run1(f, save=do_save)
+    for filename in pf.utils.listMonoFonts():
+        run1(filename, size=24, save=do_save)
         if interactive:
-            ans = ask("Quit, Continue (silent) with all fonts, or show Next font?", ["Quit", "Continue", "Next"])
+            ans = pf.ask("Quit, Continue (silent) with all fonts, or show Next font?", ["Quit", "Continue", "Next"])
             if ans == "Quit":
                 break
             elif ans == "Continue":
                 interactive = False
         else:
-            sleep(1)
+            pf.sleep(1)
 
 
-def run1(f, save=False):
-    clear()
-    print(f)
-    font = FontTexture(f, 24, save=save)
-    nrows, ncols = font.layout
+def run1(filename, size=24, save=False):
+    pf.clear()
+    print(filename)
+    if save:
+        pngfile = f"{filename.stem}_{size}.png"
+        print(f"Save to {pngfile}")
+    font = pf.FontTexture(filename, 24, saveto=pngfile)
+    print(font.__dict__)
+    ncols, nrows = font.ncols, font.nrows
     x, y = 20, pf.canvas.getSize()[1] - 20
-    drawText(f, (x, y), font=font, size=24)
+    pf.drawText(filename, (x, y), font=font, size=24)
     c = np.arange(32, 128).reshape(nrows, ncols)
     a = [''.join([chr(c) for c in range(32+i*ncols, 32+(i+1)*ncols)])
          for i in range(nrows)]
     #print(a)
     for ai in a:
         y -= 32
-        drawText(ai, (x, y), font=font, size=24)
+        pf.drawText(ai, (x, y), font=font, size=24)
     for size in (12, 18, 24, 32, 40, 48):
         y -= size+8
-        drawText(f"This is a sample at size {size}", (x, y), font=font,
-                 size=size)
+        pf.drawText(f"This is a sample at size {size}", (x, y), font=font,
+                    size=size)
 
 
 if __name__ == '__draw__':
