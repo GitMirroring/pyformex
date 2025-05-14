@@ -36,10 +36,10 @@ import sys
 import datetime
 start_time = datetime.datetime.now()
 __prog__ = "pyformex"
-__version__ = "3.5.1"
+__version__ = "3.5.2"
 __revision__ = __version__
 __branch__ = "master"
-Copyright = 'Copyright (C) 2004-2024 Benedict Verhegghe'
+Copyright = 'Copyright (C) 2004-2025 Benedict Verhegghe'
 Url = 'http://pyformex.org'
 Description = ("pyFormex is a tool for generating, manipulating and "
                "transforming large geometrical models of 3D structures "
