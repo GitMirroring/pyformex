@@ -44,12 +44,12 @@ _name = pf.Path(__file__).stem
 
 def run():
     pf.clear()
-    text = 'abç°ë€→☺\N{cancer}'
-    pf.drawText(text, pos=(200,200), font=pf.FontTexture(charlist=text))
+    text = 'abç°ë€→☺\N{cancer}ab'
+    pf.drawText(text, pos=(200,200), font=pf.FontTexture(charset=text))
     pf.drawText(text, pos=(200,100), size=28,
-                font=pf.FontTexture(size=28, charlist=text))
+                font=pf.FontTexture(size=28, charset=text))
     pf.drawText(text, pos=(0,0,0), size=28,
-                font=pf.FontTexture(size=28, charlist=text))
+                font=pf.FontTexture(size=28, charset=text))
 
 
 if __name__ == '__draw__':
