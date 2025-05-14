@@ -29,11 +29,11 @@
 # pyFormex startup script
 #
 
-get_versions() {
+get_pyf_versions() {
     compgen -c pyformex|grep -E '^pyformex(-[0-9.]+)?$'|sort|uniq
 }
 
-list_versions() {
+list_pyf_versions() {
     [ -z "$VERSIONS" ] && VERSIONS=$(getversions)
     echo "Available pyFormex versions:"
     for ver in $VERSIONS; do
@@ -41,11 +41,11 @@ list_versions() {
     done
 }
 
-exec_version() {
+exec_pyf_version() {
     # Execute VERSION option
-    VERSIONS=$(get_versions)
+    VERSIONS=$(get_pyf_versions)
     if [ "$VERSION" = '?' ]; then
-	list_versions
+	list_pyf_versions
 	exit 0
     else
 	for ver in $VERSIONS; do
@@ -58,10 +58,21 @@ exec_version() {
 	    fi
 	done
 	echo "No such pyFormex version: $VERSION"
-	list_versions
+	list_pyf_versions
 	exit 2
     fi
     exit 3
+}
+
+# Check that we can execute the requested python version
+#   $1 = VERSION
+check_python_version() {
+    type -t "$PYTHON" >/dev/null || {
+	echo "No such executable Python interpreter: $PYTHON"
+	echo "Check your installation and/or specify correct Python version with the -P option"
+	exit 4
+    }
+    PYVER=$($PYTHON -V | sed 's/.* //')
 }
 
 ################################
@@ -76,7 +87,7 @@ VERSION=   # A specified pyFormex version
 
 # Undocumented PRE-pyformex options
 # -D      debug this script and remove -O options (should be given as first)
-# -Ppyver Python version to use, default is 3
+# -Pver   Python version to use, default is 3
 # -V      show installed pyformex versions
 # -Vver:  use pyFormex version ver
 # anything but --*, -h, -c, -m: PYTHON options
@@ -100,14 +111,14 @@ done
 # Remaining args are passed to pyFormex
 
 if [ -n "$VERSION" ]; then
-    exec_version
+    exec_pyf_version
 fi
 
 script=$(readlink -f $0)
 scriptdir=$(dirname $script)
 PYFORMEX_PATH=${PYFORMEX_PATH:-$(dirname $scriptdir)}
-PYVER=$($PYTHON -V | sed 's/.* //')
 export PYFORMEX_PATH
+check_python_version
 
 $ECHO "Script: $0"
 $ECHO "Pid: $$"
