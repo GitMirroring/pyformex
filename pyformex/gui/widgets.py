@@ -2236,6 +2236,7 @@ class Dialog(QtWidgets.QDialog):
                  prefix='', autoprefix=False, flat=None,
                  scroll=False, buttonsattop=pf.cfg['gui/buttonsattop'],
                  size='smart',  # align_right=False,
+                 **kargs,  # ignore extra arguments
                  ):
         """Create a dialog window to let the user input some values."""
         if parent is None:
