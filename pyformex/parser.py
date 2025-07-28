@@ -105,15 +105,17 @@ short alias: -c, -h, -v.
 
 The 'pyformex' executable script also accepts some Python related short options
 that influence the Python interpreter startup and pyFormex package selection.
-These startoptions must be specified before the pyFormex options and arguments.
-Any long option ('--*), '-h', '-c', or '--' will end the startoptions and
-pass the remaining ones to pyFormex. Startoptions can not be used when pyFormex
-is launched from an already running Python interpreter. If a startoption
-takes a parameter, it should be joined with the option like in '-Wdefault'.
+These startup options must be specified before the pyFormex options and
+arguments.
+Any long option ('--*), '-h', '-c', or '--' will end the startup options and
+pass the remaining ones to pyFormex. Startup options can not be used when
+pyFormex is launched from an already running Python interpreter. If a startup
+option takes a parameter, it should be joined with the option like in
+'-Wdefault'.
 
 
 
-<raw>startoptions:
+<raw>startup options:
   -D      Show the executable script verbose output, do not use Python
           optimizations and acknowledge assert statements.
   -PVER   Use Python3 version VER. If provided, a Python executable 'pythonVER'
