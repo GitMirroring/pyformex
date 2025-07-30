@@ -70,10 +70,10 @@ def font2texture(filename, size=24, charset=None, saveto=None):
     --------
     >>> font = pf.utils.defaultMonoFont()
     >>> pngfile = pf.cfg['tmpdir'] / 'testfont.png'
-    >>> im, info = font2texture(font, 24, charset='abcé°€', saveto=pngfile)
+    >>> im, info = font2texture(font, 24, charset='€abcé°b', saveto=pngfile)
     >>> rim = Image.open(pngfile)
     >>> print(rim.text)
-    {'size': '24', 'nrows': '1', 'ncols': '6', 'charset': 'abcé°€'}
+    {'size': '24', 'nrows': '1', 'ncols': '6', 'charset': 'abc°é€'}
     """
     from pyformex import freetype as ft   # lazy loading
     if pf.debugon(pf.DEBUG.FONT):
