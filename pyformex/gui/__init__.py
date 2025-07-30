@@ -47,26 +47,35 @@ known_bindings = {
     'pyside6': '',
     'pyqt6': '',
 }
+ok_bindings = ('pyside2', 'pyqt5')
+
+emsg = ''
 if sys.version_info.minor >= 12:
+    emsg = "\nAlso, be aware that PySide2 does not work with Python >= 3.12."
     del known_bindings['pyside2']  # PySide2 segfaults with Python 3.12
 
-# bindings = pf.options.bindings
-# if not bindings:
-bindings = pf.cfg['gui/bindings'].lower()
+if 'gui/bindings' in pf.cfg.keys():
+    # explicit --bindings option used
+    if pf.cfg['gui/bindings'][-1:] == '6':
+        # WARN FOR EXPERIMENTAL QT6
+        print("""
+You forced the use of Qt6! Support for Qt6 in pyFormex is currently
+experimental and incomplete, and only intended for development purposes.
+USE AT YOUR OWN RISK!
+""")
 
+bindings = pf.cfg['gui/bindings'].lower()
 if bindings in known_bindings:
-    # Force use of thiese bindings
+    # Force use of these bindings
     pf.Module.require(bindings, known_bindings[bindings])
 else:
-    # Try using any existing bindings
+    # Try using any existing bindings from ok_bindings
     bindings = ''
-    for b in known_bindings:
+    for b in ok_bindings:
         if pf.Module[b].detect():
             bindings = b
             pf.Module.require(bindings, known_bindings[bindings])
             break
-
-# print(f"USING {bindings=}")
 
 # Import the proper bindings: import these modules only from here!
 if bindings == 'pyside2':
@@ -80,14 +89,16 @@ elif bindings == 'pyqt6':
     from PyQt6 import QtCore, QtGui, QtOpenGL, QtWidgets, \
         QtOpenGLWidgets  # noqa: F401
 else:
+    # The pyFormex GUI requires Python3 bindings for the Qt5 or Qt6 libraries.
+    # They are available as PySide2, PyQt5, PySide6 or PyQt6, but I couldn't find
     raise ValueError("\n" + "*"*40 + """
-The pyFormex GUI requires Python3 bindings for the Qt5 or Qt6 libraries.
-They are available as PySide2, PyQt5, PySide6 or PyQt6, but I couldn't find
+The pyFormex GUI requires Python3 bindings for the Qt5 libraries.
+They are available as PySide2 or PyQt5, but I couldn't find
 either of them, so I can not continue.
 Install one of these bindings and then try again.
 If it comes in several subpackages, install at least the
 QtCore, QtGui, QtOpenGL and QtWidgets components.
-""" + "*"*40)
+""" + emsg + "*"*40)
 
 # Fix some uncompatible naming: import these names only from here!
 if bindings[:6] == 'pyside':

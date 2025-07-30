@@ -367,8 +367,8 @@ Other Python options reported by 'python3 -h' may or may not be applicable.
         default=None,
         help="Override the configuration setting for the Qt5 bindings. "
         "Available bindings are 'pyside2' or 'pyqt5'."
-        "A value 'any' may be given to let pyFormex find out which "
-        "bindings are available and use one of these.",
+        "Any not recognized value will make pyFormex search for one of "
+        "the available bindings and use that one.",
     )
     MO(
         "--memtrack",
