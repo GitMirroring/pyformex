@@ -92,8 +92,8 @@ class Matrix4(np.ndarray):
         self._gl = getattr(obj, '_gl', None)
 
 
-    def __array_wrap__(self, out_arr, context=None):
-        res = super().__array_wrap__(out_arr, context)
+    def __array_wrap__(self, out_arr, context=None, return_scalar=False):
+        res = super().__array_wrap__(out_arr, context, return_scalar)
         if type(res) == Matrix4 and (
                 res.dtype != DTYPE or res.shape != (4, 4)
         ):
