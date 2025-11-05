@@ -31,6 +31,7 @@ test_debian_13:
   only:
     refs:
       - master
+      - benedict
 
 test_ubuntu_22_04:
   extends: test
