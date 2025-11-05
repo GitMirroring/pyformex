@@ -37,7 +37,7 @@ probe() {
     echo "Probed OS is $target"
 }
 
-# Find equivalent
+# Set equivalent target
 equivalent() {
     case $target in
 	Debian:11 | Devuan:4 | Debian:10 | Ubuntu:20.04 | Devuan:3 )
@@ -45,6 +45,9 @@ equivalent() {
 	    ;;
 	Debian:12 | Devuan:5 )
 	    target='Debian:12'
+	    ;;
+	Debian:13 | Devuan:6 )
+	    target='Debian:13'
 	    ;;
 	* )
 	    echo "Nothing known about $target."
@@ -54,14 +57,21 @@ equivalent() {
     esac
 }
 
-bindings="python3-pyside2.qtcore python3-pyside2.qtgui python3-pyside2.qtwidgets python3-pyside2.qtopengl"
-extra="python3-pydicom python3-meshio python3-h5py"
 
 # Configure for target
+bindings_pyside2="python3-pyside2.qtcore python3-pyside2.qtgui python3-pyside2.qtwidgets python3-pyside2.qtopengl"
+bindings_pyqt5="python3-pyqt5 python3-pyqt5.qtopengl python3-pyqt5.sip"
+extra="python3-pydicom python3-meshio python3-h5py"
+
 config() {
     case $target in
 	Debian:11 | Debian:12 )
 	    extra="$extra python3-wheel"
+	    bindings="$bindings_pyside2"
+	    ;;
+	Debian:13 )
+	    extra="$extra python3-wheel"
+	    bindings="$bindings_pyqt5"
 	    ;;
     esac
 }
