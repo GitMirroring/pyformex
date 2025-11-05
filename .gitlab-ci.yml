@@ -24,6 +24,14 @@ test_debian_11:
     refs:
       - master
 
+test_debian_13:
+  extends: test
+  image: debian:13
+  when: manual
+  only:
+    refs:
+      - master
+
 test_ubuntu_22_04:
   extends: test
   image: ubuntu:22.04
