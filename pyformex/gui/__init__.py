@@ -47,7 +47,6 @@ known_bindings = {
     'pyside6': '',
     'pyqt6': '',
 }
-ok_bindings = ('pyside2', 'pyqt5')
 
 emsg = ''
 if sys.version_info.minor >= 12:
@@ -64,7 +63,15 @@ experimental and incomplete, and only intended for development purposes.
 USE AT YOUR OWN RISK!
 """)
 
+ok_bindings = tuple(bindings for bindings in ('pyside2', 'pyqt5')
+               if bindings in known_bindings)
+
 bindings = pf.cfg['gui/bindings'].lower()
+
+# print(f"{known_bindings=}")
+# print(f"{ok_bindings=}")
+# print(f"{bindings=}")
+
 if bindings in known_bindings:
     # Force use of these bindings
     pf.Module.require(bindings, known_bindings[bindings])
@@ -76,6 +83,7 @@ else:
             bindings = b
             pf.Module.require(bindings, known_bindings[bindings])
             break
+
 
 # Import the proper bindings: import these modules only from here!
 if bindings == 'pyside2':
