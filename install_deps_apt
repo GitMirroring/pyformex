@@ -2,7 +2,7 @@
 #
 # Install all pyFormex dependencies on a deb-like OS
 #
-DEFAULT=Debian:12
+DEFAULT=debian:13
 
 usage() {
     cat <<EOF
@@ -10,22 +10,28 @@ Usage: $(basename $0) [TARGET [PKG...]]
 
 Installs all pyFormex dependencies on Debian/Ubuntu like systems.
 
-  TARGET: the target distribution. The default is Debian 10. Most recent
-          distributions will install fine with this option. For some
-          older distributions, the following alternative targets may be tried:
-	  Debian:9.
+  TARGET: the target distribution. The value is always converted to lower case.
+          The default is $DEFAULT. Most recent distributions will install fine
+          with this option. For some older distributions, the following
+          alternative targets may be tried: debian:12. debian:11.
 	  If not specified, the distribution is probed and if known to be
 	  compatible with one of the existing targets, that target is used.
-	  Thus, e.g. Ubuntu:20.04 will use Debian:10, while Ubuntu:18.04 will
-	  use Debian:9
-
+	  Thus, e.g. devuan:6 will use debian:13 and ubuntu:22.04 will use
+          debian:12
   PKG: extra package(s) to be installed
 
 EOF
 }
 
+
 # Probe OS
-probe() {
+os_probe() {
+    ID=$(sed -n 's/^ID=//p' /etc/os-release)
+    VERSION_ID=$(sed -n '/^VERSION_ID=/s|.*=\"\(.*\)\"|\1|p' /etc/os-release)
+    target="$ID:$VERSION_ID"
+}
+
+lsb_probe() {
     type -f lsb_release || apt-get install -y lsb-release || {
 	>&2 echo "Can not probe distribution: will try default"
 	target="$DEFAULT"
@@ -34,25 +40,33 @@ probe() {
     distro="$(lsb_release -s -i)"
     release="$(lsb_release -s -r)"
     target="$distro":"$release"
+}
+
+probe() {
+    if [ -f /etc/os-release ]; then
+	os_probe
+    else
+	lsb_probe
+    fi
     echo "Probed OS is $target"
 }
 
 # Set equivalent target
 equivalent() {
     case $target in
-	Debian:11 | Devuan:4 | Debian:10 | Ubuntu:20.04 | Devuan:3 )
-	    target='Debian:11'
+	debian:13 | devuan:6 )
+	    target='debian:13'
 	    ;;
-	Debian:12 | Devuan:5 )
-	    target='Debian:12'
+	debian:12 | devuan:5 )
+	    target='debian:12'
 	    ;;
-	Debian:13 | Devuan:6 )
-	    target='Debian:13'
+	debian:11 | devuan:4 )
+	    target='debian:11'
 	    ;;
 	* )
 	    echo "Nothing known about $target."
 	    echo "I will try the default."
-	    target='Debian:11'
+	    target="$DEFAULT"
 	    ;;
     esac
 }
@@ -65,13 +79,13 @@ extra="python3-pydicom python3-meshio python3-h5py"
 
 config() {
     case $target in
-	Debian:11 | Debian:12 )
-	    extra="$extra python3-wheel"
-	    bindings="$bindings_pyside2"
-	    ;;
-	Debian:13 )
+	debian:13 )
 	    extra="$extra python3-wheel"
 	    bindings="$bindings_pyqt5"
+	    ;;
+	debian:12 | debian:11)
+	    extra="$extra python3-wheel"
+	    bindings="$bindings_pyside2"
 	    ;;
     esac
 }
@@ -79,12 +93,12 @@ config() {
 # Execution starts here
 target=$1
 shift
-apt-get update
 
 [ -n "$target" ] || probe
+target=${target,,}  # Convert to lower case
 
 equivalent
-echo "Installing pyFormex dependencies for $target"
+echo "Installing pyFormex dependencies for target $target"
 
 config
 
@@ -97,6 +111,7 @@ pkgs="python3 make gcc pkg-config git lsb-release unzip python3-setuptools \
   python3-pytest python3-git \
   ${extra}"
 
+apt-get update
 DEBIAN_FRONTEND=noninteractive apt-get install -y ${pkgs} $@
 exitcode=$?
 echo ""
