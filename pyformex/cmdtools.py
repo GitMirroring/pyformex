@@ -235,7 +235,7 @@ def run_doctest(modules):
     """
     ## Initialize numpy ##
     # Note: this will use factory settings
-    pf._startup.initialize_numpy(version=pf._startup.numpy_version,
+    pf._startup.initialize_numpy(version=pf._meta._numpy_version,
                                  printoptions=pf.cfg['numpy/printoptions'],
                                  typelessdata=pf.cfg['numpy/typelessdata'])
     pf._doctest = True

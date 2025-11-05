@@ -123,8 +123,6 @@ STATICDIRS= pyformex/data/README pyformex/icons/README \
 
 PYTHON ?= python3
 STAMP= stamp
-VERSIONSTRING= __version__ = ".*"
-NEWVERSIONSTRING= __version__ = "${RELEASE}"
 
 PKGVER= ${PKGNAME}-${RELEASE}
 PKG= ${PKGVER}.tar.gz
@@ -191,7 +189,7 @@ bumpversion:
 	make version
 
 # Fix version in the source files after changing RELEASE file
-version: ${PYFORMEXDIR}/__init__.py \
+version: ${PYFORMEXDIR}/_meta.py \
          ${PYFORMEXDIR}/pyformexrc \
          ${PYFORMEXDIR}/pyformex \
 	 install.sh \
@@ -201,10 +199,9 @@ version: ${PYFORMEXDIR}/__init__.py \
          ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${SPHINXDIR}/Makefile
 	make showversion
 
-${PYFORMEXDIR}/__init__.py: RELEASE
+${PYFORMEXDIR}/_meta.py: RELEASE
 	sed -i \
-	    -e 's|${VERSIONSTRING}|${NEWVERSIONSTRING}|' \
-	    -e "/^Copyright/s|2004-....|2004-$$(date +%Y)|" \
+	    -e "/^__version__ =/s|=.*|= \'${RELEASE}'|" \
 	    -e "/^_minimal_version =/s|=.*|= $(strip ${MINVERSION})|" \
 	    -e "/^_target_version =/s|=.*|= $(strip ${TGTVERSION})|" \
 	    -e "/^_numpy_version =/s|=.*|= $(strip ${NUMPYVERSION})|" \
@@ -251,15 +248,15 @@ ${DESKTOPFILES}: RELEASE ./create_desktop_file
 
 #Stamp.stamp: SHELL:=/bin/bash   # setting the shell to bash for this one
 Stamp.stamp: Stamp.template RELEASE
-	LANG=C; DATE="$$(date)"; ${STAMP} -t$< header="This file is part of pyFormex ${VERSION}  ($$DATE)" copyright="2007-$${DATE: -4}" -s$@
+	LANG=C; DATE="$$(date)"; ${STAMP} -t$< header="This file is part of pyFormex ${VERSION}  ($$DATE)" copyright="2004-$${DATE: -4}" -s$@
 
 #Stamp.static: SHELL:=/bin/bash   # setting the shell to bash for this one
 Stamp.static: Stamp.template
-	LANG=C; DATE="$$(date)"; ${STAMP} -t$< header='This file is part of pyFormex.' copyright="2007-$${DATE: -4}" -s$@
+	LANG=C; DATE="$$(date)"; ${STAMP} -t$< header='This file is part of pyFormex.' copyright="2004-$${DATE: -4}" -s$@
 
 #Stamp.staticdir: SHELL:=/bin/bash   # setting the shell to bash for this one
 Stamp.staticdir: Stamp.template
-	LANG=C; DATE="$$(date)"; ${STAMP} -t$< header='The files in this directory are part of pyFormex.' copyright="2007-$${DATE: -4}" -s$@
+	LANG=C; DATE="$$(date)"; ${STAMP} -t$< header='The files in this directory are part of pyFormex.' copyright="2004-$${DATE: -4}" -s$@
 
 printstampable:
 	@for f in ${STAMPABLE}; do echo $$f; done

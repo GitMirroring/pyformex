@@ -29,5 +29,5 @@
 .. common definitions for pyFormex documentation
 
 .. |pyformex| replace:: pyFormex
-.. |year| replace:: 2024
+.. |year| replace:: 2025
 .. |latest| replace:: 4.0

@@ -468,7 +468,7 @@ def main(args=[]):  # noqa: C901
 
     ## Initialize numpy ##
     # Note: this will use user settings
-    pf._startup.initialize_numpy(version=pf._startup.numpy_version,
+    pf._startup.initialize_numpy(version=pf._meta._numpy_version,
                                  printoptions=pf.cfg['numpy/printoptions'],
                                  typelessdata=pf.cfg['numpy/typelessdata'])
 

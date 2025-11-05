@@ -33,27 +33,13 @@ import os
 import importlib.machinery
 
 import pyformex as pf
+from pyformex._meta import _minimal_version, _target_version
 from pyformex.path import Path
 
 __all__ = ['version', 'fullversion', 'banner', 'printwrap',
            'FatalError', 'RequirementsError', 'ImplementationError',
            'pyformexdir', '_installtype', 'Path'
            ]
-
-__revision__ = pf.__version__
-__branch__ = "master"
-
-# Intended Python and NumPy versions
-# We support 3.8+ only, because we use self documenting f-strings
-minimal_version = 0x03080000
-target_version = 0x030B0000
-numpy_version = ['>=1.16', '<2.0']
-
-_license_ = (
-    "pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, "
-    "and you are welcome to redistribute it under the conditions of the "
-    "GNU General Public License, version 3 or later. For details see the "
-    "LICENSE file or the Help/License menu option in the GUI.")
 
 def version():
     """Return a string with the pyFormex name and version"""
@@ -69,7 +55,7 @@ def fullversion():
 
 def banner():
     """Return the program banner"""
-    return f"{pf.fullversion()}  (C) Benedict Verhegghe\n" + _license_ + '\n'
+    return f"{pf.fullversion()}  (C) Benedict Verhegghe\n" + pf._meta._license_ + '\n'
 
 
 messages = []
@@ -110,19 +96,19 @@ def human_version(v):
     return f"{v>>24}.{(v & 0x00FF0000) >> 16}"
 
 
-if sys.hexversion < minimal_version:
+if sys.hexversion < _minimal_version:
     # Older than minimal
     y = human_version(sys.hexversion)
-    m = human_version(minimal_version)
+    m = human_version(_minimal_version)
     raise RequirementsError(f"""\
 Your Python version is {y}, but pyFormex requires Python >= {m}.
 We advice you to upgrade your Python version.
 """)
 
-if sys.hexversion & 0xFFFF0000 > target_version:
+if sys.hexversion & 0xFFFF0000 > _target_version:
     # Major,minor newer than target:
     y = human_version(sys.hexversion)
-    t = human_version(target_version)
+    t = human_version(_target_version)
     messages.append(
         f"Your Python version is {y}, but {version()} has only been tested\n"
         f"with Python <= {t}. We expect {version()} to run correctly with\n"

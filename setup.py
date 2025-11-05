@@ -36,7 +36,7 @@ import numpy as np
 from setuptools import setup, Extension
 
 # pyFormex release
-RELEASE = '4.0.dev1'
+RELEASE = '4.0.dev2'
 
 
 def major(v):
@@ -52,7 +52,7 @@ def human_version(v):
     return f"{major(v)}.{minor(v)}"
 
 # Required Python version
-REQVERSION = 0x03090000
+REQVERSION = 0x03090000  
 if sys.hexversion < REQVERSION:
     ver = human_version(sys.hexversion)
     reqver = human_version(REQVERSION)
@@ -194,7 +194,7 @@ def run_setup(options):
         install_requires=[
             'numpy',
             'scipy',
-            'pyside2',
+            'pyqt5',
             'pyopengl',
             'pillow',
             'docutils',
