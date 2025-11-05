@@ -52,7 +52,7 @@ def human_version(v):
     return f"{major(v)}.{minor(v)}"
 
 # Required Python version
-REQVERSION = 0x03090000  
+REQVERSION = 0x03090000
 if sys.hexversion < REQVERSION:
     ver = human_version(sys.hexversion)
     reqver = human_version(REQVERSION)
@@ -179,7 +179,6 @@ def run_setup(options):
             'Intended Audience :: End Users/Desktop',
             'Intended Audience :: Science/Research',
             'Intended Audience :: Education',
-            'License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)',
             'Operating System :: POSIX :: Linux',
             'Operating System :: POSIX',
             'Operating System :: OS Independent',
