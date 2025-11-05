@@ -1,5 +1,5 @@
 default:
-  image: debian:12
+  image: debian:13
 
 stages:
   - test
@@ -16,6 +16,15 @@ test:
     - bash install_deps_apt
     - bash run_tests lib import version doctest pytest
 
+
+test_debian_12:
+  extends: test
+  image: debian:12
+  when: manual
+  only:
+    refs:
+      - master
+
 test_debian_11:
   extends: test
   image: debian:11
@@ -24,22 +33,13 @@ test_debian_11:
     refs:
       - master
 
-test_debian_13:
-  extends: test
-  image: debian:13
-  when: manual
-  only:
-    refs:
-      - master
-      - benedict
-
-test_ubuntu_22_04:
-  extends: test
-  image: ubuntu:22.04
-  when: manual
-  only:
-    refs:
-      - master
+# test_ubuntu_22_04:
+#   extends: test
+#   image: ubuntu:22.04
+#   when: manual
+#   only:
+#     refs:
+#       - master
 
 build:
   stage: build
@@ -54,13 +54,13 @@ build:
       - _install/pyformex-*.tar.gz
     expire_in: 1 week
 
-build_debian_11:
-  extends: build
-  image: debian:11
-  when: manual
-  only:
-    refs:
-      - master
+# build_debian_11:
+#   extends: build
+#   image: debian:11
+#   when: manual
+#   only:
+#     refs:
+#       - master
 
 pages:
   stage: deploy
