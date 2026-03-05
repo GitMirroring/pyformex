@@ -80,13 +80,13 @@ class Coords(np.ndarray):
     The last axis of the :class:`Coords` however always has a length equal
     to 3. Each set of 3 values along the last axis are the coordinates (in a
     global 3D cartesian coordinate system) of a single point in space.
-    The full Coords array thus is a collection of points. It the array is
+    The full Coords array thus is a collection of points. If the array is
     2-dimensional, the Coords is a flat list of points. But if the array
     has more dimensions, the collection of points itself becomes structured.
 
     The float datatype is only checked at creation time. It is the
-    responsibility of the user to keep this consistent
-    throughout the lifetime of the object.
+    responsibility of the user to keep this consistent throughout the
+    lifetime of the object.
 
     Note
     ----
@@ -119,8 +119,7 @@ class Coords(np.ndarray):
         If no data are provided, an empty Coords with shape (0,3) is created.
     dtyp: float datatype, optional
         It not provided, the datatype of ``data`` is used, or the default
-        :py:attr:`~arraytools.Float` (which is equivalent to
-        :data:`numpy.float32`).
+        :py:attr:`~arraytools.Float` (set to :data:`numpy.float32`).
     copy: bool
         If True, the data are copied. The default setting will try to use
         the original data if possible, e.g. if `data` is a correctly shaped and
@@ -128,9 +127,10 @@ class Coords(np.ndarray):
 
     Returns
     -------
-    : Coords
-        An instance of the Coords class, which is basically an ndarray
-        of floats, with the last axis having a length of 3.
+    Coords
+        An instance of the Coords class, which is basically a
+        :class:`numpy.ndarray` of floats, with the last axis having a
+        length of 3.
 
 
     The Coords instance has a number of attributes that provide views on
@@ -188,32 +188,12 @@ class Coords(np.ndarray):
      [1. 1. 0.]
      [0. 1. 0.]]
 
+    Create an empty Coords object:
+
+    >>> E = Coords()
+    >>> print(E)
+    []
     """
-    # REMOVED from docstring:
-
-    # Attributes
-    # ----------
-    # xyz: float array
-    #     The full coordinate array as an ndarray.
-    # x: float array
-    #     The X coordinates of the points as an ndarray with shape
-    #     :meth:`pshape()`.
-    # y: float array
-    #     The Y coordinates of the points as an ndarray with shape
-    #     :meth:`pshape()`.
-    # z: float array
-    #     The Z coordinates of the points as an ndarray with shape
-    #     :meth:`pshape()`.
-    # xy: float array
-    #     The X and Y coordinates of the points as an ndarray with shape
-    #     :meth:`pshape()` + (2,).
-    # xz: float array
-    #     The X and Z coordinates of the points as an ndarray with shape
-    #     :meth:`pshape()` + (2,).
-    # yz: float array
-    #     The Y and Z coordinates of the points as an ndarray with shape
-    #     :meth:`pshape()` + (2,).
-
     _exclude_members_ = ['actor', 'swapaxes']
 
     #
@@ -270,7 +250,7 @@ class Coords(np.ndarray):
 
         # Make sure dtype is a float type
         # This should not be needed in view of the above
-        assert (ar.dtype.kind == 'f')
+        assert ar.dtype.kind == "f"
 
         # Transform 'subarr' from an ndarray to our new subclass.
         ar = ar.view(clas)
@@ -282,7 +262,6 @@ class Coords(np.ndarray):
     def __is_valid__(obj):
         """Check that an array is valid as Coords"""
         return obj.shape[-1] == 3
-
 
     # overload some some ndarray methods that could easily return
     # invalid Coords
@@ -306,22 +285,47 @@ class Coords(np.ndarray):
 
     @property
     def xyz(self):
-        """Returns the coordinates of the points as an ndarray.
+        """Return the coordinates of the points as numpy.ndarray.
 
-        Returns an ndarray with shape `self.shape` except last axis
-        is reduced to 2, providing a view on all the coordinates
-        of all the points.
+        Returns
+        -------
+        numpy.ndarray
+            A view on the coordinates of all points as a NumPy ndarray.
 
+        Notes
+        -----
+        The returned array is a view on the data, not a copy.
+        Modifying it will change the underlying ``Coords``.
+
+        Examples
+        --------
+        >>> X = Coords(np.arange(6).reshape(1, 2, 3))
+        >>> print(X.xyz)
+        [[[0. 1. 2.]
+          [3. 4. 5.]]]
         """
         return self.view(np.ndarray)
 
     @property
     def x(self):
-        """Returns the X-coordinates of all points.
+        """Return the X-coordinates of all points.
 
-        Returns an ndarray with shape `self.pshape()`, providing a view
-        on the X-coordinates of all the points.
+        Returns
+        -------
+        numpy.ndarray
+            A view on the X-coordinates of all points, with shape equal to
+            ``self.pshape()``.
 
+        Notes
+        -----
+        The returned array is a view on the data, not a copy.
+        Modifying it will change the underlying ``Coords``.
+
+        Examples
+        --------
+        >>> X = Coords(np.arange(6).reshape(2, 3))
+        >>> print(X.x)
+        [0. 3.]
         """
         return self.xyz[..., 0]
 
@@ -424,6 +428,45 @@ class Coords(np.ndarray):
         return self
 
     ################ end property methods ##########
+
+
+    def set(self, f):
+        """Set the coordinates from those in the given array.
+
+        Parameters
+        ----------
+        f: float :term:`array_like`, broadcastable to self.shape.
+            The coordinates to replace the current ones. This can not
+            be used to chage the shape of the Coords.
+
+        Raises
+        ------
+        ValueError:
+            If the shape of `f` does not allow broadcasting to `self.shape`.
+
+        Examples
+        --------
+        >>> x = Coords([[0],[1],[2]])
+        >>> print(x)
+        [[0.  0.  0.]
+         [1.  0.  0.]
+         [2.  0.  0.]]
+        >>> x.set([0.,1.,0.])
+        >>> print(x)
+        [[0.  1.  0.]
+         [0.  1.  0.]
+         [0.  1.  0.]]
+
+        """
+        f = at.checkArray(f, kind='f', allow='i')
+        if at.checkBroadcast(self.shape, f.shape) != self.shape:
+            raise ValueError("Invalid array shape")
+        self[...] = f      # do not be tempted to use self = f !
+
+    #######################################################################
+    #
+    #   Methods for printing purposes.
+    #
 
     __repr__ = at.array_repr0
 
@@ -602,14 +645,14 @@ class Coords(np.ndarray):
             Each character should be one of the following
 
                 - '-': use the minimal value for that coordinate,
-                - '+': use the minimal value for that coordinate,
+                - '+': use the maximal value for that coordinate,
                 - '0': use the middle value for that coordinate.
 
             Any other character will set the corresponding coordinate to zero.
 
         Notes
         -----
-        A string '000' is equivalent with center(). The values '---' and
+        A string '000' is equivalent with :meth:`center`. The values '---' and
         '+++' give the points of the bounding box.
 
         See Also
@@ -1479,40 +1522,6 @@ class Coords(np.ndarray):
 
 
     ########################################################################
-
-
-    def set(self, f):
-        """Set the coordinates from those in the given array.
-
-        Parameters
-        ----------
-        f: float :term:`array_like`, broadcastable to self.shape.
-            The coordinates to replace the current ones. This can not
-            be used to chage the shape of the Coords.
-
-        Raises
-        ------
-        ValueError:
-            If the shape of `f` does not allow broadcasting to `self.shape`.
-
-        Examples
-        --------
-        >>> x = Coords([[0],[1],[2]])
-        >>> print(x)
-        [[0.  0.  0.]
-         [1.  0.  0.]
-         [2.  0.  0.]]
-        >>> x.set([0.,1.,0.])
-        >>> print(x)
-        [[0.  1.  0.]
-         [0.  1.  0.]
-         [0.  1.  0.]]
-
-        """
-        f = at.checkArray(f, kind='f', allow='i')
-        if at.checkBroadcast(self.shape, f.shape) != self.shape:
-            raise ValueError("Invalid array shape")
-        self[...] = f      # do not be tempted to use self = f !
 
 ##############################################################################
     #
