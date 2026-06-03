@@ -1205,7 +1205,7 @@ class Path(str):
         --------
         >>> Path('/').list('Hd', include='.*bin')
         ['bin', 'sbin']
-        >>> Path('/').list('Hd', include='b.*', exclude='bu.*')
+        >>> Path('/').list('Hd', include='b.*', exclude=('bu.*', '.*merged'))
         ['bin', 'boot']
         """
         entries = [i.name for i in self.scandir(types=types)]
@@ -1241,7 +1241,7 @@ class Path(str):
         Examples
         --------
         >>> Path('/').dirnames(types='H')
-        ['bin', 'boot', ...]
+        ['bin', ...]
         """
         if 'd' not in types:
             types += 'd'
